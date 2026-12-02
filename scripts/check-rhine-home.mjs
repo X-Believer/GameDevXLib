@@ -34,7 +34,9 @@ const viewport = { width: 1600, height: 900 };
 const frames = [
   { name: 'logo', time: 7, targets: ['.boot-logo', '.brand', '.auth-status'] },
   { name: 'scan', time: 15.3, targets: ['.scan', '.scan-core', '.auth-status'] },
-  { name: 'welcome', time: 19.6, targets: ['.welcome-panel', '.welcome-heading', '.welcome-company'] },
+  // The catalog cover has its own typography and geometry. Compare only its
+  // common film viewport, phase and frame with the historical reference.
+  { name: 'welcome', time: 19.6, targets: ['.boot'] },
   { name: 'archive', targets: ['.brand', '.archive-callout', '.system-nav', '.archive-navigation', '.column-navigation', '.archive-counter'] },
 ];
 const report = { browser: browser.version(), viewport, deviceScaleFactor: 1, captures: {}, comparisons: [], checks: [] };
@@ -125,6 +127,8 @@ async function capture(name, base) {
         return { mode: stats.mode, selected: stats.selected, phase: stage.dataset.boot,
           frame: stage.dataset.bootFrame, sourceTime: stats.bootTime, dark: document.documentElement.dataset.darkSurface,
           lane: document.querySelector('#column-index').textContent.trim(),
+          counterText: document.querySelector('.count-total').textContent.trim(),
+          counterTextWidth: document.querySelector('.count-total').getBoundingClientRect().width,
           camera:stats.cameraPosition, fieldOfView:stats.fieldOfView,
           model:stats.modelPosition, cell:stats.selectedCell, boxes, drawCalls: stats.drawCalls, triangles: stats.triangles };
       }, frame.targets);
@@ -162,6 +166,12 @@ async function pairs() {
         // The project intentionally replaces the selected-record label with a reading panel.
         if (frame.name === 'archive' && sel === '.archive-callout') continue;
         for (const [axis, delta] of Object.entries(dimensions)) {
+          // Library counts can differ (e.g. 11 versus 08). Only remove the
+          // measured glyph-width difference; still assert the rest of the box.
+          if (frame.name === 'archive' && sel === '.archive-counter' && axis === 'width' && app.counterText !== ref.counterText) {
+            assert.ok(Math.abs(delta - (app.counterTextWidth - ref.counterTextWidth)) <= 1, 'Archive counter spacing');
+            continue;
+          }
           // Swapping an operator name changes the measured text box; the anchor stays fixed.
           const tolerance = sel === '.auth-status' && ['width','height'].includes(axis) ? 4 : 1;
           assert.ok(Math.abs(delta) <= tolerance, frame.name+' '+sel+' '+axis+' drifted '+delta+'px');

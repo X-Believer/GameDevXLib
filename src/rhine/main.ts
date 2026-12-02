@@ -29,6 +29,7 @@ import { ArchiveScene } from "./scene";
 import { ModelViewer } from "./model-viewer";
 import { ContentTransition, SurfaceTransition } from "./ui-transitions";
 import { BootSequence } from "./boot";
+import { catalogWelcome } from "./catalog-welcome";
 import { loadBootWebfonts } from "./boot-lettering";
 import { wrap, type ArchiveNavigation } from "./archive-loop";
 import {
@@ -98,7 +99,7 @@ $("#stage").innerHTML = `
     <div class="boot-logo">${logo}</div>
     <div class="auth-status"><span>▪</span> <span id="auth-message"></span><i></i></div>
     <div class="scan"><svg viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#080a08" stroke-width="2" stroke-linecap="round"><path/><path stroke="#fff"/><path/><path/><path/><path/><circle class="orbit-dot" r="8" fill="#ed821b" stroke="none"/><circle class="orbit-dot" r="8" fill="#ed821b" stroke="none"/><circle class="scan-core" cx="960" cy="540" r="5" fill="#080a08" stroke="none"/></g></svg><span>PERMISSION AUTHORIZED</span></div>
-    <div class="welcome"><div class="welcome-panel"></div><div class="welcome-heading">WELCOME TO</div><div class="welcome-company"><strong>GAMEDEVXLIB</strong><strong class="welcome-highlight" aria-hidden="true">GAMEDEVXLIB</strong></div><div class="welcome-database">INTERNAL DATABASE</div><div class="welcome-logo">${logo}</div></div>
+    ${catalogWelcome()}
   </section>
   <svg id="inspection-marks" viewBox="0 0 1920 1080" aria-hidden="true"><path id="inspection-lines"/><g id="inspection-corners"></g><circle id="inspection-point" r="1.8"/></svg>
   <div id="inspection-text" aria-hidden="true">ARCHIVE ACCESS:<strong>PUBLIC ARCHIVE</strong></div>
@@ -1561,7 +1562,7 @@ async function start() {
       // not every font shard. Other archive text loads on demand.
       document.fonts.load(
         "300 20px MiSans",
-        "ACCESS WELCOME TO INTERNAL DATABASE",
+        "ACCESS PERMISSION AUTHORIZED",
       ),
       document.fonts.load(
         "400 20px MiSans",
@@ -1573,7 +1574,7 @@ async function start() {
       ),
       document.fonts.load(
         "700 20px MiSans",
-        "GAMEDEVXLIB WELCOME TO INTERNAL DATABASE",
+        "GAMEDEVXLIB SHUYANG XING",
       ),
     ]);
     if (scene) bindScene(scene);

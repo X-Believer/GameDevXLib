@@ -28,7 +28,7 @@ export function hudQuadMatrix(width: number, height: number, quad: HudPoint[]): 
 
 type HudPanel = { node: HTMLElement; width: number; height: number; origin: HudPoint; corners: HudPoint[];
   transformOrigin: HudPoint; inlineTransform: string; animated: boolean };
-const bootPanels = ".access-text, .boot-logo, .auth-status, .scan, .welcome";
+const bootPanels = ".access-text, .boot-logo, .auth-status, .scan, .catalog-welcome";
 const panels = ".brand, .system-nav, .system-footer > span, .system-footer > button, .powered, .wb-overview, .wb-module, .wb-nav > button, .archive-callout, .archive-counter, .archive-navigation, .column-navigation, .archive-hint, .detail-content, .back-button, .object-caption, .relay-entry, .relay-heading, .relay-actions";
 
 export class HudProjection {
@@ -87,7 +87,7 @@ export class HudProjection {
       const origin = { x: (rect.left - stageRect.left) / scale - entrance.x - Math.min(...corners.map(p => p.x)), y: (rect.top - stageRect.top) / scale - entrance.y - Math.min(...corners.map(p => p.y)) };
       this.measured.push({ node, width, height, origin, corners: corners.map(p => ({ x: p.x + origin.x, y: p.y + origin.y })),
         transformOrigin: { x: ox, y: oy }, inlineTransform: node.style.transform,
-        animated: boot && node.matches('.boot-logo, .welcome') });
+        animated: boot && node.matches('.boot-logo, .catalog-welcome') });
     }
     this.stage.dataset.hudDepth = enabled ?? "false";
     this.dirty = false;

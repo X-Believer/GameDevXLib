@@ -35,12 +35,10 @@
 [data-dark-surface="true"] .motion-setting input:focus-visible + .toggle { outline-color: var(--theme-accent); }
 [data-dark-surface="true"] .relay-target:hover { background: var(--theme-ink); color: var(--theme-paper); }
 [data-dark-surface="true"] .relay-target { box-shadow: 0 0 0 5px rgba(var(--theme-paper-rgb), .35); }
-[data-dark-surface="true"] :is(.boot-logo, .welcome-logo) svg text { fill: currentColor; }
+[data-dark-surface="true"] .boot-logo svg text { fill: currentColor; }
 [data-dark-surface="true"] .scan [stroke="#080a08"] { stroke: var(--theme-ink); }
 [data-dark-surface="true"] .scan [stroke="#fff"] { stroke: var(--theme-line); }
 [data-dark-surface="true"] .scan .scan-core { fill: var(--theme-ink); }
-[data-dark-surface="true"] .welcome-panel { background: var(--theme-panel); }
-[data-dark-surface="true"] .welcome-company strong { background: var(--theme-ink); color: var(--theme-paper); }
 [data-dark-surface="true"] :is(#inspection-marks, .inspection-overlay) { color: var(--theme-ink); }
 [data-dark-surface="true"] :is(.back-button, .viewer-back, .viewer-reset, .viewer-index, .viewer-parts, .file-title, .file-open, .read-file, .column-navigation, .archive-counter) { color: var(--theme-ink); }
 @media(max-width: 700px) { .theme-settings { align-items: flex-start; }.theme-choices button { min-width: 58px; } }
@@ -55,12 +53,10 @@
 [data-dark-surface="true"] :is(.detail-rule, .solid-button) { background: var(--theme-ink); color: var(--theme-paper); }
 [data-dark-surface="true"] .solid-button > span { color: inherit; }
 [data-dark-surface="true"] :is(.audio-volume input, .quality-range input) { accent-color: var(--theme-accent); }
-[data-dark-surface="true"] :is(.boot, .access-text, .boot-logo, .auth-status, .scan, .welcome-logo, .welcome-database) { color: var(--theme-ink); }
+[data-dark-surface="true"] :is(.boot, .access-text, .boot-logo, .auth-status, .scan) { color: var(--theme-ink); }
 [data-dark-surface="true"] .scan [fill="#080a08"] { fill: var(--theme-ink); }
 [data-dark-surface="true"] .scan [fill="#fff"] { fill: var(--theme-line); }
 [data-dark-surface="true"] .boot-background [stroke="#fff"] { stroke: var(--theme-line); }
-[data-dark-surface="true"] .welcome-company strong { background: transparent; color: var(--theme-ink); }
-[data-dark-surface="true"] .welcome-company .welcome-highlight { background: var(--theme-ink); color: var(--theme-paper); }
 [data-dark-surface="true"] .viewer-surface button { color: var(--theme-muted); }
 [data-dark-surface="true"] .viewer-surface button[aria-pressed="true"] { color: var(--theme-paper); }
 /* Dark edges need a visible slate haze, not only black attenuation. */

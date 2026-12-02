@@ -281,38 +281,6 @@ button {
   transform-origin: center;
   animation: orbit 8s linear infinite;
 }
-.welcome {
-  position: absolute;
-  top: 403px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font-size: 55px;
-  font-weight: 700;
-  line-height: 1.05;
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.7s,
-    transform 1s;
-}
-.welcome strong {
-  display: inline-block;
-  background: #080a08;
-  color: #ece9e4;
-  padding: 4px 10px 6px;
-  font-size: 51px;
-  line-height: 1;
-}
-.welcome-logo {
-  width: 203px;
-  height: 121px;
-  margin: 58px auto 0;
-}
-.welcome-logo svg {
-  width: 100%;
-  height: 100%;
-}
 .skip {
   position: absolute;
   right: 60px;
@@ -1609,10 +1577,6 @@ button {
   opacity: 1;
   transform: scale(1);
 }
-[data-boot="welcome"] .welcome {
-  opacity: 1;
-  transform: translateY(0);
-}
 [data-boot="array"] .boot-background,
 [data-boot="select"] .boot-background,
 [data-boot="inspect"] .boot-background,
@@ -2163,67 +2127,6 @@ button {
   font-size: 22px;
   white-space: nowrap;
   padding-left: 0;
-}
-.welcome {
-  left: 720px;
-  top: 403px;
-  width: 480px;
-  height: 340px;
-  transform-origin: 50% 44%;
-  transition: none;
-}
-.welcome-heading {
-  position: relative;
-  z-index: 1;
-  line-height: 65px;
-  font-size: 55px;
-  white-space: nowrap;
-}
-.welcome-panel {
-  position: absolute;
-  top: -59px;
-  left: 5px;
-  width: 470px;
-  height: 392px;
-  background: #080a08;
-}
-.welcome-company {
-  position: absolute;
-  top: 67px;
-  left: 35px;
-  width: 410px;
-  height: 60px;
-}
-.welcome-company strong {
-  display: block;
-  position: absolute;
-  inset: 0;
-  padding: 5px 8px;
-  background: transparent;
-  color: #080a08;
-  font-size: 48px;
-  line-height: 50px;
-  white-space: nowrap;
-  letter-spacing: -0.5px;
-}
-.welcome-company .welcome-highlight {
-  background: #080a08;
-  color: #eeede8;
-}
-.welcome-database {
-  position: absolute;
-  top: 134px;
-  left: 0;
-  width: 100%;
-  font-size: 36px;
-  line-height: 43px;
-  white-space: nowrap;
-}
-.welcome-logo {
-  position: absolute;
-  top: 187px;
-  left: 138.5px;
-  margin: 0;
 }
 [data-mode="archive"] .boot,
 [data-mode="detail"] .boot {

@@ -32,7 +32,6 @@ export async function loadBootWebfonts() {
 const nativePhrases = {
   identity: { text: "ID CONFIRMED : " + bootBrand.owner, weight: "Normal" },
   brand: { text: bootBrand.name, weight: "DemiBold" },
-  company: { text: bootBrand.name, weight: "Bold" },
 };
 type PhraseKey = keyof typeof artwork | keyof typeof nativePhrases;
 const ns = "http://www.w3.org/2000/svg";
@@ -56,7 +55,7 @@ export class BootLettering {
       node.dataset.phrase = key;
       node.setAttribute("aria-hidden", "true");
       node.hidden = true;
-      if (key === "identity" || key === "brand" || key === "company") {
+      if (key === "identity" || key === "brand") {
         const { text, weight } = nativePhrases[key];
         node.classList.add("boot-native-phrase");
         node.dataset.weight = weight;

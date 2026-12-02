@@ -1,6 +1,5 @@
 import { bootMotion } from "./boot-motion";
 import { bootBrand, bootMarkContour, leadingChevron, trailingChevron } from "./brand";
-import { themeAmount } from "./theme-ui";
 import { BootLettering } from "./boot-lettering";
 
 const ns = "http://www.w3.org/2000/svg";
@@ -23,7 +22,7 @@ export class BootSequence {
   private core: SVGCircleElement;
   private satellites: SVGCircleElement[];
   private caps: SVGCircleElement[];
-  private companyInk: HTMLElement[];
+  private catalogWelcome: HTMLElement;
   private poweredHTML: string;
   private accessLettering: BootLettering;
   private authLettering: BootLettering;
@@ -35,13 +34,6 @@ export class BootSequence {
       "#auth-message",
       ".scan",
       ".scan > span",
-      ".welcome",
-      ".welcome-heading",
-      ".welcome-panel",
-      ".welcome-company",
-      ".welcome-highlight",
-      ".welcome-database",
-      ".welcome-logo",
       ".brand",
       ".powered",
       "#boot-background",
@@ -97,14 +89,7 @@ export class BootSequence {
       this.core.parentElement!.appendChild(cap);
       return cap;
     });
-    this.companyInk = Array.from(
-      stage.querySelectorAll<HTMLElement>(".welcome-company strong"),
-    );
-    this.companyInk.forEach((el) => {
-      const ink = document.createElement("span");
-      ink.textContent = el.textContent;
-      el.replaceChildren(ink);
-    });
+    this.catalogWelcome = stage.querySelector<HTMLElement>(".catalog-welcome")!;
     this.poweredHTML = this.el(".powered").innerHTML;
     new BootLettering(this.brandLines[0], ["brand"]).setText(bootBrand.name);
     // Bind after collecting the original ring paths. Phrase artwork also has
@@ -113,14 +98,7 @@ export class BootSequence {
     this.authLettering = new BootLettering(this.el("#auth-message"), [
       "identity", "request", "processing", "processingGlitch",
     ]);
-    for (const [selector, key, text] of [
-      [".scan > span", "permission", "PERMISSION AUTHORIZED"],
-      [".welcome-heading", "welcome", "WELCOME TO"],
-      [".welcome-database", "database", "INTERNAL DATABASE"],
-    ] as const) new BootLettering(this.el(selector), [key]).setText(text);
-    this.companyInk.forEach((el) =>
-      new BootLettering(el.querySelector("span")!, ["company"]).setText(bootBrand.name),
-    );
+    new BootLettering(this.el(".scan > span"), ["permission"]).setText("PERMISSION AUTHORIZED");
   }
   private el(selector: string) {
     return this.nodes.get(selector)!;
@@ -171,25 +149,15 @@ export class BootSequence {
       `inset(0 ${100 * (1 - s.poweredLetters / bootBrand.powered.length)}% 0 0)`;
     this.opacity(".scan", s.scanVisible);
     if (s.scanVisible) this.renderScan(s);
-    this.opacity(".welcome", s.welcomeVisible ? s.welcomeOpacity : 0);
-    this.el(".welcome").style.transform = `scale(${s.welcomeScale})`;
-    this.el(".welcome").style.filter =
-      `blur(${s.exitBlur}px) invert(${s.exit * 0.22}) sepia(${s.exit}) saturate(${1 + s.exit * 5}) hue-rotate(${s.exit * 115}deg)`;
-    this.opacity(".welcome-panel", s.welcomePanel);
-    this.opacity(".welcome-heading", 1);
-    this.el(".welcome-heading").style.color =
-      themeAmount > .0001 ? "var(--theme-ink)" : `rgb(${255 * (1 - s.welcomeInk)} ${255 * (1 - s.welcomeInk)} ${255 * (1 - s.welcomeInk)})`;
-    this.opacity(".welcome-company", s.companyVisible);
-    this.el(".welcome-company").style.opacity = String(
-      s.companyVisible ? (s.companyMask ? 0.65 : 1) : 0,
-    );
-    this.companyInk[1].querySelector("span")!.style.opacity = s.companyMask
-      ? ".06"
-      : "1";
-    this.el(".welcome-highlight").style.clipPath =
-      `inset(0 ${100 * (1 - s.highlight)}% 0 0)`;
-    this.opacity(".welcome-database", s.databaseOpacity);
-    this.opacity(".welcome-logo", s.welcomeLogo);
+    if (this.catalogWelcome.getAttribute("aria-hidden") !== String(!s.welcomeVisible))
+      this.catalogWelcome.setAttribute("aria-hidden", String(!s.welcomeVisible));
+    if (s.welcomeVisible) {
+      const tIn = Math.min(1, Math.max(0, (t - 22.76) / 0.8));
+      const progress = tIn * tIn * (3 - 2 * tIn);
+      this.catalogWelcome.style.setProperty("--intro-progress", String(progress));
+      this.catalogWelcome.style.opacity = String(Math.min(1, tIn * 3) * s.welcomeOpacity);
+      this.catalogWelcome.style.transform = `scale(${s.welcomeScale})`;
+    }
     this.opacity("#boot-background", s.backgroundOpacity);
     this.opacity(".boot-white", s.white);
     this.el(".boot-background svg").style.transform =
@@ -265,6 +233,7 @@ export class BootSequence {
     this.el(".scan > span").style.fontSize = `${s.scanFont}px`;
   }
   reset() {
+    this.catalogWelcome.setAttribute("aria-hidden", "true");
     // Restore shared corner branding when skipping at any intermediate frame.
     [".brand", ".powered"].forEach((key) =>
       this.el(key).removeAttribute("style"),
