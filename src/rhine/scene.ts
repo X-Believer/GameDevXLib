@@ -36,6 +36,7 @@ import {
 } from "./archive-loop";
 import { labelMarkSvg } from "./brand";
 import { setShelfMark } from "./shelf-mark";
+import { installColumnLight } from "./column-light";
 import { archiveFraming } from "./viewport-layout";
 import { ArchiveDrag, ArchivePlaneMomentum, type DragAxis, type DragProjection, type DragPosition } from "./archive-drag";
 import { assetUrl as publicAsset } from "./asset-url";
@@ -93,6 +94,7 @@ export class ArchiveScene {
   }
   uiOnlyParallax = false;
   private theme = new ThemeWave();
+  private columnLight = new THREE.Vector3();
   private subduedIndex = { value: 0 };
   private selectedIndexOnly = false;
   private superPerformance = false;
@@ -470,6 +472,7 @@ export class ArchiveScene {
       this.themeAttribute ??= new THREE.InstancedBufferAttribute(new Float32Array(count), 1).setUsage(THREE.DynamicDrawUsage);
       geom.setAttribute("archiveTheme", this.themeAttribute);
       themeMaterial(arrayMat, name, true, this.subduedIndex);
+      if (name === "Frosted_Polymer" || name === "Ivory_Edges") installColumnLight(arrayMat, this.columnLight);
       const inst = new THREE.InstancedMesh(geom, arrayMat, count);
       // All surfaces move rigidly together; share the transform buffer on the GPU.
       inst.instanceMatrix = this.instances[0]?.instanceMatrix ?? inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -1476,6 +1479,8 @@ export class ArchiveScene {
     const entryZ = cinematic
       ? -23 * (1 - entranceTime) ** 2
       : -28 * (1 - entry);
+    this.columnLight.set(chosen.x - trackX, chosen.z + entryZ + this.rail.value,
+      !cinematic && this.looping && !play.enabled ? this.reveal * (1 - detail) : 0);
     for (let i = this.outgoing.length - 1; i >= 0; i--) {
       const o = this.outgoing[i];
       const p = this.cellPosition(o.cell);
@@ -1814,6 +1819,7 @@ export class ArchiveScene {
       state.floats(...this.camera.projectionMatrix.elements, ...this.camera.matrixWorldInverse.elements,
         ...this.camera.position.toArray(),
         fog.near, fog.far, this.themeAmount, this.subduedIndex.value,
+        this.columnLight.x, this.columnLight.y, this.columnLight.z,
         bokehUniforms.focus.value, bokehUniforms.aperture.value);
       this.scene.traverse(object => {
         state.add(object.id, Number(object.visible));
