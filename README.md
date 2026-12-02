@@ -14,6 +14,8 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [实验台：三个网页练习、五份 UE 复现实验](https://x-believer.github.io/GameDevXLib/labs/) · [动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
 
+[分类目录实图](docs/screenshots/reading-v30/categories-desktop.jpg) · [三维选读卡](docs/screenshots/reading-v30/reader-desktop.jpg) · [320 px 选读卡](docs/screenshots/reading-v30/reader-320.jpg)
+
 [新版三维资料架](docs/screenshots/conference-v27/shelf-desktop.jpg) · [手机选栏效果](docs/screenshots/conference-v27/shelf-mobile.jpg) · [同镜头前后对照](docs/screenshots/conference-v27/shelf-comparison.jpg)
 
 [桌面书脊索引](docs/screenshots/shelf-v25/desktop.jpg) · [手机书脊索引](docs/screenshots/shelf-v25/mobile.jpg) · [桌面文章预览](docs/screenshots/reader-v22/desktop.jpg) · [手机文章预览](docs/screenshots/reader-v22/mobile.jpg) · [v2.0 与参考版本的画面对照](docs/home-visual-check.md)

@@ -69,6 +69,16 @@ v2.8 的源码为 `6eb1b5f`，Pages 产物为 `8c244af`。公网首页等候选�
 
 发布工具用本地裸仓复用 Git 对象，每次独立建索引；对方先发布时，服务器拒绝竞争写入，随后可基于胜出的提交重试。981 个生产文件的隔离实验中，第二次变更发布接收的 Git pack 由 29,566,295 B 降为 0 B，两套流程生成相同的文件树。此数字只统计接收的 pack。另测无变化重发、远端接受后本地写入失败和 Windows 目录联接。[隔离回归](../scripts/check-publish.mjs) · [版本标签](https://github.com/X-Believer/GameDevXLib/tree/v2.9.0)
 
+v2.9 公网复测的源码是 `8771da7`，Pages 产物为 `655bbec`。首次等待选择时共 7 个请求、66,435 B，进入后获取 221,097 B 的解压目录。公共站 320 px 禁脚本可通过首页进入实验、切换中点取样并打开插值边界。四份下载文件的 SHA-256 与本机一致。公共站第五栏的章节返回、浏览器后退及连按后立即刷新均通过。
+
+## v3.0.0　材料分布图与可以循证阅读的三维选读卡
+
+六个分类有了独立静态地址。页头的横线按该类收录分量绘制，点击材料类型跳至对应书目，点击总数跳过筛选区。每个分类都与全文索引中的实际文章逐一核对。320 和 1440 px 禁用脚本仍能翻目录；模拟检索模块加载失败后也能就地按标题查找，再进入分类阅读。[UE 开发目录](https://x-believer.github.io/GameDevXLib/categories/engine/) · [桌面分类图](screenshots/reading-v30/categories-desktop.jpg) · [手机分类图](screenshots/reading-v30/categories-320.jpg)
+
+三维档案打开后显示实际选段。82 篇资料中，56 篇的选段带有对应外部出处，其余仍可直达原文段落。《Portal》一例可从预览直接跳到讲者讨论试玩的 06:20。章节、收藏、查看模型、关闭和从文章返回原选档均用真实浏览器核验。在 1600、390、320 px 下，段落出处和摘录首行都能在初次打开时读到；选读纸上的实测文字对比度至少 4.5:1。80 篇的同内容对照中，段落来源使三维目录增加 2,946 B 本地 gzip，仅进入三维后载入。[桌面选读](screenshots/reading-v30/reader-desktop.jpg) · [320 px 选读](screenshots/reading-v30/reader-320.jpg)
+
+新增 Swen Vincke 的 GDC 2024 全场笔记，对照官方英语字幕至 1:02:16，20 个字幕片段可定位到对话、抢先体验与取舍。大会讲演精读增至 23 场。Tom Looman 的 PSO 文章则用 UE 5.3.2 离线运行八组命令：同一份 321 项录制只用项目稳定键展开，再补齐键表构建，也只重建 13 项。文章给出区分运行时卡顿与离线数据缺失的检查方法。6,486 B 的第五份实验包经过全新目录解包、在线取得原作者输入及离线校验。构建 97 页，82 篇进入全文索引。[讲演](https://x-believer.github.io/GameDevXLib/notes/gdc-2024-vincke-reactivity/) · [PSO 笔记与复现实验](https://x-believer.github.io/GameDevXLib/notes/looman-pso-first-draw/) · [版本标签](https://github.com/X-Believer/GameDevXLib/tree/v3.0.0)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。
