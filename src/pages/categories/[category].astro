@@ -23,10 +23,18 @@ const sections = Array.from(groups, ([name, records]) => ({
 <Layout title={category.name + '资料目录'}>
   <div class="index-sheet">
     <div class="index-title">
+      <div class="index-intro">
       <a class="up" href={sitePath('browse/')}>← 学习资料目录</a>
       <h1>{category.name}</h1>
       <p>{category.description}</p>
       <a class="find" href={sitePath('library/?category=' + category.id)}>在本类中全文检索 <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="sections" aria-label="本类分组">
+        <h2>{category.id === 'gas' ? '题型' : '材料类型'}<small>共 {articles.length} 篇</small></h2>
+        <div>{sections.map(s => <a href={'#' + s.id} style={'--share:' + (100*s.records.length/articles.length) + '%'}>
+          <span>{s.name}</span><small>{s.records.length} 篇</small>
+        </a>)}</div>
+      </nav>
     </div>
     <nav class="shelves" aria-label="资料分类">
       {categories.map(c => <a href={sitePath('categories/' + c.id + '/')} aria-current={category.id === c.id ? 'page' : undefined}>
@@ -34,10 +42,6 @@ const sections = Array.from(groups, ([name, records]) => ({
       </a>)}
     </nav>
     <div class="index-body">
-      <nav class="sections" aria-label="本类分组">
-        <strong>共 {articles.length} 篇</strong>
-        {sections.map(s => <a href={'#' + s.id}>{s.name}<small>{s.records.length}</small></a>)}
-      </nav>
       <div class="index-groups">{sections.map(s => <section aria-labelledby={s.id}>
         <h2 id={s.id}>{s.name}</h2>
         <ul>{s.records.map(n => <li><a href={notePath(n.id)}>
@@ -51,7 +55,14 @@ const sections = Array.from(groups, ([name, records]) => ({
 </Layout>
 <style>
   .index-sheet { width:min(72rem,100%); margin:clamp(1rem,4vw,3rem) auto 5rem; }
-  .index-title { position:relative; padding:clamp(1rem,3vw,2.5rem); border:1px solid #405963; border-inline-start:4px solid #b89a69; background:linear-gradient(112deg,#1e3443,#111e28 82%); }
+  .index-title { display:grid; grid-template-columns:1fr minmax(18rem,.88fr); align-items:center; gap:2rem; padding:clamp(1rem,3vw,2.5rem); border:1px solid #405963; border-inline-start:4px solid #b89a69; background:linear-gradient(112deg,#1e3443,#101d26 82%); }
+  .sections { border-inline-start:1px solid #47616e; padding-inline-start:clamp(.9rem,2vw,1.8rem); }
+  .sections h2 { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 .3rem; font-size:1.05rem; color:#eceddf; }
+  .sections h2 small { font-size:.78rem; color:#bfcbd0; font-weight:400; }
+  .sections div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.3rem; }
+  .sections a { display:flex; justify-content:space-between; gap:.2rem; padding-block:.25rem; color:#d0dbe0; font-size:.86rem; background:linear-gradient(to right,#d4b780 var(--share),#384e5b var(--share)) left bottom .3rem / 100% 2px no-repeat; }
+  .sections a small { color:#c4cbcb; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .sections a:hover,.index-body li a:hover strong { color:#f0d095; }
   .index-title h1 { margin:.25rem 0; font-size:clamp(2.25rem,5vw,4.6rem); line-height:1.1; letter-spacing:-.045em; color:#f1f4ed; }
   .index-title p { margin:.6rem 0; color:#c5d3d6; }
   .up,.find,.sections a,.shelves a { display:inline-flex; align-items:center; min-height:44px; }
@@ -63,15 +74,10 @@ const sections = Array.from(groups, ([name, records]) => ({
   .shelves small { color:#bdcbd0; white-space:nowrap; font-size:.74rem; }
   .shelves [aria-current] { background:#263c48; box-shadow:inset 0 -3px #d9ba80; color:#ffe2a9; }
   .shelves a:hover { background:#24353c; }
-  .index-body { display:grid; grid-template-columns:minmax(8rem,13rem) minmax(0,1fr); column-gap:clamp(1rem,3.5vw,3rem); align-items:start; margin-top:clamp(1.3rem,3.5vw,3rem); }
-  .sections { position:sticky; top:1rem; display:flex; flex-direction:column; border-top:1px solid #7494a0; padding-top:.55rem; }
-  .sections strong { padding:.3rem .25rem; font-size:1.05rem; }
-  .sections a { justify-content:space-between; gap:1rem; padding:0 .25rem; border-bottom:1px solid #35444b; color:#c3d1d5; }
-  .sections small { color:#cbb58e; font-variant-numeric:tabular-nums; }
-  .sections a:hover,.index-body li a:hover strong { color:#f0d095; }
+  .index-body { margin-top:clamp(1.3rem,3.5vw,3rem); }
   .index-groups { min-width:0; }
-  .index-body section { margin-bottom:1.6rem; }
-  .index-body h2 { margin:0; padding:0 0 .45rem; border-bottom:1px solid #708995; font-size:clamp(1.3rem,2.7vw,1.9rem); }
+  .index-body section { display:grid; grid-template-columns:minmax(8rem,13rem) minmax(0,1fr); column-gap:clamp(1rem,3.5vw,3rem); align-items:start; margin-bottom:1.6rem; border-top:1px solid #708995; }
+  .index-body h2 { position:sticky; top:1rem; margin:0; padding:.7rem 0; font-size:clamp(1.3rem,2.7vw,1.9rem); }
   .index-body ul { margin:0; padding:0; list-style:none; }
   .index-body li { border-bottom:1px solid #36474e; }
   .index-body li a { min-height:44px; display:grid; gap:.18rem; padding:.8rem .15rem; }
@@ -80,11 +86,12 @@ const sections = Array.from(groups, ([name, records]) => ({
   .description { color:#b6c5cb; font-size:.93rem; }
   @media (max-width:880px) { .shelves { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media (max-width:640px) {
+    .index-title { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    .sections { padding:.65rem 0 0; border:0; border-top:1px solid #47616e; }
+    .sections div { column-gap:.9rem; }
     .shelves { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .index-body { display:block; }
-    .sections { position:static; flex-direction:row; flex-wrap:wrap; align-items:center; gap:0 1rem; margin-bottom:1.1rem; }
-    .sections strong { width:100%; }
-    .sections a { gap:.28rem; }
+    .index-body section { display:block; }
+    .index-body h2 { position:static; }
   }
   @media (forced-colors:active) { .shelves [aria-current] { border:2px solid SelectedItem; } }
   @media (scripting:none) { .find { display:none; } }
