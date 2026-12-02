@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../lib/paths.js';
+import playerScript from '../lib/entry-sweep-player.js?raw';
 const { heading: Heading = 'h2' } = Astro.props;
 const article = sitePath('notes/gdc-2015-foddy-physics/') + '#在-ue-532-给两个问题做一次可重复的区分';
 
@@ -36,7 +37,7 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
     <div class="study-source">UE 5.3.2 <span>/</span> 场景查询</div>
     <Heading id="entry-study-title">球穿过了墙吗？</Heading>
   </header>
-  <fieldset>
+  <fieldset data-start={project([0,0,radius]).join(' ')} data-end={project([end,0,radius]).join(' ')} data-distance={end} data-hit={hit}>
     <legend>比较检测方式</legend>
     <div class="study-diagram">
       <svg viewBox="0 0 530 228" role="img" aria-label="轴测图。球半径一厘米，沿轨道从零移到二十厘米。墙体占据九至十一厘米。">
@@ -81,6 +82,10 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
           <path d={`M${project([wallOut,0,wallHeight]).join(' ')}l20-15h17`} fill="none" stroke="#97b0bc"/>
           <text x="318" y="43">墙 9–11 cm</text>
         </g>
+        <g class="live-trace" transform={position([0,0,radius])} aria-hidden="true">
+          <line x2="0" y2="0" stroke="#f3ca87" stroke-opacity=".23" stroke-width={2*scale} stroke-linecap="round"/>
+        </g>
+        <g class="live-ball" color="#ffdfa4" aria-hidden="true"><use href="#sweep-ball"/></g>
         <g class="sample-sweep">
           <g transform={`translate(${startX} ${startY}) rotate(${sweepAngle})`}>
             <path d={`M0 -${scale}H${sweepLength}a${scale} ${scale} 0 0 1 0 ${2*scale}H0a${scale} ${scale} 0 0 1 0 -${2*scale}Z`} fill="#d9b071" fill-opacity=".16" stroke="#dbb982" stroke-dasharray="3 4"/>
@@ -89,6 +94,9 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
           <path d={`M${project([wallIn,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="#f4cf8a" stroke-width="1.5"/>
           <circle transform={position([wallIn,0,radius])} r="3.5" fill="#ffe0a0" stroke="#182128"/>
           <text x="174" y="87" text-anchor="end" fill="#f4cf8a">触点 9 cm</text>
+          <path d={`M${hitX} ${hitY}L172 170h-13`} fill="none" stroke="#e0f5ff" stroke-width="1.5"/>
+          <circle cx={hitX} cy={hitY} r="3.5" fill="#10232c" stroke="#e0f5ff" stroke-width="1.7"/>
+          <text x="153" y="176" text-anchor="end" fill="#e0f5ff">球心 8 cm</text>
         </g>
         <g class="sample-mid">
           <path d={`M${project([middle,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="#f4cf8a" stroke-width="1.5"/>
@@ -105,7 +113,14 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
       <span id="query-result-ends">首尾均无重叠。球心从 0 到 20 cm。</span>
       <span id="query-result-mid">中点发生重叠。球心在墙内的 10 cm 处。</span>
       <span id="query-result-sweep">路程 40% 时首次命中。球心在 8 cm，接触点在 9 cm。</span>
+      <div class="frame-caption" role="status" aria-atomic="true"></div>
+    </div>
+    <div class="query-transport" hidden>
+      <button type="button" data-play>播放一次</button>
+      <button type="button" data-step>逐步查看</button>
+      <span class="frame-count" aria-hidden="true"></span>
     </div>
   </fieldset>
   <a class="study-link" href={article}>查看 UE 实测与演讲笔记 <span aria-hidden="true">↗</span></a>
+  <script is:inline set:html={playerScript}></script>
 </section>

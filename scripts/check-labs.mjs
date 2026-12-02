@@ -79,13 +79,20 @@ try {
       await assertVisible(page.locator('.entry-silent'));
       const boxes = {};
       for (const selector of meters) boxes[selector] = await page.locator(selector).boundingBox();
-      observed.homepage[tag+'-'+size] = { ...visit, boxes };
+      const controlsHeight = await page.locator('.query-transport:visible').evaluateAll(nodes =>
+        nodes.reduce((sum, el) => sum + el.getBoundingClientRect().height + parseFloat(getComputedStyle(el).marginTop), 0));
+      observed.homepage[tag+'-'+size] = { ...visit, boxes, controlsHeight };
       assert(!visit.responses.some(r=>/\.(glb|zip|ogg)(\?|$)|three\.core/.test(r.url)));
       if (tag === 'after' && previous) {
         const original = observed.homepage['before-'+size];
         assert.equal(visit.requests,original.requests,'Homepage acquired another request');
+        const added = controlsHeight - original.controlsHeight;
         for (const selector of meters) for (const axis of ['x','y','width','height']) {
-          assert(Math.abs(boxes[selector][axis] - original.boxes[selector][axis]) <= 1, size+' changed '+selector+' '+axis);
+          let expected = original.boxes[selector][axis];
+          if (axis === 'height' && selector === '.entry-study') expected += added;
+          if (axis === 'y' && size === 'desktop') expected -= added / 2;
+          if (axis === 'y' && selector === '.study-link') expected += added;
+          assert(Math.abs(boxes[selector][axis] - expected) <= 1, size+' changed '+selector+' '+axis);
         }
       }
       if (tag === 'after') {
@@ -111,6 +118,12 @@ try {
   await assertVisible(station.locator('#query-result-mid'));
   await page.keyboard.press('ArrowRight');
   await assertVisible(station.locator('#query-result-sweep'));
+  const step = station.locator('[data-step]');
+  for (const text of ['从 0 cm','经过 4 cm','球心止于 8 cm']) {
+    await step.press('Enter');
+    assert((await station.getByRole('status').innerText()).includes(text));
+  }
+  await assertVisible(station.locator('[data-frame="contact"] .sample-sweep'));
   await station.getByRole('link').click();
   assert(await page.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1)))));
   await page.goto(lab);
