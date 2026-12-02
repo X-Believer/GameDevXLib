@@ -1,5 +1,23 @@
 # 版本记录
 
+## v3.2.1
+
+从面试题上的项目作者署名可以找到全部 12 道相关题。新收录的 UE 5.3.2 标签矩阵附 12 次原生查询与复现脚本。全文检索能识别六人关系图的两字母连线，同时保留真正的 C++ 标识符前缀。[标签实验](https://x-believer.github.io/GameDevXLib/notes/directive-tags-in-practice/) · [版本差异](https://github.com/X-Believer/GameDevXLib/compare/v3.2.0...v3.2.1)
+
+## v2.6 至 v3.2 的节点
+
+| 版本 | 读者现在可以做什么 |
+| --- | --- |
+| [v3.2.0](https://github.com/X-Believer/GameDevXLib/tree/v3.2.0) | 在首页单步观察薄墙扫掠；沿性能排查路线阅读；用六人关系图复算 GDC 2003 的社交案例。 |
+| [v3.1.0](https://github.com/X-Believer/GameDevXLib/tree/v3.1.0) | 实验双城领地规则，复现 GAS 的错误冷却读数，从收藏返回原来的条目。 |
+| [v3.0.0](https://github.com/X-Believer/GameDevXLib/tree/v3.0.0) | 从六个静态分类进入文章，从三维选读卡直达证据；对读 PSO 复现实验与 GDC 2024 的博德之门设计回顾。 |
+| [v2.9.0](https://github.com/X-Believer/GameDevXLib/tree/v2.9.0) | 从实验台进入网页练习和 UE 工程；从文章返回同一格档案盒。 |
+| [v2.8.0](https://github.com/X-Believer/GameDevXLib/tree/v2.8.0) | 在轴测图对照球心与触点，检索连续 22 届 GDC 的资料。 |
+| [v2.7.0](https://github.com/X-Believer/GameDevXLib/tree/v2.7.0) | 沿资料架选栏，通过年份和访谈入口进入大会笔记。 |
+| [v2.6.0](https://github.com/X-Believer/GameDevXLib/tree/v2.6.0) | 在首屏切换三种 UE 场景查询，在代码块复制有注释的原文。 |
+
+各版本的来源范围、测量条件、公开站复测和截图收录在[里程碑记录](docs/milestones.md)。
+
 ## v2.5.0
 
 - 三维阵列可以一按切到五个知识栏目。每枚书脊显示栏目名和篇数，当前栏有纸金选中态，返回时恢复上次查看的文章。桌面、320 和 390 像素竖屏及 844 像素横屏的点击、键盘与阅读往返均已验证。[桌面](docs/screenshots/shelf-v25/desktop.jpg) · [手机](docs/screenshots/shelf-v25/mobile.jpg) · [同镜头对照](docs/screenshots/shelf-v25/comparison.jpg)
