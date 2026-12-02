@@ -52,8 +52,10 @@ export function createRhineCatalog(notes) {
       passages,
     };
   });
-  // Rhine's startup camera selects record zero on the middle lane.
-  const first = records.findIndex(record => record.category === columns[2]);
+  // Keep the introductory Portal study on the middle lane as earlier talks enter the catalog.
+  const opening = records.find(record => record.id === 'gdc-2008-portal') ??
+    records.find(record => record.category === columns[2]);
+  const first = records.indexOf(opening);
   if (first > 0) records.unshift(...records.splice(first, 1));
   return { records, columns, categories: columns };
 }
