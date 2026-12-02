@@ -49,6 +49,31 @@ try {
   assert.equal(await reader.locator('.practice-sequence').isVisible(),false);
   assert.equal(await reader.locator('.lesson-nav:not([hidden])').count(),1);
   assert.ok(await hub.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  // Keep the previous question marked and saved while practising the newest entry.
+  const finalPair = await hub.locator('[data-question]').evaluateAll(rows => rows
+    .map(row => row.dataset.question).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).slice(-2));
+  const [previous, latest] = finalPair;
+  const questionLink = id => hub.locator('[data-question="' + id + '"] a');
+  await reader.goto(new URL(await questionLink(previous).getAttribute('href'), home).href);
+  await reader.locator('[data-state="review"]').press('Space');
+  await reader.locator('[data-save-id]').press('Space');
+  const readStorage = () => reader.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+  const original = await readStorage();
+  const lastHref = new URL(await questionLink(latest).getAttribute('href'), home).href;
+  await reader.locator('.practice-sequence').getByRole('link', { name: /下一题/ }).press('Enter');
+  await reader.waitForURL(lastHref);
+  assert.equal(await reader.locator('.assessment [aria-pressed="true"]').count(), 0);
+  assert.deepEqual(await readStorage(), original);
+  await reader.locator('details.answer summary').press('Enter');
+  await reader.locator('[data-state="ready"]').press('Space');
+  await reader.reload();
+  await reader.locator('[data-state="ready"][aria-pressed="true"]').waitFor();
+  assert.equal(await reader.locator('.practice-sequence a').count(), 1);
+  await reader.locator('.practice-sequence a').press('Enter');
+  await reader.waitForURL(url => url.hash === '#question-' + latest);
+  assert.equal(await reader.locator('[data-question="' + previous + '"] .mark').textContent(), '待复习');
+  assert.equal(await reader.locator('[data-question="' + latest + '"] .mark').textContent(), '能独立讲清');
+  assert.deepEqual(await readStorage(), { ...original, ['GameDevXLib:interview:v1:' + latest]: 'ready' });
   const plain=await browser.newContext({javaScriptEnabled:false});
   const page=await plain.newPage();
   await page.goto(home);
@@ -64,5 +89,5 @@ try {
   await restricted.goto(new URL(question,home).href);
   await restricted.getByRole('button',{name:'待复习',exact:true}).click();
   await restricted.getByText('浏览器未允许保存本机记录。').waitFor();
-  console.log('Verified '+count+' questions, clean answer entry, category routes, keyboard, cross-tab progress, undo, mobile, blocked storage and no-JS practice.');
+  console.log('Verified '+count+' questions, clean answer entry, category routes, keyboard, cross-tab progress, final-question navigation, saved records, undo, mobile, blocked storage and no-JS practice.');
 } finally { await browser.close(); }
