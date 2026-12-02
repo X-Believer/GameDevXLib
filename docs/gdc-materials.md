@@ -1,6 +1,6 @@
 # GDC 2008–2026 选题与原始材料
 
-年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，八场通读了与官方录像对应的英语机器转录。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，九场通读全场英语转录，其中八场使用与官方录像匹配的机器转录，一场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 | 2019 | Slay the Spire 的平衡 | 完成全场转录及 22 页大会讲义精读。《蜘蛛侠》AI 是另一场，该片 ID 也已匹配社区字幕目录，仍待单篇校读。[平衡演讲](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [蜘蛛侠 AI 转录入口](https://dklassic.github.io/GDC-transcript/?v=LxWq65CZBU8) |
 | 2020 | Teamfight Tactics Design Dive | 有 David Abecassis 的大会会话与会前介绍。现有目标用户及原型材料可作为导读，现场发言全文待核。[GDC Vault](https://gdcvault.com/play/1026808/-Teamfight-Tactics-Design) |
 | 2021 | Alpha Point UE5 Demo | The Coalition 的原场次在 Epic Developer Day 议程中。应优先核对录像具体目标硬件、演示场景及限制，现场发言全文待核。[Epic 原始议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021) |
-| 2022 | Knockout City 的并行、确定性与可回溯实体 | GDC 列为免费场次。讲者另文说明 Viper 架构，可用来核对术语；大会完整发言仍待校读。[GDC Vault](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [Chris McEvoy 的文章](https://medium.com/velan-studios/introducing-viper-273d41b8c507) |
+| 2022 | Knockout City 的并行、确定性与可回溯实体 | 已通读官方播放器的整条英文字轨，含 52:54 起的问答。文章按时标解释组件互读、写队列的可见性与可重演结果，并用两个整数分别演算三种执行策略。[GDC Vault](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [Chris McEvoy 的文章](https://medium.com/velan-studios/introducing-viper-273d41b8c507) |
 | 2023 | Fortnite 验证 UE5 新系统 | Epic 有演讲录像与 Nanite 生产文章。文章适合研究几何和植被案例；同年收录的播客另列，现场发言全文待核。[大会录像](https://www.youtube.com/watch?v=05FCjQR--Sc) · [Epic 原文](https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4) |
 | 2024 | The Secrets of Baldur’s Gate 3 | Swen Vincke 的项目全局复盘有大会页面，现场发言全文待核。[Swen 主场](https://gdcvault.com/play/1034610/The-Secrets-of-Baldur-s) |
 | 2024 | Jason Latino 谈《博德之门 3》的过场管线 | 完成官方录像对应的英语机器转录精读，含现场问答，末条字幕止于 53:47。笔记定位到演出替身、道具连续性、机位与灯光绑定等片段。Swen Vincke 的项目全局复盘保留原有材料状态。[GDC 官方录像](https://www.youtube.com/watch?v=MdmY9Mt-vz8) · [GDC Vault](https://gdcvault.com/play/1034616/Larian-Cinematics-A-Top-Down) · [机器转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8) |
@@ -30,4 +30,4 @@
 ## 后续优先顺序
 
 1. **2016 Overwatch 的声音设计**。先按大会讲义定位混音优先级，再回到演示录音，比较画面信息被遮挡前后玩家还能听出什么。[官方讲义](https://media.gdcvault.com/gdc2016/Presentations/Lawlor_Neumann_Overwatch_Play_by_Sound.pdf)
-2. **2022 Knockout City**。与 2017《守望先锋》和 2018 格斗回滚放在一起，适合比较世界快照、确定性执行和多人预测的不同约束。先从公开录像核对实体系统的演示，再与讲者的 Viper 工程文章交叉阅读。[大会场次](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [讲者原文](https://medium.com/velan-studios/introducing-viper-273d41b8c507)
+2. **2021 Alpha Point**。从 The Coalition 的实机演示回查目标硬件与场景约束，记录哪些具体结论能迁移到自己的工程。[Epic 议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021)
