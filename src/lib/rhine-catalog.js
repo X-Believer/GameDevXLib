@@ -8,7 +8,7 @@ const lanes = new Map([
   ['教程精读', columns[0]], ['文章精读', columns[0]],
   ['开发者访谈', columns[0]],
   ['面试题', columns[1]], ['GDC 精读', columns[2]], ['GDC 笔记', columns[3]],
-  ['项目索引', columns[4]], ['学习路线', columns[4]],
+  ['源码走读', columns[4]], ['项目索引', columns[4]], ['学习路线', columns[4]],
 ]);
 
 const englishKinds = {
@@ -16,7 +16,7 @@ const englishKinds = {
   '教程精读': 'TUTORIAL STUDY', '文章精读': 'DEVELOPER ESSAY',
   '开发者访谈': 'DEVELOPER INTERVIEW',
   '面试题': 'GAS INTERVIEW', 'GDC 精读': 'GDC TALK STUDY', 'GDC 笔记': 'GDC YEARBOOK',
-  '项目索引': 'PROJECT DIRECTORY', '学习路线': 'STUDY ROUTES',
+  '源码走读': 'SOURCE STUDY', '项目索引': 'PROJECT DIRECTORY', '学习路线': 'STUDY ROUTES',
 };
 
 function excerpt(text) {

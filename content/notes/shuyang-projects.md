@@ -7,7 +7,7 @@ status: "仓库索引"
 categories: ["source","engine"]
 keywords: ["GAS_Learning_Throne","Learning_FPSMultiplayer","Learning_DedicateServer","GAS_Learning_Aura","EOS_Learning_Blaster","Learning_ActionRoguelike","Learning_FrontendUI","Learning_ExtendEditor","EOS_Learning_MultiplayerPlugin"]
 sources: [{"label":"GAS_Learning_Throne","url":"https://github.com/X-Believer/GAS_Learning_Throne"},{"label":"Learning_FPSMultiplayer","url":"https://github.com/X-Believer/Learning_FPSMultiplayer"},{"label":"Learning_DedicateServer","url":"https://github.com/X-Believer/Learning_DedicateServer"},{"label":"GAS_Learning_Aura","url":"https://github.com/X-Believer/GAS_Learning_Aura"},{"label":"EOS_Learning_Blaster","url":"https://github.com/X-Believer/EOS_Learning_Blaster"},{"label":"Learning_ActionRoguelike","url":"https://github.com/X-Believer/Learning_ActionRoguelike"},{"label":"Learning_FrontendUI","url":"https://github.com/X-Believer/Learning_FrontendUI"},{"label":"Learning_ExtendEditor","url":"https://github.com/X-Believer/Learning_ExtendEditor"},{"label":"EOS_Learning_MultiplayerPlugin","url":"https://github.com/X-Believer/EOS_Learning_MultiplayerPlugin"}]
-related: ["looman-framework-lifetime","gas-8","tom-looman"]
+related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8"]
 ---
 
 ## About Shuyang

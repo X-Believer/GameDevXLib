@@ -3,7 +3,7 @@ import Layout from '../components/Layout.astro';
 import { notes } from '../lib/catalog.js';
 import { sitePath, notePath } from '../lib/paths.js';
 const collection = notes.filter(n => n.categories.includes('gdc') && n.year);
-const readings = ['全场转录精读', '作者讲稿精读'].map(status => ({
+const readings = ['全场转录精读', '作者讲稿精读', '讲义精读'].map(status => ({
   status,
   count: collection.filter(note => note.status === status).length,
   href: sitePath('library/?' + new URLSearchParams({ category: 'gdc', status }).toString()),
@@ -15,7 +15,7 @@ function entriesFor(year) {
 ---
 <Layout title="GDC 年鉴" active="GDC 年鉴">
   <section class="library gdc-years"><h1>GDC 年鉴</h1>
-    <p>按举办年份查找演讲和访谈。年度导读提供录像与讲义入口，精读按时间点或讲稿页码展开。</p>
+    <p>按举办年份查找演讲和访谈。年度导读提供录像与讲义入口，精读注明所用的转录、作者讲稿或幻灯片，可以按时间点或页码回查。</p>
     <nav class="gdc-materials" aria-label="按讲演材料查找">
       {readings.map(({status, count, href}) => <a href={href}>{status}（{count} 场）</a>)}
       <a href={sitePath('library/?category=gdc')}>按讲者或关键词检索</a>
