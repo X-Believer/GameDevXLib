@@ -1,5 +1,5 @@
 #viewport > .loading { position: fixed; }
-#loading { inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity .6s; font-family: GDXEntry,MiSans,"Microsoft YaHei",system-ui,sans-serif; font-synthesis: none; }
+#loading { inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity .6s; font-family: system-ui,"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif; font-synthesis: none; }
 #loading, #loading * { box-sizing: border-box; }
 #loading [hidden], #gdx-connect [hidden] { display: none !important; }
 #loading.loaded { opacity: 0; pointer-events: none; }

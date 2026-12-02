@@ -24,11 +24,11 @@
 #viewport > #loading > i { background: #53636b; }
 #viewport > #loading > i::after { background: #d4ac75; }
 #viewport > #loading .entry-choices { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; max-width: 100%; }
-#viewport > #loading .entry-choices button { box-sizing: border-box; min-width: 88px; min-height: 48px; padding: 8px clamp(10px, 3.5vw, 22px); margin: 0; font: 560 15px/1.35 "MiSans",system-ui,sans-serif; letter-spacing: .04em; }
+#viewport > #loading .entry-choices button { box-sizing: border-box; min-width: 88px; min-height: 48px; padding: 8px clamp(10px, 3.5vw, 22px); margin: 0; font: 560 15px/1.35 system-ui,sans-serif; font-family: inherit; letter-spacing: .04em; }
 #viewport > #loading .entry-silent { border-block: 1px solid #5b6c73; text-decoration: none; }
 #viewport > #loading .entry-start { color: #e4eae7; border-color: #967f60; }
 #viewport > #loading .entry-choices button:hover { background: #b99b6a19; }
-#viewport > #loading .entry-choices button, #viewport > #loading .entry-title :is(h1,p), #viewport > #loading svg text { font-family: GDXEntry,MiSans,system-ui,sans-serif; }
+#viewport > #loading .entry-title h1, #viewport > #loading svg text { font-family: GDXEntryBrand,system-ui,sans-serif; }
 #viewport > #loading .entry-status, #viewport > #loading .entry-silent { color: #b3c3c9; }
 #viewport > #loading :focus-visible { outline: 2px solid #e3c391; outline-offset: 5px; }
 :is(#loading,#gdx-connect) .entry-shortcuts { position: absolute; inset: auto 0 max(6vh,24px); display: flex; gap: 24px; justify-content: center; }
@@ -63,7 +63,7 @@ body:has(#stage[data-mode="archive"]:not([inert])):not(:has(.modal-backdrop, .mo
   letter-spacing: -.07em; margin: 0 0 .27em; color: #e4e9e6;
 }
 #loading .entry-title p, #gdx-connect .entry-title p {
-  margin: 0; font: 420 clamp(.95rem,1.3vw,1.25rem)/1.5 "MiSans",system-ui,sans-serif;
+  margin: 0; font: 420 clamp(.95rem,1.3vw,1.25rem)/1.5 system-ui,sans-serif; font-family: inherit;
   letter-spacing: .04em; color: #b7c6c9;
 }
 #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { order: 0; z-index: 1; width: 90px; height: 55px; margin: 0 0 1.5rem; }
