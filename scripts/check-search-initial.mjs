@@ -40,6 +40,30 @@ assert.equal(await searchArticles(hiddenPrefix, 'XPrefix', { filters: { year: '2
 const exactSymbol = indexWith(term => term === '"x"' ? letter : normal);
 assert.equal(await searchArticles(exactSymbol, 'XController'), normal);
 
+// The conference's graph has two AB edges and an earlier, unrelated A.
+const graphHit = { ...hit('graph', [763, 775]), data: async () => ({ content: 'AB、BC、CA / AB、BC、CD' }) };
+const graph = result([graphHit]);
+const graphHidden = result([], 1);
+const a = result([hit('graph', [697]), hit('another', [50])]);
+const ab = result([hit('graph', [763])]);
+function graphIndex(full, exact = result([])) {
+  return indexWith((term, options) => {
+    if (term === '"a"') return a;
+    if (term === '"ab"') return ab;
+    if (term.startsWith('"')) return exact;
+    return options?.filters ? graphHidden : full;
+  });
+}
+for (const options of [undefined, { filters: { year: '2019' } }]) {
+  assert.equal((await searchArticles(graphIndex(graph), 'abcdfghij', options)).unfilteredResultCount, 0);
+}
+assert.equal(await searchArticles(graphIndex(graph), 'AB'), graph);
+const otherPosition = result([hit('graph', [982])]);
+assert.equal(await searchArticles(graphIndex(otherPosition), 'ABControl'), otherPosition);
+assert.equal(await searchArticles(graphIndex(graph, graph), 'ABControl'), graph);
+const prefixInCompound = result([{ ...graphHit, data: async () => ({ content: 'ABController' }) }]);
+assert.equal(await searchArticles(graphIndex(prefixInCompound), 'ABContro'), prefixInCompound);
+
 let unavailable = true;
 const retry = indexWith(term => {
   if (term !== '"x"') return term.startsWith('"') ? result([]) : normal;

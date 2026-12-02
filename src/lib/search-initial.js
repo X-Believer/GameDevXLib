@@ -1,21 +1,21 @@
-// Pagefind 1.6 can match a long, unknown identifier to its first letter.
-// A quoted letter supplies one exact word position per matching document.
-const initialPositions = new WeakMap();
+// Pagefind can reduce an unknown identifier to an indexed one- or two-letter word.
+// A quoted search exposes one exact position per document for that short word.
+const shortWords = new WeakMap();
 
-async function getInitialPositions(index, letter) {
-  let cache = initialPositions.get(index);
+async function getPositions(index, word) {
+  let cache = shortWords.get(index);
   if (!cache) {
     cache = new Map();
-    initialPositions.set(index, cache);
+    shortWords.set(index, cache);
   }
-  if (!cache.has(letter)) {
-    const lookup = index.search('"' + letter + '"').then(({ results }) =>
+  if (!cache.has(word)) {
+    const lookup = index.search('"' + word + '"').then(({ results }) =>
       new Map(results.map((hit) => [hit.id, hit.words?.[0]])),
     );
-    cache.set(letter, lookup);
-    lookup.catch(() => cache.delete(letter));
+    cache.set(word, lookup);
+    lookup.catch(() => cache.delete(word));
   }
-  return cache.get(letter);
+  return cache.get(word);
 }
 
 export async function searchArticles(index, term, options) {
@@ -24,30 +24,40 @@ export async function searchArticles(index, term, options) {
     return matches;
 
   try {
-    const positions = await getInitialPositions(index, term[0].toLowerCase());
-    if (matches.unfilteredResultCount !== positions.size) return matches;
+    const lower = term.toLowerCase();
+    const short = [lower[0]];
+    // Keep short acronyms and near-prefix matches. A two-letter graph edge such as
+    // AB cannot by itself explain a long identifier such as "abcdfghij".
+    if (lower.length >= 6) short.push(lower.slice(0, 2));
+    let candidates;
+    for (const word of short) {
+      const positions = await getPositions(index, word);
+      if (matches.unfilteredResultCount !== positions.size) continue;
 
-    // Filters can hide genuine prefix hits. Check every candidate before telling the
-    // reader that clearing filters would reveal relevant articles.
-    const candidates = matches.results.length === matches.unfilteredResultCount
-      ? matches
-      : await index.search(term);
-    const onlyInitial =
-      candidates.results.length > 0 &&
-      candidates.results.every((hit) => {
+      // Filters may hide a real match elsewhere. Compare the complete result set.
+      candidates ??= matches.results.length === matches.unfilteredResultCount
+        ? matches : await index.search(term);
+      if (!candidates.results.length) return matches;
+      if (!candidates.results.every((hit) => {
         const position = positions.get(hit.id);
         return Number.isInteger(position) && hit.words?.includes(position);
-      });
-    if (!onlyInitial) return matches;
+      })) continue;
 
-    // A compound symbol and one of its parts can share a word position.
-    // Always retain a literal match for the full identifier.
-    const literal = await index.search('"' + term + '"');
-    return literal.unfilteredResultCount
-      ? matches
-      : { ...matches, results: [], unfilteredResultCount: 0 };
+      // A compound and one of its components can share a position.
+      const literal = await index.search('"' + term + '"');
+      if (literal.unfilteredResultCount) return matches;
+      // A real prefix may also share that position with AB in a compound identifier.
+      // Inspect article text only for an otherwise ambiguous two-letter result set.
+      if (word.length === 2) {
+        for (const hit of candidates.results) {
+          const article = await hit.data();
+          if (article.content.toLowerCase().includes(lower)) return matches;
+        }
+      }
+      return { ...matches, results: [], unfilteredResultCount: 0 };
+    }
+    return matches;
   } catch {
-    // Failure of the optional comparison should preserve the successful query.
     return matches;
   }
 }
