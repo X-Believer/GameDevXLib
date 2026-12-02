@@ -1,7 +1,19 @@
 import { projectBase, sitePath, notePath } from "./paths.js";
 import { highlightedExcerpt } from "./search-excerpt.js";
 
-const entries = JSON.parse(document.querySelector("#catalog").textContent);
+const directory = document.querySelector("#catalog-links");
+let entries;
+
+function localEntries() {
+  if (entries) return entries;
+  const columns = Object.entries(JSON.parse(document.querySelector("#catalog-fields").textContent));
+  entries = Array.from(directory.querySelectorAll("a"), (link, index) => {
+    const item = { id: link.pathname.split("/").filter(Boolean).at(-1), title: link.textContent };
+    for (const [field, values] of columns) item[field] = values[index];
+    return item;
+  });
+  return entries;
+}
 const get = (id) => document.getElementById(id);
 const filters = {
   category: get("category"),
@@ -53,7 +65,7 @@ function sync(push = false) {
 
 function localMatches(text, selected) {
   const terms = text.toLowerCase().split(/\s+/).filter(Boolean);
-  return entries.filter((n) => {
+  return localEntries().filter((n) => {
     if (selected.category && !n.categories.includes(selected.category))
       return false;
     if (selected.person && !n.people.includes(selected.person)) return false;
@@ -63,6 +75,7 @@ function localMatches(text, selected) {
       )
     )
       return false;
+    if (!terms.length) return true;
     const haystack = [
       n.title,
       n.subtitle,
@@ -303,6 +316,7 @@ window.addEventListener("popstate", () => {
   restore();
   render();
 });
+directory.hidden = true;
 restore();
 if (new URLSearchParams(location.search).has("focus")) query.focus();
 render();

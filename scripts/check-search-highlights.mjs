@@ -113,11 +113,11 @@ try {
   await fallback.route("**/pagefind/**", route => route.abort());
   await fallback.goto(new URL("library/?q=PlayerState", site).href);
   await fallback.waitForFunction(() => document.querySelector("#summary").textContent.includes("暂不可用"));
-  const plainSubtitle = await fallback.locator("#results .result").first().evaluate(card => {
-    const note = JSON.parse(document.querySelector("#catalog").textContent).find(item => "result-" + item.id === card.id);
-    return card.querySelector("p").textContent === note.subtitle && !card.querySelector("mark");
-  });
-  assert.ok(plainSubtitle);
+  const card = fallback.locator("#results .result").first();
+  const subtitle = await card.locator("p").textContent();
+  assert.equal(await card.locator("mark").count(), 0);
+  await card.click();
+  assert.equal(await fallback.locator(".reader .subtitle").textContent(), subtitle);
   await writeFile(join(work, "search-highlights.json"), JSON.stringify(report, null, 2));
   console.log("Verified excerpt fixtures, English and Chinese results, both widths, filters, anchors and return focus.");
 } finally {
