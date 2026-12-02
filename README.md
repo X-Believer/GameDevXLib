@@ -4,13 +4,15 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [在线档案馆](https://x-believer.github.io/GameDevXLib/) · [检索资料](https://x-believer.github.io/GameDevXLib/library/) · [GAS 面试自测](https://x-believer.github.io/GameDevXLib/interview/) · [版本节点](docs/milestones.md) · [内容标准](docs/editorial.md) · [来源与署名](NOTICES.md)
 
-[GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 按实际举办年份汇总资料。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
+[GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 收录 2005–2026 连续 22 个大会年份。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
 
-首页可以动手比较同一面薄墙的三种 UE 场景查询。实验支持键盘和触摸，关闭 JavaScript 也能读数。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
+首页的轴测实验可以切换三种 UE 场景查询，直接比较球心和墙面触点。实验支持键盘和触摸，关闭 JavaScript 也能读数。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
 
-![GameDevXLib 首屏，左侧为个人档案入口，右侧可切换取样方式查看命中点](docs/screenshots/entry-v26/desktop.jpg)
+![GameDevXLib 首屏，左侧为个人档案入口，右侧可切换取样方式查看命中点](docs/screenshots/entry-v28/desktop.jpg)
 
-[手机竖屏](docs/screenshots/entry-v26/phone.jpg) · [手机横屏](docs/screenshots/entry-v26/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
+[手机竖屏](docs/screenshots/entry-v28/phone-mid.jpg) · [手机横屏](docs/screenshots/entry-v28/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
+
+[动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
 
 [新版三维资料架](docs/screenshots/conference-v27/shelf-desktop.jpg) · [手机选栏效果](docs/screenshots/conference-v27/shelf-mobile.jpg) · [同镜头前后对照](docs/screenshots/conference-v27/shelf-comparison.jpg)
 
