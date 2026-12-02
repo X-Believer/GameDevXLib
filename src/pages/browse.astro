@@ -1,25 +1,30 @@
 ---
 import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
+import TimestepSelection from '../components/TimestepSelection.astro';
 import { categories, notes, totalIn, exampleQueries } from '../lib/catalog.js';
 import { sitePath, notePath } from '../lib/paths.js';
 
 const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mistakes'].map(id => notes.find(n => n.id === id));
 ---
 <Layout title="轻量资料目录">
-  <section class="home-section">
-    <div class="section-head"><h1>学习资料目录</h1><a href={sitePath('?mode=3d')}>进入三维终端</a></div>
-    <div class="hints">
-      <a href={sitePath('trails/')}>按研读路线学习</a>
-      <a href={sitePath('library/?kind=' + encodeURIComponent('开发者访谈'))}>开发者访谈</a>
+  <section class="directory-head" aria-labelledby="directory-title">
+    <div class="directory-name">
+      <h1 id="directory-title">学习资料目录</h1>
+      <div class="directory-links">
+        <a href={sitePath('trails/')}>研读路线</a>
+        <a href={sitePath('library/?kind=' + encodeURIComponent('开发者访谈'))}>开发者访谈</a>
+        <a href={sitePath('?mode=3d')}>进入三维终端</a>
+      </div>
+    </div>
+    <div class="directory-search">
+      <form class="searchbar" action={sitePath('library/')} role="search" aria-label="检索资料">
+        <Icon name="search" /><input type="search" name="q" aria-label="搜索学习资料" placeholder="搜索笔记、游戏、C++ 符号…" /><kbd aria-hidden="true">/</kbd><button>搜索</button>
+      </form>
+      <div class="hints"><span>试试</span>{exampleQueries.map(q => <a href={sitePath('library/?q=' + encodeURIComponent(q))}>{q}</a>)}</div>
     </div>
   </section>
-  <section aria-label="检索资料" class="home-search">
-    <form class="searchbar" action={sitePath('library/')} role="search">
-      <Icon name="search" /><input type="search" name="q" aria-label="搜索学习资料" placeholder="搜索笔记、游戏、C++ 符号…" /><kbd>/</kbd><button>搜索</button>
-    </form>
-    <div class="hints"><span>试试</span>{exampleQueries.map(q => <a href={sitePath('library/?q='+encodeURIComponent(q))}>{q}</a>)}</div>
-  </section>
+  <TimestepSelection />
   <section class="home-section">
     <div class="section-head"><h2>资料分类</h2><a href={sitePath('library/')}>全部资料（{notes.length}）</a></div>
     <div class="cards">{categories.map(c =>
@@ -36,3 +41,38 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
     </a>)}</div>
   </section>
 </Layout>
+
+<style>
+  .directory-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.2rem, 3vw, 3rem);
+    margin-block: clamp(1.5rem, 4vw, 4.25rem) clamp(1.5rem, 3.2vw, 3rem);
+  }
+  h1 {
+    margin: 0;
+    line-height: 1.12;
+    font-size: clamp(2.2rem, 4.5vw, 4.35rem);
+    letter-spacing: -.055em;
+    color: #eff1eb;
+  }
+  .directory-links, .directory-search .hints {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.15rem;
+    row-gap: .3rem;
+    font-size: .9rem;
+  }
+  .directory-links { margin-top: .65rem; }
+  .directory-links a { color: #bccbd1; text-underline-offset: .25em; }
+  .directory-links a:hover { text-decoration: underline; color: #ead09f; }
+  .directory-search .searchbar { background: #192733; border-color: #587181; }
+  .directory-search .searchbar:focus-within { border-color: var(--accent); }
+  .directory-search button { min-height: 2.75rem; }
+  @media (max-width: 760px) {
+    .directory-head { grid-template-columns: 1fr; gap: 1rem; }
+    .directory-search .hints { column-gap: .75rem; }
+  }
+</style>

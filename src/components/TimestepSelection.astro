@@ -1,0 +1,137 @@
+---
+import { byId } from '../lib/catalog.js';
+import { notePath } from '../lib/paths.js';
+
+const featured = byId.get('fiedler-fixed-timestep');
+if (!featured) throw new Error('The featured fixed-timestep article is missing');
+const calculation = featured.headings.find(heading => heading.text === '把六次显示帧算一遍');
+const article = notePath(featured.id);
+const example = calculation ? article + '#' + calculation.slug : article;
+---
+
+<section class="selection" aria-labelledby="selected-title">
+  <div class="editorial-copy">
+    <span class="edition">本期选读</span>
+    <p class="byline">{featured.sourceAuthors.join(' · ')} <span aria-hidden="true">/</span> {featured.group}</p>
+    <h2 id="selected-title"><a href={article}>{featured.title}</a></h2>
+    <p class="lede">上帧余下 4 ms，这帧又经过 29 ms。模拟连走三步后，画面应该落在哪个位置？</p>
+    <a class="calculation" href={example}>读懂这六帧的推演</a>
+  </div>
+  <figure class="timing" aria-labelledby="timing-caption" aria-describedby="timing-desc">
+    <figcaption id="timing-caption">固定步长插值 <span>10 ms / 步</span></figcaption>
+    <div class="chart" aria-hidden="true">
+      <div class="ruler">
+        <div class="cursor"><span>画面位置</span><b>33</b></div>
+        <div class="rail">
+          {Array.from({ length: 11 }, () => <i></i>)}
+        </div>
+        <div class="ends">
+          <div><b>30</b><span>上一物理状态</span></div>
+          <div><b>40</b><span>当前物理状态</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="formula" aria-hidden="true"><span>30 + (40 − 30) × 0.3</span><b>= 33</b></p>
+    <p class="sr-note" id="timing-desc">上一次与当前物理状态的位置分别为 30 和 40。余下 3 毫秒，占固定步长 10 毫秒的三成，因此插值后的画面在位置 33，距左端三成。</p>
+  </figure>
+</section>
+
+<style>
+  .selection {
+    display: grid;
+    grid-template-columns: 1.02fr 1fr;
+    margin-block: 0 clamp(2.4rem, 5vw, 4.5rem);
+    align-items: stretch;
+    background: #17232e;
+    border: 1px solid #3b505d;
+  }
+  .editorial-copy {
+    min-width: 0;
+    padding: clamp(1.35rem, 3.4vw, 3.5rem);
+    align-self: center;
+  }
+  .edition, .byline, .calculation, .timing figcaption {
+    font-size: .9rem;
+  }
+  .edition { display: flex; align-items: center; gap: .7rem; color: #e8c78d; font-weight: 650; }
+  .edition::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
+  .byline { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1.1rem 0 .4rem; color: #b3c1ca; }
+  .byline span { color: #899eac; }
+  h2 {
+    max-width: 18em;
+    margin: 0;
+    color: #f1eee6;
+    line-height: 1.22;
+    letter-spacing: -.035em;
+    font-family: Georgia, "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 2.95vw, 3.25rem);
+    text-wrap: balance;
+  }
+  h2 a:hover, .calculation:hover { color: #f9daa2; }
+  .lede { margin: .85rem 0 1.1rem; max-width: 36em; color: #c5cfd4; }
+  .calculation { display: inline-block; color: #e8c78d; font-weight: 650; text-decoration: underline; text-underline-offset: .35em; }
+  .timing {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin: 0;
+    padding: clamp(1.35rem, 3vw, 3rem);
+    min-width: 0;
+    border-inline-start: 1px solid #3b505d;
+    background-color: #131e28;
+    background-image: linear-gradient(#657e8f12 1px, transparent 1px), linear-gradient(90deg, #657e8f12 1px, transparent 1px);
+    background-size: 1.6rem 1.6rem;
+  }
+  .timing figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem; color: #d7e2e5; }
+  .timing figcaption span, .formula, .ruler b { font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .timing figcaption span { color: #adbdc9; }
+  .chart { padding: 5.2rem 0 1.4rem; }
+  .ruler { position: relative; }
+  .rail { position: relative; display: flex; justify-content: space-between; height: 1px; background: #748c9c; }
+  .rail::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 30%; background: #f1c989; }
+  .rail i { width: 1px; height: .4rem; background: #78919e; }
+  .rail i:first-child, .rail i:last-child { height: .8rem; background: #d7e2e5; }
+  .cursor {
+    position: absolute;
+    inset-inline-start: 30%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #f1c989;
+    white-space: nowrap;
+    font-size: .83rem;
+    line-height: 1.15;
+  }
+  .cursor b { font-size: 2.55rem; font-weight: 550; line-height: 1.06; }
+  .cursor::after { content: ''; width: 2px; height: .68rem; background: currentColor; }
+  .ends { display: flex; justify-content: space-between; padding-top: .9rem; line-height: 1.25; }
+  .ends > div { display: grid; gap: .23rem; }
+  .ends > div:last-child { text-align: end; }
+  .ends b { color: #e1e8e9; font-size: 1.5rem; font-weight: 550; }
+  .ends span { color: #acbcc5; font-size: .85rem; }
+  .formula {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65em;
+    margin: 0;
+    padding-top: .7rem;
+    border-top: 1px solid #3b505d;
+    font-size: clamp(.86rem, 1.3vw, 1rem);
+    color: #bdccd3;
+  }
+  .formula b { color: #f1c989; }
+  .sr-note { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .selection { grid-template-columns: 1fr; }
+    .timing { border-inline-start: 0; border-top: 1px solid #3b505d; }
+    .chart { padding-top: 4.7rem; }
+  }
+  @media (forced-colors: active) {
+    .rail { border-top: 1px solid CanvasText; }
+    .cursor::after, .rail i { border-left: 1px solid CanvasText; }
+  }
+</style>
