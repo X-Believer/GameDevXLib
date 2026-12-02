@@ -7,14 +7,14 @@ group: "基础概念"
 categories: ["engine","gas"]
 keywords: "GAS UE5.3 眩晕 标签 阻挡"
 status: "源码对读"
-sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"角色基类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterBase.cpp"},{"label":"README：Gameplay Tags","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"},{"label":"官方：使用 Gameplay Abilities","url":"https://dev.epicgames.com/documentation/unreal-engine/using-gameplay-abilities-in-unreal-engine"}]
+sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"角色基类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterBase.cpp"},{"label":"README：Gameplay Tags","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"},{"label":"官方：使用 Gameplay Abilities","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/using-gameplay-abilities-in-unreal-engine?application_version=5.3"}]
 ---
 
 ## 参考回答
 
 Tag 是分层命名的状态标识，可用于技能激活要求、阻挡、取消及效果条件；GE 可以授予状态或修改属性，GA 决定能否激活及执行过程。布尔值也能表示简单状态，但随着多个系统共同读写、持续时间和组合条件增多，Tag 更容易集中查询和声明规则。不能把 Tag 当成自动权威判定：造成伤害、授予技能等仍须遵守服务器权威。
 
-项目中 `UGDGA_FireGun` 使用 `Ability.Skill.Ability1` 和 `Ability.Skill` 标签，并按 `State.AimDownSights` 选择蒙太奇；角色死亡时取消技能并添加 `State.Dead`。回答时应区分“技能自身的标签”“激活期间拥有的标签”和“阻挡激活的标签”。
+项目中 `UGDGA_FireGun` 使用 `Ability.Skill.Ability1` 和 `Ability.Skill` 标签，并按 `State.AimDownSights` 选择蒙太奇；角色死亡时取消技能并添加 `State.Dead`。在 UE 5.3 样例中，基类 `UGDGameplayAbility` 的 `ActivationBlockedTags` 包含眩晕，阻止下一次激活。正在运行的技能由另一处逻辑打断。玩家的 `AGDPlayerState::StunTagChanged` 在眩晕计数由零变为正数时调用 `CancelAbilities`，匹配 `Ability` 并排除 `Ability.NotCanceledByStun`。[基类默认标签](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L9-L17) · [玩家眩晕回调](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L390-L401)
 
 ## 知识点详解
 
@@ -44,4 +44,4 @@ if (GetAbilitySystemComponentFromActorInfo()->HasMatchingGameplayTag(
 
 ## 源码与参考
 
-[开火技能](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp)、[角色基类](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterBase.cpp)、[README：Gameplay Tags](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt)。[官方：使用 Gameplay Abilities](https://dev.epicgames.com/documentation/unreal-engine/using-gameplay-abilities-in-unreal-engine)。
+[开火技能](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp)、[角色基类](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterBase.cpp)、[README：Gameplay Tags](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt)。[官方：使用 Gameplay Abilities](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-gameplay-abilities-in-unreal-engine?application_version=5.3)。

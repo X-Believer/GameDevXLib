@@ -7,7 +7,7 @@ group: "项目追问"
 categories: ["engine","gas","source"]
 keywords: "GAS UE5.3 Armor Health 减伤"
 status: "源码对读"
-sources: [{"label":"伤害计算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDDamageExecCalculation.cpp"},{"label":"属性集结算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp"},{"label":"README：SetByCaller","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-ge-spec-setbycaller"},{"label":"官方：Gameplay Effects","url":"https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine"}]
+sources: [{"label":"伤害计算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDDamageExecCalculation.cpp"},{"label":"属性集结算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp"},{"label":"README：SetByCaller","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-ge-spec-setbycaller"},{"label":"官方：Gameplay Effects","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?application_version=5.3"}]
 ---
 
 ## 参考回答
@@ -16,7 +16,9 @@ sources: [{"label":"伤害计算","url":"https://github.com/tranek/GASDocumentat
 
 ## 知识点详解
 
-捕获定义中的 `Source/Target` 决定从谁取属性，`true/false` 决定是否在创建 Spec 时快照。这里 Source Damage 是快照，Target Armor 不快照，所以投射物飞行时目标护甲变化会影响命中时的计算，而已捕获的来源 Damage 通常不会随之后变化。`SetByCaller` 是这次 Spec 携带的额外数值，不会自动替代捕获值；本例把两者相加。计算例子必须说明“总输入是 120”，否则若捕获 Damage 也有值，就不能把 `Data.Damage=120` 直接当总伤害。Armor=50 时系数是 `100/150`，故 120 → 80；再扣当前 70 血，最终 Health=0，溢出 10 没有继续扣成负数。
+捕获定义中的 `Source/Target` 决定从谁取属性，`bSnapshot` 决定是否固定捕获的数值。来源属性启用快照时在创建 Spec 时固定；目标属性即使启用了快照，也要到应用给该目标时才能捕获。[项目文档的四种组合](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-ge-ec)
+
+这里 Source Damage 是快照，Target Armor 不快照，所以投射物飞行时目标护甲变化会影响命中时的计算，而已捕获的来源 Damage 通常不会随之后变化。`SetByCaller` 是这次 Spec 携带的额外数值，不会自动替代捕获值；本例把两者相加。计算例子必须说明“总输入是 120”，否则若捕获 Damage 也有值，就不能把 `Data.Damage=120` 直接当总伤害。Armor=50 时系数是 `100/150`，故 120 → 80；再扣当前 70 血，最终 Health=0，溢出 10 没有继续扣成负数。
 
 项目代码节选（`GDDamageExecCalculation.cpp` 与 `GDAttributeSetBase.cpp`）：
 
@@ -43,4 +45,4 @@ SetHealth(FMath::Clamp(NewHealth, 0.0f, GetMaxHealth()));
 
 ## 源码与参考
 
-[伤害计算](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDDamageExecCalculation.cpp)、[属性集结算](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp)、[README：SetByCaller](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-ge-spec-setbycaller)。[官方：Gameplay Effects](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine)。
+[伤害计算](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDDamageExecCalculation.cpp)、[属性集结算](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp)、[README：SetByCaller](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-ge-spec-setbycaller)。[官方：Gameplay Effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?application_version=5.3)。

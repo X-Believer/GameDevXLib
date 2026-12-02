@@ -7,7 +7,7 @@ group: "场景题"
 categories: ["engine","gas"]
 keywords: "GAS UE5.3 120ms 开火 客户端预测 PredictionKey"
 status: "源码对读"
-sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"README：预测","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-p"},{"label":"官方：GAS 总览与网络职责","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system"}]
+sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"README：预测","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-p"},{"label":"官方：GAS 总览与网络职责","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system?application_version=5.3"}]
 related: ["gas-8","gdc-2017-overwatch","fiedler-snapshot-interpolation"]
 ---
 
@@ -33,7 +33,7 @@ if (GetOwningActorFromActorInfo()->GetLocalRole() == ROLE_Authority &&
 }
 ```
 
-还应区分“GA 的网络执行策略”和“投射物预测”这两层：前者不能自动把普通 Actor 的生成变成可预测生成。
+还应区分“GA 的网络执行策略”和“投射物预测”这两层：初始 PredictionKey 对应技能激活时的预测窗口。异步动画事件到来时，不能假定这个窗口仍有效。本例的普通 Actor 生成也不会因为 GA 支持本地预测而获得自动回滚。[样例文档的预测窗口说明](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-p-windows)
 
 ## 追问
 
@@ -41,4 +41,4 @@ if (GetOwningActorFromActorInfo()->GetLocalRole() == ROLE_Authority &&
 
 ## 源码与参考
 
-[开火技能](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp)、[README：预测](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-p)。[官方：GAS 总览与网络职责](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system)。
+[开火技能](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp)、[README：预测](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-p)。[官方：GAS 总览与网络职责](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system?application_version=5.3)。

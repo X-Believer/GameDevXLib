@@ -7,13 +7,13 @@ group: "项目追问"
 categories: ["engine","gas","source"]
 keywords: "GAS UE5.3 服务器权威 投射物"
 status: "源码对读"
-sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"投射物基类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDProjectile.cpp"},{"label":"自定义 AbilityTask","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp"},{"label":"官方：Ability Tasks","url":"https://dev.epicgames.com/documentation/unreal-engine/gameplay-ability-tasks-in-unreal-engine"}]
+sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"投射物基类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDProjectile.cpp"},{"label":"自定义 AbilityTask","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp"},{"label":"官方：Ability Tasks","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-tasks-in-unreal-engine?application_version=5.3"}]
 related: ["gas-5","gas-10"]
 ---
 
 ## 参考回答
 
-技能按 `InstancedPerActor` 实例化；激活时 `CommitAbility`，按瞄准 Tag 选腰射/机瞄蒙太奇；自定义 `UGDAT_PlayMontageAndWaitForEvent` 监听动画和 Gameplay Event。收到 `Event.Montage.SpawnProjectile` 后，只有服务器按枪口和相机方向计算出生变换，构造携带 `Data.Damage` 的 GE Spec，再 `SpawnActorDeferred` 创建投射物，设置 Spec 与射程后 `FinishSpawning`。取消、完成或 `Event.Montage.EndAbility` 会结束技能。`AGDProjectile` 设置 `bReplicates = true` 和投射物运动组件；至于命中时如何应用伤害，要继续检查资源中的蓝图子类/GE 配置，不能从这个 C++ 文件臆断。
+技能按 `InstancedPerActor` 实例化；激活时 `CommitAbility`，按瞄准 Tag 选腰射/机瞄蒙太奇；自定义 `UGDAT_PlayMontageAndWaitForEvent` 监听动画和 Gameplay Event。收到 `Event.Montage.SpawnProjectile` 后，只有服务器按枪口和相机方向计算出生变换，构造携带 `Data.Damage` 的 GE Spec，再 `SpawnActorDeferred` 创建投射物，设置 Spec 与射程后 `FinishSpawning`。正常淡出时 `OnBlendOut` 已绑定技能的 `OnCompleted`，可以在蒙太奇完全播完前结束技能。中断或取消走 `OnCancelled`。`Event.Montage.EndAbility` 也能提前结束，创建 Task 时传入的 `bStopWhenAbilityEnds=false` 允许动画继续播放。`AGDProjectile` 设置 `bReplicates = true` 和投射物运动组件；至于命中时如何应用伤害，要继续检查资源中的蓝图子类/GE 配置，不能从这个 C++ 文件臆断。
 
 ## 知识点详解
 
@@ -48,4 +48,4 @@ Projectile->FinishSpawning(MuzzleTransform);
 
 ## 源码与参考
 
-[开火技能](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp)、[投射物基类](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDProjectile.cpp)、[自定义 AbilityTask](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp)。[官方：Ability Tasks](https://dev.epicgames.com/documentation/unreal-engine/gameplay-ability-tasks-in-unreal-engine)。
+[开火技能](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp)、[投射物基类](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDProjectile.cpp)、[自定义 AbilityTask](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp)。[官方：Ability Tasks](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-tasks-in-unreal-engine?application_version=5.3)。
