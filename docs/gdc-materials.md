@@ -18,7 +18,7 @@
 | 2017 | Overwatch 玩法架构与网络 | 完成 Timothy Ford 主场全场转录精读，含问答；另有 Dan Reed 的技能脚本讲义，作为互证材料。[主场录像](https://www.youtube.com/watch?v=W3aieHjyNvw) · [Reed 的讲义](https://media.gdcvault.com/gdc2017/Presentations/Reed_Dan_NetworkingScriptedWeapons.pdf) |
 | 2018 | 8 Frames in 16ms | 完成 Michael Stallone 全场转录精读，含问答，用大会 PDF 核对帧预算和优化案例。[官方录像](https://www.youtube.com/watch?v=7jb0FOcImdg) · [大会讲义](https://media.gdcvault.com/gdc2018/presentations/Stallone_Michael_8FramesIn16ms.pdf) |
 | 2019 | Slay the Spire 的平衡 | 完成全场转录及 22 页大会讲义精读。《蜘蛛侠》AI 是另一场，该片 ID 也已匹配社区字幕目录，仍待单篇校读。[平衡演讲](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [蜘蛛侠 AI 转录入口](https://dklassic.github.io/GDC-transcript/?v=LxWq65CZBU8) |
-| 2020 | Teamfight Tactics Design Dive | 有 David Abecassis 的大会会话与会前介绍。现有目标用户及原型材料可作为导读，现场发言全文待核。[GDC Vault](https://gdcvault.com/play/1026808/-Teamfight-Tactics-Design) |
+| 2020 | Teamfight Tactics Design Lessons | 有 David Abecassis 的大会会话与会前介绍。现有目标用户及原型材料可作为导读，现场发言全文待核。[GDC Vault](https://gdcvault.com/play/1026808/-Teamfight-Tactics-Design) |
 | 2021 | Alpha Point UE5 Demo | The Coalition 的原场次在 Epic Developer Day 议程中。应优先核对录像具体目标硬件、演示场景及限制，现场发言全文待核。[Epic 原始议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021) |
 | 2022 | Knockout City 的并行、确定性与可回溯实体 | 已通读官方播放器的整条英文字轨，含 52:54 起的问答。文章按时标解释组件互读、写队列的可见性与可重演结果，并用两个整数分别演算三种执行策略。[GDC Vault](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [Chris McEvoy 的文章](https://medium.com/velan-studios/introducing-viper-273d41b8c507) |
 | 2023 | Fortnite 验证 UE5 新系统 | Epic 有演讲录像与 Nanite 生产文章。文章适合研究几何和植被案例；同年收录的播客另列，现场发言全文待核。[大会录像](https://www.youtube.com/watch?v=05FCjQR--Sc) · [Epic 原文](https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4) |

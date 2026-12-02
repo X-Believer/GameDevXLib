@@ -83,7 +83,7 @@ try {
       if (label !== 'before' && device === 'desktop') {
         const colors = new Set();
         for (let lane = 0; lane < 5; lane++) {
-          await page.locator('[data-action="column-next"]').click();
+          await page.locator('.spine-index button').nth(lane).click();
           const category = await page.locator('#record-category').innerText();
           await page.locator('.selected-record [data-action="open"]').click();
           await page.waitForFunction(() => window.rhine.stats().mode === 'detail' && !document.querySelector('#detail-content').inert);
