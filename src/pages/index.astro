@@ -1,4 +1,5 @@
 ---
+import EntrySweep from '../components/EntrySweep.astro';
 import { catalogPath } from '../lib/terminal-catalog-build.js';
 import { sitePath } from '../lib/paths.js';
 import { logo } from '../rhine/brand';
@@ -35,8 +36,8 @@ import '../home-identity.css';
       .gdx-access { position: fixed; left: 1rem; top: 1rem; z-index: 200; padding: .75rem 1rem; color: #e0e3dc; background: #11181b; transform: translateY(-180%); }
       .gdx-access:focus { transform: none; }
       #gdx-connect { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; font-family: system-ui, sans-serif; }
-      #gdx-connect svg { width: 150px; height: 90px; }
-      #gdx-connect p { margin: 3rem 0 1rem; font-size: 11px; letter-spacing: 2px; }
+      #gdx-connect .loading-mark svg { width: 150px; height: 90px; }
+      #gdx-connect .entry-title p { margin: 3rem 0 1rem; font-size: 11px; letter-spacing: 2px; }
       #gdx-connect hr { border: 0; height: 1px; width: 180px; background: #aaa497; }
       #gdx-connect a { color: inherit; text-underline-offset: .25em; }
     </style>
@@ -60,6 +61,7 @@ import '../home-identity.css';
       </div>
       <a href={sitePath('browse/')} hidden id="gdx-recovery">打开轻量资料目录</a>
       <nav class="entry-shortcuts" aria-label="直接阅读"><a href={sitePath('browse/')}>轻量目录</a><a href={sitePath('trails/')}>研读路线</a></nav>
+      <EntrySweep />
     </div>
     <script>
       import { mountEntry } from '../rhine/startup';

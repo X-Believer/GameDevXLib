@@ -1,0 +1,117 @@
+---
+import { sitePath } from '../lib/paths.js';
+const article = sitePath('notes/gdc-2015-foddy-physics/') + '#在-ue-532-给两个问题做一次可重复的区分';
+---
+<section class="entry-study" aria-labelledby="entry-study-title">
+  <header>
+    <div class="study-source">UE 5.3.2 <span>/</span> 场景查询</div>
+    <h2 id="entry-study-title">球穿过了墙吗？</h2>
+  </header>
+  <fieldset>
+    <legend>比较检测方式</legend>
+    <div class="study-diagram">
+      <svg viewBox="0 0 530 228" role="img" aria-label="球心从零移动到二十厘米，半径一厘米。墙体占据九至十一厘米。">
+        <defs>
+          <pattern id="sweep-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#7b9bb3" stroke-opacity=".17"/>
+          </pattern>
+          <pattern id="sweep-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0V7" stroke="#b8cfdd" stroke-opacity=".32" stroke-width="2"/>
+          </pattern>
+          <g id="sweep-ball" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle r="20"/><ellipse rx="9" ry="20" transform="rotate(25)"/>
+            <ellipse rx="20" ry="7" transform="rotate(-16)"/>
+            <circle r="2" fill="currentColor" stroke="none"/>
+          </g>
+        </defs>
+        <rect x="16" y="26" width="498" height="158" fill="url(#sweep-grid)"/>
+        <g fill="none" stroke="#bed6e2" stroke-width="1.3" stroke-linejoin="round">
+          <path d="M236 53l25-15h40l-25 15Z" fill="#4f6772"/>
+          <path d="M276 53l25-15v103l-25 15Z" fill="#233a46"/>
+          <path d="M236 53h40v103h-40Z" fill="#304957"/>
+          <path d="M236 53h40v103h-40Z" fill="url(#sweep-hatch)"/>
+        </g>
+        <path d="M56 115H456" fill="none" stroke="#a7c0ce" stroke-dasharray="4 5"/>
+        <path d="M56 176H459m-5-3 5 3-5 3M56 172v8m200-8v8m200-8v8" fill="none" stroke="#a4bdca"/>
+        <g fill="#b6ccd5" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle">
+          <text x="56" y="200">0</text><text x="256" y="200">10</text><text x="456" y="200">20 cm</text>
+        </g>
+        <g class="sample-ends" color="#9dc7d7"><use href="#sweep-ball" x="56" y="115"/><use href="#sweep-ball" x="456" y="115"/></g>
+        <g class="sample-mid" color="#edc687"><use href="#sweep-ball" x="256" y="115"/></g>
+        <g class="sample-sweep">
+          <path d="M56 95H216a20 20 0 0 1 0 40H56a20 20 0 0 1 0-40Z" fill="#bd9864" opacity=".12"/>
+          <path d="M56 95H216m-160 40H216" fill="none" stroke="#d6b277" stroke-dasharray="4 4"/>
+          <use href="#sweep-ball" x="216" y="115" color="#f5d39b"/>
+          <path d="M236 104v22m0-11-15-31h-35" fill="none" stroke="#f4cf8a" stroke-width="1.6"/>
+          <circle cx="236" cy="115" r="3" fill="#f4cf8a"/>
+          <text x="182" y="83" text-anchor="end" fill="#f4cf8a" font-size="14" font-family="system-ui,sans-serif">首次接触</text>
+        </g>
+      </svg>
+    </div>
+    <div class="study-modes">
+      <label><input type="radio" name="entry-query" value="ends" aria-describedby="query-result-ends"/><span>首尾取样</span></label>
+      <label><input type="radio" name="entry-query" value="mid" aria-describedby="query-result-mid"/><span>中点取样</span></label>
+      <label><input type="radio" name="entry-query" value="sweep" aria-describedby="query-result-sweep" checked/><span>整段扫掠</span></label>
+    </div>
+    <div class="study-readout">
+      <span id="query-result-ends">首尾均无重叠。球心从 0 到 20 cm。</span>
+      <span id="query-result-mid">中点发生重叠。球心在墙内的 10 cm 处。</span>
+      <span id="query-result-sweep">路程 40% 时首次命中。球心在 8 cm，接触点在 9 cm。</span>
+    </div>
+  </fieldset>
+  <a class="study-link" href={article}>查看 UE 实测与演讲笔记 <span aria-hidden="true">↗</span></a>
+</section>
+
+<style>
+  .entry-study {
+    color: #e8ebe9; text-align: left; box-sizing: border-box; z-index: 1;
+    font-family: system-ui, "Microsoft YaHei UI", sans-serif;
+    border-block: 1px solid #58707c; padding-block: clamp(14px, 2vh, 26px) 4px;
+  }
+  .entry-study header { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+  .study-source { color: #b2c7d1; font: 500 12px/1.35 ui-monospace, monospace; letter-spacing: .08em; }
+  .study-source span { color: #d6b67d; padding-inline: .35em; }
+  .entry-study h2 { margin: 0; color: #edf0ec; font: 650 clamp(24px, 2.6vw, 42px)/1.22 system-ui,sans-serif; letter-spacing: -.035em; }
+  fieldset { position: relative; min-width: 0; margin: 0; border: 0; padding: 0; }
+  legend, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .study-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .study-modes { display: flex; flex-wrap: wrap; border-block: 1px solid #546b77; }
+  label { display: flex; flex: 1; min-width: 0; }
+  label + label { border-left: 1px solid #465b68; }
+  label span {
+    display: grid; place-content: center; width: 100%; min-height: 44px; box-sizing: border-box;
+    color: #c7d4d8; cursor: pointer; font: 550 14px/1.3 system-ui,sans-serif;
+  }
+  input:checked + span { color: #17232b; background: #dfc394; }
+  label:hover span { box-shadow: inset 0 -2px #c7a875; }
+  input:focus-visible + span { outline: 2px solid #fff0c9; outline-offset: -4px; }
+  .study-readout { min-height: 2.7em; margin-top: 12px; color: #dfebed; font: 450 15px/1.5 system-ui,sans-serif; }
+  .sample-ends { opacity: .32; }
+  .sample-mid, .sample-sweep, .study-readout span { display: none; }
+  fieldset:has([value="ends"]:checked) .sample-ends { opacity: 1; }
+  fieldset:has([value="ends"]:checked) #query-result-ends,
+  fieldset:has([value="mid"]:checked) :is(.sample-mid,#query-result-mid),
+  fieldset:has([value="sweep"]:checked) :is(.sample-sweep,#query-result-sweep) { display: inline; }
+  .study-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: #dfc394; text-underline-offset: .3em; font: 550 14px/1.35 system-ui,sans-serif; }
+  .study-link span { font-size: 17px; }
+  @media (min-width: 881px) {
+    .entry-study { position: absolute; top: 50%; right: 7vw; width: min(40vw, 650px); transform: translateY(-50%); }
+  }
+  @media (max-width: 880px) {
+    .entry-study { order: 5; align-self: center; width: min(100%, 520px); margin: 25px 0 0; }
+    .entry-study header { flex-direction: row-reverse; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .study-source { font-size: 11px; }
+    .study-readout { font-size: 14px; min-height: auto; }
+    .study-diagram { max-width: 395px; margin-inline: auto; }
+  }
+  @media (max-width: 420px) {
+    .entry-study header { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .study-diagram text { font-size: 18px; }
+  }
+  @media (min-width: 700px) and (max-width: 880px) and (max-height: 500px) {
+    .entry-study { position: absolute; top: 18px; right: 4vw; width: 45vw; margin: 0; padding-top: 10px; }
+    .entry-study header { align-items: flex-start; flex-direction: column; gap: 2px; }
+    .study-diagram { max-width: 330px; }
+    .study-readout { font-size: 13px; margin-top: 7px; }
+  }
+</style>

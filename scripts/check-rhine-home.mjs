@@ -10,7 +10,7 @@ import { checkDeferredEntry, measureEntry } from './check-deferred-entry.mjs';
 const options = Object.fromEntries(['mode','site','reference','artifacts','screenshots','playwright','edge'].map(k => [k, { type: 'string' }]));
 const { values } = parseArgs({ options });
 const mode = values.mode || 'all';
-assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline','entry-routing','deferred-entry','entry-metrics'].includes(mode), 'Invalid --mode');
+assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline','entry-routing','deferred-entry','entry-metrics','entry-study'].includes(mode), 'Invalid --mode');
 const site = values.site || 'http://127.0.0.1:4381/GameDevXLib/';
 const reference = values.reference || 'http://127.0.0.1:4382/';
 const work = resolve(values.artifacts || '.qa/rhine-home');
@@ -63,6 +63,33 @@ async function ready(page) {
   await page.waitForFunction(() => window.rhine?.stats().startup === 'started', undefined, { timeout: 150000 });
   await page.locator('#loading').waitFor({ state: 'detached', timeout: 15000 });
   await page.evaluate(() => document.fonts.ready.then(() => true));
+}
+
+async function checkEntryStudy() {
+  for (const [width, height, javaScriptEnabled] of [[1600, 900, true], [320, 640, false]]) {
+    const ctx = await browser.newContext({ viewport: { width, height }, javaScriptEnabled, serviceWorkers: 'block' });
+    try {
+      const page = await ctx.newPage();
+      const requests = [];
+      page.on('request', request => requests.push(new URL(request.url()).pathname));
+      await page.goto(site, { waitUntil: 'networkidle' });
+      const study = page.getByRole('region', { name: '球穿过了墙吗？' });
+      for (const value of ['ends', 'mid', 'sweep']) {
+        const input = study.locator('input[value="' + value + '"]');
+        await input.locator('..').click();
+        assert.ok(await input.isChecked());
+        assert.ok(await study.locator('#query-result-' + value).isVisible());
+        assert.equal(await study.locator('.study-readout span:visible').count(), 1);
+      }
+      assert.ok(!requests.some(path => path.endsWith('.glb') || path.endsWith('.ogg') || path.includes('/catalog/')));
+      const notes = study.getByRole('link');
+      await notes.click();
+      await page.waitForURL('**/gdc-2015-foddy-physics/**');
+      const anchor = decodeURIComponent(new URL(page.url()).hash.slice(1));
+      assert.ok(anchor && await page.locator('h2[id="' + anchor + '"]').count() === 1);
+    } finally { await ctx.close(); }
+  }
+  report.checks.push('The opening physics study supports three observations, even without JavaScript, and links to the measured UE case without starting the terminal.');
 }
 
 async function captureEntry() {
@@ -426,6 +453,7 @@ try {
     finally { await ctx.close(); }
   }
   if (['reference','compare','all'].includes(mode)) report.captures.reference = await capture('reference',reference);
+  if (['entry-study','smoke','all'].includes(mode)) await checkEntryStudy();
   if (mode === 'entry') await captureEntry();
   if (mode === 'compare' || mode === 'all') {
     await captureEntry();
