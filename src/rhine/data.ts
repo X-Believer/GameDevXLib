@@ -9,10 +9,11 @@ export interface ArchiveRecord {
   clearance: string;
   abstract: string;
   source: string;
+  sourceLabel?: string;
   href: string;
   keywords: string;
   headings: { text: string; href: string }[];
-  passages: { heading: string; text: string; href: string }[];
+  passages: { heading: string; text: string; href: string; citation?: { label: string; href: string } }[];
 }
 
 interface Catalog {

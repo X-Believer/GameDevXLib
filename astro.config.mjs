@@ -29,16 +29,18 @@ function projectLinks() {
       if (block.type === 'heading') heading = plainText(block);
       if (block.type !== 'paragraph') continue;
       const inline = [...block.children];
+      let citation;
       // Drop trailing citation lists, preserving links which form part of a sentence.
       while (inline.at(-1)?.type === 'link') {
         if (!inline.some(part => part.type === 'text' && /[。！？.!?]\s*$/.test(part.value))) break;
-        inline.pop();
+        const link = inline.pop();
+        if (/^https?:\/\//.test(link.url)) citation = { label: plainText(link), href: link.url };
         if (/^[\s·、]+$/.test(inline.at(-1)?.value ?? '')) inline.pop();
       }
       const text = inline.map(plainText).join('').trim();
       if (/阅读依据|^GDC \d{4} ·/.test(text.slice(0, 85)) || /^(源码与参考|原始资料|参考资料|相关链接)$/.test(heading)) continue;
       if (text.length >= 20 && !passages.some(p => p.heading === heading)) {
-        passages.push({ id: block.data.hProperties.id, heading, text });
+        passages.push({ id: block.data.hProperties.id, heading, text, citation });
       }
     }
     file.data.astro.frontmatter.studyPassages = passages;

@@ -30,10 +30,12 @@ export function createRhineCatalog(notes) {
     const category = lanes.get(note.kind);
     if (!category) throw new Error('Assign a terminal lane to note kind: ' + note.kind);
     const href = notePath(note.id);
-    const passages = note.studyPassages.slice(0, 4).map(p => ({
+    const passages = note.studyPassages.slice(0, 4).map((p, i) => ({
       text: excerpt(p.text),
       heading: p.heading,
       href: href + '#' + encodeURIComponent(p.id),
+      // Only the featured extract needs its paragraph-specific reference in the 3D catalog.
+      ...(i === 0 && p.citation ? { citation: p.citation } : {}),
     }));
     return {
       id: note.id,
@@ -46,6 +48,7 @@ export function createRhineCatalog(notes) {
       clearance: note.status,
       abstract: note.subtitle,
       source: note.sources[0].url,
+      sourceLabel: note.sources[0].label,
       href,
       keywords: note.keywords,
       headings: note.headings.map(h => ({ text: h.text, href: href + '#' + encodeURIComponent(h.slug) })),

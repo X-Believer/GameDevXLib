@@ -49,6 +49,7 @@ try {
 
   await page.locator(".read-file").click();
   await ready("detail");
+  await page.getByText("文章摘要与章节", { exact: true }).click();
   const chapter = page.locator(".preview-chapters a").first();
   const chapterUrl = await chapter.evaluate(anchor => anchor.href);
   await chapter.focus();

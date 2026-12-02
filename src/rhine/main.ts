@@ -778,10 +778,10 @@ function renderDetail() {
       <h2 id="preview-title">${escapeHtml(r.title)}</h2>
       <dl class="preview-byline">
         ${r.lead === "未标注" ? "" : `<div><dt>相关人物</dt><dd>${escapeHtml(r.lead)}</dd></div>`}
-        <div><dt>一手来源</dt><dd><a href="${escapeHtml(r.source)}" target="_blank" rel="noopener">${escapeHtml(source)} <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>资料来源</dt><dd><a class="preview-primary-source" href="${escapeHtml(r.source)}" target="_blank" rel="noopener">${escapeHtml(r.sourceLabel || source)} <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
     </header>
-    <div class="detail-tabs" role="tablist" aria-label="档案内容"><button id="tab-overview" class="active" role="tab" aria-controls="tab-panel" aria-selected="true" data-tab="overview">摘要</button><button id="tab-notes" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="notes">研读摘记</button><button id="tab-history" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="history">访问记录</button><i class="tab-indicator" aria-hidden="true"></i></div>
+    <div class="detail-tabs" role="tablist" aria-label="档案内容"><button id="tab-overview" class="active" role="tab" aria-controls="tab-panel" aria-selected="true" data-tab="overview">选读</button><button id="tab-notes" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="notes">研读摘记</button><button id="tab-history" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="history">访问记录</button><i class="tab-indicator" aria-hidden="true"></i></div>
     <div id="tab-panel" class="tab-panel" role="tabpanel">${overview()}</div>
   </div>
   <div class="preview-actions">
@@ -805,12 +805,24 @@ function renderDetail() {
 }
 function overview() {
   const r = records[selected];
+  const passage = r.passages[0];
   const links = r.headings.slice(0, 2).map(heading =>
     `<li><a referrerpolicy="same-origin" href="${escapeHtml(heading.href)}">${escapeHtml(heading.text)} <span aria-hidden="true">↗</span></a></li>`,
   );
-  return `<p class="preview-abstract">${escapeHtml(r.abstract)}</p>${links.length
+  const outline = `<p class="preview-abstract">${escapeHtml(r.abstract)}</p>${links.length
     ? `<nav class="preview-chapters" aria-label="跳至正文章节"><strong>跳至章节</strong><ul>${links.join("")}</ul></nav>`
     : ""}`;
+  if (!passage) return outline;
+  const short = passage.text.length <= 96 ? passage.text :
+    passage.text.slice(0, 96).match(/^.*[。！？](?:[”」])?/u)?.[0] || passage.text.slice(0, 95) + "…";
+  const citation = passage.citation;
+  return `<div class="preview-extract">
+    ${citation ? `<div class="preview-reference"><span>本段出处</span><a href="${escapeHtml(citation.href)}" target="_blank" rel="noopener">${escapeHtml(citation.label)} <span aria-hidden="true">↗</span></a></div>` : ""}
+    <p>${escapeHtml(short)}</p>
+    <a class="preview-passage" referrerpolicy="same-origin" href="${escapeHtml(passage.href)}" aria-label="在正文中读这一段，${escapeHtml(passage.heading || r.title)}">
+      <strong>${escapeHtml(passage.heading || "从首段读起")}</strong><span aria-hidden="true">↗</span>
+    </a>
+  </div><details class="preview-outline"><summary>文章摘要与章节</summary>${outline}</details>`;
 }
 function setTab(tab: string, sound = true) {
   if (sound && tab === activeTab) return;

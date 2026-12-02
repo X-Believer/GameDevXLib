@@ -37,7 +37,12 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #718893 var(--preview-paper);
-  padding: 28px var(--preview-gutter) 18px;
+  padding: 0 var(--preview-gutter) 18px;
+}
+.preview-header {
+  margin-inline: calc(-1 * var(--preview-gutter));
+  padding: 22px var(--preview-gutter) 7px;
+  background: #10202c;
 }
 .preview-section, .preview-byline > div, .preview-actions {
   display: flex;
@@ -57,21 +62,21 @@
 }
 #stage #detail-content h2 {
   max-width: 100%;
-  margin: 22px 0 16px;
-  font: 600 44px/1.35 "Songti SC", "Noto Serif CJK SC", SimSun, STSong, Georgia, serif;
+  margin: 13px 0 9px;
+  font: 600 40px/1.3 "Songti SC", "Noto Serif CJK SC", SimSun, STSong, Georgia, serif;
   letter-spacing: 0;
   color: var(--preview-heading);
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
-.preview-byline { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 12px; }
+.preview-byline { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; align-items: baseline; }
 .preview-byline > div { gap: 7px; min-width: 0; }
 .preview-byline dt, .preview-status { color: var(--preview-muted); font-size: 14px; }
 .preview-byline dd { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
-.preview-byline a { display: inline-block; color: var(--preview-text); text-decoration: underline; text-underline-offset: .25em; }
+.preview-byline a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--preview-text); text-decoration: underline; text-underline-offset: .25em; }
 #stage #detail-content .detail-tabs {
   position: sticky;
-  top: -28px;
+  top: 0;
   z-index: 1;
   gap: 25px;
   background: var(--preview-paper);
@@ -79,7 +84,7 @@
 }
 #detail-content .detail-tabs button {
   padding: 0 3px;
-  min-height: 54px;
+  min-height: 50px;
   font: 500 16px/1.4 MiSans, system-ui, sans-serif;
   color: var(--preview-muted);
 }
@@ -92,6 +97,32 @@
   text-align: left;
   font: 400 19px/1.8 MiSans, system-ui, sans-serif;
 }
+.preview-extract {
+  padding: 5px 22px 0;
+  border-top: 4px solid var(--section-ink);
+  background: #d6dbcf;
+}
+#stage #detail-content .preview-passage {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 5px 0; color: #153e51; text-decoration: none; border-top: 1px solid #a2aea9;
+  font: 550 17px/1.45 MiSans,system-ui,sans-serif;
+}
+.preview-passage > span { flex: none; color: #34586a; font: 20px/1 system-ui, sans-serif; }
+#stage #detail-content .preview-passage strong { color: inherit; }
+#stage #detail-content .preview-extract p {
+  padding-block: 12px 15px; color: #1e333d;
+  font: 550 22px/1.55 "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+}
+.preview-reference { display: flex; align-items: baseline; gap: 8px 14px; border-bottom: 1px solid #a2aea9; }
+.preview-reference > span { flex: none; color: #485a5d; font-size: 14px; }
+#stage #detail-content .preview-reference a {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 46px;
+  color: #164b62; font: 600 16px/1.4 MiSans,system-ui,sans-serif; overflow-wrap: anywhere;
+}
+#stage #detail-content .preview-extract a:focus-visible { outline-color: #12445c; outline-offset: -2px; }
+.preview-outline { margin-top: 7px; }
+.preview-outline summary { display: list-item; align-content: center; min-height: 50px; color: var(--preview-muted); cursor: pointer; font-size: 16px; }
+#stage #detail-content .preview-passage:hover strong, #stage #detail-content .preview-reference a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .preview-chapters { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: baseline; margin-top: 22px; }
 #stage #detail-content .preview-chapters strong { color: var(--preview-muted); font-size: 14px; font-weight: 500; }
 .preview-chapters ul { list-style: none; padding: 0; margin: 0; min-width: 0; }
@@ -133,23 +164,30 @@
 #stage #detail-content :focus-visible { outline: 2px solid var(--preview-gold); outline-offset: 2px; }
 #stage #detail-content .preview-full:focus-visible { outline-offset: 3px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content { --preview-gutter: 16px; }
-#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-scroll { padding-block: 14px; }
-#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .detail-tabs { top: -14px; gap: 15px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-scroll { padding-block: 0 14px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-header { padding-block: 12px 4px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .detail-tabs { top: 0; gap: 15px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content h2 { font-size: 26px; margin: 12px 0 9px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-section { font-size: 13px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-byline { gap: 1px 15px; margin-bottom: 2px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-byline :is(dt, dd),
 #stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-status { font-size: 12px; line-height: 1.6; }
-#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-byline a { min-height: 24px; line-height: 24px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-byline a { min-height: 44px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .detail-tabs button { min-height: 44px; font-size: 14px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .tab-panel p { font-size: 15px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-chapters { display: block; margin-top: 14px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .preview-chapters a { min-height: 44px; align-items: center; font-size: 14px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-actions { gap: 8px; padding-block: 8px; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) :is(.preview-full, .preview-save) { min-height: 44px; padding-inline: 12px; font-size: 14px; }
-#stage[data-layout="portrait"] #detail-content { left: var(--edge); right: var(--edge); top: 49%; bottom: 42px; }
-#stage[data-layout="portrait"] .object-caption { bottom: 51%; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-extract { padding: 2px 12px 0; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .preview-passage { min-height: 44px; font-size: 14px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .preview-extract p { padding-block: 8px 10px; font-size: 16px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) .preview-reference > span { font-size: 12px; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content .preview-reference a { min-height: 44px; font-size: 13px; }
+#stage[data-layout="portrait"] #detail-content { left: var(--edge); right: var(--edge); top: 36%; bottom: 42px; }
+#stage[data-layout="portrait"] .object-caption { bottom: 64%; }
+#stage[data-layout="portrait"] .preview-byline dt { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 @media (max-width: 359px) {
-  #stage[data-layout="portrait"] #detail-content { --preview-gutter: 12px; left: 12px; right: 12px; top: 46%; }
-  #stage[data-layout="portrait"] .object-caption { bottom: 54%; }
+  #stage[data-layout="portrait"] #detail-content { --preview-gutter: 12px; left: 12px; right: 12px; top: 29.5%; }
+  #stage[data-layout="portrait"] .object-caption { bottom: 70.5%; }
 }

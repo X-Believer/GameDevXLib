@@ -15,7 +15,7 @@ const label = values.label || 'after';
 const report = {};
 try {
   const devices = { desktop: { width:1600, height:900 }, mobile: { width:390, height:844 } };
-  if (label !== 'before') devices.narrow = { width:320, height:640 };
+  devices.narrow = { width:320, height:640 };
   for (const [device, viewport] of Object.entries(devices)) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor:1, colorScheme:'dark', isMobile:device !== 'desktop', hasTouch:device !== 'desktop', serviceWorkers:'block' });
     try {
@@ -34,7 +34,7 @@ try {
       const p = page.locator('#detail-content');
       if (label !== 'before') assert.equal(await p.locator('h2').innerText(), record.title);
       assert.ok((await p.innerText()).includes(record.title));
-      const source = p.locator('a[target="_blank"]');
+      const source = p.locator('.preview-byline a[target="_blank"]');
       const full = p.getByRole('link', { name:'阅读全文 ' + record.title });
       assert.equal(await source.getAttribute('href'), record.source);
       assert.equal(await full.getAttribute('href'), record.href);
@@ -44,6 +44,51 @@ try {
       assert.ok(clip.content <= clip.width + 1);
       let action;
       if (label !== 'before') {
+        assert((await source.innerText()).includes(record.sourceLabel));
+        const feature = record.passages[0];
+        assert.equal(await p.locator('.preview-passage').getAttribute('href'),feature.href);
+        assert.equal(await p.locator('.preview-passage strong').innerText(),feature.heading);
+        const contrast = await p.locator('.preview-extract').evaluate(card => {
+          const lum = color => {
+            const channels = color.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255)
+              .map(n=>n<=.04045 ? n/12.92 : ((n+.055)/1.055)**2.4);
+            return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+          };
+          const paper = lum(getComputedStyle(card).backgroundColor);
+          return [...card.querySelectorAll('strong,p,.preview-reference > span,.preview-reference a')].map(node=>{
+            const ink=lum(getComputedStyle(node).color);
+            return (Math.max(ink,paper)+.05)/(Math.min(ink,paper)+.05);
+          });
+        });
+        assert(contrast.every(ratio=>ratio>=4.5),'Excerpt text contrast '+contrast);
+        assert.equal(await p.locator('.preview-reference a').getAttribute('href'),feature.citation.href);
+        assert((await p.locator('.preview-reference a').innerText()).includes(feature.citation.label));
+        const referenceBox = await p.locator('.preview-reference a').boundingBox();
+        const excerptBox = await p.locator('.preview-extract p').boundingBox();
+        const footerBox = await p.locator('.preview-actions').boundingBox();
+        assert(referenceBox.y + referenceBox.height <= footerBox.y && excerptBox.y + 24 <= footerBox.y, 'Source and first line visible without a scroll');
+        // The source citation should lead to the video moment actually cited in this paragraph.
+        assert((new URL(feature.citation.href)).searchParams.get('t') === '380s');
+        const passageTab = page.waitForEvent('popup');
+        // Test the browser navigation without requiring the video host or loading its media.
+        await ctx.route(feature.citation.href, route=>route.fulfill({contentType:'text/html',body:'<title>Source</title>'}));
+        await p.locator('.preview-reference a').click();
+        const opened = await passageTab;
+        await opened.waitForLoadState();
+        assert.equal(opened.url(), feature.citation.href);
+        await opened.close();
+        await p.locator('.preview-passage').click();
+        const paragraph = page.locator('.prose p:target');
+        await paragraph.waitFor({state:'visible'});
+        assert.equal(new URL(page.url()).hash,new URL(feature.href,site).hash);
+        assert(await paragraph.locator('a').evaluateAll((items, href)=>items.some(a=>a.href === href),feature.citation.href));
+        await page.goBack();
+        await page.waitForFunction(() => window.rhine?.stats().startup === 'started');
+        if (await page.evaluate(() => window.rhine.stats().mode === 'archive')) {
+          await page.locator('.selected-record [data-action="open"]').click();
+        }
+        await page.waitForFunction(() => window.rhine.stats().selected === 'gdc-2008-portal' && !document.querySelector('#detail-content').inert);
+        await p.locator('.preview-outline summary').click();
         const chapters = await p.locator('.preview-chapters a').evaluateAll(links => links.map(link => link.getAttribute('href')));
         assert.deepEqual(chapters, record.headings.slice(0, 2).map(h => h.href));
         const scroll = p.locator('.preview-scroll');
@@ -54,7 +99,7 @@ try {
         assert.deepEqual(await full.boundingBox(), action);
         await scroll.evaluate(e => { e.scrollTop = 0; });
       }
-      await p.getByRole('tab', { name:/概述|摘要/ }).focus();
+      await p.getByRole('tab', { name:/概述|摘要|选读/ }).focus();
       await page.keyboard.press('ArrowRight');
       const notes = p.locator('[data-tab="notes"]');
       assert.equal(await notes.getAttribute('aria-selected'), 'true');
@@ -66,6 +111,7 @@ try {
       assert.ok(await p.locator('.log-row').count() > 0);
       await p.locator('[data-action="bookmark"]').click();
       assert.equal(await p.locator('[data-action="bookmark"]').getAttribute('aria-pressed'), 'true');
+      assert((await page.evaluate(()=>window.rhine.stats().saved)).includes(record.id));
       await page.locator('[data-action="model-viewer"]').click();
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
