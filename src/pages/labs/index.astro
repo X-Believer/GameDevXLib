@@ -22,6 +22,10 @@ const projects = [
     name: '覆盖层少投一道阴影', id: 'gdc-2021-alpha-point', section: 'Windows 实测：关掉覆盖层投影，柱影还在吗？',
     zip: 'ue53-vsm-cast-shadow-repro.zip', question: '切换 CastShadow，对照同机位截图与 32 次 D3D12 GPU 捕获。',
   },
+  {
+    name: "同一份 PSO 录制能重建多少项？", id: "looman-pso-first-draw", section: "一次录制为什么会得到三个不同的数量？",
+    zip: "ue53-pso-cache-repro.zip", question: "用 Python 驱动 UE 命令行切换稳定键，比较同一份录制为何写出 321 项或 13 项。",
+  },
 ].map(project => {
   const heading = byId.get(project.id)?.headings.find(h => h.text === project.section);
   if (!heading) throw new Error('Missing lab section: ' + project.id + ' / ' + project.section);
@@ -53,7 +57,7 @@ const projects = [
     <section class="engine-labs" aria-labelledby="engine-title">
       <div class="engine-head">
         <h2 id="engine-title">在 UE 5.3.2 复现</h2>
-        <p>用 Windows C++ 编辑器运行工程，或先读实测记录。</p>
+        <p>可先读实测记录。前四项使用 Windows C++ 编辑器，PSO 对照使用 Python 与 UE 命令行。</p>
       </div>
       <ul>{projects.map(p => <li>
         <div class="project-copy"><h3>{p.name}</h3><p>{p.question}</p></div>

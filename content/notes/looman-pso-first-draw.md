@@ -69,6 +69,8 @@ $binary = Join-Path $PWD 'ActionRoguelike_PCD3D_SM6.stable.upipelinecache'
 & $editor $project -run=ShaderPipelineCacheTools build $spc "$inputs/*.shk" $binary -nullrhi -unattended
 ```
 
+下载包附带输入校验脚本和八组预期读数。Python 可以单独核对作者文件的 SHA-256。安装 Windows 版 UE 5.3.2 后，可以在空工程里重跑转换并逐项比较结果。[下载 PSO 缓存复现实验（ZIP）](/labs/ue53-pso-cache-repro.zip)
+
 ## 从一次工具成功，到一次玩家可感知的验证
 
 在自己的展厅项目里，在 Engine 配置的 `[DevOptions.Shaders]` 段设置 `NeedsShaderStableKeys=true`，在项目打包设置中启用 `bShareMaterialShaderCode` 和 `bSharedMaterialNativeLibraries`。启用 `r.ShaderPipelineCache.Enabled=1` 后 Cook 当前 SM6 构建，从该次 Cook 的 `Metadata/PipelineCaches` 取键表，再用同一包录自己的路线。若采用作者的自动预取加人工补录方案，`r.ShaderPipelineCache.ExcludePrecachePSO=1` 可以在开启预取和验证时，排除已被运行时预取的图形 PSO。将转换所得 `.spc` 放入项目的 `Build/Windows/PipelineCaches/` 后重新打包。先比对 Cook 日志里最终**写出**的条目和游戏启动时实际**打开**的缓存条目，再用同一条转身路线检查是否仍遇到新 PSO。某个示例里贴花曾经遗漏，是 Looman 对早期版本的观察。他也记下了后续版本对贴花组件覆盖的改进。[作者的组合配置与版本说明](https://tomlooman.com/unreal-engine-psocaching/) · [Epic · 包内缓存验证](https://dev.epicgames.com/documentation/en-us/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.3)

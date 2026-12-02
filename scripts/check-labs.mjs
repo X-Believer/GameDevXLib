@@ -151,7 +151,7 @@ try {
     const inputs = await clean.locator('.engine-labs li').evaluateAll(nodes=>nodes.map(n=>({
       name:n.querySelector('h3').textContent, read:n.querySelector('a').href, file:n.querySelector('a[download]').getAttribute('href'),
     })));
-    assert.equal(inputs.length,4);
+    assert.equal(inputs.length,5);
     for (const row of inputs) {
       await clean.goto(row.read);
       const target = clean.locator(':target');
@@ -182,7 +182,7 @@ try {
   observed.bench['js-desktop'] = await recordPage(measurement,lab);
   await measurement.context().close();
   await writeFile(path.join(destination,'results.json'),JSON.stringify(observed,null,2));
-  console.log('Checked home requests and geometry, three browser labs, four section anchors and four matching ZIPs, no-JS, saved lite and 320/390/1440px.');
+  console.log('Checked home requests and geometry, three browser labs, five section anchors and five matching ZIPs, no-JS, saved lite and 320/390/1440px.');
 } finally {
   await browser.close();
   await Promise.all(servers.map(server=>new Promise(resolve=>server.close(resolve))));

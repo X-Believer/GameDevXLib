@@ -12,7 +12,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [手机竖屏](docs/screenshots/entry-v28/phone-mid.jpg) · [手机横屏](docs/screenshots/entry-v28/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
 
-[实验台：三个网页练习、四个 UE 复现工程](https://x-believer.github.io/GameDevXLib/labs/) · [动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
+[实验台：三个网页练习、五份 UE 复现实验](https://x-believer.github.io/GameDevXLib/labs/) · [动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
 
 [新版三维资料架](docs/screenshots/conference-v27/shelf-desktop.jpg) · [手机选栏效果](docs/screenshots/conference-v27/shelf-mobile.jpg) · [同镜头前后对照](docs/screenshots/conference-v27/shelf-comparison.jpg)
 
