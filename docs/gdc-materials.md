@@ -1,6 +1,6 @@
 # GDC 各年选题与原始材料
 
-年鉴连续收录 2005–2026 年共 22 个大会年份。四场精读以作者讲稿为依据，十七场通读全场英语转录，其中十二场使用与官方录像匹配的机器转录，四场使用 GDC 官方播放器的英语字幕，一场使用现场记者整理的英语同传全文。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴连续收录 2005–2026 年共 22 个大会年份。四场精读以作者讲稿为依据，十八场通读全场英语转录，其中十二场使用与官方录像匹配的机器转录，五场使用 GDC 官方播放器的英语字幕，一场使用现场记者整理的英语同传全文。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -29,8 +29,8 @@
 | 2023 | TUNIC 的秘密与软门槛 | 通读大会播放器 1,236 条去重英语字幕，含约 44:06 至结束的问答，核对开局道具、回程捷径与辅助输入。99% 和 15% 是讲者举出的设计目标。[大会录像](https://www.gdcvault.com/play/1029384/-TUNIC-This-Was-Here) · [手册作者原文](https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/) |
 | 2023 | 小高和刚谈《雾雨谜宫》的证据设计 | 两家媒体分别刊出同届采访的十四问和十问。通读两篇公开全文，核对发行商对质操作说明，以货梯证词练习拆开收集、判断和操作三个环节。访谈单独计数。[Gematsu 现场采访](https://www.gematsu.com/2023/03/master-detective-archives-rain-code-interview-with-kazutaka-kodaka-at-gdc-2023) · [Shacknews 现场采访](https://www.shacknews.com/article/134770/mystery-detective-archives-rain-code-preview-gdc-2023) |
 | 2024 | Stefan Randelshofer 谈《博德之门 3》的混音迁移 | 通读 GDC 官方英语字幕，含 Alistair Hirst 的主持与最后的观众问答，字幕覆盖至 58:54。核对第 195 集为同一席对谈。文末用 12 个试听位置设计跨时区回归练习。访谈单独计数。[大会录像](https://gdcvault.com/play/1034916/-Baldur-s-Gate-3) · [Dolby 节目版](https://www.dolby.com/creator-lab/podcast/baldurs-gate-3/) |
-| 2024 | The Secrets of Baldur’s Gate 3 | Swen Vincke 的项目全局复盘有大会页面，现场发言全文待核。[Swen 主场](https://gdcvault.com/play/1034610/The-Secrets-of-Baldur-s) |
-| 2024 | Jason Latino 谈《博德之门 3》的过场管线 | 完成官方录像对应的英语机器转录精读，含现场问答，末条字幕止于 53:47。笔记定位到演出替身、道具连续性、机位与灯光绑定等片段。Swen Vincke 的项目全局复盘保留原有材料状态。[GDC 官方录像](https://www.youtube.com/watch?v=MdmY9Mt-vz8) · [GDC Vault](https://gdcvault.com/play/1034616/Larian-Cinematics-A-Top-Down) · [机器转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8) |
+| 2024 | The Secrets of Baldur’s Gate 3 | 通读 Swen Vincke 的正式播放器全场英语字幕，包含现场问答，最后致谢在 1:02:16。笔记将荒野形态、抢先体验与删减场景定位到 20 个字幕切片，并用关卡白盒区分状态保留与可见反馈。[Swen 主场](https://gdcvault.com/play/1034610/The-Secrets-of-Baldur-s) |
+| 2024 | Jason Latino 谈《博德之门 3》的过场管线 | 完成官方录像对应的英语机器转录精读，含现场问答，末条字幕止于 53:47。笔记定位到演出替身、道具连续性、机位与灯光绑定等片段。与 Swen Vincke 的全局复盘相互参照。[GDC 官方录像](https://www.youtube.com/watch?v=MdmY9Mt-vz8) · [GDC Vault](https://gdcvault.com/play/1034616/Larian-Cinematics-A-Top-Down) · [机器转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8) |
 | 2025 | Mission Kontrol | 大会发布的 59 页 PDF 从开场到收尾都有讲者备注，包含 UE 的运行时通信、编辑器以外的工具宿主和 JSON 测试脚本。已完成第 1–59 页作者讲稿精读。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/Palmer-Campbell_Etienne_MissionKontrolRevolutionizing.pdf) |
 | 2025 | Penny’s Big Breakaway 的即兴平台关卡 | 完成 Esteban Fajardo 的 86 页作者讲稿精读，核对第 57 页交叠路线图与第 71 页坡面分流图。把试玩观察、已上线举措和演讲者希望补做的残影竞速分别注明。现场问答不在讲稿范围内。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/EstebanFajardo_JazzPlatformingInPennysBigBreakaway.pdf) · [GDC Vault](https://gdcvault.com/play/1035507/Jazz-Platforming-in-Penny-s) |
 | 2026 | PEAK 的合作设计 | 通读官方播放器的 886 条去重英语字幕，最后致谢在 30:05。以 14 个时间点核对共用体力栏、替队友背包、单册指南、幽灵视野、每日山体和工作室在发售后的改变。Side Quest 共同开发访谈另列。[GDC Vault](https://gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop) |
