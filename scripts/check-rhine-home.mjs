@@ -4,11 +4,12 @@ import { existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
+import { checkEntryAudio } from './check-entry-audio.mjs';
 
 const options = Object.fromEntries(['mode','site','reference','artifacts','screenshots','playwright','edge'].map(k => [k, { type: 'string' }]));
 const { values } = parseArgs({ options });
 const mode = values.mode || 'all';
-assert.ok(['all','entry','reference','compare','smoke','trails'].includes(mode), 'Invalid --mode');
+assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline'].includes(mode), 'Invalid --mode');
 const site = values.site || 'http://127.0.0.1:4381/GameDevXLib/';
 const reference = values.reference || 'http://127.0.0.1:4382/';
 const work = resolve(values.artifacts || '.qa/rhine-home');
@@ -345,6 +346,9 @@ async function smoke() {
 }
 
 try {
+  if (['audio-baseline','audio','all','smoke'].includes(mode)) {
+    report.audio = await checkEntryAudio(browser, site, mode === 'audio-baseline', mode === 'audio' ? { work, gallery } : undefined);
+  }
   if (mode === 'trails') {
     const ctx = await context();
     try { await checkTrails(await ctx.newPage()); }

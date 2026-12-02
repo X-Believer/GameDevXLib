@@ -2,6 +2,7 @@ import { sitePath } from "./asset-url";
 
 type EntryOptions = {
   root: HTMLElement;
+  preferSilent: boolean;
   unlock: () => Promise<boolean>;
   cancel: () => void;
   start: (silent: boolean) => void;
@@ -16,35 +17,28 @@ export class StartupGate {
   private status: HTMLElement;
   constructor(private options: EntryOptions) {
     const { root } = options;
-    root.setAttribute("role", "dialog");
-    root.setAttribute("aria-modal", "true");
+    root.setAttribute("role", "region");
     root.setAttribute("aria-label", "进入 GameDevXLib 档案终端");
     root.insertAdjacentHTML("afterbegin", '<div class="entry-title"><h1>GameDevXLib</h1><p>Unreal Engine 与游戏设计档案馆</p></div>');
-    root.insertAdjacentHTML("beforeend", '<div class="entry-controls"><button class="entry-start" disabled>正在准备终端…</button><button class="entry-silent" hidden>关闭声音并进入</button><p class="entry-status" role="status">资源就绪后即可进入</p></div>');
+    root.insertAdjacentHTML("beforeend", '<div class="entry-controls"><div class="entry-choices"><button type="button" class="entry-start" disabled>有声进入</button><button type="button" class="entry-silent" disabled>静音进入</button></div><p class="entry-status" role="status">正在准备终端…</p></div>');
     root.insertAdjacentHTML("beforeend", `<nav class="entry-shortcuts" aria-label="直接阅读"><a href="${sitePath("browse/")}">轻量目录</a><a href="${sitePath("trails/")}">研读路线</a></nav>`);
     this.button = root.querySelector<HTMLButtonElement>(".entry-start")!;
     this.silent = root.querySelector<HTMLButtonElement>(".entry-silent")!;
     this.status = root.querySelector<HTMLElement>(".entry-status")!;
     root.addEventListener("click", event => {
       event.stopPropagation();
-      if ((event.target as Element).closest("a[href]")) return;
-      if ((event.target as Element).closest(".entry-silent")) {
+      const choice = (event.target as Element).closest("button");
+      if (!choice || choice.disabled || this.state === "started") return;
+      if (choice === this.silent) {
         this.request++;
         options.cancel();
         this.finish(true);
-      } else if (this.state === "waiting" || this.state === "error") void this.enter();
+      } else if (choice === this.button && (this.state === "waiting" || this.state === "error")) void this.enter();
     });
     root.addEventListener("keydown", event => {
       event.stopPropagation();
-      if (event.key === "Tab") {
-        const buttons = [...root.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]")].filter(control => !control.hidden);
-        if (!buttons.length) { event.preventDefault(); return; }
-        const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
-        event.preventDefault();
-        buttons[(index + (event.shiftKey ? buttons.length - 1 : 1)) % buttons.length].focus();
-      }
-      // Let native buttons activate on Enter/Space, and never leak this event
-      // to the terminal's Enter-to-skip handler.
+      // Keep the terminal's Enter-to-skip handler out of the gate. Buttons,
+      // reading links, and the browser retain their native Tab/Enter behavior.
     });
   }
   get phase() { return this.state; }
@@ -52,10 +46,12 @@ export class StartupGate {
     this.state = "waiting";
     this.options.root.dataset.entry = "waiting";
     this.button.disabled = false;
-    this.button.textContent = "点击进入 →";
+    this.silent.disabled = false;
     this.options.root.querySelector(":scope > span")!.textContent = "SHUYANG XING   /   GAME DEVELOPMENT";
     this.status.textContent = "进入后按 Enter 可跳过片头";
-    this.button.focus({ preventScroll: true });
+    if (document.activeElement === document.body) {
+      (this.options.preferSilent ? this.silent : this.button).focus({ preventScroll: true });
+    }
   }
   private async enter() {
     const request = ++this.request;
@@ -65,7 +61,6 @@ export class StartupGate {
     this.button.setAttribute("aria-disabled", "true");
     this.button.textContent = "正在准备声音…";
     this.status.textContent = "准备完成后开始播放";
-    this.silent.hidden = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const unlocked = await Promise.race([
@@ -80,7 +75,7 @@ export class StartupGate {
         this.options.root.dataset.entry = "error";
         this.button.removeAttribute("aria-disabled");
         this.button.textContent = "重试声音并进入 →";
-        this.status.textContent = "声音暂未就绪，请重试或无声进入";
+        this.status.textContent = "声音暂未就绪，请重试或静音进入";
       }
     } catch {
       if (request !== this.request) return;
@@ -89,7 +84,7 @@ export class StartupGate {
       this.options.root.dataset.entry = "error";
       this.button.removeAttribute("aria-disabled");
       this.button.textContent = "重试声音并进入 →";
-      this.status.textContent = "声音暂未就绪，请重试或无声进入";
+      this.status.textContent = "声音暂未就绪，请重试或静音进入";
     } finally { clearTimeout(timer); }
   }
   private finish(silent: boolean) {

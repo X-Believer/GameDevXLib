@@ -23,8 +23,11 @@
 #gdx-connect p, #viewport > #loading > span { color: #b3c3c9; }
 #viewport > #loading > i { background: #53636b; }
 #viewport > #loading > i::after { background: #d4ac75; }
+#viewport > #loading .entry-choices { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; max-width: 100%; }
+#viewport > #loading .entry-choices button { box-sizing: border-box; min-width: 88px; min-height: 48px; padding: 8px clamp(10px, 3.5vw, 22px); margin: 0; font: 560 15px/1.35 "MiSans",system-ui,sans-serif; letter-spacing: .04em; }
+#viewport > #loading .entry-silent { border-block: 1px solid #5b6c73; text-decoration: none; }
 #viewport > #loading .entry-start { color: #e4eae7; border-color: #967f60; }
-#viewport > #loading .entry-start:hover { background: #b99b6a19; }
+#viewport > #loading .entry-choices button:hover { background: #b99b6a19; }
 #viewport > #loading .entry-status, #viewport > #loading .entry-silent { color: #b3c3c9; }
 #viewport > #loading :focus-visible { outline: 2px solid #e3c391; outline-offset: 5px; }
 :is(#loading,#gdx-connect) .entry-shortcuts { position: absolute; inset: auto 0 max(6vh,24px); display: flex; gap: 24px; justify-content: center; }

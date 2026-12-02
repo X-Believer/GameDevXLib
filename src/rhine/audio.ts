@@ -293,9 +293,7 @@ export class TerminalAudio {
   private duck?: GainNode;
   private stemGains: GainNode[] = [];
   private buffers?: AudioBuffer[];
-  private loading?: Promise<void>;
-  private fetching?: Promise<ArrayBuffer[]>;
-  private musicData?: ArrayBuffer[];
+  private loading?: { controller: AbortController; promise: Promise<void> };
   private tracks: AudioBufferSourceNode[] = [];
   private voices: ReturnType<typeof synthesizeSound>[] = [];
   private lastSound = new Map<Sound, number>();
@@ -336,27 +334,13 @@ export class TerminalAudio {
     this.entryPending = false;
   }
   cancelEntry() {
+    this.loading?.controller.abort();
     this.hide();
   }
   async unlock() {
     this.unlocked = true;
     await this.activate();
     return this.context?.state === "running" && (!this.prefs.music || Boolean(this.buffers));
-  }
-  // Fetch compressed tracks while the entry screen is visible; create/resume
-  // the audio device only from a real click or keyboard activation.
-  prepareMusic() {
-    if (this.musicData) return Promise.resolve(this.musicData);
-    this.fetching ??= Promise.all(STEMS.map(async name => {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
-      try {
-        const response = await fetch(assetUrl(`audio/${name}.ogg`), { signal: controller.signal });
-        if (!response.ok) throw new Error(`Music ${name}: ${response.status}`);
-        return await response.arrayBuffer();
-      } finally { clearTimeout(timeout); }
-    })).then(data => this.musicData = data).finally(() => { this.fetching = undefined; });
-    return this.fetching;
   }
   restartBoot() {
     this.stopEffects();
@@ -453,21 +437,32 @@ export class TerminalAudio {
         if (id === this.requestId) this.startMusic();
       }
     } catch (e) {
-      this.error = e instanceof Error ? e.message : "Audio unavailable";
+      if (id === this.requestId) this.error = e instanceof Error ? e.message : "Audio unavailable";
     }
   }
   private loadMusic(c: AudioContext) {
     if (this.buffers) return Promise.resolve();
-    this.loading ??= this.prepareMusic()
-      .then(data => Promise.all(data.map(bytes => c.decodeAudioData(bytes.slice(0)))))
-      .then((buffers) => {
+    if (this.loading && !this.loading.controller.signal.aborted) return this.loading.promise;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    const promise = Promise.all(STEMS.map(async name => {
+      const response = await fetch(assetUrl(`audio/${name}.ogg`), { signal: controller.signal });
+      if (!response.ok) throw new Error(`Music ${name}: ${response.status}`);
+      return c.decodeAudioData(await response.arrayBuffer());
+    })).then(buffers => {
+      if (!controller.signal.aborted && !this.disposed) {
         this.buffers = buffers;
         this.error = "";
-      })
-      .finally(() => {
-        this.loading = undefined;
-      });
-    return this.loading;
+      }
+    }).catch(error => {
+      controller.abort();
+      throw error;
+    }).finally(() => {
+      clearTimeout(timeout);
+      if (this.loading?.controller === controller) this.loading = undefined;
+    });
+    this.loading = { controller, promise };
+    return promise;
   }
   private startMusic() {
     const c = this.context;
@@ -630,6 +625,7 @@ export class TerminalAudio {
   }
   dispose() {
     this.disposed = true;
+    this.loading?.controller.abort();
     this.requestId++;
     this.stopMusic();
     this.stopEffects();

@@ -309,21 +309,23 @@ $("#viewport").append(loading);
 $("#stage").inert = true;
 $(".mobile-entry").inert = true;
 const entry =
-  !isWallpaper && !reviewEntry && (prefs.sound || prefs.music)
+  !isWallpaper && !reviewEntry
     ? new StartupGate({
         root: loading,
-        unlock: () => audio.unlock(),
+        preferSilent: !prefs.sound && !prefs.music,
+        unlock: () => {
+          if (!prefs.sound && !prefs.music) {
+            prefs.sound = true;
+            prefs.music = true;
+            saveAudioPrefs();
+          }
+          return audio.unlock();
+        },
         cancel: () => audio.cancelEntry(),
         start: (silent) => completeStartup(silent),
       })
     : undefined;
-if (entry) {
-  audio.holdForEntry();
-  if (prefs.music)
-    void audio.prepareMusic().catch(() => {
-      /* Entry offers retry. */
-    });
-}
+if (entry) audio.holdForEntry();
 let audioPreview = false,
   audioPreviewRequest = 0;
 let scene: ArchiveScene | undefined;
