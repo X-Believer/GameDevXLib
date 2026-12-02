@@ -9,7 +9,10 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
 <Layout title="轻量资料目录">
   <section class="home-section">
     <div class="section-head"><h1>学习资料目录</h1><a href={sitePath('?mode=3d')}>进入三维终端</a></div>
-    <a href={sitePath('trails/')}>按研读路线学习</a>
+    <div class="hints">
+      <a href={sitePath('trails/')}>按研读路线学习</a>
+      <a href={sitePath('library/?kind=' + encodeURIComponent('开发者访谈'))}>开发者访谈</a>
+    </div>
   </section>
   <section aria-label="检索资料" class="home-search">
     <form class="searchbar" action={sitePath('library/')} role="search">

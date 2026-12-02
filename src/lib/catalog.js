@@ -35,7 +35,7 @@ export const categories = [
     id: "authors",
     name: "开发者与教程",
     icon: "book",
-    description: "开发者博客、教程与参考手册。",
+    description: "开发者博客、访谈、教程与参考手册。",
   },
 ];
 const requiredText = z.string().trim().min(1);

@@ -6,6 +6,7 @@ const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', 
 const lanes = new Map([
   ['教程导读', columns[0]], ['资料导读', columns[0]],
   ['教程精读', columns[0]], ['文章精读', columns[0]],
+  ['开发者访谈', columns[0]],
   ['面试题', columns[1]], ['GDC 精读', columns[2]], ['GDC 笔记', columns[3]],
   ['项目索引', columns[4]], ['学习路线', columns[4]],
 ]);
@@ -13,6 +14,7 @@ const lanes = new Map([
 const englishKinds = {
   '教程导读': 'TUTORIAL GUIDE', '资料导读': 'REFERENCE GUIDE',
   '教程精读': 'TUTORIAL STUDY', '文章精读': 'DEVELOPER ESSAY',
+  '开发者访谈': 'DEVELOPER INTERVIEW',
   '面试题': 'GAS INTERVIEW', 'GDC 精读': 'GDC TALK STUDY', 'GDC 笔记': 'GDC YEARBOOK',
   '项目索引': 'PROJECT DIRECTORY', '学习路线': 'STUDY ROUTES',
 };
