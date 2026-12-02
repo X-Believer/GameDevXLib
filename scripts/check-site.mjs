@@ -1,4 +1,5 @@
 import { readdir, readFile, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { resolve, relative, sep } from "node:path";
 import assert from "node:assert/strict";
 const dist = resolve("dist");
@@ -68,6 +69,26 @@ for (const [file, html] of cache) {
   }
 }
 const notes = (await readdir("content/notes")).filter((s) => s.endsWith(".md"));
+const homePage = cache.get(resolve(dist, "index.html"));
+const catalogURL = homePage.match(/\bdata-catalog-url="([^"]+)"/)?.[1];
+assert.ok(catalogURL?.startsWith(base + "catalog/"), "Missing three-dimensional archive catalog URL");
+const catalogFile = catalogURL.slice(base.length);
+assert.match(catalogFile, /^catalog\/[a-f0-9]{64}\.json$/);
+const raw = await readFile(resolve(dist, catalogFile));
+const fingerprint = createHash("sha256").update(raw).digest("hex");
+assert.equal(catalogFile, "catalog/" + fingerprint + ".json", "Archive catalog fingerprint mismatch");
+const { records } = JSON.parse(raw);
+assert.deepEqual(records.map(record => record.id + ".md").sort(), [...notes].sort(), "Archive and article IDs differ");
+for (const record of records) {
+  const article = cache.get(resolve(dist, "notes", record.id, "index.html"));
+  assert.ok(article, record.href);
+  assert.equal(record.href, base + "notes/" + record.id + "/");
+  for (const section of [...record.headings, ...record.passages]) {
+    assert.ok(section.href.startsWith(record.href + "#"), section.href);
+    const anchor = decodeURIComponent(section.href.slice(record.href.length + 1));
+    assert.ok(article.includes('id="' + anchor + '"'), section.href);
+  }
+}
 for (const note of notes)
   assert(
     cache.has(resolve(dist, "notes", note.slice(0, -3), "index.html")),
@@ -88,5 +109,5 @@ console.log(
     documents.length +
     " static pages, " +
     notes.length +
-    " notes, project-relative links and anchors.",
+    " notes, the catalog fingerprint, project-relative links and anchors.",
 );
