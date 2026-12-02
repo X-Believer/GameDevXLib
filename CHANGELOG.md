@@ -1,5 +1,9 @@
 # 版本记录
 
+## v3.2.2
+
+首页与文章链接附带本站原创薄墙实验封面；每篇资料的分享标题和摘要来自正文元数据。封面供支持 Open Graph 的服务抓取，普通阅读无需下载。[预览封面](public/social/entry-v32.jpg) · [版本差异](https://github.com/X-Believer/GameDevXLib/compare/v3.2.1...v3.2.2)
+
 ## v3.2.1
 
 从面试题上的项目作者署名可以找到全部 12 道相关题。新收录的 UE 5.3.2 标签矩阵附 12 次原生查询与复现脚本。全文检索能识别六人关系图的两字母连线，同时保留真正的 C++ 标识符前缀。[标签实验](https://x-believer.github.io/GameDevXLib/notes/directive-tags-in-practice/) · [版本差异](https://github.com/X-Believer/GameDevXLib/compare/v3.2.0...v3.2.1)

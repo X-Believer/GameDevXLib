@@ -1,5 +1,6 @@
 ---
 import EntrySweep from '../components/EntrySweep.astro';
+import ShareMeta from '../components/ShareMeta.astro';
 import { catalogPath } from '../lib/terminal-catalog-build.js';
 import { sitePath } from '../lib/paths.js';
 import { logo } from '../rhine/brand';
@@ -30,7 +31,7 @@ import '../home-identity.css';
     <meta name="referrer" content="strict-origin" />
     <meta name="theme-color" content="#11181b" />
     <link rel="icon" type="image/svg+xml" href={sitePath('gdx-mark.svg')} />
-    <meta name="description" content="Shuyang Xing 的 Unreal Engine 与游戏设计资料馆。进入三维档案终端，查阅 GAS 项目、GDC 演讲与开发者笔记。" />
+    <ShareMeta title="GameDevXLib · 档案终端" />
     <title>GameDevXLib · 档案终端</title>
     <style is:inline set:html={entryFontFaces()}></style>
     <style is:inline>
