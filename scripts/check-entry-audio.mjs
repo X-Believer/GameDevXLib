@@ -66,7 +66,10 @@ export async function checkEntryAudio(browser, site, baseline, artifacts) {
     assert.ok(boxes.every(box => box.height >= 44 && box.width >= 44 && box.x >= 0 && box.x + box.width <= 320));
     assert.ok(boxes[0].x + boxes[0].width <= boxes[1].x || boxes[0].y + boxes[0].height <= boxes[1].y);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    if (artifacts) await page.screenshot({ path: join(artifacts.work, 'entry-320.jpg'), type: 'jpeg', quality: 82 });
+    if (artifacts) {
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: join(artifacts.work, 'entry-320.jpg'), type: 'jpeg', quality: 82 });
+    }
     await audible.focus();
     await page.keyboard.press('Tab');
     assert.ok(await silent.evaluate(el => el === document.activeElement));

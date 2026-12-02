@@ -28,6 +28,7 @@
 #viewport > #loading .entry-silent { border-block: 1px solid #5b6c73; text-decoration: none; }
 #viewport > #loading .entry-start { color: #e4eae7; border-color: #967f60; }
 #viewport > #loading .entry-choices button:hover { background: #b99b6a19; }
+#viewport > #loading .entry-choices button, #viewport > #loading .entry-title :is(h1,p), #viewport > #loading svg text { font-family: GDXEntry,MiSans,system-ui,sans-serif; }
 #viewport > #loading .entry-status, #viewport > #loading .entry-silent { color: #b3c3c9; }
 #viewport > #loading :focus-visible { outline: 2px solid #e3c391; outline-offset: 5px; }
 :is(#loading,#gdx-connect) .entry-shortcuts { position: absolute; inset: auto 0 max(6vh,24px); display: flex; gap: 24px; justify-content: center; }

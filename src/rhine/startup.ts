@@ -1,95 +1,112 @@
-import { sitePath } from "./asset-url";
+import { audio, entryAudioPreferences, unlockEntrySound } from './entry-audio';
 
-type EntryOptions = {
-  root: HTMLElement;
-  preferSilent: boolean;
-  unlock: () => Promise<boolean>;
-  cancel: () => void;
-  start: (silent: boolean) => void;
-};
+type Terminal = typeof import('./main');
 
-/** Owns the entry gesture, including keyboard focus and failed audio startup. */
-export class StartupGate {
-  private state: "loading" | "waiting" | "starting" | "error" | "started" = "loading";
-  private request = 0;
-  private button: HTMLButtonElement;
-  private silent: HTMLButtonElement;
-  private status: HTMLElement;
-  constructor(private options: EntryOptions) {
-    const { root } = options;
-    root.setAttribute("role", "region");
-    root.setAttribute("aria-label", "进入 GameDevXLib 档案终端");
-    root.insertAdjacentHTML("afterbegin", '<div class="entry-title"><h1>GameDevXLib</h1><p>Unreal Engine 与游戏设计档案馆</p></div>');
-    root.insertAdjacentHTML("beforeend", '<div class="entry-controls"><div class="entry-choices"><button type="button" class="entry-start" disabled>有声进入</button><button type="button" class="entry-silent" disabled>静音进入</button></div><p class="entry-status" role="status">正在准备终端…</p></div>');
-    root.insertAdjacentHTML("beforeend", `<nav class="entry-shortcuts" aria-label="直接阅读"><a href="${sitePath("browse/")}">轻量目录</a><a href="${sitePath("trails/")}">研读路线</a></nav>`);
-    this.button = root.querySelector<HTMLButtonElement>(".entry-start")!;
-    this.silent = root.querySelector<HTMLButtonElement>(".entry-silent")!;
-    this.status = root.querySelector<HTMLElement>(".entry-status")!;
-    root.addEventListener("click", event => {
-      event.stopPropagation();
-      const choice = (event.target as Element).closest("button");
-      if (!choice || choice.disabled || this.state === "started") return;
-      if (choice === this.silent) {
-        this.request++;
-        options.cancel();
-        this.finish(true);
-      } else if (choice === this.button && (this.state === "waiting" || this.state === "error")) void this.enter();
+export function mountEntry(surface: HTMLElement) {
+  surface.id = 'loading';
+  surface.classList.add('loading');
+  document.getElementById('viewport')!.append(surface);
+  document.getElementById('stage')!.inert = true;
+  const status = surface.querySelector<HTMLElement>('.entry-status')!;
+  const controls = surface.querySelector<HTMLElement>('.entry-controls')!;
+  const audible = controls.querySelector<HTMLButtonElement>('.entry-start')!;
+  const silent = controls.querySelector<HTMLButtonElement>('.entry-silent')!;
+  const reload = surface.querySelector<HTMLButtonElement>('.entry-reload')!;
+  const params = new URLSearchParams(location.search);
+  const direct = import.meta.env.MODE === 'wallpaper' || params.has('scene') || params.has('time') || params.get('review') === '1';
+  let preparing: Promise<Terminal> | undefined;
+  let attempt = 0;
+  let pending: 'sound' | 'silent' | undefined;
+
+  function load() {
+    preparing ??= import('./main').then(async terminal => {
+      await terminal.prepareTerminal();
+      return terminal;
+    }).catch(error => {
+      preparing = undefined;
+      throw error;
     });
-    root.addEventListener("keydown", event => {
-      event.stopPropagation();
-      // Keep the terminal's Enter-to-skip handler out of the gate. Buttons,
-      // reading links, and the browser retain their native Tab/Enter behavior.
-    });
+    return preparing;
   }
-  get phase() { return this.state; }
-  ready() {
-    this.state = "waiting";
-    this.options.root.dataset.entry = "waiting";
-    this.button.disabled = false;
-    this.silent.disabled = false;
-    this.options.root.querySelector(":scope > span")!.textContent = "SHUYANG XING   /   GAME DEVELOPMENT";
-    this.status.textContent = "进入后按 Enter 可跳过片头";
-    if (document.activeElement === document.body) {
-      (this.options.preferSilent ? this.silent : this.button).focus({ preventScroll: true });
-    }
+  function recover(error: unknown) {
+    console.error(error);
+    audio.cancelEntry();
+    pending = undefined;
+    surface.dataset.entry = 'error';
+    audible.removeAttribute('aria-disabled');
+    silent.removeAttribute('aria-disabled');
+    audible.textContent = '有声重试';
+    silent.textContent = '静音重试';
+    status.textContent = '三维资源未能载入。可以重试或打开轻量目录。';
+    reload.hidden = false;
+    surface.querySelector('.entry-shortcuts')!.classList.add('error-state');
+    window.dispatchEvent(new CustomEvent('gdx-rhine-unavailable'));
   }
-  private async enter() {
-    const request = ++this.request;
-    this.state = "starting";
-    this.options.root.dataset.entry = "starting";
-    // aria-disabled preserves keyboard focus while repeated input is ignored.
-    this.button.setAttribute("aria-disabled", "true");
-    this.button.textContent = "正在准备声音…";
-    this.status.textContent = "准备完成后开始播放";
+  async function enter(choice: 'sound' | 'silent') {
+    if (surface.inert || pending === choice || pending === 'silent') return;
+    const id = ++attempt;
+    pending = choice;
+    surface.dataset.entry = 'starting';
+    surface.querySelector('.entry-shortcuts')!.classList.remove('error-state');
+    reload.hidden = true;
+    audible.setAttribute('aria-disabled', 'true');
+    silent.setAttribute('aria-disabled', String(choice === 'silent'));
+    audible.textContent = choice === 'sound' ? '正在载入…' : '有声进入';
+    silent.textContent = choice === 'silent' ? '正在载入…' : '静音进入';
+    status.textContent = '正在载入三维档案…';
+    const slowLoad = setTimeout(() => {
+      if (id !== attempt) return;
+      status.textContent = '三维档案仍在载入，可以继续等待或打开轻量目录。';
+      reload.hidden = false;
+    }, 8000);
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const unlocked = await Promise.race([
-        this.options.unlock(),
+      // Resume Web Audio in the native activation handler. The three music
+      // stems are decoded in parallel, and begin together at visual startup.
+      if (choice === 'silent') audio.cancelEntry();
+      const sound = choice === 'silent' ? true : Promise.race([
+        unlockEntrySound(),
         new Promise<boolean>(resolve => { timer = setTimeout(() => resolve(false), 20000); }),
       ]);
-      if (request !== this.request) return;
-      if (unlocked && !document.hidden) this.finish(false);
-      else {
-        this.options.cancel();
-        this.state = "error";
-        this.options.root.dataset.entry = "error";
-        this.button.removeAttribute("aria-disabled");
-        this.button.textContent = "重试声音并进入 →";
-        this.status.textContent = "声音暂未就绪，请重试或静音进入";
+      const [terminal, unlocked] = await Promise.all([load(), sound]);
+      if (id !== attempt) return;
+      if (!unlocked || (choice === 'sound' && document.hidden)) {
+        audio.cancelEntry();
+        pending = undefined;
+        surface.dataset.entry = 'error';
+        audible.removeAttribute('aria-disabled');
+        silent.removeAttribute('aria-disabled');
+        audible.textContent = '重试声音并进入 →';
+        silent.textContent = '静音进入';
+        status.textContent = '声音暂未就绪，请重试或静音进入';
+        return;
       }
-    } catch {
-      if (request !== this.request) return;
-      this.options.cancel();
-      this.state = "error";
-      this.options.root.dataset.entry = "error";
-      this.button.removeAttribute("aria-disabled");
-      this.button.textContent = "重试声音并进入 →";
-      this.status.textContent = "声音暂未就绪，请重试或静音进入";
-    } finally { clearTimeout(timer); }
+      terminal.completeStartup(choice === 'silent', true);
+    } catch (error) {
+      if (id === attempt) recover(error);
+    } finally {
+      clearTimeout(timer);
+      clearTimeout(slowLoad);
+    }
   }
-  private finish(silent: boolean) {
-    if (this.state === "started") return;
-    this.state = "started";
-    this.options.start(silent);
+
+  reload.addEventListener('click', () => location.reload());
+  surface.addEventListener('keydown', event => event.stopPropagation());
+  surface.addEventListener('click', event => event.stopPropagation());
+  if (direct) {
+    status.textContent = '正在载入三维档案…';
+    controls.hidden = false;
+    audible.hidden = silent.hidden = true;
+    void load().then(terminal => terminal.completeStartup(false, false)).catch(recover);
+    return;
+  }
+  audio.holdForEntry();
+  audible.addEventListener('click', () => { void enter('sound'); });
+  silent.addEventListener('click', () => { void enter('silent'); });
+  controls.hidden = false;
+  surface.dataset.entry = 'waiting';
+  status.textContent = '进入后按 Enter 可跳过片头';
+  if (document.activeElement === document.body) {
+    (!entryAudioPreferences.sound && !entryAudioPreferences.music ? silent : audible).focus({ preventScroll:true });
   }
 }

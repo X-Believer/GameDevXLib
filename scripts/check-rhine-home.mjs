@@ -5,11 +5,12 @@ import { resolve, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 import { checkEntryAudio } from './check-entry-audio.mjs';
+import { checkDeferredEntry, measureEntry } from './check-deferred-entry.mjs';
 
 const options = Object.fromEntries(['mode','site','reference','artifacts','screenshots','playwright','edge'].map(k => [k, { type: 'string' }]));
 const { values } = parseArgs({ options });
 const mode = values.mode || 'all';
-assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline','entry-routing'].includes(mode), 'Invalid --mode');
+assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline','entry-routing','deferred-entry','entry-metrics'].includes(mode), 'Invalid --mode');
 const site = values.site || 'http://127.0.0.1:4381/GameDevXLib/';
 const reference = values.reference || 'http://127.0.0.1:4382/';
 const work = resolve(values.artifacts || '.qa/rhine-home');
@@ -336,6 +337,7 @@ async function smoke() {
     });
     const page = await recovery.newPage();
     await page.goto(url(site,{mode:'3d'}),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button', {name:'静音进入'}).click();
     const link = page.locator('.error-state a[href*="browse/"], #gdx-recovery:visible').first();
     await link.click({timeout:30000});
     await page.waitForURL('**/browse/**');
@@ -356,6 +358,16 @@ async function smoke() {
 }
 
 try {
+  if (['deferred-entry','all','smoke'].includes(mode)) {
+    report.deferred = await checkDeferredEntry(browser, site, work);
+  }
+  if (mode === 'entry-metrics') {
+    report.timings = [];
+    for (const profile of [{latency:0,downloadMbps:0},{latency:60,downloadMbps:4}]) {
+      for (let i=0; i<3; i++) report.timings.push(await measureEntry(browser,site,profile));
+    }
+    report.natural = await measureEntry(browser,site,{latency:0,downloadMbps:0},true);
+  }
   if (['entry-routing','smoke','all'].includes(mode)) {
     for (const preference of ['lite','save-data']) {
       const ctx = await browser.newContext({ serviceWorkers:'block' });
@@ -379,9 +391,9 @@ try {
     }
     // A visitor can still leave for either reading surface when the terminal
     // module or its first model hasn't arrived.
-    for (const [resource, route, surface] of [
-      ['**/_astro/main.*.js','browse/','#gdx-connect'],
-      ['**/rhine/assets/archive-cassette.glb','trails/','#loading'],
+    for (const [resource, route] of [
+      ['**/_astro/main.*.js','browse/'],
+      ['**/rhine/assets/archive-cassette.glb','trails/'],
     ]) {
       const ctx = await browser.newContext({ viewport:{width:320,height:640}, isMobile:true, hasTouch:true, serviceWorkers:'block' });
       try {
@@ -389,8 +401,9 @@ try {
         await page.route(resource, () => {});
         const blocked = page.waitForRequest(resource);
         await page.goto(site, { waitUntil:'domcontentloaded' });
+        await page.getByRole('button', {name:'静音进入'}).tap();
         await blocked;
-        await page.locator(surface+' .entry-shortcuts a[href*="'+route+'"]').tap();
+        await page.locator('#loading .entry-shortcuts a[href*="'+route+'"]').tap();
         await page.waitForURL('**/'+route);
         await page.locator('main h1').waitFor();
       } finally { await ctx.close(); }

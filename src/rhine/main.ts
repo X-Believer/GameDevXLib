@@ -39,7 +39,7 @@ import {
   columnFiles,
   fileLocation,
 } from "./data";
-import { TerminalAudio } from "./audio";
+import { audio, entryAudioPreferences } from "./entry-audio";
 import { audioSettingsMarkup } from "./audio-settings";
 import {
   createMotionPreferences,
@@ -53,14 +53,12 @@ import {
   type MotionPreset,
   type StoredMotion,
 } from "./motion-preferences";
-import { StartupGate } from "./startup";
 import {
   isWallpaper,
   wallpaperHost,
   wallpaperFrame,
   type WallpaperProperties,
 } from "./wallpaper";
-import "./startup.css";
 import "./article-preview.css";
 import "./wallpaper.css";
 import { Workbench } from "./workbench";
@@ -127,7 +125,6 @@ $("#stage").innerHTML = `
   <div class="powered">POWERED BY <b>GAMEDEVXLIB</b><i></i></div>
   <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span>SHUYANG XING <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks()}</nav><button data-action="replay" title="重播启动流程">REINITIALIZE ↗</button></footer>
   <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
-  <div id="loading" class="loading"><div class="loading-mark">${logo}</div><span>CONNECTING TO INTERNAL DATABASE</span><i></i></div>
 `;
 
 $("#boot-background").insertAdjacentHTML(
@@ -216,10 +213,7 @@ const initialMotion = createMotionPreferences(
 );
 const initialMotionPreset = motionPresetFor(initialMotion);
 const prefs = {
-  sound: storedPrefs.sound ?? true,
-  music: storedPrefs.music ?? storedPrefs.sound ?? true,
-  soundVolume: storedPrefs.soundVolume ?? 0.55,
-  musicVolume: storedPrefs.musicVolume ?? 0.5,
+  ...entryAudioPreferences,
   motion: initialMotion,
   motionPreset: initialMotionPreset,
   quality: storedPrefs.quality ?? true,
@@ -293,16 +287,11 @@ const rollingTitles = [
 ];
 const selectedCode = createRollingNumber($("#selected-code"), codeOptions);
 const hoverCode = createRollingNumber($("#hover-code"), codeOptions);
-const audio = new TerminalAudio();
 let musicSuppressed = false;
 function configureAudio() {
   audio.configure({ ...prefs, music: prefs.music && !musicSuppressed });
 }
 configureAudio();
-const reviewEntry =
-  reviewParams.has("scene") ||
-  reviewParams.has("time") ||
-  reviewParams.get("review") === "1";
 let started = false;
 const loading = $("#loading");
 // The entry screen uses the actual viewport, including portrait phones; the
@@ -310,24 +299,6 @@ const loading = $("#loading");
 $("#viewport").append(loading);
 $("#stage").inert = true;
 $(".mobile-entry").inert = true;
-const entry =
-  !isWallpaper && !reviewEntry
-    ? new StartupGate({
-        root: loading,
-        preferSilent: !prefs.sound && !prefs.music,
-        unlock: () => {
-          if (!prefs.sound && !prefs.music) {
-            prefs.sound = true;
-            prefs.music = true;
-            saveAudioPrefs();
-          }
-          return audio.unlock();
-        },
-        cancel: () => audio.cancelEntry(),
-        start: (silent) => completeStartup(silent),
-      })
-    : undefined;
-if (entry) audio.holdForEntry();
 let audioPreview = false,
   audioPreviewRequest = 0;
 let scene: ArchiveScene | undefined;
@@ -1539,7 +1510,7 @@ async function toggleThree() {
   }
 }
 
-async function start() {
+export async function prepareTerminal() {
   try {
     if (isWallpaper) await window.rhineWallpaperPropertiesReady;
     if (
@@ -1578,34 +1549,25 @@ async function start() {
       ),
     ]);
     if (scene) bindScene(scene);
+    if (!isWallpaper) Object.assign(prefs, entryAudioPreferences);
     savePrefs();
     ready = true;
     select(0);
     window.dispatchEvent(new CustomEvent("gdx-rhine-ready"));
-    if (entry) entry.ready();
-    else {
-      if (isWallpaper) {
-        // CEF allows automatic audio; never block the visual on audio policy or decoding.
-        await Promise.race([
-          audio.unlock(),
-          new Promise((resolve) => setTimeout(resolve, 3000)),
-        ]);
-      }
-      completeStartup(false);
+    if (isWallpaper) {
+      // CEF allows automatic audio; never block the visual on audio policy or decoding.
+      await Promise.race([
+        audio.unlock(),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ]);
     }
   } catch (error) {
-    console.error(error);
-    // Discard the entry dialog's key trap along with its now-unused buttons.
-    const recovery = document.createElement("div");
-    recovery.id = "loading";
-    recovery.className = "loading";
-    recovery.innerHTML = `<div class="error-state"><strong>CONNECTION INTERRUPTED</strong><p>三维档案资源未能载入。</p><a href="${sitePath("browse/")}">打开轻量目录 →</a> · <a href="${sitePath("library/")}">进入资料库</a></div>`;
-    loading.replaceWith(recovery);
-    recovery.querySelector("a")?.focus();
-    window.dispatchEvent(new CustomEvent("gdx-rhine-unavailable"));
+    scene?.dispose();
+    scene = undefined;
+    throw error;
   }
 }
-function completeStartup(silent: boolean) {
+export function completeStartup(silent: boolean, restoreEntryFocus: boolean) {
   if (started || !ready) return;
   started = true;
   if (silent) {
@@ -1638,7 +1600,7 @@ function completeStartup(silent: boolean) {
       loading.contains(document.activeElement) ||
       document.activeElement === document.body;
     loading.remove();
-    if (entry && restoreFocus) {
+    if (restoreEntryFocus && restoreFocus) {
       const skip = $("#skip");
       const target =
         mode === "boot"
@@ -1793,7 +1755,6 @@ if (isWallpaper) {
       });
   });
 }
-void start();
 enableGamepad();
 const ARCHIVE_HINT: Record<"keyboard" | "gamepad", string> = {
   keyboard: `<kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取`,
@@ -1836,7 +1797,7 @@ Object.assign(window, {
       fps: Math.round(fps),
       mode,
       ready,
-      startup: started ? "started" : (entry?.phase ?? "loading"),
+      startup: started ? "started" : (loading.dataset.entry ?? "loading"),
       motion: { reduced: motionIsReduced(), preset: prefs.motionPreset },
       bootTime:
         mode === "boot"

@@ -332,6 +332,7 @@ export class TerminalAudio {
   }
   releaseEntry() {
     this.entryPending = false;
+    this.startMusic();
   }
   cancelEntry() {
     this.loading?.controller.abort();
@@ -434,7 +435,7 @@ export class TerminalAudio {
       if (id !== this.requestId || document.hidden || this.disposed) return;
       if (this.prefs.music) {
         await this.loadMusic(c);
-        if (id === this.requestId) this.startMusic();
+        if (id === this.requestId && !this.entryPending) this.startMusic();
       }
     } catch (e) {
       if (id === this.requestId) this.error = e instanceof Error ? e.message : "Audio unavailable";
