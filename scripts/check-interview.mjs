@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({ options: {
+  site: { type: 'string' }, work: { type: 'string' }, playwright: { type: 'string' }, edge: { type: 'string' },
+} });
+const home = new URL('interview/', values.site || 'http://127.0.0.1:4321/GameDevXLib/').href;
+const work = resolve(values.work || 'node_modules/.cache/interview-qa');
+await mkdir(work, { recursive: true });
+process.env.TMP = process.env.TEMP = process.env.TMPDIR = work;
+const require = createRequire(import.meta.url);
+const { chromium } = require(values.playwright || process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const browser = await chromium.launch({ executablePath: values.edge || process.env.EDGE_PATH });
+try {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const hub = await ctx.newPage();
+  await hub.goto(home);
+  const question = await hub.locator('[data-question] a').first().getAttribute('href');
+  const count = await hub.locator('[data-question]').count();
+  assert.ok(count >= 10);
+  assert.deepEqual(await hub.locator('.practice-group h2').allTextContents(), ['基础概念','场景题','项目追问']);
+  const review = hub.getByRole('button', { name: '只看待复习' });
+  await review.click();
+  await hub.getByText('还没有标为「待复习」的题目。').waitFor();
+  await review.click();
+  const reader = await ctx.newPage();
+  await reader.goto(new URL(question, home).href);
+  assert.equal(await reader.locator('.answer').getAttribute('open'), null);
+  await reader.locator('details.answer summary').focus();
+  await reader.keyboard.press('Enter');
+  assert.ok(await reader.locator('details.answer pre').count());
+  assert.notEqual(await reader.locator('.answer').getAttribute('open'), null);
+  await reader.getByRole('button', {name:'待复习',exact:true}).click();
+  await hub.locator('[data-question] .mark').getByText('待复习',{exact:true}).waitFor();
+  await review.click();
+  assert.equal(await hub.locator('[data-question]:visible').count(), 1);
+  await reader.reload();
+  assert.equal(await reader.getByRole('button',{name:'待复习',exact:true}).getAttribute('aria-pressed'),'true');
+  await reader.getByRole('button',{name:'能独立讲清',exact:true}).click();
+  await hub.locator('#review-empty:visible').waitFor();
+  await review.click();
+  assert.ok((await hub.locator('#practice-count').textContent()).includes('1 / '+count));
+  await reader.getByRole('button',{name:'能独立讲清',exact:true}).click();
+  await hub.waitForFunction(count => document.querySelector('#practice-count').textContent.includes('0 / '+count),count);
+  await reader.goto(new URL(question + '?trail=interview',home).href);
+  assert.equal(await reader.locator('.practice-sequence').isVisible(),false);
+  assert.equal(await reader.locator('.lesson-nav:not([hidden])').count(),1);
+  assert.ok(await hub.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  const plain=await browser.newContext({javaScriptEnabled:false});
+  const page=await plain.newPage();
+  await page.goto(home);
+  assert.equal(await page.locator('[data-question]:visible').count(),count);
+  await page.locator('[data-question] a').first().click();
+  await page.locator('details.answer summary').click();
+  assert.notEqual(await page.locator('.answer').getAttribute('open'),null);
+  await page.getByRole('link',{name:/下一题/}).click();
+  assert.ok(page.url().includes('/notes/gas-2/'));
+  const blocked=await browser.newContext();
+  await blocked.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('Storage unavailable');};});
+  const restricted=await blocked.newPage();
+  await restricted.goto(new URL(question,home).href);
+  await restricted.getByRole('button',{name:'待复习',exact:true}).click();
+  await restricted.getByText('浏览器未允许保存本机记录。').waitFor();
+  console.log('Verified '+count+' questions, clean answer entry, category routes, keyboard, cross-tab progress, undo, mobile, blocked storage and no-JS practice.');
+} finally { await browser.close(); }

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import SaveNote from '../../components/SaveNote.astro';
+import PracticeQuestion from '../../components/PracticeQuestion.astro';
 import { notes, byId, categories } from '../../lib/catalog.js';
 import { sitePath, notePath } from '../../lib/paths.js';
 import { lessonsForNote } from '../../lib/trails.js';
@@ -49,6 +50,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
     </details>}
     {gas ? <details class="answer"><summary>参考答案与带注释的项目代码</summary><div class="prose"><Content /></div></details> :
       <div class="prose"><Content /></div>}
+    {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
       <nav class="lesson-nav" hidden data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>
         <div class="lesson-progress">

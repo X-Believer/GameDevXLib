@@ -1,0 +1,81 @@
+---
+import Layout from '../components/Layout.astro';
+import { questions, questionGroups } from '../lib/interview.js';
+import { notePath, sitePath } from '../lib/paths.js';
+---
+<Layout title="GAS 面试自测" active="面试题">
+  <article class="practice-index">
+    <header>
+      <h1>GAS 面试自测</h1>
+      <p>先口述答案，再展开项目代码核对。{questions.length} 道题取自 UE 5.3 的 GASDocumentation 多人样例。</p>
+      <a href={sitePath('library/?category=gas')}>按关键词检索题库</a>
+    </header>
+    <section class="practice-progress" id="practice-progress" hidden aria-label="本机练习记录">
+      <div><p id="practice-count"></p><progress id="practice-meter" max={questions.length} value="0" aria-label="能独立讲清的题数"></progress></div>
+      <a id="practice-next" href={notePath(questions[0].id)}>开始自测</a>
+      <button type="button" aria-pressed="false" id="review-filter">只看待复习</button>
+    </section>
+    <p id="review-empty" role="status" hidden>还没有标为「待复习」的题目。</p>
+    {questionGroups.map(group => <section class="practice-group">
+      <h2>{group}</h2>
+      <ol>{questions.filter(q => q.group === group).map(q =>
+        <li id={'question-' + q.id} data-question={q.id}><a href={notePath(q.id)}>
+          <strong>{q.title}</strong><span class="mark"></span>
+        </a></li>)}</ol>
+    </section>)}
+  </article>
+</Layout>
+<style>
+  .practice-index { max-width: 58rem; margin: clamp(2rem,6vw,5rem) auto 5rem; }
+  h1 { margin: 0; font-size: clamp(2.25rem,5vw,4.25rem); line-height: 1.15; }
+  header p { margin-block: .85rem .5rem; color: var(--muted); }
+  header a, #practice-next { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+  .practice-progress { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; padding: 1rem 1.2rem; background: #162530; border-inline-start: 2px solid var(--accent); }
+  .practice-progress div { flex: 1 1 18rem; }
+  .practice-progress p { margin: 0; }
+  progress { width: min(100%,17rem); height: .45rem; accent-color: var(--accent); }
+  .practice-progress button { min-height: 44px; background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 0 .7rem; }
+  .practice-progress button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  #review-empty { padding-block: 1rem; }
+  .practice-group { display: grid; grid-template-columns: minmax(6.5rem,22%) 1fr; border-top: 1px solid var(--line); margin-top: 1.9rem; padding-top: .5rem; }
+  .practice-group h2 { font-size: 1.25rem; margin: .65rem 0; }
+  ol { padding: 0; list-style: none; margin: 0; }
+  li a { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; padding-block: .45rem; border-bottom: 1px solid #35464e; }
+  li a:hover strong, li a:focus-visible strong { text-decoration: underline; text-underline-offset: .25em; }
+  .mark { color: var(--accent); font-size: .85rem; white-space: nowrap; }
+  @media(max-width:600px) { .practice-group { grid-template-columns: 1fr; } }
+</style>
+<script>
+  import { getPracticeState, practiceLabels, watchPractice } from '../lib/practice-record.js';
+  const panel = document.querySelector<HTMLElement>('#practice-progress')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-question]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.practice-group')];
+  const filter = document.querySelector<HTMLButtonElement>('#review-filter')!;
+  const next = document.querySelector<HTMLAnchorElement>('#practice-next')!;
+  let reviewOnly = false;
+
+  function render() {
+    const states = rows.map(row => getPracticeState(row.dataset.question!));
+    const readyCount = states.filter(state => state === 'ready').length;
+    const reviewCount = states.filter(state => state === 'review').length;
+    document.querySelector('#practice-count')!.textContent = '本机记录 · ' + readyCount + ' / ' + rows.length + ' 题能独立讲清，' + reviewCount + ' 题待复习';
+    document.querySelector<HTMLProgressElement>('#practice-meter')!.value = readyCount;
+    rows.forEach((row, index) => {
+      row.querySelector('.mark')!.textContent = practiceLabels[states[index]] || '';
+      row.hidden = reviewOnly && states[index] !== 'review';
+    });
+    groups.forEach(group => { group.hidden = !group.querySelector('li:not([hidden])'); });
+    document.querySelector<HTMLElement>('#review-empty')!.hidden = !reviewOnly || reviewCount > 0;
+    filter.setAttribute('aria-pressed', String(reviewOnly));
+    const firstNew = states.indexOf('');
+    const target = reviewOnly || firstNew < 0 ? states.indexOf('review') : firstNew;
+    next.hidden = target < 0;
+    if (target >= 0) {
+      next.href = rows[target].querySelector('a')!.href;
+      next.textContent = states[target] === 'review' ? '复习第一道待复习题' : '练习下一道未作答题';
+    }
+    panel.hidden = false;
+  }
+  filter.addEventListener('click', () => { reviewOnly = !reviewOnly; render(); });
+  watchPractice(render);
+</script>
