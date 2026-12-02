@@ -1,0 +1,26 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ArchiveTerminal from '../components/ArchiveTerminal.astro';
+import { categories, notes, totalIn, exampleQueries } from '../lib/catalog.js';
+import { sitePath } from '../lib/paths.js';
+
+const terminalNotes = notes.map(({ id, title, subtitle, group, kind }) => ({ id, title, subtitle, group, kind }));
+---
+<Layout title="资料终端" active="首页">
+  <ArchiveTerminal notes={terminalNotes} base={import.meta.env.BASE_URL} />
+  <section aria-label="检索资料" class="home-search">
+    <form class="searchbar" action={sitePath('library/')} role="search">
+      <Icon name="search" /><input type="search" name="q" aria-label="搜索学习资料" placeholder="搜索笔记、游戏、C++ 符号…" /><kbd>/</kbd><button>搜索</button>
+    </form>
+    <div class="hints"><span>试试</span>{exampleQueries.map(q => <a href={sitePath('library/?q='+encodeURIComponent(q))}>{q}</a>)}</div>
+  </section>
+  <section class="home-section">
+    <div class="section-head"><h2>资料分类</h2><a href={sitePath('library/')}>全部资料（{notes.length}）</a></div>
+    <div class="cards">{categories.map(c =>
+      <a class="card" href={sitePath('library/?category='+c.id)}>
+        <div class="card-top"><Icon name={c.icon}/><span>{totalIn(c.id)} 篇</span></div>
+        <h3>{c.name}</h3><p>{c.description}</p>
+      </a>)}</div>
+  </section>
+</Layout>

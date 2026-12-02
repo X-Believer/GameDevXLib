@@ -1,0 +1,52 @@
+---
+import Layout from '../../components/Layout.astro';
+import { notes, byId, categories } from '../../lib/catalog.js';
+import { sitePath, notePath } from '../../lib/paths.js';
+export function getStaticPaths() {
+  return notes.map(n => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = n;
+const gas = n.kind === '面试题';
+const category = gas ? 'gas' : n.categories[0];
+const related = n.related.length ? n.related.map(id => byId.get(id)) :
+  notes.filter(other => other.id !== n.id && other.categories.includes(category)).slice(0, 2);
+---
+<Layout title={n.title}>
+  <article class="reader" data-pagefind-body>
+    <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
+      <a href={sitePath('')}>首页</a><span>/</span><a href={sitePath('library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
+    </nav>
+    <h1 data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
+    <div class="reader-meta">
+      <span data-pagefind-filter="kind" data-pagefind-meta="kind">{n.kind}</span>
+      <span data-pagefind-filter="group" data-pagefind-meta="group">{n.group}</span>
+      <span data-pagefind-filter="status">{n.status}</span>
+      {n.year && <span data-pagefind-filter="year">{n.year}</span>}
+      {n.categories.map(c => <span data-pagefind-filter={'category:'+c}></span>)}
+    </div>
+    <p class="subtitle" data-pagefind-weight="3">{n.subtitle}</p>
+    {n.keywords && <p class="keywords" data-pagefind-weight="8">{n.keywords}</p>}
+    {gas ? <details class="answer"><summary>参考答案与带注释的项目代码</summary><div class="prose"><Content /></div></details> :
+      <div class="prose"><Content /></div>}
+    <aside class="article-end" data-pagefind-ignore>
+      <details class="sources"><summary>原始资料（{n.sources.length}）</summary><ul>{n.sources.map(s => <li><a href={s.url}>{s.label}</a></li>)}</ul></details>
+      <h2>关联阅读</h2>{related.map(x => <a class="related" href={notePath(x.id)}>{x.title}</a>)}
+    </aside>
+  </article>
+</Layout>
+<script>
+  const details = document.querySelector<HTMLDetailsElement>('details.answer');
+  function revealHash() {
+    if (!details || !location.hash) return;
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (target && details.contains(target)) {
+      details.open = true;
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  revealHash();
+  window.addEventListener('hashchange', revealHash);
+</script>

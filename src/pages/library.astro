@@ -1,0 +1,32 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { categories, notes } from '../lib/catalog.js';
+import { notePath } from '../lib/paths.js';
+const catalog = notes.map(({id,title,subtitle,kind,group,year,status,categories,keywords}) =>
+  ({id,title,subtitle,kind,group,year,status,categories,keywords}));
+const options = field => [...new Set(catalog.map(n => n[field]).filter(Boolean))].sort();
+---
+<Layout title="资料检索" active="资料库">
+  <section class="library">
+    <h1>资料检索</h1>
+    <form role="search" id="lookup" class="searchbar">
+      <Icon name="search" /><input id="query" name="q" type="search" aria-label="检索资料" placeholder="标题、正文、游戏名或 C++ 符号" /><kbd>/</kbd><button>搜索</button>
+    </form>
+    <div class="facets">
+      <label>分类<select id="category"><option value="">全部分类</option>{categories.map(c => <option value={c.id}>{c.name}</option>)}</select></label>
+      <label>年份<select id="year"><option value="">全部年份</option>{options('year').reverse().map(y => <option>{y}</option>)}</select></label>
+      <label>类型<select id="kind"><option value="">全部类型</option>{options('kind').map(k => <option>{k}</option>)}</select></label>
+      <label>研读状态<select id="statusFilter"><option value="">全部状态</option>{options('status').map(s => <option>{s}</option>)}</select></label>
+      <button type="button" id="reset">清除</button>
+    </div>
+    <p class="count-line" id="summary" role="status"></p>
+    <div id="results" class="results"></div>
+    <nav aria-label="结果翻页" class="paging" id="paging" hidden>
+      <button type="button" id="previous">上一页</button><span id="pageLabel"></span><button type="button" id="next">下一页</button>
+    </nav>
+    <noscript>{notes.map(n => <p><a href={notePath(n.id)}>{n.title}</a></p>)}</noscript>
+  </section>
+</Layout>
+<script id="catalog" type="application/json" set:html={JSON.stringify(catalog).replace(/</g,'\\u003c')}></script>
+<script src="../lib/search.js"></script>

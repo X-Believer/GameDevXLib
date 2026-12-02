@@ -1,0 +1,143 @@
+import { projectBase, sitePath, notePath } from './paths.js';
+
+const entries = JSON.parse(document.querySelector('#catalog').textContent);
+const get = id => document.getElementById(id);
+const filters = { category: get('category'), year: get('year'), kind: get('kind'), status: get('statusFilter') };
+const query = get('query');
+const size = 10;
+let page = 1, generation = 0, timer, engine;
+const aliases = new Map([
+  ['技能系统', 'GAS'], ['技能系统组件', 'AbilitySystemComponent'],
+  ['gameplay ability system', 'GAS'], ['slay the spire', '杀戮尖塔'],
+  ['网络回滚','回滚']
+]);
+
+function restore() {
+  const params = new URLSearchParams(location.search);
+  query.value = params.get('q') || '';
+  for (const [key, field] of Object.entries(filters)) field.value = params.get(key) || '';
+  page = Math.max(1, Math.floor(Number(params.get('page'))) || 1);
+}
+
+function sync(push = false) {
+  const params = new URLSearchParams();
+  if (query.value.trim()) params.set('q', query.value.trim());
+  for (const [key, field] of Object.entries(filters)) if (field.value) params.set(key, field.value);
+  if (page > 1) params.set('page', page);
+  const url = location.pathname + (params.size ? '?' + params : '');
+  if (url !== location.pathname + location.search) history[push ? 'pushState' : 'replaceState'](null, '', url);
+}
+
+function localMatches(text, selected) {
+  const terms = text.toLowerCase().split(/\s+/).filter(Boolean);
+  return entries.filter(n => {
+    if (selected.category && !n.categories.includes(selected.category)) return false;
+    if (['year','kind','status'].some(key => selected[key] && selected[key] !== n[key])) return false;
+    const haystack = [n.title,n.subtitle,n.group,n.keywords,n.year].join(' ').toLowerCase();
+    return terms.every(term => haystack.includes(term));
+  });
+}
+
+function element(tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function card(row) {
+  const a = document.createElement('a');
+  a.className = 'result';
+  a.href = row.url;
+  a.append(element('small', row.group + ' · ' + row.kind), element('h2',row.title), element('p',row.excerpt));
+  return a;
+}
+
+async function loadIndex() {
+  const path = sitePath('pagefind/pagefind.js');
+  const index = await import(/* @vite-ignore */ path);
+  await index.options({ baseUrl: projectBase });
+  return index;
+}
+
+function pageSlice(matches) {
+  const pages = Math.max(1, Math.ceil(matches.length / size));
+  page = Math.min(page,pages);
+  return matches.slice((page - 1) * size, page * size);
+}
+
+async function render() {
+  const run = ++generation;
+  const text = query.value.trim();
+  const selected = Object.fromEntries(Object.entries(filters).filter(([, field]) => field.value).map(([key, field]) => [key, field.value]));
+  let total, rows, degraded = false;
+  if (text) {
+    get('summary').textContent = '正在检索…';
+    const normalized = aliases.get(text.toLowerCase()) || text.replace(/(\d+)\s+ms\b/gi, '$1ms');
+    try {
+      engine ??= loadIndex();
+      const index = await engine;
+      const { results } = await index.search(normalized, { filters: selected });
+      if (run !== generation) return;
+      total = results.length;
+      const data = await Promise.all(pageSlice(results).map(hit => hit.data()));
+      rows = data.map(hit => {
+        const sub = hit.sub_results?.find(section => section.url.includes('#'));
+        const isQuestion = hit.meta.kind === '面试题';
+        const normalizedTitle = hit.meta.title.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+        const inTitle = text.normalize('NFKC').toLowerCase().split(/\s+/).every(term => normalizedTitle.includes(term));
+        const url = isQuestion && (inTitle || !sub) ? hit.url + '#参考回答' : sub?.url || hit.url;
+        const snippet = new DOMParser().parseFromString(sub?.excerpt || hit.excerpt, 'text/html').body.textContent;
+        return { title:hit.meta.title, group:hit.meta.group, kind:hit.meta.kind, url, excerpt:snippet };
+      });
+    } catch {
+      if (run !== generation) return;
+      engine = undefined;
+      degraded = true;
+    }
+  }
+  if (!text || degraded) {
+    const list = localMatches(text, selected);
+    total = list.length;
+    rows = pageSlice(list).map(n => ({ ...n, url:notePath(n.id), excerpt:n.subtitle }));
+  }
+  if (run !== generation) return;
+  sync();
+  const pages = Math.max(1,Math.ceil(total / size));
+  get('summary').textContent = (text ? '“'+text+'” · ' : '') + total + ' 篇资料' +
+    (degraded ? ' · 正文索引暂不可用，当前按标题与摘要匹配' : '');
+  get('results').replaceChildren(...rows.map(card));
+  if (!total) get('results').append(element('p','暂无匹配。试试英文名、较短的关键词，或清除筛选。'));
+  get('paging').hidden = pages < 2;
+  get('previous').disabled = page <= 1;
+  get('next').disabled = page >= pages;
+  get('pageLabel').textContent = page + ' / ' + pages;
+}
+
+function change(push) {
+  clearTimeout(timer);
+  page = 1;
+  sync(push);
+  render();
+}
+
+query.addEventListener('input', () => {
+  generation++;
+  clearTimeout(timer);
+  timer = setTimeout(() => change(false), 160);
+});
+get('lookup').addEventListener('submit', e => { e.preventDefault(); change(true); });
+for (const field of Object.values(filters)) field.addEventListener('change', () => change(true));
+get('reset').addEventListener('click', () => {
+  query.value = '';
+  for (const field of Object.values(filters)) field.value = '';
+  change(true);
+  query.focus();
+});
+for (const [id, delta] of [['previous', -1], ['next', 1]]) get(id).addEventListener('click', () => {
+  page += delta; sync(true); render();
+});
+window.addEventListener('popstate', () => { clearTimeout(timer); restore(); render(); });
+restore();
+if (new URLSearchParams(location.search).has('focus')) query.focus();
+render();

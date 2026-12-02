@@ -1,0 +1,37 @@
+import { z } from 'astro:content';
+
+export const categories = [
+  { id: 'engine', name: 'UE 开发', icon: 'cube', description: 'Gameplay Framework、GAS 与引擎实践。' },
+  { id: 'design', name: '游戏设计', icon: 'pad', description: '关卡、战斗与玩家决策。' },
+  { id: 'gdc', name: 'GDC 年鉴', icon: 'mic', description: '大会演讲、开发者访谈与学习路线。' },
+  { id: 'source', name: '项目与源码', icon: 'code', description: '沿着类、函数和调用链阅读项目。' },
+  { id: 'gas', name: '面试题库', icon: 'layers', description: '基础概念、场景设计与项目追问。' },
+  { id: 'authors', name: '开发者与教程', icon: 'book', description: '开发者博客、教程与参考手册。' }
+];
+const requiredText = z.string().trim().min(1);
+const schema = z.object({
+  title: requiredText, subtitle: requiredText, kind: requiredText, group: requiredText,
+  categories: z.array(z.enum(categories.map(c => c.id))).nonempty(),
+  keywords: z.union([z.string(), z.array(z.string()).transform(words => words.join(' '))]).default(''),
+  status: requiredText,
+  sources: z.array(z.object({ label: requiredText, url: z.string().url().refine(s => /^https?:\/\//.test(s)) })).nonempty(),
+  year: z.coerce.string().regex(/^(?:\d{4})?$/).default(''), related: z.array(requiredText).default([])
+});
+
+const files = import.meta.glob('../../content/notes/*.md', { eager: true });
+export const notes = Object.entries(files).map(([path, file]) => {
+  const parsed = schema.safeParse(file.frontmatter);
+  if (!parsed.success) throw new Error(path + ': ' + parsed.error.message);
+  const id = path.split('/').pop().replace(/\.md$/, '');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw new Error('Invalid article slug: ' + id);
+  return { ...parsed.data, id, Content: file.Content };
+}).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+
+export const byId = new Map(notes.map(n => [n.id, n]));
+for (const note of notes) {
+  for (const target of note.related) {
+    if (!byId.has(target) || target === note.id) throw new Error(note.id + ' has an invalid related article: ' + target);
+  }
+}
+export const totalIn = id => notes.filter(n => n.categories.includes(id)).length;
+export const exampleQueries = ['120ms 开火','杀戮尖塔','PlayerState'];
