@@ -88,6 +88,14 @@ try {
           assert(Math.abs(boxes[selector][axis] - original.boxes[selector][axis]) <= 1, size+' changed '+selector+' '+axis);
         }
       }
+      if (tag === 'after') {
+        const shortcut = page.getByRole('link', { name: '动手实验', exact: true });
+        const target = await shortcut.boundingBox();
+        assert(target && target.width >= 44 && target.height >= 44);
+        await shortcut.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(page.url(), lab);
+      }
       await page.context().close();
     }
   }
