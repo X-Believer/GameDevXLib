@@ -5,10 +5,20 @@ import { notePath, sitePath } from '../lib/paths.js';
 ---
 <Layout title="GAS 面试自测" active="面试题">
   <article class="practice-index">
-    <header>
+    <header class="practice-cover">
+      <div class="practice-intro">
       <h1>GAS 面试自测</h1>
       <p>先口述答案，再展开项目代码核对。{questions.length} 道题取自 UE 5.3 的 GASDocumentation 多人样例。</p>
       <a href={sitePath('library/?category=gas')}>按关键词检索题库</a>
+      </div>
+      <nav class="practice-chain" aria-labelledby="chain-title">
+        <h2 id="chain-title">沿一次命中练三题</h2>
+        <ol>
+          <li><a href={notePath('gas-8')}><span>激活与发射</span><code>UGDGA_FireGun</code></a></li>
+          <li><a href={notePath('gas-9')}><span>捕获与结算</span><code>Damage · Armor</code></a></li>
+          <li><a href={notePath('gas-10')}><span>审查扣血分支</span><code>PostGameplayEffectExecute</code></a></li>
+        </ol>
+      </nav>
     </header>
     <section class="practice-progress" id="practice-progress" hidden aria-label="本机练习记录">
       <div><p id="practice-count"></p><progress id="practice-meter" max={questions.length} value="0" aria-label="能独立讲清的题数"></progress></div>
@@ -26,7 +36,30 @@ import { notePath, sitePath } from '../lib/paths.js';
   </article>
 </Layout>
 <style>
-  .practice-index { max-width: 58rem; margin: clamp(2rem,6vw,5rem) auto 5rem; }
+  .practice-index { max-width: 66rem; margin: clamp(1.5rem,4vw,4rem) auto 5rem; }
+  .practice-cover {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(15rem, .7fr);
+    align-items: stretch; border-block: 1px solid #43545d; background: #15212a;
+  }
+  .practice-intro { align-self: center; padding: clamp(1rem, 4vw, 3.5rem); }
+  .practice-chain {
+    padding: 1.3rem clamp(1rem, 2.5vw, 2.1rem);
+    background: linear-gradient(90deg, #263b4540 1px, transparent 1px), linear-gradient(#263b4540 1px, transparent 1px), #111b22;
+    background-size: 20px 20px; border-inline-start: 1px solid #43545d;
+  }
+  .practice-chain h2 { font-size: 1rem; margin: 0 0 .5rem; font-weight: 550; }
+  .practice-chain ol { margin-inline-start: .35rem; padding-inline-start: 1rem; }
+  .practice-chain li { position: relative; }
+  .practice-chain li:not(:last-child)::before {
+    content: ''; position: absolute; left: -1rem; top: .98rem; height: 100%; width: 1px; background: #607782;
+  }
+  .practice-chain li::after {
+    content: ''; position: absolute; top: .8rem; left: -1.16rem; width: .34rem; height: .34rem;
+    background: #e3ba7d; outline: 3px solid #142029; transform: rotate(45deg);
+  }
+  .practice-chain a { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 0; border: 0; min-height: 48px; padding: .22rem 0; text-decoration: none; }
+  .practice-chain a:hover span, .practice-chain a:focus-visible span { text-decoration: underline; }
+  .practice-chain code { color: #aebec8; font-size: .78rem; overflow-wrap: anywhere; }
   h1 { margin: 0; font-size: clamp(2.25rem,5vw,4.25rem); line-height: 1.15; }
   header p { margin-block: .85rem .5rem; color: var(--muted); }
   header a, #practice-next { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
@@ -43,7 +76,10 @@ import { notePath, sitePath } from '../lib/paths.js';
   li a { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; padding-block: .45rem; border-bottom: 1px solid #35464e; }
   li a:hover strong, li a:focus-visible strong { text-decoration: underline; text-underline-offset: .25em; }
   .mark { color: var(--accent); font-size: .85rem; white-space: nowrap; }
-  @media(max-width:600px) { .practice-group { grid-template-columns: 1fr; } }
+  @media(max-width:680px) {
+    .practice-cover, .practice-group { grid-template-columns: 1fr; }
+    .practice-chain { border-inline-start: 0; border-top: 1px solid #43545d; padding-block: .85rem; }
+  }
 </style>
 <script>
   import { getPracticeState, practiceLabels, watchPractice } from '../lib/practice-record.js';

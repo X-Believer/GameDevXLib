@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { bootMarkContour } from '../rhine/brand';
 import { sitePath } from '../lib/paths.js';
 import '../style.css';
 
@@ -22,7 +23,7 @@ const links = [
     <a class="skip" href="#main">跳至正文</a>
     <header class="global-header">
       <div class="shell bar">
-        <a class="brand" href={sitePath('')}><span class="brand-mark" aria-hidden="true">X</span><b>GameDevXLib</b></a>
+        <a class="brand" href={sitePath('')}><svg class="brand-mark" width="36" height="28" viewBox="40 0 230 144" aria-hidden="true" focusable="false"><path d={bootMarkContour} /></svg><b>GameDevXLib</b></a>
         <nav aria-label="主导航">{links.map(([label, href]) =>
           <a href={sitePath(href)} aria-current={active === label ? 'page' : undefined}>{label}</a>)}</nav>
         <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库">
