@@ -100,6 +100,19 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   window.addEventListener('hashchange', revealHash);
 
   const article = document.querySelector('article.reader');
+  const blocks = article?.querySelectorAll<HTMLElement>(
+    '.prose pre.astro-code[data-language]:not([data-language="text"], [data-language="txt"], [data-language="plaintext"]) > code'
+  );
+  if (blocks?.length) {
+    const enableCodeCopy = () => {
+      if (details && !details.open) return;
+      details?.removeEventListener('toggle', enableCodeCopy);
+      import('../../lib/code-copy.js').then(({ addCodeCopy }) => addCodeCopy(blocks))
+        .catch(() => { /* The static code remains selectable when offline. */ });
+    };
+    details?.addEventListener('toggle', enableCodeCopy);
+    enableCodeCopy();
+  }
   article?.querySelectorAll('.prose p[id], .prose h2[id], .prose h3[id]').forEach(section => {
     const link = document.createElement('a');
     link.href = '#' + encodeURIComponent(section.id);
