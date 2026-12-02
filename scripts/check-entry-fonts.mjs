@@ -86,6 +86,23 @@ try {
         await page.keyboard.press('Tab');
         await page.keyboard.press('Enter');
         await page.waitForURL('**/browse/');
+        if (label !== 'before') {
+          let hold;
+          const held = new Promise(resolve => { hold = resolve; });
+          await page.route('**/archive-cassette.glb', route => hold(route));
+          await page.goto(values.site);
+          await page.getByRole('button',{name:'静音进入'}).tap();
+          const model = await held;
+          const status = page.getByRole('status').filter({hasText:'继续等待'});
+          await status.waitFor({timeout:15000});
+          assert.ok(await status.evaluate(e => e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().right<=innerWidth));
+          await model.fulfill({status:503,body:'Transient failure'});
+          const retry = page.getByRole('button',{name:'静音重试'});
+          await retry.waitFor();
+          const retryBox=await retry.boundingBox();
+          assert.ok(retryBox.width>=44 && retryBox.height>=44 && retryBox.x+retryBox.width<=width);
+          await page.screenshot({path:join(out,'model-error-320.png')});
+        }
       }
       if (width===390) {
         await page.getByRole('button',{name:'静音进入'}).tap();

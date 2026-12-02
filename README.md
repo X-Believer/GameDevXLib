@@ -10,7 +10,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 ![GameDevXLib 有声与静音入口及原创档案盒拆解图](docs/screenshots/home-v2/entry-audio-v21.jpg)
 
-[查看可操作阵列](docs/screenshots/home-v2/home-archive.jpg) · [桌面文章预览](docs/screenshots/reader-v22/desktop.jpg) · [手机文章预览](docs/screenshots/reader-v22/mobile.jpg) · [v2.0 与参考版本的画面对照](docs/home-visual-check.md)
+[桌面书脊索引](docs/screenshots/shelf-v25/desktop.jpg) · [手机书脊索引](docs/screenshots/shelf-v25/mobile.jpg) · [桌面文章预览](docs/screenshots/reader-v22/desktop.jpg) · [手机文章预览](docs/screenshots/reader-v22/mobile.jpg) · [v2.0 与参考版本的画面对照](docs/home-visual-check.md)
 
 [原创欢迎片头](docs/screenshots/field-guide/welcome-desktop.png) · [轻量资料目录](docs/screenshots/field-guide/directory-desktop.jpg)
 
