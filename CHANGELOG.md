@@ -1,5 +1,14 @@
 # 版本记录
 
+## v2.4.0
+
+- 首页先呈现原创拆解图和静态阅读入口。选择有声或静音后再下载三维终端与模型；慢网有等待提示，模型失败可以重试，读者随时可进入目录。[加载策略](docs/entry-loading.md)
+
+- 新增 GAS 面试自测。按基础、场景、项目追问练十道题，也可沿一次命中追踪三段代码。答案默认折叠，可在同一浏览器标记待复习或已掌握。逐题对照 UE 5.3 文档和固定版本的 GASDocumentation，订正了目标属性快照的捕获时机、眩晕中断与死亡奖励等细节。[桌面题单](docs/screenshots/practice-v24/practice-desktop.jpg) · [手机题单](docs/screenshots/practice-v24/practice-mobile.jpg)
+- 轻量目录可以动手推演固定步长插值。用方向键或触摸调节经过的毫秒数，跟踪位置、余量与权重；到达 10 ms 时物理状态推进，余量回到零。[实验图](docs/screenshots/practice-v24/timestep-desktop.png)
+- 新增四篇原创笔记。逐页核读 Valve 的 71 页《求生之路》讲义，通读《Knockout City》GDC 官方播放器英文字幕和 Mobius Digital 对 Alex Beachum 的完整访谈。第四篇对读 Shuyang 的编辑器批量变换工具，并在 UE 5.3.2 的独立实验中一次撤销、重做两盏灯的位移。
+- 65 篇正文可全文检索，年鉴可筛出 9 场全场转录、4 场作者讲稿和 1 场讲义精读。[GDC 材料记录](docs/gdc-materials.md)
+
 ## v2.3.0
 
 - 欢迎片头现在展开五层工程图纸。封面署名、栏目名和文章数量对应本站实时构建的档案。保留键盘、触控跳过与减少动态效果。[桌面](docs/screenshots/field-guide/welcome-desktop.png) · [手机](docs/screenshots/field-guide/welcome-mobile.png)

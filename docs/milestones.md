@@ -25,6 +25,8 @@
 
 v2.3 公网构建来自源提交 `7a19a2c`，对应发布提交 `1ad54d4`。已验证新增文章和分类入口。公开站的轻量回访由 488,654 字节降至 66,347 字节。[公网测量条件与结果](entry-loading.md)
 
+**[v2.4.0](https://github.com/X-Believer/GameDevXLib/tree/v2.4.0)**　65 篇文章、72 个静态页面。十道 GAS 题可以按组自测并保存复习标记，题单还可沿一次命中从技能追到伤害结算。轻量目录加入可操作的插值图，触及下个物理步时可以同时观察余量和两次模拟位置。桌面和 320、390 像素宽的 Edge 触摸仿真完成验证。新增两篇 GDC、一次完整开发者访谈和一次 UE 编辑器事务实测。[题单](screenshots/practice-v24/practice-desktop.jpg) · [手机插值实验](screenshots/practice-v24/timestep-mobile.png) · [年鉴材料](gdc-materials.md)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。

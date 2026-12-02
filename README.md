@@ -2,9 +2,9 @@
 
 Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终端探索资料，通过静态文章直达代码、案例及一手来源。
 
-[在线档案馆](https://x-believer.github.io/GameDevXLib/) · [检索资料](https://x-believer.github.io/GameDevXLib/library/) · [版本节点](docs/milestones.md) · [内容标准](docs/editorial.md) · [来源与署名](NOTICES.md)
+[在线档案馆](https://x-believer.github.io/GameDevXLib/) · [检索资料](https://x-believer.github.io/GameDevXLib/library/) · [GAS 面试自测](https://x-believer.github.io/GameDevXLib/interview/) · [版本节点](docs/milestones.md) · [内容标准](docs/editorial.md) · [来源与署名](NOTICES.md)
 
-[GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 按实际举办年份汇总资料。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿及仍待核查的范围。
+[GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 按实际举办年份汇总资料。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。
 
 首页是全屏实时三维终端。接入页可播放开场，或直接选择[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
 
