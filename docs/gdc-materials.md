@@ -1,9 +1,10 @@
-# GDC 2008–2026 选题与原始材料
+# GDC 各年选题与原始材料
 
-年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，十二场通读全场英语转录，其中十场使用与官方录像匹配的机器转录，两场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴收录 2005 年及 2008–2026 年，共 20 个不同的大会年份。四场精读以作者讲稿为依据，十四场通读全场英语转录，其中十一场使用与官方录像匹配的机器转录，三场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
+| 2005 | 岩田聪谈试玩与新受众 | 通读完整 GDC 录像所对应的 756 条机器字幕，并与 2005 年以新闻稿刊载的官方文字稿核对。现场操作与演讲者转述的玩家反应分别定位，正文附一个无计分 UE 原型的试玩观察方案。[GDC 录像](https://www.youtube.com/watch?v=RMrj8gdUfCU) · [同期文字稿](https://www.nintendoworldreport.com/pr/10378/satoru-iwata-gdc-keynote-transcription) |
 | 2008 | Portal 的关卡与写作 | 完成全场转录精读，含问答。两位讲者以第一间房、同伴方块和火坑为例。[官方录像](https://www.youtube.com/watch?v=c2YRVWZupwo) |
 | 2009 | Left 4 Dead 的合作与重玩 | 已精读 Valve 全部 71 页讲义。文章按页回查队友救助、资源分享和四个节奏阶段，附四名玩家的一次手算。现场发言全文待核。[Valve 讲义](https://cdn.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf) |
 | 2010 | Achievements Considered Harmful? | Vault 保留 Hecker 本场会议信息及录像入口。此次打开讲者旧站遇到维护页，现场发言全文待核。[GDC Vault](https://www.gdcvault.com/play/1012290/Achievements-Considered-Harmful) |
@@ -23,6 +24,7 @@
 | 2021 | Alpha Point UE5 Demo | The Coalition 的原场次在 Epic Developer Day 议程中。应优先核对录像具体目标硬件、演示场景及限制，现场发言全文待核。[Epic 原始议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021) |
 | 2022 | Knockout City 的并行、确定性与可回溯实体 | 已通读官方播放器的整条英文字轨，含 52:54 起的问答。文章按时标解释组件互读、写队列的可见性与可重演结果，并用两个整数分别演算三种执行策略。[GDC Vault](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [Chris McEvoy 的文章](https://medium.com/velan-studios/introducing-viper-273d41b8c507) |
 | 2023 | Fortnite 验证 UE5 新系统 | Epic 有演讲录像与 Nanite 生产文章。文章适合研究几何和植被案例；同年收录的播客另列，现场发言全文待核。[大会录像](https://www.youtube.com/watch?v=05FCjQR--Sc) · [Epic 原文](https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4) |
+| 2023 | TUNIC 的秘密与软门槛 | 通读大会播放器 1,236 条去重英语字幕，含约 44:06 至结束的问答，核对开局道具、回程捷径与辅助输入。99% 和 15% 是讲者举出的设计目标。[大会录像](https://www.gdcvault.com/play/1029384/-TUNIC-This-Was-Here) · [手册作者原文](https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/) |
 | 2024 | The Secrets of Baldur’s Gate 3 | Swen Vincke 的项目全局复盘有大会页面，现场发言全文待核。[Swen 主场](https://gdcvault.com/play/1034610/The-Secrets-of-Baldur-s) |
 | 2024 | Jason Latino 谈《博德之门 3》的过场管线 | 完成官方录像对应的英语机器转录精读，含现场问答，末条字幕止于 53:47。笔记定位到演出替身、道具连续性、机位与灯光绑定等片段。Swen Vincke 的项目全局复盘保留原有材料状态。[GDC 官方录像](https://www.youtube.com/watch?v=MdmY9Mt-vz8) · [GDC Vault](https://gdcvault.com/play/1034616/Larian-Cinematics-A-Top-Down) · [机器转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8) |
 | 2025 | Mission Kontrol | 大会发布的 59 页 PDF 从开场到收尾都有讲者备注，包含 UE 的运行时通信、编辑器以外的工具宿主和 JSON 测试脚本。已完成第 1–59 页作者讲稿精读。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/Palmer-Campbell_Etienne_MissionKontrolRevolutionizing.pdf) |
