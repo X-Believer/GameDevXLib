@@ -1,3 +1,5 @@
+@import "./components/entry-sweep.css";
+
 /* The entry and reading tab belong to the library. The unfolding camera and
    archive layout keep the source scene's own 1920 × 1080 coordinate system. */
 #gdx-connect, #viewport > #loading {

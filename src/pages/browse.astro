@@ -12,6 +12,7 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
     <div class="directory-name">
       <h1 id="directory-title">学习资料目录</h1>
       <div class="directory-links">
+        <a href={sitePath('labs/')}>动手实验</a>
         <a href={sitePath('trails/')}>研读路线</a>
         <a href={sitePath('library/?kind=' + encodeURIComponent('开发者访谈'))}>开发者访谈</a>
         <a href={sitePath('?mode=3d')}>进入三维终端</a>
@@ -66,7 +67,7 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
     font-size: .9rem;
   }
   .directory-links { margin-top: .65rem; }
-  .directory-links a { color: #bccbd1; text-underline-offset: .25em; }
+  .directory-links a { display: inline-flex; align-items: center; min-height: 44px; color: #bccbd1; text-underline-offset: .25em; }
   .directory-links a:hover { text-decoration: underline; color: #ead09f; }
   .directory-search .searchbar { background: #192733; border-color: #587181; }
   .directory-search .searchbar:focus-within { border-color: var(--accent); }

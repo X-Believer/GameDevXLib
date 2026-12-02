@@ -1,0 +1,111 @@
+---
+import Layout from '../../components/Layout.astro';
+import EntrySweep from '../../components/EntrySweep.astro';
+import '../../components/entry-sweep.css';
+import { byId } from '../../lib/catalog.js';
+import { notePath, sitePath } from '../../lib/paths.js';
+
+const projects = [
+  {
+    name: '增强输入的优先级与消费', id: 'ue53-input-contexts', section: '八次换层，分别按 J 和 K',
+    zip: 'ue53-input-contexts-repro.zip', question: '让两个动作争用 J 键，再用不冲突的 K 键作对照。',
+  },
+  {
+    name: 'Actor 的两种退场方式', id: 'ue53-actor-endplay', section: '两份相同的 Actor，只改变退出方式',
+    zip: 'ue53-actor-endplay-repro.zip', question: '分别调用 Destroy() 和停止 PIE，对照 EndPlay 原因与委托顺序。',
+  },
+  {
+    name: 'HUD 重开后的重复回调', id: 'gas-11', section: '把同一 Widget 连续装拆两次',
+    zip: 'ue53-hud-listeners-repro.zip', question: '装拆同一个 Widget 两次，数一数属性只变一次时面板收到几次通知。',
+  },
+  {
+    name: '覆盖层少投一道阴影', id: 'gdc-2021-alpha-point', section: 'Windows 实测：关掉覆盖层投影，柱影还在吗？',
+    zip: 'ue53-vsm-cast-shadow-repro.zip', question: '切换 CastShadow，对照同机位截图与 32 次 D3D12 GPU 捕获。',
+  },
+].map(project => {
+  const heading = byId.get(project.id)?.headings.find(h => h.text === project.section);
+  if (!heading) throw new Error('Missing lab section: ' + project.id + ' / ' + project.section);
+  return { ...project, href: notePath(project.id) + '#' + heading.slug };
+});
+---
+<Layout title="动手实验">
+  <article class="workbench" aria-labelledby="bench-title">
+    <header class="bench-head">
+      <a class="back" href={sitePath('browse/')}>← 轻量资料目录</a>
+      <div class="headline"><h1 id="bench-title">动手实验</h1><a href="#engine-title">跳到 UE 工程 ↓</a></div>
+    </header>
+    <section class="browser-labs" aria-labelledby="web-title">
+      <h2 id="web-title">在浏览器试一试</h2>
+      <div class="web-grid">
+        <div class="station"><EntrySweep heading="h3" /></div>
+        <div class="web-list">
+          <a href={sitePath('browse/') + '#timing-caption'}>
+            <h3>固定步长插值 <span aria-hidden="true">↗</span></h3>
+            <p>从余量 3 ms 调到 10 ms，区分画面位置与物理位置。</p>
+          </a>
+          <a href={sitePath('labs/grid-circle/')}>
+            <h3>格子上的治疗圈 <span aria-hidden="true">↗</span></h3>
+            <p>给 5 × 5 棋盘切换判定规则，预测边缘的角色能否回血。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="engine-labs" aria-labelledby="engine-title">
+      <div class="engine-head">
+        <h2 id="engine-title">在 UE 5.3.2 复现</h2>
+        <p>用 Windows C++ 编辑器运行工程，或先读实测记录。</p>
+      </div>
+      <ul>{projects.map(p => <li>
+        <div class="project-copy"><h3>{p.name}</h3><p>{p.question}</p></div>
+        <div class="project-actions">
+          <a href={p.href} aria-label={p.name + '，阅读实测小节'}>实测记录 <span aria-hidden="true">↗</span></a>
+          <a class="zip" href={sitePath('labs/' + p.zip)} download aria-label={p.name + '，下载实验工程 ZIP'}>下载 ZIP <span aria-hidden="true">↓</span></a>
+        </div>
+      </li>)}</ul>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .workbench { max-width: 70rem; margin: clamp(1rem, 3vw, 2.8rem) auto clamp(3rem, 6vw, 6rem); color: #e7eff0; }
+  .bench-head { margin-bottom: clamp(1.2rem, 2.6vw, 2.1rem); }
+  .back { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; color: #c2ced3; }
+  .headline { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .15rem 1rem; }
+  .headline a { display: inline-flex; align-items: center; min-height: 44px; color: #d7bd93; font-size: .9rem; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(2.35rem, 5vw, 4.2rem); line-height: 1.13; letter-spacing: -.055em; }
+  h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.4; letter-spacing: -.025em; }
+  h3 { font-size: clamp(1.03rem, 1.5vw, 1.25rem); line-height: 1.45; }
+  .browser-labs > h2 { margin-bottom: .65rem; }
+  .web-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border: 1px solid #425b6b; background: #111e29; }
+  .station { min-width: 0; padding: clamp(.9rem, 2.5vw, 1.7rem); background-color: #152632; background-image: linear-gradient(#91b4c30e 1px, transparent 1px), linear-gradient(90deg, #91b4c30e 1px, transparent 1px); background-size: 24px 24px; }
+  .station :global(.entry-study) { position: static; width: 100%; margin: 0; padding: 0; transform: none; border: 0; }
+  .station :global(.entry-study header) { flex-direction: column; align-items: flex-start; }
+  .station :global(.entry-study h3) { font-size: clamp(1.4rem, 2.25vw, 2rem); }
+  .station :global(.study-diagram) { max-width: 29rem; margin-inline: auto; }
+  .station :global(.study-readout) { min-height: 1.55em; }
+  .web-list { display: grid; grid-template-rows: 1fr 1fr; border-inline-start: 1px solid #425b6b; }
+  .web-list a { display: grid; align-content: center; gap: .55rem; padding: clamp(1rem, 2.6vw, 2.1rem); }
+  .web-list a + a { border-top: 1px solid #425b6b; }
+  .web-list h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
+  .web-list h3 span { font-size: 1.1rem; color: #dfbe86; }
+  .workbench p { color: #b4c5ce; line-height: 1.65; }
+  .web-list a:hover, .web-list a:focus-visible { background-color: #1c303e; }
+  .engine-labs { margin-top: clamp(1.8rem,4vw,3.4rem); }
+  .engine-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: .8rem; }
+  .engine-head p, .project-copy p { font-size: .93rem; }
+  .engine-labs ul { padding: 0; margin: 0; list-style: none; border-top: 2px solid #6c8797; }
+  .engine-labs li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.4rem; padding: .85rem .2rem; border-bottom: 1px solid #364b58; }
+  .project-copy { flex: 1 1 24rem; }
+  .project-copy p { margin-top: .14rem; }
+  .project-actions { display: flex; align-items: center; gap: 1.15rem; }
+  .project-actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .9rem; color: #c6d7e0; }
+  .project-actions .zip { color: #e6c994; }
+  .project-actions a:hover, .back:hover { text-decoration: underline; text-underline-offset: .25em; }
+  @media(max-width: 690px) {
+    .web-grid { grid-template-columns: 1fr; }
+    .web-list { grid-template-rows: auto auto; border-inline-start: 0; border-top: 1px solid #425b6b; }
+    .web-list a { gap: .25rem; }
+    .engine-labs li { align-items: flex-start; }
+  }
+</style>
