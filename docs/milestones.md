@@ -79,6 +79,16 @@ v2.9 公网复测的源码是 `8771da7`，Pages 产物为 `655bbec`。首次等�
 
 新增 Swen Vincke 的 GDC 2024 全场笔记，对照官方英语字幕至 1:02:16，20 个字幕片段可定位到对话、抢先体验与取舍。大会讲演精读增至 23 场。Tom Looman 的 PSO 文章则用 UE 5.3.2 离线运行八组命令：同一份 321 项录制只用项目稳定键展开，再补齐键表构建，也只重建 13 项。文章给出区分运行时卡顿与离线数据缺失的检查方法。6,486 B 的第五份实验包经过全新目录解包、在线取得原作者输入及离线校验。构建 97 页，82 篇进入全文索引。[讲演](https://x-believer.github.io/GameDevXLib/notes/gdc-2024-vincke-reactivity/) · [PSO 笔记与复现实验](https://x-believer.github.io/GameDevXLib/notes/looman-pso-first-draw/) · [版本标签](https://github.com/X-Believer/GameDevXLib/tree/v3.0.0)
 
+v3.0 公开验证。源提交 `ee3c547` 对应 Pages 产物 `5419546`。7 个首访同源响应共 66,437 B，首次选择静音后载入的三维目录解压 240,031 B。82 篇均可从对应的静态分类打开。四组桌面及手机宽度检查覆盖目录、分组锚点、正常检索和禁脚本入口；在公网模拟阻断检索脚本后，静态标题目录仍可使用。公开下载的 PSO 包与本机通过八组实测的压缩文件指纹一致。
+
+## v3.1.0　越界的建设者与多出来的九秒冷却
+
+年鉴扩展到 2004–2026 连续 23 届。Brian Reynolds 的讲演使用 GDC Radio 出版方刊发的完整口述与观众问答，并按大会 PDF 核对游戏案例。新增可操作的双城棋盘，用同一坐标比较两步保护区与最近城市。在 35 格里，8 格归属改变，固定单一阵营时只有 4 格的建设许可改变。A1 与 D3 分别展示上限和等距的边界情况。两种模式在 320、390、1440 px 禁用脚本、强制颜色及灰度下均经复算。[领地实验](https://x-believer.github.io/GameDevXLib/labs/city-border/) · [桌面实图](screenshots/city-v31/city-border-desktop.jpg) · [320 px](screenshots/city-v31/city-border-320.jpg) · [强制颜色](screenshots/city-v31/city-border-forced.jpg)
+
+第 12 道 GAS 面试题追踪计时广播与实际冷却为何走上不同的标签查询路径。UE 5.3.2 两次独立单机 PIE 均复现起表 12 秒而冲刺标签约 3 秒后消失；交换同一效果的授予标签顺序，广播的标签仍为 Dash。另用只带资产标签的 8 秒效果验证表面修复的局限。原监听器、许可与实验步骤随 10,919 B 源码包提供。原有 11 道的练习状态和收藏在两种视口升级实测中完整保留。[第 12 题](https://x-believer.github.io/GameDevXLib/notes/gas-12/) · [源码包](../public/labs/ue53-gas-cooldown-repro.zip)
+
+公开版曾在浏览器后退、或另一标签页修改收藏时，把当前条目的焦点丢到页面主体。新版本按稳定文章编号恢复焦点，若该条已移除，则定位到相邻条目的同类操作。320 px 实测覆盖浏览器后退缓存命中与整页重新加载，两种情况均能直接继续操作。另用浏览器辅助功能树核验收藏按钮的名称、按下状态和计数播报。站点共 100 个静态页面，84 篇进入全文索引，包含 24 场大会讲演精读。[阅读清单](https://x-believer.github.io/GameDevXLib/saved/) · [版本标签](https://github.com/X-Believer/GameDevXLib/tree/v3.1.0)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。
