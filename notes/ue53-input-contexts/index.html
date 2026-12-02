@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11181B"><link rel="icon" type="image/svg+xml" href="/GameDevXLib/gdx-mark.svg"><title>锁定目标时，两个动作都绑定了 J，谁会收到按键？ · GameDevXLib</title><style>.save-note[data-astro-cid-o7xclub4]{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:#a6b0b1;font-size:.9rem;margin-block:1rem}button[data-astro-cid-o7xclub4]{border:1px solid #536166;border-radius:3px;background:#202a2f;color:#e0e3dc;padding:.4rem .8rem;cursor:pointer}button[data-astro-cid-o7xclub4][aria-pressed=true]{border-color:#c5a16b;color:#e3c698}.save-note[data-astro-cid-o7xclub4] a[data-astro-cid-o7xclub4]{text-decoration:underline}.practice-question[data-astro-cid-uoqql4oj]{margin-block:1.35rem;border-block-start:1px solid var(--line);padding-top:.7rem}.assessment[data-astro-cid-uoqql4oj],nav[data-astro-cid-uoqql4oj]{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem}.assessment[data-astro-cid-uoqql4oj]{color:var(--muted);margin-bottom:.25rem}.assessment[data-astro-cid-uoqql4oj] button[data-astro-cid-uoqql4oj]{min-height:44px;padding:.35rem .9rem;border:1px solid var(--line);background:var(--panel);border-radius:2px}.assessment[data-astro-cid-uoqql4oj] button[data-astro-cid-uoqql4oj][aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.practice-status[data-astro-cid-uoqql4oj]{font-size:.9rem}nav[data-astro-cid-uoqql4oj]{justify-content:space-between}nav[data-astro-cid-uoqql4oj] a[data-astro-cid-uoqql4oj]{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:.25em}.reader:has(.lesson-nav:not([hidden])) nav[data-astro-cid-uoqql4oj]{display:none}.lesson-nav[data-astro-cid-hhdr4bp3]{margin-block:1.75rem;padding-block:1rem;border-block:1px solid var(--line)}.lesson-progress[data-astro-cid-hhdr4bp3],.lesson-links[data-astro-cid-hhdr4bp3]{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem}.lesson-progress[data-astro-cid-hhdr4bp3]{justify-content:space-between;color:var(--muted);font-size:.9rem}.lesson-progress[data-astro-cid-hhdr4bp3] a[data-astro-cid-hhdr4bp3]{color:var(--text);text-underline-offset:.2em}.lesson-links[data-astro-cid-hhdr4bp3]{margin-top:.75rem}.lesson-links[data-astro-cid-hhdr4bp3] a[data-astro-cid-hhdr4bp3]{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere;padding-block:.3rem;font-weight:650;text-underline-offset:.2em}.lesson-links[data-astro-cid-hhdr4bp3] small[data-astro-cid-hhdr4bp3]{display:block;margin-bottom:.15rem;color:var(--accent);font-weight:500}
+</style>
+<link rel="stylesheet" href="/GameDevXLib/_astro/browse.DZFfbhZL.css"><script type="module" src="/GameDevXLib/_astro/hoisted.Cq_8v27-.js"></script></head> <body> <a class="skip" href="#main">跳至正文</a> <header class="global-header"> <div class="shell bar"> <a class="brand" href="/GameDevXLib/"><svg class="brand-mark" width="36" height="28" viewBox="40 0 230 144" aria-hidden="true" focusable="false"><path d="M58 18H105L155 55L205 18H252L181 72L252 126H205L155 89L105 126H58L129 72Z"></path></svg><b>GameDevXLib</b></a> <nav aria-label="主导航"><a href="/GameDevXLib/">首页</a><a href="/GameDevXLib/library/">资料库</a><a href="/GameDevXLib/interview/">面试题</a><a href="/GameDevXLib/gdc/">GDC 年鉴</a><a href="/GameDevXLib/saved/">阅读清单</a></nav> <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库"> <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 20c-4 1-4-2-6-2 m12 4v-4c0-1-.3-1.6-.9-2.1 3-.3 6-1.5 6-6 0-1.3-.4-2.4-1.2-3.2.1-.4.5-1.8-.1-3.2 0 0-1-.3-3.4 1.2a12 12 0 0 0-6.1 0C7 3.2 6 3.5 6 3.5c-.6 1.4-.2 2.8-.1 3.2C5.1 7.5 4.7 8.6 4.7 9.9c0 4.5 3 5.7 6 6-.5.4-.8 1-.9 1.8V22"></path></svg><span>GitHub</span> </a> </div> </header> <main class="shell" id="main"> <article class="reader" data-pagefind-body data-astro-cid-hhdr4bp3> <nav class="crumb" aria-label="面包屑" data-pagefind-ignore data-astro-cid-hhdr4bp3> <a id="back-to-search" data-result="result-ue53-input-contexts" hidden data-astro-cid-hhdr4bp3>返回检索结果</a> <a href="/GameDevXLib/" data-astro-cid-hhdr4bp3>首页</a><span data-astro-cid-hhdr4bp3>/</span><a href="/GameDevXLib/library/?category=engine" data-astro-cid-hhdr4bp3>UE 开发</a>  </nav> <h1 data-pagefind-meta="title" data-pagefind-weight="10" data-astro-cid-hhdr4bp3>锁定目标时，两个动作都绑定了 J，谁会收到按键？</h1> <div class="reader-meta" data-astro-cid-hhdr4bp3> <span data-pagefind-filter="kind" data-pagefind-meta="kind" data-astro-cid-hhdr4bp3>教程精读</span> <span data-pagefind-filter="group" data-pagefind-meta="group" data-astro-cid-hhdr4bp3>UE 输入与交互</span> <span data-pagefind-filter="status" data-astro-cid-hhdr4bp3>全文与 PIE 实测</span>  <span data-pagefind-filter="category:engine" data-astro-cid-hhdr4bp3></span><span data-pagefind-filter="category:source" data-astro-cid-hhdr4bp3></span><span data-pagefind-filter="category:authors" data-astro-cid-hhdr4bp3></span> </div> <div class="credits" data-astro-cid-hhdr4bp3> <p data-astro-cid-hhdr4bp3>原资料作者 <a data-pagefind-filter="person" href="/GameDevXLib/library/?person=Tezenari" data-astro-cid-hhdr4bp3>Tezenari</a><a data-pagefind-filter="person" href="/GameDevXLib/library/?person=Epic%20Games" data-astro-cid-hhdr4bp3>Epic Games</a></p>  </div> <p class="subtitle" data-pagefind-weight="3" data-astro-cid-hhdr4bp3>对照 Throne 的 0 与 3 两层输入，在 UE 5.3.2 里分别检查有效键位、Triggered 回调，以及退出锁定后的恢复。</p> <div class="save-note" data-pagefind-ignore data-astro-cid-o7xclub4> <button type="button" data-save-id="ue53-input-contexts" aria-pressed="false" hidden data-astro-cid-o7xclub4>加入阅读清单</button> <a href="/GameDevXLib/saved/" data-astro-cid-o7xclub4>我的阅读清单</a> <span role="status" data-astro-cid-o7xclub4></span> </div>   <p class="keywords" data-pagefind-weight="8" data-astro-cid-hhdr4bp3>Enhanced Input 增强输入 Unreal Directive Tezenari Throne Target Lock Input Mapping Context bConsumeInput QueryKeysMappedToAction RemoveMappingContext ClearAllMappings Hold Triggered PIE</p> <details class="toc" open data-astro-cid-hhdr4bp3> <summary data-astro-cid-hhdr4bp3>文章目录</summary> <ul data-astro-cid-hhdr4bp3><li data-astro-cid-hhdr4bp3><a href="#throne-在哪里取得和归还输入" data-astro-cid-hhdr4bp3>Throne 在哪里取得和归还输入</a></li><li data-astro-cid-hhdr4bp3><a href="#从一张动作资产到一次回调" data-astro-cid-hhdr4bp3>从一张动作资产到一次回调</a></li><li data-astro-cid-hhdr4bp3><a href="#八次换层分别按-j-和-k" data-astro-cid-hhdr4bp3>八次换层，分别按 J 和 K</a></li><li data-astro-cid-hhdr4bp3><a href="#退出锁定后谁负责恢复基础操作" data-astro-cid-hhdr4bp3>退出锁定后，谁负责恢复基础操作</a></li><li data-astro-cid-hhdr4bp3><a href="#自己复现" data-astro-cid-hhdr4bp3>自己复现</a></li></ul> </details> <div class="prose" data-astro-cid-hhdr4bp3><p id="p-0ca5ac5115a9">假设一个动作游戏复用键盘 J，平时用它交互，锁定目标时用它切换目标。你把锁定上下文的优先级设高，给切换动作加了长按要求。玩家轻点 J，会走基础交互、切换目标，还是两边都没反应？这个小问题得同时看两次决定：当前有哪些键位有效，当前这次输入又满足了哪个触发条件。</p>
+<h2 id="throne-在哪里取得和归还输入">Throne 在哪里取得和归还输入</h2>
+<p id="p-5c7771cc62df">Throne 的 UE 5.3 项目给出了两个值得分开追踪的安装点。角色在 <code>SetupPlayerInputComponent</code> 中把默认映射上下文以优先级 <strong>0</strong> 加入本地玩家子系统。锁定能力先调用 <code>TryLockOnTarget</code>，成功后才安装锁定移动与输入。锁定上下文的优先级是 <strong>3</strong>。<code>EndAbility</code> 先复位锁定移动和输入，再执行后续清理。复位输入时，源码把先前使用的 <code>TargetLockMappingContext</code> 原样传给 <code>RemoveMappingContext</code>。<a href="https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Characters/ThroneHeroCharacter.cpp#L97-L113">角色安装基础上下文</a> · <a href="https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L20-L38">能力开始与结束</a> · <a href="https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L238-L259">锁定层的添加与移除</a></p>
+<p id="p-ba4ddf4880da">从这段代码可以判断谁负责锁定层的生命周期。具体物理键、是否消费、触发器则还取决于映射与动作资产。下面的 J、K 和长按规则由本站单独构造，帮助观察这种分工的结果。Throne 的固定提交只用于核对项目调用路径。</p>
+<h2 id="从一张动作资产到一次回调">从一张动作资产到一次回调</h2>
+<p id="p-7765b5fb765a">Tezenari 把动作、上下文和本地玩家子系统放在一起解释。Input Action 表达玩家想做什么。Input Mapping Context（IMC）把一个键连到动作，也可以给那条映射配置触发器。本地玩家子系统管理这个玩家正在使用的上下文。优先级传给 <code>AddMappingContext</code>，消费属性 <code>bConsumeInput</code> 位于动作上。Epic 的 UE 5.3 文档进一步区分了被输入激活、正在评估，以及已经满足要求的 <code>Triggered</code>。<a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#add-mapping-context">Unreal Directive 的上下文与优先级说明</a> · <a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#consume-input">动作的消费属性</a> · <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.3">Epic UE 5.3 的触发状态</a></p>
+<p id="p-c5349ecb359c">这决定了调试工具该放在哪里。<code>QueryKeysMappedToAction</code> 在 5.3.2 中读取此玩家已经重建的有效映射。它能回答“J 是否还有机会输入这个动作”。要回答“这一次按下是否通过条件”，还要绑定相应事件并计数。直接用 <code>InjectInputForAction</code> 指定动作会跳过这里要测试的“一个键归哪个动作”这一步。编辑器里也可以用 <code>showdebug enhancedinput</code> 查当前动作状态。<a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#inject-input-for-action">Tezenari 的动作注入示例</a> · <a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#showdebug-enhancedinput">输入调试视图</a></p>
+<h2 id="八次换层分别按-j-和-k">八次换层，分别按 J 和 K</h2>
+<p id="p-9b05bef7e1f9">本站建立了一个独立 UE 5.3.2 单人 PIE 工程。基础动作映射 J、K，锁定动作仅映射 J。基础动作始终消费输入，开始时两者都在按下边沿触发一次。每一行都等默认映射重建，随后依次向本玩家的 <code>APlayerController::InputKey</code> 发送 J 的按下、释放，再发送 K 的按下、释放，两组独立计数。K 用来检查没有冲突的那个键。下表来自两个独立编辑器进程，两次得到相同的 24 条原始记录。</p>
+<table>
+<thead>
+<tr>
+<th>依次对这个玩家做的操作</th>
+<th>重建后 J 映射到</th>
+<th>轻点 J 的 Triggered 回调</th>
+<th>轻点 K 的 Triggered 回调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅装基础层 0</td>
+<td>基础</td>
+<td>基础 1 次</td>
+<td>基础 1 次</td>
+</tr>
+<tr>
+<td>叠加锁定层 3，锁定动作消费</td>
+<td>锁定</td>
+<td>锁定 1 次</td>
+<td>基础 1 次</td>
+</tr>
+<tr>
+<td>锁定层优先级降为 −1，基础动作仍消费</td>
+<td>基础</td>
+<td>基础 1 次</td>
+<td>基础 1 次</td>
+</tr>
+<tr>
+<td>锁定层回到 3，关闭锁定动作的消费</td>
+<td>基础、锁定</td>
+<td>两者各 1 次</td>
+<td>基础 1 次</td>
+</tr>
+<tr>
+<td>换上优先级 3 的长按锁定层，恢复消费，门槛 10 秒</td>
+<td>锁定</td>
+<td>两者均 0 次</td>
+<td>基础 1 次</td>
+</tr>
+<tr>
+<td>仅移除长按锁定层</td>
+<td>基础</td>
+<td>基础 1 次</td>
+<td>基础 1 次</td>
+</tr>
+<tr>
+<td>清空本地玩家所有映射上下文</td>
+<td>无</td>
+<td>两者均 0 次</td>
+<td>两者均 0 次</td>
+</tr>
+<tr>
+<td>显式装回基础层 0</td>
+<td>基础</td>
+<td>基础 1 次</td>
+<td>基础 1 次</td>
+</tr>
+</tbody>
+</table>
+<p id="p-8ef63c358436">长按那一行把两个决定分开了。查询报告 J 映射到锁定动作，轻点却没有任何 <code>Triggered</code> 回调。高优先级、会消费的普通映射已经在重建时排除了低优先级的 J。随后长按时间不足，锁定动作也没有达到触发门槛。即使它没有触发，基础动作也不会补接这次轻点。此时 K 仍能触发基础动作，说明基础上下文仍在工作。这组测量只统计 <code>Triggered</code>，不据此断言 <code>Started</code> 或 <code>Canceled</code> 的次数。</p>
+<h2 id="退出锁定后谁负责恢复基础操作">退出锁定后，谁负责恢复基础操作</h2>
+<p id="p-8792fe089d40">Unreal Directive 的控制器示例提供了一个容易照搬错的函数。调用者可以传入一组上下文和 <code>bClearPrevious</code>。这个参数默认打开，示例先清空当前集合，再以优先级 0 加入传入的每一项。如果调用者确实拥有整套输入预设，这是一次明确的替换。若一个临时锁定能力只知道自己的 IMC，把这个函数当成退出按钮就会连基础操作一起清掉。实验第六至八行给出了两种操作分别需要的恢复步骤。<a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#enhanced-input-local-player-subsystem-1">Tezenari 的控制器示例</a> · <a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#remove-mapping-context">定向移除</a> · <a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#clear-all-mappings">清空当前集合</a></p>
+<p id="p-abc40ec15044">下面是可在项目中复用的写法。调用处已持有当前本地玩家的子系统与有效的锁定上下文，进入与退出使用同一个资产。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> SetLockControls</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">UEnhancedInputLocalPlayerSubsystem</span><span style="color:#F97583">&#x26;</span><span style="color:#FFAB70"> Input</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#F97583">                     const</span><span style="color:#B392F0"> UInputMappingContext</span><span style="color:#F97583">*</span><span style="color:#FFAB70"> LockContext</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#F97583">                     bool</span><span style="color:#FFAB70"> bLocked</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (bLocked)</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#6A737D">        // 为当前玩家叠加锁定。这层需要接管的按键由动作的消费设置决定。</span></span>
+<span class="line"><span style="color:#E1E4E8">        Input.</span><span style="color:#B392F0">AddMappingContext</span><span style="color:#E1E4E8">(LockContext, </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#F97583">    else</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#6A737D">        // 只归还本能力安装的那一层。基础层的其他按键在锁定期间也能保留。</span></span>
+<span class="line"><span style="color:#E1E4E8">        Input.</span><span style="color:#B392F0">RemoveMappingContext</span><span style="color:#E1E4E8">(LockContext);</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p id="p-ea7dd9442229">排查“退出后整个人物失去操作”时，先看基础动作的无冲突键 K 是否还在有效映射中。K 也消失了，检查是否清空了玩家的集合、以及谁应重新安装基础层。K 仍在而 J 消失，检查同键的高优先级上下文。若 J 仍映射到预期动作，再检查监听的是哪个事件、触发门槛有没有达到。这个顺序可以把三个表面相似的故障分开。</p>
+<h2 id="自己复现">自己复现</h2>
+<p id="p-009a80cdb106">解压实验工程，使用 UE 5.3.2 构建 <code>InputProbeEditor</code>（Win64 / Development Editor），打开 <code>InputProbe.uproject</code>。在 Session Frontend 的 Automation 页运行 <code>GameDevX.InputContexts</code>，用 <code>LogTemp: Display: IMC</code> 筛选原始日志。每组先打印查询的两对布尔值，再打印 J 与 K 各自的回调数，数对顺序均为“基础、锁定”。可以把长按门槛改短，延长自动化的按下阶段并更新预期值，观察查询结果相同、锁定回调变成一次需要什么条件。若希望长按达标后只计一次，还须打开 Hold 的 <code>bIsOneShot</code>。<a href="/GameDevXLib/labs/ue53-input-contexts-repro.zip">下载独立实验工程（ZIP）</a></p>
+<p id="p-0ebc7076975e">实验走本地玩家控制器的逻辑按键入口，未测实体键盘、Slate/UMG 焦点、相同优先级或组合键。本地 5.3.2 对有和弦依赖的映射另有处理，本表关于消费的结论限于这里的普通按键。默认上下文更改可延后至帧末生效，工程让 PIE 继续跑帧，再进行每次查询与输入。<a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#request-rebuild-control-mappings">Unreal Directive 的重建说明</a></p></div>   <aside class="article-end" data-pagefind-ignore data-astro-cid-hhdr4bp3> <details class="sources" data-astro-cid-hhdr4bp3><summary data-astro-cid-hhdr4bp3>原始资料（4）</summary><ul data-astro-cid-hhdr4bp3><li data-astro-cid-hhdr4bp3><a href="https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/" data-astro-cid-hhdr4bp3>Tezenari · Enhanced Input: What you need to know</a></li><li data-astro-cid-hhdr4bp3><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.3" data-astro-cid-hhdr4bp3>Epic · UE 5.3 Enhanced Input</a></li><li data-astro-cid-hhdr4bp3><a href="https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Characters/ThroneHeroCharacter.cpp#L97-L113" data-astro-cid-hhdr4bp3>Throne · 固定提交 · 角色安装基础上下文</a></li><li data-astro-cid-hhdr4bp3><a href="https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L238-L259" data-astro-cid-hhdr4bp3>Throne · 固定提交 · 锁定上下文的安装与移除</a></li></ul></details> <h2 data-astro-cid-hhdr4bp3>关联阅读</h2><a class="related" href="/GameDevXLib/notes/unreal-directive/" data-astro-cid-hhdr4bp3>一次眩晕怎样影响技能、移动和晚加入的玩家？</a><a class="related" href="/GameDevXLib/notes/lyra-pawn-init-states/" data-astro-cid-hhdr4bp3>Lyra 里角色已经生成，本地输入为什么还要等？</a><a class="related" href="/GameDevXLib/notes/directive-tags-in-practice/" data-astro-cid-hhdr4bp3>技能激活时，检查谁的标签？</a> </aside> <span class="copy-status" role="status" data-astro-cid-hhdr4bp3></span> </article> </main> <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href="/GameDevXLib/notes/shuyang-projects/">关于我与项目</a><a href="https://github.com/X-Believer">GitHub</a></footer>  </body> </html>  
