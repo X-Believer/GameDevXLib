@@ -1,3 +1,4 @@
+import { searchArticles } from "./search-initial.js";
 import { projectBase, sitePath, notePath } from "./paths.js";
 import { highlightedExcerpt } from "./search-excerpt.js";
 
@@ -147,7 +148,7 @@ async function render() {
     try {
       engine ??= loadIndex();
       const index = await engine;
-      const { results, unfilteredResultCount } = await index.search(normalized, { filters: selected });
+      const { results, unfilteredResultCount } = await searchArticles(index, normalized, { filters: selected });
       if (run !== generation) return;
       total = results.length;
       unfilteredTotal = unfilteredResultCount;
