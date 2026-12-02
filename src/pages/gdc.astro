@@ -2,39 +2,159 @@
 import Layout from '../components/Layout.astro';
 import { notes } from '../lib/catalog.js';
 import { sitePath, notePath } from '../lib/paths.js';
-const collection = notes.filter(n => n.categories.includes('gdc') && n.year);
-const readings = ['全场转录精读', '作者讲稿精读', '讲义精读'].map(status => ({
-  status,
-  count: collection.filter(note => note.status === status).length,
-  href: sitePath('library/?' + new URLSearchParams({ category: 'gdc', status }).toString()),
+
+const collection = notes.filter(note => note.categories.includes('gdc') && note.year);
+const materials = ['全场转录精读', '作者讲稿精读', '讲义精读'];
+const readings = materials.map(status => ({
+  status, count: collection.filter(note => note.status === status).length,
+  href: sitePath('library/?' + new URLSearchParams({ category: 'gdc', status })),
 }));
-const years = [...new Set(collection.map(n=>n.year))].sort((a,b)=>Number(b)-Number(a));
-function entriesFor(year) {
-  return collection.filter(n=>n.year===year).sort((a,b)=>Number(a.status==='年度导读')-Number(b.status==='年度导读'));
+const byYear = new Map();
+for (const note of collection) {
+  const year = Number(note.year);
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year).push(note);
 }
+const years = [...byYear.keys()].sort((a,b) => b-a);
+const first = years.at(-1);
+const calendar = Array.from({length: years[0] - first + 1}, (_,i) => {
+  const year = first+i;
+  const entries = byYear.get(year) || [];
+  return { year, studies: entries.filter(n => materials.includes(n.status)).length, other: entries.filter(n => !materials.includes(n.status)).length };
+});
+const interviews = collection.flatMap(note => note.sources.filter(source => source.interview).map(source => {
+  let href = notePath(note.id);
+  if (note.status === '年度导读') {
+    const heading = note.headings.find(item => item.text === source.label);
+    if (!heading) throw new Error('Missing interview heading in ' + note.id + ': ' + source.label);
+    href += '#' + encodeURIComponent(heading.slug);
+  }
+  const title = note.status === '年度导读' ? source.label : note.title;
+  return { ...source.interview, title, original: source.url, href, year: note.year, status: note.status };
+})).sort((a,b) => Number(b.year)-Number(a.year));
 ---
 <Layout title="GDC 年鉴" active="GDC 年鉴">
-  <section class="library gdc-years"><h1>GDC 年鉴</h1>
-    <p>按举办年份查找演讲和访谈。年度导读提供录像与讲义入口，精读注明所用的转录、作者讲稿或幻灯片，可以按时间点或页码回查。</p>
-    <nav class="gdc-materials" aria-label="按讲演材料查找">
-      {readings.map(({status, count, href}) => <a href={href}>{status}（{count} 场）</a>)}
-      <a href={sitePath('library/?category=gdc')}>按讲者或关键词检索</a>
-    </nav>
-    <nav class="years" aria-label="跳转到年份">{years.map(y=><a href={'#y'+y}>{y}</a>)}</nav>
-    {years.map(y=><section id={'y'+y} class="year"><h2>{y}</h2><div>{entriesFor(y).map(n=>
-      <a class="year-entry" href={notePath(n.id)}><span>{n.status}</span><strong>{n.title}</strong><small>{n.speakers.join(' · ')}</small></a>)}</div></section>)}
-  </section>
+  <article class="conference">
+    <header class="conference-cover">
+      <div>
+        <h1>GDC 年鉴</h1>
+        <p>从岩田聪的试玩观察到《PEAK》的合作设计。按年份读演讲，按时间、页码或访谈原文回查。</p>
+      </div>
+      <nav class="cover-links" aria-label="年鉴分区">
+        <a href="#year-index"><strong>{years.length}</strong><span>个收录年份</span><i aria-hidden="true">↓</i></a>
+        <a href="#interviews"><strong>{interviews.length}</strong><span>份会议访谈</span><i aria-hidden="true">↓</i></a>
+      </nav>
+    </header>
+
+    <section class="year-scan" id="year-index" aria-labelledby="year-title">
+      <div class="section-headline"><h2 id="year-title">年份速查</h2>
+        <div class="legend"><span><i class="study"></i>演讲精读</span><span><i class="guide"></i>其他条目</span></div>
+      </div>
+      <nav class="years" aria-label="跳转到年份">
+        {calendar.map(({year, studies, other}) => studies + other ?
+          <a href={'#y'+year} aria-label={year+' 年，'+studies+' 场演讲精读，'+other+' 篇其他条目'}>
+            <span class="year-bin" aria-hidden="true">
+              {Array.from({length:other},()=> <i class="guide"></i>)}
+              {Array.from({length:studies},()=> <i class="study"></i>)}
+            </span>
+            <span>{year}</span>
+          </a> :
+          <span class="year-gap"><span class="year-bin" aria-hidden="true"></span><span>{year}</span><span class="sr-only">暂无收录</span></span>
+        )}
+      </nav>
+      <nav class="materials" aria-label="按讲演材料查找">
+        {readings.map(({status,count,href}) => <a href={href}>{status}（{count} 场）</a>)}
+        <a href={sitePath('library/?category=gdc')}>检索年鉴 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </section>
+
+    <section class="voices" id="interviews" aria-labelledby="voices-title">
+      <div class="section-headline"><h2 id="voices-title">会议访谈</h2></div>
+      <div class="voice-list">
+        {interviews.map(item => <article class="voice">
+          <div class="voice-meta"><time datetime={item.year}>{item.year}</time> · {item.format}</div>
+          <h3><a href={item.href}>{item.title}</a></h3>
+          <div class="voice-byline">{item.guest}</div>
+          <div class="voice-links"><span class="voice-status">{item.status}</span><a href={item.original} aria-label={'原始访谈 · '+item.title}>原始访谈 <span aria-hidden="true">↗</span></a></div>
+        </article>)}
+      </div>
+    </section>
+
+    <section class="lineup" aria-labelledby="lineup-title">
+      <div class="section-headline"><h2 id="lineup-title">按年阅读</h2></div>
+      {years.map(year => <section id={'y'+year} class="year">
+        <h3>{year}</h3>
+        <div class="sessions">
+          {byYear.get(year).sort((a,b) => Number(a.status==='年度导读')-Number(b.status==='年度导读')).map(note =>
+            <a class="session" href={notePath(note.id)}>
+              <span class:list={['material',{'deep':materials.includes(note.status)}]}>{note.status}</span>
+              <span class="session-name"><strong>{note.title}</strong>{note.speakers.length>0 && <small>{note.speakers.join(' · ')}</small>}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </section>)}
+      <a class="back" href="#year-index">返回年份速查 ↑</a>
+    </section>
+  </article>
 </Layout>
 <style>
-.gdc-years{max-width:1000px;margin-inline:auto}.gdc-years>p{max-width:64ch}
-.gdc-materials{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.35rem}
-.gdc-materials a,.years a{color:var(--accent);text-decoration:underline;text-underline-offset:.2rem}
-.gdc-materials a{display:inline-flex;align-items:center;min-height:44px}
-.years{display:flex;flex-wrap:wrap;gap:6px 10px;margin:1.5rem 0}.years a{padding:.3rem .55rem;border:1px solid var(--line)}
-.year{display:grid;grid-template-columns:minmax(60px,13%) 1fr;border-top:1px solid var(--line);padding:1rem 0;scroll-margin-top:1rem}
-.year h2{font:600 clamp(1.3rem,3vw,2rem)/1.3 Consolas,monospace;color:var(--accent);margin:.6rem 0}
-.year-entry{display:grid;grid-template-columns:7rem 1fr;align-items:baseline;gap:0 .75rem;padding:.55rem .5rem}.year-entry:hover,.year-entry:focus-visible{background:var(--panel)}
-.year-entry span,.year-entry small{color:var(--muted);font-size:.85rem}.year-entry small{grid-column:2}
-@media(max-width:600px){.year-entry{display:flex;flex-direction:column;gap:.2rem}.year{grid-template-columns:4.5rem 1fr}.years{gap:6px}}
+  .conference { max-width:72rem; margin: clamp(1.4rem,4vw,4rem) auto 5rem; color:#e4e9e7; }
+  .conference-cover { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:2rem; border-block:1px solid #56707c; padding:clamp(1.2rem,3vw,2.8rem); background:linear-gradient(100deg,#172937,#101c27 85%); }
+  .conference h1 { margin:0; font-size:clamp(2.5rem,5vw,4.6rem); letter-spacing:-.06em; line-height:1.12; }
+  .conference-cover p { max-width:38rem; margin:.8rem 0 0; color:#c2d1d8; }
+  .cover-links { display:flex; gap:clamp(.75rem,2.5vw,2.4rem); }
+  .cover-links a { display:grid; grid-template-columns:auto auto; align-items:end; gap:.3rem .6rem; border-inline-start:1px solid #5d7683; padding-inline-start:.85rem; }
+  .cover-links strong { grid-column:1/-1; font:500 clamp(1.7rem,3vw,3rem)/1 ui-monospace,monospace; color:#edc68d; }
+  .cover-links i { color:#c3cfd3; font-style:normal; }
+  .year-scan,.voices,.lineup { margin-top:clamp(1.65rem,3vw,2.8rem); scroll-margin-top:1rem; }
+  .section-headline { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.35rem 1rem; margin-bottom:.7rem; }
+  .section-headline h2 { margin:0; font-size:clamp(1.25rem,2vw,1.65rem); }
+  .legend,.legend span { display:inline-flex; align-items:center; gap:.4rem; }
+  .legend { gap:1.2rem; color:#afc3ce; font-size:.85rem; }
+  .legend i { width:11px; height:7px; }
+  .study { background:#d7b37d; } .guide { background:#7394a6; }
+  .years { display:grid; grid-template-columns:repeat(auto-fit,minmax(43px,1fr)); gap:3px; }
+  .years > * { display:flex; flex-direction:column; justify-content:flex-end; text-align:center; min-height:58px; padding:5px 2px; border-bottom:1px solid #486273; font:500 13px/1.4 ui-monospace,monospace; }
+  .years a { color:#d6e4e8; background:#1a2a34; }
+  .years a:hover,.years a:focus-visible { background:#2b414d; color:#fff3d9; }
+  .year-bin { min-height:22px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:flex-start; gap:2px; margin-bottom:4px; }
+  .year-bin i { width:65%; max-width:28px; height:3px; }
+  .year-gap { color:#99aab3; border-bottom-style:dashed; }
+  .year-gap .year-bin::before { content:'—'; line-height:10px; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .materials,.voice-links { display:flex; flex-wrap:wrap; gap:0 1.1rem; }
+  .materials a,.voice-links a,.back { display:inline-flex; align-items:center; min-height:44px; color:#dec397; text-decoration:underline; text-underline-offset:.25em; gap:.32em; }
+  .voice-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:1px; background:#41545e; border-block:1px solid #41545e; }
+  .voice { display:flex; flex-direction:column; min-width:0; padding:12px 16px 3px; background:#192730; }
+  .voice-meta,.voice-byline,.session small { font-size:.88rem; color:#b2c3cb; }
+  .voice-meta time { font-variant-numeric:tabular-nums; color:#dbc197; }
+  .voice h3 { margin:.45rem 0 .18rem; font-size:1.05rem; line-height:1.4; }
+  .voice h3 a { display:inline-flex; align-items:center; min-height:44px; }
+  .voice-status { align-self:center; color:#aebfc7; }
+  .voice h3 a:hover,.session:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+  .voice-links { margin-top:auto; font-size:.85rem; }
+  .year { display:grid; grid-template-columns:minmax(4.2rem,13%) 1fr; gap:1.4rem; border-top:1px solid #485b65; padding:1rem .25rem; scroll-margin-top:1rem; }
+  .year:target { border-color:#dfb979; background:linear-gradient(90deg,#cfa96e12,transparent 55%); }
+  .year h3 { color:#ddc398; margin:.32rem 0; font:500 clamp(1.4rem,2.8vw,2.4rem)/1.2 ui-monospace,monospace; }
+  .session { display:grid; grid-template-columns:6.5rem minmax(0,1fr) auto; align-items:baseline; gap:.5rem; padding:.54rem .35rem; min-height:44px; }
+  .session:hover,.session:focus-visible { background:#1a2a33; }
+  .session-name { display:grid; } .material,.arrow { font-size:.85rem; color:#a8becb; }
+  .material.deep { color:#dec397; } .back { margin-top:1rem; }
+  @media(max-width:700px){
+    .conference-cover { grid-template-columns:1fr; gap:1.1rem; }
+    .cover-links { gap:2rem; }
+    .cover-links a { grid-template-columns:auto auto auto; min-height:44px; align-items:center; }
+    .cover-links strong { grid-column:auto; }
+    .years { grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); }
+    .session { grid-template-columns:minmax(0,1fr) auto; gap:0 .25rem; }
+    .session .material { grid-column:1/-1; }
+    .year { gap:.5rem; }
+  }
+  @media(max-width:450px){
+    .cover-links { gap:1rem; } .cover-links a { padding-inline-start:.55rem; gap:.25rem; font-size:.85rem; }
+    .legend { gap:.6rem; }
+    .voice-list { grid-template-columns:1fr; }
+    .year { grid-template-columns:1fr; }
+  }
 </style>
-

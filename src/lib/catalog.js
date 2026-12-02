@@ -60,6 +60,7 @@ const schema = z.object({
     .array(
       z.object({
         label: requiredText,
+        interview: z.object({ format: requiredText, guest: requiredText }).optional(),
         url: z
           .string()
           .url()
