@@ -1,6 +1,6 @@
 # GDC 2008–2026 选题与原始材料
 
-年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，十场通读全场英语转录，其中九场使用与官方录像匹配的机器转录，一场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，十二场通读全场英语转录，其中十场使用与官方录像匹配的机器转录，两场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -19,6 +19,7 @@
 | 2018 | 8 Frames in 16ms | 完成 Michael Stallone 全场转录精读，含问答，用大会 PDF 核对帧预算和优化案例。[官方录像](https://www.youtube.com/watch?v=7jb0FOcImdg) · [大会讲义](https://media.gdcvault.com/gdc2018/presentations/Stallone_Michael_8FramesIn16ms.pdf) |
 | 2019 | Slay the Spire 的平衡 | 完成全场转录及 22 页大会讲义精读。《蜘蛛侠》AI 是另一场，该片 ID 也已匹配社区字幕目录，仍待单篇校读。[平衡演讲](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [蜘蛛侠 AI 转录入口](https://dklassic.github.io/GDC-transcript/?v=LxWq65CZBU8) |
 | 2020 | Teamfight Tactics Design Lessons | 有 David Abecassis 的大会会话与会前介绍。现有目标用户及原型材料可作为导读，现场发言全文待核。[GDC Vault](https://gdcvault.com/play/1026808/-Teamfight-Tactics-Design) |
+| 2020 | Baba Is You 的规则解析 | 通读 Arvi Teikari 全场 843 条机器字幕并逐页核对 23 页大会讲义。笔记演算并排语句的断句、动词对后项的要求和否定的优先级，收尾致谢在 1:03:37。[官方录像](https://www.youtube.com/watch?v=Jf5O8S5GiOo) · [大会讲义](https://media.gdcvault.com/gdc2020/presentations/Reading%20the%20rules_Teikari_Arvi.pdf) |
 | 2021 | Alpha Point UE5 Demo | The Coalition 的原场次在 Epic Developer Day 议程中。应优先核对录像具体目标硬件、演示场景及限制，现场发言全文待核。[Epic 原始议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021) |
 | 2022 | Knockout City 的并行、确定性与可回溯实体 | 已通读官方播放器的整条英文字轨，含 52:54 起的问答。文章按时标解释组件互读、写队列的可见性与可重演结果，并用两个整数分别演算三种执行策略。[GDC Vault](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [Chris McEvoy 的文章](https://medium.com/velan-studios/introducing-viper-273d41b8c507) |
 | 2023 | Fortnite 验证 UE5 新系统 | Epic 有演讲录像与 Nanite 生产文章。文章适合研究几何和植被案例；同年收录的播客另列，现场发言全文待核。[大会录像](https://www.youtube.com/watch?v=05FCjQR--Sc) · [Epic 原文](https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4) |
@@ -26,7 +27,7 @@
 | 2024 | Jason Latino 谈《博德之门 3》的过场管线 | 完成官方录像对应的英语机器转录精读，含现场问答，末条字幕止于 53:47。笔记定位到演出替身、道具连续性、机位与灯光绑定等片段。Swen Vincke 的项目全局复盘保留原有材料状态。[GDC 官方录像](https://www.youtube.com/watch?v=MdmY9Mt-vz8) · [GDC Vault](https://gdcvault.com/play/1034616/Larian-Cinematics-A-Top-Down) · [机器转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8) |
 | 2025 | Mission Kontrol | 大会发布的 59 页 PDF 从开场到收尾都有讲者备注，包含 UE 的运行时通信、编辑器以外的工具宿主和 JSON 测试脚本。已完成第 1–59 页作者讲稿精读。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/Palmer-Campbell_Etienne_MissionKontrolRevolutionizing.pdf) |
 | 2025 | Penny’s Big Breakaway 的即兴平台关卡 | 完成 Esteban Fajardo 的 86 页作者讲稿精读，核对第 57 页交叠路线图与第 71 页坡面分流图。把试玩观察、已上线举措和演讲者希望补做的残影竞速分别注明。现场问答不在讲稿范围内。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/EstebanFajardo_JazzPlatformingInPennysBigBreakaway.pdf) · [GDC Vault](https://gdcvault.com/play/1035507/Jazz-Platforming-in-Penny-s) |
-| 2026 | PEAK 的合作设计 | Nick Kaman 有大会会话入口；既有年度卡还收有记者现场报道和另场 Side Quest 访谈。三者宜分别引用，主场完整发言待核。[GDC Vault](https://gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop) |
+| 2026 | PEAK 的合作设计 | 通读官方播放器的 886 条去重英语字幕，最后致谢在 30:05。以 14 个时间点核对共用体力栏、替队友背包、单册指南、幽灵视野、每日山体和工作室在发售后的改变。Side Quest 共同开发访谈另列。[GDC Vault](https://gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop) |
 
 ## 后续优先顺序
 
