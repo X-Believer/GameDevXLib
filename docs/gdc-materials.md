@@ -1,9 +1,10 @@
 # GDC 各年选题与原始材料
 
-年鉴连续收录 2004–2026 年共 23 个大会年份。四场精读以作者讲稿为依据，十九场通读全场英语转录，其中十二场使用与官方录像匹配的机器转录，五场使用 GDC 官方播放器的英语字幕，一场使用现场记者整理的英语同传全文，还有一场使用 GDC Radio 节目发布方刊载的演讲与问答转录。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴连续收录 2003–2026 年共 24 个大会年份。四场精读以作者讲稿为依据，十九场通读全场英语转录，其中十二场使用与官方录像匹配的机器转录，五场使用 GDC 官方播放器的英语字幕，一场使用现场记者整理的英语同传全文，还有一场使用 GDC Radio 节目发布方刊载的演讲与问答转录。另有两场逐页核读完整讲义，其中 Koster 的 125 页材料由作者扩写，会场口述与会后新增的结论分别标明。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
+| 2003 | Koster 与 Vogel 谈在线世界里的玩家关系 | 逐页阅读作者公开的 125 页扩写讲义。大会列两名讲者，Koster 说明结论和部分图论解释经过扩充。文中注明公会样本只统计每服前十的资深成员，另用六名玩家手算两张合作关系图。[作者说明与讲义](https://www.raphkoster.com/games/presentations/small-worlds-competitive-and-cooperative-structures-in-online-worlds/) · [大会场次](https://gdcvault.com/play/1022717/Small-Worlds-Competitive-and-Cooperative) |
 | 2004 | Brian Reynolds 谈 AI 与游戏设计 | 通读 Gamasutra 为 GDC Radio 刊载的完整转录与六个观众问题，按大会讲义第 11–15 页核对城市边界、人物议程与生成内容。节目于 2006 年发行，场次属于 2004 年；Vault 的讲者栏与签名讲义、节目署名不同。35 格独立实验可复算八格归属变化。[口述](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-) · [大会讲义](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=6) |
 | 2005 | 岩田聪谈试玩与新受众 | 通读完整 GDC 录像所对应的 756 条机器字幕，并与 2005 年以新闻稿刊载的官方文字稿核对。现场操作与演讲者转述的玩家反应分别定位，正文附一个无计分 UE 原型的试玩观察方案。[GDC 录像](https://www.youtube.com/watch?v=RMrj8gdUfCU) · [同期文字稿](https://www.nintendoworldreport.com/pr/10378/satoru-iwata-gdc-keynote-transcription) |
 | 2006 | Will Wright 谈《孢子》的原型与取舍 | 已通读与官方录像同步的 1,507 段社区机器字幕，至 1:09:19 致谢。19 个时间点回查参数原型、生物编辑器与罕见星球，文末用十张星球卡演算三次访问遇到奇观的机会。[正式场次](https://www.gdcvault.com/play/1014845/Will-Wright-Keynote-What-s) · [GDC 官方录像](https://www.youtube.com/watch?v=R_1js02CGLg) |
