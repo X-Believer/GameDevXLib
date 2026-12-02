@@ -16,7 +16,7 @@ const category = gas ? 'gas' : n.categories[0];
 const related = n.related.length ? n.related.map(id => byId.get(id)) :
   notes.filter(other => other.id !== n.id && other.categories.includes(category)).slice(0, 2);
 ---
-<Layout title={n.title} description={n.subtitle} article />
+<Layout title={n.title} description={n.subtitle} article>
   <article class="reader" data-pagefind-body>
     <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
       <a id="back-to-search" data-result={'result-'+n.id} hidden>返回检索结果</a>

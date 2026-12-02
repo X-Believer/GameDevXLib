@@ -1,5 +1,9 @@
 # 版本记录
 
+## v3.2.3
+
+修复 v3.2.2 文章模板的闭合错误。85 篇正文现位于页面主区域内，全文检索的六项分面恢复。发布检查会同时核对正文结构、索引文章数和分面产物。[版本差异](https://github.com/X-Believer/GameDevXLib/compare/v3.2.2...v3.2.3)
+
 ## v3.2.2
 
 首页与文章链接附带本站原创薄墙实验封面；每篇资料的分享标题和摘要来自正文元数据。封面供支持 Open Graph 的服务抓取，普通阅读无需下载。[预览封面](public/social/entry-v32.jpg) · [版本差异](https://github.com/X-Believer/GameDevXLib/compare/v3.2.1...v3.2.2)

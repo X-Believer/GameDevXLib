@@ -82,6 +82,8 @@ assert.deepEqual(records.map(record => record.id + ".md").sort(), [...notes].sor
 for (const record of records) {
   const article = cache.get(resolve(dist, "notes", record.id, "index.html"));
   assert.ok(article, record.href);
+  const body = article.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
+  assert.ok(body && /<article\b[^>]*\bdata-pagefind-body\b/.test(body), "Indexed article must be inside the page body: " + record.id);
   assert.equal(record.href, base + "notes/" + record.id + "/");
   for (const section of [...record.headings, ...record.passages]) {
     assert.ok(section.href.startsWith(record.href + "#"), section.href);
@@ -98,10 +100,10 @@ assert(
   await exists(resolve(dist, "pagefind/pagefind.js")),
   "Search module missing",
 );
-assert(
-  await exists(resolve(dist, "pagefind/pagefind-entry.json")),
-  "Search index missing",
-);
+const index = JSON.parse(await readFile(resolve(dist, "pagefind/pagefind-entry.json"), "utf8"));
+assert.equal(index.languages.zh?.page_count, notes.length, "Incorrect number of indexed articles");
+const filters = await readdir(resolve(dist, "pagefind/filter"));
+assert.ok(filters.filter(name => name.endsWith(".pf_filter")).length >= 6, "Expected the six article search facets");
 if (failures.length)
   throw new Error(JSON.stringify(failures.slice(0, 25), null, 2));
 console.log(
