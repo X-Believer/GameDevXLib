@@ -31,7 +31,9 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
   }
   const title = note.status === '年度导读' ? source.label : note.title;
   return { ...source.interview, title, original: source.url, href, year: note.year, status: note.status };
-})).sort((a,b) => Number(b.year)-Number(a.year));
+})).sort((a,b) =>
+  Number(b.status === '访谈全文精读') - Number(a.status === '访谈全文精读') || Number(b.year) - Number(a.year)
+);
 ---
 <Layout title="GDC 年鉴" active="GDC 年鉴">
   <article class="conference">
@@ -156,5 +158,8 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
     .legend { gap:.6rem; }
     .voice-list { grid-template-columns:1fr; }
     .year { grid-template-columns:1fr; }
+  }
+  @media(min-width:320px) and (max-width:450px){
+    .years { grid-template-columns:repeat(6,minmax(0,1fr)); }
   }
 </style>
