@@ -19,6 +19,8 @@
 
 **[v2.1.0](https://github.com/X-Believer/GameDevXLib/tree/v2.1.0)**　加入三篇访谈与交互音频资料，总计 55 篇。三条研读路线支持九课连续阅读。入口提供有声与静音选项，320 像素宽下两项均有 88 × 48 的点击区域。实测原入口在操作前请求三条背景音轨，共 1,583,654 字节。新版在静音和两条直达阅读路径上均为零，有声模式三轨的实际播放起点一致。对线上模型分别下载并校验内容，保留 Pages 的原生压缩交付。[线上传输测量](model-delivery.md) · [接入页实机截图](screenshots/home-v2/entry-audio-v21.jpg)
 
+**[v2.2.0](https://github.com/X-Believer/GameDevXLib/tree/v2.2.0)**　抽出档案后展开原创阅读面板，显示作者、一手来源和章节直链。1600 × 900、390 × 844、320 × 640 三个视口的全文按钮分别高 45、44、44 CSS 像素，滚动长摘记时位置稳定。五个栏目均有名称与识别色。检索片段突出匹配词，连续换词时方向键跟随最新结果。新增四篇精读，扩写一篇 Unreal Directive 指南，共 59 篇。[桌面预览](screenshots/reader-v22/desktop.jpg) · [手机预览](screenshots/reader-v22/mobile.jpg) · [GDC 原始材料](gdc-materials.md)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。

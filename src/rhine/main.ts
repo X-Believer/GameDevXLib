@@ -60,6 +60,7 @@ import {
   type WallpaperProperties,
 } from "./wallpaper";
 import "./startup.css";
+import "./article-preview.css";
 import "./wallpaper.css";
 import { Workbench } from "./workbench";
 let workbench: Workbench | undefined;
@@ -695,8 +696,8 @@ function syncReadingList() {
   const button = $<HTMLButtonElement>('[data-action="bookmark"]');
   if (button) {
     const added = saved.has(records[selected].id);
-    button.firstChild!.textContent = added ? "− REMOVE FROM SAVED" : "＋ SAVE ARCHIVE";
-    button.querySelector("span")!.textContent = added ? "已收藏" : "收藏档案";
+    button.querySelector("[data-saved-icon]")!.textContent = added ? "✓" : "＋";
+    button.querySelector("[data-saved-label]")!.textContent = added ? "已收藏" : "收藏";
     button.setAttribute("aria-pressed", String(added));
   }
   if (modal === "saved" || modal === "search") renderResults();
@@ -725,15 +726,29 @@ function renderDetail() {
   tabTransition.cancel();
   const r = records[selected];
   $("#object-id").textContent = "NO." + String(selected + 1).padStart(3, "0");
-  $("#detail-content").innerHTML = `
-  <div class="detail-kicker"><span>FILE X-${String(selected + 1).padStart(3, "0")}</span><span>${escapeHtml(r.clearance)}</span></div>
-  <h2>${escapeHtml(r.en)}</h2><div class="detail-title-cn">${escapeHtml(r.title)}<span>${escapeHtml(r.category)}</span></div>
-  <div class="detail-rule"></div>
-  <dl class="metadata"><div><dt>SUBJECT / 学科</dt><dd>${escapeHtml(r.department)}</dd></div><div><dt>COLLECTION / 资料年份</dt><dd>${escapeHtml(r.date)}</dd></div><div><dt>CREDIT / 相关人物</dt><dd>${escapeHtml(r.lead)}</dd></div><div><dt>STATUS / 状态</dt><dd><i></i>${escapeHtml(r.clearance)}</dd></div></dl>
-  <div class="detail-tabs" role="tablist"><button id="tab-overview" class="active" role="tab" aria-controls="tab-panel" aria-selected="true" data-tab="overview">01 <span>概述</span></button><button id="tab-notes" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="notes">02 <span>研究记录</span></button><button id="tab-history" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="history">03 <span>访问日志</span></button><i class="tab-indicator" aria-hidden="true"></i></div>
-  <div id="tab-panel" class="tab-panel" role="tabpanel">${overview()}</div>
-  <div class="detail-actions"><button class="solid-button" data-action="bookmark">${saved.has(r.id) ? "− REMOVE FROM SAVED" : "＋ SAVE ARCHIVE"}<span>${saved.has(r.id) ? "已收藏" : "收藏档案"}</span></button><a class="export-button" href="${escapeHtml(r.href)}" aria-label="阅读全文 ${escapeHtml(r.title)}">阅读全文 <span>↗</span></a></div>
-  <div class="detail-footnote"><a href="${escapeHtml(r.source)}" target="_blank" rel="noopener">一手来源 ↗</a><span>${String(selected + 1).padStart(3, "0")} / ${String(records.length).padStart(3, "0")}</span></div>`;
+  const panel = $("#detail-content");
+  panel.dataset.lane = String(fileLocation(selected).lane);
+  const source = new URL(r.source).hostname.replace(/^www\./, "");
+  const year = /^\d{4}$/.test(r.date) && !r.department.includes(r.date) ? " · " + r.date : "";
+  panel.innerHTML = `
+  <div class="preview-scroll">
+    <header class="preview-header">
+      <div class="preview-section"><span>${escapeHtml(r.category)}</span><span>${escapeHtml(r.department + year)}</span></div>
+      <h2 id="preview-title">${escapeHtml(r.title)}</h2>
+      <dl class="preview-byline">
+        ${r.lead === "未标注" ? "" : `<div><dt>相关人物</dt><dd>${escapeHtml(r.lead)}</dd></div>`}
+        <div><dt>一手来源</dt><dd><a href="${escapeHtml(r.source)}" target="_blank" rel="noopener">${escapeHtml(source)} <span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+    </header>
+    <div class="detail-tabs" role="tablist" aria-label="档案内容"><button id="tab-overview" class="active" role="tab" aria-controls="tab-panel" aria-selected="true" data-tab="overview">摘要</button><button id="tab-notes" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="notes">研读摘记</button><button id="tab-history" role="tab" aria-controls="tab-panel" aria-selected="false" data-tab="history">访问记录</button><i class="tab-indicator" aria-hidden="true"></i></div>
+    <div id="tab-panel" class="tab-panel" role="tabpanel">${overview()}</div>
+  </div>
+  <div class="preview-actions">
+    <a class="preview-full" href="${escapeHtml(r.href)}" aria-label="阅读全文 ${escapeHtml(r.title)}">阅读全文 <span aria-hidden="true">↗</span></a>
+    <button class="preview-save" data-action="bookmark"><span data-saved-icon aria-hidden="true">${saved.has(r.id) ? "✓" : "＋"}</span><span data-saved-label>${saved.has(r.id) ? "已收藏" : "收藏"}</span></button>
+    <span class="preview-status">${escapeHtml(r.clearance)}</span>
+  </div>`;
+  panel.setAttribute("aria-labelledby", "preview-title");
   $("#detail-content").setAttribute("tabindex", "-1");
   $('[data-action="bookmark"]').setAttribute(
     "aria-pressed",
@@ -748,7 +763,13 @@ function renderDetail() {
   setTab(activeTab, false);
 }
 function overview() {
-  return `<div class="panel-label">ABSTRACT / 摘要</div><p>${escapeHtml(records[selected].abstract)}</p>`;
+  const r = records[selected];
+  const links = r.headings.slice(0, 2).map(heading =>
+    `<li><a href="${escapeHtml(heading.href)}">${escapeHtml(heading.text)} <span aria-hidden="true">↗</span></a></li>`,
+  );
+  return `<p class="preview-abstract">${escapeHtml(r.abstract)}</p>${links.length
+    ? `<nav class="preview-chapters" aria-label="跳至正文章节"><strong>跳至章节</strong><ul>${links.join("")}</ul></nav>`
+    : ""}`;
 }
 function setTab(tab: string, sound = true) {
   if (sound && tab === activeTab) return;
@@ -770,17 +791,17 @@ function setTab(tab: string, sound = true) {
     tab === "overview"
       ? overview()
       : tab === "notes"
-        ? `<div class="panel-label">RESEARCH NOTES / 研究记录</div><ol class="research-notes">${r.passages.map((p, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><div><a href="${escapeHtml(p.href)}">${escapeHtml(p.heading || r.title)} ↗</a><p>${escapeHtml(p.text)}</p></div></li>`).join("")}</ol>`
-        : `<div class="panel-label">ACCESS LOG / 本次访问</div>${accessLog
+        ? `<ol class="research-notes">${r.passages.map((p, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><div><a href="${escapeHtml(p.href)}">${escapeHtml(p.heading || r.title)} ↗</a><p>${escapeHtml(p.text)}</p></div></li>`).join("")}</ol>`
+        : `${accessLog
             .filter((entry) => entry.id === r.id)
             .slice(0, 4)
             .map(
               (entry) =>
-                `<div class="log-row"><span>${entry.time}</span><span>LOCAL SESSION</span><b>OPENED</b></div>`,
+                `<div class="log-row"><time>${entry.time}</time><span>打开档案</span></div>`,
             )
             .join(
               "",
-            )}<p class="log-note">此处显示本次打开该资料的时间。</p>`;
+            )}`;
   $("#tab-panel").scrollTop = 0;
   documentDecryption.refresh();
   if (sound) {
@@ -882,7 +903,7 @@ function renderResults() {
             `<button class="result-row" data-result="${i}"><span class="result-name"><b>${displayCode(i)}</b><span>${escapeHtml(r.title)}<small>${escapeHtml(r.en)}</small></span>${saved.has(r.id) ? "<i>＋</i>" : ""}</span><span>${escapeHtml(r.department)}</span><span>READ <i>↗</i></span></button>`,
         )
         .join("")
-    : `<div class="empty-results"><span>∅</span><strong>${modal === "saved" && !searchQuery ? "尚无收藏档案" : "没有匹配的档案"}</strong><p>${modal === "saved" && !searchQuery ? "读取档案时，选择 SAVE ARCHIVE 将其保存在此处。" : "尝试其他名称、档案编号，或切换资料分类。"}</p><button data-action="reset-search">${modal === "saved" ? "查看全部档案 →" : "重置检索 →"}</button></div>`;
+    : `<div class="empty-results"><span>∅</span><strong>${modal === "saved" && !searchQuery ? "尚无收藏档案" : "没有匹配的档案"}</strong><p>${modal === "saved" && !searchQuery ? "打开档案后，点击「收藏」即可加入阅读清单。" : "尝试其他名称、档案编号，或切换资料分类。"}</p><button data-action="reset-search">${modal === "saved" ? "查看全部档案 →" : "重置检索 →"}</button></div>`;
   $("#result-count").textContent =
     `${String(results.length).padStart(2, "0")} RECORDS FOUND`;
 }
