@@ -1,6 +1,6 @@
 # GDC 各年选题与原始材料
 
-年鉴收录 2005 年及 2008–2026 年，共 20 个不同的大会年份。四场精读以作者讲稿为依据，十四场通读全场英语转录，其中十一场使用与官方录像匹配的机器转录，三场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴收录 2005 年及 2008–2026 年，共 20 个不同的大会年份。四场精读以作者讲稿为依据，十五场通读全场英语转录，其中十一场使用与官方录像匹配的机器转录，四场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 | 2019 | Slay the Spire 的平衡 | 完成全场转录及 22 页大会讲义精读。《蜘蛛侠》AI 是另一场，该片 ID 也已匹配社区字幕目录，仍待单篇校读。[平衡演讲](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [蜘蛛侠 AI 转录入口](https://dklassic.github.io/GDC-transcript/?v=LxWq65CZBU8) |
 | 2020 | Teamfight Tactics Design Lessons | 有 David Abecassis 的大会会话与会前介绍。现有目标用户及原型材料可作为导读，现场发言全文待核。[GDC Vault](https://gdcvault.com/play/1026808/-Teamfight-Tactics-Design) |
 | 2020 | Baba Is You 的规则解析 | 通读 Arvi Teikari 全场 843 条机器字幕并逐页核对 23 页大会讲义。笔记演算并排语句的断句、动词对后项的要求和否定的优先级，收尾致谢在 1:03:37。[官方录像](https://www.youtube.com/watch?v=Jf5O8S5GiOo) · [大会讲义](https://media.gdcvault.com/gdc2020/presentations/Reading%20the%20rules_Teikari_Arvi.pdf) |
-| 2021 | Alpha Point UE5 Demo | The Coalition 的原场次在 Epic Developer Day 议程中。应优先核对录像具体目标硬件、演示场景及限制，现场发言全文待核。[Epic 原始议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021) |
+| 2021 | Alpha Point 的主机渲染预算 | 通读大会播放器的 1,258 条去重英语字幕，覆盖 58:59 的整场演讲。21 处时间定位记录 The Coalition 在 UE5 Early Access 的光照、阴影与资产测试，区分完整 GPU 帧、渲染通道及独立的人物近景。[大会录像](https://www.gdcvault.com/play/1027529/-Alpha-Point-UE5-Demo) · [Epic 公开视频](https://www.youtube.com/watch?v=X2FBFFBDJf0) |
 | 2022 | Knockout City 的并行、确定性与可回溯实体 | 已通读官方播放器的整条英文字轨，含 52:54 起的问答。文章按时标解释组件互读、写队列的可见性与可重演结果，并用两个整数分别演算三种执行策略。[GDC Vault](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [Chris McEvoy 的文章](https://medium.com/velan-studios/introducing-viper-273d41b8c507) |
 | 2023 | Fortnite 验证 UE5 新系统 | Epic 有演讲录像与 Nanite 生产文章。文章适合研究几何和植被案例；同年收录的播客另列，现场发言全文待核。[大会录像](https://www.youtube.com/watch?v=05FCjQR--Sc) · [Epic 原文](https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4) |
 | 2023 | TUNIC 的秘密与软门槛 | 通读大会播放器 1,236 条去重英语字幕，含约 44:06 至结束的问答，核对开局道具、回程捷径与辅助输入。99% 和 15% 是讲者举出的设计目标。[大会录像](https://www.gdcvault.com/play/1029384/-TUNIC-This-Was-Here) · [手册作者原文](https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/) |
@@ -35,4 +35,4 @@
 ## 后续优先顺序
 
 1. **2016 Overwatch 的声音设计**。先按大会讲义定位混音优先级，再回到演示录音，比较画面信息被遮挡前后玩家还能听出什么。[官方讲义](https://media.gdcvault.com/gdc2016/Presentations/Lawlor_Neumann_Overwatch_Play_by_Sound.pdf)
-2. **2021 Alpha Point**。从 The Coalition 的实机演示回查目标硬件与场景约束，记录哪些具体结论能迁移到自己的工程。[Epic 议程](https://www.unrealengine.com/events/see-our-full-developer-day-schedule-for-gdc-2021)
+2. **2010 成就系统讲演**。从 Chris Hecker 的原场次和演讲者材料核实反馈与内在动机的例子，优先寻找可回查的全场转录或完整讲稿。[GDC Vault](https://www.gdcvault.com/play/1012290/Achievements-Considered-Harmful)
