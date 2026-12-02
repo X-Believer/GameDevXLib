@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 670" fill="none">
+  <defs>
+    <linearGradient id="case" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#79979b" stop-opacity=".46"/><stop offset=".51" stop-color="#20343e" stop-opacity=".85"/><stop offset="1" stop-color="#455e65"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8aafb4" stop-opacity=".27"/><stop offset=".6" stop-color="#62808b" stop-opacity=".06"/><stop offset="1" stop-color="#81a0a7" stop-opacity=".3"/>
+    </linearGradient>
+    <pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#9ab9c2" stroke-opacity=".21" stroke-width=".8"/></pattern>
+    <g id="reel" stroke-linejoin="round">
+      <circle r="45" fill="#12212b" stroke="#9ab5b6" stroke-width="2"/>
+      <circle r="39" stroke="#c3ae83" stroke-width="5" stroke-dasharray="192 12 33 9"/>
+      <circle r="31" stroke="#90a8ad" stroke-dasharray="1 4"/>
+      <circle r="19" fill="#3e514e" stroke="#a8b7b2"/><circle r="10" fill="#101c27" stroke="#beaa82"/>
+      <g stroke="#cbaf78" stroke-width="3"><path d="M0 -29v8M25 15l-7 -4M-25 15l7 -4"/></g>
+    </g>
+    <g id="bolts" stroke="#aabbbb" stroke-width="1.4">
+      <circle cx="21" cy="19" r="4"/><circle cx="325" cy="19" r="4"/><circle cx="21" cy="200" r="4"/><circle cx="325" cy="200" r="4"/>
+      <path d="m18 21 6 -4m298 4 6 -4M18 202l6 -4m298 4 6 -4"/>
+    </g>
+  </defs>
+  <g stroke="#76929a" stroke-width=".9" opacity=".48">
+    <path d="M71 425 392 596 650 451M72 439 391 610l268-151M93 387l-42 22M370 614l23 13 37-21" stroke-dasharray="5 7"/>
+    <path d="M78 420v13m-6-10 13 6M390 590v15m-7-12 14 7M639 449l19-10"/>
+    <path d="M150 252v151m219-274v151m223-51v147m-225 12v144" stroke-dasharray="3 8"/>
+  </g>
+  <g transform="matrix(.91 .48 -.91 .51 300 268)">
+    <path d="M0 0h346v222H0Z" fill="#15232c" stroke="#749096" stroke-width="2"/>
+    <path d="m0 222 346 0 9-8v10l-9 11H0Z" fill="#0b171f" stroke="#617983"/>
+    <path d="M7 8h330v204H7Z" fill="url(#mesh)" stroke="#779298"/>
+    <rect x="17" y="27" width="311" height="164" rx="14" fill="url(#case)" stroke="#829a9d" stroke-width="2"/>
+    <path d="M49 110c0-38 21-67 58-67h132c35 0 58 31 58 67s-23 65-58 65H106c-36 0-57-28-57-65Z" fill="#192a31" stroke="#c6ad7b" stroke-width="2"/>
+    <path d="M94 60h153M99 160h146" stroke="#748d90" stroke-width="4"/>
+    <use href="#reel" x="108" y="109"/><use href="#reel" x="237" y="109"/>
+    <use href="#bolts"/>
+    <g fill="#c4a16c"><path d="M293 1h34v8h-34zM18 213h25v5H18z"/><circle cx="174" cy="110" r="5"/></g>
+  </g>
+  <g transform="matrix(.91 .48 -.91 .51 300 180)">
+    <path d="M3 0h339l5 6v208l-8 8H8l-8-8V8Z" fill="url(#lid)" stroke="#b3c6c6" stroke-width="2.2"/>
+    <path d="M9 9h328v202H9Z" fill="none" stroke="#8aabaf" stroke-width="1"/>
+    <path d="M16 32h61m168 157h75M27 181l25-25m-24 35 35-35" stroke="#96b2b5" stroke-opacity=".7"/>
+    <path d="M239 12h65v12h-65z" fill="#ac8b56" fill-opacity=".65"/>
+    <use href="#bolts"/>
+  </g>
+  <g transform="matrix(.91 .48 -.91 .51 300 118)">
+    <path d="M18 24h137v43H18z" fill="#172932" stroke="#d1b98f" stroke-width="1.2"/>
+    <path d="M27 32h18m-18 8h46m-46 7h34m10 10h71" stroke="#98a9a6" stroke-width="2"/>
+    <path d="M116 33l10 5 10-5m-20 16 10-5 10 5" stroke="#dfc39b" stroke-width="3"/>
+  </g>
+  <g stroke="#b5976f" stroke-width="1.3" opacity=".8">
+    <path d="M507 364h45l41-26h51M260 235h-47l-48-30h-66M458 456h80l42 26h41"/>
+    <g fill="#d1b78d"><circle cx="507" cy="364" r="2.3"/><circle cx="260" cy="235" r="2.3"/><circle cx="458" cy="456" r="2.3"/></g>
+  </g>
+</svg>

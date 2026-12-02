@@ -3,17 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "node scripts/patch-rolling-number.mjs",
     "publish:pages": "npm run build && node scripts/check-site.mjs && node scripts/publish-pages.mjs",
     "build": "astro build && pagefind --site dist --force-language zh",
     "preview": "astro preview --host 127.0.0.1",
     "dev": "astro dev --host 127.0.0.1"
   },
   "dependencies": {
+    "@kitlangton/rolling-number": "0.4.1",
     "astro": "~4.16.19",
     "pagefind": "^1.4.0",
-    "three": "~0.180.0"
+    "three": "0.183.2"
   },
   "devDependencies": {
-    "@types/three": "~0.180.0"
+    "@types/three": "0.183.1"
   }
 }

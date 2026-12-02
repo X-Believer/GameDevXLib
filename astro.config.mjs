@@ -19,7 +19,29 @@ function projectLinks() {
   function plainText(node) {
     return node.value ?? node.children?.map(plainText).join('') ?? '';
   }
-  return tree => visit(tree, new Map());
+  return (tree, file) => {
+    visit(tree, new Map());
+    // Use the same paragraph ids as the reader so terminal excerpts have durable links.
+    const passages = [];
+    let heading = '';
+    for (const block of tree.children) {
+      if (block.type === 'heading') heading = plainText(block);
+      if (block.type !== 'paragraph') continue;
+      const inline = [...block.children];
+      // Drop trailing citation lists, preserving links which form part of a sentence.
+      while (inline.at(-1)?.type === 'link') {
+        if (!inline.some(part => part.type === 'text' && /[。！？.!?]\s*$/.test(part.value))) break;
+        inline.pop();
+        if (/^[\s·、]+$/.test(inline.at(-1)?.value ?? '')) inline.pop();
+      }
+      const text = inline.map(plainText).join('').trim();
+      if (/阅读依据|^GDC \d{4} ·/.test(text.slice(0, 85)) || /^(源码与参考|原始资料|参考资料|相关链接)$/.test(heading)) continue;
+      if (text.length >= 20 && !passages.some(p => p.heading === heading)) {
+        passages.push({ id: block.data.hProperties.id, heading, text });
+      }
+    }
+    file.data.astro.frontmatter.studyPassages = passages;
+  };
 }
 
 export default defineConfig({

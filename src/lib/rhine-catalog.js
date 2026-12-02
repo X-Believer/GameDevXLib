@@ -1,0 +1,57 @@
+import { notePath } from './paths.js';
+
+// The native array displays five lanes. Each note owns one physical slot;
+// its other subjects remain available through the library's faceted index.
+const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', '项目与路线'];
+const lanes = new Map([
+  ['教程导读', columns[0]], ['资料导读', columns[0]],
+  ['教程精读', columns[0]], ['文章精读', columns[0]],
+  ['面试题', columns[1]], ['GDC 精读', columns[2]], ['GDC 笔记', columns[3]],
+  ['项目索引', columns[4]], ['学习路线', columns[4]],
+]);
+
+const englishKinds = {
+  '教程导读': 'TUTORIAL GUIDE', '资料导读': 'REFERENCE GUIDE',
+  '教程精读': 'TUTORIAL STUDY', '文章精读': 'DEVELOPER ESSAY',
+  '面试题': 'GAS INTERVIEW', 'GDC 精读': 'GDC TALK STUDY', 'GDC 笔记': 'GDC YEARBOOK',
+  '项目索引': 'PROJECT DIRECTORY', '学习路线': 'STUDY ROUTES',
+};
+
+function excerpt(text) {
+  if (text.length <= 160) return text;
+  const complete = text.slice(0, 160).match(/^.*[。！？](?:[”’」])?/u);
+  return complete ? complete[0] : text.slice(0, 159) + '…';
+}
+
+export function createRhineCatalog(notes) {
+  const records = notes.map(note => {
+    const category = lanes.get(note.kind);
+    if (!category) throw new Error('Assign a terminal lane to note kind: ' + note.kind);
+    const href = notePath(note.id);
+    const passages = note.studyPassages.slice(0, 4).map(p => ({
+      text: excerpt(p.text),
+      heading: p.heading,
+      href: href + '#' + encodeURIComponent(p.id),
+    }));
+    return {
+      id: note.id,
+      title: note.title,
+      en: [englishKinds[note.kind], note.year].filter(Boolean).join(' / '),
+      department: note.group,
+      category,
+      date: note.year || '未标注年份',
+      lead: note.people.join(' / ') || note.editor || '未标注',
+      clearance: note.status,
+      abstract: note.subtitle,
+      source: note.sources[0].url,
+      href,
+      keywords: note.keywords,
+      headings: note.headings.map(h => ({ text: h.text, href: href + '#' + encodeURIComponent(h.slug) })),
+      passages,
+    };
+  });
+  // Rhine's startup camera selects record zero on the middle lane.
+  const first = records.findIndex(record => record.category === columns[2]);
+  if (first > 0) records.unshift(...records.splice(first, 1));
+  return { records, columns, categories: columns };
+}

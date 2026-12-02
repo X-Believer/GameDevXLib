@@ -1,34 +1,66 @@
 ---
-import Layout from '../components/Layout.astro';
-import Icon from '../components/Icon.astro';
-import ArchiveTerminal from '../components/ArchiveTerminal.astro';
-import { categories, notes, totalIn, exampleQueries } from '../lib/catalog.js';
-import { sitePath, notePath } from '../lib/paths.js';
+import { notes } from '../lib/catalog.js';
+import { createRhineCatalog } from '../lib/rhine-catalog.js';
+import { sitePath } from '../lib/paths.js';
+import { logo } from '../rhine/brand';
+import '../home-identity.css';
 
-const terminalNotes = notes.map(({ id, title, subtitle, group, kind }) => ({ id, title, subtitle, group, kind }));
-const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mistakes'].map(id => notes.find(n => n.id === id));
+const catalog = JSON.stringify(createRhineCatalog(notes)).replace(/</g, '\\u003c');
 ---
-<Layout title="资料终端" active="首页">
-  <ArchiveTerminal notes={terminalNotes} base={import.meta.env.BASE_URL} />
-  <section aria-label="检索资料" class="home-search">
-    <form class="searchbar" action={sitePath('library/')} role="search">
-      <Icon name="search" /><input type="search" name="q" aria-label="搜索学习资料" placeholder="搜索笔记、游戏、C++ 符号…" /><kbd>/</kbd><button>搜索</button>
-    </form>
-    <div class="hints"><span>试试</span>{exampleQueries.map(q => <a href={sitePath('library/?q='+encodeURIComponent(q))}>{q}</a>)}</div>
-  </section>
-  <section class="home-section">
-    <div class="section-head"><h2>资料分类</h2><a href={sitePath('library/')}>全部资料（{notes.length}）</a></div>
-    <div class="cards">{categories.map(c =>
-      <a class="card" href={sitePath('library/?category='+c.id)}>
-        <div class="card-top"><Icon name={c.icon}/><span>{totalIn(c.id)} 篇</span></div>
-        <h3>{c.name}</h3><p>{c.description}</p>
-      </a>)}</div>
-  </section>
-  <section class="home-section">
-    <div class="section-head"><h2>演讲精读</h2><a href={sitePath('library/?kind='+encodeURIComponent('GDC 精读'))}>更多精读</a></div>
-    <div class="cards">{readings.map(n => n && <a class="card" href={notePath(n.id)}>
-      <div class="card-top"><span>{n.group}</span><span>{n.speakers.join(' · ')}</span></div>
-      <h3>{n.title}</h3><p>{n.subtitle}</p>
-    </a>)}</div>
-  </section>
-</Layout>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#11181b" />
+    <meta name="description" content="Shuyang Xing 的 Unreal Engine 与游戏设计资料馆。进入三维档案终端，查阅 GAS 项目、GDC 演讲与开发者笔记。" />
+    <title>GameDevXLib · 档案终端</title>
+    <style is:inline>
+      html, body { margin: 0; min-height: 100%; background: #11181b; }
+      .gdx-access { position: fixed; left: 1rem; top: 1rem; z-index: 200; padding: .75rem 1rem; color: #e0e3dc; background: #11181b; transform: translateY(-180%); }
+      .gdx-access:focus { transform: none; }
+      #gdx-connect { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; font-family: system-ui, sans-serif; }
+      #gdx-connect svg { width: 150px; height: 90px; }
+      #gdx-connect p { margin: 3rem 0 1rem; font-size: 11px; letter-spacing: 2px; }
+      #gdx-connect hr { border: 0; height: 1px; width: 180px; background: #aaa497; }
+      #gdx-connect a { color: inherit; text-underline-offset: .25em; }
+    </style>
+  </head>
+  <body>
+    <a class="gdx-access" href={sitePath('browse/')}>跳至轻量资料目录</a>
+    <main id="viewport" aria-label="GameDevXLib 档案终端"><div id="stage"></div></main>
+    <a class="gdx-trail" href={sitePath('trails/')}>
+      <span class="gdx-trail-tag">FIELD NOTES</span>
+      <strong>研读路线 <span aria-hidden="true">↗</span></strong>
+      <span class="gdx-trail-topics">玩法程序 · 关卡设计 · 项目面试</span>
+    </a>
+    <div id="gdx-connect" role="status">
+      <div class="loading-mark"><Fragment set:html={logo} /></div>
+      <div class="entry-title"><h1>GameDevXLib</h1><p>Unreal Engine 与游戏设计档案馆</p></div>
+      <span>SHUYANG XING &nbsp; / &nbsp; GAME DEVELOPMENT</span><hr />
+      <a href={sitePath('browse/')} hidden id="gdx-recovery">打开轻量资料目录</a>
+      <nav class="entry-shortcuts" aria-label="直接阅读"><a href={sitePath('browse/')}>轻量目录</a><a href={sitePath('trails/')}>研读路线</a></nav>
+    </div>
+    <script type="application/json" id="gdx-rhine-records" set:html={catalog}></script>
+    <script>
+      import { sitePath } from '../lib/paths.js';
+      const modeKey = 'gdx-archive-mode';
+      const requested = new URLSearchParams(location.search).get('mode');
+      let preferred = requested;
+      try {
+        if (requested === '3d' || requested === 'lite') localStorage.setItem(modeKey, requested);
+        else preferred = localStorage.getItem(modeKey);
+      } catch { /* Storage can be unavailable in a private or embedded browser. */ }
+      const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      if (preferred === 'lite' || (preferred !== '3d' && network?.saveData)) {
+        location.replace(sitePath('browse/'));
+      } else {
+        const surface = document.getElementById('gdx-connect')!;
+        import('../rhine/main').then(() => surface.remove()).catch(() => {
+          surface.querySelector('span')!.textContent = '终端未能载入';
+          surface.querySelector<HTMLAnchorElement>('a')!.hidden = false;
+        });
+      }
+    </script>
+  </body>
+</html>

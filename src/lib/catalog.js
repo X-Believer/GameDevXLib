@@ -87,6 +87,7 @@ export const notes = Object.entries(files)
       ...parsed.data,
       id,
       people: [...new Set([...sourceAuthors, ...speakers, ...interviewees])],
+      studyPassages: file.frontmatter.studyPassages,
       headings: file
         .getHeadings()
         .filter((h) => h.depth === 2 || h.depth === 3),
