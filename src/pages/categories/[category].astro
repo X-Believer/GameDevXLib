@@ -30,7 +30,7 @@ const sections = Array.from(groups, ([name, records]) => ({
       <a class="find" href={sitePath('library/?category=' + category.id)}>在本类中全文检索 <span aria-hidden="true">↗</span></a>
       </div>
       <nav class="sections" aria-label="本类分组">
-        <h2>{category.id === 'gas' ? '题型' : '材料类型'}<small>共 {articles.length} 篇</small></h2>
+        <h2>{category.id === 'gas' ? '题型' : '材料类型'}<a class="all-articles" href="#reading-list">全部 {articles.length} 篇 ↓</a></h2>
         <div>{sections.map(s => <a href={'#' + s.id} style={'--share:' + (100*s.records.length/articles.length) + '%'}>
           <span>{s.name}</span><small>{s.records.length} 篇</small>
         </a>)}</div>
@@ -42,7 +42,7 @@ const sections = Array.from(groups, ([name, records]) => ({
       </a>)}
     </nav>
     <div class="index-body">
-      <div class="index-groups">{sections.map(s => <section aria-labelledby={s.id}>
+      <div class="index-groups" id="reading-list" tabindex="-1">{sections.map(s => <section aria-labelledby={s.id}>
         <h2 id={s.id}>{s.name}</h2>
         <ul>{s.records.map(n => <li><a href={notePath(n.id)}>
           <span class="citation">{[n.year, n.people.slice(0, 2).join(' · ') || n.group].filter(Boolean).join(' / ')}</span>
@@ -58,7 +58,7 @@ const sections = Array.from(groups, ([name, records]) => ({
   .index-title { display:grid; grid-template-columns:1fr minmax(18rem,.88fr); align-items:center; gap:2rem; padding:clamp(1rem,3vw,2.5rem); border:1px solid #405963; border-inline-start:4px solid #b89a69; background:linear-gradient(112deg,#1e3443,#101d26 82%); }
   .sections { border-inline-start:1px solid #47616e; padding-inline-start:clamp(.9rem,2vw,1.8rem); }
   .sections h2 { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 .3rem; font-size:1.05rem; color:#eceddf; }
-  .sections h2 small { font-size:.78rem; color:#bfcbd0; font-weight:400; }
+  .sections h2 .all-articles { font-size:.85rem; color:#e7d0a6; font-weight:500; background:none; }
   .sections div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.3rem; }
   .sections a { display:flex; justify-content:space-between; gap:.2rem; padding-block:.25rem; color:#d0dbe0; font-size:.86rem; background:linear-gradient(to right,#d4b780 var(--share),#384e5b var(--share)) left bottom .3rem / 100% 2px no-repeat; }
   .sections a small { color:#c4cbcb; white-space:nowrap; font-variant-numeric:tabular-nums; }
