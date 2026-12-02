@@ -593,14 +593,14 @@ function updateSelection(navigation?: ArchiveNavigation) {
   const r = records[selected];
   const { lane } = fileLocation(selected);
   const files = columnFiles(lane);
-  const source = r.sources[0];
   $(".selected-record").dataset.lane = String(lane);
   $("#record-category").textContent = r.category;
   $("#record-accession").textContent = "GDX / " + String(selected + 1).padStart(3, "0");
   $("#record-heading").textContent = r.title;
   const sourceLink = $<HTMLAnchorElement>("#record-source");
-  sourceLink.href = source.url;
-  sourceLink.textContent = source.label;
+  sourceLink.href = r.source;
+  const sourceHost = sourceLink.hostname.replace(/^www\./, "");
+  sourceLink.textContent = r.lead === "未标注" ? sourceHost : r.lead + " · " + sourceHost;
   const fullArticle = $<HTMLAnchorElement>("#record-full");
   fullArticle.href = r.href;
   fullArticle.setAttribute("aria-label", "阅读全文 · " + r.title);
