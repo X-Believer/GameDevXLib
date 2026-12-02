@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11181B"><title>贴墙时，镜头为什么总跟玩家抢方向？ · GameDevXLib</title><link rel="stylesheet" href="/GameDevXLib/_astro/index.DwSgxBh-.css">
+<style>.save-note[data-astro-cid-o7xclub4]{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:#a6b0b1;font-size:.9rem;margin-block:1rem}button[data-astro-cid-o7xclub4]{border:1px solid #536166;border-radius:3px;background:#202a2f;color:#e0e3dc;padding:.4rem .8rem;cursor:pointer}button[data-astro-cid-o7xclub4][aria-pressed=true]{border-color:#c5a16b;color:#e3c698}.save-note[data-astro-cid-o7xclub4] a[data-astro-cid-o7xclub4]{text-decoration:underline}
+</style><script type="module" src="/GameDevXLib/_astro/hoisted.CqZWKPqe.js"></script></head> <body> <a class="skip" href="#main">跳至正文</a> <header class="global-header"> <div class="shell bar"> <a class="brand" href="/GameDevXLib/"><span class="brand-mark" aria-hidden="true">X</span><b>GameDevXLib</b></a> <nav aria-label="主导航"><a href="/GameDevXLib/">首页</a><a href="/GameDevXLib/library/">资料库</a><a href="/GameDevXLib/library/?category=gas">面试题</a><a href="/GameDevXLib/library/?category=gdc">GDC 年鉴</a><a href="/GameDevXLib/saved/">阅读清单</a></nav> <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库"> <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 20c-4 1-4-2-6-2 m12 4v-4c0-1-.3-1.6-.9-2.1 3-.3 6-1.5 6-6 0-1.3-.4-2.4-1.2-3.2.1-.4.5-1.8-.1-3.2 0 0-1-.3-3.4 1.2a12 12 0 0 0-6.1 0C7 3.2 6 3.5 6 3.5c-.6 1.4-.2 2.8-.1 3.2C5.1 7.5 4.7 8.6 4.7 9.9c0 4.5 3 5.7 6 6-.5.4-.8 1-.9 1.8V22"></path></svg><span>GitHub</span> </a> </div> </header> <main class="shell" id="main"> <article class="reader" data-pagefind-body> <nav class="crumb" aria-label="面包屑" data-pagefind-ignore> <a id="back-to-search" data-result="result-gdc-2014-camera-mistakes" hidden>返回检索结果</a> <a href="/GameDevXLib/">首页</a><span>/</span><a href="/GameDevXLib/library/?category=gdc">GDC 年鉴</a> </nav> <h1 data-pagefind-meta="title" data-pagefind-weight="10">贴墙时，镜头为什么总跟玩家抢方向？</h1> <div class="reader-meta"> <span data-pagefind-filter="kind" data-pagefind-meta="kind">GDC 精读</span> <span data-pagefind-filter="group" data-pagefind-meta="group">GDC 2014</span> <span data-pagefind-filter="status">全场转录精读</span> <span data-pagefind-filter="year">2014</span> <span data-pagefind-filter="category:gdc"></span><span data-pagefind-filter="category:design"></span><span data-pagefind-filter="category:engine"></span> </div> <div class="credits"> <p>演讲者 <a data-pagefind-filter="person" href="/GameDevXLib/library/?person=John%20Nesky">John Nesky</a></p>  </div> <p class="subtitle" data-pagefind-weight="3">逐段读 John Nesky 的 50 Camera Mistakes，用 Journey 的避障、重构图与镜头提示，设计可复测的第三人称相机。</p> <div class="save-note" data-pagefind-ignore data-astro-cid-o7xclub4> <button type="button" data-save-id="gdc-2014-camera-mistakes" aria-pressed="false" hidden data-astro-cid-o7xclub4>加入阅读清单</button> <a href="/GameDevXLib/saved/" data-astro-cid-o7xclub4>我的阅读清单</a> <span role="status" data-astro-cid-o7xclub4></span> </div>   <p class="keywords" data-pagefind-weight="8">50 Camera Mistakes Journey 风之旅人 SpringArm 第三人称镜头 相机避障 FOV 模拟晕动</p> <details class="toc" open> <summary>文章目录</summary> <ul><li><a href="#相机的首个参数是玩家必须看见什么">相机的首个参数，是玩家必须看见什么</a></li><li><a href="#有三种不同的撞墙">有三种不同的「撞墙」</a></li><li><a href="#为什么画面清楚了玩家却走错了">为什么画面清楚了，玩家却走错了</a></li><li><a href="#自动镜头何时让位">自动镜头何时让位</a></li><li><a href="#ue-练习让一次冲突可以复现">UE 练习：让一次冲突可以复现</a></li></ul> </details> <div class="prose"><p id="p-03979c31f10d">本文从开场读到听众问答，最后一个字幕时间为 1:00:41。转录包含专名和术语误听，讲者身份以 GDC 节目页为准。下面按设计决策整理，时间链接都指向大会录像的相应位置。</p>
+<h2 id="相机的首个参数是玩家必须看见什么">相机的首个参数，是玩家必须看见什么</h2>
+<p id="p-4e598b460124">《风之旅人》要求玩家既能看角色的身体，又能自由观察四周。采用可旋转第三人称后，设计师就得同时给角色和摄影机留出空间。Nesky 先谈选镜头和建关卡，再谈碰撞与插值。这给关卡评审提供了一个次序：先在狭桥边让玩家判断脚下还剩多宽，再决定是否开放全部转角。路径朝向、可见的落脚点和背景地标，比镜头样条是否平滑更早决定这段体验能否成立。<a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=173s">开场与三种镜头，02:53</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=360s">镜头与关卡配合，06:00</a></p>
+<h2 id="有三种不同的撞墙">有三种不同的「撞墙」</h2>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>讲者的处理</th>
+<th>用它检查自己的玩法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>障碍即将从侧面插进视线</td>
+<td>在角色与镜头的连线完全受阻前，朝侧边探测，给绕行动作留时间。</td>
+<td>在转角前后画出摄像机轨迹；若首次调整已经是一帧内的大幅缩短，当前检测只解决了穿墙。</td>
+</tr>
+<tr>
+<td>玩家偏偏想朝障碍那侧看</td>
+<td>保留手动转向意图，让镜头距离承担避障任务。</td>
+<td>持续向右拨摇杆，记录输出偏航的方向。这里可以牺牲景别，仍应让玩家知道操作被接受了。</td>
+</tr>
+<tr>
+<td>细柱短暂遮住角色</td>
+<td>可允许细柱短时切断视线，仍然保护相机本体免于进入柱子。</td>
+<td>分开记录角色遮挡时长和近裁剪面穿模次数。只追求「视线每帧畅通」可能让狭窄空间的镜头反复跳动。</td>
+</tr>
+</tbody>
+</table>
+<p id="p-4734a5b5e8e9">三例共享一条可解释的仲裁规则。同一帧先确定谁有权改变偏航，再用距离、俯仰或横移处理余下约束。沙丘、身后墙角与侧边障碍的空间关系不同，各自需要的避让方向也不同。讲者在末尾反对把所有约束揉成一个难以预测的优化目标，因为设计师必须知道，下一次调参究竟会改变哪种行为。<a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=774s">侧探与手动冲突，12:54</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=940s">七个自由度与细柱，15:40</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=1080s">坡面与墙角，18:00</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=3397s">第 50 条，56:37</a></p>
+<h2 id="为什么画面清楚了玩家却走错了">为什么画面清楚了，玩家却走错了</h2>
+<p id="p-fa7f7f56b3fa">切镜会突然改变「摇杆向前」对应的世界方向。玩家的手指还保持原位，但刚才那步动作已经换了一套坐标。即使玩家很快适应操作，空间记忆也需要地标来重新校准。另一个更小的例子是把角色摆在画面三分线上。《风之旅人》允许静止时偏心构图，跑起来又回到中央；讲者用《汪达与巨像》的骑马操作说明，前进与转向分开的输入方式可以容许不同构图。<a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=1440s">切镜与方向感，24:00</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=1980s">三分法反例，33:00</a></p>
+<p id="p-39f705776c5a">由此可以设计一个输入回放：角色沿窄桥向前，保持同一摇杆向量穿过相机触发区。逐帧绘制世界速度方向、屏幕中角色偏离中心的距离和出口是否可见。如果玩家被「带」向桥边，先单独关闭视角过渡，再单独关闭移动输入重映射。这个对照可把由构图造成的判断误差，与输入向量计算造成的路径偏转区分开。</p>
+<h2 id="自动镜头何时让位">自动镜头何时让位</h2>
+<p id="p-3dd2e2a85076">程序探测可以发现几何形状，关卡作者才知道远山、同伴或落脚点为什么值得看。Nesky 用距离选择重构图的方法：两名相邻角色交错时，拉远一点就能保持双方在画面内；很远的地平线目标更适合通过旋转进入画面。玩家亲手改变方向后，再次施加作者提示应留出间隔，否则松开摇杆的瞬间就会失去刚选好的观察方向。<a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=2196s">关卡提示，36:36</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=2356s">近目标与远目标，39:16</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=2530s">手动控制后的延时，42:10</a></p>
+<p id="p-4e83d87b248d">到了舒适度一节，讲者还区分震屏、步态起伏、视野变化和高速过渡。给关键冲击加震动，与让所有玩家承受同样幅度，是两个可以独立测试的决定。答问时他指出不同人的触发因素可能不同。因此一次测试应允许参与者按自己的节奏停下，并分别说明哪类镜头变化造成不适。<a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=2880s">视野与震屏，48:00</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=3196s">快速过渡，53:16</a> · <a href="https://www.youtube.com/watch?v=C7307qRmlMI&#x26;t=3492s">问答，58:12</a></p>
+<h2 id="ue-练习让一次冲突可以复现">UE 练习：让一次冲突可以复现</h2>
+<p id="p-cc6eb58881c1">在同一张灰盒地图放置转角、细柱、沙坡和双角色交错区。用 Spring Arm 的基础碰撞作为 A 版，B 版增加侧探与手动偏航优先。两版回放相同的移动和观察输入。以帧为单位记录「手动偏航量、自动偏航量、实际镜头距离、视线是否被挡、是否穿模」。验收时问三个问题：是否少了与手动输入反向的帧？相机与场景相交的次数是否增加？细柱造成的短遮挡是否仍允许玩家判断角色的运动？</p>
+<p id="p-2311741d7f11">把调试画面和镜头实际画面并排保存，再把同一规则放到瞄准、骑乘或飞行模式重跑。各模式完成的任务不同，若拉近镜头保住了角色却让玩家看不到落点，就应为这个模式修改优先级。以上为本站提出的实验，尚未在本项目中取得运行数据。</p></div> <aside class="article-end" data-pagefind-ignore> <details class="sources"><summary>原始资料（3）</summary><ul><li><a href="https://www.gdcvault.com/play/1020460/">GDC Vault · 50 Camera Mistakes</a></li><li><a href="https://www.youtube.com/watch?v=C7307qRmlMI">GDC 官方全场录像</a></li><li><a href="https://dklassic.github.io/GDC-transcript/?v=C7307qRmlMI">按官方视频 ID 对应的机器转录</a></li></ul></details> <h2>关联阅读</h2><a class="related" href="/GameDevXLib/notes/gdc-2014/">50 Camera Mistakes 相机首先是信息系统</a><a class="related" href="/GameDevXLib/notes/gas-8/">从 UGDGA_FireGun 追踪开火链路</a><a class="related" href="/GameDevXLib/notes/gdc-2016/">Overwatch 用声音呈现战斗信息</a> </aside> <span class="copy-status" role="status"></span> </article> </main> <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href="/GameDevXLib/notes/shuyang-projects/">关于我与项目</a><a href="https://github.com/X-Believer">GitHub</a></footer>  </body> </html> 

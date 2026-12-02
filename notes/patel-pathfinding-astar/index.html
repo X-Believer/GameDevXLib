@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11181B"><title>AI 明明离目标更近，为什么还走贵了？ · GameDevXLib</title><link rel="stylesheet" href="/GameDevXLib/_astro/index.DwSgxBh-.css">
+<style>.save-note[data-astro-cid-o7xclub4]{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:#a6b0b1;font-size:.9rem;margin-block:1rem}button[data-astro-cid-o7xclub4]{border:1px solid #536166;border-radius:3px;background:#202a2f;color:#e0e3dc;padding:.4rem .8rem;cursor:pointer}button[data-astro-cid-o7xclub4][aria-pressed=true]{border-color:#c5a16b;color:#e3c698}.save-note[data-astro-cid-o7xclub4] a[data-astro-cid-o7xclub4]{text-decoration:underline}
+</style><script type="module" src="/GameDevXLib/_astro/hoisted.CqZWKPqe.js"></script></head> <body> <a class="skip" href="#main">跳至正文</a> <header class="global-header"> <div class="shell bar"> <a class="brand" href="/GameDevXLib/"><span class="brand-mark" aria-hidden="true">X</span><b>GameDevXLib</b></a> <nav aria-label="主导航"><a href="/GameDevXLib/">首页</a><a href="/GameDevXLib/library/">资料库</a><a href="/GameDevXLib/library/?category=gas">面试题</a><a href="/GameDevXLib/library/?category=gdc">GDC 年鉴</a><a href="/GameDevXLib/saved/">阅读清单</a></nav> <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库"> <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 20c-4 1-4-2-6-2 m12 4v-4c0-1-.3-1.6-.9-2.1 3-.3 6-1.5 6-6 0-1.3-.4-2.4-1.2-3.2.1-.4.5-1.8-.1-3.2 0 0-1-.3-3.4 1.2a12 12 0 0 0-6.1 0C7 3.2 6 3.5 6 3.5c-.6 1.4-.2 2.8-.1 3.2C5.1 7.5 4.7 8.6 4.7 9.9c0 4.5 3 5.7 6 6-.5.4-.8 1-.9 1.8V22"></path></svg><span>GitHub</span> </a> </div> </header> <main class="shell" id="main"> <article class="reader" data-pagefind-body> <nav class="crumb" aria-label="面包屑" data-pagefind-ignore> <a id="back-to-search" data-result="result-patel-pathfinding-astar" hidden>返回检索结果</a> <a href="/GameDevXLib/">首页</a><span>/</span><a href="/GameDevXLib/library/?category=design">游戏设计</a> </nav> <h1 data-pagefind-meta="title" data-pagefind-weight="10">AI 明明离目标更近，为什么还走贵了？</h1> <div class="reader-meta"> <span data-pagefind-filter="kind" data-pagefind-meta="kind">文章精读</span> <span data-pagefind-filter="group" data-pagefind-meta="group">Red Blob Games</span> <span data-pagefind-filter="status">原文精读</span>  <span data-pagefind-filter="category:design"></span><span data-pagefind-filter="category:engine"></span><span data-pagefind-filter="category:authors"></span> </div> <div class="credits"> <p>原资料作者 <a data-pagefind-filter="person" href="/GameDevXLib/library/?person=Amit%20Patel">Amit Patel</a></p>  </div> <p class="subtitle" data-pagefind-weight="3">精读 Amit Patel 的 A* 入门，用一张四节点的门与走廊图，把游戏规则、搜索次序和实际移动分开验证。</p> <div class="save-note" data-pagefind-ignore data-astro-cid-o7xclub4> <button type="button" data-save-id="patel-pathfinding-astar" aria-pressed="false" hidden data-astro-cid-o7xclub4>加入阅读清单</button> <a href="/GameDevXLib/saved/" data-astro-cid-o7xclub4>我的阅读清单</a> <span role="status" data-astro-cid-o7xclub4></span> </div>   <p class="keywords" data-pagefind-weight="8">A* AStar 寻路 游戏 AI Dijkstra 图搜索 启发式 Red Blob Games</p> <details class="toc" open> <summary>文章目录</summary> <ul><li><a href="#最短是由图定义的">「最短」是由图定义的</a></li><li><a href="#一条直达边足以让错误的提前退出暴露出来">一条直达边，足以让错误的提前退出暴露出来</a></li><li><a href="#给传送门定价时启发式也要重审">给传送门定价时，启发式也要重审</a></li><li><a href="#ue-练习判错时把责任定位到一层">UE 练习：判错时把责任定位到一层</a></li></ul> </details> <div class="prose"><p id="p-4f4cf7329be8">本文完整阅读 2014 年发布的 <em>Introduction to the A* Algorithm</em>，覆盖地图表示、广度优先、提前退出、移动成本、启发式与文末选型。配套实现页用于定位 C++ 示例，下文的门与走廊案例为本站另建的实验。<a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">原文</a></p>
+<h2 id="最短是由图定义的">「最短」是由图定义的</h2>
+<p id="p-5a06e4554f2f">把出口画在玩家正前方，并不表示 AI 知道出口的门能推开。Patel 的第一幅对照图让外观不同的地图共用一套节点和边。由此可以先问关卡设计师：这扇门代表一次耗时的通行，还是玩家取得钥匙前根本无法采取的行动？前者可以用较贵的边表示，后者需要根据角色状态确定这条边是否存在。如果沿途会捡到钥匙，「同一地点、有钥匙」和「同一地点、无钥匙」甚至应当是两个搜索状态。后一句是本文对作者建模原则的应用。<a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">原文「Representing the map」</a></p>
+<h2 id="一条直达边足以让错误的提前退出暴露出来">一条直达边，足以让错误的提前退出暴露出来</h2>
+<p id="p-22e87cc90dba">设 S 为起点、G 为出口，B、C 为绕路走廊的两个转角。直达重门一次通行耗时 9 秒；绕路的三条边依次耗时 1、2、1 秒。队列第一次扩展 S 时就能发现 G。此刻的 9 秒只是第一份报价，尚未与绕路比较。若把「目标加入队列」写成成功返回，搜索会稳定地产生一条昂贵路线。作者把通用的结束检查放在队列取出节点时，这使得按总代价排序的队列有机会先处理更便宜的分支。<a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">原文「Early exit」「Movement costs」</a></p>
+<p id="p-ba2a1dd874f6">给 S、B、C、G 赋坐标 (0,0)、(0,1)、(2,1)、(2,0)。在这四条边上，曼哈顿距离乘以每格 1 秒，给出剩余时间的一个下界。固定相同的图与邻居顺序，只替换从优先队列取节点的依据，本地重算得到下表。取出顺序包含目标。</p>
+<table>
+<thead>
+<tr>
+<th>排序依据</th>
+<th>取出顺序</th>
+<th>到达 G 的成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只看预计还需的时间 h</td>
+<td>S、G</td>
+<td>9 秒</td>
+</tr>
+<tr>
+<td>只看已经花费的时间 g</td>
+<td>S、B、C、G</td>
+<td>4 秒</td>
+</tr>
+<tr>
+<td>同时看 g + h</td>
+<td>S、B、C、G</td>
+<td>4 秒</td>
+</tr>
+</tbody>
+</table>
+<p id="p-e7adbdb1809e">A* 在本例没有比 Dijkstra 少取节点。它成立的理由是答案仍为 4，且在更大地图上有机会减少无关方向的扩展。代码评审可以就此问两件事：发现更便宜前驱时是否更新累计成本并重新排队？抵达目标所采用的终止条件，是否和队列实际优先级匹配？原文的可拖动墙体演示能直观看到贪心搜索在障碍物前选错方向。<a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">原文「Heuristic search」「The A* algorithm」</a></p>
+<h2 id="给传送门定价时启发式也要重审">给传送门定价时，启发式也要重审</h2>
+<p id="p-f21f237b08d3">若同一扇门接下来改成无需等候的传送门，远距离可以低成本跨过。原先按每格一秒估价的函数就可能高估代价。此时「直线更短」和「时间更少」的关系已经变了。一个可检验的做法是先设 h=0 建立对照，再设计有明确下界的新估价。测试应比较总通行成本，不能只看调试绘制出来的折线长度。即使两版都最优，路径本身也可能不同，因为并列最短路可以有多条。<a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">原文「The A* algorithm」「More」</a></p>
+<p id="p-4076a4d5019f">若问题是「所有刷怪点到同一出口的剩余时间」，还可以在反向图上从出口运行一次 Dijkstra，供多个角色查询。对于单向门，构造反向图时保留原边的费用并反转方向。这个推导利用了作者对「到一个点」和「到所有点」两种需求的区分。它不处理两只角色在门口互相挡路，局部避让仍需另一层行为。<a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">原文「More」</a></p>
+<h2 id="ue-练习判错时把责任定位到一层">UE 练习：判错时把责任定位到一层</h2>
+<p id="p-3c764ef924f0">在调试关卡放四个 Target Point，用数据表记录有向边和秒数。先验证上述 9 对 4 的结果，再让 AI 角色沿节点实际移动。每轮保留三列记录：规划返回的节点序列、各边的配置成本、角色真实通过时间。只改变重门的等候时间重跑；若规划仍选旧路，检查缓存和边权刷新；若规划正确但移动迟迟到不了，单独复查开门行为、过门宽度与转弯动作。</p>
+<p id="p-3104b4e8f5c8">最后断开所有通往 G 的边，检查返回「不可达」时是否还尝试回溯前驱。前文表格是独立图搜索实测值，这个 UE 关卡练习尚待引擎内验证。<a href="https://www.redblobgames.com/pathfinding/a-star/implementation.html">作者的 C++ 实现与排错章节</a></p></div> <aside class="article-end" data-pagefind-ignore> <details class="sources"><summary>原始资料（2）</summary><ul><li><a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Amit Patel · Introduction to the A* Algorithm（含互动图与代码）</a></li><li><a href="https://www.redblobgames.com/pathfinding/a-star/implementation.html">配套实现索引 · Implementation of A*</a></li></ul></details> <h2>关联阅读</h2><a class="related" href="/GameDevXLib/notes/gdc-2009/">Left 4 Dead 用 AI Director 管理紧张与喘息</a><a class="related" href="/GameDevXLib/notes/gdc-2013/">Mark of the Ninja 先找出品类成立的原因</a> </aside> <span class="copy-status" role="status"></span> </article> </main> <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href="/GameDevXLib/notes/shuyang-projects/">关于我与项目</a><a href="https://github.com/X-Believer">GitHub</a></footer>  </body> </html> 
