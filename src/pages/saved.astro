@@ -6,7 +6,7 @@ const entries=notes.map(n=>({id:n.id,title:n.title,kind:n.kind,href:notePath(n.i
 ---
 <Layout title="我的阅读清单" active="阅读清单">
   <section class="library"><h1>我的阅读清单</h1><p>收藏保存在当前浏览器。最近加入的资料排在最前。</p>
-    <p role="status" id="saved-summary"></p><ol id="saved-results"></ol><a href={sitePath('library/')}>浏览资料库</a><noscript>启用 JavaScript 后可以管理阅读清单。</noscript>
+    <p role="status" id="saved-summary"></p><ol id="saved-results"></ol><a id="saved-browse" href={sitePath('library/')}>浏览资料库</a><noscript>启用 JavaScript 后可以管理阅读清单。</noscript>
   </section>
 </Layout>
 <script type="application/json" id="saved-catalog" set:html={JSON.stringify(entries).replace(/</g,'\\u003c')}></script>
@@ -19,17 +19,78 @@ type Note={id:string;title:string;kind:string;href:string};
 const all:Note[]=JSON.parse(document.getElementById('saved-catalog')!.textContent!);
 const catalog=new Map(all.map(n=>[n.id,n]));
 const list=document.getElementById('saved-results')!, status=document.getElementById('saved-summary')!;
-function draw(){
-  const entries=savedEntries().map(id=>catalog.get(id)).filter((n):n is Note=>Boolean(n));
-  status.textContent=entries.length?'已收藏 '+entries.length+' 篇':'清单里还没有资料。打开任一文章，选择「加入阅读清单」。';
-  list.replaceChildren(...entries.map((n,index)=>{
-    const li=document.createElement('li');li.className='saved-row';
-    const link=document.createElement('a');link.href=n.href;link.textContent=n.title;
-    const remove=document.createElement('button');remove.type='button';remove.textContent='移出';remove.setAttribute('aria-label','移出 '+n.title);
-    remove.addEventListener('click',()=>{try{toggleSaved(n.id);draw();const remaining=list.querySelectorAll('button');(remaining[Math.min(index,remaining.length-1)]||document.querySelector<HTMLAnchorElement>('a[href$="/library/"]'))?.focus();}catch{status.textContent='浏览器未允许本地保存。';}});
-    li.append(link,remove);return li;
-  }));
-}
-watchList(draw);
-</script>
+type FocusTarget = { id: string; index: number; control: 'a' | 'button' };
+const browse = document.getElementById('saved-browse')!;
+let lastOrder: string | undefined;
 
+function activeRow(): FocusTarget | undefined {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement) || !list.contains(active)) return;
+  const row = active.closest('li');
+  if (!row?.dataset.note) return;
+  return {
+    id: row.dataset.note,
+    index: Array.from(list.children).indexOf(row),
+    control: active instanceof HTMLButtonElement ? 'button' : 'a',
+  };
+}
+
+function restore(target: FocusTarget) {
+  const rows = Array.from(list.children);
+  const row = rows.find(row => (row as HTMLElement).dataset.note === target.id)
+    ?? rows[Math.min(target.index, rows.length - 1)];
+  (row?.querySelector<HTMLElement>(target.control) ?? browse).focus();
+}
+
+function draw(target?: FocusTarget) {
+  const entries = savedEntries().map(id => catalog.get(id)).filter((n): n is Note => Boolean(n));
+  const order = entries.map(n => n.id).join(' ');
+  if (order === lastOrder) {
+    if (target) restore(target);
+    return;
+  }
+
+  const previous = target ?? activeRow();
+  const rows = entries.map((note, index) => {
+    const row = document.createElement('li');
+    row.className = 'saved-row';
+    row.dataset.note = note.id;
+    const link = document.createElement('a');
+    link.href = note.href;
+    link.textContent = note.title;
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      history.replaceState({ ...history.state, savedReturn: { id: note.id, index, control: 'a' } }, '');
+    });
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '移出';
+    remove.setAttribute('aria-label', '移出 ' + note.title);
+    remove.addEventListener('click', () => {
+      try {
+        toggleSaved(note.id);
+        draw({ id: note.id, index, control: 'button' });
+      } catch {
+        status.textContent = '浏览器未允许本地保存。';
+      }
+    });
+    row.append(link, remove);
+    return row;
+  });
+  list.replaceChildren(...rows);
+  lastOrder = order;
+  const summary = entries.length ? '已收藏 ' + entries.length + ' 篇' : '清单里还没有资料。打开任一文章，选择「加入阅读清单」。';
+  if (status.textContent !== summary) status.textContent = summary;
+  if (previous) restore(previous);
+}
+
+watchList(() => {
+  const target: FocusTarget | undefined = history.state?.savedReturn;
+  if (target) {
+    const { savedReturn, ...rest } = history.state;
+    history.replaceState(rest, '');
+  }
+  draw(target);
+});
+</script>
