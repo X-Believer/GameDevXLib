@@ -44,7 +44,9 @@ for (const [file, html] of cache) {
       .join("/")
       .replace(/index\.html$/, "");
   for (const match of html.matchAll(/\b(?:href|src|action)="([^"]+)"/g)) {
-    const url = new URL(match[1].replaceAll("&amp;", "&"), host + canonical);
+    // Astro can escape query separators as decimal character references.
+    const href = match[1].replace(/&(?:amp|#0*38|#x0*26);/gi, "&");
+    const url = new URL(href, host + canonical);
     if (url.origin !== host) continue;
     if (!url.pathname.startsWith(base)) {
       failures.push([canonical, url.pathname, "outside project path"]);
