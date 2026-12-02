@@ -1,6 +1,6 @@
 # GDC 2008–2026 选题与原始材料
 
-年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，七场通读了与官方录像对应的英语机器转录。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴覆盖 2008–2026 共 19 个年度。四场精读以作者讲稿为依据，八场通读了与官方录像对应的英语机器转录。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | 2009 | Left 4 Dead 的合作与重玩 | Valve 公开 71 页原始讲义，可按页核对合作机制、导演节奏和生成规则。现场发言全文待核。[Valve 讲义](https://cdn.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf) |
 | 2010 | Achievements Considered Harmful? | Vault 保留 Hecker 本场会议信息及录像入口。此次打开讲者旧站遇到维护页，现场发言全文待核。[GDC Vault](https://www.gdcvault.com/play/1012290/Achievements-Considered-Harmful) |
 | 2010 | Ernest Adams 谈单人、对局与持久世界 | 完成作者整理稿精读。讲者注明本稿近似还原 2010 年 3 月 13 日的发言，大学公开 PDF 附录 T 第 198–215 页包含完整文本及文中引用的早期资料图版。同年 Hecker 的成就设计场次保留原有材料状态。[作者讲稿](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=198) · [GDC Vault](https://gdcvault.com/play/1012332/Single-Player-Multiplayer-MMOG-Design) |
-| 2011 | DOOM 经典复盘 | GDC 视频 ID 已匹配到社区字幕目录，可开始逐段校对 Tom Hall 与 John Romero 的回忆。[官方录像](https://www.youtube.com/watch?v=NnkCujnYNSo) · [转录入口](https://dklassic.github.io/GDC-transcript/?v=NnkCujnYNSo) |
+| 2011 | DOOM 经典复盘 | 已通读 Tom Hall 与 John Romero 全场英语机器转录，含现场问答，最后一条字幕结束于 58:48。核对了 E1M2 楼梯与后来公开的 Linux DOOM 渲染代码。文章附 16 处录像定位。[官方录像](https://www.youtube.com/watch?v=NnkCujnYNSo) · [完整字幕](https://raw.githubusercontent.com/dklassic/GDC-transcript/main/static/src/subtitle/NnkCujnYNSo.srt) |
 | 2012 | Sid Meier 的有趣决策 | 完成全场转录精读，含问答，覆盖信息、反馈、后果持续时间和后盘重复。[官方录像](https://www.youtube.com/watch?v=WggIdtrqgKg) |
 | 2013 | Designing Mark of the Ninja | 完成作者讲稿精读，通读这场的 Word 原稿，并用 83 张配套幻灯核对。讲稿与现场即兴表述有差异。另两位 Klei 开发者的制作复盘属于别场。[作者提供的文本与幻灯](https://www.above49.ca/2013/04/gdc-13-slides-text.html?m=0) · [大会目录](https://www.gdcvault.com/play/1017791/Of-Choice-and-Breaking-New) |
 | 2014 | 50 Camera Mistakes | 完成全场转录精读，含问答。可从具体案例回查镜头碰撞、玩家意图和运动不适。[官方录像](https://www.youtube.com/watch?v=C7307qRmlMI) |
@@ -31,4 +31,3 @@
 
 1. **2009 Left 4 Dead**。原始讲义已齐，可以先按页读出合作机制与导演节奏之间的关系，再决定是否从讲义精读扩充为会场全文精读。[Valve 讲义](https://cdn.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf)
 2. **2022 Knockout City**。与 2017《守望先锋》和 2018 格斗回滚放在一起，适合比较世界快照、确定性执行和多人预测的不同约束。先从公开录像核对实体系统的演示，再与讲者的 Viper 工程文章交叉阅读。[大会场次](https://www.gdcvault.com/play/1028073/-Knockout-City-s-Parallel) · [讲者原文](https://medium.com/velan-studios/introducing-viper-273d41b8c507)
-3. **2011 DOOM**。大会录像已匹配到相应社区转录，可继续核对经典游戏的原型、技术限制和团队取舍。[DOOM 转录](https://dklassic.github.io/GDC-transcript/?v=NnkCujnYNSo)
