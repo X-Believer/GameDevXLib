@@ -21,6 +21,8 @@
 
 **[v2.2.0](https://github.com/X-Believer/GameDevXLib/tree/v2.2.0)**　抽出档案后展开原创阅读面板，显示作者、一手来源和章节直链。1600 × 900、390 × 844、320 × 640 三个视口的全文按钮分别高 45、44、44 CSS 像素，滚动长摘记时位置稳定。五个栏目均有名称与识别色。检索片段突出匹配词，连续换词时方向键跟随最新结果。新增四篇精读，扩写一篇 Unreal Directive 指南，共 59 篇。[桌面预览](screenshots/reader-v22/desktop.jpg) · [手机预览](screenshots/reader-v22/mobile.jpg) · [GDC 原始材料](gdc-materials.md)
 
+**[v2.3.0](https://github.com/X-Believer/GameDevXLib/tree/v2.3.0)**　欢迎片头用五层工程图纸呈现 Shuyang Xing 的资料馆。栏目数量从构建时目录推导，减弱动态时直接进入阵列。轻量目录把检索提前，在图上用 30、33、40 三个位置解释固定步长插值。手机检查使用 Edge 触控视口模拟，宽度为 390 和 320 像素。新增《DOOM》全场复盘、存档教程及对个人学习仓库的源码追问。67 个静态页面中有 61 篇可全文检索的资料。[欢迎片头](screenshots/field-guide/welcome-desktop.png) · [手机画面](screenshots/field-guide/welcome-mobile.png) · [轻量目录](screenshots/field-guide/directory-desktop.jpg)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。

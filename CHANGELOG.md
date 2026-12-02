@@ -1,5 +1,11 @@
 # 版本记录
 
+## v2.3.0
+
+- 欢迎片头现在展开五层工程图纸。封面署名、栏目名和文章数量对应本站实时构建的档案。保留键盘、触控跳过与减少动态效果。[桌面](docs/screenshots/field-guide/welcome-desktop.png) · [手机](docs/screenshots/field-guide/welcome-mobile.png)
+- 轻量目录把检索放到首屏，并用固定步长插值图解作为本期选读。390 像素和 320 像素宽的视口均能直接搜索，推演链接可以直接打开原文的六行数据。[目录截图](docs/screenshots/field-guide/directory-desktop.jpg)
+- 收录 GDC 2011《DOOM》全场复盘和 Tom Looman 的 C++ 存档教程。教程对照 Shuyang 公开学习仓库的固定提交，用双人余额解释存档身份和读写方向。现有 61 篇资料。GDC 年鉴可直接筛出八场全场转录和四场作者讲稿精读。
+
 ## v2.2.0
 
 - 重新设计抽出档案后的文章预览。深蓝阅读面板以真实文章标题为主，显示来源和可直达的章节，阅读全文与收藏始终留在手边。[桌面](docs/screenshots/reader-v22/desktop.jpg) · [手机](docs/screenshots/reader-v22/mobile.jpg)
