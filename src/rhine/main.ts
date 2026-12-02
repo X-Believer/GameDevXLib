@@ -60,6 +60,7 @@ import {
   type WallpaperProperties,
 } from "./wallpaper";
 import "./article-preview.css";
+import "./column-spines.css";
 import "./wallpaper.css";
 import { Workbench } from "./workbench";
 let workbench: Workbench | undefined;
@@ -114,7 +115,7 @@ $("#stage").innerHTML = `
     <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
     <div class="archive-counter"><span class="tiny-label">ARCHIVE / SELECT</span><div><span id="selected-number">01</span><i>/</i><span class="count-total">12</span></div></div>
     <div class="archive-navigation"><button data-action="prev" aria-label="上一个档案">↑</button><div id="file-ticks" class="file-ticks"></div><button data-action="next" aria-label="下一个档案">↓</button></div>
-    <div class="column-navigation"><button data-action="column-prev" aria-label="上一列">←</button><div><span id="column-number">COLUMN <span id="column-index">03</span> / 05</span><strong id="column-name">机构档案</strong></div><button data-action="column-next" aria-label="下一列">→</button></div>
+    <nav class="column-navigation spine-index" aria-label="档案栏目"></nav>
     <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取</div>
   </section>
   <section id="detail-ui" class="detail-ui" aria-label="档案内容" hidden>
@@ -243,9 +244,26 @@ const fileCounter = createRollingNumber($("#selected-number"), {
   ...numberOptions,
   value: 1,
 });
-const columnCounter = createRollingNumber($("#column-index"), {
-  ...numberOptions,
-  value: 3,
+const spineIndex = $(".spine-index");
+const spineButtons = archiveColumns.map((name, lane) => {
+  const button = document.createElement("button");
+  const title = document.createElement("span");
+  const quantity = document.createElement("small");
+  const count = columnFiles(lane).length;
+  button.type = "button";
+  button.dataset.lane = String(lane);
+  button.setAttribute("aria-label", `${name}，${count}篇`);
+  // Keep the two parts of the category readable even on a 320px screen.
+  const split = name.match(/^(.*?)(教程|面试|精读|年鉴|路线)$/);
+  if (split?.[1]) {
+    const suffix = document.createElement("span");
+    suffix.textContent = split[2];
+    title.append(split[1], document.createElement("wbr"), suffix);
+  } else title.textContent = name;
+  quantity.textContent = `${count} 篇`;
+  button.append(title, quantity);
+  spineIndex.append(button);
+  return button;
 });
 const codeOptions = {
   ...numberOptions,
@@ -262,10 +280,6 @@ const selectionTitle = createRollingText($("#selected-title"), {
   ...textOptions,
   text: $("#selected-title").textContent ?? "",
 });
-const columnTitle = createRollingText($("#column-name"), {
-  ...textOptions,
-  text: $("#column-name").textContent ?? "",
-});
 const hoverTitle = createRollingText($("#hover-title"), {
   ...textOptions,
   text: "",
@@ -280,7 +294,6 @@ const clearanceTitle = createRollingText($("#selected-clearance"), {
 });
 const rollingTitles = [
   selectionTitle,
-  columnTitle,
   hoverTitle,
   categoryTitle,
   clearanceTitle,
@@ -333,7 +346,7 @@ function savePrefs() {
   if (!motionActive("rollingText"))
     rollingTitles.forEach((title) => title.finish());
   if (!motionActive("rollingNumbers"))
-    [fileCounter, columnCounter, selectedCode, hoverCode].forEach((counter) =>
+    [fileCounter, selectedCode, hoverCode].forEach((counter) =>
       counter.finish(),
     );
   if (!motionActive("surfaceTransitions")) {
@@ -370,9 +383,6 @@ function savePrefs() {
       animated: motionActive("rollingText") && mode === "archive",
     }),
   );
-  columnCounter.update({
-    animated: motionActive("rollingNumbers") && mode === "archive",
-  });
   selectedCode.update({
     animated: motionActive("rollingNumbers") && mode === "archive",
   });
@@ -611,20 +621,9 @@ function updateSelection(navigation?: ArchiveNavigation) {
         : "auto",
   });
   $(".count-total").textContent = String(files.length).padStart(2, "0");
-  columnCounter.update({
-    value: lane + 1,
-    animated: motionActive("rollingNumbers") && mode === "archive",
-    direction:
-      navigation && "axis" in navigation && navigation.axis === "lane"
-        ? direction
-        : "auto",
+  spineButtons.forEach((button, index) => {
+    button.setAttribute("aria-pressed", String(index === lane));
   });
-  columnTitle.update({
-    text: archiveColumns[lane],
-    animated: motionActive("rollingText") && mode === "archive",
-  });
-  $<HTMLButtonElement>('[data-action="column-prev"]').disabled = false;
-  $<HTMLButtonElement>('[data-action="column-next"]').disabled = false;
   const firstTick = Math.max(0, Math.min(files.indexOf(selected) - 3, files.length - fileTicks.length));
   fileTicks.forEach((button, slot) => {
     const index = files[firstTick + slot];
@@ -1059,8 +1058,14 @@ document.addEventListener("click", (e) => {
   }
   if (action === "prev") stepFile(-1);
   if (action === "next") stepFile(1);
-  if (action === "column-prev") stepColumn(-1);
-  if (action === "column-next") stepColumn(1);
+  if (el.dataset.lane !== undefined) {
+    const lane = Number(el.dataset.lane);
+    const forward = wrap(lane - fileLocation(selected).lane, archiveColumns.length);
+    if (forward) {
+      const direction = forward > archiveColumns.length / 2 ? forward - archiveColumns.length : forward;
+      select(columnMemory[lane], { axis: "lane", direction });
+    }
+  }
   if (action === "open") openFile();
   if (action === "model-viewer" && mode === "detail" && scene) {
     const activeScene = scene;
@@ -1201,13 +1206,11 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     openModal("saved");
   }
-  if (e.key === "ArrowLeft" && mode !== "boot") {
+  if (["ArrowLeft", "ArrowRight"].includes(e.key) && mode !== "boot") {
     e.preventDefault();
-    stepColumn(-1);
-  }
-  if (e.key === "ArrowRight" && mode !== "boot") {
-    e.preventDefault();
-    stepColumn(1);
+    stepColumn(e.key === "ArrowLeft" ? -1 : 1);
+    if (spineIndex.contains(document.activeElement))
+      spineButtons[fileLocation(selected).lane].focus({ preventScroll: true });
   }
   if (["ArrowUp", "ArrowDown"].includes(e.key) && mode !== "boot") {
     e.preventDefault();
@@ -1217,7 +1220,7 @@ document.addEventListener("keydown", (e) => {
     e.key === "Enter" &&
     (document.activeElement === document.body ||
       document.activeElement?.id === "detail-content" ||
-      ["prev", "next", "column-prev", "column-next"].includes(
+      ["prev", "next"].includes(
         (document.activeElement as HTMLElement)?.dataset.action ?? "",
       ) ||
       (document.activeElement as HTMLElement)?.dataset.select)

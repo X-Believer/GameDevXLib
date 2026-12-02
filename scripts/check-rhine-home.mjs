@@ -127,7 +127,9 @@ async function capture(name, base) {
         }));
         return { mode: stats.mode, selected: stats.selected, phase: stage.dataset.boot,
           frame: stage.dataset.bootFrame, sourceTime: stats.bootTime, dark: document.documentElement.dataset.darkSurface,
-          lane: document.querySelector('#column-index').textContent.trim(),
+          shelfIndex: Boolean(document.querySelector('.spine-index')),
+          lane: document.querySelector('#column-index')?.textContent.trim() ??
+            String(Number(document.querySelector('.spine-index [aria-pressed="true"]').dataset.lane) + 1).padStart(2, '0'),
           counterText: document.querySelector('.count-total').textContent.trim(),
           counterTextWidth: document.querySelector('.count-total').getBoundingClientRect().width,
           camera:stats.cameraPosition, fieldOfView:stats.fieldOfView,
@@ -166,6 +168,11 @@ async function pairs() {
       for (const [sel, dimensions] of Object.entries(deltas)) {
         // The project intentionally replaces the selected-record label with a reading panel.
         if (frame.name === 'archive' && sel === '.archive-callout') continue;
+        if (frame.name === 'archive' && sel === '.column-navigation' && app.shelfIndex && !ref.shelfIndex) {
+          assert.ok(Math.abs(dimensions.x) <= 1, 'Five category spines share the original left anchor');
+          assert.ok(app.boxes[sel].width >= ref.boxes[sel].width, 'Five direct choices fit by widening the index');
+          continue;
+        }
         for (const [axis, delta] of Object.entries(dimensions)) {
           // Library counts can differ (e.g. 11 versus 08). Only remove the
           // measured glyph-width difference; still assert the rest of the box.
