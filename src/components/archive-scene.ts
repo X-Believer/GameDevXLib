@@ -96,8 +96,11 @@ export function createScene(holder:HTMLElement,reduced:MediaQueryList,contextLos
     const interpCol=THREE.MathUtils.lerp(mod(lo,COLS),mod(lo+1,COLS),f);
     const interpRow=THREE.MathUtils.lerp(Math.floor(lo/COLS),Math.floor((lo+1)/COLS),f);
     if(inside){
-      camera.position.set(Math.sin(angle)*Math.cos(pitch)*distance,Math.sin(pitch)*distance+.38,Math.cos(angle)*Math.cos(pitch)*distance);
-      camera.lookAt(0,.28,0);camera.clearViewOffset();grid.visible=false;
+      // Follow the centre of the opening assembly and reserve room for the lifted lid.
+      const targetY=.17+.44*separation;
+      const fitDistance=(distance+.52*separation)*Math.max(1,.95/camera.aspect);
+      camera.position.set(Math.sin(angle)*Math.cos(pitch)*fitDistance,Math.sin(pitch)*fitDistance+targetY,Math.cos(angle)*Math.cos(pitch)*fitDistance);
+      camera.lookAt(0,targetY,0);camera.clearViewOffset();grid.visible=false;
     }else{
       const d=detailAmount;
       camera.position.set(4.7-2.3*d,6.3-.9*d,7.2-2*d);camera.lookAt(0,.1+d*.6,0);grid.visible=true;

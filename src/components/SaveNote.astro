@@ -1,0 +1,24 @@
+---
+import { sitePath } from '../lib/paths.js';
+const {id}=Astro.props;
+---
+<div class="save-note" data-pagefind-ignore>
+  <button type="button" data-save-id={id} aria-pressed="false" hidden>加入阅读清单</button>
+  <a href={sitePath('saved/')}>我的阅读清单</a>
+  <span role="status"></span>
+</div>
+<style>
+.save-note{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:#A6B0B1;font-size:.9rem;margin-block:1rem}
+button{border:1px solid #536166;border-radius:3px;background:#202A2F;color:#E0E3DC;padding:.4rem .8rem;cursor:pointer}
+button[aria-pressed=true]{border-color:#C5A16B;color:#E3C698}.save-note a{text-decoration:underline}
+</style>
+<script>
+import {savedEntries,toggleSaved,watchList} from '../lib/reading-list.js';
+document.querySelectorAll<HTMLButtonElement>('[data-save-id]').forEach(button=>{
+  const id=button.dataset.saveId!;
+  const render=()=>{const saved=savedEntries().includes(id);button.hidden=false;button.setAttribute('aria-pressed',String(saved));button.textContent=saved?'已收藏 · 移出清单':'加入阅读清单';};
+  button.addEventListener('click',()=>{try{toggleSaved(id);render();}catch{const status=button.parentElement?.querySelector('[role=status]');if(status)status.textContent='浏览器未允许本地保存。';}});
+  watchList(render);
+});
+</script>
+

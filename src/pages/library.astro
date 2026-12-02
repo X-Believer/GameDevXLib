@@ -13,6 +13,7 @@ const options = field => [...new Set(catalog.map(n => n[field]).filter(Boolean))
     <form role="search" id="lookup" class="searchbar">
       <Icon name="search" /><input id="query" name="q" type="search" aria-label="检索资料" placeholder="标题、正文、游戏名或 C++ 符号" /><kbd>/</kbd><button>搜索</button>
     </form>
+    <p class="count-line">按 ↓ 进入搜索结果，↑ / ↓ 选择，Enter 打开，Esc 返回搜索框。</p>
     <div class="facets">
       <label>分类<select id="category"><option value="">全部分类</option>{categories.map(c => <option value={c.id}>{c.name}</option>)}</select></label>
       <label>年份<select id="year"><option value="">全部年份</option>{options('year').reverse().map(y => <option>{y}</option>)}</select></label>

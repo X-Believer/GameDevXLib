@@ -81,7 +81,8 @@ footer.shell { display: flex; justify-content: space-between; padding-block: 24p
 }
 @media (max-width: 620px) {
   .bar { gap: 0; flex-wrap: wrap; padding-top: 10px; }
-  .bar nav { order: 2; width: 100%; padding: 8px 0; gap: 20px; }
+  .bar nav { order: 2; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 4px; }
+  .bar nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
   .searchbar kbd { display: none; }
   .card, .result { padding: 14px; }
   .cards { gap: 8px; }

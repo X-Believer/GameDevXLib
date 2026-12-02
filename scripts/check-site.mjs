@@ -12,6 +12,7 @@ async function pages(root) {
 }
 const documents = await pages(dist);
 const cache = new Map(await Promise.all(documents.map(async file => [file, await readFile(file,'utf8')])));
+assert(!cache.has(resolve(dist,'terminal-bench.html')), 'Local benchmark cannot ship with the site');
 const exists = async path => { try { return await stat(path); } catch { return null; } };
 for (const [file,html] of cache) {
   const canonical = base + relative(dist,file).split(sep).join('/').replace(/index\.html$/,'');

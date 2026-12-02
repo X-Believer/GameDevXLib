@@ -29,7 +29,7 @@ git(['config','user.name',git(['config','user.name'])],checkout);
 git(['config','user.email',git(['config','user.email'])],checkout);
 const output = resolve(root,'dist');
 for(const file of git(['ls-files','-z'],checkout).split('\0').filter(Boolean)){
-  if(file==='.nojekyll')continue;
+  if(file==='.nojekyll' || file==='.gitattributes')continue;
   try {await access(resolve(output,file));} catch {
     const target=resolve(checkout,file);
     if(!target.startsWith(checkout+sep))throw new Error('Invalid generated file: '+file);
@@ -38,6 +38,8 @@ for(const file of git(['ls-files','-z'],checkout).split('\0').filter(Boolean)){
 }
 await cp(output,checkout,{recursive:true});
 await writeFile(resolve(checkout,'.nojekyll'),'');
+// Hashed chunks and search fragments must retain their exact build bytes on Windows.
+await writeFile(resolve(checkout,'.gitattributes'),'* -text\n');
 git(['add','--all'],checkout);
 if(git(['status','--porcelain'],checkout)){
   git(['commit','-m','Publish static site from '+sha],checkout);

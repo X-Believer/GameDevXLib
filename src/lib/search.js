@@ -6,6 +6,7 @@ const filters = { category: get('category'), year: get('year'), kind: get('kind'
 const query = get('query');
 const size = 10;
 let page = 1, generation = 0, timer, engine;
+let returnFocus;
 const aliases = new Map([
   ['技能系统', 'GAS'], ['技能系统组件', 'AbilitySystemComponent'],
   ['gameplay ability system', 'GAS'], ['slay the spire', '杀戮尖塔'],
@@ -17,6 +18,7 @@ function restore() {
   query.value = params.get('q') || '';
   for (const [key, field] of Object.entries(filters)) field.value = params.get(key) || '';
   page = Math.max(1, Math.floor(Number(params.get('page'))) || 1);
+  returnFocus = history.state?.focusResult || location.hash.slice(1);
 }
 
 function sync(push = false) {
@@ -50,6 +52,8 @@ function card(row) {
   const a = document.createElement('a');
   a.className = 'result';
   a.href = row.url;
+  const slug = new URL(a.href).pathname.split('/').filter(Boolean).at(-1);
+  a.id = 'result-' + slug;
   a.append(element('small', row.group + ' · ' + row.kind), element('h2',row.title), element('p',row.excerpt));
   return a;
 }
@@ -108,6 +112,10 @@ async function render() {
   get('summary').textContent = (text ? '“'+text+'” · ' : '') + total + ' 篇资料' +
     (degraded ? ' · 正文索引暂不可用，当前按标题与摘要匹配' : '');
   get('results').replaceChildren(...rows.map(card));
+  if (returnFocus && returnFocus.startsWith('result-')) {
+    get(returnFocus)?.focus();
+    returnFocus = null;
+  }
   if (!total) get('results').append(element('p','暂无匹配。试试英文名、较短的关键词，或清除筛选。'));
   get('paging').hidden = pages < 2;
   get('previous').disabled = page <= 1;
@@ -117,6 +125,7 @@ async function render() {
 
 function change(push) {
   clearTimeout(timer);
+  returnFocus = null;
   page = 1;
   sync(push);
   render();
@@ -126,6 +135,25 @@ query.addEventListener('input', () => {
   generation++;
   clearTimeout(timer);
   timer = setTimeout(() => change(false), 160);
+});
+query.addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown' && !event.isComposing) {
+    const first = get('results').querySelector('a.result');
+    if (first) { event.preventDefault(); first.focus(); }
+  }
+});
+get('results').addEventListener('keydown', event => {
+  const current = event.target.closest('a.result');
+  if (!current || event.altKey || event.metaKey || event.ctrlKey) return;
+  let next;
+  if (event.key === 'ArrowDown') next = current.nextElementSibling;
+  else if (event.key === 'ArrowUp') next = current.previousElementSibling || query;
+  else if (event.key === 'Escape') next = query;
+  if (next) { event.preventDefault(); next.focus(); }
+});
+get('results').addEventListener('click', event => {
+  const link = event.target.closest('a.result');
+  if (link) history.replaceState({ ...history.state, focusResult: link.id }, '');
 });
 get('lookup').addEventListener('submit', e => { e.preventDefault(); change(true); });
 for (const field of Object.values(filters)) field.addEventListener('change', () => change(true));

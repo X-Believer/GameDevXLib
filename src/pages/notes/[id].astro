@@ -1,5 +1,6 @@
 ---
 import Layout from '../../components/Layout.astro';
+import SaveNote from '../../components/SaveNote.astro';
 import { notes, byId, categories } from '../../lib/catalog.js';
 import { sitePath, notePath } from '../../lib/paths.js';
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
 <Layout title={n.title}>
   <article class="reader" data-pagefind-body>
     <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
+      <a id="back-to-search" data-result={'result-'+n.id} hidden>返回检索结果</a>
       <a href={sitePath('')}>首页</a><span>/</span><a href={sitePath('library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
     </nav>
     <h1 data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
@@ -36,6 +38,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       {n.editor && <p>本站整理　{n.editor}</p>}
     </div>
     <p class="subtitle" data-pagefind-weight="3">{n.subtitle}</p>
+    <SaveNote id={n.id} />
     {n.keywords && <p class="keywords" data-pagefind-weight="8">{n.keywords}</p>}
     {n.headings.length >= 2 && <details class="toc" open>
       <summary>文章目录</summary>
@@ -51,6 +54,16 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   </article>
 </Layout>
 <script>
+  import { sitePath } from '../../lib/paths.js';
+  const back = document.querySelector<HTMLAnchorElement>('#back-to-search');
+  if (back && document.referrer) {
+    const previous = new URL(document.referrer);
+    if (previous.origin === location.origin && previous.pathname === sitePath('library/')) {
+      previous.hash = back.dataset.result || '';
+      back.href = previous.href;
+      back.hidden = false;
+    }
+  }
   const details = document.querySelector<HTMLDetailsElement>('details.answer');
   function revealHash() {
     if (!details || !location.hash) return;

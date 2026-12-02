@@ -1,0 +1,35 @@
+---
+import Layout from '../components/Layout.astro';
+import {notes} from '../lib/catalog.js';
+import {sitePath,notePath} from '../lib/paths.js';
+const entries=notes.map(n=>({id:n.id,title:n.title,kind:n.kind,href:notePath(n.id)}));
+---
+<Layout title="我的阅读清单" active="阅读清单">
+  <section class="library"><h1>我的阅读清单</h1><p>收藏保存在当前浏览器。最近加入的资料排在最前。</p>
+    <p role="status" id="saved-summary"></p><ol id="saved-results"></ol><a href={sitePath('library/')}>浏览资料库</a><noscript>启用 JavaScript 后可以管理阅读清单。</noscript>
+  </section>
+</Layout>
+<script type="application/json" id="saved-catalog" set:html={JSON.stringify(entries).replace(/</g,'\\u003c')}></script>
+<style>
+ol{padding:0;list-style:none}li:global(.saved-row){border-bottom:1px solid #536166;display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.8rem 0}ol :global(a){text-decoration:underline}ol :global(button){border:1px solid #536166;color:#E0E3DC;background:#202A2F;cursor:pointer;white-space:nowrap;padding:.4rem .75rem}
+</style>
+<script>
+import {savedEntries,toggleSaved,watchList} from '../lib/reading-list.js';
+type Note={id:string;title:string;kind:string;href:string};
+const all:Note[]=JSON.parse(document.getElementById('saved-catalog')!.textContent!);
+const catalog=new Map(all.map(n=>[n.id,n]));
+const list=document.getElementById('saved-results')!, status=document.getElementById('saved-summary')!;
+function draw(){
+  const entries=savedEntries().map(id=>catalog.get(id)).filter((n):n is Note=>Boolean(n));
+  status.textContent=entries.length?'已收藏 '+entries.length+' 篇':'清单里还没有资料。打开任一文章，选择「加入阅读清单」。';
+  list.replaceChildren(...entries.map((n,index)=>{
+    const li=document.createElement('li');li.className='saved-row';
+    const link=document.createElement('a');link.href=n.href;link.textContent=n.title;
+    const remove=document.createElement('button');remove.type='button';remove.textContent='移出';remove.setAttribute('aria-label','移出 '+n.title);
+    remove.addEventListener('click',()=>{try{toggleSaved(n.id);draw();const remaining=list.querySelectorAll('button');(remaining[Math.min(index,remaining.length-1)]||document.querySelector<HTMLAnchorElement>('a[href$="/library/"]'))?.focus();}catch{status.textContent='浏览器未允许本地保存。';}});
+    li.append(link,remove);return li;
+  }));
+}
+watchList(draw);
+</script>
+

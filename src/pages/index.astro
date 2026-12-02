@@ -3,9 +3,10 @@ import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import ArchiveTerminal from '../components/ArchiveTerminal.astro';
 import { categories, notes, totalIn, exampleQueries } from '../lib/catalog.js';
-import { sitePath } from '../lib/paths.js';
+import { sitePath, notePath } from '../lib/paths.js';
 
 const terminalNotes = notes.map(({ id, title, subtitle, group, kind }) => ({ id, title, subtitle, group, kind }));
+const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mistakes'].map(id => notes.find(n => n.id === id));
 ---
 <Layout title="资料终端" active="首页">
   <ArchiveTerminal notes={terminalNotes} base={import.meta.env.BASE_URL} />
@@ -22,5 +23,12 @@ const terminalNotes = notes.map(({ id, title, subtitle, group, kind }) => ({ id,
         <div class="card-top"><Icon name={c.icon}/><span>{totalIn(c.id)} 篇</span></div>
         <h3>{c.name}</h3><p>{c.description}</p>
       </a>)}</div>
+  </section>
+  <section class="home-section">
+    <div class="section-head"><h2>演讲精读</h2><a href={sitePath('library/?kind='+encodeURIComponent('GDC 精读'))}>更多精读</a></div>
+    <div class="cards">{readings.map(n => n && <a class="card" href={notePath(n.id)}>
+      <div class="card-top"><span>{n.group}</span><span>{n.speakers.join(' · ')}</span></div>
+      <h3>{n.title}</h3><p>{n.subtitle}</p>
+    </a>)}</div>
   </section>
 </Layout>
