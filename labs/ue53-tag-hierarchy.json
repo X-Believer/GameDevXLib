@@ -1,0 +1,51 @@
+{
+  "engine": "5.3.2-29314046+++UE5+Release-5.3",
+  "queries": [
+    "child HasTag",
+    "child HasTagExact",
+    "parent HasTag",
+    "parent HasTagExact"
+  ],
+  "rows": [
+    {
+      "explicit": [
+        "State.Debuff.Stun"
+      ],
+      "num": 1,
+      "answers": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "engine_export": "(GameplayTags=((TagName=\"State.Debuff.Stun\")))"
+    },
+    {
+      "explicit": [
+        "State.Debuff"
+      ],
+      "num": 1,
+      "answers": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "engine_export": "(GameplayTags=((TagName=\"State.Debuff\")))"
+    },
+    {
+      "explicit": [
+        "State.Debuff.Stun",
+        "State.Debuff"
+      ],
+      "num": 2,
+      "answers": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "engine_export": "(GameplayTags=((TagName=\"State.Debuff.Stun\"),(TagName=\"State.Debuff\")))"
+    }
+  ]
+}
