@@ -255,6 +255,14 @@ footer.shell {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.result p mark {
+  color: #f5e1b9;
+  background-color: #493d2d;
+  font-weight: 650;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 .paging {
   justify-content: center;

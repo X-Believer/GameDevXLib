@@ -1,4 +1,5 @@
 import { projectBase, sitePath, notePath } from "./paths.js";
+import { highlightedExcerpt } from "./search-excerpt.js";
 
 const entries = JSON.parse(document.querySelector("#catalog").textContent);
 const get = (id) => document.getElementById(id);
@@ -10,12 +11,14 @@ const filters = {
   person: get("person"),
 };
 const query = get("query");
+const resultList = get("results");
 const size = 10;
 let page = 1,
   generation = 0,
   timer,
   engine;
 let returnFocus;
+let focusFirstWhenReady = false;
 const aliases = new Map([
   ["技能系统", "GAS"],
   ["技能系统组件", "AbilitySystemComponent"],
@@ -25,6 +28,7 @@ const aliases = new Map([
 ]);
 
 function restore() {
+  focusFirstWhenReady = false;
   const params = new URLSearchParams(location.search);
   query.value = params.get("q") || "";
   for (const [key, field] of Object.entries(filters))
@@ -86,8 +90,10 @@ function card(row) {
   a.append(
     element("small", row.group + " · " + row.kind),
     element("h2", row.title),
-    element("p", row.excerpt),
   );
+  const snippet = element("p", row.excerpt ?? "");
+  if (row.matchExcerpt) snippet.append(highlightedExcerpt(row.matchExcerpt));
+  a.append(snippet);
   return a;
 }
 
@@ -106,6 +112,7 @@ function pageSlice(matches) {
 
 async function render() {
   const run = ++generation;
+  setResultsPending(true);
   const text = query.value.trim();
   const selected = Object.fromEntries(
     Object.entries(filters)
@@ -146,16 +153,12 @@ async function render() {
           isQuestion && (inTitle || !sub)
             ? hit.url + "#参考回答"
             : sub?.url || hit.url;
-        const snippet = new DOMParser().parseFromString(
-          sub?.excerpt || hit.excerpt,
-          "text/html",
-        ).body.textContent;
         return {
           title: hit.meta.title,
           group: hit.meta.group,
           kind: hit.meta.kind,
           url,
-          excerpt: snippet,
+          matchExcerpt: sub?.excerpt || hit.excerpt,
         };
       });
     } catch {
@@ -182,10 +185,14 @@ async function render() {
     " 篇资料" +
     (degraded ? " · 正文索引暂不可用，当前按标题与摘要匹配" : "");
   get("results").replaceChildren(...rows.map(card));
+  setResultsPending(false);
   if (returnFocus && returnFocus.startsWith("result-")) {
     get(returnFocus)?.focus();
     returnFocus = null;
+  } else if (focusFirstWhenReady && document.activeElement === query) {
+    resultList.querySelector("a.result")?.focus();
   }
+  focusFirstWhenReady = false;
   if (!total)
     get("results").append(
       element("p", "暂无匹配。试试英文名、较短的关键词，或清除筛选。"),
@@ -204,13 +211,28 @@ function change(push) {
   render();
 }
 
+function setResultsPending(pending) {
+  resultList.inert = pending;
+  resultList.setAttribute("aria-busy", String(pending));
+}
+
 query.addEventListener("input", () => {
   generation++;
+  focusFirstWhenReady = false;
+  // Old links must not receive clicks or keyboard focus during the debounce.
+  setResultsPending(true);
   clearTimeout(timer);
   timer = setTimeout(() => change(false), 160);
 });
+query.addEventListener("blur", () => { focusFirstWhenReady = false; });
 query.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") focusFirstWhenReady = false;
   if (event.key === "ArrowDown" && !event.isComposing) {
+    if (resultList.inert) {
+      event.preventDefault();
+      focusFirstWhenReady = true;
+      return;
+    }
     const first = get("results").querySelector("a.result");
     if (first) {
       event.preventDefault();
