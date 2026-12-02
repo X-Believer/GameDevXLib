@@ -26,6 +26,8 @@ import '../home-identity.css';
         location.replace(browse);
       }
     </script>
+    <!-- Only links opened from a shelf record send its location to the reader. -->
+    <meta name="referrer" content="strict-origin" />
     <meta name="theme-color" content="#11181b" />
     <link rel="icon" type="image/svg+xml" href={sitePath('gdx-mark.svg')} />
     <meta name="description" content="Shuyang Xing 的 Unreal Engine 与游戏设计资料馆。进入三维档案终端，查阅 GAS 项目、GDC 演讲与开发者笔记。" />

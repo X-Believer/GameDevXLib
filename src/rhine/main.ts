@@ -110,7 +110,7 @@ $("#stage").innerHTML = `
         <div class="record-index"><span id="record-category"></span><span id="record-accession"></span></div>
         <h2 id="record-heading"></h2>
         <p class="record-credit"><span>来源</span><a id="record-source"></a></p>
-        <div class="record-actions"><button class="read-file" data-action="open">档案速览 <span aria-hidden="true">→</span></button><a id="record-full">阅读全文 <span aria-hidden="true">↗</span></a></div>
+        <div class="record-actions"><button class="read-file" data-action="open">档案速览 <span aria-hidden="true">→</span></button><a id="record-full" referrerpolicy="same-origin">阅读全文 <span aria-hidden="true">↗</span></a></div>
       </article>
     </div>
     <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
@@ -150,6 +150,63 @@ let modal: "search" | "saved" | "settings" | null = null,
   filter = "全部档案";
 let activeTab = "overview";
 const reviewParams = new URLSearchParams(location.search);
+const interactiveLocation = !isWallpaper && !reviewParams.has("time") &&
+  !reviewParams.has("freeze") && reviewParams.get("review") !== "1" &&
+  [null, "archive", "detail"].includes(reviewParams.get("scene"));
+const pendingReloadKey = "gdx-archive-pending-reload";
+function initialRecord() {
+  if (!interactiveLocation) return null;
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(pendingReloadKey) ?? "null");
+    sessionStorage.removeItem(pendingReloadKey);
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type === "reload" && pending?.url === location.href && typeof pending.id === "string")
+      return pending.id;
+  } catch { /* The address alone restores a settled selection. */ }
+  return reviewParams.get("record");
+}
+const requestedRecord = initialRecord();
+let locationTimer: ReturnType<typeof setTimeout> | undefined;
+
+function writeArchiveLocation() {
+  if (!interactiveLocation || mode === "boot") return;
+  const url = new URL(location.href);
+  const id = records[selected].id;
+  if (url.searchParams.get("scene") === "archive" && url.searchParams.get("record") === id) return;
+  url.searchParams.set("scene", "archive");
+  url.searchParams.set("record", id);
+  history.replaceState(history.state, "", url);
+}
+
+function rememberSelection() {
+  if (!interactiveLocation || mode === "boot") return;
+  // Store a discrete selection immediately; a held arrow or wheel burst only
+  // needs the first and the final record in this history entry.
+  if (locationTimer === undefined) writeArchiveLocation();
+  else clearTimeout(locationTimer);
+  locationTimer = setTimeout(() => {
+    locationTimer = undefined;
+    writeArchiveLocation();
+  }, 180);
+}
+
+if (interactiveLocation) {
+  const beforeReading = (event: Event) => {
+    if ((event.target as Element).closest?.('a[referrerpolicy="same-origin"]')) writeArchiveLocation();
+  };
+  for (const event of ["click", "auxclick", "contextmenu"]) {
+    document.addEventListener(event, beforeReading, true);
+  }
+  window.addEventListener("pagehide", () => {
+    if (locationTimer === undefined || mode === "boot") return;
+    const id = records[selected].id;
+    if (new URL(location.href).searchParams.get("record") === id) return;
+    // Reload can commit its destination before pagehide. Only that exact,
+    // immediately reloaded entry may consume this tab-local pending selection.
+    try { sessionStorage.setItem(pendingReloadKey, JSON.stringify({url: location.href, id})); } catch {}
+    writeArchiveLocation();
+  });
+}
 let frozenTime =
   reviewParams.get("freeze") === "1"
     ? Number(reviewParams.get("time") ?? 0)
@@ -552,6 +609,7 @@ function setMode(next: Mode) {
 function select(index: number, navigation?: ArchiveNavigation) {
   selected = (index + records.length) % records.length;
   columnMemory[fileLocation(selected).lane] = selected;
+  rememberSelection();
   if (mode === "detail") setMode("archive");
   activeTab = "overview";
   scene?.select(selected, navigation);
@@ -645,6 +703,16 @@ function replayBoot(forcePreview = false) {
   closeModal(() => replayBootAfterModal(forcePreview));
 }
 function replayBootAfterModal(forcePreview: boolean) {
+  if (interactiveLocation) {
+    clearTimeout(locationTimer);
+    locationTimer = undefined;
+    const url = new URL(location.href);
+    if (url.searchParams.has("record")) {
+      url.searchParams.delete("record");
+      url.searchParams.delete("scene");
+      history.replaceState(history.state, "", url);
+    }
+  }
   bootStart = performance.now() / 1000 - 1.76;
   frozenTime = null;
   lastStep = "";
@@ -717,7 +785,7 @@ function renderDetail() {
     <div id="tab-panel" class="tab-panel" role="tabpanel">${overview()}</div>
   </div>
   <div class="preview-actions">
-    <a class="preview-full" href="${escapeHtml(r.href)}" aria-label="阅读全文 ${escapeHtml(r.title)}">阅读全文 <span aria-hidden="true">↗</span></a>
+    <a class="preview-full" referrerpolicy="same-origin" href="${escapeHtml(r.href)}" aria-label="阅读全文 ${escapeHtml(r.title)}">阅读全文 <span aria-hidden="true">↗</span></a>
     <button class="preview-save" data-action="bookmark"><span data-saved-icon aria-hidden="true">${saved.has(r.id) ? "✓" : "＋"}</span><span data-saved-label>${saved.has(r.id) ? "已收藏" : "收藏"}</span></button>
     <span class="preview-status">${escapeHtml(r.clearance)}</span>
   </div>`;
@@ -738,7 +806,7 @@ function renderDetail() {
 function overview() {
   const r = records[selected];
   const links = r.headings.slice(0, 2).map(heading =>
-    `<li><a href="${escapeHtml(heading.href)}">${escapeHtml(heading.text)} <span aria-hidden="true">↗</span></a></li>`,
+    `<li><a referrerpolicy="same-origin" href="${escapeHtml(heading.href)}">${escapeHtml(heading.text)} <span aria-hidden="true">↗</span></a></li>`,
   );
   return `<p class="preview-abstract">${escapeHtml(r.abstract)}</p>${links.length
     ? `<nav class="preview-chapters" aria-label="跳至正文章节"><strong>跳至章节</strong><ul>${links.join("")}</ul></nav>`
@@ -764,7 +832,7 @@ function setTab(tab: string, sound = true) {
     tab === "overview"
       ? overview()
       : tab === "notes"
-        ? `<ol class="research-notes">${r.passages.map((p, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><div><a href="${escapeHtml(p.href)}">${escapeHtml(p.heading || r.title)} ↗</a><p>${escapeHtml(p.text)}</p></div></li>`).join("")}</ol>`
+        ? `<ol class="research-notes">${r.passages.map((p, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><div><a referrerpolicy="same-origin" href="${escapeHtml(p.href)}">${escapeHtml(p.heading || r.title)} ↗</a><p>${escapeHtml(p.text)}</p></div></li>`).join("")}</ol>`
         : `${accessLog
             .filter((entry) => entry.id === r.id)
             .slice(0, 4)
@@ -1557,7 +1625,7 @@ export async function prepareTerminal() {
     if (!isWallpaper) Object.assign(prefs, entryAudioPreferences);
     savePrefs();
     ready = true;
-    select(0);
+    select(Math.max(0, records.findIndex(record => record.id === requestedRecord)));
     window.dispatchEvent(new CustomEvent("gdx-rhine-ready"));
     if (isWallpaper) {
       // CEF allows automatic audio; never block the visual on audio policy or decoding.
@@ -1589,11 +1657,12 @@ export function completeStartup(silent: boolean, restoreEntryFocus: boolean) {
   if (!reviewParams.has("time")) bootStart += fade / 1000;
   setMode("boot");
   if (
-    reviewParams.get("scene") === "archive" ||
+    reviewParams.get("scene") === "archive" || requestedRecord !== null ||
     (!motionActive("boot") && !reviewParams.has("time"))
   )
     setMode("archive");
   if (reviewParams.get("scene") === "detail") setMode("detail");
+  if (requestedRecord !== null && mode === "archive") writeArchiveLocation();
   if (isWallpaper && wallpaperHost()?.properties.boot?.value === false)
     setMode("archive");
   $("#stage").inert = false;

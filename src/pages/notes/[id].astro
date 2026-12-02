@@ -20,7 +20,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   <article class="reader" data-pagefind-body>
     <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
       <a id="back-to-search" data-result={'result-'+n.id} hidden>返回检索结果</a>
-      <a href={sitePath('')}>首页</a><span>/</span><a href={sitePath('library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
+      <a data-archive-home={n.id} href={sitePath('')}>首页</a><span>/</span><a href={sitePath('library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
       {lessons.map(({ trail, position }) => <a data-trail={trail.id} hidden href={trail.href}>{trail.name}路线 · 第 {position} 课 / 共 {trail.steps.length} 课</a>)}
     </nav>
     <h1 data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
@@ -72,6 +72,21 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
 </Layout>
 <script>
   import { sitePath } from '../../lib/paths.js';
+  const home = document.querySelector<HTMLAnchorElement>('[data-archive-home]');
+  if (home?.dataset.archiveHome) {
+    const id = home.dataset.archiveHome;
+    const from = document.referrer ? new URL(document.referrer) : null;
+    const archive = from?.origin === location.origin && from.pathname === sitePath('') &&
+      from.searchParams.get('scene') === 'archive' && from.searchParams.get('record') === id &&
+      !from.searchParams.has('time') && !from.searchParams.has('freeze') && from.searchParams.get('review') !== '1';
+    if (archive || history.state?.gdxArchiveRecord === id) {
+      home.textContent = '返回三维档案';
+      home.href = sitePath('?' + new URLSearchParams({mode: '3d', scene: 'archive', record: id}));
+      if (archive && history.state?.gdxArchiveRecord !== id) {
+        history.replaceState({...history.state, gdxArchiveRecord: id}, '');
+      }
+    }
+  }
   const requestedTrail = new URLSearchParams(location.search).get('trail');
   for (const nav of document.querySelectorAll<HTMLElement>('[data-trail]')) {
     nav.hidden = nav.dataset.trail !== requestedTrail;

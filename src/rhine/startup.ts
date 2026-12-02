@@ -16,7 +16,7 @@ export function mountEntry(surface: HTMLElement) {
   const silent = controls.querySelector<HTMLButtonElement>('.entry-silent')!;
   const reload = surface.querySelector<HTMLButtonElement>('.entry-reload')!;
   const params = new URLSearchParams(location.search);
-  const direct = import.meta.env.MODE === 'wallpaper' || params.has('scene') || params.has('time') || params.get('review') === '1';
+  const direct = import.meta.env.MODE === 'wallpaper' || params.has('record') || params.has('scene') || params.has('time') || params.get('review') === '1';
   let preparing: Promise<Terminal> | undefined;
   let attempt = 0;
   let pending: 'sound' | 'silent' | undefined;
