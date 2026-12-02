@@ -61,6 +61,7 @@ import {
 } from "./wallpaper";
 import "./article-preview.css";
 import "./column-spines.css";
+import { shelfColors } from "./shelf-colors";
 import "./wallpaper.css";
 import { Workbench } from "./workbench";
 let workbench: Workbench | undefined;
@@ -252,6 +253,7 @@ const spineButtons = archiveColumns.map((name, lane) => {
   const count = columnFiles(lane).length;
   button.type = "button";
   button.dataset.lane = String(lane);
+  button.style.setProperty("--spine-accent", shelfColors[lane]);
   button.setAttribute("aria-label", `${name}，${count}篇`);
   // Keep the two parts of the category readable even on a 320px screen.
   const split = name.match(/^(.*?)(教程|面试|精读|年鉴|路线)$/);

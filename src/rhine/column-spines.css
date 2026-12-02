@@ -12,7 +12,6 @@
   gap: 3px;
 }
 #stage .spine-index button {
-  --spine-accent: #8bbcc0;
   position: relative;
   display: grid;
   align-content: space-between;
@@ -31,10 +30,6 @@
   font: 550 17px/1.25 MiSans, system-ui, sans-serif;
   touch-action: manipulation;
 }
-#stage .spine-index button:nth-child(2) { --spine-accent: #e3b48d; }
-#stage .spine-index button:nth-child(3) { --spine-accent: #d8bb89; }
-#stage .spine-index button:nth-child(4) { --spine-accent: #b5b7df; }
-#stage .spine-index button:nth-child(5) { --spine-accent: #a4c6a2; }
 #stage .spine-index button span { word-break: keep-all; }
 #stage .spine-index small {
   color: #adbec1;
@@ -44,6 +39,7 @@
 #stage .spine-index button:hover { background: #29404b; }
 #stage .spine-index button[aria-pressed="true"] {
   border-color: #e0c69b;
+  border-block-start-color: var(--spine-accent);
   background: #e0c69b;
   color: #192832;
   box-shadow: inset 3px 0 #ae9062;

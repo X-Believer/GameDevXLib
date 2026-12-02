@@ -35,6 +35,7 @@ import {
   type ArchiveNavigation,
 } from "./archive-loop";
 import { labelMarkSvg } from "./brand";
+import { setShelfMark } from "./shelf-mark";
 import { archiveFraming } from "./viewport-layout";
 import { ArchiveDrag, ArchivePlaneMomentum, type DragAxis, type DragProjection, type DragPosition } from "./archive-drag";
 import { assetUrl as publicAsset } from "./asset-url";
@@ -536,6 +537,7 @@ export class ArchiveScene {
       meshes.push(mesh);
     });
     this.appearance.prepare(model);
+    setShelfMark(model, fileLocation(this.selectedIndex).lane);
     this.appearance.apply(model, 1);
     this.appearance.setClarity(model, this.modelClarity());
     this.appearance.setTheme(model, this.themeAmount);
@@ -797,6 +799,7 @@ export class ArchiveScene {
   }
   private drawLabel(index: number) {
     if (!this.labelTexture) return;
+    setShelfMark(this.model, this.looping ? fileLocation(index).lane : -1);
     const c = this.labelCanvas.getContext("2d")!;
     c.fillStyle = "#e6e2d9";
     c.fillRect(0, 0, 1024, 440);
