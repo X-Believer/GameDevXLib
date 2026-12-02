@@ -4,7 +4,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [在线档案馆](https://x-believer.github.io/GameDevXLib/) · [检索资料](https://x-believer.github.io/GameDevXLib/library/) · [GAS 面试自测](https://x-believer.github.io/GameDevXLib/interview/) · [版本节点](docs/milestones.md) · [内容标准](docs/editorial.md) · [来源与署名](NOTICES.md)
 
-[GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 收录 2005–2026 连续 22 个大会年份。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
+[GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 收录 2004–2026 连续 23 个大会年份。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
 
 首页的轴测实验可以切换三种 UE 场景查询，直接比较球心和墙面触点。实验支持键盘和触摸，关闭 JavaScript 也能读数。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
 
@@ -12,7 +12,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [手机竖屏](docs/screenshots/entry-v28/phone-mid.jpg) · [手机横屏](docs/screenshots/entry-v28/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
 
-[实验台：三个网页练习、五份 UE 复现实验](https://x-believer.github.io/GameDevXLib/labs/) · [动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
+[实验台：四个网页练习、六份 UE 复现实验](https://x-believer.github.io/GameDevXLib/labs/) · [动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
 
 [分类目录实图](docs/screenshots/reading-v30/categories-desktop.jpg) · [三维选读卡](docs/screenshots/reading-v30/reader-desktop.jpg) · [320 px 选读卡](docs/screenshots/reading-v30/reader-320.jpg)
 

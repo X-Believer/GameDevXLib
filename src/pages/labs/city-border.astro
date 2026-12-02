@@ -1,0 +1,166 @@
+---
+import Layout from '../../components/Layout.astro';
+import { notePath } from '../../lib/paths.js';
+
+type Owner = 'a' | 'b' | 'neutral';
+const columns = ['A','B','C','D','E','F','G'];
+const owners: { id: Owner; label: string }[] = [
+  { id:'a', label:'A 城许可' }, { id:'b', label:'B 城许可' }, { id:'neutral', label:'中立' },
+];
+const cities = { a:{x:1,y:2}, b:{x:5,y:2} };
+const distance = (x:number,y:number,city:{x:number;y:number}) => Math.abs(x-city.x) + Math.abs(y-city.y);
+const rows = Array.from({length:5}, (_,y) => columns.map((column,x) => {
+  const a = distance(x,y,cities.a), b = distance(x,y,cities.b);
+  const nearest: Owner = a === b ? 'neutral' : a < b ? 'a' : 'b';
+  const limited: Owner = Math.min(a,b) > 2 ? 'neutral' : nearest;
+  return { address:column+(y+1), a, b, nearest, limited, city:a===0?'A':b===0?'B':'' };
+}));
+const all = rows.flat();
+const changed = all.filter(tile => tile.limited !== tile.nearest);
+const probes = [
+  { tile:rows[0][0], label:'角上的 A1', limited:'离 A 城更近，但最近也要走三步，超过两步许可范围。', nearest:'取消两步上限后，A 城较近，可以在这里建造。' },
+  { tile:rows[2][3], label:'中线的 D3', limited:'两城都刚好在两步内。平局仍判中立。', nearest:'即使不限制步数，两城依然等距，没有任何一方获得许可。' },
+];
+---
+<Layout title="两座城之间，哪块地能建造？">
+  <article class="territory">
+    <header>
+      <a class="return" href={notePath('gdc-2004-reynolds-borders')}>← 返回 Brian Reynolds 演讲精读</a>
+      <h1>两座城之间，哪块地能建造？</h1>
+      <p>A 城在 B3，B 城在 F3。每次只沿横向或纵向走一格。先猜两座城之间的空地归谁，再切换建设许可。</p>
+    </header>
+    <fieldset class="experiment">
+      <legend>建设许可规则</legend>
+      <div class="rules">
+        <label><input type="radio" name="border-rule" value="limited" checked />只认两步</label>
+        <label><input type="radio" name="border-rule" value="nearest" />最近城市</label>
+      </div>
+      <p class="rule-readout" aria-live="polite" aria-atomic="true">
+        <span class="limited">只给最近且在两步以内的城市发放许可。距离相同时保持中立。</span>
+        <span class="nearest">只比较两城距离，较近者获得许可。距离相同时仍然中立。</span>
+      </p>
+      <div class="map-and-notes">
+        <div class="map-sheet">
+          <table aria-label="建设许可地图，七列五行">
+            <colgroup><col class="row-label" />{columns.map(()=><col />)}</colgroup>
+            <thead><tr><td></td>{columns.map(col=><th scope="col">{col}</th>)}</tr></thead>
+            <tbody>{rows.map((row,y) => <tr>
+              <th scope="row">{y+1}</th>
+              {row.map(tile => <td data-coordinate={tile.address}>
+                {(tile.limited === tile.nearest
+                  ? [{mode:'both',owner:tile.nearest}]
+                  : [{mode:'limited',owner:tile.limited},{mode:'nearest',owner:tile.nearest}]
+                ).map(({mode,owner})=><span class:list={['land',mode,owner,{city:tile.city}]} data-owner={owner}>
+                  {tile.city ? <b>{tile.city} 城</b> : <i class="mark" aria-hidden="true"></i>}
+                  <span class="visually-hidden">{owners.find(item=>item.id===owner)!.label}</span>
+                </span>)}
+              </td>)}
+            </tr>)}</tbody>
+          </table>
+          <dl class="allocation" aria-label="建设许可格数" aria-live="polite" aria-atomic="true">
+            {owners.map(owner=><div class={owner.id}>
+              <dt><i class="mark" aria-hidden="true"></i>{owner.label}</dt>
+              <dd><b class="limited">{all.filter(tile=>tile.limited===owner.id).length}</b><b class="nearest">{all.filter(tile=>tile.nearest===owner.id).length}</b> 格</dd>
+            </div>)}
+          </dl>
+        </div>
+        <div class="observations">
+          <fieldset class="points">
+            <legend>观察一块地</legend>
+            <div class="point-controls">
+              {probes.map(({tile,label},i)=><label><input type="radio" name="border-point" value={tile.address} checked={i===0} />{label}</label>)}
+            </div>
+            <div class="point-readout" aria-live="polite" aria-atomic="true">
+              {probes.map(({tile,limited,nearest})=><div data-point={tile.address}>
+                <h2>{tile.address}</h2>
+                <p>距 A 城 <b>{tile.a}</b> 步，距 B 城 <b>{tile.b}</b> 步。</p>
+                <p class="limited">{limited}</p><p class="nearest">{nearest}</p>
+              </div>)}
+            </div>
+          </fieldset>
+          <details>
+            <summary>对照发生变化的 {changed.length} 格</summary>
+            <p>八格土地的归属改变了。每一方只能在己方领地建造，因此 A 城新增四格许可，B 城也新增四格。</p>
+            <ul>{owners.filter(owner=>owner.id!=='neutral').map(owner=><li><b>{owner.label}</b>　{changed.filter(tile=>tile.nearest===owner.id).map(tile=>tile.address).join('、')}</li>)}</ul>
+          </details>
+        </div>
+      </div>
+    </fieldset>
+    <p class="scope">这张棋盘是为讨论外交与边界自拟的简化模型。步数由横、纵两个方向的格数相加，两套公式只用于本练习。</p>
+  </article>
+</Layout>
+
+<style>
+  .territory { --paper: #162630; --line: #59727e; --text: #edf2ed; --muted: #c0ced2; --gold: #ead09e; max-width: 61rem; margin: clamp(1rem, 4vw, 3.5rem) auto 4.5rem; color: var(--text); }
+  .return { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); text-underline-offset: .22em; }
+  .return:hover { text-decoration: underline; }
+  h1 { margin: .2rem 0 .45rem; font-size: clamp(1.9rem, 4.7vw, 3.65rem); line-height: 1.22; letter-spacing: -.045em; }
+  header p, .rule-readout, .scope { margin: 0; color: var(--muted); }
+  header p { max-width: 40rem; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .experiment { margin-top: 1.8rem; }
+  legend { padding: 0; font-size: 1.05rem; font-weight: 650; color: var(--text); }
+  .rules, .point-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .25rem .7rem; color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
+  input { margin: 0; accent-color: var(--gold); }
+  label:has(input:checked) { background: #30434a; color: #fff1d7; border-color: var(--gold); }
+  label:focus-within, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .rule-readout { margin: .55rem 0 1.1rem; }
+  .map-and-notes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3.5rem); align-items: start; }
+  .map-sheet { padding: clamp(.5rem, 1.6vw, 1rem); border: 1px solid var(--line); background: var(--paper); }
+  table { width: 100%; table-layout: fixed; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  .row-label { width: 1.4rem; }
+  th { color: #bbcbd0; font: 550 .88rem/1.4 ui-monospace, Consolas, monospace; }
+  thead th { padding-bottom: .35rem; }
+  tbody th { text-align: left; }
+  td { position: relative; padding: 0; }
+  .land { display: grid; place-items: center; min-width: 0; aspect-ratio: 1.22; border: 1px solid #70818a; background: #202f38; color: #cad3d4; }
+  .land.a { background: #285066; color: #ddf4ff; }
+  .land.b { background: #6b5236; color: #ffefd6; }
+  .land.city b { font: 700 clamp(.75rem, 1.7vw, 1rem)/1.25 system-ui, sans-serif; border-bottom: 2px solid currentColor; white-space: nowrap; }
+  .mark { display: inline-block; width: .58rem; height: .58rem; box-sizing: border-box; color: inherit; }
+  .a .mark { border-radius: 50%; border: 2px solid currentColor; }
+  .b .mark { transform: rotate(45deg); border: 1px solid currentColor; background: currentColor; }
+  .neutral .mark { width: .6rem; height: 0; border-top: 2px solid currentColor; }
+  .experiment:has([name=border-point][value=A1]:checked) [data-coordinate=A1] .land,
+  .experiment:has([name=border-point][value=D3]:checked) [data-coordinate=D3] .land { outline: 3px double #fff0c9; outline-offset: -4px; }
+  .allocation { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: .85rem 0 .05rem; }
+  .allocation > div { padding-inline: .45rem; border-left: 1px solid #57707e; }
+  .allocation dt { display: flex; align-items: center; gap: .38rem; flex-wrap: wrap; font-size: .85rem; line-height: 1.5; }
+  .allocation dt .mark { flex: none; }
+  .allocation dd { margin: 0; color: var(--muted); font-size: .85rem; }
+  .allocation dd b { color: var(--text); font: 550 clamp(1.5rem,3.2vw,2.5rem)/1.2 ui-monospace, Consolas, monospace; }
+  .point-controls label { padding-inline: .55rem; font-size: .93rem; }
+  .point-readout { margin-top: .9rem; padding: .8rem 1rem .9rem; border-inline-start: 3px solid var(--gold); background: #1b2c36; }
+  .point-readout h2 { margin: 0; color: var(--gold); font: 550 1.8rem/1.2 ui-monospace, Consolas, monospace; }
+  .point-readout p, details p { margin: .45rem 0 0; color: var(--muted); }
+  details { margin-top: .65rem; border-bottom: 1px solid var(--line); }
+  summary { min-height: 44px; align-content: center; color: var(--gold); }
+  details ul { list-style: none; padding: 0; margin: .5rem 0 .8rem; font-size: .92rem; }
+  .scope { margin-top: 1.5rem; font-size: .86rem; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nearest, [data-point=D3] { display: none; }
+  .experiment:has([name=border-rule][value=nearest]:checked) .limited,
+  .experiment:has([name=border-point][value=D3]:checked) [data-point=A1] { display: none; }
+  .experiment:has([name=border-rule][value=nearest]:checked) :is(span,b).nearest { display: inline; }
+  .experiment:has([name=border-rule][value=nearest]:checked) .land.nearest { display: grid; }
+  .experiment:has([name=border-rule][value=nearest]:checked) p.nearest,
+  .experiment:has([name=border-point][value=D3]:checked) [data-point=D3] { display: block; }
+  @media (max-width: 700px) {
+    .map-and-notes { grid-template-columns: 1fr; gap: 1.1rem; }
+    .point-readout { margin-top: .6rem; }
+  }
+  @media (forced-colors: active) {
+    :global(body), :global(.global-header), :global(footer.shell) { color: CanvasText; background: Canvas; }
+    :global(.global-header a), :global(footer.shell a) { color: LinkText; }
+    .territory { --text: CanvasText; --muted: CanvasText; --gold: LinkText; --paper: Canvas; --line: CanvasText; color: CanvasText; background: Canvas; }
+    .return { color: LinkText; }
+    .land, .land.a, .land.b, .point-readout { border-color: CanvasText; color: CanvasText; background: Canvas; }
+    th, .point-readout h2 { color: CanvasText; }
+    label:has(input:checked) { color: HighlightText; background: Highlight; }
+    .b .mark { forced-color-adjust: none; background: currentColor; border-color: currentColor; }
+    .experiment:has([name=border-point][value=A1]:checked) [data-coordinate=A1] .land,
+    .experiment:has([name=border-point][value=D3]:checked) [data-coordinate=D3] .land { outline-color: Highlight; }
+    label:has(input:checked), .point-readout { border-color: Highlight; }
+  }
+</style>

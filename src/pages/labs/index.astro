@@ -26,6 +26,10 @@ const projects = [
     name: "同一份 PSO 录制能重建多少项？", id: "looman-pso-first-draw", section: "一次录制为什么会得到三个不同的数量？",
     zip: "ue53-pso-cache-repro.zip", question: "用 Python 驱动 UE 命令行切换稳定键，比较同一份录制为何写出 321 项或 13 项。",
   },
+  {
+    name: '冲刺冷却为何多显示 9 秒', id: 'gas-12', section: 'UE 5.3.2 的实测对照',
+    zip: 'ue53-gas-cooldown-repro.zip', question: '交换两个授予标签的顺序，分别观察 HUD 起表值和冲刺标签的实际结束时间。',
+  },
 ].map(project => {
   const heading = byId.get(project.id)?.headings.find(h => h.text === project.section);
   if (!heading) throw new Error('Missing lab section: ' + project.id + ' / ' + project.section);
@@ -47,6 +51,10 @@ const projects = [
             <h3>固定步长插值 <span aria-hidden="true">↗</span></h3>
             <p>从余量 3 ms 调到 10 ms，区分画面位置与物理位置。</p>
           </a>
+          <a href={sitePath('labs/city-border/')}>
+            <h3>两座城之间谁能动工 <span aria-hidden="true">↗</span></h3>
+            <p>在 35 格棋盘上切换领地规则，看同一块地会由谁拿到建设许可。</p>
+          </a>
           <a href={sitePath('labs/grid-circle/')}>
             <h3>格子上的治疗圈 <span aria-hidden="true">↗</span></h3>
             <p>给 5 × 5 棋盘切换判定规则，预测边缘的角色能否回血。</p>
@@ -57,7 +65,7 @@ const projects = [
     <section class="engine-labs" aria-labelledby="engine-title">
       <div class="engine-head">
         <h2 id="engine-title">在 UE 5.3.2 复现</h2>
-        <p>可先读实测记录。前四项使用 Windows C++ 编辑器，PSO 对照使用 Python 与 UE 命令行。</p>
+        <p>可先读实测记录。PSO 对照使用 Python 和 UE 命令行，其余工程使用 Windows C++ 编辑器。</p>
       </div>
       <ul>{projects.map(p => <li>
         <div class="project-copy"><h3>{p.name}</h3><p>{p.question}</p></div>
@@ -88,7 +96,7 @@ const projects = [
   .station :global(.entry-study h3) { font-size: clamp(1.4rem, 2.25vw, 2rem); }
   .station :global(.study-diagram) { max-width: 29rem; margin-inline: auto; }
   .station :global(.study-readout) { min-height: 1.55em; }
-  .web-list { display: grid; grid-template-rows: 1fr 1fr; border-inline-start: 1px solid #425b6b; }
+  .web-list { display: grid; grid-auto-rows: 1fr; border-inline-start: 1px solid #425b6b; }
   .web-list a { display: grid; align-content: center; gap: .55rem; padding: clamp(1rem, 2.6vw, 2.1rem); }
   .web-list a + a { border-top: 1px solid #425b6b; }
   .web-list h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
