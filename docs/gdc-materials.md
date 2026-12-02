@@ -1,10 +1,11 @@
 # GDC 各年选题与原始材料
 
-年鉴收录 2005 年及 2008–2026 年，共 20 个不同的大会年份。四场精读以作者讲稿为依据，十五场通读全场英语转录，其中十一场使用与官方录像匹配的机器转录，四场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴收录 2005–2006 年及 2008–2026 年，共 21 个不同的大会年份。四场精读以作者讲稿为依据，十六场通读全场英语转录，其中十二场使用与官方录像匹配的机器转录，四场使用 GDC 官方播放器提供的英语字幕。另有一场逐页读完了演讲者的完整幻灯片。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
 | 2005 | 岩田聪谈试玩与新受众 | 通读完整 GDC 录像所对应的 756 条机器字幕，并与 2005 年以新闻稿刊载的官方文字稿核对。现场操作与演讲者转述的玩家反应分别定位，正文附一个无计分 UE 原型的试玩观察方案。[GDC 录像](https://www.youtube.com/watch?v=RMrj8gdUfCU) · [同期文字稿](https://www.nintendoworldreport.com/pr/10378/satoru-iwata-gdc-keynote-transcription) |
+| 2006 | Will Wright 谈《孢子》的原型与取舍 | 已通读与官方录像同步的 1,507 段社区机器字幕，至 1:09:19 致谢。19 个时间点回查参数原型、生物编辑器与罕见星球，文末用十张星球卡演算三次访问遇到奇观的机会。[正式场次](https://www.gdcvault.com/play/1014845/Will-Wright-Keynote-What-s) · [GDC 官方录像](https://www.youtube.com/watch?v=R_1js02CGLg) |
 | 2008 | Portal 的关卡与写作 | 完成全场转录精读，含问答。两位讲者以第一间房、同伴方块和火坑为例。[官方录像](https://www.youtube.com/watch?v=c2YRVWZupwo) |
 | 2009 | Left 4 Dead 的合作与重玩 | 已精读 Valve 全部 71 页讲义。文章按页回查队友救助、资源分享和四个节奏阶段，附四名玩家的一次手算。现场发言全文待核。[Valve 讲义](https://cdn.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf) |
 | 2010 | Achievements Considered Harmful? | Vault 保留 Hecker 本场会议信息及录像入口。此次打开讲者旧站遇到维护页，现场发言全文待核。[GDC Vault](https://www.gdcvault.com/play/1012290/Achievements-Considered-Harmful) |
