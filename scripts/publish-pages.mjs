@@ -39,7 +39,7 @@ for(const file of git(['ls-files','-z'],checkout).split('\0').filter(Boolean)){
 await cp(output,checkout,{recursive:true});
 await writeFile(resolve(checkout,'.nojekyll'),'');
 git(['add','--all'],checkout);
-if(git(['status','--porcelain'])){
+if(git(['status','--porcelain'],checkout)){
   git(['commit','-m','Publish static site from '+sha],checkout);
   git(['push','origin','HEAD:refs/heads/'+branch],checkout);
 }
