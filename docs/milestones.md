@@ -39,6 +39,14 @@ v2.5 源码为 `b5f949a`，Pages 产物为 `522d063`。公网首页下载量从 
 
 v2.6 的公开源码为 `9da0e0a`，Pages 产物为 `cc0cf24`。正式站六种浏览器配置均可切换实验并跳转到同一段 UE 实测。带实验的首次首页传输 65,631 B，比上一版增加 2,581 B。[公网读数](entry-loading.md#v26-公网复测)
 
+## v2.7.0　沿资料架选栏，按年份与访谈阅读
+
+自由浏览时，选中的整列档案盒呈深蓝色，盒盖上的短纹指向抽出的档案。速览打开时列标淡出。与 v2.6 同镜头对照，桌面渲染一帧发出 98 次绘制调用，保有 19 张纹理。390 和 320 像素的超级性能模式均为 43 次绘制调用、8 张纹理。两版的相机、模型位置和这些计数逐项相符。结果来自 Edge 触屏模拟及桌面 WebGL，未测实体手机耗电或 GPU 帧时间。[同镜头对照](screenshots/conference-v27/shelf-comparison.jpg) · [75 篇版本的桌面资料架](screenshots/conference-v27/shelf-desktop.jpg) · [手机资料架](screenshots/conference-v27/shelf-mobile.jpg) · [浏览、速览和返回实测脚本](../scripts/check-column-light.mjs)
+
+年鉴的每道短线对应当年一篇资料。读者可以跳到有资料的年份、按材料形态查找，或从受访者进入采访原文。20 个年份包含 14 场全场转录、4 场作者讲稿和 1 场讲义精读。五份访谈中，《雾雨谜宫》对读两份公开问答全文，另四份保留为年度导读。桌面、390 像素触屏及关闭 JavaScript 的 320 像素视口均验证了年份导航与访谈直链。[桌面年鉴](screenshots/conference-v27/yearbook-desktop.jpg) · [手机年鉴](screenshots/conference-v27/yearbook-phone.jpg) · [原始资料](gdc-materials.md)
+
+新增岩田聪 GDC 2005 讲演、《TUNIC》秘密设计、小高和刚现场访谈和第 11 道 GAS 项目题。UE 5.3.2 中两次独立运行对照了 HUD 重挂、旧代理存活及重复登记属性。升级旧题单可保留 10 题原记录。75 篇文章生成 82 个静态页面，24 个可复制代码块分布在 21 篇文章。用 2019 年与 UE 分类筛选搜索《Baba Is You》时，按“清除筛选”可带着原词看到全文匹配，浏览器后退会恢复筛选和焦点。[HUD 实验工程](../public/labs/ue53-hud-listeners-repro.zip) · [版本标签](https://github.com/X-Believer/GameDevXLib/tree/v2.7.0)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。
