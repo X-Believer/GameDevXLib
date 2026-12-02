@@ -5,7 +5,7 @@ subtitle: "对读 Unreal Directive 的 Gameplay Tag Patterns 与样例，用晕�
 kind: "教程精读"
 group: "Unreal Directive"
 categories: ["engine","authors"]
-status: "原文精读"
+status: "原文与 UE 5.3.2 实测"
 keywords: "GameplayTag ActivationBlockedTags CancelAbilitiesWithTag Enhanced Input CommonUI"
 related: ["gas-3","unreal-directive"]
 sources: [{"label":"Unreal Directive · Gameplay Tag Patterns","url":"https://unrealdirective.com/resources/gameplay-tags/patterns/"},{"label":"GASDocumentation · Gameplay Tags","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"},{"label":"Epic Games · FGameplayTagContainer 层级匹配与精确匹配","url":"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer"}]
@@ -40,6 +40,8 @@ const bool bExplicitStun = Owned.HasTagExact(Stun);      // true，能定位到�
 | 只有眩晕子标签 | 是 | 否 | 是 | 是 |
 | 只有减益父标签 | 是 | 是 | 否 | 否 |
 | 父子都显式加入 | 是 | 是 | 是 | 是 |
+
+表内 12 个值已在 UE 5.3.2（构建 29314046）用蓝图库调用原生标签容器复核。子标签采用样例的项目配置；三个容器分别导出 1、1、2 个显式条目。原始 JSON 的查询顺序为子级普通、子级精确、父级普通、父级精确。复现时，在已启用 Python Editor Script Plugin 并注册 `State.Debuff.Stun` 的项目中，下载脚本到可写目录，再通过编辑器的“执行 Python 脚本”运行，结果会保存在脚本旁的 `result.json`。[实测原始数据](/labs/ue53-tag-hierarchy.json) · [UE Python 复现脚本](/labs/ue53-tag-hierarchy.py)
 
 第二行是面试时值得追问的情况。知道角色带有“某种减益”，还需要更具体的证据才能点亮眩晕图标。第三行则解释了另一个表面矛盾：一次精确父级查询能否返回真，取决于父标签是否另外加过。排查 UI 时把容器里显式的标签和查询参数分别打进日志。
 

@@ -105,6 +105,10 @@ v3.2 公网验证。源码 `40e0386` 对应 Pages 产物 `2be965e`。1600 px 与
 
 从一道题的原资料作者进入资料库，再选“面试题”，此前只列出 2 篇。根据每题实际引用的源码提交和文档补全署名，Dan Kestranek 对应 12 道，其中 11 道还引用 Epic Games 文档；第 10 题的两条引用均来自项目源码。[按 Dan Kestranek 筛面试题](https://x-believer.github.io/GameDevXLib/library/?person=Dan%20Kestranek&kind=%E9%9D%A2%E8%AF%95%E9%A2%98) · [源码与许可](../NOTICES.md)
 
+另核对了 5 篇直接引用 GASDocumentation 的教程，补全项目作者署名。Gameplay Tags 的文章新增一道可复现的父子标签追问。UE 5.3.2 在三个实际容器上完成 12 次查询，显式条目数依次为 1、1、2，附原始 JSON 和可在编辑器运行的脚本。85 篇文章中的 30 个代码块逐段与 Markdown 原文比对通过。[标签实验](https://x-believer.github.io/GameDevXLib/notes/directive-tags-in-practice/) · [实测数据](../public/labs/ue53-tag-hierarchy.json)
+
+从 2003 年的六人图又复现一处全文索引误报。Pagefind 将未收录的长串 `abcdfghij` 匹配为图中两次出现的连线 `AB`，让完全无结果的年份筛选提示清除筛选。现在会复核这类极短命中，保留真正的 `AB`、完整符号及有意义的输入前缀。`PlayerSta` 仍能找到 7 篇；三组无关英文在全库与年份筛选下均返回零。首页实验另以 667 × 375、844 × 390、640 × 360 三种横屏视口实测键盘推进与文章跳转。[版本标签](https://github.com/X-Believer/GameDevXLib/tree/v3.2.1)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。
