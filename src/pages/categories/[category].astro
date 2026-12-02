@@ -1,0 +1,91 @@
+---
+import Layout from '../../components/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, notes, totalIn } from '../../lib/catalog.js';
+import { notePath, sitePath } from '../../lib/paths.js';
+
+export function getStaticPaths() {
+  return categories.map(category => ({ params: { category: category.id }, props: { category } }));
+}
+const { category } = Astro.props;
+const articles = notes.filter(note => note.categories.includes(category.id));
+const groups = new Map();
+for (const article of articles) {
+  const key = category.id === 'gas' ? article.group : article.kind;
+  if (!groups.has(key)) groups.set(key, []);
+  groups.get(key).push(article);
+}
+const sections = Array.from(groups, ([name, records]) => ({
+  name, records: records.sort((a, b) => b.year.localeCompare(a.year)),
+  id: 'group-' + name.replaceAll(' ', '-'),
+}));
+---
+<Layout title={category.name + '资料目录'}>
+  <div class="index-sheet">
+    <div class="index-title">
+      <a class="up" href={sitePath('browse/')}>← 学习资料目录</a>
+      <h1>{category.name}</h1>
+      <p>{category.description}</p>
+      <a class="find" href={sitePath('library/?category=' + category.id)}>在本类中全文检索 <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="shelves" aria-label="资料分类">
+      {categories.map(c => <a href={sitePath('categories/' + c.id + '/')} aria-current={category.id === c.id ? 'page' : undefined}>
+        <Icon name={c.icon} size={18} /><span>{c.name}</span><small>{totalIn(c.id)} 篇</small>
+      </a>)}
+    </nav>
+    <div class="index-body">
+      <nav class="sections" aria-label="本类分组">
+        <strong>共 {articles.length} 篇</strong>
+        {sections.map(s => <a href={'#' + s.id}>{s.name}<small>{s.records.length}</small></a>)}
+      </nav>
+      <div class="index-groups">{sections.map(s => <section aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.name}</h2>
+        <ul>{s.records.map(n => <li><a href={notePath(n.id)}>
+          <span class="citation">{[n.year, n.people.slice(0, 2).join(' · ') || n.group].filter(Boolean).join(' / ')}</span>
+          <strong>{n.title}</strong>
+          <span class="description">{n.subtitle}</span>
+        </a></li>)}</ul>
+      </section>)}</div>
+    </div>
+  </div>
+</Layout>
+<style>
+  .index-sheet { width:min(72rem,100%); margin:clamp(1rem,4vw,3rem) auto 5rem; }
+  .index-title { position:relative; padding:clamp(1rem,3vw,2.5rem); border:1px solid #405963; border-inline-start:4px solid #b89a69; background:linear-gradient(112deg,#1e3443,#111e28 82%); }
+  .index-title h1 { margin:.25rem 0; font-size:clamp(2.25rem,5vw,4.6rem); line-height:1.1; letter-spacing:-.045em; color:#f1f4ed; }
+  .index-title p { margin:.6rem 0; color:#c5d3d6; }
+  .up,.find,.sections a,.shelves a { display:inline-flex; align-items:center; min-height:44px; }
+  .up { color:#c5cdd0; font-size:.9rem; }
+  .find { gap:.75rem; color:#efd6a6; text-underline-offset:.3em; }
+  .up:hover,.find:hover { text-decoration:underline; }
+  .shelves { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1px; margin-top:.5rem; background:#34464e; border:1px solid #34464e; }
+  .shelves a { min-width:0; flex-wrap:wrap; align-content:center; gap:0 .45rem; padding:.45rem .7rem; background:#16232a; font-size:.95rem; }
+  .shelves small { color:#bdcbd0; white-space:nowrap; font-size:.74rem; }
+  .shelves [aria-current] { background:#263c48; box-shadow:inset 0 -3px #d9ba80; color:#ffe2a9; }
+  .shelves a:hover { background:#24353c; }
+  .index-body { display:grid; grid-template-columns:minmax(8rem,13rem) minmax(0,1fr); column-gap:clamp(1rem,3.5vw,3rem); align-items:start; margin-top:clamp(1.3rem,3.5vw,3rem); }
+  .sections { position:sticky; top:1rem; display:flex; flex-direction:column; border-top:1px solid #7494a0; padding-top:.55rem; }
+  .sections strong { padding:.3rem .25rem; font-size:1.05rem; }
+  .sections a { justify-content:space-between; gap:1rem; padding:0 .25rem; border-bottom:1px solid #35444b; color:#c3d1d5; }
+  .sections small { color:#cbb58e; font-variant-numeric:tabular-nums; }
+  .sections a:hover,.index-body li a:hover strong { color:#f0d095; }
+  .index-groups { min-width:0; }
+  .index-body section { margin-bottom:1.6rem; }
+  .index-body h2 { margin:0; padding:0 0 .45rem; border-bottom:1px solid #708995; font-size:clamp(1.3rem,2.7vw,1.9rem); }
+  .index-body ul { margin:0; padding:0; list-style:none; }
+  .index-body li { border-bottom:1px solid #36474e; }
+  .index-body li a { min-height:44px; display:grid; gap:.18rem; padding:.8rem .15rem; }
+  .citation { color:#d4bb90; font:normal .8rem/1.5 ui-monospace,system-ui,sans-serif; overflow-wrap:anywhere; }
+  .index-body li strong { color:#e9efef; font-size:1.09rem; }
+  .description { color:#b6c5cb; font-size:.93rem; }
+  @media (max-width:880px) { .shelves { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:640px) {
+    .shelves { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .index-body { display:block; }
+    .sections { position:static; flex-direction:row; flex-wrap:wrap; align-items:center; gap:0 1rem; margin-bottom:1.1rem; }
+    .sections strong { width:100%; }
+    .sections a { gap:.28rem; }
+  }
+  @media (forced-colors:active) { .shelves [aria-current] { border:2px solid SelectedItem; } }
+  @media (scripting:none) { .find { display:none; } }
+</style>

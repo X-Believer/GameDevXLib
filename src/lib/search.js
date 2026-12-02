@@ -318,6 +318,8 @@ window.addEventListener("popstate", () => {
   render();
 });
 directory.hidden = true;
+get("directory-intro").hidden = true;
+get("search-controls").hidden = false;
 restore();
 if (new URLSearchParams(location.search).has("focus")) query.focus();
 render();

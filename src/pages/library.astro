@@ -2,7 +2,7 @@
 import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { categories, notes } from '../lib/catalog.js';
-import { notePath } from '../lib/paths.js';
+import { notePath, sitePath } from '../lib/paths.js';
 // Titles and URLs already live in the static directory. Keep the remaining
 // fields in the same order, so search can reuse those links without a request.
 const fields = ['subtitle', 'kind', 'group', 'year', 'status', 'categories', 'keywords', 'people'];
@@ -12,6 +12,7 @@ const options = field => [...new Set(columns[field].filter(Boolean))].sort();
 <Layout title="资料检索" active="资料库">
   <section class="library">
     <h1>资料检索</h1>
+    <div id="search-controls" hidden>
     <form role="search" id="lookup" class="searchbar">
       <Icon name="search" /><input id="query" name="q" type="search" aria-label="检索资料" placeholder="标题、正文、游戏名或 C++ 符号" /><kbd>/</kbd><button>搜索</button>
     </form>
@@ -29,12 +30,19 @@ const options = field => [...new Set(columns[field].filter(Boolean))].sort();
     <nav aria-label="结果翻页" class="paging" id="paging" hidden>
       <button type="button" id="previous">上一页</button><span id="pageLabel"></span><button type="button" id="next">下一页</button>
     </nav>
+    </div>
+    <div id="directory-intro">
+      <p>下方列出全部 {notes.length} 篇标题。可使用浏览器的“在页面中查找”，也可按分类阅读。</p>
+      <nav aria-label="按分类阅读">{categories.map(c => <a href={sitePath('categories/' + c.id + '/')}>{c.name}</a>)}</nav>
+    </div>
     <nav id="catalog-links" aria-label="完整资料目录">{notes.map(n => <p><a href={notePath(n.id)}>{n.title}</a></p>)}</nav>
   </section>
 </Layout>
 <script id="catalog-fields" type="application/json" set:html={JSON.stringify(columns).replace(/</g,'\\u003c')}></script>
 <script src="../lib/search.js"></script>
 <style is:global>
+  #directory-intro nav { display:flex; flex-wrap:wrap; gap:0 1.1rem; border-block:1px solid var(--line); }
+  #directory-intro a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); text-decoration:underline; text-underline-offset:.25em; }
   .library .search-recovery {
     grid-column: 1 / -1;
     justify-self: start;

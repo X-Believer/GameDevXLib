@@ -23,13 +23,14 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
         <Icon name="search" /><input type="search" name="q" aria-label="搜索学习资料" placeholder="搜索笔记、游戏、C++ 符号…" /><kbd aria-hidden="true">/</kbd><button>搜索</button>
       </form>
       <div class="hints"><span>试试</span>{exampleQueries.map(q => <a href={sitePath('library/?q=' + encodeURIComponent(q))}>{q}</a>)}</div>
+      <noscript><a class="title-directory" href={sitePath('library/')}>按标题查找全部资料 →</a></noscript>
     </div>
   </section>
   <TimestepSelection />
   <section class="home-section">
     <div class="section-head"><h2>资料分类</h2><a href={sitePath('library/')}>全部资料（{notes.length}）</a></div>
     <div class="cards">{categories.map(c =>
-      <a class="card" href={sitePath('library/?category='+c.id)}>
+      <a class="card" href={sitePath('categories/' + c.id + '/')}>
         <div class="card-top"><Icon name={c.icon}/><span>{totalIn(c.id)} 篇</span></div>
         <h3>{c.name}</h3><p>{c.description}</p>
       </a>)}</div>
@@ -44,6 +45,8 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
 </Layout>
 
 <style>
+  .title-directory { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); }
+  @media (scripting:none) { .directory-search :is(form,.hints) { display:none; } }
   .directory-head {
     display: grid;
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
