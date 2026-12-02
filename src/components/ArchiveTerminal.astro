@@ -10,12 +10,13 @@ const first=entries[0];
 ---
 {first && <section class="gdx-terminal" data-base={url} aria-label="交互式三维档案终端">
 <script type="application/json" class="gdx-data" set:html={JSON.stringify(entries).replace(/</g,'\\u003c')}></script>
-<div class="gdx-head"><div><span class="gdx-signal"></span> ARCHIVE TERMINAL</div><a class="gdx-flat" href={url+'library/'}>二维资料目录</a></div>
-<div class="gdx-stage" tabindex="0" role="group" aria-label="三维档案阵列，方向键选择档案，回车查看，Escape 返回">
+<div class="gdx-head"><div><span class="gdx-signal"></span> ARCHIVE TERMINAL</div><div class="gdx-head-actions"><div class="gdx-modes" role="group" aria-label="终端显示模式" hidden><button type="button" data-op="mode-lite" aria-pressed="false">轻量</button><button type="button" data-op="mode-3d" aria-pressed="false">三维</button></div><a class="gdx-flat" href={url+'library/'}>二维资料目录</a></div></div>
+<div class="gdx-stage" tabindex="0" role="group" aria-label="档案阵列，方向键选择档案，回车查看，Escape 返回">
 <div class="gdx-canvas" aria-hidden="true"></div>
 <div class="gdx-mast"><div class="gdx-id">GAME DEVELOPMENT ARCHIVE</div><h1>GameDev<span>X</span>Lib</h1><p>Unreal Engine 与游戏设计学习档案</p></div>
+<div class="gdx-lite" hidden><small>档案索引</small><div class="gdx-lite-list"></div></div>
 <div class="gdx-cross" aria-hidden="true"></div>
-<div class="gdx-boot" hidden><div class="gdx-orbit" aria-hidden="true"><i></i></div><span>正在接入档案阵列</span><button type="button" data-op="skip">跳过启动</button></div>
+<div class="gdx-boot" hidden><div class="gdx-orbit" aria-hidden="true"><i></i></div><span>正在接入档案阵列</span><span class="gdx-reel" aria-hidden="true"><i></i></span><button type="button" data-op="skip">跳过启动</button></div>
 <button type="button" class="gdx-back" data-op="back" hidden>‹　返回阵列</button>
 <article class="gdx-dossier" hidden>
 <div class="gdx-meta">档案索引　<span class="gdx-num"></span></div>
