@@ -6,6 +6,7 @@ year: ""
 group: "项目追问"
 categories: ["engine","gas","source"]
 keywords: "GAS UE5.3 code review 空指针"
+sourceAuthors: ["Dan Kestranek"]
 status: "源码对读"
 sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"属性集结算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp"}]
 ---

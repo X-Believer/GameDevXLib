@@ -6,6 +6,7 @@ year: ""
 group: "场景题"
 categories: ["engine","gas"]
 keywords: "GAS UE5.3 重生 复活"
+sourceAuthors: ["Dan Kestranek", "Epic Games"]
 status: "源码对读"
 sources: [{"label":"英雄角色","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp"},{"label":"角色基类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterBase.cpp"},{"label":"README：ASC 初始化","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-asc-setup"},{"label":"官方：ASC 与 Actor","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine?application_version=5.3"}]
 ---

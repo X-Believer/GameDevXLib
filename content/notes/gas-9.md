@@ -6,6 +6,7 @@ year: ""
 group: "项目追问"
 categories: ["engine","gas","source"]
 keywords: "GAS UE5.3 Armor Health 减伤"
+sourceAuthors: ["Dan Kestranek", "Epic Games"]
 status: "源码对读"
 sources: [{"label":"伤害计算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDDamageExecCalculation.cpp"},{"label":"属性集结算","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp"},{"label":"README：SetByCaller","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-ge-spec-setbycaller"},{"label":"官方：Gameplay Effects","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?application_version=5.3"}]
 ---

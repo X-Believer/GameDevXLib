@@ -6,6 +6,7 @@ year: ""
 group: "项目追问"
 categories: ["engine","gas","source"]
 keywords: "GAS UE5.3 技能系统组件 AbilitySystemComponent ASC 为什么放在 PlayerState replication"
+sourceAuthors: ["Dan Kestranek", "Epic Games"]
 status: "源码对读"
 sources: [{"label":"PlayerState","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp"},{"label":"小兵","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp"},{"label":"英雄","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp"},{"label":"README：复制模式","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-asc-rm"},{"label":"官方：ASC 与 Actor","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine?application_version=5.3"}]
 ---

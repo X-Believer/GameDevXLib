@@ -99,6 +99,12 @@ v3.1 公网验证。源码 `ed03b0f` 对应 Pages 产物 `2e3e8c0`。入口取�
 
 年鉴新增 Raph Koster 与 Richard Vogel 的 2003 年 GDC 讲演。精读使用讲者公开的 125 页扩充版讲义，并标出会后增补的范围。另画两张六人关系图，同样是每人两个搭档，彼此可达的玩家对却能从 6 对变为 15 对。站点现有 85 篇可检索资料、101 个静态页面；年鉴横跨 2003–2026 连续 24 届，含 25 场精读和 5 份访谈。[讲义精读与六人图](https://x-believer.github.io/GameDevXLib/notes/gdc-2003-koster-vogel-small-worlds/) · [版本标签](https://github.com/X-Believer/GameDevXLib/tree/v3.2.0)
 
+v3.2 公网验证。源码 `40e0386` 对应 Pages 产物 `2be965e`。1600 px 与 390 px 实际通过键盘走完三种查询方式和完整扫掠回放，检查 8 次单步，均未增加入口请求。320 px 禁用脚本仍可查看三个静态结果。六人关系图在桌面使用 860 × 319 px 横幅，在 320 px 视口下自动换成 288 × 442 px 竖图。四条研读路线的 12 节都可在禁用脚本时访问。
+
+## v3.2.1　补齐 GAS 面试题的来源检索
+
+从一道题的原资料作者进入资料库，再选“面试题”，此前只列出 2 篇。根据每题实际引用的源码提交和文档补全署名，Dan Kestranek 对应 12 道，其中 11 道还引用 Epic Games 文档；第 10 题的两条引用均来自项目源码。[按 Dan Kestranek 筛面试题](https://x-believer.github.io/GameDevXLib/library/?person=Dan%20Kestranek&kind=%E9%9D%A2%E8%AF%95%E9%A2%98) · [源码与许可](../NOTICES.md)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。

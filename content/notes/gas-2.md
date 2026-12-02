@@ -6,6 +6,7 @@ year: ""
 group: "基础概念"
 categories: ["engine","gas"]
 keywords: "GAS UE5.3 PostGameplayEffectExecute PreAttributeChange"
+sourceAuthors: ["Dan Kestranek", "Epic Games"]
 status: "源码对读"
 sources: [{"label":"属性集实现","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp"},{"label":"README：属性值","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-a-value"},{"label":"README：Meta Attribute","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-a-meta"},{"label":"官方：Attributes 与 Attribute Sets","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine?application_version=5.3"}]
 ---
