@@ -32,3 +32,14 @@ const options = field => [...new Set(catalog.map(n => n[field]).filter(Boolean))
 </Layout>
 <script id="catalog" type="application/json" set:html={JSON.stringify(catalog).replace(/</g,'\\u003c')}></script>
 <script src="../lib/search.js"></script>
+<style is:global>
+  .library .search-recovery {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    background: var(--panel);
+    color: var(--accent);
+  }
+</style>

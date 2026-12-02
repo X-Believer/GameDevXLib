@@ -12,6 +12,9 @@ const filters = {
 };
 const query = get("query");
 const resultList = get("results");
+const recovery = element("button", "", "search-recovery");
+recovery.type = "button";
+recovery.id = "expand-search-filters";
 const size = 10;
 let page = 1,
   generation = 0,
@@ -119,7 +122,9 @@ async function render() {
       .filter(([, field]) => field.value)
       .map(([key, field]) => [key, field.value]),
   );
+  const hasFilters = Object.keys(selected).length > 0;
   let total,
+    unfilteredTotal = 0,
     rows,
     degraded = false;
   if (text) {
@@ -129,9 +134,10 @@ async function render() {
     try {
       engine ??= loadIndex();
       const index = await engine;
-      const { results } = await index.search(normalized, { filters: selected });
+      const { results, unfilteredResultCount } = await index.search(normalized, { filters: selected });
       if (run !== generation) return;
       total = results.length;
+      unfilteredTotal = unfilteredResultCount;
       const data = await Promise.all(
         pageSlice(results).map((hit) => hit.data()),
       );
@@ -170,6 +176,7 @@ async function render() {
   if (!text || degraded) {
     const list = localMatches(text, selected);
     total = list.length;
+    if (text && !total && hasFilters) unfilteredTotal = localMatches(text, {}).length;
     rows = pageSlice(list).map((n) => ({
       ...n,
       url: notePath(n.id),
@@ -179,24 +186,29 @@ async function render() {
   if (run !== generation) return;
   sync();
   const pages = Math.max(1, Math.ceil(total / size));
+  const canExpand = text && !total && hasFilters && unfilteredTotal > 0;
   get("summary").textContent =
     (text ? "“" + text + "” · " : "") +
     total +
     " 篇资料" +
+    (canExpand ? " · 全部资料中有 " + unfilteredTotal + " 篇匹配" : "") +
     (degraded ? " · 正文索引暂不可用，当前按标题与摘要匹配" : "");
   get("results").replaceChildren(...rows.map(card));
+  if (canExpand) {
+    recovery.textContent = "清除筛选，查看 " + unfilteredTotal + " 篇匹配";
+    resultList.append(recovery);
+  } else if (!total) {
+    const hint = text ? "暂无匹配。试试英文名或较短的关键词。" : "当前筛选组合没有资料。可调整或清除筛选。";
+    resultList.append(element("p", hint));
+  }
   setResultsPending(false);
-  if (returnFocus && returnFocus.startsWith("result-")) {
+  if (returnFocus && (returnFocus.startsWith("result-") || returnFocus === recovery.id)) {
     get(returnFocus)?.focus();
     returnFocus = null;
   } else if (focusFirstWhenReady && document.activeElement === query) {
-    resultList.querySelector("a.result")?.focus();
+    resultList.querySelector("a.result, .search-recovery")?.focus();
   }
   focusFirstWhenReady = false;
-  if (!total)
-    get("results").append(
-      element("p", "暂无匹配。试试英文名、较短的关键词，或清除筛选。"),
-    );
   get("paging").hidden = pages < 2;
   get("previous").disabled = page <= 1;
   get("next").disabled = page >= pages;
@@ -233,7 +245,7 @@ query.addEventListener("keydown", (event) => {
       focusFirstWhenReady = true;
       return;
     }
-    const first = get("results").querySelector("a.result");
+    const first = resultList.querySelector("a.result, .search-recovery");
     if (first) {
       event.preventDefault();
       first.focus();
@@ -241,7 +253,7 @@ query.addEventListener("keydown", (event) => {
   }
 });
 get("results").addEventListener("keydown", (event) => {
-  const current = event.target.closest("a.result");
+  const current = event.target.closest("a.result, .search-recovery");
   if (!current || event.altKey || event.metaKey || event.ctrlKey) return;
   let next;
   if (event.key === "ArrowDown") next = current.nextElementSibling;
@@ -269,6 +281,13 @@ get("reset").addEventListener("click", () => {
   for (const field of Object.values(filters)) field.value = "";
   change(true);
   query.focus();
+});
+recovery.addEventListener("click", () => {
+  history.replaceState({ ...history.state, focusResult: recovery.id }, "");
+  for (const field of Object.values(filters)) field.value = "";
+  query.focus({ preventScroll: true });
+  focusFirstWhenReady = true;
+  change(true);
 });
 for (const [id, delta] of [
   ["previous", -1],
