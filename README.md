@@ -6,9 +6,11 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 按实际举办年份汇总资料。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。
 
-首页是全屏实时三维终端。接入页可播放开场，或直接选择[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
+首页可以动手比较同一面薄墙的三种 UE 场景查询。实验支持键盘和触摸，关闭 JavaScript 也能读数。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
 
-![GameDevXLib 有声与静音入口及原创档案盒拆解图](docs/screenshots/home-v2/entry-audio-v21.jpg)
+![GameDevXLib 首屏，左侧为个人档案入口，右侧可切换取样方式查看命中点](docs/screenshots/entry-v26/desktop.jpg)
+
+[手机竖屏](docs/screenshots/entry-v26/phone.jpg) · [手机横屏](docs/screenshots/entry-v26/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
 
 [桌面书脊索引](docs/screenshots/shelf-v25/desktop.jpg) · [手机书脊索引](docs/screenshots/shelf-v25/mobile.jpg) · [桌面文章预览](docs/screenshots/reader-v22/desktop.jpg) · [手机文章预览](docs/screenshots/reader-v22/mobile.jpg) · [v2.0 与参考版本的画面对照](docs/home-visual-check.md)
 

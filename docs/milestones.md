@@ -33,6 +33,10 @@ v2.4 的公开源码提交为 `5a56711`，Pages 产物为 `d0ce3a1`。公网实�
 
 v2.5 源码为 `b5f949a`，Pages 产物为 `522d063`。公网首页下载量从 375,336 B 降到 63,050 B，实测第五栏目、三个新条目的检索与 UE 实验工程下载均可用。[正式站加载测量](entry-loading.md#v25-公网复测)
 
+**[v2.6.0](https://github.com/X-Believer/GameDevXLib/tree/v2.6.0)**　首页右侧是一张可操作的 UE 5.3.2 薄墙实验图。读者可切换首尾取样、中点取样和整段扫掠，直接回查实验。未启用 JavaScript 时仍可操作。手机竖屏让目录和音频选择先出现，844 × 390 横屏用双栏同时显示入口和图。三维盒体的窄色签和一至五道刻线对应五栏。分别以 1600 × 900 高画质和 320、390 像素宽性能档核对了实际 WebGL 值。桌面可操作阵列在旧版与新版均为 101 次绘制、23 张存活纹理，两种手机模拟均为 46 次绘制、12 张存活纹理。[桌面](screenshots/entry-v26/desktop.jpg) · [竖屏](screenshots/entry-v26/phone.jpg) · [横屏](screenshots/entry-v26/landscape.jpg) · [三维速览](screenshots/entry-v26/cassette.jpg)
+
+78 个静态页面中有 71 篇可检索资料，含 10 道 GAS 自测题及 17 场 GDC 精读。新收录《Baba Is You》《PEAK》两场完整转录及一篇 Enhanced Input 教程。独立 UE 5.3.2 PIE 工程验证八组映射状态，两个独立进程产生相同的 24 条逐项记录。新增源码复制支持 20 篇中的 22 段 C++ 和 Python；按钮按需加载，GAS 参考答案首次展开时才请求模块。[GDC 材料](gdc-materials.md) · [UE 输入实验源码](../public/labs/ue53-input-contexts-repro.zip)
+
 ## 设计决定
 
 三维档案和静态资料库共用内容编号。每篇文章拥有稳定的 URL，可单独收藏与分享。全站以 GitHub Pages 项目子路径为部署基准。年度概览与单篇精读分别标明材料形态，允许每年收录多场演讲。
