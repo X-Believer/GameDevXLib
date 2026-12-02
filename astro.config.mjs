@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { createHash } from 'node:crypto';
+import { deferTerminalStyles } from './scripts/defer-terminal-styles.mjs';
 
 const base = '/GameDevXLib';
 function projectLinks() {
@@ -47,6 +48,7 @@ function projectLinks() {
 export default defineConfig({
   site: 'https://x-believer.github.io',
   base,
+  integrations: [deferTerminalStyles()],
   trailingSlash: 'always',
   markdown: { remarkPlugins: [projectLinks], shikiConfig: { theme: 'github-dark' } }
 });

@@ -12,6 +12,19 @@ const catalog = JSON.stringify(createRhineCatalog(notes)).replace(/</g, '\\u003c
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script define:vars={{ browse: sitePath('browse/') }}>
+      const key = 'gdx-archive-mode';
+      const requested = new URLSearchParams(location.search).get('mode');
+      let preferred = requested;
+      try {
+        if (requested === '3d' || requested === 'lite') localStorage.setItem(key, requested);
+        else preferred = localStorage.getItem(key);
+      } catch { /* A blocked storage area still permits explicit mode selection. */ }
+      if (preferred === 'lite' || (preferred !== '3d' && navigator.connection?.saveData)) {
+        document.documentElement.dataset.preferLite = 'true';
+        location.replace(browse);
+      }
+    </script>
     <meta name="theme-color" content="#11181b" />
     <link rel="icon" type="image/svg+xml" href={sitePath('gdx-mark.svg')} />
     <meta name="description" content="Shuyang Xing 的 Unreal Engine 与游戏设计资料馆。进入三维档案终端，查阅 GAS 项目、GDC 演讲与开发者笔记。" />
@@ -44,18 +57,7 @@ const catalog = JSON.stringify(createRhineCatalog(notes)).replace(/</g, '\\u003c
     </div>
     <script type="application/json" id="gdx-rhine-records" set:html={catalog}></script>
     <script>
-      import { sitePath } from '../lib/paths.js';
-      const modeKey = 'gdx-archive-mode';
-      const requested = new URLSearchParams(location.search).get('mode');
-      let preferred = requested;
-      try {
-        if (requested === '3d' || requested === 'lite') localStorage.setItem(modeKey, requested);
-        else preferred = localStorage.getItem(modeKey);
-      } catch { /* Storage can be unavailable in a private or embedded browser. */ }
-      const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-      if (preferred === 'lite' || (preferred !== '3d' && network?.saveData)) {
-        location.replace(sitePath('browse/'));
-      } else {
+      if (!document.documentElement.dataset.preferLite) {
         const surface = document.getElementById('gdx-connect')!;
         import('../rhine/main').then(() => surface.remove()).catch(() => {
           surface.querySelector('span')!.textContent = '终端未能载入';

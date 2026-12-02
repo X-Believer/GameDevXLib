@@ -9,7 +9,7 @@ import { checkEntryAudio } from './check-entry-audio.mjs';
 const options = Object.fromEntries(['mode','site','reference','artifacts','screenshots','playwright','edge'].map(k => [k, { type: 'string' }]));
 const { values } = parseArgs({ options });
 const mode = values.mode || 'all';
-assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline'].includes(mode), 'Invalid --mode');
+assert.ok(['all','entry','reference','compare','smoke','trails','audio','audio-baseline','entry-routing'].includes(mode), 'Invalid --mode');
 const site = values.site || 'http://127.0.0.1:4381/GameDevXLib/';
 const reference = values.reference || 'http://127.0.0.1:4382/';
 const work = resolve(values.artifacts || '.qa/rhine-home');
@@ -356,6 +356,47 @@ async function smoke() {
 }
 
 try {
+  if (['entry-routing','smoke','all'].includes(mode)) {
+    for (const preference of ['lite','save-data']) {
+      const ctx = await browser.newContext({ serviceWorkers:'block' });
+      try {
+        await ctx.addInitScript(value => {
+          if (value === 'lite') localStorage.setItem('gdx-archive-mode', 'lite');
+          else Object.defineProperty(navigator.connection, 'saveData', { value:true });
+        }, preference);
+        const page = await ctx.newPage();
+        const heavy = [];
+        page.on('request', request => {
+          const path = new URL(request.url()).pathname;
+          if (/\/rhine\/(?:fonts|audio|assets)\/|\/_astro\/main\.[^/]+\.(?:js|css)$/.test(path)) heavy.push(path);
+        });
+        await page.goto(site, { waitUntil:'commit' });
+        await page.waitForURL('**/browse/');
+        await page.locator('main h1').waitFor();
+        await page.waitForLoadState('networkidle');
+        assert.deepEqual(heavy, [], preference + ' should reach the lightweight directory without terminal assets');
+      } finally { await ctx.close(); }
+    }
+    // A visitor can still leave for either reading surface when the terminal
+    // module or its first model hasn't arrived.
+    for (const [resource, route, surface] of [
+      ['**/_astro/main.*.js','browse/','#gdx-connect'],
+      ['**/rhine/assets/archive-cassette.glb','trails/','#loading'],
+    ]) {
+      const ctx = await browser.newContext({ viewport:{width:320,height:640}, isMobile:true, hasTouch:true, serviceWorkers:'block' });
+      try {
+        const page = await ctx.newPage();
+        await page.route(resource, () => {});
+        const blocked = page.waitForRequest(resource);
+        await page.goto(site, { waitUntil:'domcontentloaded' });
+        await blocked;
+        await page.locator(surface+' .entry-shortcuts a[href*="'+route+'"]').tap();
+        await page.waitForURL('**/'+route);
+        await page.locator('main h1').waitFor();
+      } finally { await ctx.close(); }
+    }
+    report.checks.push('Saved lightweight preference and Save-Data skip heavy terminal assets. Both phone reading shortcuts work with the terminal module or cassette model stalled.');
+  }
   if (['audio-baseline','audio','all','smoke'].includes(mode)) {
     report.audio = await checkEntryAudio(browser, site, mode === 'audio-baseline', mode === 'audio' ? { work, gallery } : undefined);
   }
