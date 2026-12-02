@@ -6,11 +6,11 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 收录 2003–2026 连续 24 个大会年份。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
 
-首页的轴测实验可以切换三种 UE 场景查询，直接比较球心和墙面触点。实验支持键盘和触摸，关闭 JavaScript 也能读数。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
+首页是一张可以操作的薄墙实验图。先选端点、中点或连续扫掠，再播放一次或单步推进，观察半径 1 cm 的球在哪里停下。实验支持键盘和触摸，关闭 JavaScript 也能读数。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
 
-![GameDevXLib 首屏，左侧为个人档案入口，右侧可切换取样方式查看命中点](docs/screenshots/entry-v28/desktop.jpg)
+![GameDevXLib 首屏，左侧为个人档案入口，右侧为连续扫掠的最后一帧，分别标出球心与触点](docs/screenshots/entry-v32/desktop.jpg)
 
-[手机竖屏](docs/screenshots/entry-v28/phone-mid.jpg) · [手机横屏](docs/screenshots/entry-v28/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
+[手机竖屏逐帧观察](docs/screenshots/entry-v32/phone.jpg) · [高对比度](docs/screenshots/entry-v32/contrast.jpg) · [手机横屏](docs/screenshots/entry-v28/landscape.jpg) · [带有栏目刻线的档案盒](docs/screenshots/entry-v26/cassette.jpg)
 
 [实验台：四个网页练习、六份 UE 复现实验](https://x-believer.github.io/GameDevXLib/labs/) · [动手比较治疗范围](https://x-believer.github.io/GameDevXLib/labs/grid-circle/) · [查看 Windows 阴影对照与 UE 复现工程](https://x-believer.github.io/GameDevXLib/notes/gdc-2021-alpha-point/)
 
