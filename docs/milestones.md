@@ -3,10 +3,15 @@
 | 节点 | 可以复查的决定和交付 |
 | --- | --- |
 | [baseline-2026-12-02](https://github.com/X-Believer/GameDevXLib/tree/baseline-2026-12-02) | 建立独立仓库与编辑标准，固定参考提交 12cc5e4，保留原代码节选许可，登记旧站的 10 道面试题、19 个年度笔记、1 条学习路线和 2 篇作者导读。 |
+| [v0.2.0](https://github.com/X-Believer/GameDevXLib/tree/v0.2.0) | 可本地构建的三维预览，源提交 35ca389。验证了档案切换、检索与项目路径，后续在公开版补全发布工具。 |
 | [v0.4.0](https://github.com/X-Believer/GameDevXLib/tree/v0.4.0) | 首个公网可用版本，源码 ab6a20b，静态版本 8b4bc45。三维预览、逐篇资料、六项搜索索引筛选及首批两场全场转录精读合并发布。验证 40 个静态页面、38 篇索引；公网抽检首页、资料库、文章与索引返回 200。 |
 | [v1.0.0](https://github.com/X-Believer/GameDevXLib/tree/v1.0.0) | 阅读清单、章节目录和段落直链、检索结果返回与焦点恢复。加入 Portal、Sid Meier、相机、回滚网络、A* 与关卡设计分析。用目录、作者与资料类型检验典型检索，并核验清单跨刷新保留和移除。渲染记录与截图见下。 |
 
 公开站采用 `main` 保存源码、`gh-pages` 保存通过验证的构建；每次产物提交列出对应源 SHA。开发中测试过工作流发布，当前本机 Git 凭据支持分支发布。早期规划中的工程、三维、搜索与精读在同一公开里程碑交付，避免多个未独立上线的占位标签。
+
+**v1.0.0 公网记录**　源提交 `f5bf7bf`，发布分支提交 `89f5394`，GitHub 报告 built；《50 Camera Mistakes》公开文章返回 200，并命中讲者姓名。
+
+**[v1.1.0](https://github.com/X-Believer/GameDevXLib/tree/v1.1.0)**　首轮发布后的迭代。新增 2013《忍者印记》和 2025 Mission Kontrol 两篇作者讲稿精读；GDC 年鉴支持跨 19 年跳转。首页可选轻量模式，访问者可以保存模式偏好；46 篇内容分别生成独立静态文章。详见[材料覆盖清单](gdc-materials.md)与[渲染实测](render-benchmark.md)。
 
 [实机渲染与帧时间记录](render-benchmark.md) · [精读证据标准](editorial.md)
 
