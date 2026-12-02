@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11181B"><title>重生以后，谁还记得这名玩家？ · GameDevXLib</title><link rel="stylesheet" href="/GameDevXLib/_astro/index.BTgl-qr-.css"><script type="module" src="/GameDevXLib/_astro/hoisted.CgJzCBBu.js"></script></head> <body> <a class="skip" href="#main">跳至正文</a> <header class="global-header"> <div class="shell bar"> <a class="brand" href="/GameDevXLib/"><span class="brand-mark" aria-hidden="true">X</span><b>GameDevXLib</b></a> <nav aria-label="主导航"><a href="/GameDevXLib/">首页</a><a href="/GameDevXLib/library/">资料库</a><a href="/GameDevXLib/library/?category=gas">面试题</a><a href="/GameDevXLib/library/?category=gdc">GDC 年鉴</a></nav> <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库"> <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 20c-4 1-4-2-6-2 m12 4v-4c0-1-.3-1.6-.9-2.1 3-.3 6-1.5 6-6 0-1.3-.4-2.4-1.2-3.2.1-.4.5-1.8-.1-3.2 0 0-1-.3-3.4 1.2a12 12 0 0 0-6.1 0C7 3.2 6 3.5 6 3.5c-.6 1.4-.2 2.8-.1 3.2C5.1 7.5 4.7 8.6 4.7 9.9c0 4.5 3 5.7 6 6-.5.4-.8 1-.9 1.8V22"></path></svg><span>GitHub</span> </a> </div> </header> <main class="shell" id="main"> <article class="reader" data-pagefind-body> <nav class="crumb" aria-label="面包屑" data-pagefind-ignore> <a href="/GameDevXLib/">首页</a><span>/</span><a href="/GameDevXLib/library/?category=engine">UE 开发</a> </nav> <h1 data-pagefind-meta="title" data-pagefind-weight="10">重生以后，谁还记得这名玩家？</h1> <div class="reader-meta"> <span data-pagefind-filter="kind" data-pagefind-meta="kind">教程精读</span> <span data-pagefind-filter="group" data-pagefind-meta="group">Tom Looman</span> <span data-pagefind-filter="status">全文与源码对照</span>  <span data-pagefind-filter="category:engine"></span><span data-pagefind-filter="category:authors"></span><span data-pagefind-filter="category:source"></span> </div> <div class="credits"> <p>原资料作者 <a data-pagefind-filter="person" href="/GameDevXLib/library/?person=Tom%20Looman">Tom Looman</a></p>  </div> <p class="subtitle" data-pagefind-weight="3">对读 Tom Looman 的 Gameplay Framework 教程与 GASDocumentation 的三处初始化代码。</p> <p class="keywords" data-pagefind-weight="8">PlayerState Pawn PlayerController GameMode GameState 重生 OwnerActor AvatarActor</p> <details class="toc" open> <summary>文章目录</summary> <ul><li><a href="#从一次重生看框架的分工">从一次重生看框架的分工</a></li><li><a href="#把规则落实到一次指针更换">把规则落实到一次指针更换</a></li><li><a href="#可复现练习">可复现练习</a></li></ul> </details> <div class="prose"><h2 id="从一次重生看框架的分工">从一次重生看框架的分工</h2>
+<p id="p-8109556755e5">读这篇教程时，把玩家按下开火键、阵亡、旁观、重生写成四个时刻。对每条数据问两个问题：它应跨过哪一次对象销毁？哪台机器需要看见它？用这两列比背四个类名更容易找到归属。</p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>适合的归属</th>
+<th>设计理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打开菜单的输入意图</td>
+<td>本人 PlayerController</td>
+<td>等待重生期间也能使用；其他玩家无需收到</td>
+</tr>
+<tr>
+<td>当前身体的枪口位置</td>
+<td>Pawn 上的组件</td>
+<td>更换身体后应重新绑定</td>
+</tr>
+<tr>
+<td>需要展示给其他人的个人分数</td>
+<td>PlayerState 中适当声明复制的属性</td>
+<td>在一次 Pawn 销毁后仍有意义</td>
+</tr>
+<tr>
+<td>服务器判定比赛结束的规则及供客户端展示的结果</td>
+<td>GameMode 执行规则，GameState 记录需同步的比赛信息</td>
+<td>客户端可获得公布的结果；判定留在服务端</td>
+</tr>
+</tbody>
+</table>
+<p id="p-69d032943803">这张表是对 Looman 各对象生命周期和可见性讨论的应用。把普通字段放在 PlayerState 上不会自动复制，跨地图旅行、断线重连也要另外处理。<a href="https://tomlooman.com/unreal-engine-gameplay-framework/">原文的 PlayerController、Pawn 和 PlayerState 小节</a></p>
+<h2 id="把规则落实到一次指针更换">把规则落实到一次指针更换</h2>
+<p id="p-6d227bb33b93">样例让英雄的 PlayerState 构造 ASC 与属性集，英雄取得该组件后，交给它新的 Avatar。下面一行可以逐个参数解释。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#6A737D">// 例中 PS 持有能力组件；this 指当前这具英雄身体。</span></span>
+<span class="line"><span style="color:#6A737D">// 角色换身后，归属和执行技能的身体可以拥有不同的生命周期。</span></span>
+<span class="line"><span style="color:#E1E4E8">PS-></span><span style="color:#B392F0">GetAbilitySystemComponent</span><span style="color:#E1E4E8">()-></span><span style="color:#B392F0">InitAbilityActorInfo</span><span style="color:#E1E4E8">(PS, </span><span style="color:#79B8FF">this</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"></span></code></pre>
+<p id="p-5e0b79bb7c01">在服务端沿 PossessedBy 查看一次，在客户端再沿 OnRep_PlayerState 查看一次。只在服务端初始化的实现容易在单机通过，却让客户端输入绑定找不到正确的 Avatar。小兵则让同一只 Actor 同时承担两个角色，因此清理与重建的边界不同。<a href="https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88">英雄服务端路径</a> · <a href="https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L279">客户端路径</a> · <a href="https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53">小兵对照</a></p>
+<h2 id="可复现练习">可复现练习</h2>
+<p id="p-b87d93a4bc21">在两个客户端和独立服务端各记录重生前后 PlayerState、Pawn、ASC 的对象名和网络角色，给每次日志加玩家标识。分别在拥有者和旁观者窗口看分数与新身体。若 ASC 相同但冷却消失，下一步查死亡逻辑主动移除了哪些效果；若 ASC 不同，应先调查对象创建与重新绑定。以上是实验设计，尚无本项目的运行测量。</p></div> <aside class="article-end" data-pagefind-ignore> <details class="sources"><summary>原始资料（4）</summary><ul><li><a href="https://tomlooman.com/unreal-engine-gameplay-framework/">Tom Looman · Unreal Gameplay Framework Guide for C++</a></li><li><a href="https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L15">AGDPlayerState 构造</a></li><li><a href="https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88">AGDHeroCharacter 初始化</a></li><li><a href="https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53">小兵初始化</a></li></ul></details> <h2>关联阅读</h2><a class="related" href="/GameDevXLib/notes/gas-4/">角色复活与 ASC 初始化</a><a class="related" href="/GameDevXLib/notes/gas-7/">为什么把英雄的 ASC 放在 PlayerState？</a><a class="related" href="/GameDevXLib/notes/tom-looman/">Tom Looman 的 UE C++ 教程</a> </aside> <span class="copy-status" role="status"></span> </article> </main> <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href="/GameDevXLib/notes/shuyang-projects/">关于我与项目</a><a href="https://github.com/X-Believer">GitHub</a></footer>  </body> </html> 
