@@ -17,14 +17,17 @@ import { trails } from '../lib/trails.js';
   .trails { max-width: 54rem; margin: 4rem auto 6rem; }
   .trails header { padding-bottom: 2rem; }
   .trails h1 { margin-bottom: .5rem; }
-  .trails nav { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .trails nav { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .trails nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: .9rem; border: 1px solid var(--line); }
+  .trails nav a:hover { border-color: var(--accent); }
   .trails section { border-top: 1px solid #46565d; padding: 1.4rem 0; scroll-margin-top: 5rem; }
   .discipline { font-size: .88rem; letter-spacing: .08em; color: #d7b788; }
   .trails h2 { margin: .4rem 0 1rem; }
   .trails ol { padding-inline-start: 1.7rem; }
   .trails li { padding: .35rem 0 .5rem .5rem; }
   .trails li::marker { color: #d7b788; font-variant-numeric: tabular-nums; }
-  .trails li a { font-weight: 650; text-underline-offset: .22em; }
-  .trails li p { margin: .4rem 0; color: #b5c3c9; }
+  .trails li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-underline-offset: .22em; }
+  .trails li p { margin: .1rem 0 .4rem; color: #b5c3c9; }
   @media (max-width: 650px) { .trails { margin: 2rem 0 4rem; } }
+  @media (max-width: 420px) { .trails nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); } }
 </style>

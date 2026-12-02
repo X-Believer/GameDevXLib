@@ -52,7 +52,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       <div class="prose"><Content /></div>}
     {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
-      <nav class="lesson-nav" hidden data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>
+      <nav class="lesson-nav" data-trail-pending data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>
         <div class="lesson-progress">
           <span aria-current="step">{trail.name} · 第 {position} 课 / 共 {trail.steps.length} 课</span>
           <a href={trail.href}>返回{trail.name}路线</a>
@@ -90,6 +90,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   const requestedTrail = new URLSearchParams(location.search).get('trail');
   for (const nav of document.querySelectorAll<HTMLElement>('[data-trail]')) {
     nav.hidden = nav.dataset.trail !== requestedTrail;
+    nav.removeAttribute('data-trail-pending');
   }
   const back = document.querySelector<HTMLAnchorElement>('#back-to-search');
   if (back && document.referrer) {
@@ -152,9 +153,9 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
 <style>
   .lesson-nav { margin-block: 1.75rem; padding-block: 1rem; border-block: 1px solid var(--line); }
   .lesson-progress, .lesson-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
-  .lesson-progress { justify-content: space-between; color: var(--muted); font-size: .9rem; }
-  .lesson-progress a { color: var(--text); text-underline-offset: .2em; }
+  .lesson-progress { align-items: center; justify-content: space-between; color: var(--muted); font-size: .9rem; }
+  .lesson-progress a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-underline-offset: .2em; }
   .lesson-links { margin-top: .75rem; }
-  .lesson-links a { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; padding-block: .3rem; font-weight: 650; text-underline-offset: .2em; }
+  .lesson-links a { flex: 1 1 16rem; min-width: 0; min-height: 44px; overflow-wrap: anywhere; padding-block: .3rem; font-weight: 650; text-underline-offset: .2em; }
   .lesson-links small { display: block; margin-bottom: .15rem; color: var(--accent); font-weight: 500; }
 </style>

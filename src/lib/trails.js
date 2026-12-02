@@ -32,6 +32,16 @@ const definitions = [
       ['gas-10', '带着前两个答案读代码，按影响排序并给改动写一条回归用例。'],
     ],
   },
+  {
+    id: 'performance',
+    name: '性能排查',
+    question: '同样是一帧卡顿，怎样查出时间花在哪里？',
+    steps: [
+      ['fiedler-fixed-timestep', '区分显示帧耗时与模拟步长。上一帧余下 4 ms，这一帧又经过 29 ms。按 10 ms 一步，算出能走几步，再标出当前物理位置和插值画面位置。'],
+      ['looman-pso-first-draw', '区分运行时等待与离线缓存条目。Looman 捕获过一次 54.1 ms 的编译，本站将 321 项录制展开为 393 个稳定组合。各画一条冷、热缓存下的转身时间线，标出首次绘制是否在等编译。'],
+      ['gdc-2021-alpha-point', '区分阴影通道与整帧 GPU 时间。Series X 的阴影从 6.3 降至约 3.0 ms。算出节省比例并写清分母，再用文内桌面捕获核对减少了几次绘制、整帧读数有多大波动。'],
+    ],
+  },
 ];
 
 export const trails = definitions.map(trail => ({

@@ -26,7 +26,7 @@ const next = questions[index + 1];
   .practice-status { font-size: .9rem; }
   nav { justify-content: space-between; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-  :global(.reader:has(.lesson-nav:not([hidden]))) nav { display: none; }
+  :global(.reader:has(.lesson-nav:not([hidden],[data-trail-pending]))) nav { display: none; }
 </style>
 <script>
   import { getPracticeState, setPracticeState, watchPractice } from '../lib/practice-record.js';

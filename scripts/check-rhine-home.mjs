@@ -222,7 +222,7 @@ async function pairs() {
   } finally { await page.close(); }
 }
 
-async function checkTrails(page) {
+async function checkTrailLessons(page, touch = false) {
   const listing = new URL('trails/', site).href;
   await page.goto(listing);
   const trails = await page.locator('.trails section').evaluateAll(sections => sections.map(section => ({
@@ -230,11 +230,19 @@ async function checkTrails(page) {
     name: section.querySelector('.discipline').textContent,
     steps: [...section.querySelectorAll('ol a')].map(link => ({ title: link.textContent, href: link.href })),
   })));
-  assert.deepEqual(trails.map(trail => trail.id).sort(), ['interview', 'level', 'movement']);
+  assert.deepEqual(trails.map(trail => trail.id).sort(), ['interview', 'level', 'movement', 'performance']);
   for (const trail of trails) {
-    assert.ok(trail.steps.length >= 2);
+    assert.equal(trail.steps.length, 3);
     assert.ok(trail.steps.every(step => new URL(step.href).searchParams.get('trail') === trail.id));
-    await page.locator('#' + trail.id + ' ol a').first().click();
+    const selector = page.getByRole('navigation', { name: '选择研读路线' }).getByRole('link', { name: trail.name });
+    assert.ok((await selector.boundingBox()).height >= 44);
+    if (touch) await selector.tap();
+    else { await selector.focus(); await selector.press('Enter'); }
+    await page.waitForURL(listing + '#' + trail.id);
+    const first = page.locator('#' + trail.id + ' ol a').first();
+    assert.ok((await first.boundingBox()).height >= 44);
+    if (touch) await first.tap();
+    else await first.click();
     const nav = page.getByRole('navigation', { name: trail.name + '研读路线' });
     for (const [index, step] of trail.steps.entries()) {
       await nav.waitFor();
@@ -248,8 +256,9 @@ async function checkTrails(page) {
       if (index > 0) assert.equal(await previous.evaluate(link => link.href), trail.steps[index - 1].href);
       if (index < trail.steps.length - 1) {
         const nextLink = nav.getByRole('link', { name: '下一课 ' + trail.steps[index + 1].title });
-        await nextLink.focus();
-        await page.keyboard.press('Enter');
+        assert.ok((await nextLink.boundingBox()).height >= 44);
+        if (touch) await nextLink.tap();
+        else { await nextLink.focus(); await page.keyboard.press('Enter'); }
       }
     }
     await nav.getByRole('link', { name: '上一课 ' + trail.steps.at(-2).title }).click();
@@ -257,6 +266,10 @@ async function checkTrails(page) {
     await nav.getByRole('link', { name: '返回' + trail.name + '路线' }).click();
     await page.waitForURL(listing + '#' + trail.id);
   }
+}
+
+async function checkTrails(page) {
+  await checkTrailLessons(page);
   const gas = new URL('notes/gas-5/', site);
   await page.goto(gas.href + '?trail=interview');
   const hash = await page.locator('.prose p[id] .permalink').first().getAttribute('href');
@@ -284,7 +297,7 @@ async function checkTrails(page) {
   assert.equal(await page.locator('[data-trail]').count(), 0);
   await page.getByRole('link', { name: '返回检索结果' }).click();
   assert.equal(new URL(page.url()).searchParams.get('kind'), '开发者访谈');
-  report.checks.push('Three learning trails and nine lessons: keyboard next/previous links, progress, return to route anchors, paragraph deep links, canonical bookmarks, and independent interview filter/search navigation.');
+  report.checks.push('Four learning trails and twelve lessons: keyboard navigation, return anchors, paragraph links, canonical bookmarks, and independent interview search.');
 }
 
 async function smoke() {
@@ -451,6 +464,15 @@ try {
     const ctx = await context();
     try { await checkTrails(await ctx.newPage()); }
     finally { await ctx.close(); }
+    const offline = await context({ javaScriptEnabled: false, hasTouch: true, viewport: { width: 320, height: 740 } });
+    try {
+      const page = await offline.newPage();
+      await checkTrailLessons(page, true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+      await page.goto(new URL('notes/gas-5/', site).href);
+      assert.ok(await page.getByRole('navigation', { name: '面试自测导航' }).isVisible());
+      report.checks.push('All twelve static lessons linked through with JavaScript disabled at 320 px; topic controls, next/previous links, return anchors and direct interview practice work.');
+    } finally { await offline.close(); }
   }
   if (['reference','compare','all'].includes(mode)) report.captures.reference = await capture('reference',reference);
   if (['entry-study','smoke','all'].includes(mode)) await checkEntryStudy();
