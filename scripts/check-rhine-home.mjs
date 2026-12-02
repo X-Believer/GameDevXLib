@@ -127,9 +127,7 @@ async function capture(name, base) {
         }));
         return { mode: stats.mode, selected: stats.selected, phase: stage.dataset.boot,
           frame: stage.dataset.bootFrame, sourceTime: stats.bootTime, dark: document.documentElement.dataset.darkSurface,
-          shelfIndex: Boolean(document.querySelector('.spine-index')),
-          lane: document.querySelector('#column-index')?.textContent.trim() ??
-            String(Number(document.querySelector('.spine-index [aria-pressed="true"]').dataset.lane) + 1).padStart(2, '0'),
+          lane: document.querySelector('#column-index').textContent.trim(),
           counterText: document.querySelector('.count-total').textContent.trim(),
           counterTextWidth: document.querySelector('.count-total').getBoundingClientRect().width,
           camera:stats.cameraPosition, fieldOfView:stats.fieldOfView,
@@ -168,11 +166,6 @@ async function pairs() {
       for (const [sel, dimensions] of Object.entries(deltas)) {
         // The project intentionally replaces the selected-record label with a reading panel.
         if (frame.name === 'archive' && sel === '.archive-callout') continue;
-        if (frame.name === 'archive' && sel === '.column-navigation' && app.shelfIndex && !ref.shelfIndex) {
-          assert.ok(Math.abs(dimensions.x) <= 1, 'Five category spines share the original left anchor');
-          assert.ok(app.boxes[sel].width >= ref.boxes[sel].width, 'Five direct choices fit by widening the index');
-          continue;
-        }
         for (const [axis, delta] of Object.entries(dimensions)) {
           // Library counts can differ (e.g. 11 versus 08). Only remove the
           // measured glyph-width difference; still assert the rest of the box.
@@ -267,7 +260,7 @@ async function smoke() {
     page.setDefaultTimeout(20000);
     await page.goto(url(site, { scene: 'archive', mode: '3d' }), { waitUntil: 'domcontentloaded' });
     await ready(page);
-    const catalog = await page.locator('#gdx-rhine-records').evaluate(e => JSON.parse(e.textContent));
+    const catalog = await page.locator('#viewport').evaluate(async e => (await fetch(e.dataset.catalogUrl)).json());
     assert.equal(new Set(catalog.records.map(r => r.id)).size, catalog.records.length);
     assert.equal(catalog.columns.length, 5);
     await page.locator('[data-action="search"]').first().click();

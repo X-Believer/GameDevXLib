@@ -46,8 +46,8 @@ try {
     await page.evaluate(() => window.rhine.seek(19.15));
     await page.locator('.catalog-welcome[aria-hidden="false"]').waitFor();
     await page.waitForFunction(() => document.querySelector(".catalog-welcome").style.getPropertyValue("--intro-progress") === "1");
-    const measure = await page.evaluate(() => {
-      const { records, columns } = JSON.parse(document.querySelector("#gdx-rhine-records").textContent);
+    const measure = await page.evaluate(async () => {
+      const { records, columns } = await (await fetch(document.querySelector("#viewport").dataset.catalogUrl)).json();
       const cover = document.querySelector(".catalog-welcome");
       const lanes = [...cover.querySelectorAll("li")].map(li => [li.querySelector("span").textContent, Number(li.querySelector("b").textContent)]);
       const expected = columns.map(label => [label, records.filter(r => r.category === label).length]);

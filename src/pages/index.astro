@@ -1,13 +1,11 @@
 ---
-import { notes } from '../lib/catalog.js';
-import { createRhineCatalog } from '../lib/rhine-catalog.js';
+import { catalogPath } from '../lib/terminal-catalog-build.js';
 import { sitePath } from '../lib/paths.js';
 import { logo } from '../rhine/brand';
 import { entryFontFaces } from '../lib/entry-fonts.js';
 import '../rhine/startup.css';
 import '../home-identity.css';
 
-const catalog = JSON.stringify(createRhineCatalog(notes)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -45,7 +43,7 @@ const catalog = JSON.stringify(createRhineCatalog(notes)).replace(/</g, '\\u003c
   </head>
   <body>
     <a class="gdx-access" href={sitePath('browse/')}>跳至轻量资料目录</a>
-    <main id="viewport" aria-label="GameDevXLib 档案终端"><div id="stage"></div></main>
+    <main id="viewport" data-catalog-url={sitePath(catalogPath)} aria-label="GameDevXLib 档案终端"><div id="stage"></div></main>
     <a class="gdx-trail" href={sitePath('trails/')}>
       <span class="gdx-trail-tag">FIELD NOTES</span>
       <strong>研读路线 <span aria-hidden="true">↗</span></strong>
@@ -63,7 +61,6 @@ const catalog = JSON.stringify(createRhineCatalog(notes)).replace(/</g, '\\u003c
       <a href={sitePath('browse/')} hidden id="gdx-recovery">打开轻量资料目录</a>
       <nav class="entry-shortcuts" aria-label="直接阅读"><a href={sitePath('browse/')}>轻量目录</a><a href={sitePath('trails/')}>研读路线</a></nav>
     </div>
-    <script type="application/json" id="gdx-rhine-records" set:html={catalog}></script>
     <script>
       import { mountEntry } from '../rhine/startup';
       if (!document.documentElement.dataset.preferLite) {

@@ -1,5 +1,8 @@
 import { audio, entryAudioPreferences, unlockEntrySound } from './entry-audio';
 
+import { loadArchiveCatalog } from './data';
+import { assetUrl } from './asset-url';
+
 type Terminal = typeof import('./main');
 
 export function mountEntry(surface: HTMLElement) {
@@ -19,7 +22,21 @@ export function mountEntry(surface: HTMLElement) {
   let pending: 'sound' | 'silent' | undefined;
 
   function load() {
-    preparing ??= import('./main').then(async terminal => {
+    const url = document.querySelector<HTMLElement>('#viewport')!.dataset.catalogUrl!;
+    // The cassette is mandatory on the web and remains optional in wallpaper mode.
+    // Match GLTFLoader's Fetch credentials so the same response satisfies both.
+    if (import.meta.env.MODE !== 'wallpaper' && !document.querySelector('[data-cassette-preload]')) {
+      const hint = document.createElement('link');
+      hint.rel = 'preload';
+      hint.as = 'fetch';
+      hint.crossOrigin = 'anonymous';
+      hint.href = assetUrl('assets/archive-cassette.glb');
+      hint.dataset.cassettePreload = '';
+      document.head.append(hint);
+    }
+    // Scene dependencies are safe to evaluate before a record is selected.
+    // Start their download alongside the catalog, then mount the terminal UI.
+    preparing ??= Promise.all([loadArchiveCatalog(url), import('./scene')]).then(() => import('./main')).then(async terminal => {
       await terminal.prepareTerminal();
       return terminal;
     }).catch(error => {
@@ -33,6 +50,7 @@ export function mountEntry(surface: HTMLElement) {
     audio.cancelEntry();
     pending = undefined;
     surface.dataset.entry = 'error';
+    audible.hidden = silent.hidden = false;
     audible.removeAttribute('aria-disabled');
     silent.removeAttribute('aria-disabled');
     audible.textContent = '有声重试';
@@ -93,6 +111,8 @@ export function mountEntry(surface: HTMLElement) {
   reload.addEventListener('click', () => location.reload());
   surface.addEventListener('keydown', event => event.stopPropagation());
   surface.addEventListener('click', event => event.stopPropagation());
+  audible.addEventListener('click', () => { void enter('sound'); });
+  silent.addEventListener('click', () => { void enter('silent'); });
   if (direct) {
     status.textContent = '正在载入三维档案…';
     controls.hidden = false;
@@ -101,8 +121,6 @@ export function mountEntry(surface: HTMLElement) {
     return;
   }
   audio.holdForEntry();
-  audible.addEventListener('click', () => { void enter('sound'); });
-  silent.addEventListener('click', () => { void enter('silent'); });
   controls.hidden = false;
   surface.dataset.entry = 'waiting';
   status.textContent = '进入后按 Enter 可跳过片头';

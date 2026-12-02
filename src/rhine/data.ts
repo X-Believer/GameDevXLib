@@ -21,30 +21,54 @@ interface Catalog {
   columns: string[];
 }
 
-const element = document.getElementById("gdx-rhine-records");
-if (!element?.textContent) throw new Error("Missing archive catalog.");
-const content: Catalog = JSON.parse(element.textContent);
-export const records = content.records;
-export const categories = ["全部档案", ...content.categories];
-export const archiveColumns = content.columns;
+export let records: ArchiveRecord[] = [];
+export let categories: string[] = [];
+export let archiveColumns: string[] = [];
+let lanes: number[][] = [];
+const locations = new Map<number, {lane: number; row: number; slot: number}>();
+let pending: Promise<void> | undefined;
+let retry = false;
 
-// Raycasts and navigation both call columnFiles. Build its lookup once.
-const lanes = archiveColumns.map(column =>
-  records.flatMap((record, index) => record.category === column ? [index] : [])
-);
-if (lanes.length !== 5 || lanes.some(files => files.length === 0))
-  throw new Error("The five archive lanes must each contain a record.");
+function install(content: Catalog) {
+  if (!Array.isArray(content?.records) || !Array.isArray(content.categories) ||
+      !Array.isArray(content.columns) || content.columns.length !== 5)
+    throw new Error("Invalid archive catalog.");
+  const byLane = content.columns.map(() => [] as number[]);
+  content.records.forEach((record, index) => {
+    const lane = content.columns.indexOf(record?.category);
+    if (lane < 0 || typeof record.id !== "string" || typeof record.title !== "string" ||
+        !Array.isArray(record.headings) || !Array.isArray(record.passages))
+      throw new Error("Invalid archive record.");
+    byLane[lane].push(index);
+  });
+  if (byLane.some(files => !files.length)) throw new Error("An archive lane is empty.");
+
+  byLane.forEach((files, lane) => files.forEach((index, offset) => {
+    const row = 12 + offset;
+    locations.set(index, { lane, row, slot: lane * 32 + (row % 32) });
+  }));
+  records = content.records;
+  categories = ["全部档案", ...content.categories];
+  archiveColumns = content.columns;
+  lanes = byLane;
+}
+
+export function loadArchiveCatalog(url: string) {
+  pending ??= fetch(url, { cache: retry ? "reload" : "default" }).then(async response => {
+    if (!response.ok) throw new Error("Archive catalog HTTP " + response.status);
+    install(await response.json());
+  }).catch(error => {
+    pending = undefined;
+    retry = true;
+    throw error;
+  });
+  return pending;
+}
 
 export function columnFiles(lane: number) {
   return lanes[lane];
 }
-// Keep logical identity separate from the finite 32-row instancing pool.
-// Long collections may reuse a mesh slot but never share a record index.
-const locations = new Map<number, {lane: number; row: number; slot: number}>();
-lanes.forEach((files, lane) => files.forEach((index, offset) => {
-  const row = 12 + offset;
-  locations.set(index, { lane, row, slot: lane * 32 + (row % 32) });
-}));
+
 export function fileLocation(index: number) {
   return locations.get(index)!;
 }

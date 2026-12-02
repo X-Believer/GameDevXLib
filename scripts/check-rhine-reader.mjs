@@ -26,7 +26,7 @@ try {
       await page.goto(new URL('?scene=archive&mode=3d', site).href);
       await page.waitForFunction(() => window.rhine?.stats().startup === 'started');
       await page.locator('#loading').waitFor({ state:'detached' });
-      const record = await page.evaluate(() => JSON.parse(document.querySelector('#gdx-rhine-records').textContent).records.find(r => r.id === window.rhine.stats().selected));
+      const record = await page.evaluate(async () => (await (await fetch(document.querySelector('#viewport').dataset.catalogUrl)).json()).records.find(r => r.id === window.rhine.stats().selected));
       assert.equal(record.id, 'gdc-2008-portal');
       await page.locator('.selected-record [data-action="open"]').click();
       await page.waitForFunction(() => window.rhine.stats().mode === 'detail' && !document.querySelector('#detail-content').inert && Number(getComputedStyle(document.querySelector('#detail-content')).opacity) > .99 && !document.querySelector('.document-redaction-window') && window.rhine.stats().drawCalls > 0);
@@ -83,7 +83,7 @@ try {
       if (label !== 'before' && device === 'desktop') {
         const colors = new Set();
         for (let lane = 0; lane < 5; lane++) {
-          await page.locator('.spine-index button').nth(lane).click();
+          await page.locator('[data-action="column-next"]').click();
           const category = await page.locator('#record-category').innerText();
           await page.locator('.selected-record [data-action="open"]').click();
           await page.waitForFunction(() => window.rhine.stats().mode === 'detail' && !document.querySelector('#detail-content').inert);
