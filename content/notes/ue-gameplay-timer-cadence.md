@@ -4,7 +4,7 @@ subtitle: "用 GameMode 的一次性 Timer 理清委托、帧内调度、网络�
 kind: "教程精读"
 group: "Tom Looman"
 categories: ["engine", "authors", "source"]
-sourceAuthors: ["Tom Looman", "Epic Games"]
+sourceAuthors: ["Tom Looman", "Epic Games", "Dan Kestranek"]
 keywords: "FTimerManager SetTimer FTimerDelegate bMaxOncePerFrame TickGroup GameThread 帧时间 定时器 服务器时钟 倒计时 重生"
 status: "全文与源码对照"
 related: ["ue-umg-event-invalidation", "looman-framework-lifetime"]

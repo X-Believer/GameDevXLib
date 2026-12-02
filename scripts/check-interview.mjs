@@ -83,6 +83,26 @@ try {
   assert.notEqual(await page.locator('.answer').getAttribute('open'),null);
   await page.getByRole('link',{name:/下一题/}).click();
   assert.ok(page.url().includes('/notes/gas-2/'));
+  // Follow source credits through both pages of the original twelve-question set.
+  await reader.goto(new URL('../notes/gas-2/', home).href);
+  for (const author of ['Dan Kestranek', 'Epic Games']) {
+    await reader.locator('.credits').getByRole('link', { name: author }).click();
+    const category = reader.locator('#category');
+    await category.selectOption('gas');
+    const ids = [];
+    const collect = () => reader.locator('#results a.result').evaluateAll(links => links.map(link => link.id));
+    await reader.waitForFunction(() => new URL(location.href).searchParams.get('category') === 'gas');
+    ids.push(...await collect());
+    while (await reader.locator('#next').isVisible() && await reader.locator('#next').isEnabled()) {
+      const first = ids.at(-1);
+      await reader.locator('#next').click();
+      await reader.waitForFunction(id => !document.getElementById(id), first);
+      ids.push(...await collect());
+    }
+    for (let i = 1; i <= 12; i++)
+      assert.equal(ids.includes('result-gas-' + i), author === 'Dan Kestranek' || i !== 10, author + ' / gas-' + i);
+    await reader.goto(new URL('../notes/gas-2/', home).href);
+  }
   const blocked=await browser.newContext();
   await blocked.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('Storage unavailable');};});
   const restricted=await blocked.newPage();

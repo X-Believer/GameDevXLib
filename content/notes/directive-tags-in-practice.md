@@ -1,5 +1,5 @@
 ---
-sourceAuthors: ["Unreal Directive"]
+sourceAuthors: ["Unreal Directive", "Dan Kestranek", "Epic Games"]
 title: "技能激活时，检查谁的标签？"
 subtitle: "对读 Unreal Directive 的 Gameplay Tag Patterns 与样例，用晕眩和开火检验标签的作用对象与生效时机。"
 kind: "教程精读"
@@ -8,7 +8,7 @@ categories: ["engine","authors"]
 status: "原文精读"
 keywords: "GameplayTag ActivationBlockedTags CancelAbilitiesWithTag Enhanced Input CommonUI"
 related: ["gas-3","unreal-directive"]
-sources: [{"label":"Unreal Directive · Gameplay Tag Patterns","url":"https://unrealdirective.com/resources/gameplay-tags/patterns/"},{"label":"GASDocumentation · Gameplay Tags","url":"https://github.com/tranek/GASDocumentation#concepts-gt"}]
+sources: [{"label":"Unreal Directive · Gameplay Tag Patterns","url":"https://unrealdirective.com/resources/gameplay-tags/patterns/"},{"label":"GASDocumentation · Gameplay Tags","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"},{"label":"Epic Games · FGameplayTagContainer 层级匹配与精确匹配","url":"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer"}]
 ---
 
 ## 把一次晕眩拆成两个时刻
@@ -20,6 +20,28 @@ sources: [{"label":"Unreal Directive · Gameplay Tag Patterns","url":"https://un
 ## 输入、表现和规则各有观察点
 
 原文还讨论了按标签把 Enhanced Input 动作分派给技能、用 CommonUI 层标识界面，以及由标签变化驱动动画属性。把这三处连在一起调试时，可分别记录输入动作是否发出、ASC 是否允许激活、视听提示是否出现。看到按钮亮起，只能说明界面接收了输入，仍需从技能激活回调确认规则执行。[原文 Enhanced Input、CommonUI 与 Animation 小节](https://unrealdirective.com/resources/gameplay-tags/patterns/)
+
+## 调试看见了父标签，容器里真的加过它吗？
+
+设项目只给角色加了 `State.Debuff.Stun`。状态栏希望识别任意减益，眩晕提示只关心这一种。两个地方可以读同一个容器。排查时先写出查询方向，再决定要不要匹配父级。下面这段是本站为项目标签写的最小例子，需在标签字典加载后执行。[项目标签与层级命名](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt) · [Epic 的容器查询定义](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer)
+
+```cpp
+const FGameplayTag Stun = FGameplayTag::RequestGameplayTag(FName(TEXT("State.Debuff.Stun")));
+const FGameplayTag Debuff = FGameplayTag::RequestGameplayTag(FName(TEXT("State.Debuff")));
+FGameplayTagContainer Owned(Stun); // 只显式放入子标签
+
+const bool bShowDebuff = Owned.HasTag(Debuff);           // true，子标签满足对父级的查询
+const bool bExplicitDebuff = Owned.HasTagExact(Debuff);  // false，容器尚未显式存入这个父标签
+const bool bExplicitStun = Owned.HasTagExact(Stun);      // true，能定位到具体状态
+```
+
+| 显式放入容器 | 查父级 | 精确查父级 | 查子级 | 精确查子级 |
+| --- | --- | --- | --- | --- |
+| 只有眩晕子标签 | 是 | 否 | 是 | 是 |
+| 只有减益父标签 | 是 | 是 | 否 | 否 |
+| 父子都显式加入 | 是 | 是 | 是 | 是 |
+
+第二行是面试时值得追问的情况。知道角色带有“某种减益”，还需要更具体的证据才能点亮眩晕图标。第三行则解释了另一个表面矛盾：一次精确父级查询能否返回真，取决于父标签是否另外加过。排查 UI 时把容器里显式的标签和查询参数分别打进日志。
 
 ## 对照练习
 

@@ -1,5 +1,5 @@
 ---
-sourceAuthors: ["Tom Looman"]
+sourceAuthors: ["Tom Looman", "Dan Kestranek"]
 title: "重生以后，谁还记得这名玩家？"
 subtitle: "对读 Tom Looman 的 Gameplay Framework 教程与 GASDocumentation 的三处初始化代码。"
 kind: "教程精读"

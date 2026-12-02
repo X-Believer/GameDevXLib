@@ -4,7 +4,7 @@ subtitle: "沿着 GAS 委托、HUD 初始化与 Slate 缓存，分别定位数�
 kind: "教程精读"
 group: "Epic Games"
 categories: ["engine", "source", "authors"]
-sourceAuthors: ["Epic Games"]
+sourceAuthors: ["Epic Games", "Dan Kestranek"]
 keywords: "Slate UMG HUD Invalidation Retainer Panel Slate Insights Volatile 属性绑定 血条 事件驱动 GetGameplayAttributeValueChangeDelegate AsyncTaskAttributeChanged"
 status: "全文与源码对照"
 related: ["ue-gameplay-timer-cadence", "ue-primary-assets-bundles", "looman-framework-lifetime"]

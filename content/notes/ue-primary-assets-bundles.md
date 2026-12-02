@@ -4,7 +4,7 @@ subtitle: "从一次只需要头像的请求，拆解 Primary Asset 的标识、
 kind: "教程精读"
 group: "Tom Looman"
 categories: ["engine", "authors", "source"]
-sourceAuthors: ["Tom Looman", "Epic Games"]
+sourceAuthors: ["Tom Looman", "Epic Games", "Dan Kestranek"]
 keywords: "Asset Manager Primary Asset Asset Bundles Soft Reference 软引用 异步加载 Preload Asset Audit 资源管理 图鉴"
 status: "全文与源码对照"
 related: ["ue-umg-event-invalidation", "tom-looman"]
