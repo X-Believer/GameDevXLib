@@ -1,6 +1,6 @@
 # GDC 2008–2026 选题与原始材料
 
-核对范围是库中已有的 19 个年度入口。表中的完成状态按场次统计。另有两场已完成作者讲稿精读。六场已通读与官方录像对应的英语机器转录，并在各自的精读里链接到讨论发生的时间。机器转录由社区制作，个别专名和术语会听错。大会 PDF 如果包含逐页发言备注，可以支撑“讲稿精读”；只有图表的幻灯不能回答观众当场问了什么。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+核对范围是库中已有的 19 个年度入口。表中的完成状态按场次统计。另有三场已完成作者讲稿精读。六场已通读与官方录像对应的英语机器转录，并在各自的精读里链接到讨论发生的时间。机器转录由社区制作，个别专名和术语会听错。大会 PDF 如果包含逐页发言备注，可以支撑“讲稿精读”；只有图表的幻灯不能回答观众当场问了什么。[转录项目说明](https://github.com/dklassic/GDC-transcript)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -22,6 +22,7 @@
 | 2023 | Fortnite 验证 UE5 新系统 | Epic 有演讲录像与 Nanite 生产文章。文章适合研究几何和植被案例；同年收录的播客另列，现场发言全文待核。[大会录像](https://www.youtube.com/watch?v=05FCjQR--Sc) · [Epic 原文](https://www.unrealengine.com/tech-blog/bringing-nanite-to-fortnite-battle-royale-in-chapter-4) |
 | 2024 | The Secrets of Baldur’s Gate 3 | Swen Vincke 主场有 Vault 入口，全文待核。另场 Jason Latino 的过场生产复盘已有可定位的机器转录，适合独立收录。[Swen 主场](https://gdcvault.com/play/1034610/The-Secrets-of-Baldur-s) · [Jason 过场制作转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8) |
 | 2025 | Mission Kontrol | 大会发布的 59 页 PDF 从开场到收尾都有讲者备注，包含 UE 的运行时通信、编辑器以外的工具宿主和 JSON 测试脚本。已完成第 1–59 页作者讲稿精读。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/Palmer-Campbell_Etienne_MissionKontrolRevolutionizing.pdf) |
+| 2025 | Penny’s Big Breakaway 的即兴平台关卡 | 完成 Esteban Fajardo 的 86 页作者讲稿精读，核对第 57 页交叠路线图与第 71 页坡面分流图。把试玩观察、已上线举措和演讲者希望补做的残影竞速分别注明。现场问答不在讲稿范围内。[大会讲稿](https://media.gdcvault.com/gdc2025/Slides/EstebanFajardo_JazzPlatformingInPennysBigBreakaway.pdf) · [GDC Vault](https://gdcvault.com/play/1035507/Jazz-Platforming-in-Penny-s) |
 | 2026 | PEAK 的合作设计 | Nick Kaman 有大会会话入口；既有年度卡还收有记者现场报道和另场 Side Quest 访谈。三者宜分别引用，主场完整发言待核。[GDC Vault](https://gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop) |
 
 ## 后续优先顺序
