@@ -93,7 +93,7 @@ try {
         const target = await shortcut.boundingBox();
         assert(target && target.width >= 44 && target.height >= 44);
         await shortcut.focus();
-        await page.keyboard.press('Enter');
+        await Promise.all([page.waitForURL(lab), page.keyboard.press('Enter')]);
         assert.equal(page.url(), lab);
       }
       await page.context().close();
