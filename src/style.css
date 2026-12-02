@@ -89,3 +89,12 @@ footer.shell { display: flex; justify-content: space-between; padding-block: 24p
   .facets { gap: 8px; }
   .library, .reader { padding-top: 20px; }
 }
+.credits p { margin: 5px 0; color: var(--muted); font-size: .94rem; }
+.credits a { color: var(--accent); margin-right: 10px; }
+.toc { margin: 18px 0; padding: 12px 16px; border: 1px solid var(--line); }
+.toc ul { display: grid; gap: 3px 20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding: 0; margin: 8px 0 0; list-style: none; }
+.toc .subheading { padding-left: 14px; }
+.toc a:hover { color: var(--accent); }
+.prose a.permalink { margin-left: .45em; opacity: .55; font-size: .85rem; text-decoration: none; }
+.prose a.permalink:focus-visible, .prose :hover > a.permalink { opacity: 1; }
+.copy-status:not(:empty) { display: inline-block; margin-top: 8px; color: var(--accent); }

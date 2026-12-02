@@ -14,6 +14,8 @@ const schema = z.object({
   categories: z.array(z.enum(categories.map(c => c.id))).nonempty(),
   keywords: z.union([z.string(), z.array(z.string()).transform(words => words.join(' '))]).default(''),
   status: requiredText,
+  sourceAuthors: z.array(requiredText).default([]), speakers: z.array(requiredText).default([]),
+  interviewees: z.array(requiredText).default([]), editor: requiredText.optional(),
   sources: z.array(z.object({ label: requiredText, url: z.string().url().refine(s => /^https?:\/\//.test(s)) })).nonempty(),
   year: z.coerce.string().regex(/^(?:\d{4})?$/).default(''), related: z.array(requiredText).default([])
 });
@@ -24,7 +26,9 @@ export const notes = Object.entries(files).map(([path, file]) => {
   if (!parsed.success) throw new Error(path + ': ' + parsed.error.message);
   const id = path.split('/').pop().replace(/\.md$/, '');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw new Error('Invalid article slug: ' + id);
-  return { ...parsed.data, id, Content: file.Content };
+  const { sourceAuthors, speakers, interviewees } = parsed.data;
+  return { ...parsed.data, id, people: [...new Set([...sourceAuthors, ...speakers, ...interviewees])],
+    headings: file.getHeadings().filter(h => h.depth === 2 || h.depth === 3), Content: file.Content };
 }).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 
 export const byId = new Map(notes.map(n => [n.id, n]));

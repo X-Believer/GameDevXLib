@@ -1,4 +1,5 @@
 ---
+sourceAuthors: ["Glenn Fiedler"]
 title: "远端角色为什么故意显示过去的位置？"
 subtitle: "用 Glenn Fiedler 的刚体快照实验拆开抖动、插值误差与输入延迟。"
 kind: "文章精读"

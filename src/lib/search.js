@@ -2,7 +2,7 @@ import { projectBase, sitePath, notePath } from './paths.js';
 
 const entries = JSON.parse(document.querySelector('#catalog').textContent);
 const get = id => document.getElementById(id);
-const filters = { category: get('category'), year: get('year'), kind: get('kind'), status: get('statusFilter') };
+const filters = { category: get('category'), year: get('year'), kind: get('kind'), status: get('statusFilter'), person: get('person') };
 const query = get('query');
 const size = 10;
 let page = 1, generation = 0, timer, engine;
@@ -32,8 +32,9 @@ function localMatches(text, selected) {
   const terms = text.toLowerCase().split(/\s+/).filter(Boolean);
   return entries.filter(n => {
     if (selected.category && !n.categories.includes(selected.category)) return false;
+    if (selected.person && !n.people.includes(selected.person)) return false;
     if (['year','kind','status'].some(key => selected[key] && selected[key] !== n[key])) return false;
-    const haystack = [n.title,n.subtitle,n.group,n.keywords,n.year].join(' ').toLowerCase();
+    const haystack = [n.title,n.subtitle,n.group,n.keywords,n.year,...n.people].join(' ').toLowerCase();
     return terms.every(term => haystack.includes(term));
   });
 }

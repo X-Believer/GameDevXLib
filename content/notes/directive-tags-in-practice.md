@@ -1,4 +1,5 @@
 ---
+sourceAuthors: ["Unreal Directive"]
 title: "技能激活时，检查谁的标签？"
 subtitle: "对读 Unreal Directive 的 Gameplay Tag Patterns 与样例，用晕眩和开火检验标签的作用对象与生效时机。"
 kind: "教程精读"

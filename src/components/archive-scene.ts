@@ -105,15 +105,19 @@ export function createScene(holder:HTMLElement,reduced:MediaQueryList,contextLos
       camera.setViewOffset(w,h,w*(mobile?0:-.17+.41*d),h*(mobile?-.14+.36*d:.02),w,h);
     }
     camera.updateMatrixWorld();
-    for(let i=0;i<COUNT;i++){
-      const row=rowCenter+Math.floor(i/COLS)-Math.floor(ROWS/2),col=i%COLS,logical=row*COLS+col;
+    // In the settled dossier and inspector, submit only the extracted model.
+    const count=inside||detailAmount===1 ? 1 : COUNT;
+    for(const p of pieces)p.mesh.count=count;
+    for(let i=0;i<count;i++){
+      const row=count===1?rowCenter:rowCenter+Math.floor(i/COLS)-Math.floor(ROWS/2);
+      const col=count===1?column:i%COLS,logical=row*COLS+col;
       slotNumbers[i]=logical;
       const sel=col===column&&row===rowCenter;
       if(sel)focusSlot.value=i;
       const out=sel?1:1-detailAmount;
       frame.position.set((col-interpCol)*1.62,sel?detailAmount*(inside?0:1.12)+.09:0,(row-interpRow)*2.06);
       if(inside)frame.position.set(0,0,0);
-      frame.rotation.set(0,sel?detailAmount*(inside?0:-.29):0,0);frame.scale.setScalar(inside&&!sel?.00001:Math.max(.00001,out)*(sel?1+.22*detailAmount:1));frame.updateMatrix();
+      frame.rotation.set(0,sel?detailAmount*(inside?0:-.29):0,0);frame.scale.setScalar(Math.max(.00001,out)*(sel?1+.22*detailAmount:1));frame.updateMatrix();
       for(const p of pieces){
         translation.makeTranslation(0,sel?separation*p.rise:0,0);local.multiplyMatrices(frame.matrix,translation).multiply(p.local);p.mesh.setMatrixAt(i,local);
       }

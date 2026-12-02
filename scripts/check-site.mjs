@@ -1,0 +1,37 @@
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { resolve, relative, sep } from 'node:path';
+import assert from 'node:assert/strict';
+const dist = resolve('dist');
+const base = '/GameDevXLib/';
+const host = 'https://x-believer.github.io';
+const failures = [];
+async function pages(root) {
+  const all = await readdir(root, { withFileTypes: true });
+  return (await Promise.all(all.map(e => e.isDirectory() ? pages(resolve(root,e.name)) :
+    e.name.endsWith('.html') ? [resolve(root,e.name)] : []))).flat();
+}
+const documents = await pages(dist);
+const cache = new Map(await Promise.all(documents.map(async file => [file, await readFile(file,'utf8')])));
+const exists = async path => { try { return await stat(path); } catch { return null; } };
+for (const [file,html] of cache) {
+  const canonical = base + relative(dist,file).split(sep).join('/').replace(/index\.html$/,'');
+  for (const match of html.matchAll(/\b(?:href|src|action)="([^"]+)"/g)) {
+    const url = new URL(match[1].replaceAll('&amp;','&'), host+canonical);
+    if(url.origin !== host) continue;
+    if(!url.pathname.startsWith(base)){ failures.push([canonical,url.pathname,'outside project path']); continue; }
+    let target = resolve(dist,decodeURIComponent(url.pathname.slice(base.length)));
+    if ((await exists(target))?.isDirectory()) target = resolve(target,'index.html');
+    if(!await exists(target)) failures.push([canonical,url.pathname,'missing file']);
+    else if(url.hash && cache.has(target)){
+      const id=decodeURIComponent(url.hash.slice(1));
+      if(!cache.get(target).includes('id="'+id+'"')) failures.push([canonical,url.href,'missing anchor']);
+    }
+  }
+}
+const notes = (await readdir('content/notes')).filter(s => s.endsWith('.md'));
+for(const note of notes) assert(cache.has(resolve(dist,'notes',note.slice(0,-3),'index.html')),note);
+assert(await exists(resolve(dist,'pagefind/pagefind.js')), 'Search module missing');
+assert(await exists(resolve(dist,'pagefind/pagefind-entry.json')), 'Search index missing');
+if(failures.length) throw new Error(JSON.stringify(failures.slice(0,25),null,2));
+console.log('Verified '+documents.length+' static pages, '+notes.length+' notes, project-relative links and anchors.');
+

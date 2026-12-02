@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "publish:pages": "npm run build && node scripts/check-site.mjs && node scripts/publish-pages.mjs",
     "build": "astro build && pagefind --site dist --force-language zh",
     "preview": "astro preview --host 127.0.0.1",
     "dev": "astro dev --host 127.0.0.1"
