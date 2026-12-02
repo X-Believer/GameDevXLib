@@ -1,5 +1,7 @@
 # 三维档案终端渲染记录
 
+本页数据对应 v1.0–v1.1 的旧首页。v2 使用原版三维场景，见[新版首屏与相机对照](home-visual-check.md)。
+
 2026-12-02 在 Windows 版 Edge 158、ANGLE / NVIDIA GeForce RTX 4060 Laptop GPU、Direct3D 11、DPR 1 的环境中，使用项目页面实际 WebGL 2 渲染器取样。浏览器报告 32 个逻辑核心，减少动态效果设置关闭。
 
 ## 独立窗口调度下复测
