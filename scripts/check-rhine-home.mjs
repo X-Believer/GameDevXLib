@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 const options = Object.fromEntries(['mode','site','reference','artifacts','screenshots','playwright','edge'].map(k => [k, { type: 'string' }]));
 const { values } = parseArgs({ options });
 const mode = values.mode || 'all';
-assert.ok(['all','entry','reference','compare','smoke'].includes(mode), 'Invalid --mode');
+assert.ok(['all','entry','reference','compare','smoke','trails'].includes(mode), 'Invalid --mode');
 const site = values.site || 'http://127.0.0.1:4381/GameDevXLib/';
 const reference = values.reference || 'http://127.0.0.1:4382/';
 const work = resolve(values.artifacts || '.qa/rhine-home');
@@ -176,6 +176,71 @@ async function pairs() {
   } finally { await page.close(); }
 }
 
+async function checkTrails(page) {
+  const listing = new URL('trails/', site).href;
+  await page.goto(listing);
+  const trails = await page.locator('.trails section').evaluateAll(sections => sections.map(section => ({
+    id: section.id,
+    name: section.querySelector('.discipline').textContent,
+    steps: [...section.querySelectorAll('ol a')].map(link => ({ title: link.textContent, href: link.href })),
+  })));
+  assert.deepEqual(trails.map(trail => trail.id).sort(), ['interview', 'level', 'movement']);
+  for (const trail of trails) {
+    assert.ok(trail.steps.length >= 2);
+    assert.ok(trail.steps.every(step => new URL(step.href).searchParams.get('trail') === trail.id));
+    await page.locator('#' + trail.id + ' ol a').first().click();
+    const nav = page.getByRole('navigation', { name: trail.name + '研读路线' });
+    for (const [index, step] of trail.steps.entries()) {
+      await nav.waitFor();
+      assert.equal(page.url(), step.href);
+      assert.equal(await page.locator('h1').textContent(), step.title);
+      assert.ok((await nav.locator('[aria-current="step"]').textContent()).includes('第 ' + (index + 1) + ' 课 / 共 ' + trail.steps.length + ' 课'));
+      const previous = nav.locator('a[rel=prev]');
+      const next = nav.locator('a[rel=next]');
+      assert.equal(await previous.count(), index > 0 ? 1 : 0);
+      assert.equal(await next.count(), index < trail.steps.length - 1 ? 1 : 0);
+      if (index > 0) assert.equal(await previous.evaluate(link => link.href), trail.steps[index - 1].href);
+      if (index < trail.steps.length - 1) {
+        const nextLink = nav.getByRole('link', { name: '下一课 ' + trail.steps[index + 1].title });
+        await nextLink.focus();
+        await page.keyboard.press('Enter');
+      }
+    }
+    await nav.getByRole('link', { name: '上一课 ' + trail.steps.at(-2).title }).click();
+    await page.waitForURL(trail.steps.at(-2).href);
+    await nav.getByRole('link', { name: '返回' + trail.name + '路线' }).click();
+    await page.waitForURL(listing + '#' + trail.id);
+  }
+  const gas = new URL('notes/gas-5/', site);
+  await page.goto(gas.href + '?trail=interview');
+  const hash = await page.locator('.prose p[id] .permalink').first().getAttribute('href');
+  await page.goto(gas.href + '?trail=interview' + hash);
+  await page.waitForFunction(() => document.querySelector('details.answer')?.open);
+  assert.equal(await page.locator('.lesson-nav:visible').count(), 1);
+  assert.ok(await page.locator(hash).isVisible());
+  const save = page.locator('[data-save-id="gas-5"]');
+  if (await save.getAttribute('aria-pressed') !== 'true') await save.click();
+  await page.getByRole('link', { name: '我的阅读清单' }).click();
+  await page.locator('#saved-results a[href*="gas-5"]').click();
+  assert.equal(page.url(), gas.href);
+  assert.equal(await page.locator('.lesson-nav:visible').count(), 0);
+  for (const query of ['', '?trail=level', '?trail=unknown', '?kind=' + encodeURIComponent('开发者访谈')]) {
+    await page.goto(gas.href + query);
+    assert.equal(await page.locator('[data-trail]:visible').count(), 0);
+  }
+  const interviews = new URL('library/', site);
+  interviews.searchParams.set('kind', '开发者访谈');
+  await page.goto(interviews.href);
+  const interview = page.locator('#results a').first();
+  await interview.click();
+  assert.equal(await page.locator('.reader-meta [data-pagefind-filter="kind"]').textContent(), '开发者访谈');
+  assert.equal(new URL(page.url()).searchParams.has('trail'), false);
+  assert.equal(await page.locator('[data-trail]').count(), 0);
+  await page.getByRole('link', { name: '返回检索结果' }).click();
+  assert.equal(new URL(page.url()).searchParams.get('kind'), '开发者访谈');
+  report.checks.push('Three learning trails and nine lessons: keyboard next/previous links, progress, return to route anchors, paragraph deep links, canonical bookmarks, and independent interview filter/search navigation.');
+}
+
 async function smoke() {
   const ctx = await context();
   try {
@@ -217,11 +282,7 @@ async function smoke() {
     await reader.goto(new URL('library/?q='+encodeURIComponent('120ms 开火'),site).href);
     await reader.locator('#results a[href*="gas-5"]').first().waitFor();
     assert.ok(!(await reader.locator('#summary').textContent()).includes('暂不可用'), 'Pagefind production index loaded');
-    await reader.goto(new URL('trails/', site).href);
-    const trailNotes = await reader.locator('main a[href*="/notes/"]').evaluateAll(links => links.map(l => l.pathname));
-    assert.ok(trailNotes.length >= 3, 'Learning trails link to published notes');
-    const notePaths = new Set(catalog.records.map(r => r.href));
-    assert.ok(trailNotes.every(path => notePaths.has(path)), 'All trail entries point to real notes');
+    await checkTrails(reader);
     for (const r of catalog.records) {
       const res = await ctx.request.get(new URL(r.href,site).href);
       assert.ok(res.ok(), r.href + ' ' + res.status());
@@ -284,6 +345,11 @@ async function smoke() {
 }
 
 try {
+  if (mode === 'trails') {
+    const ctx = await context();
+    try { await checkTrails(await ctx.newPage()); }
+    finally { await ctx.close(); }
+  }
   if (['reference','compare','all'].includes(mode)) report.captures.reference = await capture('reference',reference);
   if (mode === 'entry') await captureEntry();
   if (mode === 'compare' || mode === 'all') {

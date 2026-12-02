@@ -1,25 +1,6 @@
 ---
 import Layout from '../components/Layout.astro';
-import { byId } from '../lib/catalog.js';
-import { notePath } from '../lib/paths.js';
-
-const trails = [
-  { id: 'movement', name: '玩法程序', question: '玩家按下输入以后，谁拥有这次移动？', steps: [
-    ['thorson-moving-platforms', '先画出一个乘客和一个被平台推开的角色，手算它们各自应该移动的距离。'],
-    ['fiedler-snapshot-interpolation', '在两份网络快照间插入一个显示时刻，标明服务器时间和画面时间。'],
-    ['gdc-2017-overwatch', '回到多人游戏，解释本地先行动、服务器修正和远端呈现如何分工。'],
-  ] },
-  { id: 'level', name: '关卡设计', question: '怎么知道玩家真的读懂了这个空间？', steps: [
-    ['design-blockout-playtest', '在两版中庭各改一处遮挡，记录玩家第一次看到目标的位置。'],
-    ['england-the-door-problem', '给同一道门写下玩家、美术、程序和 QA 各自需要知道的规则。'],
-    ['gdc-2013-mark-of-the-ninja', '把潜行游戏的一次失败拆成看见什么、预期什么、实际发生了什么。'],
-  ] },
-  { id: 'interview', name: '项目面试', question: '能否从一条玩家操作讲到可验证的代码？', steps: [
-    ['gas-1', '先合上答案，给核心对象分工，画一次技能激活的调用顺序。'],
-    ['gas-5', '加入 120 ms 延迟，标出本地反馈、服务器确认以及反馈出错后的恢复。'],
-    ['gas-10', '带着前两个答案读代码，按影响排序并给改动写一条回归用例。'],
-  ] },
-];
+import { trails } from '../lib/trails.js';
 ---
 <Layout title="研读路线" active="研读路线">
   <article class="trails">
@@ -28,7 +9,7 @@ const trails = [
     </header>
     {trails.map(t => <section id={t.id}>
       <p class="discipline">{t.name}</p><h2>{t.question}</h2>
-      <ol>{t.steps.map(([id, prompt]) => <li><a href={notePath(id)}>{byId.get(id).title}</a><p>{prompt}</p></li>)}</ol>
+      <ol>{t.steps.map(step => <li><a href={step.href}>{step.title}</a><p>{step.prompt}</p></li>)}</ol>
     </section>)}
   </article>
 </Layout>

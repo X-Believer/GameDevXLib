@@ -3,11 +3,13 @@ import Layout from '../../components/Layout.astro';
 import SaveNote from '../../components/SaveNote.astro';
 import { notes, byId, categories } from '../../lib/catalog.js';
 import { sitePath, notePath } from '../../lib/paths.js';
+import { lessonsForNote } from '../../lib/trails.js';
 export function getStaticPaths() {
   return notes.map(n => ({ params: { id: n.id }, props: { n } }));
 }
 const { n } = Astro.props;
 const { Content } = n;
+const lessons = lessonsForNote(n.id);
 const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
 const related = n.related.length ? n.related.map(id => byId.get(id)) :
@@ -18,6 +20,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
     <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
       <a id="back-to-search" data-result={'result-'+n.id} hidden>返回检索结果</a>
       <a href={sitePath('')}>首页</a><span>/</span><a href={sitePath('library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
+      {lessons.map(({ trail, position }) => <a data-trail={trail.id} hidden href={trail.href}>{trail.name}路线 · 第 {position} 课 / 共 {trail.steps.length} 课</a>)}
     </nav>
     <h1 data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
     <div class="reader-meta">
@@ -46,6 +49,18 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
     </details>}
     {gas ? <details class="answer"><summary>参考答案与带注释的项目代码</summary><div class="prose"><Content /></div></details> :
       <div class="prose"><Content /></div>}
+    {lessons.map(({ trail, position, previous, next }) =>
+      <nav class="lesson-nav" hidden data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>
+        <div class="lesson-progress">
+          <span aria-current="step">{trail.name} · 第 {position} 课 / 共 {trail.steps.length} 课</span>
+          <a href={trail.href}>返回{trail.name}路线</a>
+        </div>
+        <div class="lesson-links">
+          {previous && <a href={previous.href} rel="prev"><small>上一课</small>{previous.title}</a>}
+          {next && <a href={next.href} rel="next"><small>下一课</small>{next.title}</a>}
+        </div>
+      </nav>
+    )}
     <aside class="article-end" data-pagefind-ignore>
       <details class="sources"><summary>原始资料（{n.sources.length}）</summary><ul>{n.sources.map(s => <li><a href={s.url}>{s.label}</a></li>)}</ul></details>
       <h2>关联阅读</h2>{related.map(x => <a class="related" href={notePath(x.id)}>{x.title}</a>)}
@@ -55,6 +70,10 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
 </Layout>
 <script>
   import { sitePath } from '../../lib/paths.js';
+  const requestedTrail = new URLSearchParams(location.search).get('trail');
+  for (const nav of document.querySelectorAll<HTMLElement>('[data-trail]')) {
+    nav.hidden = nav.dataset.trail !== requestedTrail;
+  }
   const back = document.querySelector<HTMLAnchorElement>('#back-to-search');
   if (back && document.referrer) {
     const previous = new URL(document.referrer);
@@ -100,3 +119,12 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
     section.append(link);
   });
 </script>
+<style>
+  .lesson-nav { margin-block: 1.75rem; padding-block: 1rem; border-block: 1px solid var(--line); }
+  .lesson-progress, .lesson-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .lesson-progress { justify-content: space-between; color: var(--muted); font-size: .9rem; }
+  .lesson-progress a { color: var(--text); text-underline-offset: .2em; }
+  .lesson-links { margin-top: .75rem; }
+  .lesson-links a { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; padding-block: .3rem; font-weight: 650; text-underline-offset: .2em; }
+  .lesson-links small { display: block; margin-bottom: .15rem; color: var(--accent); font-weight: 500; }
+</style>
