@@ -35,7 +35,8 @@ import {
   type ArchiveNavigation,
 } from "./archive-loop";
 import { labelMarkSvg } from "./brand";
-import { setShelfMark } from "./shelf-mark";
+import { installShelfPrint, setShelfMark } from "./shelf-mark";
+import { drawEditionSeal, editionIndex } from "./cassette-editions";
 import { installColumnLight } from "./column-light";
 import { archiveFraming } from "./viewport-layout";
 import { ArchiveDrag, ArchivePlaneMomentum, type DragAxis, type DragProjection, type DragPosition } from "./archive-drag";
@@ -172,6 +173,9 @@ export class ArchiveScene {
   private instances: THREE.InstancedMesh[] = [];
   private matrixUpdates?: InstanceUpdates;
   private themeUpdates?: InstanceUpdates;
+  private printGeometry?: THREE.BufferGeometry;
+  private printUpdates?: InstanceUpdates;
+  private printPlates: number[] = [];
   private renderState = new RenderState();
   private shadowState = new RenderState();
   private renderedFrames = 0;
@@ -354,6 +358,7 @@ export class ArchiveScene {
       if (o instanceof THREE.Mesh) meshes.push(o);
     });
     const count = LOOP_COLUMNS * LOOP_ROWS;
+    this.printPlates = records.map(record => editionIndex(record.kind));
     for (let index = 0; index < count; index++) {
       const cell = poolCell(index);
       this.cells.push(cell);
@@ -472,6 +477,13 @@ export class ArchiveScene {
       this.themeAttribute ??= new THREE.InstancedBufferAttribute(new Float32Array(count), 1).setUsage(THREE.DynamicDrawUsage);
       geom.setAttribute("archiveTheme", this.themeAttribute);
       themeMaterial(arrayMat, name, true, this.subduedIndex);
+      if (name === "Index_Inlay") {
+        const plates = new THREE.InstancedBufferAttribute(new Uint8Array(count), 1).setUsage(THREE.DynamicDrawUsage);
+        this.printGeometry = geom;
+        this.printUpdates = new InstanceUpdates(plates);
+        geom.setAttribute("gdxEdition", plates);
+        installShelfPrint(geom, arrayMat, true);
+      }
       if (name === "Frosted_Polymer" || name === "Ivory_Edges") installColumnLight(arrayMat, this.columnLight);
       const inst = new THREE.InstancedMesh(geom, arrayMat, count);
       // All surfaces move rigidly together; share the transform buffer on the GPU.
@@ -540,7 +552,7 @@ export class ArchiveScene {
       meshes.push(mesh);
     });
     this.appearance.prepare(model);
-    setShelfMark(model, fileLocation(this.selectedIndex).lane);
+    setShelfMark(model, this.printPlates[this.selectedIndex]);
     this.appearance.apply(model, 1);
     this.appearance.setClarity(model, this.modelClarity());
     this.appearance.setTheme(model, this.themeAmount);
@@ -802,37 +814,13 @@ export class ArchiveScene {
   }
   private drawLabel(index: number) {
     if (!this.labelTexture) return;
-    setShelfMark(this.model, this.looping ? fileLocation(index).lane : -1);
+    setShelfMark(this.model, this.looping ? this.printPlates[index] : -1);
     const c = this.labelCanvas.getContext("2d")!;
     c.fillStyle = "#e6e2d9";
     c.fillRect(0, 0, 1024, 440);
     if (this.looping) {
-      const lane = fileLocation(index).lane;
       const record = records[index];
-      // Five different print stocks and edge patterns remain legible in grayscale.
-      const inks = ["#294642", "#55384a", "#273f57", "#584833", "#3c3952"];
-      c.fillStyle = inks[lane];
-
-      c.fillRect(0, 0, 185, 440);
-      c.fillStyle = "#d5c5a5";
-      for (let tick = 0; tick <= lane; tick++)
-        c.fillRect(25 + 26 * tick, 34, 10, 50);
-      c.font = "bold 46px MiSans, sans-serif";
-      c.fillText("GDX", 22, 385);
-      c.save();
-      c.strokeStyle="#d5c5a5";
-      c.lineWidth=5;
-      for(let row=0;row<3;row++){
-        const y=143+row*42;
-        c.beginPath();
-        if(lane===0){c.rect(24,y,116,20);}
-        else if(lane===1){c.moveTo(24,y);c.lineTo(50,y+15);c.lineTo(78,y-5);c.lineTo(115,y+15);}
-        else if(lane===2){c.moveTo(27,y+16);c.lineTo(49,y-6);c.lineTo(70,y+16);c.closePath();}
-        else if(lane===3){c.moveTo(24,y);c.lineTo(141,y);c.moveTo(24,y+10);c.lineTo(88,y+10);}
-        else{for(let j=0;j<4;j++)c.rect(24+j*30,y,13,13);}
-        c.stroke();
-      }
-      c.restore();
+      drawEditionSeal(c, record.kind);
       c.fillStyle = "#1c292d";
       c.font = "bold 70px MiSans, sans-serif";
       c.fillText(record.kind, 219, 119, 760);
@@ -883,6 +871,12 @@ export class ArchiveScene {
     for (const inst of this.instances) inst.geometry.setAttribute("archiveTheme", this.themeAttribute);
     this.matrixUpdates = new InstanceUpdates(matrix);
     this.themeUpdates = new InstanceUpdates(this.themeAttribute);
+    if (this.printUpdates && this.printGeometry) {
+      const plates = new THREE.InstancedBufferAttribute(new Uint8Array(capacity), 1).setUsage(THREE.DynamicDrawUsage);
+      plates.array.set(this.printUpdates.attribute.array);
+      this.printGeometry.setAttribute("gdxEdition", plates);
+      this.printUpdates = new InstanceUpdates(plates);
+    }
     this.instanceCapacity = capacity;
   }
   resize() {
@@ -1771,6 +1765,8 @@ export class ArchiveScene {
       this.ensureInstanceCapacity(i + 1);
       this.drawnCells.push(cell);
       this.themeUpdates?.scalar(i, this.theme.sample(cell, time));
+      const plate = this.looping ? this.printPlates[fileAtCell(this.absoluteCell(cell))] + 1 : 0;
+      this.printUpdates?.scalar(i, plate);
       this.matrixUpdates!.set(i * 16, this.dummy.matrix.elements);
     }
     const countChanged = this.instances[0].count !== this.drawnCells.length;
@@ -1784,6 +1780,7 @@ export class ArchiveScene {
     // renderer culling and do not need an O(n) bound recomputation each frame.
     if (matricesChanged || countChanged || !this.instances[0].boundingSphere) this.instances[0].computeBoundingSphere();
     this.themeUpdates?.commit();
+    const printChanged = this.printUpdates?.commit();
     let neighborTop = -Infinity;
     const lane = selectedLane,
       row = selectedRow;
@@ -1831,7 +1828,7 @@ export class ArchiveScene {
     this.scene.updateMatrixWorld();
     // A changed instance buffer already proves the image changed. Avoid a
     // material/matrix snapshot on those busy frames; capture when it settles.
-    if (matricesChanged || cinematic) {
+    if (matricesChanged || printChanged || cinematic) {
       state.invalidate();
     } else {
       state.begin();

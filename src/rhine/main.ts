@@ -1,3 +1,4 @@
+import { editionPath } from "./cassette-editions";
 import { createRollingClock } from "./rolling-clock";
 import { InspectionOverlay } from "./inspection-overlay";
 import { DocumentDecryption } from "./document-decryption";
@@ -79,7 +80,8 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
 import { logo, brandHeading } from "./brand";
 
 function routeLinks() {
-  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}">GDC 年鉴</a><a href="${sitePath("saved/")}">阅读清单</a>`;
+  const music = sitePath("music/") + "?" + new URLSearchParams({read: location.pathname + location.search + location.hash});
+  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}">GDC 年鉴</a><a href="${sitePath("saved/")}">阅读清单</a><a href="${music}" aria-label="阅读配乐">配乐</a>`;
 }
 
 $("#stage").innerHTML = `
@@ -107,7 +109,7 @@ $("#stage").innerHTML = `
     <div class="archive-callout">
       <div class="film-file-caption"><div class="eyebrow">INTERNAL DATABASE <span>／</span> <span id="archive-category">机构档案</span></div><button class="file-title" data-action="open">FILE NUMBER: <span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">GameDevXLib</span><span id="selected-clearance">STUDY NOTES</span></div></div>
       <article class="selected-record" aria-labelledby="record-heading">
-        <div class="record-index"><span id="record-category"></span><span id="record-accession"></span></div>
+        <div class="record-index"><span id="record-category"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path id="record-kind-seal"/></svg><span id="record-kind"></span></span><span id="record-accession"></span></div>
         <h2 id="record-heading"></h2>
         <p class="record-credit"><span>来源</span><a id="record-source"></a></p>
         <div class="record-actions"><button class="read-file" data-action="open">档案速览 <span aria-hidden="true">→</span></button><a id="record-full" referrerpolicy="same-origin">阅读全文 <span aria-hidden="true">↗</span></a></div>
@@ -639,7 +641,8 @@ function updateSelection(navigation?: ArchiveNavigation) {
   const { lane } = fileLocation(selected);
   const files = columnFiles(lane);
   $(".selected-record").dataset.lane = String(lane);
-  $("#record-category").textContent = r.category;
+  $("#record-kind").textContent = r.kind;
+  $("#record-kind-seal").setAttribute("d", editionPath(r.kind));
   $("#record-accession").textContent = "GDX / " + String(selected + 1).padStart(3, "0");
   $("#record-heading").textContent = r.title;
   const sourceLink = $<HTMLAnchorElement>("#record-source");

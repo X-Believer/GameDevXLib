@@ -184,3 +184,6 @@
 @media (max-height: 440px) and (orientation: landscape) {
   #stage[data-mode="archive"][data-layout="compact"] .archive-callout { top: 16%; }
 }
+
+#record-category { display: inline-flex; align-items: center; gap: .45em; }
+#record-kind-seal { pointer-events: none; }
