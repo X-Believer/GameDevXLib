@@ -261,7 +261,7 @@ function displayTrack() {
   document.querySelector('#album').textContent=musicAlbum(game,kind,english);
   document.querySelector('#provider-name').textContent=isSpotify?'Spotify':lang('完整播放 · 免登录','Full track · No sign-in');
   document.querySelector('#spotify-availability').hidden=!isSpotify;
-  preferences.show(!isSpotify);
+  preferences.setSpotify(isSpotify);
   for (const action of ['previous','next']) {
     const control=dock.querySelector('[data-act="'+action+'"]');
     control.disabled=row===linkedRow;

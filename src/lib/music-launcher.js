@@ -15,7 +15,7 @@ if (launcher && window === window.top) {
   let hidden = false;
   try {
     hidden = localStorage.getItem('gdx-dock-hidden') === '1';
-    preferences.show(!localStorage.getItem('gdx-music-choice')?.startsWith('sp:'));
+    preferences.setSpotify(!!localStorage.getItem('gdx-music-choice')?.startsWith('sp:'));
     const track = JSON.parse(localStorage.getItem('gdx-music-label') ?? localStorage.getItem('gdx-spotify-label'));
     if (track && track.value === localStorage.getItem('gdx-music-choice')) {
       const now = launcher.querySelector('#now');

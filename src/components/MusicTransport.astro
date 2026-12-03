@@ -23,11 +23,12 @@ const { now, game } = Astro.props;
   </div>
   {!launcher && <div class="transport-seek" hidden><output id="time" aria-label="播放时间">0:00</output><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度"/><output id="duration" aria-label="曲目时长">0:00</output></div>}
   <div class="transport-preferences" data-repeat="all">
+    <span id="music-preferences-scope" title={isEnglish ? 'These controls set preferences for preset music' : '这两个控件用于调整预设音乐'}>{isEnglish ? 'Presets' : '预设'}</span>
     <div class="repeat-option">
       <svg class="repeat-mark" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.repeat}/></svg>
       <svg class="sequence-mark" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.sequence}/></svg>
       <span class="repeat-one" aria-hidden="true">1</span>
-      <select id="music-repeat" aria-label={repeatLabel}>
+      <select id="music-repeat" aria-label={repeatLabel} aria-describedby="music-preferences-scope">
         <option value="sequence">{isEnglish ? 'Play in order' : '顺序播放'}</option>
         <option value="all" selected>{isEnglish ? 'Repeat list' : '列表循环'}</option>
         <option value="one">{isEnglish ? 'Repeat track' : '单曲循环'}</option>
@@ -35,7 +36,7 @@ const { now, game } = Astro.props;
     </div>
     <label class="volume-option">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks.volume}/></svg>
-      <input id="music-volume" type="range" min="0" max="100" step="1" value="55" aria-label={volumeLabel}/>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="55" aria-label={volumeLabel} aria-describedby="music-preferences-scope"/>
       <output id="music-level" for="music-volume" aria-hidden="true">55%</output>
     </label>
   </div>

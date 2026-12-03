@@ -219,7 +219,12 @@ async function checkControls() {
     const id=await selected.getAttribute('data-id');
     assert.equal(await page.locator('#source').getAttribute('href'),'https://open.spotify.com/track/'+id);
     assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
-    assert(!await page.locator('#music-volume').isVisible());
+    assert(await page.locator('#dock #music-volume').isVisible());
+    assert(await page.locator('#dock #music-repeat').isVisible());
+    assert.equal(await page.locator('#dock .transport-preferences').getAttribute('data-spotify'),'');
+    await page.locator('#dock #music-volume').fill('28');
+    await page.locator('#dock #music-repeat').selectOption('one');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('gdx-preset-playback')).volume),28);
     assert.match(await page.locator('#spotify-availability').textContent(),/音量与循环由平台决定/);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#time').innerText(),'0:17');

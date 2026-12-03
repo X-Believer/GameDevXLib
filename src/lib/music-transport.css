@@ -60,6 +60,8 @@
    native select's accessible label and menu while showing its icon. */
 .music-dock .transport-preferences {display:flex;align-items:center;gap:12px;flex:none}
 .music-dock .repeat-option {position:relative;flex:none}
+.music-dock #music-preferences-scope {display:none;font-size:11px;color:#b7c2c1}
+.music-dock [data-spotify] #music-preferences-scope {display:inline}
 .music-dock .repeat-option :is(svg,.repeat-one) {display:none}
 .music-dock #music-repeat {max-width:8.8rem;min-height:36px;padding:4px 7px;border:1px solid var(--border);border-radius:3px;background:#1b2427;color:var(--paper);font:inherit;font-size:13px}
 .music-dock .volume-option {display:flex;align-items:center;gap:6px}
@@ -67,7 +69,7 @@
 .music-dock #music-level {min-width:3ch;font:11px ui-monospace,monospace;color:var(--brass);text-align:right}
 @media(max-width:960px) {
   .music-dock .transport-preferences {gap:6px}
-  .music-dock #music-level {display:none}
+  .music-dock :is(#music-level,[data-spotify] #music-preferences-scope) {display:none}
   .music-dock .repeat-option {display:grid;place-items:center;width:36px;height:44px;color:var(--brass)}
   .music-dock .repeat-option:focus-within {outline:1px solid var(--brass);border-radius:3px}
   .music-dock .repeat-option .repeat-mark,

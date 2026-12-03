@@ -5,6 +5,7 @@ export function bindMusicPreferences(dock, onChange) {
   const repeat = controls.querySelector('#music-repeat');
   const volume = controls.querySelector('#music-volume');
   const level = controls.querySelector('#music-level');
+  const scope = controls.querySelector('#music-preferences-scope');
 
   try {
     const settings = JSON.parse(localStorage.getItem(storageKey));
@@ -31,11 +32,13 @@ export function bindMusicPreferences(dock, onChange) {
   return {
     get repeat() { return repeat.value; },
     get volume() { return Number(volume.value); },
-    show(visible) { controls.hidden=!visible; },
-    focus() { (controls.hidden ? dock.querySelector('[data-act=library]') : repeat).focus({preventScroll:true}); },
+    setSpotify(isSpotify) { controls.toggleAttribute('data-spotify',isSpotify); },
+    focus() { repeat.focus({preventScroll:true}); },
     localize(english) {
       repeat.setAttribute('aria-label',english?'Repeat mode':'循环模式');
       volume.setAttribute('aria-label',english?'Volume':'音量');
+      scope.textContent=english?'Presets':'预设';
+      scope.title=english?'These controls set preferences for preset music':'这两个控件用于调整预设音乐';
       for (const [value,zh,en] of [['sequence','顺序播放','Play in order'],['all','列表循环','Repeat list'],['one','单曲循环','Repeat track']]) {
         repeat.querySelector('option[value="'+value+'"]').textContent=english?en:zh;
       }
