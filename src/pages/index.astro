@@ -2,6 +2,7 @@
 import MusicReader from '../components/MusicReader.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import MusicLauncher from '../components/MusicLauncher.astro';
+import FullscreenToggle from '../components/FullscreenToggle.astro';
 import MusicPanel from '../components/MusicPanel.astro';
 import EntryExperiments from '../components/EntryExperiments.astro';
 import ShareMeta from '../components/ShareMeta.astro';
@@ -90,6 +91,7 @@ import '../home-identity.css';
         mountEntry(document.getElementById('gdx-connect')!);
       }
     </script>
+    {import.meta.env.MODE !== 'wallpaper' && <FullscreenToggle home />}
     <MusicLauncher />
   </body>
 </html>

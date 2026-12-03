@@ -1,0 +1,57 @@
+---
+import { isEnglish } from '../lib/paths.js';
+const { home = false } = Astro.props;
+const label = isEnglish ? 'Enter fullscreen' : '进入全屏';
+---
+<div class:list={['page-fullscreen', {'home-fullscreen':home}]} lang={isEnglish ? 'en' : 'zh-CN'}
+  data-fullscreen-ui data-pagefind-ignore hidden>
+  <button type="button" data-fullscreen-toggle aria-label={label} title={label}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+      <path class="exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" />
+    </svg>
+  </button>
+  <p class="fullscreen-status" role="status" hidden></p>
+</div>
+
+<script>
+  import { bindPageFullscreen } from '../lib/fullscreen.js';
+  const controls = document.querySelector<HTMLElement>('[data-fullscreen-ui]');
+  if (controls) bindPageFullscreen(controls);
+</script>
+
+<style>
+  .page-fullscreen { position:relative; flex:none; inline-size:44px; block-size:44px; }
+  .page-fullscreen[hidden], .fullscreen-status[hidden] { display:none; }
+  button {
+    display:grid; place-items:center; min-inline-size:44px; min-block-size:44px;
+    padding:0; border:1px solid #47565d; border-radius:3px; background:#18242b;
+    color:#dfc396; cursor:pointer; touch-action:manipulation;
+  }
+  button:hover, button:focus-visible { border-color:#dfc396; }
+  button:focus-visible { outline:2px solid #dfc396; outline-offset:2px; }
+  svg { inline-size:20px; block-size:20px; pointer-events:none; }
+  .exit, [data-active] .enter { display:none; }
+  [data-active] .exit { display:inline; }
+  .fullscreen-status {
+    position:absolute; z-index:96; inset-block-start:100%; inset-inline-end:0;
+    width:min(17rem, calc(100vw - 2rem)); margin:.4rem 0 0; padding:.6rem .75rem;
+    background:#18242b; color:#f1e7d2; border:1px solid #62737a; border-radius:3px;
+    font:13px/1.45 system-ui,sans-serif;
+  }
+  .page-fullscreen[data-active]:not(.home-fullscreen) :is(button,.fullscreen-status) {
+    position:fixed; z-index:96; inset-inline-end:max(16px, env(safe-area-inset-right));
+  }
+  .page-fullscreen[data-active]:not(.home-fullscreen) button { inset-block-start:max(10px, env(safe-area-inset-top)); }
+  .page-fullscreen[data-active]:not(.home-fullscreen) .fullscreen-status { inset-block-start:max(54px, calc(env(safe-area-inset-top) + 44px)); }
+  .home-fullscreen {
+    position:fixed; z-index:91;
+    inset-block-start:max(14px, env(safe-area-inset-top));
+    inset-inline-end:max(18px, env(safe-area-inset-right));
+  }
+  :global(body:has(#stage:is([data-layout="portrait"],[data-layout="compact"]))) .home-fullscreen {
+    inset-block-start:max(78px, calc(env(safe-area-inset-top) + 64px));
+  }
+  @media print { .page-fullscreen { display:none; } }
+</style>

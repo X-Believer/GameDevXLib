@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({options:{site:{type:'string'},playwright:{type:'string'}}});
+const site = new URL(values.site);
+const { chromium } = createRequire(import.meta.url)(values.playwright || 'playwright-core');
+const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
+const control = page => page.locator('[data-fullscreen-ui] button');
+const whenFullscreen = (page, active) =>
+  page.waitForFunction(expected => (document.fullscreenElement === document.documentElement) === expected,active);
+const chapter = 'notes/gdc-2015-foddy-physics/';
+try {
+  const desktop = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  await desktop.goto(new URL('?mode=3d',site).href);
+  const entryUrl=desktop.url();
+  await control(desktop).click();
+  await whenFullscreen(desktop,true);
+  assert.equal(desktop.url(),entryUrl);
+  assert.equal(await control(desktop).getAttribute('aria-label'),'退出全屏');
+  await control(desktop).click();
+  await whenFullscreen(desktop,false);
+  await desktop.locator('.entry-silent').click();
+  await desktop.locator('.system-nav .settings-button').click();
+  const settings = desktop.locator('.settings-bottom [data-fullscreen-toggle]');
+  await settings.click();
+  await whenFullscreen(desktop,true);
+  assert.equal(await settings.getAttribute('aria-label'),'退出全屏');
+  await desktop.evaluate(()=>document.exitFullscreen());
+  await desktop.waitForFunction(()=>document.querySelector('.home-fullscreen button').getAttribute('aria-label')==='进入全屏');
+  await desktop.close();
+
+  const mobile = await browser.newPage({
+    viewport:{width:320,height:740},isMobile:true,hasTouch:true,
+  });
+  await mobile.addInitScript(() => {
+    Object.defineProperty(document,'fullscreenEnabled',{value:false});
+    Object.defineProperty(document,'webkitFullscreenEnabled',{value:false});
+  });
+  await mobile.goto(new URL(chapter,site).href);
+  await control(mobile).tap();
+  await mobile.getByText('当前手机浏览器无法进入网页全屏。',{exact:true}).waitFor();
+  const header=await mobile.locator('.global-header').evaluate(el=>{
+    const button=el.querySelector('[data-fullscreen-toggle]').getBoundingClientRect();
+    const brand=el.querySelector('.brand').getBoundingClientRect();
+    const language=el.querySelector('.language-switch').getBoundingClientRect();
+    return { buttonWidth:button.width, inside:button.right<=innerWidth,
+      sameRow:Math.abs(brand.top-language.top)<=15, overlap:brand.right>language.left };
+  });
+  assert(header.buttonWidth>=44&&header.inside&&header.sameRow&&!header.overlap,JSON.stringify(header));
+  assert.equal(await mobile.evaluate(()=>document.fullscreenElement),null);
+  await mobile.close();
+
+  const reader = await browser.newPage({viewport:{width:900,height:740}});
+  const shell = new URL('music/',site);
+  shell.searchParams.set('read',new URL(chapter,site).pathname);
+  shell.searchParams.set('transport','library');
+  await reader.goto(shell.href);
+  const content=reader.frameLocator('#reading');
+  await reader.locator('.queue-track[data-kind=local]').first().click();
+  await reader.locator('#dock[data-playing]').waitFor();
+  await reader.locator('#dock [data-act=library]').click();
+  await reader.evaluate(()=>{ window.currentMusic=document.querySelector('#medium audio'); });
+  await control(content).click();
+  await whenFullscreen(reader,true);
+  assert(await reader.locator('#dock').isVisible());
+  assert.equal(await control(content).getAttribute('aria-label'),'退出全屏');
+  await content.locator('[data-language-switch]').click();
+  await reader.waitForURL(url=>url.pathname.includes('/en/notes/'));
+  await content.getByRole('button',{name:'Exit fullscreen'}).waitFor();
+  assert(await reader.evaluate(()=>document.fullscreenElement===document.documentElement &&
+    window.currentMusic===document.querySelector('#medium audio') && !window.currentMusic.paused));
+  await content.getByRole('button',{name:'Exit fullscreen'}).click();
+  await whenFullscreen(reader,false);
+  assert(await reader.locator('#dock[data-playing]').isVisible());
+  console.log('Verified native fullscreen on Edge, archive settings, mobile fallback and sizing, bilingual fullscreen reading, and uninterrupted audio.');
+} finally { await browser.close(); }

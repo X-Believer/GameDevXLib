@@ -98,8 +98,13 @@ summary {
 .git:hover {
   color: var(--accent);
 }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 24px);
+  margin-inline-start: auto;
+}
 .git {
-  margin-left: auto;
   gap: 8px;
 }
 .bar nav a,
@@ -468,5 +473,13 @@ footer.shell {
 @media (forced-colors:active),print{.archive-folio::before,.archive-folio::after{display:none}}
 
 @media (max-width: 800px) {
-  .global-header .listen-link {display:none}
+  .global-header :is(.listen-link, .git span) {display:none}
+}
+
+@media (max-width: 420px) {
+  .global-header .bar { column-gap: 8px; }
+  .global-header .brand { gap: 7px; font-size: 16px; }
+  .global-header .brand-mark { width: 28px; height: 22px; }
+  .header-tools { gap: 6px; }
+  .header-tools .language-switch { padding-inline: .3rem; }
 }
