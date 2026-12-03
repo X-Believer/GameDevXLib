@@ -1,22 +1,31 @@
+import { musicAlbum, musicGame } from './music-labels.js';
+
 const base = document.body.dataset.base;
 const rootBase = base.replace(/en\/$/,'');
 let english = base !== rootBase;
-const gameNames = {'原神':'Genshin Impact','绝区零':'Zenless Zone Zero','崩坏：星穹铁道':'Honkai: Star Rail'};
 const lang = (zh,en) => english ? en : zh;
 let hintState = 'idle';
 const messages = {
-  idle:['选择一首原声后将连接 Spotify，可播时长由平台和地区决定。','Choose a track to connect to Spotify. Playback availability varies by region.'],
+  idle:['选一首曲目，或按播放键开始。','Choose a track or press play to begin.'],
+  loadingAudio:['正在加载录音…','Loading audio…'],
+  audioReady:['',''],
+  blockedAudio:['点击播放键继续。','Press play to continue.'],
+  failedAudio:['录音加载失败，请重试或打开曲目来源。','Audio could not load. Try again or open the track source.'],
   connecting:['正在连接 Spotify…','Connecting to Spotify…'],
   ready:['如浏览器限制自动播放，可点播放键或使用 Spotify 播放器。','Press play or use the Spotify player if your browser blocks autoplay.'],
   failed:['未能连接 Spotify。请重试或打开曲目原页。','Spotify could not connect. Try again or open the track on Spotify.'],
   paused:['讲演已打开，阅读配乐已暂停。','The talk is open. Reading music has been paused.']
 };
-function message(key) {hintState=key;hint.textContent=lang(...messages[key]);}
+function message(key) {
+  hintState=key;
+  hint.textContent=lang(...messages[key]);
+  hint.hidden=!hint.textContent;
+}
 function label(button,text){button.title=text;button.setAttribute('aria-label',text);}
 function applyLocale(value) {
   english=value;
   document.documentElement.lang=english?'en':'zh-CN';
-  dock.setAttribute('aria-label',lang('阅读配乐 · Spotify','Reading music · Spotify'));
+  dock.setAttribute('aria-label',lang('阅读配乐','Reading music'));
   reader.title=lang('档案正文','Archive reader');
   panel.querySelector('h2').textContent=lang('阅读配乐','Reading music');
   const filter=document.querySelector('#filter');
@@ -27,7 +36,9 @@ function applyLocale(value) {
     '如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。',
     'If the embed offers a preview, open the track on Spotify. Full playback depends on track availability, region and account.'
   );
-  document.querySelector('#source').textContent=lang('去 Spotify 听完整版 ↗','Listen on Spotify ↗');
+  const collections=dock.querySelector('.collections');
+  collections.setAttribute('aria-label',lang('配乐来源','Music sources'));
+  collectionButtons[0].textContent=lang('免登录完整版','Full tracks · No sign-in');
   document.querySelector('#empty').textContent=lang('没有匹配的曲目。','No matching tracks.');
   for (const [key,zh,en] of [['previous','上一首','Previous track'],['next','下一首','Next track'],['hide','隐藏音乐栏','Hide music bar'],['restore','显示音乐栏','Show music bar']])label(dock.querySelector('[data-act="'+key+'"]'),lang(zh,en));
   const restore=dock.querySelector('[data-act=restore]');
@@ -37,9 +48,9 @@ function applyLocale(value) {
   label(seek,lang('播放进度','Playback position'));
   document.querySelector('#time').setAttribute('aria-label',lang('播放时间','Elapsed time'));
   document.querySelector('#duration').setAttribute('aria-label',lang('曲目时长','Track duration'));
-  dock.querySelector('.queue-tracks').setAttribute('aria-label',lang('Spotify 游戏原声','Game soundtracks on Spotify'));
-  for(const row of tracks)row.querySelector('em').textContent=(english?(gameNames[row.dataset.game]||row.dataset.game):row.dataset.game)+' · '+row.dataset.credit;
-  filter.dispatchEvent(new Event('input'));
+  dock.querySelector('.queue-tracks').setAttribute('aria-label',lang('配乐曲目','Music tracks'));
+  for(const row of tracks)row.querySelector('em').textContent=musicGame(row.dataset.game,english)+' · '+row.dataset.credit;
+  filterTracks();
   setPlaying(dock.hasAttribute('data-playing'));
   displayTrack();message(hintState);
 }
@@ -51,8 +62,14 @@ const play = document.querySelector('#pause');
 const seek = document.querySelector('#seek');
 const medium = document.querySelector('#medium');
 const hint = document.querySelector('#hint');
-document.querySelector('#source').addEventListener('click', () => pauseMusic());
+const source = document.querySelector('#source');
+const filter = document.querySelector('#filter');
+const collectionButtons = [...document.querySelectorAll('[data-collection]')];
 const tracks = [...document.querySelectorAll('.queue-track')];
+const trackKey = row => row.dataset.kind+':'+row.dataset.id;
+source.addEventListener('click', () => {
+  if (tracks[index].dataset.kind==='sp') pauseMusic();
+});
 const initial = new URLSearchParams(location.search);
 const action = initial.get('transport') || 'library';
 
@@ -146,9 +163,10 @@ reader.addEventListener('load', () => {
 let index = 0;
 try {
   const saved = localStorage.getItem('gdx-music-choice');
-  index = Math.max(0,tracks.findIndex(el => 'sp:'+el.dataset.id === saved));
+  index = Math.max(0,tracks.findIndex(el => trackKey(el) === saved));
 } catch {}
-let spotify, sdk, revision=0;
+let collection=tracks[index].dataset.kind;
+let spotify, sdk, localAudio, revision=0;
 let wantPlayback=false;
 let seeking=false;
 function setPlaying(playing) {
@@ -157,16 +175,49 @@ function setPlaying(playing) {
   play.title=play.getAttribute('aria-label');
 }
 function displayTrack() {
-  const {title,game,id,source} = tracks[index].dataset;
+  const row = tracks[index];
+  const {title,game,source:href,kind,license,licenseUrl,credit} = row.dataset;
+  const isSpotify = kind === 'sp';
   document.querySelector('#now').textContent=title;
-  document.querySelector('#album').textContent=(english?(gameNames[game]||game):game)+' · Spotify';
-  document.querySelector('#source').href=source;
-  for (const [i,row] of tracks.entries()) row.setAttribute('aria-current',String(i===index));
+  document.querySelector('#album').textContent=musicAlbum(game,kind,english);
+  document.querySelector('#provider-name').textContent=isSpotify?'Spotify':lang('完整播放 · 免登录','Full track · No sign-in');
+  document.querySelector('#spotify-availability').hidden=!isSpotify;
+  document.querySelector('#license-details').hidden=isSpotify;
+  document.querySelector('#credit').textContent=credit;
+  const licenseLink=document.querySelector('#track-license');
+  licenseLink.textContent=license || '';
+  if (licenseUrl) licenseLink.href=licenseUrl;
+  else licenseLink.removeAttribute('href');
+  source.href=href;
+  source.textContent=isSpotify?lang('去 Spotify 听完整版 ↗','Listen on Spotify ↗'):lang('曲目来源 ↗','Track source ↗');
+  for (const [i,track] of tracks.entries()) track.setAttribute('aria-current',String(i===index));
   try {
-    localStorage.setItem('gdx-music-choice','sp:'+id);
-    localStorage.setItem('gdx-spotify-label',JSON.stringify({title,game:(english?(gameNames[game]||game):game)+' · Spotify',value:'sp:'+id}));
+    const value=trackKey(row);
+    localStorage.setItem('gdx-music-choice',value);
+    localStorage.setItem('gdx-music-label',JSON.stringify({title,game,kind,value}));
   } catch {}
 }
+
+function filterTracks() {
+  const q=filter.value.toLocaleLowerCase().trim();
+  for (const row of tracks) {
+    const {game,credit,title,kind} = row.dataset;
+    const text = [game,musicGame(game,true),credit,title].join(' ').toLocaleLowerCase();
+    row.hidden=kind!==collection || !text.includes(q);
+  }
+  for (const button of collectionButtons) button.setAttribute('aria-pressed',String(button.dataset.collection===collection));
+  const hasMatches=tracks.some(row=>!row.hidden);
+  document.querySelector('#empty').hidden=hasMatches;
+  document.querySelector('#shuffle').disabled=!hasMatches;
+}
+
+function adjacentTrack(offset) {
+  const kind=tracks[index].dataset.kind;
+  const siblings=tracks.filter(row=>row.dataset.kind===kind);
+  const position=siblings.indexOf(tracks[index]);
+  return tracks.indexOf(siblings[(position+offset+siblings.length)%siblings.length]);
+}
+
 function getSdk() {
   if (sdk) return sdk;
   sdk = new Promise((resolve,reject) => {
@@ -182,27 +233,95 @@ function clock(seconds) {
   const n=Math.floor(Math.max(0,seconds));
   return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 }
+function updateProgress(position,duration) {
+  if (!Number.isFinite(duration)||duration<=0||!Number.isFinite(position)) return;
+  seek.parentElement.hidden=false;
+  seek.max=String(duration);
+  if(!seeking)seek.value=String(position);
+  document.querySelector('#time').textContent=clock(seeking?Number(seek.value):position);
+  document.querySelector('#duration').textContent=clock(duration);
+}
+
 function pauseMusic() {
   wantPlayback=false;
+  localAudio?.pause();
   spotify?.pause();
+  setPlaying(false);
 }
+
+async function playAudio(audio) {
+  wantPlayback=true;
+  try {
+    await audio.play();
+  } catch (error) {
+    if (audio!==localAudio || !wantPlayback) return;
+    wantPlayback=false;
+    setPlaying(false);
+    message(error.name==='NotAllowedError'?'blockedAudio':'failedAudio');
+    openPanel(true);
+  }
+}
+
+function loadAudio(url) {
+  const audio=document.createElement('audio');
+  localAudio=audio;
+  audio.preload='metadata';
+  audio.volume=.55;
+  const ifCurrent=callback=>()=>{if(localAudio===audio)callback();};
+  const progress=ifCurrent(()=>updateProgress(audio.currentTime,audio.duration));
+  for (const event of ['durationchange','timeupdate']) audio.addEventListener(event,progress);
+  audio.addEventListener('playing',ifCurrent(()=>{
+    if(!wantPlayback){audio.pause();return;}
+    setPlaying(true);
+    message('audioReady');
+  }));
+  audio.addEventListener('pause',ifCurrent(()=>{
+    if(audio.paused && !audio.ended)wantPlayback=false;
+    setPlaying(false);
+  }));
+  audio.addEventListener('ended',ifCurrent(()=>{if(wantPlayback)loadTrack(adjacentTrack(1));}));
+  audio.addEventListener('error',ifCurrent(()=>{
+    wantPlayback=false;
+    setPlaying(false);
+    message('failedAudio');
+    openPanel(true);
+  }));
+  message('loadingAudio');
+  medium.append(audio);
+  audio.src=url;
+  void playAudio(audio);
+}
+
 async function loadTrack(nextIndex) {
   const run=++revision;
+  if (localAudio) {
+    const previous=localAudio;
+    localAudio=undefined;
+    previous.pause();
+    previous.removeAttribute('src');
+    previous.load();
+  }
   spotify?.destroy();
   spotify=undefined;
   wantPlayback=true;
-  index=(nextIndex+tracks.length)%tracks.length;
+  index=nextIndex;
   displayTrack();
   setPlaying(false);
   seek.parentElement.hidden=true;
   seeking=false;
+  medium.replaceChildren();
+  const track=tracks[index].dataset;
+  if(track.kind==='local'){
+    loadAudio(track.audio);
+    return;
+  }
   const node=document.createElement('div');
-  medium.replaceChildren(node);
+  medium.append(node);
   message('connecting');
   try {
     const api=await getSdk();
     if (run!==revision) return;
-    api.createController(node,{uri:'spotify:track:'+tracks[index].dataset.id,height:152,width:'100%'}, controller=>{
+    api.createController(node,{uri:'spotify:track:'+track.id,height:152,width:'100%'}, controller=>{
       if(run!==revision) {controller.destroy();return;}
       spotify=controller;
       controller.addListener('ready',()=>{
@@ -217,14 +336,7 @@ async function loadTrack(nextIndex) {
           // The provider's own controls can start playback after a user gesture.
           wantPlayback=true;
         }
-        const duration=data.duration/1000, position=data.position/1000;
-        if(Number.isFinite(duration)&&duration>0&&Number.isFinite(position)){
-          seek.parentElement.hidden=false;
-          seek.max=String(duration);
-          if(!seeking)seek.value=String(position);
-          document.querySelector('#time').textContent=clock(seeking?Number(seek.value):position);
-          document.querySelector('#duration').textContent=clock(duration);
-        }
+        updateProgress(data.position/1000,data.duration/1000);
       });
     });
   } catch {
@@ -240,28 +352,36 @@ document.querySelector('#shuffle').addEventListener('click',()=>{
   else if(!tracks[index].hidden)loadTrack(index);
 });
 for (const [i,row] of tracks.entries()) row.addEventListener('click',()=>loadTrack(i));
-document.querySelector('#filter').addEventListener('input',event=>{
-  const q=event.target.value.toLocaleLowerCase().trim();
-  for (const row of tracks) row.hidden=!row.textContent.toLocaleLowerCase().includes(q);
-  const hasMatches=tracks.some(row=>!row.hidden);
-  document.querySelector('#empty').hidden=hasMatches;
-  document.querySelector('#shuffle').disabled=!hasMatches;
+for (const button of collectionButtons) button.addEventListener('click',()=>{
+  collection=button.dataset.collection;
+  filterTracks();
 });
+filter.addEventListener('input',filterTracks);
 seek.addEventListener('input',()=>{
   seeking=true;
   document.querySelector('#time').textContent=clock(Number(seek.value));
 });
-seek.addEventListener('change',()=>{spotify?.seek(Number(seek.value));seeking=false;});
+seek.addEventListener('change',()=>{
+  const seconds=Number(seek.value);
+  if(localAudio && Number.isFinite(localAudio.duration))localAudio.currentTime=seconds;
+  else spotify?.seek(seconds);
+  seeking=false;
+});
 seek.addEventListener('blur',()=>{seeking=false;});
 dock.addEventListener('click',event=>{
   const command=event.target.closest('[data-act]')?.dataset.act;
   switch(command) {
     case 'start':
-      if(spotify){wantPlayback=!dock.hasAttribute('data-playing');spotify.togglePlay();}
-      else loadTrack(index);
+      if(localAudio && !localAudio.error){
+        if(wantPlayback)pauseMusic();
+        else void playAudio(localAudio);
+      } else if(spotify){
+        wantPlayback=!dock.hasAttribute('data-playing');
+        spotify.togglePlay();
+      } else loadTrack(index);
       break;
-    case 'previous': loadTrack(index-1);break;
-    case 'next': loadTrack(index+1);break;
+    case 'previous': loadTrack(adjacentTrack(-1));break;
+    case 'next': loadTrack(adjacentTrack(1));break;
     case 'library': openPanel(panel.hidden);break;
     case 'hide': showDock(false);dock.querySelector('[data-act=restore]').focus();break;
     case 'restore': showDock(true);dock.querySelector('[data-act=hide]').focus();break;
@@ -280,5 +400,5 @@ document.addEventListener('keydown',event=>{
 });
 applyLocale(english);
 openPanel(action==='library');
-if(['start','previous','next'].includes(action))loadTrack(index+(action==='previous'?-1:action==='next'?1:0));
+if(['start','previous','next'].includes(action))loadTrack(adjacentTrack(action==='previous'?-1:action==='next'?1:0));
 reader.src=current.href;

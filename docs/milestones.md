@@ -164,3 +164,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 重做详情与拆解查看器的磁带封面。每类档案使用自己的中央图标。资料架使用单层角标，移除逐实例的条纹编号缓冲。Spotify 嵌入仍负责播放，原曲按钮提供前往 Spotify 的路径。
 
 [版本代码](https://github.com/X-Believer/GameDevXLib/tree/v5.1.0) · [项目许可](../LICENSE) · [来源与署名](../NOTICES.md)
+
+**[v5.2.0](https://github.com/X-Believer/GameDevXLib/tree/v5.2.0)**　将 13 首完整录音接入现有音乐底栏，新增免登录和 Spotify 两个曲库入口。9 首游戏内录音由 Ogg 转为 MP3，4 首阅读配乐保留作者的 CC0 原档。双语独立构建共享媒体路径。逐曲署名、录音版本和许可记录见[曲目清单](../public/soundtracks/CREDITS.md)。

@@ -18,7 +18,12 @@ Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名
 
 ### 阅读配乐
 
-阅读配乐使用 Spotify 官方嵌入播放器。曲库中的每首歌都链接到对应录音，播放器保留 Spotify 的控件、封面和原站入口。读者点击加载后，Spotify 会依据所在地区、设备、浏览器与账号提供可用片段或完整录音。曲库提供原曲入口，读者可以在 Spotify 播放。录音及封面由平台与相应权利人提供。[Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds) · [Spotify Embeds 条款](https://developer.spotify.com/documentation/embeds/terms)
+站内提供 13 首免登录录音。录音按曲目分别使用 CC0 1.0、CC BY-SA 3.0 或 CC BY-SA 4.0，托管于 `public/soundtracks/`。[逐曲来源、作者与许可](public/soundtracks/CREDITS.md)
+
+- 《0 A.D.》《韦诺之战》和《The Mana World》使用固定版本的游戏内录音。九首游戏音乐由 Ogg Vorbis 转为 MP3，发行成品沿用逐曲许可。
+- 四首阅读配乐在 Pixabay 上找到。录音文件使用 Thomas McGrath 自己发布并明确标为 CC0 的备份。Pixabay 的通用内容许可限制单独分发原始内容。[Pixabay 内容条款](https://pixabay.com/service/terms/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+Spotify 选辑使用 Spotify 官方嵌入播放器。曲库中的每首歌都链接到对应录音，播放器保留 Spotify 的控件、封面和原站入口。读者点击加载后，Spotify 会依据所在地区、设备、浏览器与账号提供可用片段或完整录音。曲库提供原曲入口，读者可以在 Spotify 播放。录音及封面由平台与相应权利人提供。[Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds) · [Spotify Embeds 条款](https://developer.spotify.com/documentation/embeds/terms)
 
 | 游戏 | 录音来源与署名 |
 | --- | --- |

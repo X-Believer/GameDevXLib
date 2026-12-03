@@ -47,11 +47,12 @@ function installTestProvider() {
   });
 }
 
-async function openToolbar(page) {
+async function openToolbar(page, collection = 'sp') {
   await page.goto(new URL(article,base).href, {waitUntil:'domcontentloaded'});
   await page.locator('[data-launch-url] [data-act="library"]').click();
   await page.locator('#reading').waitFor();
-  await page.locator('.queue-track').first().waitFor();
+  await page.locator('[data-collection="'+collection+'"]').click();
+  await page.locator('.queue-track[data-kind="'+collection+'"]').first().waitFor();
   return page.frameLocator('#reading');
 }
 
@@ -136,7 +137,7 @@ async function checkLive() {
       });
     });
     await openToolbar(page);
-    const first=page.locator('.queue-track').first();
+    const first=page.locator('.queue-track[data-kind=sp]').first();
     const id=await first.getAttribute('data-id');
     await first.click();
     const expected='https://open.spotify.com/embed/track/'+id;
@@ -159,7 +160,7 @@ async function checkRecovery() {
   });
   try {
     await openToolbar(page);
-    await page.locator('.queue-track').first().click();
+    await page.locator('.queue-track[data-kind=sp]').first().click();
     await page.waitForFunction(()=>/重试|retry|try again/i.test(document.querySelector('#hint').textContent));
     assert((await page.locator('#source').getAttribute('href')).startsWith('https://open.spotify.com/track/'));
     await page.locator('#dock [data-act="start"]').click();
@@ -183,7 +184,7 @@ async function checkControls() {
   await page.route('https://www.youtube.com/iframe_api',route=>route.fulfill({contentType:'text/javascript',body:''}));
   const command=name=>page.locator('#dock [data-act="'+name+'"]');
   const panel=page.locator('#panel');
-  const rows=page.locator('.queue-track');
+  const rows=page.locator('.queue-track[data-kind=sp]');
   const filter=page.locator('#filter');
   try {
     const reader=await openToolbar(page);
@@ -312,9 +313,89 @@ async function checkControls() {
   } finally {await page.close();}
 }
 
+async function checkOpenTracks() {
+  const page=await browser.newPage({viewport:{width:Number(values.width || 390),height:800}});
+  const mediaRequests=[];
+  page.on('request',request=>{
+    const url=new URL(request.url());
+    if(url.pathname.includes('/soundtracks/'))mediaRequests.push(url);
+  });
+  let spotifyRequests=0;
+  await page.route('https://open.spotify.com/**',route=>{spotifyRequests++;return route.abort();});
+  await page.route('https://www.youtube-nocookie.com/embed/**',route=>route.fulfill({contentType:'text/html',body:''}));
+  await page.route('https://www.youtube.com/iframe_api',route=>route.fulfill({contentType:'text/javascript',body:''}));
+  try {
+    const reader=await openToolbar(page,'local');
+    const rows=page.locator('.queue-track[data-kind=local]');
+    assert.equal(await rows.count(),13);
+    assert.equal(mediaRequests.length,0,'media must wait for a track selection');
+    const library=await rows.evaluateAll(items=>items.map(row=>({
+      url:row.dataset.audio,license:row.dataset.license,source:row.dataset.source,
+    })));
+    for (const track of library) {
+      assert.match(track.license,/^CC(?:0 1\.0| BY-SA [34]\.0)$/);
+      assert.match(track.source,/^https:\/\//);
+      assert(new URL(track.url,base).pathname.startsWith(base.pathname+'soundtracks/'));
+      const response=await page.request.head(new URL(track.url,base).href);
+      assert.equal(response.status(),200,track.url);
+      assert.match(response.headers()['content-type'],/^audio\/mpeg\b/);
+    }
+    await page.locator('#filter').fill('Wesnoth');
+    const selected=page.locator('.queue-track:visible');
+    assert.equal(await selected.count(),1);
+    await selected.click();
+    await page.waitForFunction(()=>{
+      const audio=document.querySelector('#medium audio');
+      return audio?.duration>230 && !audio.paused && audio.currentTime>0;
+    });
+    assert.equal(await page.locator('#track-license').innerText(),'CC BY-SA 4.0');
+    assert.equal(await page.locator('#credit').innerText(),'Mattias Westlund');
+    await page.locator('#seek').evaluate(slider=>{
+      slider.value='40';
+      slider.dispatchEvent(new Event('input'));
+      slider.dispatchEvent(new Event('change'));
+    });
+    await page.waitForFunction(()=>document.querySelector('#medium audio').currentTime>40.05);
+    await page.locator('#medium audio').evaluate(audio=>{audio.dataset.identity='original';});
+    await page.locator('#dock [data-act=hide]').click();
+    await reader.locator('.global-header nav a[href$="/library/"]').click();
+    await page.waitForURL(new URL('library/',base).href);
+    await reader.locator('main').first().waitFor();
+    if (values.bilingual) {
+      await reader.locator('a[data-language-switch][hreflang=en]').click();
+      await page.waitForURL(new URL('en/library/',base).href);
+      await page.waitForFunction(()=>document.documentElement.lang==='en');
+      assert.equal(await page.locator('#provider-name').textContent(),'Full track · No sign-in');
+      await reader.locator('a[data-language-switch][hreflang=zh-CN]').click();
+      await page.waitForURL(new URL('library/',base).href);
+      await page.waitForFunction(()=>document.documentElement.lang==='zh-CN');
+    }
+    assert.equal(await page.locator('#medium audio').getAttribute('data-identity'),'original');
+    assert(await page.locator('#medium audio').evaluate(audio=>!audio.paused && audio.currentTime>40));
+    await page.evaluate(steps=>history.go(steps),values.bilingual?-3:-1);
+    await page.waitForURL(new URL(article,base).href);
+    await reader.locator('.screening summary').click();
+    await reader.locator('.screening button[data-video]').click();
+    await page.waitForFunction(()=>document.querySelector('#medium audio').paused);
+    assert.equal(await page.locator('#dock[data-playing]').count(),0);
+    await page.locator('#dock [data-act=restore]').click();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('#dock [data-act=start]').click();
+    await page.waitForFunction(()=>!document.querySelector('#medium audio').paused);
+    await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.15;});
+    await page.waitForFunction(()=>{
+      const audio=document.querySelector('#medium audio');
+      return audio?.src.endsWith('/tmw-birdsong.mp3') && !audio.paused && audio.currentTime>0;
+    });
+    assert.equal(spotifyRequests,0,'native playback contacted Spotify');
+    report.openTracks={count:library.length,seekPastPreview:true,keptAcrossNavigation:true,lecturePaused:true,autoAdvance:true};
+  } finally {await page.close();}
+}
+
 try {
   await checkReadingPosition();
   await checkControls();
+  await checkOpenTracks();
   await checkRecovery();
   if(values.live) await checkLive();
   console.log(JSON.stringify(report,null,2));

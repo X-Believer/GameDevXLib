@@ -1,31 +1,40 @@
 ---
 import { soundtrackGroups } from '../lib/soundtrack';
-import { sitePath } from '../lib/paths.js';
+import { rootBase, sitePath } from '../lib/paths.js';
+import { openSoundtrack } from '../lib/open-soundtrack';
 import ShareMeta from '../components/ShareMeta.astro';
 import MusicTransport from '../components/MusicTransport.astro';
 import '../lib/music-transport.css';
-const tracks = soundtrackGroups.filter(group => group.type === 'sp').flatMap(group => group.tracks);
+const tracks = [
+  ...openSoundtrack.map(track => ({...track, kind:'local', audio:rootBase+'soundtracks/'+track.id+'.mp3'})),
+  ...soundtrackGroups.flatMap(group => group.tracks).map(track => ({...track, kind:'sp', audio:undefined, license:undefined})),
+];
 ---
 <!doctype html><html lang="zh-CN">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><ShareMeta title="阅读配乐"/><title>阅读配乐 · GameDevXLib</title></head>
 <body data-base={sitePath('')}>
 <iframe id="reading" title="档案正文" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<section id="dock" class="music-dock" aria-label="阅读配乐 · Spotify">
+<section id="dock" class="music-dock" aria-label="阅读配乐">
   <div id="panel" hidden>
     <div class="queue">
       <header><h2>阅读配乐</h2><button id="shuffle" type="button" title="随机选曲">随机选曲</button><label><input id="filter" type="search" placeholder="查找曲目、游戏或音乐人" aria-label="查找曲目、游戏或音乐人"/></label></header>
-      <div class="queue-tracks" aria-label="Spotify 游戏原声">
-        {tracks.map((track,index) => <button class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source}>
+      <div class="collections" aria-label="配乐来源">
+        <button type="button" data-collection="local" aria-pressed="true">免登录完整版</button>
+        <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
+      </div>
+      <div class="queue-tracks" aria-label="配乐曲目">
+        {tracks.map((track,index) => <button class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source} data-kind={track.kind} data-audio={track.audio} data-license={track.license?.name} data-license-url={track.license?.href} hidden={track.kind === "sp"}>
           <small>{String(index+1).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
         </button>)}
         <p id="empty" hidden>没有匹配的曲目。</p>
       </div>
     </div>
     <div class="provider">
-      <div class="provider-head"><strong>Spotify</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">去 Spotify 听完整版 ↗</a></div>
+      <div class="provider-head"><strong id="provider-name">完整播放 · 免登录</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">曲目来源 ↗</a></div>
+      <p id="license-details"><span id="credit">{tracks[0].credit}</span> · <a id="track-license" href={tracks[0].license?.href} target="_blank" rel="noopener">{tracks[0].license?.name}</a></p>
       <div id="medium"></div>
-      <p id="spotify-availability">如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。</p>
-      <p id="hint" role="status">选择一首原声后将连接 Spotify，可播时长由平台和地区决定。</p>
+      <p id="spotify-availability" hidden>如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。</p>
+      <p id="hint" role="status">选一首曲目，或按播放键开始。</p>
     </div>
   </div>
   <MusicTransport now={tracks[0].title} game={tracks[0].game}/>
@@ -43,6 +52,11 @@ body{height:100dvh;display:flex;flex-direction:column}
 #panel h2{font-size:17px;letter-spacing:.03em;margin:0}
 #filter{max-width:100%;width:15rem;border:1px solid #475156;background:#101719;padding:7px 10px;font:inherit;color:var(--paper)}
 #shuffle{min-height:36px;padding:4px 8px;color:var(--brass);font-size:13px;margin-right:auto}
+.collections{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 0}
+.music-dock .collections button{min-height:36px;border:1px solid var(--border);border-radius:3px}
+.music-dock .collections [aria-pressed=true]{color:var(--brass);border-color:var(--brass);background:#262d2c}
+#license-details{color:#b7c2c1;font-size:13px;margin:5px 0}
+#track-license{color:var(--brass)}
 .queue-tracks{max-height:175px;overflow:auto;overscroll-behavior:contain;margin-top:8px;scrollbar-color:#546164 transparent}
 .music-dock .queue-track{width:100%;text-align:left;display:flex;gap:12px;justify-content:flex-start;padding:6px 8px;border-bottom:1px solid #2b3638}
 .queue-track small{color:#a5b3b2;font:11px ui-monospace,monospace}

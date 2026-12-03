@@ -1,3 +1,5 @@
+import { musicAlbum } from './music-labels.js';
+
 const launcher = document.querySelector('.music-launcher');
 if (launcher && window === window.top) {
   const root = document.documentElement;
@@ -11,14 +13,12 @@ if (launcher && window === window.top) {
   let hidden = false;
   try {
     hidden = localStorage.getItem('gdx-dock-hidden') === '1';
-    const track = JSON.parse(localStorage.getItem('gdx-spotify-label'));
+    const track = JSON.parse(localStorage.getItem('gdx-music-label') ?? localStorage.getItem('gdx-spotify-label'));
     if (track && track.value === localStorage.getItem('gdx-music-choice')) {
       launcher.querySelector('#now').textContent = track.title;
       const english = document.documentElement.lang === 'en';
-      const games = {'原神':'Genshin Impact','绝区零':'Zenless Zone Zero','崩坏：星穹铁道':'Honkai: Star Rail'};
-      const labels = english ? games : Object.fromEntries(Object.entries(games).map(([zh,en]) => [en,zh]));
-      const [game, platform] = track.game.split(' · ');
-      launcher.querySelector('#album').textContent = [labels[game] || game,platform].filter(Boolean).join(' · ');
+      const game = track.kind ? track.game : track.game.replace(/ · Spotify$/, '');
+      launcher.querySelector('#album').textContent = musicAlbum(game, track.kind || 'sp', english);
     }
   } catch {}
   launcher.hidden = false;

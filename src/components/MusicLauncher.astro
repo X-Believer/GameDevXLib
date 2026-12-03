@@ -1,11 +1,11 @@
 ---
 import MusicTransport from './MusicTransport.astro';
 import {sitePath} from '../lib/paths.js';
-import {soundtrackGroups} from '../lib/soundtrack';
+import {openSoundtrack} from '../lib/open-soundtrack';
 import '../lib/music-transport.css';
-const initial = soundtrackGroups.flatMap(group => group.tracks)[0];
+const initial = openSoundtrack[0];
 ---
-<aside class="music-dock music-launcher" data-launch-url={sitePath('music/')} aria-label="阅读配乐 · Spotify" hidden data-pagefind-ignore>
+<aside class="music-dock music-launcher" data-launch-url={sitePath('music/')} aria-label="阅读配乐" hidden data-pagefind-ignore>
   <MusicTransport launcher now={initial.title} game={initial.game}/>
 </aside>
 <script src="../lib/music-launcher.js"></script>
