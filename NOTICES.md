@@ -10,6 +10,10 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 演讲、教程和访谈归各自作者及发布方，文章的 sources 字段和文内链接说明来源。GDC Vault、Tom Looman、Unreal Directive、Epic 和游戏开发团队与本项目之间均无官方隶属或背书关系。
 
+## 小游戏
+
+经典游戏名用于标识玩法来源。站内版本采用 GameDevXLib 自行编写的规则、关卡和画面，操作说明会标注本站玩法名。每款游戏的介绍都附原作或规则链接。[PAC-MAN](https://www.pacman.com/en/history/) · [Chrome Dino](https://blog.google/products-and-platforms/products/chrome/chrome-dino/) · [Space Invaders](https://www.taito.co.jp/taitomilestones/vol_05) · [Tetris](https://tetris.com/about) · [记忆翻牌规则](https://bicyclecards.com/how-to-play/concentration)
+
 ## 第三方播放器
 
 Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。只有读者提交分享链接后，本站才向 Spotify 请求该条目的嵌入信息。最近一条链接保留在当前标签页的会话中，分享链接的附加参数不写入存储。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)

@@ -38,7 +38,28 @@ try {
   assert(Number.isInteger(shelfFrames));
 
   await desktop.evaluate(()=>{ window.originalGameRandom=Math.random; Math.random=()=>.5; });
-  const pick=id=>dialog.locator('[data-game="'+id+'"]').click();
+  const classics = {
+    maze:'吃豆人', runner:'小恐龙跑酷', defense:'外星侵略者', stack:'俄罗斯方块', cards:'记忆翻牌',
+  };
+  const pick=async id=>{
+    const tile=dialog.locator('[data-game="'+id+'"]');
+    assert.equal(await tile.locator('strong').textContent(),classics[id]);
+    await tile.click();
+    await dialog.getByRole('heading',{name:classics[id],exact:true}).waitFor();
+    assert.match(await dialog.locator('[data-instructions]').textContent(),/^本站玩法/);
+    const intro=dialog.getByText('经典游戏介绍',{exact:true});
+    await intro.press('Space');
+    assert((await dialog.locator('[data-classic-intro]').textContent()).length>=35);
+    const source=dialog.locator('[data-classic-source]');
+    await source.waitFor();
+    assert.match(await source.getAttribute('href'),/^https:\/\//);
+    const live=['runner','defense','stack'].includes(id);
+    if(live) await dialog.getByRole('button',{name:'继续',exact:true}).waitFor();
+    await intro.press('Space');
+    await source.waitFor({state:'hidden'});
+    if(live) await dialog.getByRole('button',{name:'继续',exact:true}).click();
+    else if(id==='maze') await board(desktop).focus();
+  };
   const back=()=>dialog.locator('[data-arcade-back]').click();
   await pick('maze');
   assert.match(await score(desktop).textContent(),/样本 0 \/ 6/);
@@ -100,6 +121,13 @@ try {
   await shelf(phone).tap();
   await opening(phone).getByRole('heading',{name:'Mini games',exact:true}).waitFor();
   await opening(phone).locator('[data-game=maze]').tap();
+  await opening(phone).getByRole('heading',{name:'PAC-MAN',exact:true}).waitFor();
+  const phoneIntro=opening(phone).getByText('About the classic',{exact:true});
+  await phoneIntro.tap();
+  const phoneDescription=opening(phone).locator('[data-classic-intro]');
+  await phoneDescription.waitFor();
+  assert.match(await phoneDescription.textContent(),/Namco.*1980/);
+  await phoneIntro.tap();
   const controls=opening(phone).locator('.arcade-controls');
   for(const action of ['down','down','right']) await controls.locator('[data-arcade-action='+action+']').tap();
   assert.match(await score(phone).textContent(),/Samples 1 \/ 6/);

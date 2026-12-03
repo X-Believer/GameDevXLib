@@ -37,7 +37,9 @@ function createArcade() {
     '<ul class="arcade-menu"></ul>' +
     '<section class="arcade-play" hidden aria-labelledby="arcade-game">' +
       '<div class="arcade-top"><h3 id="arcade-game"></h3><p data-score></p></div>' +
-      '<p data-instructions></p>' +
+      '<div class="arcade-guide"><p data-instructions></p>' +
+        '<details class="arcade-classic"><summary>'+text('经典游戏介绍','About the classic')+'</summary>' +
+        '<p data-classic-intro></p><a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a></details></div>' +
       '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
       '<div class="arcade-cards" hidden></div>' +
       '<p class="arcade-result" role="status"></p>' +
@@ -59,6 +61,7 @@ function createArcade() {
   const result=dialog.querySelector('.arcade-result');
   const score=dialog.querySelector('[data-score]');
   const pause=dialog.querySelector('[data-arcade-pause]');
+  const classic=dialog.querySelector('.arcade-classic');
   let opener, current, model, frame=0, stamp=0, paused=false;
 
   for (const item of arcadeCatalog) {
@@ -72,7 +75,7 @@ function createArcade() {
     const title=document.createElement('strong');
     title.textContent=item.title[language];
     const summary=document.createElement('span');
-    summary.textContent=item.summary[language];
+    summary.textContent=item.variant[language]+' · '+item.summary[language];
     button.append(mark,title,summary);
     li.append(button);
     menu.append(li);
@@ -126,7 +129,11 @@ function createArcade() {
     current=item;
     result.textContent='';
     dialog.querySelector('#arcade-game').textContent=item.title[language];
-    dialog.querySelector('[data-instructions]').textContent=item.keys[language];
+    dialog.querySelector('[data-instructions]').textContent=
+      text('本站玩法','Site variant')+' · '+item.variant[language]+' — '+item.keys[language];
+    dialog.querySelector('[data-classic-intro]').textContent=item.intro[language];
+    dialog.querySelector('[data-classic-source]').href=item.source;
+    classic.open=false;
     controls.replaceChildren();
     canvas.setAttribute('aria-label',item.title[language]);
     canvas.hidden=item.id==='cards';
@@ -193,6 +200,10 @@ function createArcade() {
     if (!model.live || model.end) refresh();
   }
 
+  classic.addEventListener('toggle',()=>{
+    if(classic.open && model?.live && !paused) togglePause();
+  });
+
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if (!button) return;
@@ -206,7 +217,7 @@ function createArcade() {
   dialog.addEventListener('keydown',event=>{
     event.stopPropagation();
     if (!current || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key==='Escape' || (event.key===' ' && event.target instanceof HTMLButtonElement)) return;
+    if (event.key==='Escape' || (event.key===' ' && event.target.closest?.('button, a, summary'))) return;
     const action=keyActions[event.key] ?? keyActions[event.key.toLowerCase()];
     if (action && current.actions?.includes(action)) {
       event.preventDefault();

@@ -14,11 +14,15 @@ async function verifyFooter(page) {
   await group.waitFor();
   const measurements=await group.evaluate(el=>{
     const replay=el.querySelector('[data-action=replay]').getBoundingClientRect();
-    const button=el.querySelector('[data-fullscreen-toggle]').getBoundingClientRect();
+    const control=el.querySelector('[data-fullscreen-toggle]');
+    const button=control.getBoundingClientRect();
+    const style=getComputedStyle(control);
     const shelves=document.querySelector('.spine-index').getBoundingClientRect();
     return { replayFirst:replay.right<=button.left, inside:button.right<=innerWidth+1,
       aligned:Math.abs(replay.top+replay.height/2-(button.top+button.height/2))<=1,
-      clearsShelves:!shelves.height||shelves.bottom<=button.top+1 };
+      clearsShelves:!shelves.height||shelves.bottom<=button.top+1,
+      iconOnly:style.backgroundColor==='rgba(0, 0, 0, 0)' && style.borderTopWidth==='0px',
+      touchSize:innerWidth>600 || (button.width>=44 && button.height>=44) };
   });
   assert(Object.values(measurements).every(Boolean),JSON.stringify(measurements));
 }

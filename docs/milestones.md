@@ -203,3 +203,6 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 
 
 **[v5.7.1](https://github.com/X-Believer/GameDevXLib/tree/v5.7.1)**　磁带界面的全屏切换并入右下角页脚，点击「重播启动流程」回到片头时仍可使用全屏按钮。
+
+
+**[v5.7.2](https://github.com/X-Believer/GameDevXLib/tree/v5.7.2)**　磁带页脚的全屏入口采用透明背景，仅显示全屏图标。五款小游戏按经典游戏名展示，在玩法界面补充双语介绍与原作入口。

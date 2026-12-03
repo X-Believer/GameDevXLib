@@ -47,7 +47,11 @@
 #archive-arcade .arcade-icon-cards { width:18px; border-radius:3px; transform:rotate(-12deg); box-shadow:4px 2px #192d38,6px 4px #d8bb89; }
 #archive-arcade .arcade-play { display:grid; gap:7px; margin-top:10px; }
 #archive-arcade [data-score] { color:var(--arcade-accent); font:13px/1.5 ui-monospace,monospace; }
-#archive-arcade [data-instructions] { color:#bfced0;font-size:.85rem; }
+#archive-arcade .arcade-guide { color:#bfced0; font-size:.85rem; }
+#archive-arcade .arcade-classic { margin-block-start:5px; }
+#archive-arcade .arcade-classic summary { padding-block:3px; color:var(--arcade-accent); cursor:pointer; }
+#archive-arcade .arcade-classic p { margin-block:4px; }
+#archive-arcade .arcade-classic a { display:inline-flex; align-items:center; min-height:34px; color:var(--arcade-accent); text-decoration:underline; }
 #archive-arcade canvas { display:block; width:min(100%,33rem); height:auto; margin-inline:auto; border:1px solid var(--arcade-line); }
 #archive-arcade .arcade-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
 #archive-arcade .arcade-controls button { display:inline-flex; align-items:center; justify-content:center; gap:5px; }
@@ -73,7 +77,7 @@
   #archive-arcade :is(canvas,.arcade-cards) { grid-area:2/1/5/2; align-self:start; }
   #archive-arcade canvas { width:min(100%, max(12rem, calc((100dvh - 228px) * 1.6667))); }
   #archive-arcade .arcade-cards { grid-template-columns:repeat(6,minmax(0,1fr)); }
-  #archive-arcade [data-instructions] { grid-area:2/2; }
+  #archive-arcade .arcade-guide { grid-area:2/2; }
   #archive-arcade .arcade-result { grid-area:3/2; }
   #archive-arcade .arcade-controls { grid-area:4/2; justify-content:flex-start; }
   #archive-arcade .arcade-direction-label { display:none; }

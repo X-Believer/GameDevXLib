@@ -53,7 +53,9 @@ const label = isEnglish ? 'Enter fullscreen' : '进入全屏';
   :global(.system-footer-actions) .home-fullscreen {
     position:relative; z-index:auto; inset:auto;
   }
-  :global(.system-footer-actions) .home-fullscreen button { inline-size:100%; block-size:100%; }
+  :global(.system-footer-actions) .home-fullscreen button {
+    inline-size:100%; block-size:100%; border:0; background:transparent;
+  }
   :global(.system-footer-actions) .home-fullscreen button:hover { color:#f1dfb8; }
   :global(.system-footer-actions) .fullscreen-status {
     inset-block-start:auto; inset-block-end:100%; margin:0 0 .4rem;
