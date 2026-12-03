@@ -53,23 +53,24 @@ try {
     const source=dialog.locator('[data-classic-source]');
     await source.waitFor();
     assert.match(await source.getAttribute('href'),/^https:\/\//);
-    const live=['runner','defense','stack'].includes(id);
+    const live=id!=='cards';
     if(live) await dialog.getByRole('button',{name:'继续',exact:true}).waitFor();
     await intro.press('Space');
     await source.waitFor({state:'hidden'});
     if(live) await dialog.getByRole('button',{name:'继续',exact:true}).click();
-    else if(id==='maze') await board(desktop).focus();
   };
   const back=()=>dialog.locator('[data-arcade-back]').click();
   await pick('maze');
-  assert.match(await score(desktop).textContent(),/样本 0 \/ 6/);
+  assert.match(await score(desktop).textContent(),/分数 0.*剩余豆子 \d+.*生命 3.*关卡 1/);
   assert.equal(await board(desktop).getAttribute('width'),'360');
-  for(const key of ['ArrowDown','ArrowDown','ArrowRight']) await desktop.keyboard.press(key);
-  assert.match(await score(desktop).textContent(),/样本 1 \/ 6/);
+  await desktop.keyboard.press('ArrowLeft');
+  await desktop.waitForFunction(()=>/分数 [2-9]\d/.test(document.querySelector('[data-score]').textContent));
   await back();
 
   await pick('runner');
   await desktop.waitForFunction(()=>/距离 [1-9]/.test(document.querySelector('[data-score]').textContent));
+  await dialog.locator('[data-arcade-action=action]').click();
+  await dialog.locator('[data-arcade-action=down]').click();
   await dialog.locator('[data-arcade-pause]').click();
   const paused=await score(desktop).textContent();
   await desktop.waitForTimeout(350);
@@ -80,15 +81,16 @@ try {
   await back();
 
   await pick('defense');
-  await desktop.waitForTimeout(700);
-  await desktop.keyboard.press('Space');
-  await desktop.waitForFunction(()=>/已拦截 [1-9]/.test(document.querySelector('[data-score]').textContent));
+  await desktop.keyboard.down('Space');
+  await desktop.waitForFunction(()=>/分数 [1-9]/.test(document.querySelector('[data-score]').textContent));
+  await desktop.keyboard.up('Space');
   await back();
 
   await pick('stack');
+  await desktop.keyboard.press('c');
+  await desktop.keyboard.press('z');
   await desktop.keyboard.press('Space');
-  await desktop.keyboard.press('Space');
-  await desktop.waitForFunction(()=>/已修复 4 \/ 24/.test(document.querySelector('[data-score]').textContent));
+  await desktop.waitForFunction(()=>/分数 [1-9].*消行 0/.test(document.querySelector('[data-score]').textContent));
   await back();
 
   await pick('cards');
@@ -105,6 +107,16 @@ try {
   }
   await dialog.getByText('任务完成。',{exact:true}).waitFor();
   assert.equal(await dialog.locator('[data-face=matched]').count(),12);
+  await dialog.locator('[data-arcade-card-mode]').click();
+  assert.match(await score(desktop).textContent(),/玩家 1 0.*玩家 2 0.*当前回合 1/);
+  await card(0).click();
+  await card(mismatch).click();
+  await desktop.waitForFunction(()=>/当前回合 2/.test(document.querySelector('[data-score]').textContent));
+  for(let i=0;i<6;i++) {
+    await card(deck.indexOf(i)).click();
+    await card(deck.lastIndexOf(i)).click();
+  }
+  await dialog.getByText('玩家 2 获胜。',{exact:true}).waitFor();
   await desktop.evaluate(()=>{ Math.random=window.originalGameRandom; });
   await desktop.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});
@@ -128,10 +140,15 @@ try {
   await phoneDescription.waitFor();
   assert.match(await phoneDescription.textContent(),/Namco.*1980/);
   await phoneIntro.tap();
+  await opening(phone).getByRole('button',{name:'Resume',exact:true}).tap();
   const controls=opening(phone).locator('.arcade-controls');
-  for(const action of ['down','down','right']) await controls.locator('[data-arcade-action='+action+']').tap();
-  assert.match(await score(phone).textContent(),/Samples 1 \/ 6/);
+  await controls.locator('[data-arcade-action=left]').tap();
+  await phone.waitForFunction(()=>/Score [2-9]\d/.test(document.querySelector('[data-score]').textContent));
   assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+  await opening(phone).locator('[data-arcade-back]').tap();
+  await opening(phone).locator('[data-game=runner]').tap();
+  await controls.getByRole('button',{name:'Jump'}).tap();
+  await controls.getByRole('button',{name:'Duck'}).tap();
   await close(phone).tap();
   await opening(phone).waitFor({state:'hidden'});
   await phone.close();

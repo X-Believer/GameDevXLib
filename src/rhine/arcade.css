@@ -55,6 +55,8 @@
 #archive-arcade canvas { display:block; width:min(100%,33rem); height:auto; margin-inline:auto; border:1px solid var(--arcade-line); }
 #archive-arcade .arcade-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
 #archive-arcade .arcade-controls button { display:inline-flex; align-items:center; justify-content:center; gap:5px; }
+#archive-arcade .arcade-controls .arcade-hold { touch-action:none; user-select:none; }
+#archive-arcade [data-arcade-card-mode][aria-pressed="true"] { border-color:var(--arcade-accent); }
 #archive-arcade .arcade-controls:empty { display:none; }
 #archive-arcade .arcade-session { margin-block-start:3px; border-top:1px solid var(--arcade-line); padding-block-start:8px; }
 #archive-arcade .arcade-cards { display:grid; gap:7px; grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,26rem); margin-inline:auto; }

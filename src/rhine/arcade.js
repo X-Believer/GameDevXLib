@@ -11,14 +11,14 @@ const movements = {
 };
 const keyActions = {
   ArrowLeft:'left', a:'left', ArrowRight:'right', d:'right',
-  ArrowUp:'up', w:'up', ArrowDown:'down', s:'down', ' ':'action',
+  ArrowUp:'up', w:'up', ArrowDown:'down', s:'down', ' ':'action', z:'rotateLeft', c:'hold',
 };
 const stats = {
-  maze:[['样本','Samples'],['安全次数','Retries']],
-  runner:[['距离','Distance'],['护盾','Shield']],
-  defense:[['已拦截','Intercepted'],['中继耐久','Relay power']],
-  stack:[['已修复','Repaired']],
-  cards:[['已配对','Matched'],['尝试次数','Attempts']],
+  maze:[['score','分数','Score'],['remaining','剩余豆子','Dots left'],['value','生命','Lives'],['level','关卡','Stage']],
+  runner:[['score','距离','Distance']],
+  defense:[['score','分数','Score'],['value','生命','Lives'],['level','波次','Wave']],
+  stack:[['score','分数','Score'],['value','消行','Lines'],['level','等级','Level']],
+  cards:[['score','已配对','Matched'],['value','尝试次数','Attempts']],
 };
 
 let instance;
@@ -47,6 +47,7 @@ function createArcade() {
       '<div class="arcade-session">' +
         '<button type="button" data-arcade-back>'+text('返回选单','All games')+'</button>' +
         '<button type="button" data-arcade-pause>'+text('暂停','Pause')+'</button>' +
+        '<button type="button" data-arcade-card-mode hidden></button>' +
         '<button type="button" data-arcade-reset>'+text('重新开始','Restart')+'</button>' +
       '</div>' +
     '</section>';
@@ -61,8 +62,11 @@ function createArcade() {
   const result=dialog.querySelector('.arcade-result');
   const score=dialog.querySelector('[data-score]');
   const pause=dialog.querySelector('[data-arcade-pause]');
+  const cardMode=dialog.querySelector('[data-arcade-card-mode]');
   const classic=dialog.querySelector('.arcade-classic');
   let opener, current, model, frame=0, stamp=0, paused=false;
+  const inputs=new Map();
+  let twoPlayers=false;
 
   for (const item of arcadeCatalog) {
     const li=document.createElement('li');
@@ -82,16 +86,26 @@ function createArcade() {
   }
 
   function refresh() {
-    const labels=stats[current.id];
-    const total=model.target ? ' / '+model.target : '';
-    const first=labels[0][language]+' '+model.score+total;
-    const second=labels[1] ? '　'+labels[1][language]+' '+model.value : '';
-    if(score.textContent!==first+second) score.textContent=first+second;
+    const counts=stats[current.id].map(([field,zh,en])=>text(zh,en)+' '+model[field]+
+      (field==='score' && model.target?' / '+model.target:''));
+    if(current.id==='cards' && twoPlayers) {
+      const [first,second]=model.pairs;
+      counts[1]=text('玩家 1','P1')+' '+first+'　'+text('玩家 2','P2')+' '+second;
+      if(!model.end) counts.push(text('当前回合','Turn')+' '+(model.turn+1));
+    }
+    const display=counts.join('　');
+    if(score.textContent!==display) score.textContent=display;
     if(model.draw) model.draw(ctx);
     if(model.end) {
       result.textContent=model.end==='won' ? text('任务完成。','Task complete.') :
         text('本局结束，可以重新开始。','Run ended. Start again to retry.');
+      if(current.id==='cards' && twoPlayers) {
+        const [first,second]=model.pairs;
+        const player=first>second?1:2;
+        result.textContent=first===second?text('平局。','Draw.'):text('玩家 '+player+' 获胜。','Player '+player+' wins.');
+      }
       pause.disabled=true;
+      releaseInputs();
     }
   }
 
@@ -119,6 +133,7 @@ function createArcade() {
 
   function clear() {
     stopFrame();
+    releaseInputs();
     model?.dispose?.();
     model=undefined;
     paused=false;
@@ -139,22 +154,27 @@ function createArcade() {
     canvas.hidden=item.id==='cards';
     cards.hidden=item.id!=='cards';
     pause.hidden=item.id==='cards';
+    cardMode.hidden=item.id!=='cards';
     pause.disabled=false;
     pause.textContent=text('暂停','Pause');
     if(item.id==='cards') {
-      model=makePairs(cards,refresh);
+      cardMode.textContent=twoPlayers?text('双人模式','Two players'):text('单人模式','Solo');
+      cardMode.setAttribute('aria-pressed',String(twoPlayers));
+      cardMode.setAttribute('aria-label',text('双人模式','Two players'));
+      model=makePairs(cards,refresh,twoPlayers);
     } else {
       if(!ctx) {
         result.textContent=text('当前浏览器无法绘制小游戏。','This browser could not draw the game.');
         pause.disabled=true;
       } else {
-        model=canvasGames[item.id]();
+        model=canvasGames[item.id]({english:isEnglish});
       }
       for(const action of item.actions) {
         const labels=item[action] ?? movements[action];
         const button=document.createElement('button');
         button.type='button';
         button.dataset.arcadeAction=action;
+        if (item.holdActions?.includes(action)) button.classList.add('arcade-hold');
         if (labels[2]) {
           const direction=document.createElement('span');
           direction.textContent=labels[2];
@@ -186,6 +206,7 @@ function createArcade() {
     if (!model || model.end || pause.hidden) return;
     paused=!paused;
     stopFrame();
+    releaseInputs();
     pause.textContent=paused?text('继续','Resume'):text('暂停','Pause');
     result.textContent=paused?text('已暂停。','Paused.'):'';
     if (!paused) {
@@ -200,9 +221,39 @@ function createArcade() {
     if (!model.live || model.end) refresh();
   }
 
+  function beginInput(input,action) {
+    if(inputs.has(input) || !model?.action || paused || model.end) return;
+    const active=[...inputs.values()].includes(action);
+    inputs.set(input,action);
+    if(!active) perform(action);
+  }
+
+  function endInput(input) {
+    const action=inputs.get(input);
+    if(!action) return;
+    inputs.delete(input);
+    if(![...inputs.values()].includes(action)) model?.release?.(action);
+  }
+
+  function releaseInputs() {
+    for(const action of new Set(inputs.values())) model?.release?.(action);
+    inputs.clear();
+  }
+
   classic.addEventListener('toggle',()=>{
     if(classic.open && model?.live && !paused) togglePause();
   });
+
+  controls.addEventListener('pointerdown',event=>{
+    const button=event.target.closest('[data-arcade-action]');
+    const action=button?.dataset.arcadeAction;
+    if(event.button!==0 || !current?.holdActions?.includes(action)) return;
+    button.setPointerCapture(event.pointerId);
+    beginInput(event.pointerId,action);
+  });
+  for(const eventName of ['pointerup','pointercancel','lostpointercapture']) {
+    controls.addEventListener(eventName,event=>endInput(event.pointerId));
+  }
 
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
@@ -210,20 +261,38 @@ function createArcade() {
     if ('arcadeClose' in button.dataset) { dialog.close(); return; }
     if ('arcadeBack' in button.dataset) { showMenu(); return; }
     if ('arcadePause' in button.dataset) { togglePause(); return; }
+    if ('arcadeCardMode' in button.dataset && current?.id==='cards') {
+      twoPlayers=!twoPlayers;
+      pick(current);
+      cardMode.focus({preventScroll:true});
+      return;
+    }
     if ('arcadeReset' in button.dataset && current) { pick(current); return; }
     if (button.dataset.game) { pick(arcadeCatalog.find(item=>item.id===button.dataset.game)); return; }
-    if (button.dataset.arcadeAction) perform(button.dataset.arcadeAction);
+    const action=button.dataset.arcadeAction;
+    if (action) {
+      if(!current?.holdActions?.includes(action)) perform(action);
+      else if(event.detail===0) {
+        perform(action);
+        if(![...inputs.values()].includes(action)) model?.release?.(action);
+      }
+    }
   });
   dialog.addEventListener('keydown',event=>{
     event.stopPropagation();
     if (!current || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key==='Escape' || (event.key===' ' && event.target.closest?.('button, a, summary'))) return;
     const action=keyActions[event.key] ?? keyActions[event.key.toLowerCase()];
-    if (action && current.actions?.includes(action)) {
+    if (action && (current.actions?.includes(action) || (current.id==='runner' && action==='up'))) {
       event.preventDefault();
-      perform(action);
+      if(current.holdActions?.includes(action)) beginInput(event.code||event.key,action);
+      else if(!event.repeat || (current.id==='stack' && ['left','right','down'].includes(action))) perform(action);
     }
-    if (event.key.toLowerCase()==='p') togglePause();
+    if (event.key.toLowerCase()==='p' && !event.repeat) togglePause();
+  });
+  dialog.addEventListener('keyup',event=>endInput(event.code||event.key));
+  window.addEventListener('blur',()=>{
+    if(dialog.open) releaseInputs();
   });
   dialog.addEventListener('close',()=>{
     clear();
@@ -244,7 +313,7 @@ function createArcade() {
   };
 }
 
-function makePairs(surface,onChange) {
+function makePairs(surface,onChange,twoPlayers) {
   const marks=['◆','✦','▲','▣','●','⬢'];
   const names=[
     ['菱形','Diamond'],['星形','Star'],['三角形','Triangle'],
@@ -255,7 +324,7 @@ function makePairs(surface,onChange) {
     const other=Math.floor(Math.random()*(i+1));
     [deck[i],deck[other]]=[deck[other],deck[i]];
   }
-  const game={score:0,value:0,target:6,end:null,live:false,dispose};
+  const game={score:0,value:0,target:6,turn:0,pairs:[0,0],end:null,live:false,dispose};
   let first=null, timer;
   const buttons=deck.map((symbol,index)=>{
     const button=document.createElement('button');
@@ -282,6 +351,7 @@ function makePairs(surface,onChange) {
       first.button.dataset.face=button.dataset.face='matched';
       first=null;
       game.score++;
+      game.pairs[game.turn]++;
       if(game.score===game.target) game.end='won';
     } else {
       const previous=first;
@@ -290,7 +360,8 @@ function makePairs(surface,onChange) {
         hide(previous.button,previous.index);
         hide(button,index);
         timer=undefined;
-      },700);
+        if(twoPlayers) { game.turn=1-game.turn; onChange(); }
+      },twoPlayers?1250:700);
     }
     onChange();
   }

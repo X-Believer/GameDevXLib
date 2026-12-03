@@ -46,7 +46,7 @@ Spotify 曲目保留平台原页。曲目及分享歌单的实际可播范围要
 
 ## 小游戏
 
-栏目中的经典游戏名称、本站玩法名、双语介绍、来源链接、按钮和数量来自 `src/lib/arcade-catalog.js`。画布玩法位于 `src/rhine/arcade-games.js`，卡牌与面板位于 `src/rhine/arcade.js`。沿用现有深蓝、金色和简明的矢量化形状。加入原创规则和可访问的键盘与触屏操作，核对退出时停止帧循环与计时器。运行 `scripts/check-arcade.mjs` 验证入口、关键操作、关闭恢复和语言。
+栏目中的经典游戏名称、本站玩法名、双语介绍、来源链接、按钮和数量来自 `src/lib/arcade-catalog.js`。画布玩法位于 `src/rhine/arcade-games.js`，卡牌与面板位于 `src/rhine/arcade.js`。先对照原作一手资料确认核心规则，采用原创关卡与图形，沿用深蓝和金色。长按动作在目录登记为 `holdActions`，画布模型通过 `release` 结束持有状态。检查键盘、触屏、暂停、退出以及窗口失焦，确认帧循环和计时器正确释放。运行 `scripts/check-arcade-rules.mjs` 和 `scripts/check-arcade.mjs` 验证核心规则、入口、关闭恢复和语言。
 
 ## 构建与发布核对
 
