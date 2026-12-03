@@ -12,7 +12,7 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 ## 第三方播放器
 
-Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会连接 Spotify。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
+Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
 
 档案中的录像来自 GDC 和 Unreal Engine 官方频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人；页面仅提供官方嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)
 

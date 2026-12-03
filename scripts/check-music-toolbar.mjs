@@ -189,6 +189,18 @@ async function checkControls() {
   try {
     const reader=await openToolbar(page);
     assert.equal(connections,0,'Spotify contacted before a track was requested');
+    const login=page.locator('#spotify-signin');
+    const loginURL='https://accounts.spotify.com/login';
+    assert.equal(await login.getAttribute('href'),loginURL);
+    assert.equal(await login.getAttribute('target'),'_blank');
+    assert.match(await login.getAttribute('rel'),/\bnoreferrer\b/);
+    await page.context().route(loginURL,route=>route.fulfill({body:'<title>Spotify Login</title>',contentType:'text/html'}));
+    const readerURL=page.url();
+    const [loginTab]=await Promise.all([page.waitForEvent('popup'),login.click()]);
+    await loginTab.waitForURL(loginURL);
+    await loginTab.close();
+    assert.equal(page.url(),readerURL,'Spotify login replaced the reading page');
+    assert.equal(connections,0,'opening Spotify login started the embedded player');
     const count=await rows.count();
     if (values.tracks) assert.equal(count,Number(values.tracks),'unexpected track count');
     const selected=rows.filter({hasText:'Dirtmouth'});
@@ -335,6 +347,7 @@ async function checkOpenTracks() {
     const rows=page.locator('.queue-track[data-kind=local]');
     assert.equal(await rows.count(),13);
     assert.equal(await page.locator('[data-collection=local]').innerText(),'预设音乐');
+    assert(!await page.locator('#spotify-signin').isVisible());
     assert.equal(mediaRequests.length,0,'media must wait for a track selection');
     const library=await rows.evaluateAll(items=>items.map(row=>({
       url:row.dataset.audio,license:row.dataset.license,source:row.dataset.source,

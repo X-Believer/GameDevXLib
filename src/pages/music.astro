@@ -21,7 +21,9 @@ const tracks = [
       <div class="collections" aria-label="配乐来源">
         <button type="button" data-collection="local" aria-pressed="true">预设音乐</button>
         <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
+        <a id="spotify-signin" href="https://accounts.spotify.com/login" target="_blank" rel="noopener noreferrer" title="在新标签页打开 Spotify 登录" aria-describedby="spotify-signin-help" hidden>登录 Spotify</a>
       </div>
+      <p id="spotify-signin-help" hidden>登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。</p>
       <div class="queue-tracks" aria-label="配乐曲目">
         {tracks.map((track,index) => <button class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source} data-kind={track.kind} data-audio={track.audio} data-license={track.license?.name} data-license-url={track.license?.href} hidden={track.kind === "sp"}>
           <small>{String(index+1).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
@@ -69,7 +71,10 @@ body{height:100dvh;display:flex;flex-direction:column}
 #filter{max-width:100%;width:15rem;border:1px solid #475156;background:#101719;padding:7px 10px;font:inherit;color:var(--paper)}
 #shuffle{min-height:36px;padding:4px 8px;color:var(--brass);font-size:13px;margin-right:auto}
 .collections{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 0}
-.music-dock .collections button{min-height:36px;border:1px solid var(--border);border-radius:3px}
+.music-dock .collections button,#spotify-signin{min-height:36px;border:1px solid var(--border);border-radius:3px}
+#spotify-signin{display:inline-flex;align-items:center;margin-inline-start:auto;padding:0 10px;color:var(--brass);text-decoration:none}
+#spotify-signin:is(:hover,:focus-visible){background:#262d2c;text-decoration:underline;text-underline-offset:.2em}
+#spotify-signin-help{margin:7px 0 0;color:#b7c2c1;font-size:13px}
 .music-dock .collections [aria-pressed=true]{color:var(--brass);border-color:var(--brass);background:#262d2c}
 #license-details{color:#b7c2c1;font-size:13px;margin:5px 0}
 #track-license{color:var(--brass)}

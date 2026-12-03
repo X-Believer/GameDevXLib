@@ -40,6 +40,10 @@ function applyLocale(value) {
   const collections=dock.querySelector('.collections');
   collections.setAttribute('aria-label',lang('配乐来源','Music sources'));
   collectionButtons[0].textContent=lang('预设音乐','Preset music');
+  spotifySignIn.textContent=lang('登录 Spotify','Log in to Spotify');
+  spotifySignIn.title=lang('在新标签页打开 Spotify 登录','Open Spotify login in a new tab');
+  spotifySignInHelp.textContent=lang('登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。',
+    'After signing in, return here and select a track again. Spotify determines how much plays in the embed.');
   const optionsLabel=lang('播放设置','Playback settings');
   label(optionsButton,optionsLabel);
   optionsPanel.setAttribute('aria-label',optionsLabel);
@@ -98,6 +102,8 @@ const hint = document.querySelector('#hint');
 const source = document.querySelector('#source');
 const filter = document.querySelector('#filter');
 const collectionButtons = [...document.querySelectorAll('[data-collection]')];
+const spotifySignIn = document.querySelector('#spotify-signin');
+const spotifySignInHelp = document.querySelector('#spotify-signin-help');
 const tracks = [...document.querySelectorAll('.queue-track')];
 const trackKey = row => row.dataset.kind+':'+row.dataset.id;
 source.addEventListener('click', () => {
@@ -209,7 +215,7 @@ try {
   const saved = localStorage.getItem('gdx-music-choice');
   index = Math.max(0,tracks.findIndex(el => trackKey(el) === saved));
 } catch {}
-let collection=tracks[index].dataset.kind;
+let collection=initial.get('collection')==='spotify'?'sp':tracks[index].dataset.kind;
 let spotify, sdk, localAudio, revision=0;
 let wantPlayback=false;
 let seeking=false;
@@ -252,6 +258,7 @@ function filterTracks() {
     row.hidden=kind!==collection || !text.includes(q);
   }
   for (const button of collectionButtons) button.setAttribute('aria-pressed',String(button.dataset.collection===collection));
+  spotifySignIn.hidden=spotifySignInHelp.hidden=collection!=='sp';
   const hasMatches=tracks.some(row=>!row.hidden);
   document.querySelector('#empty').hidden=hasMatches;
   document.querySelector('#shuffle').disabled=!hasMatches;
