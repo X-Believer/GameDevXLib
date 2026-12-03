@@ -1,0 +1,20 @@
+---
+import MusicTransport from './MusicTransport.astro';
+import {sitePath} from '../lib/paths.js';
+import {soundtrackGroups} from '../lib/soundtrack';
+import '../lib/music-transport.css';
+const initial = soundtrackGroups.flatMap(group => group.tracks)[0];
+---
+<aside class="music-dock music-launcher" data-launch-url={sitePath('music/')} aria-label="阅读配乐 · Spotify" hidden data-pagefind-ignore>
+  <MusicTransport launcher now={initial.title} game={initial.game}/>
+</aside>
+<script src="../lib/music-launcher.js"></script>
+<style is:global>
+  .music-launcher {position:fixed;z-index:90;inset:auto 0 0}
+  html[data-dock-foot] {--dock-height:calc(67px + env(safe-area-inset-bottom))}
+  @media(max-width:650px){html[data-dock-foot]{--dock-height:calc(55px + env(safe-area-inset-bottom))}}
+  html[data-dock-foot="hidden"] {--dock-height:calc(29px + env(safe-area-inset-bottom))}
+  html[data-dock-foot] body.archive-folio {position:fixed;inset:0 0 var(--dock-height);overflow:auto;overscroll-behavior:contain}
+  html[data-dock-foot] #viewport {height:calc(100dvh - var(--dock-height))}
+  html[data-dock-foot] :is(#gdx-connect,#viewport > #loading) {bottom:var(--dock-height);height:auto;max-height:calc(100dvh - var(--dock-height))}
+</style>

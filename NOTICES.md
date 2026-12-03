@@ -29,3 +29,5 @@ Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名
 | Journey | Austin Wintory。[Journey 原声专辑](https://open.spotify.com/album/0ndOKj9ShVUgDc2UiR8b2M) |
 | Hollow Knight | Christopher Larkin。[Hollow Knight 原声专辑](https://open.spotify.com/album/2eWzQP7WEiAEhbg7HHIHR9) |
 | Celeste | Lena Raine。[Celeste 原声专辑](https://open.spotify.com/album/5OZHQ7KG8k04IOkF50fACO) |
+
+音乐底栏的布局参考了 Rhine Music Database 的播放控件。本站的 HTML、CSS、SVG 图标和 Spotify 集成独立实现。[参考项目的播放栏源码](https://github.com/Rhine-Music-Database/Rhine-Music-Database/blob/b9c3eab39dc4c2dec2ddccd37dc7b497d1d7a127/Qt/src/PlayerBar.cpp)

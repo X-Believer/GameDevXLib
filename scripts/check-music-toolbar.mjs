@@ -1,0 +1,230 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({ options: {
+  site: {type:'string'}, playwright: {type:'string'}, edge: {type:'string'},
+  tracks: {type:'string'}, width: {type:'string'}, bilingual: {type:'boolean'}, live: {type:'boolean'},
+} });
+if (!values.site) throw Error('Pass --site http://localhost:<port>/GameDevXLib/');
+const base = new URL(values.site.endsWith('/') ? values.site : values.site + '/');
+const { chromium } = createRequire(import.meta.url)(values.playwright || 'playwright-core');
+const browser = await chromium.launch(values.edge ? {executablePath:values.edge} : {channel:'msedge'});
+const report = {};
+const article = 'notes/gdc-2015-foddy-physics/';
+
+// A controllable implementation of the documented events and commands lets the
+// assertions exercise precise positions, pause requests and delayed readiness.
+function installTestProvider() {
+  const sessions = [];
+  const state = {sessions, holdReady:false};
+  window.spotifyProbe = state;
+  window.onSpotifyIframeApiReady({
+    createController(node, options, done) {
+      const frame = document.createElement('iframe');
+      frame.title = 'QA Spotify';
+      frame.src = 'about:blank';
+      node.replaceWith(frame);
+      const handlers = new Map();
+      const session = {uri:options.uri, frame, commands:[], paused:true, destroyed:false};
+      sessions.push(session);
+      session.emit = (name, data={}) => handlers.get(name)?.({data});
+      session.update = (isPaused, position=17000) => {
+        session.paused = isPaused;
+        session.emit('playback_update', {isPaused, position, duration:142000});
+      };
+      const controller = {
+        addListener: (name, fn) => handlers.set(name, fn),
+        play() {session.commands.push('play'); session.update(false);},
+        pause() {session.commands.push('pause'); session.update(true);},
+        togglePlay() {session.commands.push('toggle'); session.update(!session.paused);},
+        seek(seconds) {session.commands.push('seek:'+seconds); session.update(session.paused,seconds*1000);},
+        destroy() {session.destroyed=true; frame.remove();},
+      };
+      done(controller);
+      if (!state.holdReady) session.emit('ready');
+    },
+  });
+}
+
+async function openToolbar(page) {
+  await page.goto(new URL(article,base).href, {waitUntil:'domcontentloaded'});
+  await page.locator('[data-launch-url] [data-act="library"]').click();
+  await page.locator('#reading').waitFor();
+  await page.locator('.queue-track').first().waitFor();
+  return page.frameLocator('#reading');
+}
+
+async function checkLive() {
+  const page=await browser.newPage();
+  try {
+    // Observe the actual SDK's ready event without substituting the provider,
+    // the network response, or the iframe, irrespective of interface language.
+    await page.addInitScript(() => {
+      let handler;
+      Object.defineProperty(window,'onSpotifyIframeApiReady',{
+        configurable:true,
+        set(callback){handler=callback;},
+        get(){return api => handler?.({
+          createController(node,options,onController){
+            api.createController(node,options,controller=>{
+              controller.addListener('ready',()=>{window.spotifyRealReady=true;});
+              onController(controller);
+            });
+          },
+        });},
+      });
+    });
+    await openToolbar(page);
+    const first=page.locator('.queue-track').first();
+    const id=await first.getAttribute('data-id');
+    await first.click();
+    const expected='https://open.spotify.com/embed/track/'+id;
+    await page.waitForFunction(url => document.querySelector('#medium iframe')?.src.startsWith(url), expected);
+    const provider=page.frameLocator('#medium iframe');
+    const name=await first.getAttribute('data-title');
+    await provider.getByText(name,{exact:true}).first().waitFor({timeout:30000});
+    await page.waitForFunction(()=>window.spotifyRealReady===true,null,{timeout:30000});
+    report.live={id,title:name,iframe:expected,ready:true};
+  } finally {await page.close();}
+}
+
+async function checkRecovery() {
+  const page=await browser.newPage();
+  let attempts=0;
+  await page.route('https://open.spotify.com/embed/iframe-api/v1',route=>{
+    if(++attempts===1)return route.abort('failed');
+    return route.fulfill({contentType:'text/javascript',body:'('+installTestProvider.toString()+')()'});
+  });
+  try {
+    await openToolbar(page);
+    await page.locator('.queue-track').first().click();
+    await page.waitForFunction(()=>/重试|retry|try again/i.test(document.querySelector('#hint').textContent));
+    assert((await page.locator('#source').getAttribute('href')).startsWith('https://open.spotify.com/track/'));
+    await page.locator('#dock [data-act="start"]').click();
+    await page.waitForFunction(()=>document.querySelector('#dock').hasAttribute('data-playing'));
+    assert.equal(attempts,2);
+    report.recovery='SDK failed, official track link retained, retry played';
+  } finally {await page.close();}
+}
+
+async function checkControls() {
+  const page=await browser.newPage({viewport:{width:Number(values.width || 390),height:800}});
+  let connections=0;
+  const sdkPath='https://open.spotify.com/embed/iframe-api/v1';
+  await page.route(sdkPath, route => {
+    connections++;
+    return route.fulfill({contentType:'text/javascript',body:'('+installTestProvider.toString()+')()'});
+  });
+  // The lecture launch is a real interaction. Its audio focus hand-off does
+  // not need an external video download or an active Google account.
+  await page.route('https://www.youtube-nocookie.com/embed/**',route=>route.fulfill({contentType:'text/html',body:''}));
+  await page.route('https://www.youtube.com/iframe_api',route=>route.fulfill({contentType:'text/javascript',body:''}));
+  const command=name=>page.locator('#dock [data-act="'+name+'"]');
+  const panel=page.locator('#panel');
+  const rows=page.locator('.queue-track');
+  const filter=page.locator('#filter');
+  try {
+    const reader=await openToolbar(page);
+    assert.equal(connections,0,'Spotify contacted before a track was requested');
+    const count=await rows.count();
+    if (values.tracks) assert.equal(count,Number(values.tracks),'unexpected track count');
+    const selected=rows.filter({hasText:'Dirtmouth'});
+    await filter.fill('Dirtmouth');
+    assert.equal(await page.locator('.queue-track:visible').count(),1);
+    await filter.fill('no-such-game-for-this-test');
+    assert.equal(await page.locator('.queue-track:visible').count(),0);
+    assert(await page.locator('#empty').isVisible());
+    await filter.fill('Christopher Larkin');
+    assert(await selected.isVisible());
+    await selected.click();
+    await page.waitForFunction(()=>document.querySelector('#dock').hasAttribute('data-playing'));
+    assert.equal(connections,1);
+    const id=await selected.getAttribute('data-id');
+    assert.equal(await page.locator('#source').getAttribute('href'),'https://open.spotify.com/track/'+id);
+    assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
+    assert.equal(await page.locator('#time').innerText(),'0:17');
+    assert.equal(await page.locator('#duration').innerText(),'2:22');
+    await page.locator('#seek').focus();
+    await page.keyboard.press('End');
+    assert(await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).commands.includes('seek:142')),'visible progress control must support keyboard seeking');
+    await command('start').click();
+    assert.equal(await page.locator('#dock[data-playing]').count(),0);
+    await command('start').click();
+    assert.equal(await page.locator('#dock[data-playing]').count(),1);
+    await command('next').click();
+    await command('previous').click();
+    assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.length===3);
+    assert(await page.evaluate(()=>window.spotifyProbe.sessions.slice(0,-1).every(s=>s.destroyed)));
+    await page.evaluate(()=>window.spotifyProbe.sessions[0].update(true,40000));
+    assert.equal(await page.locator('#time').innerText(),'0:17','stale controller changed current time');
+    await command('library').click();
+    assert.equal(await panel.isVisible(),false);
+    await command('hide').click();
+    assert(await command('restore').isVisible());
+    assert.equal(await page.locator('#dock[data-playing]').count(),1);
+    await command('restore').click();
+    assert(await command('start').isVisible());
+    await page.locator('#medium iframe').evaluate(el=>{el.dataset.identity='original';});
+    await reader.locator('.global-header nav a[href$="/library/"]').click();
+    await page.waitForURL(new URL('library/',base).href);
+    await reader.locator('main').first().waitFor();
+    assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
+    if (values.bilingual) {
+      for (const [language,path] of [['en','en/library/'],['zh-CN','library/']]) {
+        await reader.locator('a[data-language-switch][hreflang="'+language+'"]').click();
+        await page.waitForURL(new URL(path,base).href);
+        await reader.locator('html[lang="'+language+'"]').waitFor({state:'attached'});
+        await page.waitForFunction(lang=>document.documentElement.lang===lang,language);
+        await page.waitForFunction(lang=>{
+          const next=document.querySelector('#dock [data-act="next"]').getAttribute('aria-label');
+          const search=document.querySelector('#filter').getAttribute('placeholder');
+          const isEnglish=lang==='en';
+          return [next,search].every(value=>value && /[\u3400-\u9fff]/u.test(value)!==isEnglish);
+        },language);
+        assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
+        assert.equal(await page.locator('#dock[data-playing]').count(),1);
+      }
+      report.language='zh-CN → en → zh-CN; same playing iframe';
+    }
+    // Navigate using an article link in page content so the shell intercepts
+    // it as it does on real reading pages.
+    await reader.locator('.global-header nav a[href$="/gdc/"]').click();
+    await page.waitForURL(new URL('gdc/',base).href);
+    await reader.locator('a[href$="/'+article+'"]').first().click();
+    await page.waitForURL(new URL(article,base).href);
+    assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
+    await page.evaluate(()=>history.back());
+    await page.waitForURL(new URL('gdc/',base).href);
+    await reader.locator('a[href$="/'+article+'"]').first().waitFor();
+    await page.evaluate(()=>history.forward());
+    await page.waitForURL(new URL(article,base).href);
+    assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
+    await reader.locator('.screening summary').click();
+    await reader.locator('.screening button[data-video]').click();
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('pause'));
+    assert.equal(await page.locator('#dock[data-playing]').count(),0);
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),3);
+    // Release a late ready event after a lecture takes focus.
+    await reader.locator('.screening summary').click();
+    await page.evaluate(()=>{window.spotifyProbe.holdReady=true;});
+    await command('next').click();
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.length===4);
+    await reader.locator('.screening summary').click();
+    await reader.locator('.screening button[data-video]').click();
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('pause'));
+    await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).emit('ready'));
+    assert(!await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).commands.includes('play')),'late ready resumed music after lecture launch');
+    assert.equal(connections,1);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    report.controls={count,search:true,seek:true,previousNext:true,hideRestore:true,samePlayerAcrossPages:true,lecturePaused:true};
+  } finally {await page.close();}
+}
+
+try {
+  await checkControls();
+  await checkRecovery();
+  if(values.live) await checkLive();
+  console.log(JSON.stringify(report,null,2));
+} finally {await browser.close();}

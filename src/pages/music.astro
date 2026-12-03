@@ -1,28 +1,56 @@
 ---
-import {soundtrackGroups} from '../lib/soundtrack';
-import {sitePath} from '../lib/paths.js';
+import { soundtrackGroups } from '../lib/soundtrack';
+import { sitePath } from '../lib/paths.js';
 import ShareMeta from '../components/ShareMeta.astro';
+import MusicTransport from '../components/MusicTransport.astro';
+import '../lib/music-transport.css';
+const tracks = soundtrackGroups.filter(group => group.type === 'sp').flatMap(group => group.tracks);
 ---
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><ShareMeta title="阅读配乐"/><title>阅读配乐 · GameDevXLib</title></head>
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><ShareMeta title="阅读配乐"/><title>阅读配乐 · GameDevXLib</title></head>
 <body data-base={sitePath('')}>
 <iframe id="reading" title="档案正文" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<section id="dock" aria-label="全站配乐">
- <div class="bar"><button id="expand" aria-expanded="true" aria-controls="panel">收起曲库</button><strong id="now" aria-live="polite">阅读配乐</strong><button id="pause" disabled>暂停</button></div>
- <div id="panel">
-   <label for="pick">选择游戏原声</label>
-   <select id="pick">
-     {soundtrackGroups.map(group => <optgroup label={group.label}>
-       {group.tracks.map(track => <option value={group.type + ':' + track.id} data-credit={track.credit} data-audio={track.audio} data-source={track.source}>{track.game} · {track.title}</option>)}
-     </optgroup>)}
-   </select>
-   <button id="load">加载所选曲目</button>
-   <div class="attribution"><span id="credit"></span> · <a id="source" href="https://play0ad.com/media/music/" target="_blank" rel="noopener">所选音源 ↗</a> · <a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md" target="_blank" rel="noopener">来源与许可</a></div>
-   <p id="hint" role="status">加载后会连接对应音源。</p>
-   <div id="medium"></div>
- </div>
-</section><noscript>跨页播放需要启用 JavaScript。<a href={sitePath('browse/')}>继续阅读</a></noscript>
+<section id="dock" class="music-dock" aria-label="阅读配乐 · Spotify">
+  <div id="panel" hidden>
+    <div class="queue">
+      <header><h2>阅读配乐</h2><button id="shuffle" type="button" title="随机选曲">随机选曲</button><label><input id="filter" type="search" placeholder="查找曲目、游戏或音乐人" aria-label="查找曲目、游戏或音乐人"/></label></header>
+      <div class="queue-tracks" aria-label="Spotify 游戏原声">
+        {tracks.map((track,index) => <button class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source}>
+          <small>{String(index+1).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
+        </button>)}
+        <p id="empty" hidden>没有匹配的曲目。</p>
+      </div>
+    </div>
+    <div class="provider">
+      <div class="provider-head"><strong>Spotify</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">在 Spotify 打开 ↗</a></div>
+      <div id="medium"></div>
+      <p id="hint" role="status">选择一首原声后将连接 Spotify，可播时长由平台和地区决定。</p>
+    </div>
+  </div>
+  <MusicTransport now={tracks[0].title} game={tracks[0].game}/>
+</section>
+<noscript>打开全站播放器需要 JavaScript。<a href={sitePath('browse/')}>继续阅读</a></noscript>
 <script src="../lib/music-shell.js"></script>
 </body></html>
 <style is:global>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#11181b;color:#e3e7df;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}body{height:100dvh;display:flex;flex-direction:column}#reading{width:100%;flex:1 1 0;min-height:0;border:0}#dock{background:#172228;border-top:1px solid #a68b60;flex:none;padding:0 max(12px,calc((100vw - 1000px)/2)) env(safe-area-inset-bottom)}.bar{display:flex;gap:.7rem;align-items:center;min-height:46px}.bar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}button,select{font:inherit;color:#e9dfca;background:#253238;border:1px solid #67777a;min-height:44px;padding:4px 10px;border-radius:3px}button{cursor:pointer}button:disabled{opacity:.6}a{color:#e3c18b}#panel{padding:8px 0 12px;max-height:48dvh;overflow:auto;overscroll-behavior:contain}select{max-width:min(100%,34rem);margin:4px 8px}.attribution{font-size:.88rem;color:#c1c9c8}.attribution a{white-space:nowrap}#medium iframe{width:min(100%,550px);height:200px;border:0}#medium audio{width:min(100%,480px)}p{margin:6px 0;color:#ced6d3}button:focus-visible,select:focus-visible{outline:2px solid #efd394}#dock [hidden]{display:none}@media(max-width:600px){select{width:100%;margin:4px 0}.bar{gap:6px}.bar button{font-size:14px}#panel{max-height:46dvh}}
+html,body{margin:0;height:100%;background:#11181b;color:#ece7dd;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}
+body{height:100dvh;display:flex;flex-direction:column}
+#reading{width:100%;flex:1 1 0;min-height:0;border:0}
+#dock{flex:none}
+#panel{max-height:46dvh;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:clamp(15px,3vw,46px);max-width:1250px;margin:auto;padding:15px 0;border-bottom:1px solid var(--border)}
+#panel header,.provider-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#panel h2{font-size:17px;letter-spacing:.03em;margin:0}
+#filter{max-width:100%;width:15rem;border:1px solid #475156;background:#101719;padding:7px 10px;font:inherit;color:var(--paper)}
+#shuffle{min-height:36px;padding:4px 8px;color:var(--brass);font-size:13px;margin-right:auto}
+.queue-tracks{max-height:175px;overflow:auto;overscroll-behavior:contain;margin-top:8px;scrollbar-color:#546164 transparent}
+.music-dock .queue-track{width:100%;text-align:left;display:flex;gap:12px;justify-content:flex-start;padding:6px 8px;border-bottom:1px solid #2b3638}
+.queue-track small{color:#a5b3b2;font:11px ui-monospace,monospace}
+.queue-track span{min-width:0}
+.queue-track strong,.queue-track em{display:block;font-style:normal;white-space:normal;overflow-wrap:anywhere}
+.queue-track em{font-size:11px;color:#afbbba;margin-top:2px}
+.queue-track b{font-weight:400;margin-left:auto;color:var(--brass)}
+.queue-track[aria-current=true]{box-shadow:inset 2px 0 var(--brass);background:#222c2e}
+.provider-head{min-height:32px}.provider-head a{color:var(--brass);font-size:13px}
+#medium iframe{display:block;width:100%;border:0;margin-top:6px}#hint,#empty{color:#b7c2c1;font-size:13px;margin:8px 0}
+@media(max-width:650px){#panel{display:block;padding:9px 0}.queue-tracks{max-height:100px}#panel header{flex-wrap:nowrap}#panel header label{min-width:0}#filter{width:100%;font-size:14px}.provider-head{margin-top:5px}}
 </style>
