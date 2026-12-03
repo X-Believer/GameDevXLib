@@ -5,7 +5,7 @@ import { resolve, join } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const {values:o}=parseArgs({options:Object.fromEntries(['site','out','label','playwright','edge'].map(k=>[k,{type:'string'}]))});
-const out=resolve(o.out||'.qa/cassette-mark'), before=o.label==='before';
+const out=resolve(o.out||'.qa/cassette-mark');
 await mkdir(join(out,'browser-tmp'),{recursive:true});
 process.env.TEMP=process.env.TMP=process.env.TMPDIR=join(out,'browser-tmp');
 const {chromium}=createRequire(import.meta.url)(o.playwright||process.env.PLAYWRIGHT_MODULE||'playwright-core');
@@ -22,22 +22,30 @@ try {
         localStorage.setItem('GameDevXLib:rhine-settings:v1',JSON.stringify({sound:false,music:false,quality:true,colorTheme:'dark',rendering:performance
           ? {scale:80,pixelRatio:1,antialias:'off',shadows:1024,aoSamples:0,aoResolution:.5,depthOfField:0,transmission:.5,anisotropy:4}
           : {scale:125,pixelRatio:2,antialias:'smaa',shadows:4096,aoSamples:32,aoResolution:1,depthOfField:100,transmission:1,anisotropy:16}}));
-        const rows=new Map(), locations=new WeakMap(), proto=WebGL2RenderingContext.prototype;
-        const lookup=proto.getUniformLocation, send=proto.uniform1f;
-        proto.getUniformLocation=function(program,name){
-          const location=lookup.call(this,program,name);
-          if(location && name==='gdxEdition') locations.set(location,program);
-          return location;
+        const cornerColors = [];
+        const locations = new WeakSet();
+        const gl = WebGL2RenderingContext.prototype;
+        const lookup = gl.getUniformLocation, uniform3f = gl.uniform3f;
+        gl.getUniformLocation = function (program, name) {
+          const result = lookup.call(this, program, name);
+          if (result && name === 'gdxCornerColor') locations.add(result);
+          return result;
         };
-        proto.uniform1f=function(location,value){
-          const program=locations.get(location);
-          if(program){
-            if(!rows.has(this)) rows.set(this,new Map());
-            rows.get(this).set(program,value);
+        gl.uniform3f = function (location, r, g, b) {
+          if (locations.has(location)) cornerColors.push([r,g,b]);
+          return uniform3f.call(this,location,r,g,b);
+        };
+        const emblems = [];
+        const paints = CanvasRenderingContext2D.prototype;
+        const stroke = paints.stroke, getImage = paints.getImageData;
+        paints.stroke = function (...args) {
+          stroke.apply(this,args);
+          if (this.canvas.width === 2048 && this.strokeStyle === '#f2deb5') {
+            const pixels = getImage.call(this,860,640,350,395).data;
+            emblems.push(pixels.reduce((hash,color) => (Math.imul(hash,31) + color) >>> 0,0));
           }
-          return send.call(this,location,value);
         };
-        window.qaGPU=()=>[...rows.values()].map(programs=>[...programs.values()]);
+        window.qaMarks = () => ({corner:cornerColors.at(-1),emblem:emblems.at(-1)});
       },{performance});
       const page=await ctx.newPage(), errors=[];
       page.on('pageerror',e=>errors.push(e.message));
@@ -60,7 +68,7 @@ try {
         return page.evaluate(id=>{
           const s=window.rhine.stats();const {topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,triangles,selectedLane,selected,mode,motion}=s;
           const renderQuality=JSON.parse(document.querySelector('#three-scene').dataset.renderQuality);
-          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,gpu:window.qaGPU()};
+          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,marks:window.qaMarks()};
         },id);
       }
       await stable('archive');
@@ -73,31 +81,28 @@ try {
         assert.equal(row.selectedLane,lane);
         assert.equal(row.motion.reduced,reduced);
         assert.equal(row.renderQuality.antialias,performance?'off':'smaa');
-        if(!before) assert.ok(row.gpu.some(values=>values.some(value=>value>0)),
-          'Selected cassette received a print plate in lane '+lane);
+        const linear = channel => ((channel / 255 + .055) / 1.055) ** 2.4;
+        assert.ok(row.marks.corner?.every((channel,i) => Math.abs(channel - linear([221,198,156][i])) < 0.00001),
+          'All lanes send the same warm gold to the shader');
         rows.push(row);
         if(lane===4 || (name==='desktop'&&lane===0))
           await page.screenshot({path:join(out,name+'-archive-'+lane+'.png')});
       }
-      if(!before) {
-        const records=await page.evaluate(async()=>{
-          const url=document.querySelector('#viewport').dataset.catalogUrl;
-          return (await (await fetch(url)).json()).records;
-        });
-        const shapes=new Set();
-        // Slots are one-based on the GPU. Zero leaves the boot model unprinted.
-        for(const [kind,edition] of [['章节研读',2],['课程对读',3],['Jam 作品分析',4],['GDC 精读',5]]) {
-          const index=records.findIndex(record=>record.kind===kind);
-          assert.ok(index>=0,kind);
-          await page.evaluate(i=>window.rhine.select(i),index);
-          await stable('archive');
-          await page.waitForFunction(({kind,edition,id})=>window.rhine.stats().selected===id &&
-            document.querySelector('#record-kind').textContent===kind && window.qaGPU().some(values=>values.includes(edition)),
-            {kind,edition,id:records[index].id});
-          shapes.add(await page.locator('#record-kind-seal').getAttribute('d'));
-        }
-        assert.equal(shapes.size,4);
+      const records = await page.evaluate(async () => {
+        const url = document.querySelector('#viewport').dataset.catalogUrl;
+        return (await (await fetch(url)).json()).records;
+      });
+      const emblems = new Set();
+      for (const kind of ['章节研读','课程对读','Jam 作品分析','GDC 精读']) {
+        const index = records.findIndex(record => record.kind === kind);
+        assert.ok(index >= 0,kind);
+        await page.evaluate(index => window.rhine.select(index),index);
+        await stable('archive');
+        await page.waitForFunction(id => window.rhine.stats().selected === id, records[index].id);
+        emblems.add(await page.evaluate(() => window.qaMarks().emblem));
       }
+      assert.ok([...emblems].every(Number.isInteger));
+      assert.equal(emblems.size,4);
       const lane=0;
       await page.locator('.spine-index button').nth(lane).click();
       const first=await page.locator('#record-full').getAttribute('href');
@@ -108,14 +113,13 @@ try {
       await stable('detail');
       const detail=await snapshot('detail');
       assert.equal(detail.selectedLane,lane);
-      const edition=detail.gpu[0]?.find(value=>value>0);
-      if(!before) assert.ok(edition,'Detail cassette displays a print plate');
+      assert(Number.isInteger(detail.marks.emblem));
       rows.push(detail);
       await page.screenshot({path:join(out,name+'-detail.png')});
       await page.locator('[data-action="model-viewer"]').click();
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
-      if(!before) await page.waitForFunction(edition=>window.qaGPU().slice(1).some(values=>values.includes(edition)),edition);
+      assert.equal(await page.evaluate(() => window.qaMarks().emblem), detail.marks.emblem);
       rows.push(await snapshot('viewer'));
       await page.screenshot({path:join(out,name+'-viewer.png')});
       await page.locator('[data-viewer="close"]').click();

@@ -35,8 +35,9 @@ import {
   type ArchiveNavigation,
 } from "./archive-loop";
 import { labelMarkSvg } from "./brand";
-import { installShelfPrint, setShelfMark } from "./shelf-mark";
-import { drawEditionSeal, editionIndex } from "./cassette-editions";
+import { tintCorner } from "./shelf-mark";
+import { cornerGeometry, faceMaterial, faceMesh, faceTexture, newFaceCanvas, paintFace } from "./cassette-face";
+import { drawEditionSeal } from "./cassette-editions";
 import { archiveFraming } from "./viewport-layout";
 import { ArchiveDrag, ArchivePlaneMomentum, type DragAxis, type DragProjection, type DragPosition } from "./archive-drag";
 import { assetUrl as publicAsset } from "./asset-url";
@@ -171,9 +172,6 @@ export class ArchiveScene {
   private instances: THREE.InstancedMesh[] = [];
   private matrixUpdates?: InstanceUpdates;
   private themeUpdates?: InstanceUpdates;
-  private printGeometry?: THREE.BufferGeometry;
-  private printUpdates?: InstanceUpdates;
-  private printPlates: number[] = [];
   private renderState = new RenderState();
   private shadowState = new RenderState();
   private renderedFrames = 0;
@@ -243,7 +241,7 @@ export class ArchiveScene {
   private light: THREE.DirectionalLight;
   private clock = 0;
   private loaded = false;
-  private labelCanvas = document.createElement("canvas");
+  private labelCanvas = newFaceCanvas();
   private labelTexture?: THREE.CanvasTexture;
   private labelMark = new Image();
   private motion: MotionPreferences = fullMotion();
@@ -356,18 +354,17 @@ export class ArchiveScene {
       if (o instanceof THREE.Mesh) meshes.push(o);
     });
     const count = LOOP_COLUMNS * LOOP_ROWS;
-    this.printPlates = records.map(record => editionIndex(record.kind));
     for (let index = 0; index < count; index++) {
       const cell = poolCell(index);
       this.cells.push(cell);
     }
     for (const mesh of meshes) {
-      const geom = mesh.geometry
-        .clone()
-        .applyMatrix4(mesh.matrixWorld)
-        .scale(1, 1, 1);
+      const originalGeometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
       const source = mesh.material as THREE.MeshStandardMaterial;
       const name = source.name.replace(/\.\d+$/, "");
+      const geom = name === "Index_Inlay" ? cornerGeometry(originalGeometry) : originalGeometry;
+      if (geom !== originalGeometry) originalGeometry.dispose();
+
       const mat = source.clone() as THREE.MeshPhysicalMaterial;
       mat.envMapIntensity = 0.6;
       if (name === "Frosted_Polymer") {
@@ -475,13 +472,7 @@ export class ArchiveScene {
       this.themeAttribute ??= new THREE.InstancedBufferAttribute(new Float32Array(count), 1).setUsage(THREE.DynamicDrawUsage);
       geom.setAttribute("archiveTheme", this.themeAttribute);
       themeMaterial(arrayMat, name, true, this.subduedIndex);
-      if (name === "Index_Inlay") {
-        const plates = new THREE.InstancedBufferAttribute(new Uint8Array(count), 1).setUsage(THREE.DynamicDrawUsage);
-        this.printGeometry = geom;
-        this.printUpdates = new InstanceUpdates(plates);
-        geom.setAttribute("gdxEdition", plates);
-        installShelfPrint(geom, arrayMat, true);
-      }
+      if (name === "Index_Inlay") tintCorner(arrayMat);
       const inst = new THREE.InstancedMesh(geom, arrayMat, count);
       // All surfaces move rigidly together; share the transform buffer on the GPU.
       inst.instanceMatrix = this.instances[0]?.instanceMatrix ?? inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -493,23 +484,8 @@ export class ArchiveScene {
     }
     this.shadowCoverage = new ArchiveShadowCoverage(this.instances.find(mesh => mesh.castShadow)!);
     this.scene.add(this.shadowCoverage.mesh);
-    this.labelCanvas.width = 1024;
-    this.labelCanvas.height = 440;
-    this.labelTexture = new THREE.CanvasTexture(this.labelCanvas);
-    this.labelTexture.colorSpace = THREE.SRGBColorSpace;
-    this.labelTexture.anisotropy =
-      this.renderer.capabilities.getMaxAnisotropy();
-    const label = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.99, 0.46),
-      new THREE.MeshBasicMaterial({
-        map: this.labelTexture,
-        toneMapped: false,
-        transparent: true,
-        depthWrite: false,
-      }),
-    );
-    label.position.set(-1.36, 3.04, 0.255);
-    this.model.add(label);
+    this.labelTexture = faceTexture(this.labelCanvas, this.renderer);
+    this.model.add(faceMesh(this.labelTexture));
     this.appearance.prepare(this.model);
     this.appearance.apply(this.model, 0);
     this.drawLabel(0);
@@ -539,40 +515,24 @@ export class ArchiveScene {
         /\.\d+$/,
         "",
       );
-      const mesh = new THREE.Mesh(
-        object.geometry.clone().applyMatrix4(object.matrixWorld),
-        object.material,
-      );
+      const originalGeometry = object.geometry.clone().applyMatrix4(object.matrixWorld);
+      const geometry = name === "Index_Inlay" ? cornerGeometry(originalGeometry) : originalGeometry;
+      if (geometry !== originalGeometry) originalGeometry.dispose();
+      const mesh = new THREE.Mesh(geometry, object.material);
       mesh.userData.surface = name;
       mesh.userData.assemblyPart = object.userData.assemblyPart;
       model.add(mesh);
       meshes.push(mesh);
     });
     this.appearance.prepare(model);
-    setShelfMark(model, this.printPlates[this.selectedIndex]);
     this.appearance.apply(model, 1);
     this.appearance.setClarity(model, this.modelClarity());
     this.appearance.setTheme(model, this.themeAmount);
-    const canvas = document.createElement("canvas");
-    canvas.width = this.labelCanvas.width;
-    canvas.height = this.labelCanvas.height;
+    const canvas = newFaceCanvas();
     canvas.getContext("2d")!.drawImage(this.labelCanvas, 0, 0);
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
-    const label = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.99, 0.46),
-      new THREE.MeshBasicMaterial({
-        map: texture,
-        toneMapped: false,
-        transparent: true,
-        depthWrite: false,
-      }),
-    );
-    label.position.set(-1.36, 3.04, 0.255);
+    const texture = faceTexture(canvas, this.renderer);
+    const label = faceMesh(texture);
     label.userData.assemblyPart = "cover";
-    label.userData.themeAmount = themeMaterial(label.material, "Printed_Canvas");
-    label.userData.themeAmount.value = this.themeAmount;
     model.add(label);
     meshes.push(label);
     return {
@@ -751,20 +711,10 @@ export class ArchiveScene {
       const group = this.model.clone(true);
       const label = group.children[group.children.length - 1] as THREE.Mesh;
       const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 440;
-      canvas.getContext("2d")!.drawImage(this.labelCanvas, 0, 0);
-      const map = new THREE.CanvasTexture(canvas);
-      map.colorSpace = THREE.SRGBColorSpace;
-      label.material = new THREE.MeshBasicMaterial({
-        map,
-        toneMapped: false,
-        transparent: true,
-        depthWrite: false,
-      });
-      // Clone carries the selected label material by reference. Replace it
-      // before installing appearance shaders, so theme hooks are not appended
-      // to the original label a second time on every selection.
+      canvas.width = this.labelCanvas.width / 2;
+      canvas.height = this.labelCanvas.height / 2;
+      canvas.getContext("2d")!.drawImage(this.labelCanvas, 0, 0, canvas.width, canvas.height);
+      label.material = faceMaterial(faceTexture(canvas, this.renderer));
       this.appearance.prepare(group);
       this.appearance.apply(group, ease(this.lift.value / 0.4));
       this.appearance.setClarity(group, this.modelClarity());
@@ -811,46 +761,45 @@ export class ArchiveScene {
   }
   private drawLabel(index: number) {
     if (!this.labelTexture) return;
-    setShelfMark(this.model, this.looping ? this.printPlates[index] : -1);
-    const c = this.labelCanvas.getContext("2d")!;
-    c.fillStyle = "#e6e2d9";
-    c.fillRect(0, 0, 1024, 440);
-    if (this.looping) {
-      const record = records[index];
-      drawEditionSeal(c, record.kind);
-      c.fillStyle = "#1c292d";
-      c.font = "bold 70px MiSans, sans-serif";
-      c.fillText(record.kindLabel || record.kind, 219, 119, 760);
-      c.fillRect(220, 149, 745, 3);
-      c.font = "36px MiSans, sans-serif";
-      c.fillText(record.department, 220, 214, 725);
-      c.font = "bold 109px monospace";
-      c.fillText(String(index + 1).padStart(3, "0"), 214, 367);
-      c.font = "bold 25px monospace";
-      c.fillText(record.en.split(" / ")[0], 484, 367, 267);
-      c.drawImage(this.labelMark, 773, 270, 191, 89);
-      this.labelTexture.needsUpdate = true;
-      return;
-    }
-    c.fillStyle = "#171713";
-    c.fillRect(12, 12, 1000, 6);
-    c.fillRect(12, 419, 1000, 3);
-    c.font = "bold 81px MiSans";
-    c.fillText("GAMEDEVXLIB", 22, 116);
-    c.font = "32px MiSans";
-    c.fillStyle = "#878476";
-    c.fillText("INTERNAL DATABASE", 25, 174);
-    c.fillStyle = "#171713";
-    c.font = "bold 130px MiSans";
-    c.fillText("NO." + String(index + 1).padStart(3, "0"), 22, 360);
-    c.fillRect(782, 32, 221, 39);
-    c.fillStyle = "#eee9de";
-    c.font = "24px MiSans";
-    c.fillText("G D / X L", 809, 61);
-    c.fillStyle = "#171713";
-    c.font = "bold 64px MiSans";
-    c.fillText("INFO", 830, 143);
-    c.drawImage(this.labelMark, 790, 242, 210, 98);
+    const record = this.looping ? records[index] : undefined;
+    paintFace(this.labelCanvas, record?.kind, c => {
+      c.fillStyle = "#e6e2d9";
+      c.fillRect(0, 0, 1024, 440);
+      if (record) {
+        drawEditionSeal(c, record.kind);
+        c.fillStyle = "#1c292d";
+        c.font = "bold 70px MiSans, sans-serif";
+        c.fillText(record.kindLabel || record.kind, 219, 119, 760);
+        c.fillRect(220, 149, 745, 3);
+        c.font = "36px MiSans, sans-serif";
+        c.fillText(record.department, 220, 214, 725);
+        c.font = "bold 109px monospace";
+        c.fillText(String(index + 1).padStart(3, "0"), 214, 367);
+        c.font = "bold 25px monospace";
+        c.fillText(record.en.split(" / ")[0], 484, 367, 267);
+        c.drawImage(this.labelMark, 773, 270, 191, 89);
+        return;
+      }
+      c.fillStyle = "#171713";
+      c.fillRect(12, 12, 1000, 6);
+      c.fillRect(12, 419, 1000, 3);
+      c.font = "bold 81px MiSans";
+      c.fillText("GAMEDEVXLIB", 22, 116);
+      c.font = "32px MiSans";
+      c.fillStyle = "#878476";
+      c.fillText("INTERNAL DATABASE", 25, 174);
+      c.fillStyle = "#171713";
+      c.font = "bold 130px MiSans";
+      c.fillText("NO." + String(index + 1).padStart(3, "0"), 22, 360);
+      c.fillRect(782, 32, 221, 39);
+      c.fillStyle = "#eee9de";
+      c.font = "24px MiSans";
+      c.fillText("G D / X L", 809, 61);
+      c.fillStyle = "#171713";
+      c.font = "bold 64px MiSans";
+      c.fillText("INFO", 830, 143);
+      c.drawImage(this.labelMark, 790, 242, 210, 98);
+    });
     this.labelTexture.needsUpdate = true;
   }
   private ensureInstanceCapacity(required: number) {
@@ -868,12 +817,6 @@ export class ArchiveScene {
     for (const inst of this.instances) inst.geometry.setAttribute("archiveTheme", this.themeAttribute);
     this.matrixUpdates = new InstanceUpdates(matrix);
     this.themeUpdates = new InstanceUpdates(this.themeAttribute);
-    if (this.printUpdates && this.printGeometry) {
-      const plates = new THREE.InstancedBufferAttribute(new Uint8Array(capacity), 1).setUsage(THREE.DynamicDrawUsage);
-      plates.array.set(this.printUpdates.attribute.array);
-      this.printGeometry.setAttribute("gdxEdition", plates);
-      this.printUpdates = new InstanceUpdates(plates);
-    }
     this.instanceCapacity = capacity;
   }
   resize() {
@@ -1760,8 +1703,6 @@ export class ArchiveScene {
       this.ensureInstanceCapacity(i + 1);
       this.drawnCells.push(cell);
       this.themeUpdates?.scalar(i, this.theme.sample(cell, time));
-      const plate = this.looping ? this.printPlates[fileAtCell(this.absoluteCell(cell))] + 1 : 0;
-      this.printUpdates?.scalar(i, plate);
       this.matrixUpdates!.set(i * 16, this.dummy.matrix.elements);
     }
     const countChanged = this.instances[0].count !== this.drawnCells.length;
@@ -1775,7 +1716,6 @@ export class ArchiveScene {
     // renderer culling and do not need an O(n) bound recomputation each frame.
     if (matricesChanged || countChanged || !this.instances[0].boundingSphere) this.instances[0].computeBoundingSphere();
     this.themeUpdates?.commit();
-    const printChanged = this.printUpdates?.commit();
     let neighborTop = -Infinity;
     const lane = selectedLane,
       row = selectedRow;
@@ -1813,7 +1753,7 @@ export class ArchiveScene {
     >;
     bokehUniforms.focus.value = -focalPoint.z;
     bokehUniforms.aperture.value =
-      (THREE.MathUtils.lerp(0.0003, 0.0008, detail) *
+      (THREE.MathUtils.lerp(0.0003, 0.0, detail) *
         this.quality.depthOfField) /
       100;
     this.renderer.info.reset();
@@ -1823,7 +1763,7 @@ export class ArchiveScene {
     this.scene.updateMatrixWorld();
     // A changed instance buffer already proves the image changed. Avoid a
     // material/matrix snapshot on those busy frames; capture when it settles.
-    if (matricesChanged || printChanged || cinematic) {
+    if (matricesChanged || cinematic) {
       state.invalidate();
     } else {
       state.begin();
@@ -1892,8 +1832,8 @@ export class ArchiveScene {
       decryption: { ...this.decryption.frame, clarity: this.decryption.clarity, modelClarity: this.modelClarity() },
       topLeft: project(-2.5, 3.7, 0),
       topRight: project(2.5, 3.7, 0),
-      labelTopLeft: project(-1.855, 3.27, 0.255),
-      labelBottomLeft: project(-1.855, 2.81, 0.255),
+      labelTopLeft: project(-1.855, 3.28, 0.27),
+      labelBottomLeft: project(-1.855, 2.78, 0.27),
       modelPosition: this.model.position
         .toArray()
         .map((v) => Math.round(v * 10000) / 10000),
