@@ -1,93 +1,111 @@
-const wildfireCommit = '61a3b9507d974084e6badb88a0826bd89a6d5b8b';
-const wildfireAudio = `https://raw.githubusercontent.com/0ad/0ad/${wildfireCommit}/binaries/data/mods/public/audio/music/`;
-const wesnothCommit = '0e51d3a4435901aa904ab6811ff7c35108f63e0f';
-const wesnothAudio = `https://raw.githubusercontent.com/wesnoth/wesnoth/${wesnothCommit}/data/core/music/`;
+type Recording = [id: string, title: string, credit?: string];
 
-const manaMusicCommit = '444e7b1d7775e69d539356520ca0cecd2c1b1e4a';
-const manaMusicRepository = 'themanaworld/tmw-music';
-
-interface Track {
-  id: string;
+interface GameSoundtrack {
   game: string;
-  title: string;
-  credit: string;
-  source: string;
-  audio?: string;
+  artist: string;
+  recordings: Recording[];
 }
 
-const wildfireTracks: [string, string][] = [
-  ['Albian_Nocturne', 'Albian Nocturne'],
-  ['Along_the_Nile', 'Along the Nile'],
-  ['As_Seasons_Change', 'As Seasons Change'],
-  ['Eastern_Dreams', 'Eastern Dreams'],
-  ['Elysian_Fields', 'Elysian Fields'],
-  ['Harvest_Moon', 'Harvest Moon'],
-  ['Highland_Mist', 'Highland Mist'],
-  ['Mediterranean_Waves', 'Mediterranean Waves'],
-  ['Mountain_Idyll', 'Mountain Idyll'],
+const catalog: GameSoundtrack[] = [
+  {
+    game: "原神",
+    artist: "Yu-Peng Chen, HOYO-MiX",
+    recordings: [
+      ["3p19U1rci1sp5NfjReoN7W", "Dawn Winery Theme"],
+      ["6MZoXnbjDE2VgUWeMJgrrn", "Genshin Impact Main Theme"],
+      ["602vSjoSXpRqpIFdaGEoW1", "Dream Aria - Genshin Impact Main Theme Var."],
+      ["4UfRj8ikScFOs2WKzoR6En", "Lone Sojourner"],
+      ["5xuPYYd4OAETyttCreFJzd", "Moon in One's Cup"],
+      ["0JobBuLW1W123TWkwl6nwu", "Liyue"],
+      ["38wUUUqMNEQ6CoA02Uy6Iv", "Good Night, Liyue"],
+      ["3Xbcn0kbIWMPfKNigBJf61", "Cozy Leisure Time (Wangshu Daytime)"],
+    ],
+  },
+  {
+    game: "绝区零",
+    artist: "Sān-Z, HOYO-MiX",
+    recordings: [
+      ["2SkaRqbFC2Awm7Ft42aKP1", "60%的日常"],
+      ["6TFxF9AwudANZ0iW5xU5vq", "60%的遐想"],
+      ["4MypQZ99rFIf5OO7gPCOKK", "Wonderland Reverie"],
+      ["62OmUhX3LOCp1mpyDCgnbb", "Stars Align", "Sān-Z, HOYO-MiX, Astra Yao"],
+      ["4mx756ehrFAIky4IeJKOUa", "Burning Desires"],
+      ["0RtYfzwkgj0sOBuZc3NmSK", "Come Alive"],
+      ["15W2EuZEIW3AKVSTvgr9lX", "清茗雅韵"],
+      ["3oIckKYcEA6RjPtQ17WcpO", "午晴闲闻"],
+    ],
+  },
+  {
+    game: "崩坏：星穹铁道",
+    artist: "HOYO-MiX",
+    recordings: [
+      ["4qlqXrta1x3979XvcujWj7", "Space Walk", "HOYO-MiX, 王可鑫"],
+      ["0DUjvyUU6afa9splXojxjz", "Star Rail", "HOYO-MiX, 文驰"],
+      ["795SxIuCNER8pSlkRBudf5", "Deep Within", "HOYO-MiX, 王可鑫"],
+      ["4LiqXhSkVHCdbnDC2KnnGL", "If One Wakes at Midnight"],
+      ["5vRij7ATn2nZiAGT9W8S0T", "If I Can Stop One Heart From Breaking - Instrumental"],
+      ["3FUaNR2HD1XaeOmw4puhkz", "Hope Is the Thing With Feathers", "Robin, HOYO-MiX, Chevy"],
+      ["49xooPdasAQlKhW6Sf1Rhq", "WHITE NIGHT", "Jake Miller, HOYO-MiX"],
+    ],
+  },
+  {
+    game: "Minecraft",
+    artist: "C418",
+    recordings: [
+      ["4NsPgRYUdHu2Q5JRNgXYU5", "Sweden"],
+      ["1tinoQpYXzpZDrb0BjK1e7", "Wet Hands"],
+    ],
+  },
+  {
+    game: "Chrono Trigger",
+    artist: "Yasunori Mitsuda",
+    recordings: [
+      ["1i7WCV3qVAg4QA0RdkYGLM", "やすらぎの日々"],
+      ["5FRJEAMIv1bKEC6QFocGG0", "風の憧憬"],
+    ],
+  },
+  {
+    game: "Final Fantasy X",
+    artist: "Nobuo Uematsu",
+    recordings: [
+      ["5NP9bhvIp2XGY3Xl0ICAub", "Zanarkand", "Nobuo Uematsu · 2001 游戏原声版"],
+      ["161vwLUL78ouzRdfo6MR6k", "Zanarkand (From \"Final Fantasy X\")", "Nobuo Uematsu · A New World 室内乐版"],
+    ],
+  },
+  {
+    game: "Journey",
+    artist: "Austin Wintory",
+    recordings: [
+      ["5siZAu2vXYYK1kwD8HMBCq", "Apotheosis"],
+      ["6zcP5A5Xv6bvCUpwXrswKa", "Nascence"],
+    ],
+  },
+  {
+    game: "Hollow Knight",
+    artist: "Christopher Larkin",
+    recordings: [
+      ["4gCnaT6NKQmR3hqEeHp30t", "Dirtmouth"],
+      ["3qVdUR2NQHvGVIZpJdBGaF", "City of Tears"],
+    ],
+  },
+  {
+    game: "Celeste",
+    artist: "Lena Raine",
+    recordings: [
+      ["3aPyks5mwx2xnz8FvyDZG5", "Awake"],
+      ["11x1BI4T2OBW0LMEUUyXNI", "Quiet and Falling"],
+    ],
+  },
 ];
 
-const wesnothTracks: [string, string, string, string][] = [
-  ['journeys_end', "Journey’s End", 'Mattias Westlund', 'GPL-2.0-or-later'],
-  ['return_to_wesnoth', 'Return to Wesnoth', 'Mattias Westlund', 'CC BY-SA 4.0'],
-  ['silvan_sanctuary', 'Silvan Sanctuary', 'Mattias Westlund', 'GPL-2.0-or-later'],
-  ['traveling_minstrels', 'Traveling Minstrels', 'Mattias Westlund', 'GPL-2.0-or-later'],
-  ['wanderer', 'Still Another Wanderer', 'Timothy Pinkham', 'GPL-2.0-or-later'],
-  ['knolls', 'The Knolls of Doldesh', 'Timothy Pinkham', 'GPL-2.0-or-later'],
-];
-
-const manaTracks = [
-  { file: 'birdsong', title: 'Birdsong', artist: 'Ledmitz', licenseLine: 20 },
-  { file: 'clouds_calling', title: 'Clouds Calling', artist: 'Dariunas · 循环编辑 Ledmitz', licenseLine: 24 },
-  { file: 'dreary_day', title: 'DrearyDay', artist: 'Ledmitz', licenseLine: 26 },
-  { file: 'sail_away', title: 'Sail Away', artist: 'Jose. S & Dakota. D (Chicka-Maria)', licenseLine: 41 },
-];
-
-const audioTracks: Track[] = [
-  ...wildfireTracks.map(([id, title]) => ({
-    id, title, game: '0 A.D.', credit: 'Wildfire Games 原声团队 · CC BY-SA 3.0',
-    source: 'https://play0ad.com/media/music/', audio: wildfireAudio + id + '.ogg',
+export const soundtrackGroups = catalog.map(({ game, artist, recordings }) => ({
+  label: game,
+  type: 'sp',
+  tracks: recordings.map(([id, title, credit = artist]) => ({
+    id,
+    game,
+    title,
+    credit,
+    source: `https://open.spotify.com/track/${id}`,
   })),
-  ...wesnothTracks.map(([id, title, artist, license]) => ({
-    id, title, game: '韦诺之战', credit: artist + ' · ' + license,
-    source: `https://github.com/wesnoth/wesnoth/blob/${wesnothCommit}/data/core/music/${id}.ogg`,
-    audio: wesnothAudio + id + '.ogg',
-  })),
-  ...manaTracks.map(({ file, title, artist, licenseLine }) => ({
-    id: 'tmw_' + file, title, game: 'The Mana World', credit: artist + ' · CC BY-SA 3.0',
-    source: `https://github.com/${manaMusicRepository}/blob/${manaMusicCommit}/music-license.md#L${licenseLine}`,
-    audio: `https://raw.githubusercontent.com/${manaMusicRepository}/${manaMusicCommit}/${file}.ogg`,
-  })),
-];
-
-const videoRecordings = [
-  ['L9aLXYcY54k', '原神', 'Genial Breeze of Hope', 'Genshin Impact'],
-  ['RuXa_yxZMGI', '原神', 'Nod-Krai Main Theme · 现场', 'Genshin Impact'],
-  ['t1O7LpOTBfM', '原神', '璃月原声 · Glazed Moon Over the Tides（整碟）', 'Genshin Impact'],
-  ['qZ9DaB7xRZs', '原神', '枫丹交响乐现场', 'Genshin Impact'],
-  ['zR3z8GtJB5A', '绝区零', 'Come Alive', 'Zenless Zone Zero'],
-  ['8DsNRWy3Q0Q', '绝区零', 'Burning Desires · 日语版', 'ゼンレスゾーンゼロ 官方频道'],
-  ['ImZtQKgfi4U', '绝区零', 'Stars Align · 日语频道版', 'ゼンレスゾーンゼロ 官方频道'],
-  ['QBGEahKfeco', '绝区零', 'chaos.exe', 'Zenless Zone Zero'],
-  ['U7W8QR9fsFw', '崩坏：星穹铁道', 'WHITE NIGHT · 英语版', 'Honkai: Star Rail'],
-  ['7m8OSE7n-jY', '崩坏：星穹铁道', 'Hope Is the Thing With Feathers', '崩壊：スターレイル 官方频道'],
-];
-
-const spotifyRecordings = [
-  ['4NsPgRYUdHu2Q5JRNgXYU5', 'Minecraft', 'Sweden', 'C418'],
-  ['1i7WCV3qVAg4QA0RdkYGLM', 'Chrono Trigger', 'やすらぎの日々', '光田康典'],
-  ['161vwLUL78ouzRdfo6MR6k', 'Final Fantasy X', 'Zanarkand', '植松伸夫'],
-  ['5siZAu2vXYYK1kwD8HMBCq', 'Journey', 'Apotheosis', 'Austin Wintory'],
-  ['4gCnaT6NKQmR3hqEeHp30t', 'Hollow Knight', 'Dirtmouth', 'Christopher Larkin'],
-  ['3aPyks5mwx2xnz8FvyDZG5', 'Celeste', 'Awake', 'Lena Raine'],
-];
-
-export const soundtrackGroups: { type: string; label: string; tracks: Track[] }[] = [
-  { type: 'ogg', label: '免会员音频 · 可收起续播', tracks: audioTracks },
-  { type: 'yt', label: '官方公开视频 · 展开观看', tracks: videoRecordings.map(([id, game, title, credit]) => ({
-    id, game, title, credit, source: 'https://www.youtube.com/watch?v=' + id,
-  })) },
-  { type: 'sp', label: 'Spotify · 部分账号仅试听', tracks: spotifyRecordings.map(([id, game, title, credit]) => ({
-    id, game, title, credit, source: 'https://open.spotify.com/track/' + id,
-  })) },
-];
+}));

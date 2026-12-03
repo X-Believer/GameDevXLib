@@ -16,20 +16,16 @@ Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名
 
 ### 阅读配乐
 
-免会员的 OGG 音频在读者选曲并点击加载后从相应游戏的开发者仓库串流，保留原录音。原始文件由相应项目维护，本站仅提供播放与来源入口。
+阅读配乐使用 Spotify 官方嵌入播放器。曲库中的每首歌都链接到对应录音，播放器保留 Spotify 的控件、封面和原站入口。读者点击加载后，Spotify 会依据所在地区、设备、浏览器和平台播放权限提供可用片段或完整录音。录音及封面由平台与相应权利人提供。[Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds) · [Spotify Embeds 条款](https://developer.spotify.com/documentation/embeds/terms)
 
-| 游戏和录音 | 署名 | 许可和出处 |
-| --- | --- | --- |
-| **0 A.D.** · Albian Nocturne、Along the Nile、As Seasons Change、Eastern Dreams、Elysian Fields、Harvest Moon、Highland Mist、Mediterranean Waves、Mountain Idyll | Wildfire Games、Omri Lahav 及原声团队 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [开发者音乐页](https://play0ad.com/media/music/) · [固定版本原始录音](https://github.com/0ad/0ad/tree/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music) |
-| **韦诺之战** · Journey’s End、Silvan Sanctuary、Traveling Minstrels | Mattias Westlund | [GNU GPL v2 或更高版本](https://github.com/wesnoth/wesnoth/blob/0e51d3a4435901aa904ab6811ff7c35108f63e0f/data/COPYING.txt) |
-| **韦诺之战** · Return to Wesnoth | Mattias Westlund | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| **韦诺之战** · Still Another Wanderer、The Knolls of Doldesh | Timothy Pinkham | [GNU GPL v2 或更高版本](https://github.com/wesnoth/wesnoth/blob/0e51d3a4435901aa904ab6811ff7c35108f63e0f/data/COPYING.txt) |
-| **The Mana World** · Birdsong、DrearyDay | Ledmitz | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [两曲的逐文件记录](https://github.com/themanaworld/tmw-music/blob/444e7b1d7775e69d539356520ca0cecd2c1b1e4a/music-license.md#L20-L26) |
-| **The Mana World** · Clouds Calling | Dariunas；Ledmitz 于 2024 年编辑循环段（录音标签） | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [署名与许可](https://github.com/themanaworld/tmw-music/blob/444e7b1d7775e69d539356520ca0cecd2c1b1e4a/music-license.md#L24) |
-| **The Mana World** · Sail Away | Jose. S & Dakota. D (Chicka-Maria) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [署名与许可](https://github.com/themanaworld/tmw-music/blob/444e7b1d7775e69d539356520ca0cecd2c1b1e4a/music-license.md#L41) |
-
-《The Mana World》四首曲目直接播放项目音乐仓库保存的原始录音。站内使用逐曲清单提供的 CC BY-SA 3.0 许可，音频沿用上游版本，作者署名与录音标签予以保留。[项目音乐仓库与权利声明](https://github.com/themanaworld/tmw-music/tree/444e7b1d7775e69d539356520ca0cecd2c1b1e4a)
-
-《韦诺之战》的标题取自录音标签，署名与许可依照项目的逐文件清单。[原始音频](https://github.com/wesnoth/wesnoth/tree/0e51d3a4435901aa904ab6811ff7c35108f63e0f/data/core/music) · [逐曲版权清单](https://github.com/wesnoth/wesnoth/blob/0e51d3a4435901aa904ab6811ff7c35108f63e0f/copyrights.csv)
-
-《原神》《绝区零》《崩坏：星穹铁道》选用游戏官方频道发布的录像。曲库提供完整官方播放器，保留视频画面、控件和原站入口。收起播放器或离开当前浏览器标签时，页面会暂停视频。各地区可用性由 YouTube 和权利人决定。[YouTube 播放器说明](https://developers.google.com/youtube/player_parameters)
+| 游戏 | 录音来源与署名 |
+| --- | --- |
+| 原神 | Yu-Peng Chen、HOYO-MiX。蒙德与璃月选曲取自 [The Wind and the Star Traveler](https://open.spotify.com/album/4jodtP1gXnHd8aU4hQiXHL) 和 [Jade Moon Upon a Sea of Clouds](https://open.spotify.com/album/22jmHd52fUk6hDe8S3Et0T)。 |
+| 绝区零 | Sān-Z、HOYO-MiX。《Stars Align》另列 Astra Yao，《Come Alive》收录开场主题。各曲显示 Spotify 录音页的艺人署名。[60%的日常](https://open.spotify.com/track/2SkaRqbFC2Awm7Ft42aKP1) · [Stars Align](https://open.spotify.com/track/62OmUhX3LOCp1mpyDCgnbb) · [Come Alive](https://open.spotify.com/album/4UOL48u2DFi6FQe8Wnonac) · [极限委托 2.0](https://open.spotify.com/album/7chEqhWBoWrS6Wo0Wf1Ofi) |
+| 崩坏：星穹铁道 | HOYO-MiX。不同曲目录有王可鑫、文驰、Robin、Chevy 或 Jake Miller。曲库区分声乐与器乐版本。[Out of Control](https://open.spotify.com/album/6sIFNh8l8p7cAYvW2RJrTM) · [The Flapper Sinthome (Part 1)](https://open.spotify.com/album/1kh5E8u7JurLf7RnuyAIFg) · [INSIDE](https://open.spotify.com/album/0max2UoPzegnhjwv1yhyEC) · [WHITE NIGHT](https://open.spotify.com/album/4qJdhQLcSfAAm3yxf66ylq) |
+| Minecraft | C418。两首均选自 [Minecraft - Volume Alpha](https://open.spotify.com/album/3Gt7rOjcZQoHCfnKl5AkK7)。 |
+| Chrono Trigger | 光田康典（Yasunori Mitsuda）。日文曲名采用 [DS 版原声专辑](https://open.spotify.com/album/43WD2x17uM3LAAgKIxExlZ) 的发行名称。 |
+| Final Fantasy X | 植松伸夫（Nobuo Uematsu）。《Zanarkand》可分别选择 [2001 游戏原声](https://open.spotify.com/track/5NP9bhvIp2XGY3Xl0ICAub) 和 [A New World 室内乐录音](https://open.spotify.com/track/161vwLUL78ouzRdfo6MR6k)。 |
+| Journey | Austin Wintory。[Journey 原声专辑](https://open.spotify.com/album/0ndOKj9ShVUgDc2UiR8b2M) |
+| Hollow Knight | Christopher Larkin。[Hollow Knight 原声专辑](https://open.spotify.com/album/2eWzQP7WEiAEhbg7HHIHR9) |
+| Celeste | Lena Raine。[Celeste 原声专辑](https://open.spotify.com/album/5OZHQ7KG8k04IOkF50fACO) |
