@@ -265,6 +265,31 @@ async function checkControls() {
     await page.evaluate(()=>history.forward());
     await page.waitForURL(new URL(article,base).href);
     assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
+    await reader.locator('.screening summary').waitFor();
+    // Reverse a history navigation before its document arrives. The URL bar,
+    // reader and existing music iframe must agree after the outstanding load.
+    const archiveUrl = new URL('gdc/',base).href;
+    let holdRequest;
+    const pendingRequest = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('history navigation never requested the archive')), 10000);
+      holdRequest = route => { clearTimeout(timer); resolve(route); };
+    });
+    await page.route(archiveUrl, route => holdRequest(route), {times:1});
+    await page.evaluate(() => {
+      const frame = document.querySelector('#reading');
+      window.rapidReaderLoads = [];
+      frame.addEventListener('load', () => window.rapidReaderLoads.push(frame.contentWindow.location.href));
+      history.back();
+    });
+    await page.waitForURL(archiveUrl);
+    const blockedArchive = await pendingRequest;
+    await page.evaluate(() => history.forward());
+    const articleUrl = new URL(article,base).href;
+    await page.waitForURL(articleUrl);
+    await blockedArchive.continue().catch(() => {}); // Expected if the browser cancelled the outdated request.
+    await page.waitForFunction(expected => window.rapidReaderLoads.includes(expected) &&
+      document.querySelector('#reading').contentWindow.location.href === expected && location.href === expected, articleUrl);
+    assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
     await reader.locator('.screening summary').click();
     await reader.locator('.screening button[data-video]').click();
     await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('pause'));
@@ -282,7 +307,7 @@ async function checkControls() {
     assert(!await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).commands.includes('play')),'late ready resumed music after lecture launch');
     assert.equal(connections,1);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    report.controls={count,search:true,seek:true,previousNext:true,hideRestore:true,samePlayerAcrossPages:true,lecturePaused:true};
+    report.controls={count,search:true,seek:true,previousNext:true,hideRestore:true,samePlayerAcrossPages:true,rapidHistory:true,lecturePaused:true};
   } finally {await page.close();}
 }
 
