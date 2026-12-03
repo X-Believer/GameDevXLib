@@ -23,6 +23,12 @@ const englishKinds = {
   '源码走读': 'SOURCE STUDY', '项目索引': 'PROJECT DIRECTORY', '学习路线': 'STUDY ROUTES',
 };
 
+// Keep Chinese headings readable in the UTF-8 catalog. Browsers encode them on
+// navigation. ASCII delimiters, including a literal percent sign, need escaping.
+function fragment(slug) {
+  return slug.replace(/[\x00-\x7F]+/g, encodeURIComponent);
+}
+
 function excerpt(text) {
   if (text.length <= 160) return text;
   const complete = text.slice(0, 160).match(/^.*[。！？](?:[”’」])?/u);
@@ -37,7 +43,7 @@ export function createRhineCatalog(notes) {
     const passages = note.studyPassages.slice(0, 4).map((p, i) => ({
       text: excerpt(p.text),
       heading: p.heading,
-      href: href + '#' + encodeURIComponent(p.id),
+      href: href + '#' + fragment(p.id),
       // Only the featured extract needs its paragraph-specific reference in the 3D catalog.
       ...(i === 0 && p.citation ? { citation: p.citation } : {}),
     }));
@@ -56,7 +62,7 @@ export function createRhineCatalog(notes) {
       sourceLabel: note.sources[0].label,
       href,
       keywords: note.keywords,
-      headings: note.headings.map(h => ({ text: h.text, href: href + '#' + encodeURIComponent(h.slug) })),
+      headings: note.headings.map(h => ({ text: h.text, href: href + '#' + fragment(h.slug) })),
       passages,
     };
   });
