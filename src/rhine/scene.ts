@@ -809,21 +809,40 @@ export class ArchiveScene {
     if (this.looping) {
       const lane = fileLocation(index).lane;
       const record = records[index];
-      c.fillStyle = "#20313b";
+      // Five different print stocks and edge patterns remain legible in grayscale.
+      const inks = ["#294642", "#55384a", "#273f57", "#584833", "#3c3952"];
+      c.fillStyle = inks[lane];
+
       c.fillRect(0, 0, 185, 440);
       c.fillStyle = "#d5c5a5";
       for (let tick = 0; tick <= lane; tick++)
         c.fillRect(25 + 26 * tick, 34, 10, 50);
       c.font = "bold 46px MiSans, sans-serif";
       c.fillText("GDX", 22, 385);
+      c.save();
+      c.strokeStyle="#d5c5a5";
+      c.lineWidth=5;
+      for(let row=0;row<3;row++){
+        const y=143+row*42;
+        c.beginPath();
+        if(lane===0){c.rect(24,y,116,20);}
+        else if(lane===1){c.moveTo(24,y);c.lineTo(50,y+15);c.lineTo(78,y-5);c.lineTo(115,y+15);}
+        else if(lane===2){c.moveTo(27,y+16);c.lineTo(49,y-6);c.lineTo(70,y+16);c.closePath();}
+        else if(lane===3){c.moveTo(24,y);c.lineTo(141,y);c.moveTo(24,y+10);c.lineTo(88,y+10);}
+        else{for(let j=0;j<4;j++)c.rect(24+j*30,y,13,13);}
+        c.stroke();
+      }
+      c.restore();
       c.fillStyle = "#1c292d";
       c.font = "bold 70px MiSans, sans-serif";
-      c.fillText(record.category, 219, 119, 760);
+      c.fillText(record.kind, 219, 119, 760);
       c.fillRect(220, 149, 745, 3);
       c.font = "36px MiSans, sans-serif";
       c.fillText(record.department, 220, 214, 725);
       c.font = "bold 109px monospace";
       c.fillText(String(index + 1).padStart(3, "0"), 214, 367);
+      c.font = "bold 25px monospace";
+      c.fillText(record.en.split(" / ")[0], 484, 367, 267);
       c.drawImage(this.labelMark, 773, 270, 191, 89);
       this.labelTexture.needsUpdate = true;
       return;

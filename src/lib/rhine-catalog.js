@@ -4,6 +4,7 @@ import { notePath } from './paths.js';
 // its other subjects remain available through the library's faceted index.
 const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', '项目与路线'];
 const lanes = new Map([
+  ['章节研读', columns[0]], ['Jam 作品分析',columns[2]], ['课程对读',columns[4]],
   ['教程导读', columns[0]], ['资料导读', columns[0]],
   ['教程精读', columns[0]], ['文章精读', columns[0]],
   ['开发者访谈', columns[0]],
@@ -12,6 +13,7 @@ const lanes = new Map([
 ]);
 
 const englishKinds = {
+  '章节研读':'BOOK STUDY', 'Jam 作品分析':'JAM DESIGN', '课程对读':'COURSE STUDY',
   '教程导读': 'TUTORIAL GUIDE', '资料导读': 'REFERENCE GUIDE',
   '教程精读': 'TUTORIAL STUDY', '文章精读': 'DEVELOPER ESSAY',
   '开发者访谈': 'DEVELOPER INTERVIEW',
@@ -41,6 +43,7 @@ export function createRhineCatalog(notes) {
       id: note.id,
       title: note.title,
       en: [englishKinds[note.kind], note.year].filter(Boolean).join(' / '),
+      kind: note.kind,
       department: note.group,
       category,
       date: note.year || '未标注年份',

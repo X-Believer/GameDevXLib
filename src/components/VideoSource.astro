@@ -14,7 +14,22 @@ for(const box of document.querySelectorAll<HTMLDetailsElement>('.screening')){
   const button=box.querySelector('button')!, screen=box.querySelector('.screen')!;
   button.addEventListener('click',()=>{
     const frame=document.createElement('iframe');
-    frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video;
+    const origin='https://www.youtube-nocookie.com';
+    frame.src=origin+'/embed/'+button.dataset.video+'?enablejsapi=1&origin='+encodeURIComponent(location.origin);
+    // Release the audio focus on the launch gesture, including when the provider blocks its API.
+    const pauseReading=()=>parent.postMessage({type:'gdx:video-playing'},location.origin);
+    pauseReading();
+    const subscribe=()=>{
+      if(frame.isConnected && window.YT?.Player)
+        new window.YT.Player(frame,{events:{onStateChange:(event:{data:number})=>{if(event.data===1)pauseReading();}}});
+    };
+    frame.addEventListener('load',()=>{
+      if(window.YT?.Player){subscribe();return;}
+      window.onYouTubeIframeAPIReady=subscribe;
+      if(!document.querySelector('[data-youtube-api]')){
+        const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.dataset.youtubeApi='';document.head.append(api);
+      }
+    },{once:true});
     frame.title=box.querySelector('p')!.textContent!;
     frame.allow='encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
