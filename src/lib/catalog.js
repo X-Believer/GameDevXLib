@@ -46,6 +46,7 @@ const requiredText = z.string().trim().min(1);
 const schema = z.object({
   title: requiredText,
   subtitle: requiredText,
+  interviewScenario: requiredText.optional(),
   kind: requiredText,
   group: requiredText,
   categories: z.array(z.enum(categories.map((c) => c.id))).nonempty(),

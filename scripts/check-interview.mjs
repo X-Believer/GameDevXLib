@@ -20,8 +20,44 @@ try {
   await hub.goto(home);
   const question = await hub.locator('[data-question] a').first().getAttribute('href');
   const count = await hub.locator('[data-question]').count();
-  assert.ok(count >= 10);
-  assert.deepEqual(await hub.locator('.practice-group h2').allTextContents(), ['基础概念','场景题','项目追问']);
+  assert.ok(count >= 112);
+  const groups = ['基础概念', '场景题', '项目追问', '能力与效果情景', '战斗与伤害情景', '联机与角色情景', '界面与移动情景'];
+  assert.deepEqual(await hub.locator('.practice-group h2').allTextContents(), groups);
+  assert.deepEqual(await hub.locator('.practice-sections a').allTextContents(), groups);
+  const scenarios = await hub.locator('[data-question^="gas-scenario-"]').evaluateAll(rows => rows.map(row => row.dataset.question));
+  assert.deepEqual(scenarios.slice(0, 100), Array.from({ length: 100 }, (_, i) => 'gas-scenario-' + String(i + 1).padStart(3, '0')));
+  await hub.getByRole('link', { name: '能力与效果情景', exact: true }).click();
+  await hub.waitForURL(url => url.hash === '#practice-group-4');
+  const scenario = await ctx.newPage();
+  await scenario.goto(new URL('../notes/gas-scenario-001/', home).href);
+  assert.ok(await scenario.getByRole('heading', { name: '面试情景' }).isVisible());
+  assert.equal(await scenario.locator('.answer').getAttribute('open'), null);
+  await scenario.getByText('展开参考解析', { exact: true }).press('Enter');
+  assert.ok(await scenario.getByRole('heading', { name: '知识点' }).isVisible());
+  assert.ok(await scenario.getByRole('heading', { name: '追问' }).isVisible());
+  assert.match(await scenario.locator('.answer code').first().textContent(), /InitAbilityActorInfo/);
+  await scenario.waitForFunction(() => document.querySelector('.answer img')?.naturalWidth > 0);
+  assert.ok(await scenario.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await scenario.locator('details.sources summary').click();
+  const source = await scenario.locator('details.sources a').first().getAttribute('href');
+  assert.match(source, /GASDocumentation\/blob\/8f76c5780bdea69e0ea2cc161ab2f435f04182eb\/.*#L\d+$/);
+  const english = await ctx.newPage();
+  await english.goto(new URL('../en/interview/', home).href);
+  assert.equal(await english.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await english.locator('[data-question]').count(), count);
+  await english.getByRole('link', { name: 'UI & movement', exact: true }).waitFor();
+  await english.locator('[data-question="gas-scenario-001"] a').click();
+  assert.ok(await english.getByRole('heading', { name: 'Scenario' }).isVisible());
+  await english.getByText('Reveal the explanation', { exact: true }).press('Enter');
+  assert.ok(await english.getByRole('heading', { name: 'Suggested answer' }).isVisible());
+  assert.equal(await english.locator('details.answer img').getAttribute('src'), '/GameDevXLib/labs/gas-scenarios/actor-info.svg');
+  for (const [language, page] of [['', scenario], ['en/', english]]) {
+    const library = new URL('../' + language + 'library/?q=InitGlobalData&category=gas', home);
+    await page.goto(library.href);
+    await page.locator('#result-gas-scenario-025').waitFor();
+  }
+  await english.close();
+  await scenario.close();
   const review = hub.getByRole('button', { name: '只看待复习' });
   await review.click();
   await hub.getByText('还没有标为「待复习」的题目。').waitFor();
@@ -83,7 +119,7 @@ try {
   assert.notEqual(await page.locator('.answer').getAttribute('open'),null);
   await page.getByRole('link',{name:/下一题/}).click();
   assert.ok(page.url().includes('/notes/gas-2/'));
-  // Follow source credits through both pages of the original twelve-question set.
+  // Source credits link to the full searchable question bank.
   await reader.goto(new URL('../notes/gas-2/', home).href);
   for (const author of ['Dan Kestranek', 'Epic Games']) {
     await reader.locator('.credits').getByRole('link', { name: author }).click();
@@ -101,6 +137,7 @@ try {
     }
     for (let i = 1; i <= 12; i++)
       assert.equal(ids.includes('result-gas-' + i), author === 'Dan Kestranek' || i !== 10, author + ' / gas-' + i);
+    for (const id of scenarios) assert.ok(ids.includes('result-' + id), author + ' / ' + id);
     await reader.goto(new URL('../notes/gas-2/', home).href);
   }
   const blocked=await browser.newContext();

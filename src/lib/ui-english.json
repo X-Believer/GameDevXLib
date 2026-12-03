@@ -1,4 +1,9 @@
 {
+  "能力与效果情景": "Abilities & effects",
+  "战斗与伤害情景": "Combat & damage",
+  "联机与角色情景": "Networking & characters",
+  "界面与移动情景": "UI & movement",
+  "项目源码推演": "Project source walkthrough",
   "0% 关闭；100% 保留原始镜头虚化": "0% disables blur; 100% preserves the original lens blur.",
   "10 ms / 步": "10 ms per step",
   "120 ms 延迟下的开火手感": "How firing feels with 120 ms of latency",

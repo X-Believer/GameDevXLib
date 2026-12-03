@@ -180,3 +180,8 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.3.4](https://github.com/X-Believer/GameDevXLib/tree/v5.3.4)**　宽屏三维档案架的标志移到「研读路线」和档案编号之间。纵向手机布局保留标题下方的可重播标志。
 
 **[v5.4.0](https://github.com/X-Believer/GameDevXLib/tree/v5.4.0)**　新增 17 首 Spotify 原声，支持全库搜索入口及分享链接播放。歌曲与播放列表使用同一个官方嵌入控制器跨页续播。嵌入框按平台的 12 像素圆角裁切。
+
+
+**[v5.4.1](https://github.com/X-Believer/GameDevXLib/tree/v5.4.1)**　Spotify 曲库和个人分享链接播放时，预设音乐的音量与循环控件继续显示。移动端保留同一行的紧凑布局。
+
+**[v5.5.0](https://github.com/X-Believer/GameDevXLib/tree/v5.5.0)**　以 UE 5.3 的 GASDocumentation 项目固定提交补充 100 道双语情景题。四组题共 245 处源码定位、17 段带注释的 C++ 和 5 张流程图。题目中的扩展实现和排查路径按源码推演撰写。原 12 道题继续留在题库。

@@ -22,6 +22,8 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 启动扫描后直接进入档案架。入口和目录中的 GDX 标志可点击重播。打开磁带可查看按档案类型区分的卷轴造型。[轻量资料目录](https://x-believer.github.io/GameDevXLib/browse/)
 
+GAS 面试自测共 112 题。新增的 100 道情景题覆盖能力与效果、战斗与伤害、联机与角色、界面与移动。每题有知识点、参考回答、追问与源码行链接，可先看情景口述，再展开解析。[中文题库](https://x-believer.github.io/GameDevXLib/interview/) · [English question bank](https://x-believer.github.io/GameDevXLib/en/interview/)
+
 ## 从一个开发问题开始
 
 | 你在研究什么 | 可以先打开 |

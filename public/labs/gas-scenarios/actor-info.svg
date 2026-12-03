@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 437" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif">
+<title id="title">Ability owner and avatar</title>
+<desc id="desc">PlayerState. OwnerActor owns the persistent ASC. PossessedBy / OnRep_PlayerState. Server and client bind their current hero. InitAbilityActorInfo. Connect the owner and the current avatar. Hero Pawn. AvatarActor is the body in the world.</desc>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2a3d47" stroke-opacity=".6"/></pattern></defs>
+<rect width="600" height="437" fill="#15212a"/>
+<rect width="600" height="437" fill="url(#grid)"/>
+<path d="M44 62V374" stroke="#bdab86" stroke-width="2"/>
+<rect x="76" y="28" width="500" height="68" rx="3" fill="#1a2a33" stroke="#516674"/>
+<circle cx="44" cy="62" r="11" fill="#15212a" stroke="#ddc69c" stroke-width="2"/>
+<text x="99" y="55" fill="#eef0e9" font-size="23" font-weight="650">PlayerState</text>
+<text x="99" y="80" fill="#b8c8d0" font-size="17">OwnerActor owns the persistent ASC</text>
+<path d="M 43 112 l 5 6 -5 6 -5 -6 Z" fill="#ddc69c"/>
+<rect x="76" y="132" width="500" height="68" rx="3" fill="#1a2a33" stroke="#516674"/>
+<circle cx="44" cy="166" r="11" fill="#15212a" stroke="#ddc69c" stroke-width="2"/>
+<text x="99" y="159" fill="#eef0e9" font-size="23" font-weight="650">PossessedBy / OnRep_PlayerState</text>
+<text x="99" y="184" fill="#b8c8d0" font-size="17">Server and client bind their current hero</text>
+<path d="M 43 216 l 5 6 -5 6 -5 -6 Z" fill="#ddc69c"/>
+<rect x="76" y="236" width="500" height="68" rx="3" fill="#1a2a33" stroke="#516674"/>
+<circle cx="44" cy="270" r="11" fill="#15212a" stroke="#ddc69c" stroke-width="2"/>
+<text x="99" y="263" fill="#eef0e9" font-size="23" font-weight="650">InitAbilityActorInfo</text>
+<text x="99" y="288" fill="#b8c8d0" font-size="17">Connect the owner and the current avatar</text>
+<path d="M 43 320 l 5 6 -5 6 -5 -6 Z" fill="#ddc69c"/>
+<rect x="76" y="340" width="500" height="68" rx="3" fill="#1a2a33" stroke="#516674"/>
+<circle cx="44" cy="374" r="11" fill="#15212a" stroke="#ddc69c" stroke-width="2"/>
+<text x="99" y="367" fill="#eef0e9" font-size="23" font-weight="650">Hero Pawn</text>
+<text x="99" y="392" fill="#b8c8d0" font-size="17">AvatarActor is the body in the world</text>
+</svg>

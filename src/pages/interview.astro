@@ -1,14 +1,17 @@
 ---
 import Layout from '../components/Layout.astro';
 import { questions, questionGroups } from '../lib/interview.js';
-import { notePath, sitePath } from '../lib/paths.js';
+import { isEnglish, notePath, sitePath } from '../lib/paths.js';
+const scenarioCount = questions.filter(question => question.interviewScenario).length;
 ---
 <Layout title="GAS 面试自测" active="面试题">
   <article class="practice-index">
     <header class="practice-cover">
       <div class="practice-intro">
       <h1>GAS 面试自测</h1>
-      <p>先口述答案，再展开项目代码核对。{questions.length} 道题取自 UE 5.3 的 GASDocumentation 多人样例。</p>
+      <p>{isEnglish
+        ? `${questions.length} questions, including ${scenarioCount} scenarios based on the UE 5.3 GASDocumentation sample. Try answering before revealing the explanation.`
+        : `共 ${questions.length} 道题，其中 ${scenarioCount} 道基于 UE 5.3 的 GASDocumentation 多人样例设计。先口述答案，再展开解析核对。`}</p>
       <a href={sitePath('library/?category=gas')}>按关键词检索题库</a>
       </div>
       <nav class="practice-chain" aria-labelledby="chain-title">
@@ -26,7 +29,10 @@ import { notePath, sitePath } from '../lib/paths.js';
       <button type="button" aria-pressed="false" id="review-filter">只看待复习</button>
     </section>
     <p id="review-empty" role="status" hidden>还没有标为「待复习」的题目。</p>
-    {questionGroups.map(group => <section class="practice-group">
+    <nav class="practice-sections" aria-label={isEnglish ? 'Question groups' : '按题组跳转'}>
+      {questionGroups.map((group, index) => <a href={'#practice-group-' + (index + 1)}>{group}</a>)}
+    </nav>
+    {questionGroups.map((group, index) => <section class="practice-group" id={'practice-group-' + (index + 1)}>
       <h2>{group}</h2>
       <ol>{questions.filter(q => q.group === group).map(q =>
         <li id={'question-' + q.id} data-question={q.id}><a href={notePath(q.id)}>
@@ -70,7 +76,9 @@ import { notePath, sitePath } from '../lib/paths.js';
   .practice-progress button { min-height: 44px; background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 0 .7rem; }
   .practice-progress button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   #review-empty { padding-block: 1rem; }
-  .practice-group { display: grid; grid-template-columns: minmax(6.5rem,22%) 1fr; border-top: 1px solid var(--line); margin-top: 1.9rem; padding-top: .5rem; }
+  .practice-sections { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; margin-block: 1.15rem; }
+  .practice-sections a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+  .practice-group { scroll-margin-top: 5rem; display: grid; grid-template-columns: minmax(6.5rem,22%) 1fr; border-top: 1px solid var(--line); margin-top: 1.9rem; padding-top: .5rem; }
   .practice-group h2 { font-size: 1.25rem; margin: .65rem 0; }
   ol { padding: 0; list-style: none; margin: 0; }
   li a { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; padding-block: .45rem; border-bottom: 1px solid #35464e; }
@@ -88,6 +96,7 @@ import { notePath, sitePath } from '../lib/paths.js';
   const groups = [...document.querySelectorAll<HTMLElement>('.practice-group')];
   const filter = document.querySelector<HTMLButtonElement>('#review-filter')!;
   const next = document.querySelector<HTMLAnchorElement>('#practice-next')!;
+  const groupShortcuts = [...document.querySelectorAll<HTMLAnchorElement>('.practice-sections a')];
   let reviewOnly = false;
 
   function render() {
@@ -100,7 +109,10 @@ import { notePath, sitePath } from '../lib/paths.js';
       row.querySelector('.mark')!.textContent = practiceLabels[states[index]] || '';
       row.hidden = reviewOnly && states[index] !== 'review';
     });
-    groups.forEach(group => { group.hidden = !group.querySelector('li:not([hidden])'); });
+    groups.forEach((group, index) => {
+      group.hidden = !group.querySelector('li:not([hidden])');
+      groupShortcuts[index].hidden = group.hidden;
+    });
     document.querySelector<HTMLElement>('#review-empty')!.hidden = !reviewOnly || reviewCount > 0;
     filter.setAttribute('aria-pressed', String(reviewOnly));
     const firstNew = states.indexOf('');

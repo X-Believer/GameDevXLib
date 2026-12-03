@@ -5,7 +5,7 @@ import screenings from '../../lib/screenings.json';
 import SaveNote from '../../components/SaveNote.astro';
 import PracticeQuestion from '../../components/PracticeQuestion.astro';
 import { notes, byId, categories } from '../../lib/catalog.js';
-import { sitePath, notePath } from '../../lib/paths.js';
+import { isEnglish, sitePath, notePath } from '../../lib/paths.js';
 import { lessonsForNote } from '../../lib/trails.js';
 export function getStaticPaths() {
   return notes.map(n => ({ params: { id: n.id }, props: { n } }));
@@ -45,7 +45,12 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       )}
       {n.editor && <p>本站整理　{n.editor}</p>}
     </div>
-    <p class="subtitle" data-pagefind-weight="3">{n.subtitle}</p>
+    {n.interviewScenario ?
+      <section class="interview-scenario" aria-labelledby="interview-scenario-title">
+        <h2 id="interview-scenario-title">{isEnglish ? 'Scenario' : '面试情景'}</h2>
+        <p data-pagefind-weight="3">{n.interviewScenario}</p>
+      </section> :
+      <p class="subtitle" data-pagefind-weight="3">{n.subtitle}</p>}
     {import.meta.env.BASE_URL.replace(/\/$/,'').endsWith('/en') && <p data-pagefind-ignore class="translation-credit">Translated from the Chinese edition with machine assistance.</p>}
     {video && <VideoSource video={{id:videoId,...video}} />}
     <SaveNote id={n.id} />
@@ -54,7 +59,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       <summary>文章目录</summary>
       <ul>{n.headings.map(h => <li class={h.depth === 3 ? 'subheading' : undefined}><a href={'#'+h.slug}>{h.text}</a></li>)}</ul>
     </details>}
-    {gas ? <details class="answer"><summary>参考答案与带注释的项目代码</summary><div class="prose"><Content /></div></details> :
+    {gas ? <details class="answer"><summary>{n.interviewScenario ? (isEnglish ? "Reveal the explanation" : "展开参考解析") : "参考答案与带注释的项目代码"}</summary><div class="prose"><Content /></div></details> :
       <div class="prose"><Content /></div>}
     {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
@@ -157,6 +162,9 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   });
 </script>
 <style>
+  .interview-scenario { margin-block: 1.35rem 1rem; padding: .8rem 1rem; border-inline-start: 2px solid var(--accent); background: #18252d; }
+  .interview-scenario h2 { margin: 0 0 .35rem; font-size: .92rem; color: var(--accent); }
+  .interview-scenario p { margin: 0; line-height: 1.65; }
   .translation-credit { color:var(--muted);font-size:.85rem; }
   .lesson-nav { margin-block: 1.75rem; padding-block: 1rem; border-block: 1px solid var(--line); }
   .lesson-progress, .lesson-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
