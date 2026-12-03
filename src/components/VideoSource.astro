@@ -1,0 +1,31 @@
+---
+const {video}=Astro.props;
+---
+<details class="screening" data-pagefind-ignore>
+  <summary><span aria-hidden="true">▷</span> 观看讲演录像 <small>{video.channel} · YouTube</small></summary>
+  <p lang="en">{video.title}</p>
+  <button type="button" data-video={video.id}>加载 YouTube 播放器</button>
+  <a href={'https://www.youtube.com/watch?v='+video.id}>在 YouTube 观看 ↗</a>
+  <small class="privacy">加载后将连接 YouTube。<a href="https://policies.google.com/privacy">隐私说明</a></small>
+  <div class="screen"></div>
+</details>
+<script>
+for(const box of document.querySelectorAll<HTMLDetailsElement>('.screening')){
+  const button=box.querySelector('button')!, screen=box.querySelector('.screen')!;
+  button.addEventListener('click',()=>{
+    const frame=document.createElement('iframe');
+    frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video;
+    frame.title=box.querySelector('p')!.textContent!;
+    frame.allow='encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+    screen.replaceChildren(frame);button.hidden=true;frame.focus();
+  });
+  box.addEventListener('toggle',()=>{if(!box.open){screen.replaceChildren();button.hidden=false;}});
+}
+</script>
+<style>
+.screening{margin:1rem 0;border:1px solid var(--line);border-left:3px solid var(--accent);padding:.2rem 1rem;background:var(--panel)}
+summary{cursor:pointer;padding:.55rem 0;font-weight:650}small{display:inline-block;margin-inline-start:1rem;color:var(--muted);font-weight:400}
+button,a{display:inline-flex;align-items:center;min-height:44px;margin:0 .8rem .6rem 0;color:var(--accent)}button{background:var(--bg);border:1px solid var(--line);padding:.4rem .8rem}button[hidden]{display:none}
+.privacy{display:block;margin:0;color:var(--muted)}.privacy a{margin:0}.screen :global(iframe){display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-bottom:1rem}
+</style>

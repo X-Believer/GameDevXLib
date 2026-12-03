@@ -7,3 +7,9 @@
 面试题中的 GASDocumentation 示例源码节选来自 Dan Kestranek 的 UE 5.3 项目。各题链接到具体源码和 Epic 文档。[源码版本](https://github.com/tranek/GASDocumentation/tree/8f76c5780bdea69e0ea2cc161ab2f435f04182eb) · [MIT 许可副本](licenses/GASDocumentation.txt)
 
 演讲、教程和访谈归各自作者及发布方，文章的 sources 字段和文内链接说明来源。GDC Vault、Tom Looman、Unreal Directive、Epic 和游戏开发团队与本项目之间均无官方隶属或背书关系。
+
+## 第三方播放器
+
+选曲链接指向作曲者在 Spotify 上发行的曲目。曲名、游戏名和作曲者用于识别录音。Spotify 提供播放器、封面和播放许可；曲库、账号与地区会影响实际可听范围。展开面板、选择曲目后，点击加载才会向 Spotify 发出请求。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy)[Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
+
+档案中的录像来自 GDC 和 Unreal Engine 官方频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人；页面仅提供官方嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)

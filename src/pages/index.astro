@@ -1,4 +1,5 @@
 ---
+import MusicPanel from '../components/MusicPanel.astro';
 import EntrySweep from '../components/EntrySweep.astro';
 import ShareMeta from '../components/ShareMeta.astro';
 import { catalogPath } from '../lib/terminal-catalog-build.js';
@@ -44,9 +45,11 @@ import '../home-identity.css';
       #gdx-connect hr { border: 0; height: 1px; width: 180px; background: #aaa497; }
       #gdx-connect a { color: inherit; text-underline-offset: .25em; }
     </style>
+    <style>.home-listening{position:fixed;z-index:95;top:max(6px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));background:#132027ed;border-bottom:1px solid #71614c;padding:0 .7rem}</style>
   </head>
   <body>
     <a class="gdx-access" href={sitePath('browse/')}>跳至轻量资料目录</a>
+    <div class="home-listening"><MusicPanel /></div>
     <main id="viewport" data-catalog-url={sitePath(catalogPath)} aria-label="GameDevXLib 档案终端"><div id="stage"></div></main>
     <a class="gdx-trail" href={sitePath('trails/')}>
       <span class="gdx-trail-tag">FIELD NOTES</span>

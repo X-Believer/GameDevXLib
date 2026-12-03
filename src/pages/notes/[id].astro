@@ -1,5 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
+import VideoSource from '../../components/VideoSource.astro';
+import screenings from '../../lib/screenings.json';
 import SaveNote from '../../components/SaveNote.astro';
 import PracticeQuestion from '../../components/PracticeQuestion.astro';
 import { notes, byId, categories } from '../../lib/catalog.js';
@@ -10,6 +12,8 @@ export function getStaticPaths() {
 }
 const { n } = Astro.props;
 const { Content } = n;
+const videoId = screenings.pages[n.id as keyof typeof screenings.pages] as keyof typeof screenings.videos;
+const video = screenings.videos[videoId];
 const lessons = lessonsForNote(n.id);
 const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
@@ -42,6 +46,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       {n.editor && <p>本站整理　{n.editor}</p>}
     </div>
     <p class="subtitle" data-pagefind-weight="3">{n.subtitle}</p>
+    {video && <VideoSource video={{id:videoId,...video}} />}
     <SaveNote id={n.id} />
     {n.keywords && <p class="keywords" data-pagefind-weight="8">{n.keywords}</p>}
     {n.headings.length >= 2 && <details class="toc" open>

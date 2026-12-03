@@ -442,3 +442,18 @@ footer.shell {
 }
 
 .prose img { display: block; max-inline-size: 100%; block-size: auto; }
+
+/* Keep the two plates within the real margins of each page. */
+@media (min-width: 1280px) {
+  .archive-folio::before,.archive-folio::after {
+    content:"";position:fixed;pointer-events:none;inset-block:12vh 4vh;
+    width:clamp(0px,calc((100vw - 1400px) / 2),380px);
+    background:url('/GameDevXLib/folio.svg') center / contain no-repeat;
+    opacity:.34;
+  }
+  .article-folio::before,.article-folio::after {width:clamp(0px,calc((100vw - 1060px) / 2),420px)}
+  .archive-folio::before{left:0}
+  .archive-folio::after{right:0;transform:scaleX(-1);background-position:center 74%;opacity:.23}
+}
+@media (max-width:800px){.global-header .bar{flex-wrap:wrap;column-gap:12px;row-gap:0}.global-header .bar nav{max-width:100%;flex-wrap:wrap}}
+@media (forced-colors:active),print{.archive-folio::before,.archive-folio::after{display:none}}

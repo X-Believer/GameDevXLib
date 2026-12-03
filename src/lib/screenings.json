@@ -1,0 +1,87 @@
+{
+  "pages": {
+    "gdc-2005-iwata-heart": "RMrj8gdUfCU",
+    "gdc-2006-wright-spore": "R_1js02CGLg",
+    "gdc-2008-portal": "c2YRVWZupwo",
+    "gdc-2008": "c2YRVWZupwo",
+    "gdc-2011-doom": "NnkCujnYNSo",
+    "gdc-2011": "NnkCujnYNSo",
+    "gdc-2012-decisions": "WggIdtrqgKg",
+    "gdc-2012": "WggIdtrqgKg",
+    "gdc-2014-camera-mistakes": "C7307qRmlMI",
+    "gdc-2014": "C7307qRmlMI",
+    "gdc-2015-foddy-physics": "NwPIoVW65pE",
+    "gdc-2017-overwatch": "W3aieHjyNvw",
+    "gdc-2018-rollback": "7jb0FOcImdg",
+    "gdc-2018": "7jb0FOcImdg",
+    "gdc-2019-spire": "7rqfbvnO_H0",
+    "gdc-2019": "LxWq65CZBU8",
+    "gdc-2020-baba-rules": "Jf5O8S5GiOo",
+    "gdc-2021-alpha-point": "X2FBFFBDJf0",
+    "gdc-2023": "05FCjQR--Sc",
+    "gdc-2024-larian-cinematics": "MdmY9Mt-vz8",
+    "gdc-2024": "MdmY9Mt-vz8"
+  },
+  "videos": {
+    "05FCjQR--Sc": {
+      "title": "Battle-Testing UE5 Next-Gen Systems with Fortnite | GDC 2023",
+      "channel": "Unreal Engine"
+    },
+    "7jb0FOcImdg": {
+      "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+      "channel": "GDC Festival of Gaming"
+    },
+    "7rqfbvnO_H0": {
+      "title": "Slay the Spire: Metrics Driven Design and Balance",
+      "channel": "GDC Festival of Gaming"
+    },
+    "C7307qRmlMI": {
+      "title": "50 Game Camera Mistakes",
+      "channel": "GDC Festival of Gaming"
+    },
+    "Jf5O8S5GiOo": {
+      "title": "Reading the Rules of Baba Is You",
+      "channel": "GDC Festival of Gaming"
+    },
+    "LxWq65CZBU8": {
+      "title": "Marvel's Spider-Man AI Postmortem",
+      "channel": "GDC Festival of Gaming"
+    },
+    "MdmY9Mt-vz8": {
+      "title": "Larian Cinematics: A Top-Down Look at Our Bottom-Up Approach in 'Baldur's Gate 3'",
+      "channel": "GDC Festival of Gaming"
+    },
+    "NnkCujnYNSo": {
+      "title": "'Doom:' A Classic Game Postmortem",
+      "channel": "GDC Festival of Gaming"
+    },
+    "NwPIoVW65pE": {
+      "title": "Designing with Physics: Bend the Physics Engine to Your Will",
+      "channel": "GDC Festival of Gaming"
+    },
+    "RMrj8gdUfCU": {
+      "title": "Satoru Iwata - Heart of a Gamer",
+      "channel": "GDC Festival of Gaming"
+    },
+    "R_1js02CGLg": {
+      "title": "Will Wright's 2006 Keynote: What's Next in Game Design?",
+      "channel": "GDC Festival of Gaming"
+    },
+    "W3aieHjyNvw": {
+      "title": "Overwatch Gameplay Architecture and Netcode",
+      "channel": "GDC Festival of Gaming"
+    },
+    "WggIdtrqgKg": {
+      "title": "Sid Meier's Interesting Decisions",
+      "channel": "GDC Festival of Gaming"
+    },
+    "X2FBFFBDJf0": {
+      "title": "The Making of “Alpha Point”—UE5 Technical Demo | GDC 2021",
+      "channel": "Unreal Engine"
+    },
+    "c2YRVWZupwo": {
+      "title": "Integrating Narrative into Game Design: A Portal Post-Mortem",
+      "channel": "GDC Festival of Gaming"
+    }
+  }
+}
