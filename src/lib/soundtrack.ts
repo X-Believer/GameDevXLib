@@ -3,6 +3,9 @@ const wildfireAudio = `https://raw.githubusercontent.com/0ad/0ad/${wildfireCommi
 const wesnothCommit = '0e51d3a4435901aa904ab6811ff7c35108f63e0f';
 const wesnothAudio = `https://raw.githubusercontent.com/wesnoth/wesnoth/${wesnothCommit}/data/core/music/`;
 
+const manaMusicCommit = '444e7b1d7775e69d539356520ca0cecd2c1b1e4a';
+const manaMusicRepository = 'themanaworld/tmw-music';
+
 interface Track {
   id: string;
   game: string;
@@ -33,6 +36,13 @@ const wesnothTracks: [string, string, string, string][] = [
   ['knolls', 'The Knolls of Doldesh', 'Timothy Pinkham', 'GPL-2.0-or-later'],
 ];
 
+const manaTracks = [
+  { file: 'birdsong', title: 'Birdsong', artist: 'Ledmitz', licenseLine: 20 },
+  { file: 'clouds_calling', title: 'Clouds Calling', artist: 'Dariunas · 循环编辑 Ledmitz', licenseLine: 24 },
+  { file: 'dreary_day', title: 'DrearyDay', artist: 'Ledmitz', licenseLine: 26 },
+  { file: 'sail_away', title: 'Sail Away', artist: 'Jose. S & Dakota. D (Chicka-Maria)', licenseLine: 41 },
+];
+
 const audioTracks: Track[] = [
   ...wildfireTracks.map(([id, title]) => ({
     id, title, game: '0 A.D.', credit: 'Wildfire Games 原声团队 · CC BY-SA 3.0',
@@ -42,6 +52,11 @@ const audioTracks: Track[] = [
     id, title, game: '韦诺之战', credit: artist + ' · ' + license,
     source: `https://github.com/wesnoth/wesnoth/blob/${wesnothCommit}/data/core/music/${id}.ogg`,
     audio: wesnothAudio + id + '.ogg',
+  })),
+  ...manaTracks.map(({ file, title, artist, licenseLine }) => ({
+    id: 'tmw_' + file, title, game: 'The Mana World', credit: artist + ' · CC BY-SA 3.0',
+    source: `https://github.com/${manaMusicRepository}/blob/${manaMusicCommit}/music-license.md#L${licenseLine}`,
+    audio: `https://raw.githubusercontent.com/${manaMusicRepository}/${manaMusicCommit}/${file}.ogg`,
   })),
 ];
 

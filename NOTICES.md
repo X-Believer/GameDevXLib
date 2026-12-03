@@ -24,6 +24,11 @@ Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名
 | **韦诺之战** · Journey’s End、Silvan Sanctuary、Traveling Minstrels | Mattias Westlund | [GNU GPL v2 或更高版本](https://github.com/wesnoth/wesnoth/blob/0e51d3a4435901aa904ab6811ff7c35108f63e0f/data/COPYING.txt) |
 | **韦诺之战** · Return to Wesnoth | Mattias Westlund | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | **韦诺之战** · Still Another Wanderer、The Knolls of Doldesh | Timothy Pinkham | [GNU GPL v2 或更高版本](https://github.com/wesnoth/wesnoth/blob/0e51d3a4435901aa904ab6811ff7c35108f63e0f/data/COPYING.txt) |
+| **The Mana World** · Birdsong、DrearyDay | Ledmitz | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [两曲的逐文件记录](https://github.com/themanaworld/tmw-music/blob/444e7b1d7775e69d539356520ca0cecd2c1b1e4a/music-license.md#L20-L26) |
+| **The Mana World** · Clouds Calling | Dariunas；Ledmitz 于 2024 年编辑循环段（录音标签） | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [署名与许可](https://github.com/themanaworld/tmw-music/blob/444e7b1d7775e69d539356520ca0cecd2c1b1e4a/music-license.md#L24) |
+| **The Mana World** · Sail Away | Jose. S & Dakota. D (Chicka-Maria) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [署名与许可](https://github.com/themanaworld/tmw-music/blob/444e7b1d7775e69d539356520ca0cecd2c1b1e4a/music-license.md#L41) |
+
+《The Mana World》四首曲目直接播放项目音乐仓库保存的原始录音。站内使用逐曲清单提供的 CC BY-SA 3.0 许可，音频沿用上游版本，作者署名与录音标签予以保留。[项目音乐仓库与权利声明](https://github.com/themanaworld/tmw-music/tree/444e7b1d7775e69d539356520ca0cecd2c1b1e4a)
 
 《韦诺之战》的标题取自录音标签，署名与许可依照项目的逐文件清单。[原始音频](https://github.com/wesnoth/wesnoth/tree/0e51d3a4435901aa904ab6811ff7c35108f63e0f/data/core/music) · [逐曲版权清单](https://github.com/wesnoth/wesnoth/blob/0e51d3a4435901aa904ab6811ff7c35108f63e0f/copyrights.csv)
 

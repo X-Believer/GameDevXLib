@@ -31,7 +31,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 | 游戏设计和制作 | [《绝区零》的六分街](https://x-believer.github.io/GameDevXLib/notes/postmortem-zenless-sixth-street/) · [GMTK 作品 Caw Across Time](https://x-believer.github.io/GameDevXLib/notes/jam-caw-across-time/) |
 | 引擎架构与书籍 | [手机 QQ 怎样在聊天和 UE 间切换？](https://x-believer.github.io/GameDevXLib/notes/book-tencent-iii-ue-mobile-host/) · [从邻居查询理解空间分区](https://x-believer.github.io/GameDevXLib/notes/pattern-spatial-partition/) |
 
-在任一文章打开「阅读配乐」，选曲后即可边听边读。15 首开放许可原声支持免账号连续播放；另有 10 个米哈游游戏官方视频节目与 6 个 Spotify 曲目入口。GDC 档案加载影片时会暂停音乐。视频节目需要保持播放器可见，外部服务的播放范围取决于地区和账号。[曲目来源与署名](NOTICES.md#阅读配乐)
+在任一文章打开「阅读配乐」，选曲后即可边听边读。19 首开放许可原声支持免账号连续播放，包括开源 MMORPG《The Mana World》的四首配乐。曲库还收录了 10 个米哈游游戏官方视频节目和 6 个 Spotify 曲目入口。GDC 档案加载影片时会暂停音乐。视频节目需要保持播放器可见，外部服务的播放范围取决于地区和账号。[曲目来源与署名](NOTICES.md#阅读配乐)
 
 ## 本地开发
 

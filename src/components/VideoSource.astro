@@ -4,7 +4,7 @@ const {video}=Astro.props;
 <details class="screening" data-pagefind-ignore>
   <summary><span aria-hidden="true">▷</span> 观看讲演录像 <small>{video.channel} · YouTube</small></summary>
   <p lang="en">{video.title}</p>
-  <button type="button" data-video={video.id}>加载 YouTube 播放器</button>
+  <button type="button" disabled data-video={video.id}>加载 YouTube 播放器</button>
   <a href={'https://www.youtube.com/watch?v='+video.id}>在 YouTube 观看 ↗</a>
   <small class="privacy">加载后将连接 YouTube。<a href="https://policies.google.com/privacy">隐私说明</a></small>
   <div class="screen"></div>
@@ -35,6 +35,7 @@ for(const box of document.querySelectorAll<HTMLDetailsElement>('.screening')){
     frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
     screen.replaceChildren(frame);button.hidden=true;frame.focus();
   });
+  button.disabled=false;
   box.addEventListener('toggle',()=>{if(!box.open){screen.replaceChildren();button.hidden=false;}});
 }
 </script>
