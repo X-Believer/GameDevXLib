@@ -1,5 +1,6 @@
 import { musicAlbum, musicGame } from './music-labels.js';
 import { createPresetVolume } from './music-volume.js';
+import { bindMusicPreferences } from './music-preferences.js';
 
 const base = document.body.dataset.base;
 const rootBase = base.replace(/en\/$/,'');
@@ -34,8 +35,8 @@ function applyLocale(value) {
   shuffle.title=shuffle.textContent=lang('随机选曲','Shuffle pick');
   filter.placeholder=lang('查找曲目、游戏或音乐人','Find a track, game or artist');filter.setAttribute('aria-label',filter.placeholder);
   document.querySelector('#spotify-availability').textContent = lang(
-    '如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。',
-    'If the embed offers a preview, open the track on Spotify. Full playback depends on track availability, region and account.'
+    '如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。Spotify 的音量与循环由平台决定。',
+    'If the embed offers a preview, open the track on Spotify. Full playback depends on track availability, region and account. Spotify manages its volume and repeat options.'
   );
   const collections=dock.querySelector('.collections');
   collections.setAttribute('aria-label',lang('配乐来源','Music sources'));
@@ -44,16 +45,7 @@ function applyLocale(value) {
   spotifySignIn.title=lang('在新标签页打开 Spotify 登录','Open Spotify login in a new tab');
   spotifySignInHelp.textContent=lang('登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。',
     'After signing in, return here and select a track again. Spotify determines how much plays in the embed.');
-  const optionsLabel=lang('播放设置','Playback settings');
-  label(optionsButton,optionsLabel);
-  optionsPanel.setAttribute('aria-label',optionsLabel);
-  document.querySelector('#repeat-label').textContent=lang('循环模式','Repeat mode');
-  document.querySelector('#volume-label').textContent=lang('音量','Volume');
-  for (const [value,zh,en] of [['sequence','顺序播放','Play in order'],['all','列表循环','Repeat list'],['one','单曲循环','Repeat track']]) {
-    repeat.querySelector('option[value="'+value+'"]').textContent=lang(zh,en);
-  }
-  providerOptions.textContent=lang('循环和音量适用于预设音乐。Spotify 的播放选项由 Spotify 提供。',
-    'Repeat and volume controls apply to preset music. Spotify manages its own playback options.');
+  preferences.localize(english);
   document.querySelector('#empty').textContent=lang('没有匹配的曲目。','No matching tracks.');
   for (const [key,zh,en] of [['previous','上一首','Previous track'],['next','下一首','Next track'],['hide','隐藏音乐栏','Hide music bar'],['restore','显示音乐栏','Show music bar']])label(dock.querySelector('[data-act="'+key+'"]'),lang(zh,en));
   const restore=dock.querySelector('[data-act=restore]');
@@ -75,28 +67,11 @@ const panel = document.querySelector('#panel');
 const expand = document.querySelector('#expand');
 const play = document.querySelector('#pause');
 const seek = document.querySelector('#seek');
-const optionsPanel = document.querySelector('#playback-options');
-const optionsButton = dock.querySelector('[data-act=options]');
-const presetOptions = document.querySelector('#preset-options');
-const providerOptions = document.querySelector('#spotify-options');
-const repeat = document.querySelector('#music-repeat');
-const volume = document.querySelector('#music-volume');
-const level = document.querySelector('#music-level');
 const presetVolume = createPresetVolume();
-
-try {
-  const saved = JSON.parse(localStorage.getItem('gdx-preset-playback'));
-  if ([...repeat.options].some(option=>option.value===saved?.repeat)) repeat.value=saved.repeat;
-  if (Number.isInteger(saved?.volume) && saved.volume>=0 && saved.volume<=100) volume.value=String(saved.volume);
-} catch {}
-function showVolume() {
-  level.value=volume.value+'%';
-  volume.setAttribute('aria-valuetext',level.value);
-}
-function savePresetOptions() {
-  try { localStorage.setItem('gdx-preset-playback',JSON.stringify({repeat:repeat.value,volume:Number(volume.value)})); } catch {}
-}
-showVolume();
+const preferences = bindMusicPreferences(dock,changed=>{
+  if (changed==='repeat' && localAudio) localAudio.loop=preferences.repeat==='one';
+  if (changed==='volume') presetVolume.apply(localAudio,preferences.volume,true);
+});
 const medium = document.querySelector('#medium');
 const hint = document.querySelector('#hint');
 const source = document.querySelector('#source');
@@ -128,28 +103,16 @@ let pendingUrl;
 
 function showDock(visible) {
   dock.classList.toggle('is-hidden', !visible);
-  if (!visible) {openPanel(false);openOptions(false);}
+  if (!visible) openPanel(false);
   try { localStorage.setItem('gdx-dock-hidden', visible ? '0' : '1'); } catch {}
 }
 function openPanel(open) {
-  if (open) {
-    if (dock.classList.contains('is-hidden')) showDock(true);
-    openOptions(false);
-  }
+  if (open && dock.classList.contains('is-hidden')) showDock(true);
   panel.hidden = !open;
   expand.setAttribute('aria-expanded', String(open));
   expand.setAttribute('aria-controls','panel');
   expand.setAttribute('aria-label', open ? lang('收起曲库','Close track library') : lang('展开曲库','Open track library'));
   expand.title = expand.getAttribute('aria-label');
-}
-function openOptions(open, focus = false) {
-  if (open) {
-    if (dock.classList.contains('is-hidden')) showDock(true);
-    openPanel(false);
-  }
-  optionsPanel.hidden=!open;
-  optionsButton.setAttribute('aria-expanded',String(open));
-  if (open && focus) (presetOptions.hidden ? providerOptions : repeat).focus();
 }
 function navigate(url, push) {
   pendingUrl = url.href;
@@ -228,12 +191,12 @@ function displayTrack() {
   const row = tracks[index];
   const {title,game,source:href,kind,license,licenseUrl,credit} = row.dataset;
   const isSpotify = kind === 'sp';
-  document.querySelector('#now').textContent=title;
+  const now=document.querySelector('#now');
+  now.textContent=now.title=title;
   document.querySelector('#album').textContent=musicAlbum(game,kind,english);
   document.querySelector('#provider-name').textContent=isSpotify?'Spotify':lang('完整播放 · 免登录','Full track · No sign-in');
   document.querySelector('#spotify-availability').hidden=!isSpotify;
-  presetOptions.hidden=isSpotify;
-  providerOptions.hidden=!isSpotify;
+  preferences.show(!isSpotify);
   document.querySelector('#license-details').hidden=isSpotify;
   document.querySelector('#credit').textContent=credit;
   const licenseLink=document.querySelector('#track-license');
@@ -305,7 +268,7 @@ function pauseMusic() {
 
 async function playAudio(audio) {
   wantPlayback=true;
-  presetVolume.apply(audio,Number(volume.value),true);
+  presetVolume.apply(audio,preferences.volume,true);
   try {
     await audio.play();
   } catch (error) {
@@ -321,7 +284,7 @@ function loadAudio(url) {
   const audio=document.createElement('audio');
   localAudio=audio;
   audio.preload='metadata';
-  audio.loop=repeat.value==='one';
+  audio.loop=preferences.repeat==='one';
   const ifCurrent=callback=>()=>{if(localAudio===audio)callback();};
   const progress=ifCurrent(()=>updateProgress(audio.currentTime,audio.duration));
   for (const event of ['durationchange','timeupdate']) audio.addEventListener(event,progress);
@@ -335,7 +298,7 @@ function loadAudio(url) {
     setPlaying(false);
   }));
   audio.addEventListener('ended',ifCurrent(()=>{
-    const next=adjacentTrack(1,repeat.value==='all');
+    const next=adjacentTrack(1,preferences.repeat==='all');
     if(wantPlayback && next>=0) loadTrack(next);
     else pauseMusic();
   }));
@@ -417,15 +380,6 @@ for (const button of collectionButtons) button.addEventListener('click',()=>{
   filterTracks();
 });
 filter.addEventListener('input',filterTracks);
-repeat.addEventListener('change',()=>{
-  if(localAudio) localAudio.loop=repeat.value==='one';
-  savePresetOptions();
-});
-volume.addEventListener('input',()=>{
-  showVolume();
-  presetVolume.apply(localAudio,Number(volume.value),true);
-  savePresetOptions();
-});
 seek.addEventListener('input',()=>{
   seeking=true;
   document.querySelector('#time').textContent=clock(Number(seek.value));
@@ -452,7 +406,6 @@ dock.addEventListener('click',event=>{
     case 'previous': loadTrack(adjacentTrack(-1));break;
     case 'next': loadTrack(adjacentTrack(1));break;
     case 'library': openPanel(panel.hidden);break;
-    case 'options': openOptions(optionsPanel.hidden, true);break;
     case 'hide': showDock(false);dock.querySelector('[data-act=restore]').focus();break;
     case 'restore': showDock(true);dock.querySelector('[data-act=hide]').focus();break;
   }
@@ -466,12 +419,10 @@ window.addEventListener('message',event=>{
   }
 });
 document.addEventListener('keydown',event=>{
-  if (event.key!=='Escape') return;
-  if (!optionsPanel.hidden) {openOptions(false);optionsButton.focus();}
-  else if (!panel.hidden) {openPanel(false);expand.focus();}
+  if (event.key==='Escape'&&!panel.hidden){openPanel(false);expand.focus();}
 });
 applyLocale(english);
 openPanel(action==='library');
-openOptions(action==='options',true);
+if (action==='options') preferences.focus();
 if(['start','previous','next'].includes(action))loadTrack(adjacentTrack(action==='previous'?-1:action==='next'?1:0));
 reader.src=initialReader.href;

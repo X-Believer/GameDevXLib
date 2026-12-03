@@ -1,12 +1,15 @@
 ---
 import { isEnglish } from '../lib/paths.js';
 const { launcher = false } = Astro.props;
-const optionsLabel = isEnglish ? 'Playback settings' : '播放设置';
+const repeatLabel = isEnglish ? 'Repeat mode' : '循环模式';
+const volumeLabel = isEnglish ? 'Volume' : '音量';
 const marks = {
   previous: 'M17 5 7 12l10 7z M5 5v14', next: 'm7 5 10 7-10 7z M19 5v14',
   play: 'm8 5 10 7-10 7z', pause: 'M8 5v14 M16 5v14',
   list: 'M4 5h16M4 12h10M4 19h7m7-9v10l5-5',
-  options: 'M4 7h16M4 17h16M9 4v6M15 14v6',
+  repeat: 'M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1m4 11-4-4 4-4m-4 4h14a4 4 0 0 0 4-4v-1',
+  sequence: 'M5 5h11M5 12h14M5 19h8m5-4 4 4-4 4',
+  volume: 'M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10',
   down: 'm5 9 7 7 7-7', up: 'm5 15 7-7 7 7',
 };
 const { now, game } = Astro.props;
@@ -19,8 +22,24 @@ const { now, game } = Astro.props;
     <button type="button" data-act="next" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24"><path d={marks.next}/></svg></button>
   </div>
   {!launcher && <div class="transport-seek" hidden><output id="time" aria-label="播放时间">0:00</output><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度"/><output id="duration" aria-label="曲目时长">0:00</output></div>}
+  <div class="transport-preferences" data-repeat="all">
+    <div class="repeat-option">
+      <svg class="repeat-mark" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.repeat}/></svg>
+      <svg class="sequence-mark" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.sequence}/></svg>
+      <span class="repeat-one" aria-hidden="true">1</span>
+      <select id="music-repeat" aria-label={repeatLabel}>
+        <option value="sequence">{isEnglish ? 'Play in order' : '顺序播放'}</option>
+        <option value="all" selected>{isEnglish ? 'Repeat list' : '列表循环'}</option>
+        <option value="one">{isEnglish ? 'Repeat track' : '单曲循环'}</option>
+      </select>
+    </div>
+    <label class="volume-option">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks.volume}/></svg>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="55" aria-label={volumeLabel}/>
+      <output id="music-level" for="music-volume" aria-hidden="true">55%</output>
+    </label>
+  </div>
   <div class="transport-menu"><button type="button" id="expand" data-act="library" aria-expanded="false" aria-label="展开曲库" title="展开曲库"><svg viewBox="0 0 24 24"><path d={marks.list}/></svg><span>曲库</span></button>
-    <button type="button" data-act="options" aria-label={optionsLabel} title={optionsLabel} aria-expanded={launcher ? undefined : "false"} aria-controls={launcher ? undefined : "playback-options"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks.options}/></svg></button>
     <button type="button" data-act="hide" title="隐藏音乐栏" aria-label="隐藏音乐栏"><svg viewBox="0 0 24 24"><path d={marks.down}/></svg></button></div>
 </div>
 <button type="button" class="dock-restore" data-act="restore" aria-label="显示音乐栏"><svg viewBox="0 0 24 24"><path d={marks.up}/></svg>音乐</button>

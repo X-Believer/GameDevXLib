@@ -8,7 +8,7 @@
 }
 .music-dock *, .music-dock *::before, .music-dock *::after {box-sizing:border-box}
 .music-dock [hidden] {display:none!important}
-.music-dock .transport {max-width:1250px;margin:auto;display:flex;align-items:center;gap:clamp(12px,3vw,42px);height:66px}
+.music-dock .transport {max-width:1250px;margin:auto;display:flex;align-items:center;gap:clamp(9px,2vw,30px);height:66px}
 .music-dock .track-info {display:flex;align-items:center;gap:12px;flex:1 1 220px;min-width:0}
 .music-dock .track-info div {min-width:0}
 .music-dock .track-info strong,.music-dock .track-info small {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -56,19 +56,37 @@
  .music-dock button {min-width:32px;padding:3px}
  .music-dock .main-key {width:36px;height:36px;min-height:36px}
 }
-#playback-options {max-width:1250px;max-height:35dvh;margin:auto;padding:9px 2px;overflow:auto;border-bottom:1px solid var(--border)}
-#preset-options {display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,4vw,36px);margin:0;padding:0;min-width:0;border:0}
-#playback-options label {display:flex;align-items:center;gap:8px;min-width:0}
-#playback-options label span {white-space:nowrap;color:#c2cdcc}
-#music-repeat {min-height:40px;min-width:0;max-width:100%;padding:5px 8px;color:var(--paper);border:1px solid var(--border);border-radius:3px;background:#1b2427;font:inherit}
-#playback-options .volume-option {width:min(37vw,295px)}
-#music-volume {min-height:40px;margin:0}
-#music-level {min-width:3ch;text-align:right;font:12px ui-monospace,monospace;color:var(--brass)}
-#spotify-options {margin:2px 0;color:#c2cdcc}
-.music-dock [data-act=options][aria-expanded=true] {color:var(--brass);background:#262d2c}
-@media(max-width:520px) {
-  #preset-options {flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
-  #playback-options .volume-option {flex:1 1 130px; width:auto;max-width:100%}
+/* Input and repeat stay in the transport row. Compact widths keep the
+   native select's accessible label and menu while showing its icon. */
+.music-dock .transport-preferences {display:flex;align-items:center;gap:12px;flex:none}
+.music-dock .repeat-option {position:relative;flex:none}
+.music-dock .repeat-option :is(svg,.repeat-one) {display:none}
+.music-dock #music-repeat {max-width:8.8rem;min-height:36px;padding:4px 7px;border:1px solid var(--border);border-radius:3px;background:#1b2427;color:var(--paper);font:inherit;font-size:13px}
+.music-dock .volume-option {display:flex;align-items:center;gap:6px}
+.music-dock #music-volume {width:84px;min-height:36px;margin:0}
+.music-dock #music-level {min-width:3ch;font:11px ui-monospace,monospace;color:var(--brass);text-align:right}
+@media(max-width:960px) {
+  .music-dock .transport-preferences {gap:6px}
+  .music-dock #music-level {display:none}
+  .music-dock .repeat-option {display:grid;place-items:center;width:36px;height:44px;color:var(--brass)}
+  .music-dock .repeat-option:focus-within {outline:1px solid var(--brass);border-radius:3px}
+  .music-dock .repeat-option .repeat-mark,
+  .music-dock [data-repeat=sequence] .sequence-mark {display:block}
+  .music-dock [data-repeat=sequence] .repeat-mark {display:none}
+  .music-dock [data-repeat=one] .repeat-one {display:block;position:absolute;top:6px;right:3px;padding:0 1px;background:#141b1e;font-size:10px;pointer-events:none}
+  .music-dock #music-repeat {opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+  .music-dock #music-volume {width:62px}
+}
+@media(max-width:650px) {
+  .music-dock .transport-preferences {grid-column:3;grid-row:1;gap:2px}
+  .music-dock .transport:has(.transport-seek:not([hidden])) {grid-template-columns:minmax(0,1fr) auto auto auto}
+  .music-dock .transport-menu {grid-column:4;gap:0;margin-left:0}
+  .music-dock .repeat-option {width:32px}
+  .music-dock #music-volume {width:clamp(44px,12vw,56px);min-height:44px}
+}
+@media(max-width:420px) {
+  .music-dock .volume-option svg {display:none}
+  .music-dock .transport:has(.transport-preferences:not([hidden])) .groove {display:none}
 }
 @media (prefers-reduced-motion:reduce) {.music-dock[data-playing] .groove {animation:none}}
 

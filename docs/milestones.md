@@ -174,3 +174,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.3.1](https://github.com/X-Believer/GameDevXLib/tree/v5.3.1)**　档案架标志对齐左侧栏，保留点按动效。预设音乐提供三种播放模式与独立音量，切换档案、语言或曲目时保留偏好。Spotify 继续使用官方嵌入提供的播放选项。
 
 **[v5.3.2](https://github.com/X-Believer/GameDevXLib/tree/v5.3.2)**　Spotify 曲库增加官方登录入口。登录在独立标签页完成，站内继续通过官方嵌入播放并保留原曲入口。
+
+**[v5.3.3](https://github.com/X-Believer/GameDevXLib/tree/v5.3.3)**　将预设音乐的循环方式和短音量滑杆放到播放底栏同一行。首页和阅读页的底栏在播放前也能调整偏好。

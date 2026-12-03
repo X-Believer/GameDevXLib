@@ -98,6 +98,7 @@ async function checkReadingPosition() {
     const id = await paragraph.getAttribute('id');
     const originalY = await folio.evaluate(el => el.scrollTop);
     assert(originalY > 100, 'reading-position fixture did not scroll');
+    await page.locator('.music-launcher #music-volume').fill('37');
     await page.locator('.music-launcher [data-act="start"]').click();
     await page.waitForFunction(expected => {
       const reader = document.querySelector('#reading');
@@ -106,6 +107,7 @@ async function checkReadingPosition() {
         Math.abs(reader.contentWindow.scrollY - expected.y) <= 4 &&
         document.querySelector('#dock')?.hasAttribute('data-playing');
     }, {id, y:originalY});
+    assert.equal(await page.locator('#medium audio').evaluate(audio=>audio.volume),.37);
     const target = await page.locator('#reading').evaluate((reader, key) => {
       const rect = reader.contentDocument.getElementById(key).getBoundingClientRect();
       return {top:rect.top,bottom:rect.bottom,height:reader.clientHeight};
@@ -217,11 +219,9 @@ async function checkControls() {
     const id=await selected.getAttribute('data-id');
     assert.equal(await page.locator('#source').getAttribute('href'),'https://open.spotify.com/track/'+id);
     assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
-    await command('options').click();
-    assert(await page.locator('#spotify-options').isVisible());
     assert(!await page.locator('#music-volume').isVisible());
+    assert.match(await page.locator('#spotify-availability').textContent(),/音量与循环由平台决定/);
     await page.keyboard.press('Escape');
-    assert(!await page.locator('#playback-options').isVisible());
     assert.equal(await page.locator('#time').innerText(),'0:17');
     assert.equal(await page.locator('#duration').innerText(),'2:22');
     await page.locator('#seek').focus();
@@ -370,10 +370,23 @@ async function checkOpenTracks() {
     });
     assert.equal(await page.locator('#track-license').innerText(),'CC BY-SA 4.0');
     assert.equal(await page.locator('#credit').innerText(),'Mattias Westlund');
-    const options=page.locator('#dock [data-act=options]');
-    await options.click();
+    const prefs=page.locator('#dock .transport-preferences');
+    assert(await prefs.isVisible());
+    const controls=await prefs.evaluate(el=>{
+      const seek=el.querySelector('#music-volume').getBoundingClientRect();
+      const repeat=el.querySelector('#music-repeat').getBoundingClientRect();
+      const play=el.closest('.transport').querySelector('[data-act=start]').getBoundingClientRect();
+      const center=box=>box.top+box.height/2;
+      return {
+        slider:seek.width,
+        alignment:Math.max(Math.abs(center(seek)-center(play)),Math.abs(center(repeat)-center(play))),
+        overflow:document.documentElement.scrollWidth>innerWidth,
+      };
+    });
+    assert(controls.slider>=40 && controls.slider<=90);
+    assert(controls.alignment<=3 && !controls.overflow,'The controls must share the playback row');
     await page.locator('#music-volume').fill('24');
-    assert.equal(await page.locator('#music-level').innerText(),'24%');
+    assert.equal(await page.locator('#music-level').textContent(),'24%');
     assert.equal(await page.locator('#medium audio').evaluate(audio=>audio.volume),.24);
     await page.locator('#music-volume').fill('0');
     assert(await page.locator('#medium audio').evaluate(audio=>audio.muted));
@@ -388,7 +401,6 @@ async function checkOpenTracks() {
       return audio.src.endsWith('/wesnoth-return.mp3') && audio.currentTime>0 && audio.currentTime<3 && !audio.paused;
     });
     await repeat.selectOption('all');
-    await options.click();
     await page.locator('#seek').evaluate(slider=>{
       slider.value='40';
       slider.dispatchEvent(new Event('input'));
@@ -457,7 +469,6 @@ async function checkOpenTracks() {
       const audio=document.querySelector('#medium audio');
       return audio.src.endsWith('/tmw-sail-away.mp3') && !audio.paused && Number.isFinite(audio.duration);
     });
-    await options.click();
     await repeat.selectOption('sequence');
     await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.15;});
     await page.waitForFunction(()=>document.querySelector('#medium audio').ended);
@@ -486,7 +497,6 @@ async function checkVolumeFallback() {
     });
     await openToolbar(page,'local');
     await page.locator('.queue-track[data-kind=local]').first().click();
-    await page.locator('[data-act=options]').click();
     await page.locator('#music-volume').fill('32');
     await page.waitForFunction(()=>Math.abs((window.lastReadingGain?.value??0)-.32)<.001);
     assert.equal(await page.locator('#music-level').innerText(),'32%');

@@ -1,8 +1,10 @@
 import { musicAlbum } from './music-labels.js';
+import { bindMusicPreferences } from './music-preferences.js';
 
 const launcher = document.querySelector('.music-launcher');
 if (launcher && window === window.top) {
   const root = document.documentElement;
+  const preferences = bindMusicPreferences(launcher);
   const restore = launcher.querySelector('[data-act=restore]');
   function show(visible, focus = false) {
     root.dataset.dockFoot = visible ? 'open' : 'hidden';
@@ -13,9 +15,11 @@ if (launcher && window === window.top) {
   let hidden = false;
   try {
     hidden = localStorage.getItem('gdx-dock-hidden') === '1';
+    preferences.show(!localStorage.getItem('gdx-music-choice')?.startsWith('sp:'));
     const track = JSON.parse(localStorage.getItem('gdx-music-label') ?? localStorage.getItem('gdx-spotify-label'));
     if (track && track.value === localStorage.getItem('gdx-music-choice')) {
-      launcher.querySelector('#now').textContent = track.title;
+      const now = launcher.querySelector('#now');
+      now.textContent = now.title = track.title;
       const english = document.documentElement.lang === 'en';
       const game = track.kind ? track.game : track.game.replace(/ · Spotify$/, '');
       launcher.querySelector('#album').textContent = musicAlbum(game, track.kind || 'sp', english);
