@@ -37,6 +37,7 @@ import "./logo-replay.css";
 import { loadBootWebfonts } from "./boot-lettering";
 import { wrap, type ArchiveNavigation } from "./archive-loop";
 import { mountCategoryCarousel } from "./category-carousel";
+import { arcadeCatalog } from "../lib/arcade-catalog.js";
 import {
   records,
   categories,
@@ -349,7 +350,34 @@ portfolioTitle.textContent = isEnglish ? "Portfolio" : "作品集";
 const portfolioSize = document.createElement("small");
 portfolioSize.textContent = isEnglish ? `${portfolioCount} ${portfolioCount === 1 ? "project" : "projects"}` : `${portfolioCount} 件作品`;
 portfolio.append(portfolioTitle, portfolioSize);
-const categoryCarousel = mountCategoryCarousel(spineIndex, [...spineButtons, portfolio],
+const categoryItems: HTMLElement[] = [...spineButtons, portfolio];
+if (!isWallpaper) {
+  const games = document.createElement("button");
+  games.type = "button";
+  games.className = "spine-tab";
+  games.dataset.arcadeShelf = "";
+  games.setAttribute("aria-haspopup", "dialog");
+  const title = document.createElement("span");
+  title.textContent = isEnglish ? "Mini games" : "小游戏";
+  const count = document.createElement("small");
+  count.textContent = isEnglish ? arcadeCatalog.length + " games" : arcadeCatalog.length + " 款";
+  games.append(title, count);
+  games.addEventListener("click", async () => {
+    if (games.hasAttribute("aria-busy")) return;
+    games.setAttribute("aria-busy", "true");
+    try {
+      const { openArcade } = await import("./arcade.js");
+      openArcade(games);
+    } catch (error) {
+      console.error(error);
+      notify(isEnglish ? "Mini games could not load. Try opening them again." : "小游戏未能载入，可以重试。");
+    } finally {
+      games.removeAttribute("aria-busy");
+    }
+  });
+  categoryItems.push(games);
+}
+const categoryCarousel = mountCategoryCarousel(spineIndex, categoryItems,
   () => motionActive("surfaceTransitions"));
 const codeOptions = {
   ...numberOptions,
@@ -1423,7 +1451,8 @@ function frame(ms: number) {
     requestAnimationFrame(frame);
     return;
   }
-  if (document.hidden || document.documentElement.hasAttribute("data-music-reading")) {
+  const root = document.documentElement;
+  if (document.hidden || root.hasAttribute("data-music-reading") || root.hasAttribute("data-arcade-open")) {
     requestAnimationFrame(frame);
     return;
   }

@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({options:{site:{type:'string'},playwright:{type:'string'}}});
+const site = new URL(values.site);
+const { chromium } = createRequire(import.meta.url)(values.playwright || 'playwright-core');
+const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
+const route = (locale='') => new URL(locale+'?mode=3d&scene=archive',site).href;
+const shelf = page => page.locator('[data-arcade-shelf]');
+const opening = page => page.locator('#archive-arcade[open]');
+const score = page => page.locator('#archive-arcade [data-score]');
+const board = page => page.locator('#archive-arcade canvas');
+const next = page => page.locator('[data-spine-step="1"]');
+const close = page => page.locator('[data-arcade-close]');
+const isArcadeChunk = url => /\/_astro\/arcade\.[^/?]+\.js/.test(url);
+async function reveal(page) {
+  await page.locator('.spine-tab').first().waitFor();
+  for (let i=0;i<7 && !await shelf(page).isVisible();i++) await next(page).click();
+  await shelf(page).waitFor();
+}
+
+try {
+  const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const requests=[];
+  desktop.on('request',request=>requests.push(request.url()));
+  desktop.on('pageerror',error=>console.error(error));
+  await desktop.goto(route());
+  await reveal(desktop);
+  assert(!requests.some(isArcadeChunk),'game code loaded before opening the games');
+  const selected=await desktop.evaluate(()=>window.rhine.stats().selected);
+  await shelf(desktop).click();
+  const dialog=opening(desktop);
+  await dialog.waitFor();
+  assert(requests.some(isArcadeChunk),'no separate games chunk requested');
+  assert.equal(await dialog.locator('[data-game]').count(),5);
+  const shelfFrames=await desktop.evaluate(()=>window.rhine.stats().renderedFrames);
+  assert(Number.isInteger(shelfFrames));
+
+  await desktop.evaluate(()=>{ window.originalGameRandom=Math.random; Math.random=()=>.5; });
+  const pick=id=>dialog.locator('[data-game="'+id+'"]').click();
+  const back=()=>dialog.locator('[data-arcade-back]').click();
+  await pick('maze');
+  assert.match(await score(desktop).textContent(),/样本 0 \/ 6/);
+  assert.equal(await board(desktop).getAttribute('width'),'360');
+  for(const key of ['ArrowDown','ArrowDown','ArrowRight']) await desktop.keyboard.press(key);
+  assert.match(await score(desktop).textContent(),/样本 1 \/ 6/);
+  await back();
+
+  await pick('runner');
+  await desktop.waitForFunction(()=>/距离 [1-9]/.test(document.querySelector('[data-score]').textContent));
+  await dialog.locator('[data-arcade-pause]').click();
+  const paused=await score(desktop).textContent();
+  await desktop.waitForTimeout(350);
+  assert.equal(await score(desktop).textContent(),paused);
+  await dialog.locator('[data-arcade-pause]').click();
+  await desktop.waitForFunction(previous=>document.querySelector('[data-score]').textContent!==previous,paused);
+  assert.equal(await desktop.evaluate(()=>window.rhine.stats().renderedFrames),shelfFrames,'WebGL continued drawing behind the game');
+  await back();
+
+  await pick('defense');
+  await desktop.waitForTimeout(700);
+  await desktop.keyboard.press('Space');
+  await desktop.waitForFunction(()=>/已拦截 [1-9]/.test(document.querySelector('[data-score]').textContent));
+  await back();
+
+  await pick('stack');
+  await desktop.keyboard.press('Space');
+  await desktop.keyboard.press('Space');
+  await desktop.waitForFunction(()=>/已修复 4 \/ 24/.test(document.querySelector('[data-score]').textContent));
+  await back();
+
+  await pick('cards');
+  const deck=[0,1,2,3,4,5,0,1,2,3,4,5];
+  for(let i=deck.length-1;i>0;i--) [deck[i],deck[Math.floor((i+1)*.5)]]=[deck[Math.floor((i+1)*.5)],deck[i]];
+  const card=index=>dialog.locator('[data-card="'+index+'"]');
+  await card(0).click();
+  const mismatch=deck.findIndex(symbol=>symbol!==deck[0]);
+  await card(mismatch).click();
+  await desktop.waitForFunction(()=>!document.querySelector('.arcade-cards [data-face]'));
+  for(let i=0;i<6;i++) {
+    await card(deck.indexOf(i)).click();
+    await card(deck.lastIndexOf(i)).click();
+  }
+  await dialog.getByText('任务完成。',{exact:true}).waitFor();
+  assert.equal(await dialog.locator('[data-face=matched]').count(),12);
+  await desktop.evaluate(()=>{ Math.random=window.originalGameRandom; });
+  await desktop.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  assert.equal(await desktop.evaluate(()=>window.rhine.stats().selected),selected);
+  assert.equal(await shelf(desktop).evaluate(button=>document.activeElement===button),true);
+  assert.equal(await desktop.evaluate(()=>document.documentElement.hasAttribute('data-arcade-open')),false);
+  await desktop.close();
+
+  const phone=await browser.newPage({
+    viewport:{width:320,height:720},isMobile:true,hasTouch:true,reducedMotion:'reduce',
+  });
+  await phone.goto(route('en/'));
+  await reveal(phone);
+  await shelf(phone).tap();
+  await opening(phone).getByRole('heading',{name:'Mini games',exact:true}).waitFor();
+  await opening(phone).locator('[data-game=maze]').tap();
+  const controls=opening(phone).locator('.arcade-controls');
+  for(const action of ['down','down','right']) await controls.locator('[data-arcade-action='+action+']').tap();
+  assert.match(await score(phone).textContent(),/Samples 1 \/ 6/);
+  assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+  await close(phone).tap();
+  await opening(phone).waitFor({state:'hidden'});
+  await phone.close();
+  console.log('Verified five playable games, lazy loading, paused 3D rendering, keyboard, touch, bilingual UI and return to the same archive.');
+} finally {await browser.close();}
