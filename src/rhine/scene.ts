@@ -38,6 +38,7 @@ import { labelMarkSvg } from "./brand";
 import { tintCorner } from "./shelf-mark";
 import { cornerGeometry, faceMaterial, faceMesh, faceTexture, newFaceCanvas, paintFace } from "./cassette-face";
 import { drawEditionSeal } from "./cassette-editions";
+import { setCassetteReels } from "./cassette-reels";
 import { archiveFraming } from "./viewport-layout";
 import { ArchiveDrag, ArchivePlaneMomentum, type DragAxis, type DragProjection, type DragPosition } from "./archive-drag";
 import { assetUrl as publicAsset } from "./asset-url";
@@ -528,6 +529,7 @@ export class ArchiveScene {
     this.appearance.apply(model, 1);
     this.appearance.setClarity(model, this.modelClarity());
     this.appearance.setTheme(model, this.themeAmount);
+    setCassetteReels(model, this.looping ? records[this.selectedIndex]?.kind : undefined);
     const canvas = newFaceCanvas();
     canvas.getContext("2d")!.drawImage(this.labelCanvas, 0, 0);
     const texture = faceTexture(canvas, this.renderer);
@@ -762,7 +764,8 @@ export class ArchiveScene {
   private drawLabel(index: number) {
     if (!this.labelTexture) return;
     const record = this.looping ? records[index] : undefined;
-    paintFace(this.labelCanvas, record?.kind, c => {
+    setCassetteReels(this.model, record?.kind);
+    paintFace(this.labelCanvas, c => {
       c.fillStyle = "#e6e2d9";
       c.fillRect(0, 0, 1024, 440);
       if (record) {

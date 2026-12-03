@@ -1,11 +1,11 @@
 import { hasTypingBetween } from "./typing-rhythm";
+import { arrayCut, crossesOpeningCut } from "./boot-edit";
 import { assetUrl } from "./asset-url";
 export type Sound =
   | "page-open"
   | "page-close"
   | "ui-tick"
   | "brand"
-  | "text-reveal"
   | "key"
   | "tick"
   | "column"
@@ -13,7 +13,6 @@ export type Sound =
   | "confirm"
   | "back"
   | "scan"
-  | "welcome"
   | "array"
   | "inspect"
   | "explode"
@@ -50,10 +49,7 @@ export const BOOT_CUES: readonly { time: number; sound: Sound }[] = [
   { time: 11.84, sound: "confirm" },
   { time: 19.48, sound: "scan" },
   { time: 21.84, sound: "confirm" },
-  { time: 22.76, sound: "welcome" },
-  { time: 23.52, sound: "text-reveal" },
-  { time: 25.04, sound: "text-reveal" },
-  { time: 26.92, sound: "array" },
+  { time: arrayCut, sound: "array" },
   { time: 30.68, sound: "open" },
   { time: 34.3, sound: "inspect" },
 ];
@@ -205,10 +201,6 @@ export function synthesizeSound(
       tone(440, 440, 0.022, 0.54, 0.17, 0.055);
       air(420, 1750, 0.036, 0.7, 0, 0.13);
       break;
-    case "text-reveal":
-      air(2100, 1300, 0.033, 0.064, 0, 0.005);
-      tone(1050, 1050, 0.012, 0.06, 0, 0.005);
-      break;
     case "key":
       // An original short mechanical tap, synthesized without source samples.
       tone(1870, 680, 0.043, 0.027, 0, 0.001);
@@ -238,12 +230,6 @@ export function synthesizeSound(
       air(1800, 3400, 0.025, 0.8, 0, 0.12);
       for (let i = 0; i < 4; i++)
         tone(760, 760, 0.025, 0.064, i * 0.19 + 0.15, 0.007);
-      break;
-    case "welcome":
-      [293.66, 440, 659.25, 739.99].forEach((f, i) =>
-        tone(f, f, 0.034, 1.6, i * 0.095, 0.05),
-      );
-      air(600, 1800, 0.065, 0.9, 0, 0.15);
       break;
     case "array":
       air(1600, 3300, 0.025, 0.8, 0, 0.12);
@@ -572,7 +558,7 @@ export class TerminalAudio {
     }));
     if (type === "key") this.playedKeys++;
     if (
-      ["open", "brand", "welcome", "array", "explode", "assemble"].includes(
+      ["open", "brand", "array", "explode", "assemble"].includes(
         type,
       )
     ) {
@@ -584,12 +570,11 @@ export class TerminalAudio {
     const time = appTime + 5;
     const previous = this.bootTime;
     this.bootTime = time;
-    const phase = time < 22.76 ? 0 : time < 26.92 ? 1 : time < 34.3 ? 2 : 3;
+    const phase = time < arrayCut ? 0 : time < 34.3 ? 1 : 2;
     if (phase !== this.bootMix && this.context) {
       this.bootMix = phase;
       const gains = [
         [0.48, 0.32, 0.18],
-        [0.68, 0.55, 0.32],
         [0.9, 0.72, 0.65],
         [0.72, 0.36, 0.12],
       ][phase];
@@ -601,7 +586,7 @@ export class TerminalAudio {
       frozen ||
       previous === null ||
       time < previous ||
-      time - previous > 0.3
+      (time - previous > 0.3 && !crossesOpeningCut(previous, time))
     ) {
       this.stopEffects();
       return;

@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { mkdir } from 'node:fs/promises';
+import { resolve,join } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const {values}=parseArgs({options:Object.fromEntries(['site','out','playwright','edge'].map(key=>[key,{type:'string'}]))});
+const work=resolve(values.out||'.qa/archive-logo');
+await mkdir(work,{recursive:true});
+process.env.TEMP=process.env.TMP=process.env.TMPDIR=work;
+const {chromium}=createRequire(import.meta.url)(values.playwright||'playwright-core');
+const browser=await chromium.launch({executablePath:values.edge||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  args:['--enable-webgl','--enable-unsafe-swiftshader']});
+
+async function replay(page, button, {touch, reduced}) {
+  await button.waitFor();
+  const bounds=await button.boundingBox();
+  const {width,height}=page.viewportSize();
+  assert(bounds.width>=85 && bounds.height>=44 && bounds.x>=0 && bounds.y>=0 &&
+    bounds.x+bounds.width<=width+1 && bounds.y+bounds.height<=height+1);
+  const started=await button.locator('[data-logo-contour]').getAttribute('stroke-dasharray');
+  const url=page.url();
+  await button.evaluate(el=>{
+    window.logoFrames=[];
+    new MutationObserver(()=>window.logoFrames.push(el.querySelector('[data-logo-contour]').getAttribute('stroke-dasharray')))
+      .observe(el.querySelector('svg'),{attributes:true,subtree:true,attributeFilter:['stroke-dasharray']});
+  });
+  if(touch) await button.tap();
+  else {await button.focus();await page.keyboard.press('Enter');}
+  await page.waitForFunction(()=>window.logoFrames.length>0);
+  if(!reduced)await page.waitForFunction(initial=>window.logoFrames.some(frame=>frame!==initial),started);
+  await page.waitForFunction(initial=>window.logoFrames.at(-1)===initial,started);
+  if(reduced)assert(await page.evaluate(initial=>window.logoFrames.every(frame=>frame===initial),started));
+  assert.equal(page.url(),url);
+}
+
+try {
+  for(const {width,height,touch,reduced} of [
+    {width:1600,height:900,touch:false,reduced:false},
+    {width:390,height:844,touch:true,reduced:false},
+    {width:320,height:568,touch:true,reduced:true},
+  ]) {
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:reduced?'reduce':'no-preference'});
+    try {
+      await context.addInitScript(()=>localStorage.setItem('GameDevXLib:rhine-settings:v1',
+        JSON.stringify({sound:false,music:false,quality:false,colorTheme:'dark'})));
+      const page=await context.newPage(), errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      await page.goto(new URL('?mode=3d',values.site).href);
+      const entry=page.locator('.loading-mark[data-logo-replay]');
+      await replay(page,entry,{touch,reduced});
+      await page.screenshot({path:join(work,'entry-'+width+'.png')});
+      await page.locator('.entry-silent').click();
+      await page.waitForFunction(()=>window.rhine?.stats().startup==='started',{},{timeout:90000});
+      await page.locator('#loading').waitFor({state:'detached'});
+      if(!reduced) {
+        await page.evaluate(()=>{
+          window.bootCuts=[];
+          const stage=document.querySelector('#stage');
+          new MutationObserver(()=>window.bootCuts.push([stage.dataset.boot,Number(stage.dataset.bootFrame)]))
+            .observe(stage,{attributes:true,attributeFilter:['data-boot','data-boot-frame']});
+          window.rhine.seek(17.18);
+        });
+        await page.waitForFunction(()=>window.bootCuts.some(([phase])=>phase==='array'));
+        const cuts=await page.evaluate(()=>window.bootCuts);
+        assert(cuts.some(([phase,frame])=>phase==='scan'&&frame<569));
+        assert(cuts.every(([phase,frame])=>phase!=='welcome'&&(frame<569||frame>=673)));
+        assert.equal(await page.locator('.catalog-welcome').count(),0);
+        if(touch)await page.locator('.mobile-entry').tap();
+        else await page.locator('#skip').click();
+      }
+      const shelf=page.locator('.archive-shelf-logo');
+      await replay(page,shelf,{touch,reduced});
+      await page.screenshot({path:join(work,'shelf-'+width+'.png')});
+      await page.goto(new URL(reduced?'en/browse/':'browse/',values.site).href);
+      await replay(page,page.locator('.directory-logo'),{touch,reduced});
+      await page.goto(new URL(reduced?'en/library/':'library/',values.site).href);
+      await replay(page,page.locator('.library-logo'),{touch,reduced});
+      assert.deepEqual(errors,[]);
+    } finally {await context.close();}
+  }
+  console.log('Verified the shorter live opening and keyboard/touch logo replay on the entry, shelf and directories at 1600, 390 and 320 px.');
+} finally {await browser.close();}

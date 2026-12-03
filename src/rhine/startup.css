@@ -4,7 +4,7 @@
 #loading [hidden], #gdx-connect [hidden] { display: none !important; }
 #loading.loaded { opacity: 0; pointer-events: none; }
 :where(#loading) button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
-#loading .loading-mark svg { width: 100%; height: 100%; }
+#loading .loading-mark svg { width: 100%; height: auto; }
 #loading > i, #gdx-connect > i { position: relative; width: 180px; height: 1px; margin-top: 20px; overflow: hidden; }
 #loading > i::after { content: ""; position: absolute; inset: 0; background: #d4ac75; width: 100%; }
 #loading[data-entry="starting"] > i::after { width: 35%; animation: entry-wait 1.6s ease-in-out infinite alternate; }

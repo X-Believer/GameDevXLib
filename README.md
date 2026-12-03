@@ -20,7 +20,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [桌面书脊索引](docs/screenshots/shelf-v25/desktop.jpg) · [手机书脊索引](docs/screenshots/shelf-v25/mobile.jpg) · [桌面文章预览](docs/screenshots/reader-v22/desktop.jpg) · [手机文章预览](docs/screenshots/reader-v22/mobile.jpg) · [v2.0 与参考版本的画面对照](docs/home-visual-check.md)
 
-[原创欢迎片头](docs/screenshots/field-guide/welcome-desktop.png) · [轻量资料目录](docs/screenshots/field-guide/directory-desktop.jpg)
+启动扫描后直接进入档案架。入口和目录中的 GDX 标志可点击重播。打开磁带可查看按档案类型区分的卷轴造型。[轻量资料目录](https://x-believer.github.io/GameDevXLib/browse/)
 
 ## 从一个开发问题开始
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/Layout.astro';
+import ArchiveLogo from '../components/ArchiveLogo.astro';
 import Icon from '../components/Icon.astro';
 import { categories, notes } from '../lib/catalog.js';
 import { notePath, sitePath } from '../lib/paths.js';
@@ -13,7 +14,7 @@ const options = field => [...new Set(columns[field].filter(Boolean))].sort();
 ---
 <Layout title="资料检索" active="资料库">
   <section class="library">
-    <h1>资料检索</h1>
+    <div class="library-heading"><h1>资料检索</h1><ArchiveLogo class="library-logo" /></div>
     <div id="search-controls" hidden>
     <form role="search" id="lookup" class="searchbar">
       <Icon name="search" /><input id="query" name="q" type="search" aria-label="检索资料" placeholder="标题、正文、游戏名或 C++ 符号" /><kbd>/</kbd><button>搜索</button>
@@ -54,4 +55,10 @@ const options = field => [...new Set(columns[field].filter(Boolean))].sort();
     background: var(--panel);
     color: var(--accent);
   }
+</style>
+
+<style>
+  .library-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .library-heading .library-logo { width:clamp(98px, 11vw, 168px); flex:none; color:#e0e6df; margin-inline-end:.25rem; }
+  .library-heading .library-logo:hover { color:#ddc69c; }
 </style>

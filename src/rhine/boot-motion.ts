@@ -1,12 +1,11 @@
 // Original footage is 25 fps. App time zero corresponds to video time 5 s.
 // Discrete editorial cuts use frame numbers; spatial motion uses continuous time.
-import { brandTrack, companyTrack, scanTrack, track } from "./boot-tracks";
+import { brandTrack, scanTrack, track } from "./boot-tracks";
 import { scanOrbitTrack } from "./boot-orbit-tracks";
-import { bootLogoTrack } from "./boot-logo-tracks";
+import { arrayCut, scanCut } from "./boot-edit";
 import { bootBrand } from "./brand";
 export const progress = (t: number, a: number, b: number) =>
   Math.max(0, Math.min(1, (t - a) / (b - a)));
-export const smooth = (p: number) => p * p * (3 - 2 * p);
 const typed = (text: string, f: number, start: number, end: number) =>
   text.slice(
     0,
@@ -32,9 +31,9 @@ export function bootMotion(appTime: number) {
         ? "logo"
         : t < 19.48
           ? "auth"
-          : t < 22.76
+          : t < scanCut
             ? "scan"
-            : "welcome";
+            : "array";
   let auth = "";
   if (f < 363) {
     auth = typed("ID CONFIRMED", f, 282, 295);
@@ -50,9 +49,6 @@ export function bootMotion(appTime: number) {
   const scan = scanTrack(frame);
   const scanOrbit = scanOrbitTrack(frame);
   const scanGlitch = at(f, [525, 526, 528, 529]);
-  const welcomeIntro = [1, 0, 0.28, 0, 1, 0, 0];
-  const flashIndex = f - 569;
-  const exit = smooth(progress(t, 26.56, 26.92));
   return {
     t,
     f,
@@ -64,12 +60,10 @@ export function bootMotion(appTime: number) {
     ),
     accessOpacity: f >= 170 && f < 227 ? (f === 226 ? 0.25 : 1) : 0,
     logoOpacity: t >= 9.16 && t < 19.48 ? 1 : 0,
-    logo: bootLogoTrack(frame),
-    logoLetters: typed(bootBrand.logoLetters, f, 232, 255),
     authOpacity: f >= 281 && f < 487 ? 1 : 0,
     brand: [0, 1, 2].map((line) => brandTrack(frame, line)),
     poweredLetters: typed(bootBrand.powered, f, 279, 295).length,
-    scanVisible: t >= 19.48 && t < 22.76,
+    scanVisible: t >= 19.48 && t < scanCut,
     scan,
     scanOrbit,
     scanRadius: scan.radius,
@@ -119,23 +113,7 @@ export function bootMotion(appTime: number) {
           ),
     ornament: t >= 21.84,
     coreRadius: scanOrbit.coreRadius,
-    welcomeVisible: t >= 22.76 && t < 26.92,
-    welcomePanel:
-      flashIndex >= 0 && flashIndex < 7 ? welcomeIntro[flashIndex] : 0,
-    welcomeInk:
-      flashIndex >= 0 && flashIndex < 7
-        ? [0, 0, 0.2, 1, 0, 0, 0.25][flashIndex]
-        : 1,
-    companyVisible: f >= 588 && !at(f, [590, 591]),
-    companyMask: at(f, [594, 595]),
-    highlight: companyTrack(frame),
-    databaseOpacity: f < 626 || at(f, [628, 629, 631, 634]) ? 0 : 1,
-    welcomeLogo: f >= 588,
-    welcomeScale: 1 - 0.46 * exit,
-    welcomeOpacity: 1 - Math.pow(exit, 3),
-    exitBlur: 8 * exit,
-    exit,
-    backgroundOpacity: t < 26.92 ? 1 : 0,
-    white: smooth(progress(t, 26.16, 26.88)),
+    backgroundOpacity: t < scanCut ? 1 : 0,
+    white: t >= arrayCut ? 1 : 0,
   };
 }

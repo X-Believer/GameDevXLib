@@ -68,8 +68,8 @@ body:has(#stage[data-mode="archive"]:not([inert])):not(:has(.modal-backdrop, .mo
   margin: 0; font: 420 clamp(.95rem,1.3vw,1.25rem)/1.5 system-ui,sans-serif; font-family: inherit;
   letter-spacing: .04em; color: #b7c6c9;
 }
-#viewport > #loading .loading-mark, body #gdx-connect .loading-mark { order: 0; z-index: 1; width: 90px; height: 55px; margin: 0 0 1.5rem; }
-body #gdx-connect .loading-mark svg { width: 100%; height: 100%; }
+#viewport > #loading .loading-mark, body #gdx-connect .loading-mark { order: 0; z-index: 1; width: clamp(144px, 13vw, 222px); height: auto; margin: 0 0 clamp(.6rem, 2vh, 1.35rem); }
+body #gdx-connect .loading-mark svg { width: 100%; height: auto; }
 #viewport > #loading > span, #gdx-connect > span { order: 2; z-index: 1; font: 11px/1.5 ui-monospace,monospace; letter-spacing: .13em; color: #d1b78f; }
 #viewport > #loading > i, #gdx-connect hr { order: 3; }
 #viewport > #loading .entry-controls, #gdx-connect > a { order: 4; z-index: 1; }
@@ -87,7 +87,7 @@ body #gdx-connect .loading-mark svg { width: 100%; height: 100%; }
     justify-content: flex-start; align-items: center; padding: 32px max(20px, 5vw) 18px;
   }
   #viewport > #loading::before, body #gdx-connect::before { display: none; }
-  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { flex: none; width: 60px; height: 36px; margin: 0 auto 10px; }
+  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { flex: none; width: clamp(106px, 28vw, 146px); height: auto; margin: 0 auto 10px; }
   #loading .entry-title, #gdx-connect .entry-title { flex: none; margin: 0 0 8px; }
   #loading .entry-controls { flex: none; margin-top: 14px; }
   #loading > i, #gdx-connect > i { display: none; }
@@ -96,7 +96,7 @@ body #gdx-connect .loading-mark svg { width: 100%; height: 100%; }
 }
 @media (max-height: 500px) and (min-width: 881px) {
   #viewport > #loading, body #gdx-connect { overflow: auto; justify-content: flex-start; padding-block: 18px 70px; }
-  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { width: 52px; height: 32px; margin-bottom: .4rem; }
+  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { width: 106px; height: auto; margin-bottom: .4rem; }
   #loading .entry-title, #gdx-connect .entry-title { margin-bottom: .5rem; }
   #viewport > #loading .entry-controls { margin-top: .65rem; }
   #viewport > #loading .entry-shortcuts, #gdx-connect .entry-shortcuts { position: static; order: 6; margin-top: 8px; }

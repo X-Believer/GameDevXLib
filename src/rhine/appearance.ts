@@ -3,6 +3,7 @@ import { glassRevealGLSL, frostedTransmissionGLSL, FROSTED_ROUGHNESS } from "./g
 import { internalOpticsFragment } from "./internal-optics.ts";
 import { themeMaterial } from "./theme-material";
 import { tintCorner } from "./shelf-mark";
+import { patchCassetteReels, prepareCassetteReels, reelSurfaces } from "./cassette-reels";
 
 type Surface = THREE.MeshPhysicalMaterial;
 type Palette = { high: Surface; low?: Surface };
@@ -38,7 +39,10 @@ export class CardAppearance {
         mesh.renderOrder = mat.userData.opticalOrder;
       mesh.userData.appearance = amount;
       mesh.userData.glassClarity = clarity;
+      const reel = reelSurfaces.has(name);
+      if (reel) prepareCassetteReels(mesh);
       mat.onBeforeCompile = (shader) => {
+        if (reel) patchCassetteReels(shader, mesh);
         if (mat.userData.opticalOrder)
           shader.fragmentShader = internalOpticsFragment(shader.fragmentShader);
         shader.uniforms.archiveQuality = amount;

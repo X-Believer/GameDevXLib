@@ -30,7 +30,10 @@ import { ArchiveScene } from "./scene";
 import { ModelViewer } from "./model-viewer";
 import { ContentTransition, SurfaceTransition } from "./ui-transitions";
 import { BootSequence } from "./boot";
-import { catalogWelcome } from "./catalog-welcome";
+import { archiveLogo } from "./archive-logo";
+import { openingSourceTime } from "./boot-edit";
+import "./logo-replay";
+import "./logo-replay.css";
 import { loadBootWebfonts } from "./boot-lettering";
 import { wrap, type ArchiveNavigation } from "./archive-loop";
 import {
@@ -77,7 +80,8 @@ let wallpaperEffects: WallpaperEffects | undefined;
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
-import { logo, brandHeading } from "./brand";
+import { brandHeading } from "./brand";
+import { isEnglish } from "../lib/paths.js";
 
 function routeLinks() {
   const alternate = new URL(location.href);
@@ -101,14 +105,14 @@ $("#stage").innerHTML = `
   <button id="skip" class="skip" data-action="skip">ENTER SYSTEM <span>↗</span></button>
   <section id="boot" class="boot" aria-label="系统启动">
     <div class="access-text">ACCESS</div>
-    <div class="boot-logo">${logo}</div>
+    <div class="boot-logo">${archiveLogo}</div>
     <div class="auth-status"><span>▪</span> <span id="auth-message"></span><i></i></div>
     <div class="scan"><svg viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#080a08" stroke-width="2" stroke-linecap="round"><path/><path stroke="#fff"/><path/><path/><path/><path/><circle class="orbit-dot" r="8" fill="#ed821b" stroke="none"/><circle class="orbit-dot" r="8" fill="#ed821b" stroke="none"/><circle class="scan-core" cx="960" cy="540" r="5" fill="#080a08" stroke="none"/></g></svg><span>PERMISSION AUTHORIZED</span></div>
-    ${catalogWelcome()}
   </section>
   <svg id="inspection-marks" viewBox="0 0 1920 1080" aria-hidden="true"><path id="inspection-lines"/><g id="inspection-corners"></g><circle id="inspection-point" r="1.8"/></svg>
   <div id="inspection-text" aria-hidden="true">ARCHIVE ACCESS:<strong>PUBLIC ARCHIVE</strong></div>
   <section id="archive-ui" class="archive-ui" aria-label="档案选择">
+    <button class="logo-replay archive-shelf-logo" type="button" data-logo-replay aria-label="${isEnglish ? "Replay the GDX Archive logo" : "重播 GDX 档案馆标志动效"}">${archiveLogo}</button>
     <div class="archive-callout">
       <div class="film-file-caption"><div class="eyebrow">INTERNAL DATABASE <span>／</span> <span id="archive-category">机构档案</span></div><button class="file-title" data-action="open">FILE NUMBER: <span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">GameDevXLib</span><span id="selected-clearance">STUDY NOTES</span></div></div>
       <article class="selected-record" aria-labelledby="record-heading">
@@ -1418,7 +1422,7 @@ function frame(ms: number) {
   playground?.tick(time);
   const cinema =
     mode === "boot" && ready
-      ? bootFrame(frozenTime ?? time - bootStart)
+      ? bootFrame(frozenTime ?? openingSourceTime(time - bootStart))
       : undefined;
   wallpaperEffects?.update(
     time,
@@ -1898,7 +1902,7 @@ Object.assign(window, {
       bootTime:
         mode === "boot"
           ? started
-            ? (frozenTime ?? performance.now() / 1000 - bootStart) + 5
+            ? (frozenTime ?? openingSourceTime(performance.now() / 1000 - bootStart)) + 5
             : 6.76
           : null,
       selected: records[selected].id,

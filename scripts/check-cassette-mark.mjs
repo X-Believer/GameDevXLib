@@ -23,29 +23,36 @@ try {
           ? {scale:80,pixelRatio:1,antialias:'off',shadows:1024,aoSamples:0,aoResolution:.5,depthOfField:0,transmission:.5,anisotropy:4}
           : {scale:125,pixelRatio:2,antialias:'smaa',shadows:4096,aoSamples:32,aoResolution:1,depthOfField:100,transmission:1,anisotropy:16}}));
         const cornerColors = [];
-        const locations = new WeakSet();
+        const locations = new WeakMap();
+        const reel = {};
         const gl = WebGL2RenderingContext.prototype;
-        const lookup = gl.getUniformLocation, uniform3f = gl.uniform3f;
+        const lookup = gl.getUniformLocation;
+        const uniform3f = gl.uniform3f, uniform4f = gl.uniform4f;
         gl.getUniformLocation = function (program, name) {
           const result = lookup.call(this, program, name);
-          if (result && name === 'gdxCornerColor') locations.add(result);
+          if (result && ['gdxCornerColor','gdxReelSlots','gdxReelShape'].includes(name)) locations.set(result,name);
           return result;
         };
         gl.uniform3f = function (location, r, g, b) {
-          if (locations.has(location)) cornerColors.push([r,g,b]);
+          if (locations.get(location)==='gdxCornerColor') cornerColors.push([r,g,b]);
+          if (locations.get(location)==='gdxReelSlots') reel.slots=[r,g,b];
           return uniform3f.call(this,location,r,g,b);
         };
-        const emblems = [];
-        const paints = CanvasRenderingContext2D.prototype;
-        const stroke = paints.stroke, getImage = paints.getImageData;
-        paints.stroke = function (...args) {
-          stroke.apply(this,args);
-          if (this.canvas.width === 2048 && this.strokeStyle === '#f2deb5') {
-            const pixels = getImage.call(this,860,640,350,395).data;
-            emblems.push(pixels.reduce((hash,color) => (Math.imul(hash,31) + color) >>> 0,0));
+        gl.uniform4f = function (location, a, b, c, d) {
+          if (locations.get(location)==='gdxReelShape') reel.shape=[a,b,c,d];
+          return uniform4f.call(this,location,a,b,c,d);
+        };
+        const canvas = CanvasRenderingContext2D.prototype;
+        const drawImage = canvas.drawImage;
+        let faceCenterEmpty;
+        canvas.drawImage = function (...args) {
+          drawImage.apply(this,args);
+          if (this.canvas.width === 2048) {
+            const pixels = this.getImageData(800,530,480,500).data;
+            faceCenterEmpty = !pixels.some((channel,i) => i%4===3 && channel>0);
           }
         };
-        window.qaMarks = () => ({corner:cornerColors.at(-1),emblem:emblems.at(-1)});
+        window.qaMarks = () => ({corner:cornerColors.at(-1), reel, faceCenterEmpty});
       },{performance});
       const page=await ctx.newPage(), errors=[];
       page.on('pageerror',e=>errors.push(e.message));
@@ -92,17 +99,20 @@ try {
         const url = document.querySelector('#viewport').dataset.catalogUrl;
         return (await (await fetch(url)).json()).records;
       });
-      const emblems = new Set();
+      const profiles = new Set();
       for (const kind of ['章节研读','课程对读','Jam 作品分析','GDC 精读']) {
         const index = records.findIndex(record => record.kind === kind);
         assert.ok(index >= 0,kind);
         await page.evaluate(index => window.rhine.select(index),index);
         await stable('archive');
         await page.waitForFunction(id => window.rhine.stats().selected === id, records[index].id);
-        emblems.add(await page.evaluate(() => window.qaMarks().emblem));
+        const marks = await page.evaluate(() => window.qaMarks());
+        assert.equal(marks.faceCenterEmpty,true,'The canvas over the reels should be transparent');
+        assert.ok(marks.reel.slots?.[0]>0 && marks.reel.shape?.length===4,kind);
+        profiles.add(JSON.stringify(marks.reel));
+        if (name==='desktop') await page.screenshot({path:join(out,'reels-'+index+'.png')});
       }
-      assert.ok([...emblems].every(Number.isInteger));
-      assert.equal(emblems.size,4);
+      assert.equal(profiles.size,4,'Selected records must use distinct reel profiles');
       const lane=0;
       await page.locator('.spine-index button').nth(lane).click();
       const first=await page.locator('#record-full').getAttribute('href');
@@ -113,13 +123,15 @@ try {
       await stable('detail');
       const detail=await snapshot('detail');
       assert.equal(detail.selectedLane,lane);
-      assert(Number.isInteger(detail.marks.emblem));
+      assert.equal(detail.marks.faceCenterEmpty,true);
+      assert.ok(detail.marks.reel.slots?.[0]>0);
       rows.push(detail);
       await page.screenshot({path:join(out,name+'-detail.png')});
       await page.locator('[data-action="model-viewer"]').click();
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
-      assert.equal(await page.evaluate(() => window.qaMarks().emblem), detail.marks.emblem);
+      assert.deepEqual(await page.evaluate(() => window.qaMarks().reel), detail.marks.reel);
+      assert.equal(await page.evaluate(() => window.qaMarks().faceCenterEmpty),true);
       rows.push(await snapshot('viewer'));
       await page.screenshot({path:join(out,name+'-viewer.png')});
       await page.locator('[data-viewer="close"]').click();

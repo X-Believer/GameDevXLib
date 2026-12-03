@@ -1,5 +1,6 @@
 import { bootMotion } from "./boot-motion";
-import { bootBrand, bootMarkContour, leadingChevron, trailingChevron } from "./brand";
+import { bootBrand } from "./brand";
+import { ArchiveLogoMotion } from "./archive-logo";
 import { BootLettering } from "./boot-lettering";
 
 const ns = "http://www.w3.org/2000/svg";
@@ -12,17 +13,13 @@ const arc = (r: number, start: number, sweep: number, x = 960, y = 540) => {
 
 export class BootSequence {
   private nodes: Map<string, HTMLElement> = new Map();
-  private contour: SVGPathElement;
-  private letters: SVGTextElement;
-  private plus: SVGPathElement;
-  private minus: SVGPathElement;
+  private archiveLogo: ArchiveLogoMotion;
   private brandLines: HTMLElement[];
   private scanPaths: SVGPathElement[];
   private orbitDots: SVGCircleElement[];
   private core: SVGCircleElement;
   private satellites: SVGCircleElement[];
   private caps: SVGCircleElement[];
-  private catalogWelcome: HTMLElement;
   private poweredHTML: string;
   private accessLettering: BootLettering;
   private authLettering: BootLettering;
@@ -40,27 +37,7 @@ export class BootSequence {
       ".boot-background svg",
       ".boot-white",
     ].forEach((s) => this.nodes.set(s, stage.querySelector<HTMLElement>(s)!));
-    const mark = stage.querySelector<SVGSVGElement>(".boot-logo svg")!;
-    const original = mark.querySelector("path")!;
-    this.contour = original;
-    this.contour.setAttribute("d", bootMarkContour);
-    this.contour.setAttribute("pathLength", "1");
-    const symbols = mark.querySelector("path:not([pathLength])")!;
-    this.plus = document.createElementNS(ns, "path");
-    this.plus.setAttribute("d", leadingChevron);
-    this.minus = document.createElementNS(ns, "path");
-    this.minus.setAttribute("d", trailingChevron(44));
-    [this.plus, this.minus].forEach((p) => {
-      p.setAttribute("stroke", "currentColor");
-      p.setAttribute("stroke-width", "8");
-      p.setAttribute("fill", "none");
-      p.setAttribute("stroke-linejoin", "bevel");
-      mark.insertBefore(p, symbols);
-    });
-    symbols.remove();
-    this.letters = mark.querySelector("text")!;
-    this.letters.setAttribute("text-anchor", "start");
-    this.letters.setAttribute("x", "20");
+    this.archiveLogo = new ArchiveLogoMotion(stage.querySelector(".boot-logo svg")!);
     this.brandLines = Array.from(
       stage.querySelector(".brand")!.children,
     ) as HTMLElement[];
@@ -89,7 +66,6 @@ export class BootSequence {
       this.core.parentElement!.appendChild(cap);
       return cap;
     });
-    this.catalogWelcome = stage.querySelector<HTMLElement>(".catalog-welcome")!;
     this.poweredHTML = this.el(".powered").innerHTML;
     new BootLettering(this.brandLines[0], ["brand"]).setText(bootBrand.name);
     // Bind after collecting the original ring paths. Phrase artwork also has
@@ -113,29 +89,8 @@ export class BootSequence {
     this.accessLettering.setText(s.access);
     this.opacity(".access-text", s.accessOpacity);
     this.opacity(".boot-logo", s.logoOpacity);
-    this.el(".boot-logo").style.transform =
-      `translate(${s.logo.offsetX}px, 1px)`;
-    this.contour.style.strokeDasharray = `${s.logo.length} ${1 - s.logo.length}`;
-    this.contour.style.strokeDashoffset = String(-s.logo.start);
-    this.contour.setAttribute("stroke-width", String(s.logo.strokeWidth));
-    // Preserve the SVG text node once each revealed letter is in place. Replacing
-    // it every frame invalidates glyph rasterization under the moving HUD.
-    if (this.letters.textContent !== s.logoLetters)
-      this.letters.textContent = s.logoLetters;
-    this.plus.style.opacity = this.minus.style.opacity =
-      s.logo.symbolScale > 0 ? "1" : "0";
-    this.plus.setAttribute(
-      "transform",
-      `translate(${s.logo.plusX} 70) rotate(${s.logo.plusAngle}) scale(${s.logo.symbolScale}) translate(-69 -70)`,
-    );
-    this.minus.setAttribute(
-      "d",
-      trailingChevron(s.logo.minusWidth),
-    );
-    this.minus.setAttribute(
-      "transform",
-      `translate(${s.logo.minusX} 70) scale(${s.logo.symbolScale})`,
-    );
+    const offset = s.logoOpacity ? this.archiveLogo.draw(t*25) : 0;
+    this.el(".boot-logo").style.transform = `translate(${offset}px, 1px)`;
     this.opacity(".auth-status", s.authOpacity);
     this.authLettering.setText(s.auth);
     this.opacity(".brand", 1);
@@ -149,15 +104,6 @@ export class BootSequence {
       `inset(0 ${100 * (1 - s.poweredLetters / bootBrand.powered.length)}% 0 0)`;
     this.opacity(".scan", s.scanVisible);
     if (s.scanVisible) this.renderScan(s);
-    if (this.catalogWelcome.getAttribute("aria-hidden") !== String(!s.welcomeVisible))
-      this.catalogWelcome.setAttribute("aria-hidden", String(!s.welcomeVisible));
-    if (s.welcomeVisible) {
-      const tIn = Math.min(1, Math.max(0, (t - 22.76) / 0.8));
-      const progress = tIn * tIn * (3 - 2 * tIn);
-      this.catalogWelcome.style.setProperty("--intro-progress", String(progress));
-      this.catalogWelcome.style.opacity = String(Math.min(1, tIn * 3) * s.welcomeOpacity);
-      this.catalogWelcome.style.transform = `scale(${s.welcomeScale})`;
-    }
     this.opacity("#boot-background", s.backgroundOpacity);
     this.opacity(".boot-white", s.white);
     this.el(".boot-background svg").style.transform =
@@ -233,7 +179,6 @@ export class BootSequence {
     this.el(".scan > span").style.fontSize = `${s.scanFont}px`;
   }
   reset() {
-    this.catalogWelcome.setAttribute("aria-hidden", "true");
     // Restore shared corner branding when skipping at any intermediate frame.
     [".brand", ".powered"].forEach((key) =>
       this.el(key).removeAttribute("style"),

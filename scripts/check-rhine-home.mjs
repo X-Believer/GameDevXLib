@@ -35,9 +35,6 @@ const viewport = { width: 1600, height: 900 };
 const frames = [
   { name: 'logo', time: 7, targets: ['.boot-logo', '.brand', '.auth-status'] },
   { name: 'scan', time: 15.3, targets: ['.scan', '.scan-core', '.auth-status'] },
-  // The catalog cover has its own typography and geometry. Compare only its
-  // common film viewport, phase and frame with the historical reference.
-  { name: 'welcome', time: 19.6, targets: ['.boot'] },
   { name: 'archive', targets: ['.brand', '.archive-callout', '.system-nav', '.archive-navigation', '.column-navigation', '.archive-counter'] },
 ];
 const report = { browser: browser.version(), viewport, deviceScaleFactor: 1, captures: {}, comparisons: [], checks: [] };

@@ -56,34 +56,6 @@ export const brandTrack = (frame: number, line: number) => {
   };
 };
 
-// Frames 590–591 cut the layer out; its spatial trajectory keeps advancing.
-const highlightKeys: readonly Key[] = [
-  [588, 4],
-  [589, 39],
-  [592, 225],
-  [593, 261],
-  [594, 288],
-  [595, 310],
-  [596, 328],
-  [597, 343],
-  [598, 356],
-  [599, 366],
-  [600, 375],
-  [601, 382],
-  [602, 389],
-  [603, 394],
-  [604, 398],
-  [605, 402],
-  [606, 405],
-  [607, 407],
-  [608, 408],
-  [609, 409],
-  [610, 410],
-  [611, 410],
-];
-export const companyTrack = (frame: number) =>
-  track(highlightKeys, frame) / 410;
-
 export function scanTrack(frame: number) {
   const value = (keys: readonly Key[]) => track(keys, frame);
   const rad = Math.PI / 180;

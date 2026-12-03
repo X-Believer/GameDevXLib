@@ -1,0 +1,52 @@
+.logo-replay {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.logo-replay svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.logo-replay svg text, .boot-logo svg text {
+  font-family: GDXEntryBrand, MiSans, system-ui, sans-serif;
+}
+.logo-replay:hover, .logo-replay:active, .logo-replay[data-replaying] { color: #ddc69c; }
+.logo-replay:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.archive-shelf-logo {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 74px;
+  left: 50%;
+  translate: -50% 0;
+  width: 204px;
+  color: var(--theme-ink, #e2e9e5);
+}
+#stage[data-mode="archive"]:not([data-workbench="true"]) .archive-shelf-logo { display: inline-grid; }
+:is([data-layout="compact"], [data-layout="portrait"]) .archive-shelf-logo {
+  top: calc(var(--top-edge) + 56px);
+  left: var(--edge);
+  translate: none;
+  width: clamp(94px, 17vw, 142px);
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  [data-layout="compact"] .archive-shelf-logo { top: calc(var(--top-edge) + 43px); width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-replay { transition: none; }
+}

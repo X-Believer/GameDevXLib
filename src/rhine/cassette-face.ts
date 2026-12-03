@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { editionPath } from "./cassette-editions";
 
 export const cornerColor = "#ddc69c";
 
@@ -43,33 +42,10 @@ export function faceMesh(texture: THREE.Texture) {
   return face;
 }
 
-export function paintFace(canvas: HTMLCanvasElement, kind: string | undefined, paintLabel: (c: CanvasRenderingContext2D) => void) {
+export function paintFace(canvas: HTMLCanvasElement, paintLabel: (c: CanvasRenderingContext2D) => void) {
   const c = canvas.getContext("2d")!;
   c.clearRect(0, 0, canvas.width, canvas.height);
   c.save();
-  if (kind) {
-    c.save();
-    c.translate(1036, 837);
-    const frame = new Path2D("M-123-239H123L226-136V136L123 239H-123L-226 136V-136Z");
-    c.fillStyle = "#182328";
-    c.fill(frame);
-    c.lineWidth = 5;
-    c.strokeStyle = cornerColor;
-    c.stroke(frame);
-    c.strokeStyle = "#677479";
-    c.lineWidth = 2;
-    c.scale(.92, .92);
-    c.stroke(frame);
-    c.scale(13,13);
-    c.translate(-12,-12);
-    c.strokeStyle = "#f2deb5";
-    c.lineWidth = 1.35;
-    c.lineCap = "round";
-    c.lineJoin = "round";
-    c.stroke(new Path2D(editionPath(kind)));
-    c.restore();
-  }
-  // Keep the provenance label in the original corner, away from the emblem.
   c.translate(242, 150);
   c.scale(.48, .48);
   paintLabel(c);
