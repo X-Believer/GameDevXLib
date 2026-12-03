@@ -22,6 +22,17 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [原创欢迎片头](docs/screenshots/field-guide/welcome-desktop.png) · [轻量资料目录](docs/screenshots/field-guide/directory-desktop.jpg)
 
+## 从一个开发问题开始
+
+| 你在研究什么 | 可以先打开 |
+| --- | --- |
+| UE 网络与界面 | [为什么把会话放进 GameInstance 子系统？](https://x-believer.github.io/GameDevXLib/notes/sessions-game-instance-owner/) · [ORM 纹理与材质通道](https://x-believer.github.io/GameDevXLib/notes/editor-orm-texture-wiring/) |
+| GAS 代码 | [佩戴加生命上限的装备，当前生命怎样变化？](https://x-believer.github.io/GameDevXLib/notes/gas-source-max-percent/) · [UE 学习仓库索引](https://x-believer.github.io/GameDevXLib/notes/shuyang-projects/) |
+| 游戏设计和制作 | [《绝区零》的六分街](https://x-believer.github.io/GameDevXLib/notes/postmortem-zenless-sixth-street/) · [GMTK 作品 Caw Across Time](https://x-believer.github.io/GameDevXLib/notes/jam-caw-across-time/) |
+| 引擎架构与书籍 | [手机 QQ 怎样在聊天和 UE 间切换？](https://x-believer.github.io/GameDevXLib/notes/book-tencent-iii-ue-mobile-host/) · [从邻居查询理解空间分区](https://x-believer.github.io/GameDevXLib/notes/pattern-spatial-partition/) |
+
+在任一文章打开「阅读配乐」，选曲后即可边听边读。15 首开放许可原声支持免账号连续播放；另有 10 个米哈游游戏官方视频节目与 6 个 Spotify 曲目入口。GDC 档案加载影片时会暂停音乐。视频节目需要保持播放器可见，外部服务的播放范围取决于地区和账号。[曲目来源与署名](NOTICES.md#阅读配乐)
+
 ## 本地开发
 
 使用 Node.js 22 与 npm，在仓库根目录执行：

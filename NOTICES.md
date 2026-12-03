@@ -10,13 +10,13 @@
 
 ## 第三方播放器
 
-选曲链接指向作曲者在 Spotify 上发行的曲目。曲名、游戏名和作曲者用于识别录音。Spotify 提供播放器、封面和播放许可；曲库、账号与地区会影响实际可听范围。展开面板、选择曲目后，点击加载才会向 Spotify 发出请求。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
+Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。展开面板、选择曲目后，点击加载才会向 Spotify 发出请求。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
 
 档案中的录像来自 GDC 和 Unreal Engine 官方频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人；页面仅提供官方嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)
 
 ### 阅读配乐
 
-音频在读者选曲并点击加载后从开发者仓库串流，保留原录音。原始文件由相应项目维护，本站仅提供播放与来源入口。
+免会员的 OGG 音频在读者选曲并点击加载后从相应游戏的开发者仓库串流，保留原录音。原始文件由相应项目维护，本站仅提供播放与来源入口。
 
 | 游戏和录音 | 署名 | 许可和出处 |
 | --- | --- | --- |

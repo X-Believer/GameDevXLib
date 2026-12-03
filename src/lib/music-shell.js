@@ -112,6 +112,17 @@ pick.addEventListener('change', () => {
 });
 expand.onclick = () => openPanel(panel.hidden);
 pause.onclick = async () => {
+  if (spotify) {
+    spotify.togglePlay();
+    return;
+  }
+  if (youtube && youtube.getPlayerState?.() !== 1) {
+    openPanel(true);
+    const frame = youtube.getIframe();
+    frame.scrollIntoView({block: 'nearest'});
+    frame.focus();
+    return;
+  }
   if (audio?.paused) {
     const run = version;
     try { await audio.play(); }
@@ -177,6 +188,10 @@ document.querySelector('#load').onclick = async () => {
       api.createController(node, {uri: 'spotify:track:' + id, height: 152}, controller => {
         if (run !== version) { controller.destroy(); return; }
         spotify = controller;
+        pause.textContent = '播放';
+        controller.addListener('playback_update', ({data}) => {
+          if (run === version) pause.textContent = data.isPaused ? '播放' : '暂停';
+        });
         pause.disabled = false;
         hint.textContent = '通过 Spotify 控件播放，实际可听时长取决于账号和地区。';
       });
@@ -193,6 +208,7 @@ document.querySelector('#load').onclick = async () => {
           onReady(event) {
             if (run !== version) return;
             pause.disabled = false;
+            pause.textContent = '打开视频';
             hint.textContent = '在官方视频中点播放。收起曲库或离开标签页会暂停视频。';
             if (panel.hidden || document.hidden) event.target.pauseVideo();
             guardVisibility = new IntersectionObserver(entries => {
@@ -201,7 +217,9 @@ document.querySelector('#load').onclick = async () => {
             guardVisibility.observe(event.target.getIframe());
           },
           onStateChange(event) {
-            if (run === version && event.data === 1 && (panel.hidden || document.hidden)) event.target.pauseVideo();
+            if (run !== version) return;
+            pause.textContent = event.data === 1 ? '暂停' : '打开视频';
+            if (event.data === 1 && (panel.hidden || document.hidden)) event.target.pauseVideo();
           },
           onError: failure,
         },

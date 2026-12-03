@@ -242,6 +242,11 @@ footer.shell {
   gap: 12px;
   margin: 22px 0;
 }
+.facets label,
+.facets select {
+  min-width: 0;
+  max-width: 100%;
+}
 .facets label {
   display: flex;
   align-items: center;
@@ -391,6 +396,10 @@ footer.shell {
   }
   .facets {
     gap: 8px;
+  }
+  .facets label {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
   }
   .library,
   .reader {

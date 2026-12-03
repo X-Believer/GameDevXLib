@@ -4,7 +4,7 @@ import { notes } from '../lib/catalog.js';
 import { sitePath, notePath } from '../lib/paths.js';
 
 const collection = notes.filter(note => note.categories.includes('gdc') && note.year);
-const materials = ['全场转录精读', '作者讲稿精读', '讲义精读'];
+const materials = ['全场转录精读', '全场作者讲稿精读', '作者讲稿精读', '讲义精读'];
 const readings = materials.map(status => ({
   status, count: collection.filter(note => note.status === status).length,
   href: sitePath('library/?' + new URLSearchParams({ category: 'gdc', status })),
