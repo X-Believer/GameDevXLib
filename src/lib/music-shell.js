@@ -63,6 +63,7 @@ function readable(value) {
 let current = readable(initial.get('read')) || new URL(base+'browse/', location.origin);
 history.replaceState({reader:current.href}, '', current.href);
 let firstLoad = true;
+let pendingUrl;
 
 function showDock(visible) {
   dock.classList.toggle('is-hidden', !visible);
@@ -79,17 +80,28 @@ function openPanel(open) {
 }
 function navigate(url, push) {
   current = url;
+  pendingUrl = url.href;
   if (push) history.pushState({reader:url.href}, '', url.href);
   reader.contentWindow.location.replace(url.href);
 }
 window.addEventListener('popstate', () => {
   const url = readable(location.href);
-  if (url && reader.contentWindow.location.href !== url.href) navigate(url,false);
+  if (url && (pendingUrl || reader.contentWindow.location.href) !== url.href) navigate(url,false);
 });
 reader.addEventListener('load', () => {
   let doc, url;
   try { doc = reader.contentDocument; url = readable(reader.contentWindow.location.href); } catch { return; }
   if (!doc || !url) return;
+  if (pendingUrl && pendingUrl !== url.href) {
+    const expected = new URL(pendingUrl);
+    const initiated = reader.contentWindow.performance.getEntriesByType('navigation')[0]?.name;
+    // Search can normalize its URL before load. The entry screen may honour a saved locale or lightweight mode.
+    const entryRedirect = [rootBase,rootBase+'en/'].includes(expected.pathname) &&
+      [rootBase,rootBase+'en/',rootBase+'browse/',rootBase+'en/browse/'].includes(url.pathname);
+    expected.hash = '';
+    if (initiated !== expected.href && !entryRedirect) return;
+  }
+  pendingUrl = undefined;
   current = url;
   history.replaceState({reader:url.href}, '', url.href);
   document.title = doc.title;
@@ -111,11 +123,19 @@ reader.addEventListener('load', () => {
     if (target.origin !== location.origin) {link.target='_blank';link.rel='noopener';return;}
     if ([rootBase+'music/',rootBase+'en/music/'].includes(target.pathname)) {event.preventDefault();openPanel(true);return;}
     if (!readable(target) || !target.pathname.endsWith('/')) return;
-    if (target.pathname === url.pathname && target.search === url.search && target.hash) return;
+    if (target.pathname === current.pathname && target.search === current.search && target.hash) return;
     event.preventDefault();
     navigate(target,true);
   });
-  reader.contentWindow.addEventListener('hashchange', () => history.replaceState({reader:reader.contentWindow.location.href},'',reader.contentWindow.location.href));
+  function syncAddress() {
+    const next = readable(reader.contentWindow.location.href);
+    if (!next || pendingUrl || next.href === location.href) return;
+    current = next;
+    history.replaceState({reader:next.href},'',next.href);
+  }
+  for (const event of ['hashchange','popstate','gdx:reader-location']) {
+    reader.contentWindow.addEventListener(event,syncAddress);
+  }
 });
 
 let index = 0;

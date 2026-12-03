@@ -33,7 +33,7 @@ if (launcher && window === window.top) {
     const url = new URL(launcher.dataset.launchUrl, location.origin);
     url.searchParams.set('read', reader.pathname + reader.search + reader.hash);
     url.searchParams.set('transport', action);
-    const y = document.body.classList.contains('archive-folio') ? document.body.scrollTop : window.scrollY;
+    const y = document.querySelector('.folio-scroll')?.scrollTop ?? window.scrollY;
     if (y > 0) url.searchParams.set('y', String(Math.round(y)));
     const demo = document.querySelector('.study-navigator select');
     if (demo) url.searchParams.set('demo', demo.value);

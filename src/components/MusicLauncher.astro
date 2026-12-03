@@ -14,7 +14,7 @@ const initial = soundtrackGroups.flatMap(group => group.tracks)[0];
   html[data-dock-foot] {--dock-height:calc(67px + env(safe-area-inset-bottom))}
   @media(max-width:650px){html[data-dock-foot]{--dock-height:calc(55px + env(safe-area-inset-bottom))}}
   html[data-dock-foot="hidden"] {--dock-height:calc(29px + env(safe-area-inset-bottom))}
-  html[data-dock-foot] body.archive-folio {position:fixed;inset:0 0 var(--dock-height);overflow:auto;overscroll-behavior:contain}
+  html[data-dock-foot] .folio-scroll {height:calc(100dvh - var(--dock-height));overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
   html[data-dock-foot] #viewport {height:calc(100dvh - var(--dock-height))}
   html[data-dock-foot] :is(#gdx-connect,#viewport > #loading) {bottom:var(--dock-height);height:auto;max-height:calc(100dvh - var(--dock-height))}
 </style>

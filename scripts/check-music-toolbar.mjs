@@ -55,6 +55,66 @@ async function openToolbar(page) {
   return page.frameLocator('#reading');
 }
 
+async function checkReadingPosition() {
+  const viewport = {width:Number(values.width || 390), height:800};
+  const context = await browser.newContext({viewport});
+  const page = await context.newPage();
+  try {
+    // Capture the real click handler's destination without replacing a
+    // developer's OS clipboard when the regression runs against localhost.
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+      configurable:true, value:{async writeText(value){window.lastParagraphLink = value;}},
+    }));
+    await page.route('https://open.spotify.com/embed/iframe-api/v1', route => route.fulfill({
+      contentType:'text/javascript', body:'('+installTestProvider.toString()+')()',
+    }));
+    await page.goto(new URL(article, base).href);
+    const folio = page.locator('.folio-scroll');
+    const paragraphs = folio.locator('.prose p[id]');
+    const firstLink = paragraphs.first().locator('a.permalink');
+    const firstUrl = await firstLink.evaluate(link => link.href);
+    await firstLink.click();
+    await page.waitForFunction(expected => window.lastParagraphLink === expected, firstUrl);
+
+    // Wheel the reading surface to its end as a reader would. An oversized
+    // clipped body used to leave this footer unreachable on some viewports.
+    await page.mouse.move(viewport.width / 2, viewport.height / 2);
+    await page.mouse.wheel(0, await folio.evaluate(el => el.scrollHeight * 2));
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.folio-scroll');
+      return el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop <= 2;
+    });
+    const footerBottom = await folio.locator('footer').evaluate(el => el.getBoundingClientRect().bottom);
+    const dockTop = await page.locator('.music-launcher').evaluate(el => el.getBoundingClientRect().top);
+    assert(footerBottom <= dockTop + 2, 'music launcher covers the end of the article');
+
+    // Start the player from the middle of the article, with the library
+    // closed so the before/after reader viewports are comparable.
+    const count = await paragraphs.count();
+    assert(count >= 3, 'reading-position fixture needs several real paragraphs');
+    const paragraph = paragraphs.nth(Math.floor(count / 2));
+    await paragraph.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
+    const id = await paragraph.getAttribute('id');
+    const originalY = await folio.evaluate(el => el.scrollTop);
+    assert(originalY > 100, 'reading-position fixture did not scroll');
+    await page.locator('.music-launcher [data-act="start"]').click();
+    await page.waitForFunction(expected => {
+      const reader = document.querySelector('#reading');
+      const doc = reader?.contentDocument;
+      return doc?.getElementById(expected.id) &&
+        Math.abs(reader.contentWindow.scrollY - expected.y) <= 4 &&
+        document.querySelector('#dock')?.hasAttribute('data-playing');
+    }, {id, y:originalY});
+    const target = await page.locator('#reading').evaluate((reader, key) => {
+      const rect = reader.contentDocument.getElementById(key).getBoundingClientRect();
+      return {top:rect.top,bottom:rect.bottom,height:reader.clientHeight};
+    }, id);
+    assert(target.top < target.height && target.bottom > 0, 'selected paragraph lost after starting music');
+    assert.equal(new URL(page.url()).pathname, new URL(article, base).pathname);
+    report.article={width:viewport.width,permalink:true,footerReachable:true,scrollRestored:true};
+  } finally {await context.close();}
+}
+
 async function checkLive() {
   const page=await browser.newPage();
   try {
@@ -194,10 +254,14 @@ async function checkControls() {
     await page.waitForURL(new URL('gdc/',base).href);
     await reader.locator('a[href$="/'+article+'"]').first().click();
     await page.waitForURL(new URL(article,base).href);
+    await reader.locator('.screening summary').waitFor();
     assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
     await page.evaluate(()=>history.back());
     await page.waitForURL(new URL('gdc/',base).href);
-    await reader.locator('a[href$="/'+article+'"]').first().waitFor();
+    await page.waitForFunction(expected => {
+      const frame = document.querySelector('#reading');
+      return frame.contentWindow.location.href === expected && frame.contentDocument.readyState === 'complete';
+    }, new URL('gdc/',base).href);
     await page.evaluate(()=>history.forward());
     await page.waitForURL(new URL(article,base).href);
     assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
@@ -223,6 +287,7 @@ async function checkControls() {
 }
 
 try {
+  await checkReadingPosition();
   await checkControls();
   await checkRecovery();
   if(values.live) await checkLive();
