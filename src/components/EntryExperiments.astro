@@ -1,0 +1,69 @@
+---
+import EntrySweep from './EntrySweep.astro';
+import { experiments } from '../lib/study-scenes.js';
+import { sitePath } from '../lib/paths.js';
+---
+<EntrySweep>
+  <nav class="study-navigator" data-notes={sitePath('notes/')} aria-label="切换首页互动实验" hidden>
+    <select aria-label="选择互动实验">
+      {experiments.map((item, index) => <option value={index}>{String(index + 1).padStart(2, '0')} / 10　{item.name}</option>)}
+    </select>
+    <button type="button" data-previous aria-label="上一个实验">←</button>
+    <button type="button" data-next aria-label="下一个实验">→</button>
+  </nav>
+  <template id="study-view">
+    <header>
+      <div class="study-source">机制推演 <span>/</span> <b data-subject></b></div>
+      <h2 id="entry-study-title"></h2>
+    </header>
+    <fieldset>
+      <legend>比较实验条件</legend>
+      <div class="study-diagram">
+        <svg viewBox="0 0 530 215" role="img" aria-label="实验示意图">
+          <defs>
+            <pattern id="study-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+              <rect width="8" height="8" fill="#405663"/><path d="M0 0V8" stroke="#a8bdc4" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <g data-plot></g>
+        </svg>
+      </div>
+      <div class="study-modes">
+        {[0,1].map(i=><label><input type="radio" name="study-condition" value={i}/><span></span></label>)}
+      </div>
+      <div class="study-readout" role="status" aria-atomic="true"></div>
+      <div class="query-transport">
+        <button type="button" data-play>播放一次</button><button type="button" data-step>下一步</button>
+        <span class="frame-count" aria-hidden="true"></span>
+      </div>
+    </fieldset>
+    <a class="study-link"><b></b><span aria-hidden="true">↗</span></a>
+  </template>
+</EntrySweep>
+<script>
+  import { mountExperiments } from '../lib/study-gallery.js';
+  const nav = document.querySelector<HTMLElement>('.study-navigator');
+  if (nav) mountExperiments(nav);
+</script>
+<style is:global>
+  .entry-study .study-navigator[hidden] { display:none; }
+  .entry-study .study-navigator {
+    display:flex; align-items:center; gap:4px; margin:-6px 0 11px;
+    border-bottom:1px solid #43535b;
+  }
+  .entry-study .study-navigator :is(select,button) {
+    min-height:44px; margin:0; padding:4px 10px; border:0; border-radius:0;
+    color:#d8c199; background:transparent; cursor:pointer;
+    font:550 13px/1.3 system-ui,sans-serif; letter-spacing:.03em;
+  }
+  .entry-study .study-navigator select { min-width:0; max-width:calc(100% - 100px); margin-right:auto; color-scheme:dark; }
+  .entry-study .study-navigator select option { color:#e4e9e6; background:#192932; }
+  .entry-study .study-navigator button { display:grid; place-content:center; width:44px; font:500 21px/1 system-ui,sans-serif; }
+  .entry-study .study-navigator button:hover { background:#293841; color:#f5d9a9; }
+  .entry-study .study-navigator :is(select,button):focus-visible { outline:2px solid #e8c488; outline-offset:-3px; }
+  .entry-study [data-subject], .entry-study .study-link b { font-weight:inherit; }
+  @media (max-height:600px) and (min-width:700px) {
+    .entry-study .study-navigator { margin-block:-8px 4px; }
+  }
+</style>
+

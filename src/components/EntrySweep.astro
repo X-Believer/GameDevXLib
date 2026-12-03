@@ -33,6 +33,7 @@ const sweepLength = +Math.hypot(hitX - startX, hitY - startY).toFixed(2);
 const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).toFixed(2);
 ---
 <section class="entry-study" aria-labelledby="entry-study-title">
+  <slot />
   <header>
     <div class="study-source">UE 5.3.2 <span>/</span> 场景查询</div>
     <Heading id="entry-study-title">球穿过了墙吗？</Heading>
