@@ -7,7 +7,6 @@ const medium = document.querySelector('#medium');
 const pause = document.querySelector('#pause');
 const source = document.querySelector('#source');
 const hint = document.querySelector('#hint');
-source.target='_blank'; source.rel='noopener';
 function readable(input) {
   if (!input) return null;
   try {
@@ -45,58 +44,170 @@ reader.addEventListener('load',()=>{
   reader.contentWindow.addEventListener('hashchange',()=>{history.replaceState({reader:reader.contentWindow.location.href},'',reader.contentWindow.location.href)});
 });
 function openPanel(open) {
-  if(!open && activeType==='yt')stopMusic();
-  panel.hidden=!open;expand.textContent=open?'收起曲库':'展开曲库';expand.setAttribute('aria-expanded',String(open));
+  if (!open && activeType === 'yt') stopMusic();
+  panel.hidden = !open;
+  expand.textContent = open ? '收起曲库' : '展开曲库';
+  expand.setAttribute('aria-expanded', String(open));
 }
-let audio, spotify, yt, activeType='', generation=0;
-let spotifySDK,youtubeSDK;
-function sdk(name,url) {
-  return new Promise((resolve,reject)=>{
-    window[name]=resolve;
-    const script=document.createElement('script');script.src=url;script.onerror=()=>{script.remove();reject(new Error('无法连接播放器'))};document.head.append(script);
+
+let audio, spotify, youtube;
+let spotifySDK, youtubeSDK;
+let activeType = '';
+let version = 0;
+let guardVisibility;
+
+function sdk(callback, url) {
+  return new Promise((resolve, reject) => {
+    window[callback] = resolve;
+    const script = document.createElement('script');
+    script.src = url;
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('无法连接播放器'));
+    };
+    document.head.append(script);
   });
 }
-function stopMusic() {audio?.pause();spotify?.pause();yt?.pauseVideo?.();}
-function discard() {
-  ++generation; stopMusic();spotify?.destroy?.();yt?.destroy?.();audio=spotify=yt=null;
-  medium.replaceChildren();activeType='';pause.disabled=true;
+
+function stopMusic() {
+  audio?.pause();
+  spotify?.pause();
+  youtube?.pauseVideo?.();
 }
-function selection() {
-  const [type,id]=pick.value.split(':');
-  const href=type==='ogg'?'https://play0ad.com/media/music/':type==='yt'?'https://www.youtube.com/watch?v='+id:'https://open.spotify.com/track/'+id;
-  source.href=href;
+
+function resetPlayer() {
+  version++;
+  guardVisibility?.disconnect();
+  stopMusic();
+  spotify?.destroy();
+  youtube?.destroy?.();
+  if (audio) {
+    audio.removeAttribute('src');
+    audio.load();
+  }
+  audio = spotify = youtube = guardVisibility = undefined;
+  activeType = '';
+  medium.replaceChildren();
+  pause.disabled = true;
+  pause.textContent = '暂停';
 }
-try{const saved=localStorage.getItem('gdx-music-choice');if([...pick.options].some(o=>o.value===saved))pick.value=saved;}catch{}
-selection();
-pick.addEventListener('change',()=>{selection();try{localStorage.setItem('gdx-music-choice',pick.value)}catch{}});
-expand.onclick=()=>openPanel(panel.hidden);
-pause.onclick=()=>{stopMusic();hint.textContent='已暂停，可在曲库中继续播放。'};
-window.addEventListener('message',e=>{
-  if(e.origin!==location.origin || e.source!==reader.contentWindow)return;
-  if(e.data?.type==='gdx:open-music')openPanel(true);
-  if(e.data?.type==='gdx:video-playing'){stopMusic();hint.textContent='讲演开始播放，阅读配乐已暂停。';}
+
+const now = document.querySelector('#now');
+const credit = document.querySelector('#credit');
+function showSelection() {
+  const selected = pick.selectedOptions[0];
+  source.href = selected.dataset.source;
+  credit.textContent = selected.dataset.credit;
+}
+
+try {
+  const saved = localStorage.getItem('gdx-music-choice');
+  if ([...pick.options].some(option => option.value === saved)) pick.value = saved;
+} catch {}
+showSelection();
+
+pick.addEventListener('change', () => {
+  showSelection();
+  try { localStorage.setItem('gdx-music-choice', pick.value); } catch {}
 });
-document.querySelector('#load').onclick=async()=>{
-  discard();
-  const run=generation;
-  const [type,id]=pick.value.split(':');
-  const node=document.createElement('div');medium.append(node);activeType=type;
-  document.querySelector('#now').textContent=pick.selectedOptions[0].text;
-  try{
-    if(type==='ogg'){
-      audio=document.createElement('audio');audio.controls=true;audio.loop=true;audio.src='https://raw.githubusercontent.com/0ad/0ad/master/binaries/data/mods/public/audio/music/'+id+'.ogg';
-      node.replaceWith(audio);hint.textContent='0 A.D. 原声 · CC BY-SA 3.0。可收起曲库继续阅读。';await audio.play();
-    }else if(type==='sp'){
-      spotifySDK??=sdk('onSpotifyIframeApiReady','https://open.spotify.com/embed/iframe-api/v1').catch(e=>{spotifySDK=null;throw e});
-      const api=await spotifySDK;if(run!==generation)return;
-      api.createController(node,{uri:'spotify:track:'+id,height:152},c=>{if(run!==generation){c.destroy();return;}spotify=c;pause.disabled=false;});
-      hint.textContent='通过 Spotify 控件播放，账号和地区可能限制时长。';
-    }else{
-      youtubeSDK??=window.YT?.Player?Promise.resolve():sdk('onYouTubeIframeAPIReady','https://www.youtube.com/iframe_api').catch(e=>{youtubeSDK=null;throw e});
-      await youtubeSDK;if(run!==generation)return;
-      yt=new window.YT.Player(node,{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{playsinline:1,origin:location.origin}});
-      hint.textContent='官方公开视频。收起曲库会暂停视频；免会员音频可在收起后续播。';
+expand.onclick = () => openPanel(panel.hidden);
+pause.onclick = async () => {
+  if (audio?.paused) {
+    const run = version;
+    try { await audio.play(); }
+    catch { if (run === version) hint.textContent = '当前浏览器未能继续播放，可重新加载或打开所选音源。'; }
+  } else {
+    stopMusic();
+  }
+};
+
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== reader.contentWindow) return;
+  if (event.data?.type === 'gdx:open-music') openPanel(true);
+  if (event.data?.type === 'gdx:video-playing') {
+    stopMusic();
+    hint.textContent = '讲演已打开，阅读配乐已暂停。';
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && activeType === 'yt') stopMusic();
+});
+
+document.querySelector('#load').onclick = async () => {
+  resetPlayer();
+  const run = version;
+  const option = pick.selectedOptions[0];
+  const [type, id] = option.value.split(':');
+  const node = document.createElement('div');
+  medium.append(node);
+  activeType = type;
+  now.textContent = option.text;
+  hint.textContent = '正在连接音源…';
+  const failure = () => {
+    if (run === version) hint.textContent = '这项音源暂时无法播放。可重新加载，或使用下方的原站入口。';
+  };
+
+  try {
+    if (type === 'ogg') {
+      const player = document.createElement('audio');
+      audio = player;
+      player.controls = true;
+      player.loop = true;
+      player.src = option.dataset.audio;
+      player.setAttribute('aria-label', option.text);
+      player.addEventListener('play', () => {
+        if (run !== version) return;
+        pause.textContent = '暂停';
+        hint.textContent = '可收起曲库继续阅读，当前曲目将循环播放。';
+      });
+      player.addEventListener('pause', () => {
+        if (run === version) pause.textContent = '继续';
+      });
+      player.addEventListener('error', failure);
+      node.replaceWith(player);
+      pause.disabled = false;
+      pause.textContent = '继续';
+      await player.play();
+    } else if (type === 'sp') {
+      spotifySDK ??= sdk('onSpotifyIframeApiReady', 'https://open.spotify.com/embed/iframe-api/v1')
+        .catch(error => { spotifySDK = undefined; throw error; });
+      const api = await spotifySDK;
+      if (run !== version) return;
+      api.createController(node, {uri: 'spotify:track:' + id, height: 152}, controller => {
+        if (run !== version) { controller.destroy(); return; }
+        spotify = controller;
+        pause.disabled = false;
+        hint.textContent = '通过 Spotify 控件播放，实际可听时长取决于账号和地区。';
+      });
+    } else {
+      youtubeSDK ??= window.YT?.Player ? Promise.resolve() :
+        sdk('onYouTubeIframeAPIReady', 'https://www.youtube.com/iframe_api')
+          .catch(error => { youtubeSDK = undefined; throw error; });
+      await youtubeSDK;
+      if (run !== version) return;
+      youtube = new window.YT.Player(node, {
+        host: 'https://www.youtube-nocookie.com', videoId: id,
+        playerVars: {playsinline: 1, origin: location.origin},
+        events: {
+          onReady(event) {
+            if (run !== version) return;
+            pause.disabled = false;
+            hint.textContent = '在官方视频中点播放。收起曲库或离开标签页会暂停视频。';
+            if (panel.hidden || document.hidden) event.target.pauseVideo();
+            guardVisibility = new IntersectionObserver(entries => {
+              if (run === version && !entries.at(-1).isIntersecting) event.target.pauseVideo();
+            });
+            guardVisibility.observe(event.target.getIframe());
+          },
+          onStateChange(event) {
+            if (run === version && event.data === 1 && (panel.hidden || document.hidden)) event.target.pauseVideo();
+          },
+          onError: failure,
+        },
+      });
     }
-    if(run===generation)pause.disabled=false;
-  }catch{if(run===generation)hint.textContent='当前音源未能开始播放，可重试或打开原始音源。';}
+  } catch (error) {
+    if (error.name !== 'AbortError') failure();
+  }
 };

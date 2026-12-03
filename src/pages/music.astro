@@ -1,30 +1,28 @@
 ---
-import {tracks} from '../lib/soundtrack';
+import {soundtrackGroups} from '../lib/soundtrack';
 import {sitePath} from '../lib/paths.js';
 import ShareMeta from '../components/ShareMeta.astro';
-const free=[
- ['ogg','Albian_Nocturne','0 A.D.','Albian Nocturne'],
- ['ogg','Along_the_Nile','0 A.D.','Along the Nile'],
- ['ogg','As_Seasons_Change','0 A.D.','As Seasons Change'],
- ['yt','L9aLXYcY54k','原神','Genial Breeze of Hope'],
- ['yt','RuXa_yxZMGI','原神','Nod-Krai Main Theme · Live'],
- ['yt','zR3z8GtJB5A','绝区零','Come Alive'],
- ['yt','8DsNRWy3Q0Q','绝区零','Burning Desires · 日语版']
-];
 ---
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><ShareMeta title="阅读配乐"/><title>阅读配乐 · GameDevXLib</title></head>
 <body data-base={sitePath('')}>
 <iframe id="reading" title="档案正文" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <section id="dock" aria-label="全站配乐">
  <div class="bar"><button id="expand" aria-expanded="true" aria-controls="panel">收起曲库</button><strong id="now" aria-live="polite">阅读配乐</strong><button id="pause" disabled>暂停</button></div>
- <div id="panel"><label>选择游戏原声<select id="pick"><optgroup label="免会员音频 · 可收起续播">{free.filter(x=>x[0]==='ogg').map(([p,id,g,t])=><option value={p+':'+id}>{g} · {t}</option>)}</optgroup>
- <optgroup label="官方公开视频 · 需保持可见">{free.filter(x=>x[0]==='yt').map(([p,id,g,t])=><option value={p+':'+id}>{g} · {t}</option>)}</optgroup>
- <optgroup label="Spotify · 可能仅试听">{tracks.map(t=><option value={'sp:'+t.id}>{t.game} · {t.title}</option>)}</optgroup></select></label>
- <button id="load">加载所选曲目</button><p id="hint" role="status">加载后会连接对应音源。公开视频的可用性取决于地区。</p>
- <div id="medium"></div><a id="source" href="https://play0ad.com/media/music/">原始音源</a> · <a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md" target="_blank" rel="noopener">来源与许可</a></div>
+ <div id="panel">
+   <label for="pick">选择游戏原声</label>
+   <select id="pick">
+     {soundtrackGroups.map(group => <optgroup label={group.label}>
+       {group.tracks.map(track => <option value={group.type + ':' + track.id} data-credit={track.credit} data-audio={track.audio} data-source={track.source}>{track.game} · {track.title}</option>)}
+     </optgroup>)}
+   </select>
+   <button id="load">加载所选曲目</button>
+   <div class="attribution"><span id="credit"></span> · <a id="source" href="https://play0ad.com/media/music/" target="_blank" rel="noopener">所选音源 ↗</a> · <a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md" target="_blank" rel="noopener">来源与许可</a></div>
+   <p id="hint" role="status">加载后会连接对应音源。</p>
+   <div id="medium"></div>
+ </div>
 </section><noscript>跨页播放需要启用 JavaScript。<a href={sitePath('browse/')}>继续阅读</a></noscript>
 <script src="../lib/music-shell.js"></script>
 </body></html>
 <style is:global>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#11181b;color:#e3e7df;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}body{height:100dvh;display:flex;flex-direction:column}#reading{width:100%;flex:1 1 0;min-height:0;border:0}#dock{background:#172228;border-top:1px solid #a68b60;flex:none;padding:0 max(12px,calc((100vw - 1000px)/2)) env(safe-area-inset-bottom)}.bar{display:flex;gap:.7rem;align-items:center;min-height:46px}.bar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}button,select{font:inherit;color:#e9dfca;background:#253238;border:1px solid #67777a;min-height:44px;padding:4px 10px;border-radius:3px}button{cursor:pointer}button:disabled{opacity:.6}a{color:#e3c18b}#panel{padding:8px 0 12px;max-height:48dvh;overflow:auto;overscroll-behavior:contain}select{max-width:100%;margin:4px 8px}#medium iframe{width:min(100%,550px);height:200px;border:0}#medium audio{width:min(100%,480px)}p{margin:6px 0;color:#ced6d3}button:focus-visible,select:focus-visible{outline:2px solid #efd394}#dock [hidden]{display:none}@media(max-width:600px){select{width:100%;margin:4px 0}.bar{gap:6px}.bar button{font-size:14px}#panel{max-height:46dvh}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#11181b;color:#e3e7df;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}body{height:100dvh;display:flex;flex-direction:column}#reading{width:100%;flex:1 1 0;min-height:0;border:0}#dock{background:#172228;border-top:1px solid #a68b60;flex:none;padding:0 max(12px,calc((100vw - 1000px)/2)) env(safe-area-inset-bottom)}.bar{display:flex;gap:.7rem;align-items:center;min-height:46px}.bar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}button,select{font:inherit;color:#e9dfca;background:#253238;border:1px solid #67777a;min-height:44px;padding:4px 10px;border-radius:3px}button{cursor:pointer}button:disabled{opacity:.6}a{color:#e3c18b}#panel{padding:8px 0 12px;max-height:48dvh;overflow:auto;overscroll-behavior:contain}select{max-width:min(100%,34rem);margin:4px 8px}.attribution{font-size:.88rem;color:#c1c9c8}.attribution a{white-space:nowrap}#medium iframe{width:min(100%,550px);height:200px;border:0}#medium audio{width:min(100%,480px)}p{margin:6px 0;color:#ced6d3}button:focus-visible,select:focus-visible{outline:2px solid #efd394}#dock [hidden]{display:none}@media(max-width:600px){select{width:100%;margin:4px 0}.bar{gap:6px}.bar button{font-size:14px}#panel{max-height:46dvh}}
 </style>

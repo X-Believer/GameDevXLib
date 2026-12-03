@@ -1,7 +1,7 @@
 ---
 import {sitePath} from '../lib/paths.js';
 ---
-<a class="listen-link" href={sitePath('music/')} data-listen data-pagefind-ignore><span aria-hidden="true">♫</span> 阅读配乐</a>
+<a class="listen-link" href={sitePath('music/') + '?' + new URLSearchParams({read: Astro.url.pathname})} data-listen data-pagefind-ignore><span aria-hidden="true">♫</span> 阅读配乐</a>
 <script>
 const link=document.querySelector<HTMLAnchorElement>('[data-listen]');
 if(link){
