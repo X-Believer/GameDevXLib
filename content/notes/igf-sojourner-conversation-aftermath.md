@@ -1,0 +1,25 @@
+---
+title: "《Signs of the Sojourner》为什么让一次谈崩的对话也算进旅程？"
+subtitle: "Echodog Games 把交流做成协作出牌，再用牌组和后续关系承接误会，让玩家愿意与说过的话相处。"
+kind: "开发者访谈"
+group: "Game Developer · Road to the IGF"
+year: "2021"
+categories: ["industry","design"]
+sourceAuthors: ["Joel Couture"]
+interviewees: ["Dyala Kattan-Wright","Holly Rothrock","Zach Vinless"]
+keywords: "Signs of the Sojourner Echodog 对话系统 卡牌 关系 叙事分支 失败推进"
+status: "IGF 系列原创访谈专题研读 · 对话结果与叙事规模"
+sources: [{"label":"Echodog Games · 对话协作、后续状态与分支规模","url":"https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-","interview":{"format":"公开文字访谈","guest":"Dyala Kattan-Wright / Holly Rothrock / Zach Vinless"}}]
+---
+
+## 把“谈赢这个人”从任务目标里拿走
+
+Echodog 的开发者希望把交谈做成可以合作、也可以产生摩擦的行为。若一次没有谈拢就弹出重试，玩家会把它理解成答错了，再去寻找系统默认的正确选项。于是团队选择继续推进，让交往的累积效果体现在人物关系和牌组上。讲错一句话之后还要再见对方，下一次交谈因此多了一层意义。[开发团队谈对话为何能继续推进](https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-)
+
+## 让重要后果有回声，不必让每张牌都有专属台词
+
+部分对话根据早前结果或其他行动替换台词，另一些故事就地收束。早期方案还想按哪种符号用得最多直接影响结果，后来主要观察这次交流总体是否合拍。开发者认为抽象的牌局已能让玩家建立自己的联想，逐个回应细碎状态会增加写作规模，有些分支的实际价值也很有限。[访谈关于叙事组合数量的回答](https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-)
+
+## 测一次后续碰面，而不只测当场的反馈
+
+写两次发生在不同地点的会面。第一场允许出现误会，第二场只用一句台词和一个选项反映上回的关系。询问玩家为何改变了这次的说法，以及上次哪一步还想重试。若他说得出两次之间的联系，简短的后续就可能已足够。如果只记得各种出牌加减分，值得重新检查表达关系变化的文本和牌面反馈。

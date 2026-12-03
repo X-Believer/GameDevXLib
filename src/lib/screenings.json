@@ -24,7 +24,9 @@
     "gdc-2015-horneman-fiction": "f8VIlfTtypg",
     "gdc-2016-rain-world-grips": "sVntwsrjNe4",
     "gdc-2017-menzel-level-pacing": "FhKjv7CPUqw",
-    "gdc-2018-gage-three-reads": "YISKcRDcDJg"
+    "gdc-2018-gage-three-reads": "YISKcRDcDJg",
+    "igf-duskers-command-console": "kzQDVtysXjA",
+    "igf-qud-portable-descriptions": "jV-DZqdKlnE"
   },
   "videos": {
     "05FCjQR--Sc": {
@@ -101,6 +103,14 @@
     },
     "YISKcRDcDJg": {
       "title": "Building Games That Can Be Understood at a Glance",
+      "channel": "GDC Festival of Gaming"
+    },
+    "kzQDVtysXjA": {
+      "title": "Finding Duskers: Innovation Through Better Design Pillars",
+      "channel": "GDC Festival of Gaming"
+    },
+    "jV-DZqdKlnE": {
+      "title": "End-to-End Procedural Generation in Caves of Qud",
       "channel": "GDC Festival of Gaming"
     }
   }

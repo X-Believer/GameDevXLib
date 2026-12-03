@@ -1,6 +1,6 @@
 # GDC 各年选题与原始材料
 
-年鉴连续收录 2003–2026 年共 24 个大会年份。四场精读以作者讲稿为依据，十九场通读全场英语转录，其中十二场使用与官方录像匹配的机器转录，五场使用 GDC 官方播放器的英语字幕，一场使用现场记者整理的英语同传全文，还有一场使用 GDC Radio 节目发布方刊载的演讲与问答转录。另有两场逐页核读完整讲义，其中 Koster 的 125 页材料由作者扩写，会场口述与会后新增的结论分别标明。每场精读分别标明材料形态，读者可以按页码或时间回查。机器转录可能听错专名，有些观众提问也未收全。[转录项目说明](https://github.com/dklassic/GDC-transcript)
+年鉴连续收录 2003–2026 年共 24 个大会年份。31 场演讲精读中，23 场通读全场转录，6 场依据作者讲稿，2 场逐页核读完整讲义。6 场作者讲稿中，Ernest Adams 的两场采用作者收入学术档案的完整演说文本。四种材料在年鉴中各有检索入口。机器字幕、同期记者整理的同传以及后期扩写的讲义都在正文说明各自的覆盖范围。[年鉴与材料筛选](https://x-believer.github.io/GameDevXLib/gdc/#year-index)
 
 | 年份 | 主场次 | 已核对的材料与阅读进度 |
 | --- | --- | --- |
@@ -8,7 +8,9 @@
 | 2004 | Brian Reynolds 谈 AI 与游戏设计 | 通读 Gamasutra 为 GDC Radio 刊载的完整转录与六个观众问题，按大会讲义第 11–15 页核对城市边界、人物议程与生成内容。节目于 2006 年发行，场次属于 2004 年；Vault 的讲者栏与签名讲义、节目署名不同。35 格独立实验可复算八格归属变化。[口述](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-) · [大会讲义](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=6) |
 | 2005 | 岩田聪谈试玩与新受众 | 通读完整 GDC 录像所对应的 756 条机器字幕，并与 2005 年以新闻稿刊载的官方文字稿核对。现场操作与演讲者转述的玩家反应分别定位，正文附一个无计分 UE 原型的试玩观察方案。[GDC 录像](https://www.youtube.com/watch?v=RMrj8gdUfCU) · [同期文字稿](https://www.nintendoworldreport.com/pr/10378/satoru-iwata-gdc-keynote-transcription) |
 | 2006 | Will Wright 谈《孢子》的原型与取舍 | 已通读与官方录像同步的 1,507 段社区机器字幕，至 1:09:19 致谢。19 个时间点回查参数原型、生物编辑器与罕见星球，文末用十张星球卡演算三次访问遇到奇观的机会。[正式场次](https://www.gdcvault.com/play/1014845/Will-Wright-Keynote-What-s) · [GDC 官方录像](https://www.youtube.com/watch?v=R_1js02CGLg) |
+| 2006 | [同一场谈判换个使者，为什么就能成为另一段故事？](https://x-believer.github.io/GameDevXLib/notes/gdc-2006-adams-story-situations/) | 从 Ernest Adams 的 GDC 2006 作者讲稿看《King of Dragon Pass》，把可以重用的戏剧情境与会留下变化的人物分开设计。 全场作者讲稿精读。[作者网站 · A New Vision for Interactive Stories](https://designersnotebook.com/Lectures/New_Vision/new_vision.htm) |
 | 2007 | 青沼英二谈《黄昏公主》与《幻影沙漏》的操作设计 | 通读现场记者 Aaron Kaluszka 按 15 节刊出的英语同传人工转录，另核对大会录音入口与任天堂成品说明书。文章用四个切换落点复算镜头误转，说明带符号平均值为何会抵消真实失误。[大会录音](https://www.gdcvault.com/play/753/Reflections-of) · [同传全文](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation) |
+| 2007 | [同一道谜题加上倒计时，玩家究竟是不会解，还是来不及想？](https://x-believer.github.io/GameDevXLib/notes/gdc-2007-adams-perceived-difficulty/) | 把任务要求、时间压力、可用工具与练习经历分开观察，再决定一次失败是否真的该把剧情推向别处。 全场作者讲稿精读。[大学存档 · 附录 Q 完整讲稿，第 166 至 185 页](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168) |
 | 2008 | Portal 的关卡与写作 | 完成全场转录精读，含问答。两位讲者以第一间房、同伴方块和火坑为例。[官方录像](https://www.youtube.com/watch?v=c2YRVWZupwo) |
 | 2009 | Left 4 Dead 的合作与重玩 | 已精读 Valve 全部 71 页讲义。文章按页回查队友救助、资源分享和四个节奏阶段，附四名玩家的一次手算。现场发言全文待核。[Valve 讲义](https://cdn.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf) |
 | 2010 | Achievements Considered Harmful? | Vault 保留 Hecker 本场会议信息及录像入口。此次打开讲者旧站遇到维护页，现场发言全文待核。[GDC Vault](https://www.gdcvault.com/play/1012290/Achievements-Considered-Harmful) |
@@ -19,9 +21,13 @@
 | 2014 | 50 Camera Mistakes | 完成全场转录精读，含问答。可从具体案例回查镜头碰撞、玩家意图和运动不适。[官方录像](https://www.youtube.com/watch?v=C7307qRmlMI) |
 | 2015 | Glenn Fiedler 的网络物理 | Vault 有大会场次；作者另写了快照插值、状态同步等系列文章，适合核对算法。会场全文待核。[GDC Vault](https://www.gdcvault.com/play/1022195/Physics-for-Game-Programmers-Networking) · [讲者技术文](https://gafferongames.com/post/state_synchronization/) |
 | 2015 | Bennett Foddy 的物理手感 | 通读官方录像对应的 527 条英语机器字幕，最后一条结束于 23:58。核对《Super Pole Riders》的撑杆与运动平台挤球案例，并在 UE 5.3.2 验证离散重叠与球体扫掠的差异。Glenn Fiedler 当年的网络物理场次另列。[GDC 官方录像](https://www.youtube.com/watch?v=NwPIoVW65pE) · [作者速查表入口](https://foddy.net/blog/2017/01/physics-tips-for-game-developers/) |
+| 2015 | [把血条藏进头盔之后，叙事设计做完了吗？](https://x-believer.github.io/GameDevXLib/notes/gdc-2015-horneman-fiction/) | 从 Jurie Horneman 的生命值问题出发，对照《ICO》和两种导航做法，检验系统、世界设定和玩家理解能否同时成立。 全场转录精读。[GDC 官方 · 讲演录像](https://www.youtube.com/watch?v=f8VIlfTtypg) |
 | 2016 | Overwatch 通过声音传递信息 | 已核到 82 页大会投影片。第 19–21 页给出声音重要性的分档，第 32–34 页画出声音绕开遮挡的路径。第 54–55 页列出卢西奥的敌我版本演示，音色差异需回听录像。未取得完整英语文字轨。[大会讲义](https://media.gdcvault.com/gdc2016/Presentations/Lawlor_Neumann_Overwatch_Play_by_Sound.pdf) · [GDC Vault](https://www.gdcvault.com/play/1023317/Overwatch-The-Elusive-Goal-Play) |
+| 2016 | [《雨世界》怎样让人看见一只生物正在努力爬上去？](https://x-believer.github.io/GameDevXLib/notes/gdc-2016-rain-world-grips/) | 跟着 Daddy Long Legs 从一个圆点长出触手，区分 AI 想去哪里、身体靠什么移动，以及哪些细节只负责让它看起来有重量。 全场转录精读。[GDC 官方 · 讲演录像](https://www.youtube.com/watch?v=sVntwsrjNe4) |
 | 2017 | Overwatch 玩法架构与网络 | 完成 Timothy Ford 主场全场转录精读，含问答；另有 Dan Reed 的技能脚本讲义，作为互证材料。[主场录像](https://www.youtube.com/watch?v=W3aieHjyNvw) · [Reed 的讲义](https://media.gdcvault.com/gdc2017/Presentations/Reed_Dan_NetworkingScriptedWeapons.pdf) |
+| 2017 | [玩家应该停下看这段故事，还是边走边听？](https://x-believer.github.io/GameDevXLib/notes/gdc-2017-menzel-level-pacing/) | Jolie Menzel 把叙事目标拆成关卡动作、节奏与语气。一次追逐和一次找线索，需要不同的信息递送方式。 全场转录精读。[GDC 官方 · 讲演录像](https://www.youtube.com/watch?v=FhKjv7CPUqw) |
 | 2018 | 8 Frames in 16ms | 完成 Michael Stallone 全场转录精读，含问答，用大会 PDF 核对帧预算和优化案例。[官方录像](https://www.youtube.com/watch?v=7jb0FOcImdg) · [大会讲义](https://media.gdcvault.com/gdc2018/presentations/Stallone_Michael_8FramesIn16ms.pdf) |
+| 2018 | [旁观者能在三秒内读懂你的游戏吗？](https://x-believer.github.io/GameDevXLib/notes/gdc-2018-gage-three-reads/) | 从《Typeshift》一次容易被忽略的变色，到《Sage Solitaire》空手时仍然留下的按钮，拆解界面中的阅读顺序。 全场转录精读。[GDC 官方 · 讲演录像](https://www.youtube.com/watch?v=YISKcRDcDJg) |
 | 2019 | Slay the Spire 的平衡 | 完成全场转录及 22 页大会讲义精读。《蜘蛛侠》AI 是另一场，该片 ID 也已匹配社区字幕目录，仍待单篇校读。[平衡演讲](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [蜘蛛侠 AI 转录入口](https://dklassic.github.io/GDC-transcript/?v=LxWq65CZBU8) |
 | 2020 | Teamfight Tactics Design Lessons | 有 David Abecassis 的大会会话与会前介绍。现有目标用户及原型材料可作为导读，现场发言全文待核。[GDC Vault](https://gdcvault.com/play/1026808/-Teamfight-Tactics-Design) |
 | 2020 | Baba Is You 的规则解析 | 通读 Arvi Teikari 全场 843 条机器字幕并逐页核对 23 页大会讲义。笔记演算并排语句的断句、动词对后项的要求和否定的优先级，收尾致谢在 1:03:37。[官方录像](https://www.youtube.com/watch?v=Jf5O8S5GiOo) · [大会讲义](https://media.gdcvault.com/gdc2020/presentations/Reading%20the%20rules_Teikari_Arvi.pdf) |
