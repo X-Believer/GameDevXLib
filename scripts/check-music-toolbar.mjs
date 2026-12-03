@@ -504,11 +504,68 @@ async function checkVolumeFallback() {
   } finally {await page.close();}
 }
 
+async function checkSpotifyDiscovery() {
+  const page=await browser.newPage({viewport:{width:Number(values.width||390),height:800}});
+  const id='1rsLKbLiV95S7Dl0AFbdgH';
+  const heading='Hades OST';
+  const canonical='https://open.spotify.com/playlist/'+id;
+  const signedLink='https://open.spotify.com/intl-en/playlist/'+id+'?si=ignored';
+  const loader='https://open.spotify.com/embed/iframe-api/v1';
+  let sdkCalls=0;
+  await page.route(loader,route=>{
+    sdkCalls++;
+    return route.fulfill({body:'('+installTestProvider.toString()+')()',contentType:'text/javascript'});
+  });
+  await page.route('https://open.spotify.com/oembed?**',route=>{
+    const requested=new URL(route.request().url()).searchParams.get('url');
+    assert.equal(requested,canonical);
+    return route.fulfill({json:{title:heading},headers:{'access-control-allow-origin':'*'}});
+  });
+  try {
+    const reader=await openToolbar(page);
+    const filter=page.locator('#filter');
+    await filter.fill('Outer Wilds Timber Hearth');
+    assert.equal(await page.locator('.queue-tracks .queue-track:visible').count(),1);
+    const search=page.locator('#spotify-search');
+    assert.equal(decodeURIComponent(new URL(await search.getAttribute('href')).pathname),'/search/Outer Wilds Timber Hearth');
+    assert.equal(await search.getAttribute('target'),'_blank');
+    assert.equal(sdkCalls,0);
+    const tools=page.locator('#spotify-link-tools');
+    await tools.locator('summary').click();
+    const field=page.locator('#spotify-link');
+    await field.fill('https://open.spotify.com.invalid/playlist/'+id);
+    await page.locator('#spotify-load').click();
+    assert.equal(await field.getAttribute('aria-invalid'),'true');
+    assert(await page.locator('#spotify-link-status').isVisible());
+    assert.equal(sdkCalls,0);
+    await field.fill(signedLink);
+    await page.locator('#spotify-load').click();
+    await page.waitForFunction(title=>document.querySelector('#now').textContent===title,heading);
+    assert.equal(await page.locator('#source').getAttribute('href'),canonical);
+    assert.equal(await page.locator('#spotify-imported').getAttribute('aria-current'),'true');
+    assert.equal(await page.locator('#spotify-link-tools').getAttribute('open'),null);
+    assert(await page.locator('#dock [data-act=previous]').isDisabled());
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).uri),'spotify:playlist:'+id);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('gdx-spotify-link')),'spotify:playlist:'+id);
+    const frame=page.locator('#medium iframe');
+    assert.equal(await frame.evaluate(el=>getComputedStyle(el).clipPath),'inset(0px round 12px)');
+    assert.equal(await frame.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'12px');
+    await frame.evaluate(el=>{el.dataset.testIdentity='spotify-playlist';});
+    await reader.locator('.global-header nav a[href$="/library/"]').click();
+    await page.waitForURL(new URL('library/',base).href);
+    assert.equal(await frame.getAttribute('data-test-identity'),'spotify-playlist');
+    assert.equal(await page.locator('#dock[data-playing]').count(),1);
+    assert.equal(sdkCalls,1);
+    report.spotifyDiscovery={catalogFilter:true,globalSearch:true,playlist:true,safeLinkParsing:true,cornersClipped:true,samePlayerAcrossPages:true};
+  } finally {await page.close();}
+}
+
 try {
   await checkReadingPosition();
   await checkControls();
   await checkOpenTracks();
   await checkVolumeFallback();
+  await checkSpotifyDiscovery();
   await checkRecovery();
   if(values.live) await checkLive();
   console.log(JSON.stringify(report,null,2));

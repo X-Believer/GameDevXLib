@@ -96,6 +96,59 @@ const catalog: GameSoundtrack[] = [
       ["11x1BI4T2OBW0LMEUUyXNI", "Quiet and Falling"],
     ],
   },
+  {
+    game: "星际拓荒",
+    artist: "Andrew Prahlow",
+    recordings: [
+      ["3BIf974vl0lIEo3EY1XvD1", "Timber Hearth"],
+      ["607Rub0edH75AmHEIsuw8N", "Travelers"],
+      ["6Pk74EH6WUornCtIoP12jE", "14.3 Billion Years"],
+    ],
+  },
+  {
+    game: "星露谷物语",
+    artist: "ConcernedApe",
+    recordings: [
+      ["335Blw6tg6mJzQxK9dRbrt", "Spring (It's a Big World Outside)"],
+      ["5WgxfuPPB3JFR2t7kcpFZG", "Fall (The Smell of Mushroom)"],
+      ["1MlK3Z02sxt3yfa2TGONPz", "Winter (The Wind Can Be Still)"],
+    ],
+  },
+  {
+    game: "尼尔：自动人形",
+    artist: "岡部啓一",
+    recordings: [
+      ["6yXoNWyJ3HK0QhDfHyQsvS", "遺サレタ場所/斜光"],
+      ["0EU4c6H3sSG6Rne1zt1hyE", "穏ヤカナ眠リ"],
+      ["5oXa1CMFWQJxAYvOMd6sT4", "遊園施設", "帆足圭吾"],
+    ],
+  },
+  {
+    game: "UNDERTALE",
+    artist: "Toby Fox",
+    recordings: [
+      ["6eQ3H5tlCt8EkAXH6Tk0Ez", "Home"],
+      ["6prW94U99Zv62ZZEEhXqls", "Waterfall"],
+      ["02lsfhthNFGv3zt9XpfKEd", "Undertale"],
+    ],
+  },
+  {
+    game: "传送门 2",
+    artist: "Aperture Science Psychoacoustic Laboratories",
+    recordings: [
+      ["3xhGbvL3pAmnTvRKiTPZeE", "Science Is Fun"],
+      ["2FxtYV7c6v7Hv8R0DCmGlQ", "The Future Starts with You"],
+    ],
+  },
+  {
+    game: "哈迪斯",
+    artist: "Darren Korb",
+    recordings: [
+      ["5iCtC7i8OEakr9Z1JGyCAk", "The House of Hades"],
+      ["2hPs1cdtXJUIsSLimpLqra", "Out of Tartarus"],
+      ["6NzMKNFYwmLGxQZvZRbPIy", "Good Riddance (feat. Ashley Barrett)", "Darren Korb, Ashley Barrett"],
+    ],
+  },
 ];
 
 export const soundtrackGroups = catalog.map(({ game, artist, recordings }) => ({

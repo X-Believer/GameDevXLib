@@ -12,7 +12,7 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 ## 第三方播放器
 
-Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
+Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。只有读者提交分享链接后，本站才向 Spotify 请求该条目的嵌入信息。最近一条链接保留在当前标签页的会话中，分享链接的附加参数不写入存储。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
 
 档案中的录像来自 GDC 和 Unreal Engine 官方频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人；页面仅提供官方嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)
 
@@ -36,5 +36,7 @@ Spotify 选辑使用 Spotify 官方嵌入播放器。曲库中的每首歌都链
 | Journey | Austin Wintory。[Journey 原声专辑](https://open.spotify.com/album/0ndOKj9ShVUgDc2UiR8b2M) |
 | Hollow Knight | Christopher Larkin。[Hollow Knight 原声专辑](https://open.spotify.com/album/2eWzQP7WEiAEhbg7HHIHR9) |
 | Celeste | Lena Raine。[Celeste 原声专辑](https://open.spotify.com/album/5OZHQ7KG8k04IOkF50fACO) |
+
+本轮新增原声由相应艺人的 Spotify 发行页提供。[Outer Wilds](https://open.spotify.com/album/1U0A6RPNJB05PtuBcaTM7o) · [Stardew Valley](https://open.spotify.com/album/0swXkrnGm7RP1BIHiqV8Jk) · [NieR:Automata](https://open.spotify.com/album/5a6tlQaMaK6DPo1iXsFmjf) · [UNDERTALE](https://open.spotify.com/album/5igTFdgbS1jxBpBufbcQA6) · [Portal 2](https://open.spotify.com/album/5l1BFWphq5XiWlpbYUjrhr) · [Hades 曲目署名示例](https://open.spotify.com/track/6NzMKNFYwmLGxQZvZRbPIy)
 
 音乐底栏的布局参考了 Rhine Music Database 的播放控件。本站的 HTML、CSS、SVG 图标和 Spotify 集成独立实现。[参考项目的播放栏源码](https://github.com/Rhine-Music-Database/Rhine-Music-Database/blob/b9c3eab39dc4c2dec2ddccd37dc7b497d1d7a127/Qt/src/PlayerBar.cpp)

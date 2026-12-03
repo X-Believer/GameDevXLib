@@ -1,6 +1,7 @@
 import { musicAlbum, musicGame } from './music-labels.js';
 import { createPresetVolume } from './music-volume.js';
 import { bindMusicPreferences } from './music-preferences.js';
+import { readSpotifyLink, spotifySearchUrl } from './spotify-links.js';
 
 const base = document.body.dataset.base;
 const rootBase = base.replace(/en\/$/,'');
@@ -30,10 +31,8 @@ function applyLocale(value) {
   dock.setAttribute('aria-label',lang('阅读配乐','Reading music'));
   reader.title=lang('档案正文','Archive reader');
   panel.querySelector('h2').textContent=lang('阅读配乐','Reading music');
-  const filter=document.querySelector('#filter');
   const shuffle=document.querySelector('#shuffle');
   shuffle.title=shuffle.textContent=lang('随机选曲','Shuffle pick');
-  filter.placeholder=lang('查找曲目、游戏或音乐人','Find a track, game or artist');filter.setAttribute('aria-label',filter.placeholder);
   document.querySelector('#spotify-availability').textContent = lang(
     '如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。Spotify 的音量与循环由平台决定。',
     'If the embed offers a preview, open the track on Spotify. Full playback depends on track availability, region and account. Spotify manages its volume and repeat options.'
@@ -45,6 +44,15 @@ function applyLocale(value) {
   spotifySignIn.title=lang('在新标签页打开 Spotify 登录','Open Spotify login in a new tab');
   spotifySignInHelp.textContent=lang('登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。',
     'After signing in, return here and select a track again. Spotify determines how much plays in the embed.');
+  spotifySearch.textContent=lang('搜索 Spotify 全库','Search all Spotify');
+  discovery.querySelector('summary').textContent=lang('播放我的歌单或链接','Play my playlist or link');
+  document.querySelector('#spotify-link-label').textContent=lang('Spotify 歌单、专辑或曲目链接','Spotify playlist, album or track link');
+  document.querySelector('#spotify-load').textContent=lang('播放链接','Play link');
+  document.querySelector('#spotify-link-help').textContent=lang(
+    '在 Spotify 的「分享」里复制链接。可访问的歌单会用 Spotify 播放器打开。',
+    'Copy the link from Spotify’s Share menu. Accessible playlists play in the Spotify embed.');
+  if (!linkStatus.hidden) showLinkError();
+  refreshLinkedRow();
   preferences.localize(english);
   document.querySelector('#empty').textContent=lang('没有匹配的曲目。','No matching tracks.');
   for (const [key,zh,en] of [['previous','上一首','Previous track'],['next','下一首','Next track'],['hide','隐藏音乐栏','Hide music bar'],['restore','显示音乐栏','Show music bar']])label(dock.querySelector('[data-act="'+key+'"]'),lang(zh,en));
@@ -56,7 +64,7 @@ function applyLocale(value) {
   document.querySelector('#time').setAttribute('aria-label',lang('播放时间','Elapsed time'));
   document.querySelector('#duration').setAttribute('aria-label',lang('曲目时长','Track duration'));
   dock.querySelector('.queue-tracks').setAttribute('aria-label',lang('配乐曲目','Music tracks'));
-  for(const row of tracks)row.querySelector('em').textContent=musicGame(row.dataset.game,english)+' · '+row.dataset.credit;
+  for(const row of tracks)updateTrackCredit(row);
   filterTracks();
   setPlaying(dock.hasAttribute('data-playing'));
   displayTrack();message(hintState);
@@ -79,7 +87,13 @@ const filter = document.querySelector('#filter');
 const collectionButtons = [...document.querySelectorAll('[data-collection]')];
 const spotifySignIn = document.querySelector('#spotify-signin');
 const spotifySignInHelp = document.querySelector('#spotify-signin-help');
-const tracks = [...document.querySelectorAll('.queue-track')];
+const discovery = document.querySelector('#spotify-discovery');
+const spotifySearch = document.querySelector('#spotify-search');
+const spotifyForm = document.querySelector('#spotify-import');
+const linkField = document.querySelector('#spotify-link');
+const linkStatus = document.querySelector('#spotify-link-status');
+const linkedRow = document.querySelector('#spotify-imported');
+const tracks = [...document.querySelectorAll('.queue-tracks .queue-track')];
 const trackKey = row => row.dataset.kind+':'+row.dataset.id;
 source.addEventListener('click', () => {
   if (tracks[index].dataset.kind==='sp') pauseMusic();
@@ -179,6 +193,10 @@ try {
   index = Math.max(0,tracks.findIndex(el => trackKey(el) === saved));
 } catch {}
 let collection=initial.get('collection')==='spotify'?'sp':tracks[index].dataset.kind;
+try {
+  const savedLink=readSpotifyLink(sessionStorage.getItem('gdx-spotify-link') || '');
+  if (savedLink) setLinkedRow(savedLink);
+} catch {}
 let spotify, sdk, localAudio, revision=0;
 let wantPlayback=false;
 let seeking=false;
@@ -187,6 +205,53 @@ function setPlaying(playing) {
   play.setAttribute('aria-label',playing?lang('暂停','Pause'):lang('播放','Play'));
   play.title=play.getAttribute('aria-label');
 }
+function updateTrackCredit(row) {
+  const {game,credit}=row.dataset;
+  row.querySelector('em').textContent=[musicGame(game,english),credit].filter(Boolean).join(' · ');
+}
+
+function refreshLinkedRow() {
+  const {entity,linkTitle}=linkedRow.dataset;
+  if (!entity) return;
+  const names={
+    playlist:lang('Spotify 歌单','Spotify playlist'),
+    album:lang('Spotify 专辑','Spotify album'),
+    track:lang('Spotify 曲目','Spotify track'),
+  };
+  linkedRow.dataset.title=linkedRow.querySelector('strong').textContent=linkTitle || names[entity];
+  updateTrackCredit(linkedRow);
+}
+
+function setLinkedRow(item) {
+  if (!tracks.includes(linkedRow)) tracks.push(linkedRow);
+  if (linkedRow.dataset.source!==item.url) linkedRow.dataset.linkTitle='';
+  Object.assign(linkedRow.dataset,{kind:'sp',id:item.id,entity:item.kind,source:item.url,game:'通过链接播放',credit:''});
+  refreshLinkedRow();
+  return tracks.indexOf(linkedRow);
+}
+
+function showLinkError() {
+  linkStatus.hidden=false;
+  linkField.setAttribute('aria-invalid','true');
+  linkStatus.textContent=lang(
+    '请粘贴 Spotify 歌单、专辑或曲目的完整分享链接。若是短链接，请先在 Spotify 打开并复制地址栏里的链接。',
+    'Paste a full Spotify playlist, album or track link. If you have a short link, open it first and copy the URL from the address bar.');
+}
+
+async function readLinkedTitle(item) {
+  const endpoint=new URL('https://open.spotify.com/oembed');
+  endpoint.searchParams.set('url',item.url);
+  try {
+    const result=await fetch(endpoint,{credentials:'omit'});
+    if(!result.ok) return;
+    const {title}=await result.json();
+    if (typeof title!=='string' || !title.trim() || linkedRow.dataset.source!==item.url) return;
+    linkedRow.dataset.linkTitle=title.trim().slice(0,180);
+    refreshLinkedRow();
+    if (tracks[index]===linkedRow) displayTrack();
+  } catch { /* The official player can still load even when metadata is unavailable. */ }
+}
+
 function displayTrack() {
   const row = tracks[index];
   const {title,game,source:href,kind,license,licenseUrl,credit} = row.dataset;
@@ -197,6 +262,11 @@ function displayTrack() {
   document.querySelector('#provider-name').textContent=isSpotify?'Spotify':lang('完整播放 · 免登录','Full track · No sign-in');
   document.querySelector('#spotify-availability').hidden=!isSpotify;
   preferences.show(!isSpotify);
+  for (const action of ['previous','next']) {
+    const control=dock.querySelector('[data-act="'+action+'"]');
+    control.disabled=row===linkedRow;
+    if (control.disabled) control.title=lang('在 Spotify 播放器里切换曲目','Use Spotify’s player to change tracks');
+  }
   document.querySelector('#license-details').hidden=isSpotify;
   document.querySelector('#credit').textContent=credit;
   const licenseLink=document.querySelector('#track-license');
@@ -206,6 +276,7 @@ function displayTrack() {
   source.href=href;
   source.textContent=isSpotify?lang('去 Spotify 听完整版 ↗','Listen on Spotify ↗'):lang('曲目来源 ↗','Track source ↗');
   for (const [i,track] of tracks.entries()) track.setAttribute('aria-current',String(i===index));
+  if (row===linkedRow) return;
   try {
     const value=trackKey(row);
     localStorage.setItem('gdx-music-choice',value);
@@ -214,22 +285,29 @@ function displayTrack() {
 }
 
 function filterTracks() {
-  const q=filter.value.toLocaleLowerCase().trim();
+  const isSpotify=collection==='sp';
+  filter.placeholder=isSpotify?lang('筛选本站 Spotify 选曲','Filter site Spotify picks'):
+    lang('查找曲目、游戏或音乐人','Find a track, game or artist');
+  filter.setAttribute('aria-label',filter.placeholder);
+  spotifySearch.href=spotifySearchUrl(filter.value);
+  const terms=filter.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   for (const row of tracks) {
     const {game,credit,title,kind} = row.dataset;
+    if (row===linkedRow) continue;
     const text = [game,musicGame(game,true),credit,title].join(' ').toLocaleLowerCase();
-    row.hidden=kind!==collection || !text.includes(q);
+    row.hidden=kind!==collection || !terms.every(term=>text.includes(term));
   }
   for (const button of collectionButtons) button.setAttribute('aria-pressed',String(button.dataset.collection===collection));
-  spotifySignIn.hidden=spotifySignInHelp.hidden=collection!=='sp';
-  const hasMatches=tracks.some(row=>!row.hidden);
+  spotifySignIn.hidden=spotifySignInHelp.hidden=discovery.hidden=!isSpotify;
+  linkedRow.hidden=!isSpotify||!linkedRow.dataset.entity;
+  const hasMatches=tracks.some(row=>row!==linkedRow&&!row.hidden);
   document.querySelector('#empty').hidden=hasMatches;
   document.querySelector('#shuffle').disabled=!hasMatches;
 }
 
 function adjacentTrack(offset, wrap = true) {
   const kind=tracks[index].dataset.kind;
-  const siblings=tracks.filter(row=>row.dataset.kind===kind);
+  const siblings=tracks.filter(row=>row!==linkedRow&&row.dataset.kind===kind);
   const position=siblings.indexOf(tracks[index]);
   if (!wrap && position+offset >= siblings.length) return -1;
   return tracks.indexOf(siblings[(position+offset+siblings.length)%siblings.length]);
@@ -344,7 +422,8 @@ async function loadTrack(nextIndex) {
   try {
     const api=await getSdk();
     if (run!==revision) return;
-    api.createController(node,{uri:'spotify:track:'+track.id,height:152,width:'100%'}, controller=>{
+    const entity=track.entity || 'track';
+    api.createController(node,{uri:'spotify:'+entity+':'+track.id,height:entity==='track'?152:352,width:'100%'}, controller=>{
       if(run!==revision) {controller.destroy();return;}
       spotify=controller;
       controller.addListener('ready',()=>{
@@ -370,11 +449,36 @@ async function loadTrack(nextIndex) {
   }
 }
 document.querySelector('#shuffle').addEventListener('click',()=>{
-  const available=tracks.map((track,i)=>!track.hidden && i!==index ? i : -1).filter(i=>i>=0);
+  const available=tracks.map((track,i)=>track!==linkedRow && !track.hidden && i!==index ? i : -1).filter(i=>i>=0);
   if(available.length)loadTrack(available[Math.floor(Math.random()*available.length)]);
-  else if(!tracks[index].hidden)loadTrack(index);
+  else if(tracks[index]!==linkedRow && !tracks[index].hidden)loadTrack(index);
 });
-for (const [i,row] of tracks.entries()) row.addEventListener('click',()=>loadTrack(i));
+panel.addEventListener('click',event=>{
+  const position=tracks.indexOf(event.target.closest('.queue-track'));
+  if(position>=0) loadTrack(position);
+});
+spotifyForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  const item=readSpotifyLink(linkField.value);
+  if (!item) {
+    showLinkError();
+    linkField.focus();
+    return;
+  }
+  linkStatus.hidden=true;
+  linkField.removeAttribute('aria-invalid');
+  linkField.value=item.url;
+  try { sessionStorage.setItem('gdx-spotify-link',item.uri); } catch {}
+  const position=setLinkedRow(item);
+  spotifyForm.closest('details').open=false;
+  filterTracks();
+  loadTrack(position);
+  linkedRow.focus({preventScroll:true});
+  if (matchMedia('(max-width:650px)').matches) {
+    panel.scrollTop += source.getBoundingClientRect().top-panel.getBoundingClientRect().top-8;
+  }
+  void readLinkedTitle(item);
+});
 for (const button of collectionButtons) button.addEventListener('click',()=>{
   collection=button.dataset.collection;
   filterTracks();
@@ -403,8 +507,8 @@ dock.addEventListener('click',event=>{
         spotify.togglePlay();
       } else loadTrack(index);
       break;
-    case 'previous': loadTrack(adjacentTrack(-1));break;
-    case 'next': loadTrack(adjacentTrack(1));break;
+    case 'previous': if(tracks[index]!==linkedRow) loadTrack(adjacentTrack(-1));break;
+    case 'next': if(tracks[index]!==linkedRow) loadTrack(adjacentTrack(1));break;
     case 'library': openPanel(panel.hidden);break;
     case 'hide': showDock(false);dock.querySelector('[data-act=restore]').focus();break;
     case 'restore': showDock(true);dock.querySelector('[data-act=hide]').focus();break;

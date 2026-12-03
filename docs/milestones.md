@@ -178,3 +178,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.3.3](https://github.com/X-Believer/GameDevXLib/tree/v5.3.3)**　将预设音乐的循环方式和短音量滑杆放到播放底栏同一行。首页和阅读页的底栏在播放前也能调整偏好。
 
 **[v5.3.4](https://github.com/X-Believer/GameDevXLib/tree/v5.3.4)**　宽屏三维档案架的标志移到「研读路线」和档案编号之间。纵向手机布局保留标题下方的可重播标志。
+
+**[v5.4.0](https://github.com/X-Believer/GameDevXLib/tree/v5.4.0)**　新增 17 首 Spotify 原声，支持全库搜索入口及分享链接播放。歌曲与播放列表使用同一个官方嵌入控制器跨页续播。嵌入框按平台的 12 像素圆角裁切。

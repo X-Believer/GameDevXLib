@@ -23,6 +23,22 @@ const tracks = [
         <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
         <a id="spotify-signin" href="https://accounts.spotify.com/login" target="_blank" rel="noopener noreferrer" title="在新标签页打开 Spotify 登录" aria-describedby="spotify-signin-help" hidden>登录 Spotify</a>
       </div>
+      <div id="spotify-discovery" hidden>
+        <a id="spotify-search" href="https://open.spotify.com/search" target="_blank" rel="noopener noreferrer">搜索 Spotify 全库</a>
+        <details id="spotify-link-tools">
+          <summary>播放我的歌单或链接</summary>
+          <form id="spotify-import" novalidate>
+            <label for="spotify-link" id="spotify-link-label">Spotify 歌单、专辑或曲目链接</label>
+            <div class="spotify-link-fields">
+              <input id="spotify-link" type="text" inputmode="url" maxlength="512" autocomplete="off" placeholder="https://open.spotify.com/playlist/…" aria-describedby="spotify-link-help spotify-link-status"/>
+              <button type="submit" id="spotify-load">播放链接</button>
+            </div>
+            <p id="spotify-link-help">在 Spotify 的「分享」里复制链接。可访问的歌单会用 Spotify 播放器打开。</p>
+            <p id="spotify-link-status" role="status" hidden></p>
+          </form>
+        </details>
+        <button id="spotify-imported" class="queue-track" type="button" hidden><span><strong></strong><em></em></span><b aria-hidden="true">▷</b></button>
+      </div>
       <p id="spotify-signin-help" hidden>登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。</p>
       <div class="queue-tracks" aria-label="配乐曲目">
         {tracks.map((track,index) => <button class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source} data-kind={track.kind} data-audio={track.audio} data-license={track.license?.name} data-license-url={track.license?.href} hidden={track.kind === "sp"}>
@@ -57,7 +73,19 @@ body{height:100dvh;display:flex;flex-direction:column}
 .collections{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 0}
 .music-dock .collections button,#spotify-signin{min-height:36px;border:1px solid var(--border);border-radius:3px}
 #spotify-signin{display:inline-flex;align-items:center;margin-inline-start:auto;padding:0 10px;color:var(--brass);text-decoration:none}
-#spotify-signin:is(:hover,:focus-visible){background:#262d2c;text-decoration:underline;text-underline-offset:.2em}
+#spotify-signin:is(:hover,:focus-visible),#spotify-search:is(:hover,:focus-visible){background:#262d2c;text-decoration:underline;text-underline-offset:.2em}
+#spotify-discovery{margin-top:8px}
+#spotify-search{display:inline-flex;align-items:center;min-height:36px;padding:0 9px;color:var(--brass);text-decoration:underline;text-underline-offset:.2em}
+#spotify-link-tools{margin:2px 0 6px;border:1px solid var(--border);border-radius:3px}
+#spotify-link-tools summary{cursor:pointer;min-height:36px;padding:8px;color:var(--paper)}
+#spotify-import{display:grid;gap:5px;padding:0 8px 8px}
+#spotify-link-label{font-size:13px}
+.spotify-link-fields{display:flex;align-items:center;gap:6px}
+#spotify-link{flex:1;min-width:0;padding:7px;border:1px solid var(--border);background:#101719;color:var(--paper);font:inherit}
+#spotify-load{flex:none;min-height:36px;border:1px solid var(--border);color:var(--brass)}
+#spotify-link-help,#spotify-link-status{font-size:12px;margin:0;color:#b7c2c1}
+#spotify-link-status{color:var(--brass)}
+#spotify-imported{border-top:1px solid var(--border)}
 #spotify-signin-help{margin:7px 0 0;color:#b7c2c1;font-size:13px}
 .music-dock .collections [aria-pressed=true]{color:var(--brass);border-color:var(--brass);background:#262d2c}
 #license-details{color:#b7c2c1;font-size:13px;margin:5px 0}
@@ -71,6 +99,6 @@ body{height:100dvh;display:flex;flex-direction:column}
 .queue-track b{font-weight:400;margin-left:auto;color:var(--brass)}
 .queue-track[aria-current=true]{box-shadow:inset 2px 0 var(--brass);background:#222c2e}
 .provider-head{min-height:32px}.provider-head a{color:var(--brass);font-size:13px}
-#medium iframe{display:block;width:100%;border:0;margin-top:6px}#hint,#empty,#spotify-availability{color:#b7c2c1;font-size:13px;margin:8px 0}
+#medium iframe{display:block;width:100%;border:0;margin-top:6px;border-radius:12px;clip-path:inset(0 round 12px)}#hint,#empty,#spotify-availability{color:#b7c2c1;font-size:13px;margin:8px 0}
 @media(max-width:650px){#panel{display:block;padding:9px 0}.queue-tracks{max-height:100px}#panel header{flex-wrap:nowrap}#panel header label{min-width:0}#filter{width:100%;font-size:14px}.provider-head{margin-top:5px}}
 </style>
