@@ -42,7 +42,7 @@ body:has(#stage[data-mode="archive"]:not([inert])):not(:has(.modal-backdrop, .mo
   background: linear-gradient(90deg,#101b24ed,#17252ca6); color: #e2e9e8;
   text-align: left; text-decoration: none; font: 13px/1.4 system-ui,sans-serif;
 }
-.gdx-trail-tag { color: #d3b687; font: 10px/1.4 ui-monospace,monospace; letter-spacing: .16em; }
+.gdx-trail-tag { color: #d3b687; font: 11px/1.4 ui-monospace,monospace; letter-spacing: .16em; }
 .gdx-trail strong { font-size: 17px; font-weight: 600; }
 .gdx-trail strong span { color: #ddbd88; margin-left: 10px; }
 .gdx-trail-topics { color: #bdcacf; }

@@ -11,7 +11,7 @@
   right: 0;
   top: calc(100% + 1.2em);
   white-space: nowrap;
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   letter-spacing: .07em;
 }
 .library-hud-links a,
@@ -26,7 +26,9 @@
 .modal-route-links a:hover {
   text-decoration: underline;
 }
-.system-footer .mobile-library-links { display: none; }
+.system-footer .mobile-library-links, .compact-replay-label { display: none; }
+:is([data-layout="compact"], [data-layout="portrait"]) .compact-replay-label { display: inline; }
+:is([data-layout="compact"], [data-layout="portrait"]) .wide-replay-label { display: none; }
 #stage a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
@@ -38,10 +40,13 @@
 :is([data-layout="compact"], [data-layout="portrait"]) .system-footer > span:first-child { display: none; }
 :is([data-layout="compact"], [data-layout="portrait"]) .system-footer .mobile-library-links {
   display: flex;
-  gap: 14px;
-  font-size: 10px;
+  flex-wrap: wrap;
+  gap: 0 clamp(7px, 2vw, 14px);
+  letter-spacing: normal;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   white-space: nowrap;
 }
+.system-footer [data-action=replay] { flex: none; }
 .mobile-library-links a { display: inline-flex; align-items: center; min-height: 28px; }
 
 /* The film keeps its number/rule caption. Once control passes to the reader,
@@ -54,7 +59,6 @@
   width: min(39%, 720px);
 }
 #stage[data-mode="archive"] .selected-record {
-  --series-accent: #8bbcc0;
   display: grid;
   width: 100%;
   box-sizing: border-box;
@@ -69,24 +73,20 @@
   inset: 0 auto 0 0;
   width: 3px;
   content: "";
-  background: linear-gradient(var(--series-accent) 0 32px, rgb(184 201 203 / 28%) 32px 100%);
+  background: linear-gradient(var(--archive-accent) 0 32px, rgb(184 201 203 / 28%) 32px 100%);
 }
-#stage .selected-record[data-lane="1"] { --series-accent: #e3b48d; }
-#stage .selected-record[data-lane="2"] { --series-accent: #d8bb89; }
-#stage .selected-record[data-lane="3"] { --series-accent: #b5b7df; }
-#stage .selected-record[data-lane="4"] { --series-accent: #a4c6a2; }
 .record-index {
   display: flex;
   gap: 1rem;
   align-items: center;
   justify-content: space-between;
-  color: var(--series-accent);
-  font: 600 14px/1.5 MiSans, system-ui, sans-serif;
+  color: var(--archive-accent);
+  font: 600 max(14px, var(--terminal-min-text, 0px))/1.5 MiSans, system-ui, sans-serif;
   letter-spacing: .09em;
 }
 #record-accession {
   color: #b1c1c5;
-  font: 12px/1.5 ui-monospace, monospace;
+  font: max(12px, var(--terminal-min-text, 0px))/1.5 ui-monospace, monospace;
   letter-spacing: .14em;
   white-space: nowrap;
 }
@@ -108,7 +108,7 @@
   min-width: 0;
   margin: 0;
   color: #c3d0d2;
-  font: 15px/1.55 MiSans, system-ui, sans-serif;
+  font: max(15px, var(--terminal-min-text, 0px))/1.55 MiSans, system-ui, sans-serif;
 }
 .record-credit > span { flex: none; color: #aabac0; }
 .record-credit a {
@@ -136,17 +136,17 @@
   gap: 12px;
   min-height: 44px;
   margin: 0;
-  font: 600 16px/1.2 MiSans, system-ui, sans-serif;
+  font: 600 max(16px, var(--terminal-min-text, 0px))/1.2 MiSans, system-ui, sans-serif;
   letter-spacing: .02em;
   text-decoration: none;
 }
 #stage[data-mode="archive"] .record-actions .read-file {
   padding: 0 17px;
-  border: 1px solid var(--series-accent);
-  color: var(--series-accent);
+  border: 1px solid var(--archive-accent);
+  color: var(--archive-accent);
 }
 #stage[data-mode="archive"] #record-full { color: #e4ecec; }
-.record-actions .read-file > span { color: inherit; font-size: 19px; }
+.record-actions .read-file > span { color: inherit; font-size: max(19px, var(--terminal-min-text, 0px)); }
 .record-actions a:hover, .record-credit a:hover { text-decoration: underline; }
 .record-actions a, .record-credit a { pointer-events: auto; }
 #stage[data-mode="archive"] .selected-record :focus-visible {
@@ -166,14 +166,14 @@
   font-size: clamp(20px, 4.85vw, 28px);
   line-height: 1.27;
 }
-#stage:is([data-layout="compact"], [data-layout="portrait"]) .record-index { font-size: 11px; }
-#stage:is([data-layout="compact"], [data-layout="portrait"]) #record-accession { font-size: 10px; }
-#stage:is([data-layout="compact"], [data-layout="portrait"]) .record-credit { font-size: 12px; }
+#stage:is([data-layout="compact"], [data-layout="portrait"]) .record-index { font-size: max(11px, var(--terminal-min-text, 0px)); }
+#stage:is([data-layout="compact"], [data-layout="portrait"]) #record-accession { font-size: max(10px, var(--terminal-min-text, 0px)); }
+#stage:is([data-layout="compact"], [data-layout="portrait"]) .record-credit { font-size: max(12px, var(--terminal-min-text, 0px)); }
 #stage:is([data-layout="compact"], [data-layout="portrait"]) .record-actions { gap: 18px; margin-top: 5px; }
 #stage[data-mode="archive"]:is([data-layout="compact"], [data-layout="portrait"]) .record-actions :is(.read-file, #record-full) {
   padding-inline: 10px;
   gap: 6px;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
 }
 #stage[data-mode="archive"][data-layout="portrait"] .archive-callout {
   left: var(--edge);

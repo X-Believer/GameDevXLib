@@ -27,7 +27,7 @@ Spotify 选辑使用 Spotify 官方嵌入播放器。曲库中的每首歌都链
 
 | 游戏 | 录音来源与署名 |
 | --- | --- |
-| 原神 | Yu-Peng Chen、HOYO-MiX。蒙德与璃月选曲取自 [The Wind and the Star Traveler](https://open.spotify.com/album/4jodtP1gXnHd8aU4hQiXHL) 和 [Jade Moon Upon a Sea of Clouds](https://open.spotify.com/album/22jmHd52fUk6hDe8S3Et0T)。 |
+| 原神 | Yu-Peng Chen、HOYO-MiX。蒙德与璃月选曲取自 [The Wind and the Star Traveler](https://open.spotify.com/album/4jodtP1gXnHd8aU4hQiXHL) 和 [Jade Moon Upon a Sea of Clouds](https://open.spotify.com/album/22jmHd52fUk6hDe8S3Et0T)。[《Liyue》官方授权发行音频](https://www.youtube.com/watch?v=d5MrlIKlDno)由 Believe SAS 提供给 YouTube。 |
 | 绝区零 | Sān-Z、HOYO-MiX。《Stars Align》另列 Astra Yao，《Come Alive》收录开场主题。各曲显示 Spotify 录音页的艺人署名。[60%的日常](https://open.spotify.com/track/2SkaRqbFC2Awm7Ft42aKP1) · [Stars Align](https://open.spotify.com/track/62OmUhX3LOCp1mpyDCgnbb) · [Come Alive](https://open.spotify.com/album/4UOL48u2DFi6FQe8Wnonac) · [极限委托 2.0](https://open.spotify.com/album/7chEqhWBoWrS6Wo0Wf1Ofi) |
 | 崩坏：星穹铁道 | HOYO-MiX。不同曲目录有王可鑫、文驰、Robin、Chevy 或 Jake Miller。曲库区分声乐与器乐版本。[Out of Control](https://open.spotify.com/album/6sIFNh8l8p7cAYvW2RJrTM) · [The Flapper Sinthome (Part 1)](https://open.spotify.com/album/1kh5E8u7JurLf7RnuyAIFg) · [INSIDE](https://open.spotify.com/album/0max2UoPzegnhjwv1yhyEC) · [WHITE NIGHT](https://open.spotify.com/album/4qJdhQLcSfAAm3yxf66ylq) |
 | Minecraft | C418。两首均选自 [Minecraft - Volume Alpha](https://open.spotify.com/album/3Gt7rOjcZQoHCfnKl5AkK7)。 |

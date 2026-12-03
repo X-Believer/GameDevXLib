@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+
+const { values } = parseArgs({options:{
+  site:{type:'string'}, playwright:{type:'string'}, screenshots:{type:'string'},
+}});
+const site = new URL(values.site);
+const {chromium} = createRequire(import.meta.url)(values.playwright || 'playwright-core');
+const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
+const sizes = [[1920,1080],[1280,720],[1280,440],[844,390],[390,844],[320,640]];
+try {
+  for (const [width,height] of sizes) {
+    const locale = width===390 ? new URL('en/',site) : site;
+    const page = await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    try {
+      await page.goto(new URL('?scene=archive&mode=3d',locale).href,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>window.rhine?.stats().startup==='started',null,{timeout:45000});
+      await page.evaluate(()=>document.fonts.ready);
+      const visible = await page.evaluate(() => {
+        const selectors = ['.tiny-label','.archive-counter .count-total','.brand > div','.record-index','#record-accession',
+          '.record-credit','.record-actions a','.settings-label','.system-footer button','.spine-index small'];
+        const found = {};
+        for (const selector of selectors) {
+          const node=document.querySelector(selector);
+          if(!node || !node.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) continue;
+          const size=parseFloat(getComputedStyle(node).fontSize);
+          let yScale=1;
+          for(let el=node;el;el=el.parentElement) {
+            const transform=getComputedStyle(el).transform;
+            if(transform!=='none') yScale *= new DOMMatrixReadOnly(transform).d;
+          }
+          found[selector]=Math.round(size*yScale*100)/100;
+        }
+        const footer=document.querySelector('.system-footer');
+        const nav=Array.from(footer.querySelectorAll('a, button')).filter(node=>node.getClientRects().length);
+        return {found, scrollWidth:document.documentElement.scrollWidth, footerContained:nav.every(node=>{
+          const {left,right}=node.getBoundingClientRect();
+          return left>=-1 && right<=innerWidth+1;
+        })};
+      });
+      assert(visible.found[width >= height ? '.tiny-label' : '.archive-counter .count-total'] >= 10.98);
+      assert(Object.values(visible.found).every(size=>size>=10.98),JSON.stringify({width,height,...visible}));
+      assert(visible.scrollWidth<=width && visible.footerContained,JSON.stringify({width,height,...visible}));
+      if (width===1920) {
+        const shelves=page.locator('.spine-index button');
+        assert.equal(await shelves.count(),5);
+        for (const shelf of await shelves.all()) {
+          await shelf.click();
+          assert.equal(await shelf.getAttribute('aria-pressed'),'true');
+          assert.equal(await shelf.evaluate(el=>getComputedStyle(el).borderBlockStartColor),'rgb(216, 187, 137)');
+          assert.equal(await page.locator('.record-index').evaluate(el=>getComputedStyle(el).color),'rgb(216, 187, 137)');
+        }
+        await page.locator('.selected-record [data-action=open]').click();
+        await page.waitForFunction(()=>window.rhine.stats().mode==='detail');
+        assert.equal(await page.locator('.preview-section > :first-child').evaluate(el=>getComputedStyle(el).color),'rgb(216, 187, 137)');
+      }
+      if (values.screenshots && [320,390,1280].includes(width))
+        await page.screenshot({path:join(values.screenshots,'archive-'+width+'x'+height+'.png')});
+      console.log(JSON.stringify({width,height,minimum:Math.min(...Object.values(visible.found)),labels:Object.keys(visible.found).length}));
+    } finally {await page.close();}
+  }
+} finally {await browser.close();}

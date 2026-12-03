@@ -65,7 +65,6 @@ import {
 } from "./wallpaper";
 import "./article-preview.css";
 import "./column-spines.css";
-import { shelfColors } from "./shelf-colors";
 import "./wallpaper.css";
 import { Workbench } from "./workbench";
 let workbench: Workbench | undefined;
@@ -83,12 +82,14 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
 import { brandHeading } from "./brand";
 import { isEnglish } from "../lib/paths.js";
 
-function routeLinks() {
+function routeLinks(compact = false) {
   const alternate = new URL(location.href);
   const english = sitePath('').endsWith('/en/');
   alternate.pathname = english ? alternate.pathname.replace('/en/', '/') : alternate.pathname.replace(sitePath(''), sitePath('en/'));
   const music = sitePath("music/") + "?" + new URLSearchParams({read: location.pathname + location.search + location.hash});
-  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}">GDC 年鉴</a><a href="${sitePath("saved/")}">阅读清单</a><a href="${music}" aria-label="阅读配乐">配乐</a><a data-language-switch href="${alternate.href}" hreflang="${english ? 'zh-CN' : 'en'}">${english ? '中文' : 'English'}</a>`;
+  const yearbook = compact ? "GDC" : "GDC 年鉴";
+  const saved = compact ? (english ? "Saved" : "清单") : "阅读清单";
+  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}" aria-label="${english ? "GDC Yearbook" : "GDC 年鉴"}">${yearbook}</a><a href="${sitePath("saved/")}" aria-label="${english ? "Reading List" : "阅读清单"}">${saved}</a><a href="${music}" aria-label="阅读配乐">配乐</a><a data-language-switch href="${alternate.href}" hreflang="${english ? 'zh-CN' : 'en'}">${english ? '中文' : 'English'}</a>`;
 }
 
 $("#stage").innerHTML = `
@@ -134,7 +135,7 @@ $("#stage").innerHTML = `
     <article id="detail-content" class="detail-content"></article>
   </section>
   <div class="powered">POWERED BY <b>GAMEDEVXLIB</b><i></i></div>
-  <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span><a class="profile-link" href="https://github.com/X-Believer/" target="_blank" rel="noopener noreferrer">SHUYANG XING</a> <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks()}</nav><button data-action="replay" title="重播启动流程">REINITIALIZE ↗</button></footer>
+  <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span><a class="profile-link" href="https://github.com/X-Believer/" target="_blank" rel="noopener noreferrer">SHUYANG XING</a> <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks(true)}</nav><button data-action="replay" title="重播启动流程" aria-label="重播启动流程"><span class="wide-replay-label">REINITIALIZE ↗</span><span class="compact-replay-label">${isEnglish ? "Replay" : "重播"} ↗</span></button></footer>
   <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
 `;
 
@@ -320,7 +321,6 @@ const spineButtons = archiveColumns.map((name, lane) => {
   const count = columnFiles(lane).length;
   button.type = "button";
   button.dataset.lane = String(lane);
-  button.style.setProperty("--spine-accent", shelfColors[lane]);
   button.setAttribute("aria-label", `${name}，${count}篇`);
   // Keep the two parts of the category readable even on a 320px screen.
   const split = name.match(/^(.*?)(教程|面试|精读|年鉴|路线)$/);
@@ -494,6 +494,10 @@ function fit() {
     mode === "boot" && (coarse || viewport.clientWidth < 1100),
   );
   stage.style.setProperty("--stage-scale", String(scale));
+  if (!isWallpaper && (kind === "desktop" || kind === "compact" || kind === "portrait")) {
+    // Counteract the desktop stage transform for text users need to read.
+    stage.style.setProperty("--terminal-min-text", String(11 / scale) + "px");
+  } else stage.style.removeProperty("--terminal-min-text");
   stage.style.setProperty("--opening-width", `${width}px`);
   stage.style.setProperty("--opening-height", `${height}px`);
   stage.style.setProperty(
@@ -1223,7 +1227,7 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if (!started) return;
+  if (!started || (e.target as Element)?.closest?.(".music-dock")) return;
   if (viewer?.isOpen) return;
   if (playground?.active && !modal) {
     if (e.key === "Escape") {
@@ -1410,7 +1414,7 @@ function frame(ms: number) {
     requestAnimationFrame(frame);
     return;
   }
-  if (document.hidden) {
+  if (document.hidden || document.documentElement.hasAttribute("data-music-reading")) {
     requestAnimationFrame(frame);
     return;
   }
@@ -1652,6 +1656,15 @@ export async function prepareTerminal() {
     savePrefs();
     ready = true;
     select(Math.max(0, records.findIndex(record => record.id === requestedRecord)));
+    if (scene && !isWallpaper && interactiveLocation && frozenTime === null) {
+      // The access screen still covers the canvas. Draw the same set of passes
+      // as the upcoming shot so shaders, targets and buffers are ready at the cut.
+      const time = performance.now() / 1000;
+      const showBoot = motionActive("boot") && !requestedRecord &&
+        !reviewParams.has("scene");
+      scene.update(time, showBoot ? { time: 22.3, reveal: 1, lift: 0, zoom: 0 } : undefined);
+      window.dispatchEvent(new Event("gdx-rhine-prewarmed"));
+    }
     window.dispatchEvent(new CustomEvent("gdx-rhine-ready"));
     if (isWallpaper) {
       // CEF allows automatic audio; never block the visual on audio policy or decoding.

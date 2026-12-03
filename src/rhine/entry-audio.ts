@@ -13,6 +13,16 @@ export const entryAudioPreferences: AudioPreferences = {
 };
 export const audio = new TerminalAudio();
 
+const frame = window.frameElement;
+audio.setMusicMuted(frame?.id === 'reading' && frame.hasAttribute('data-dock-owns-audio'));
+window.addEventListener('gdx:music-override', () => audio.setMusicMuted(true));
+window.addEventListener('message', event => {
+  if (event.origin === location.origin && event.source === window.parent &&
+      frame?.id === 'reading' && event.data?.type === 'gdx:music-override') {
+    audio.setMusicMuted(true);
+  }
+});
+
 export function unlockEntrySound() {
   if (!entryAudioPreferences.sound && !entryAudioPreferences.music) {
     entryAudioPreferences.sound = entryAudioPreferences.music = true;

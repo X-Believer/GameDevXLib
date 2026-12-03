@@ -20,7 +20,8 @@
 @keyframes music-turn {to{transform:rotate(1turn)}}
 .music-dock button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:44px;padding:4px 8px;border:0;background:transparent;color:var(--paper);cursor:pointer;font:inherit;white-space:nowrap;box-shadow:none}
 .music-dock button:hover {color:var(--brass);background:#242e30}
-.music-dock button:disabled {opacity:.5;cursor:wait}
+.music-dock button:disabled {opacity:.5;cursor:default}
+.music-dock .repeat-option:has(select:disabled) {opacity:.55}
 .music-dock svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .music-dock :focus-visible {outline:2px solid var(--brass);outline-offset:-2px}
 .music-dock .transport-keys,.music-dock .transport-menu,.music-dock .transport-seek {display:flex;align-items:center}
@@ -44,7 +45,7 @@
  .music-dock .groove {width:29px;height:29px}
  .music-dock .track-info {gap:7px;flex:1 1 90px}
  .music-dock .track-info strong {font-size:13px}
- .music-dock .track-info small {font-size:10px}
+ .music-dock .track-info small {font-size:11px}
  .music-dock .transport-menu {padding:0;border:0;margin-left:4px}
  .music-dock .transport-menu span {display:none}
  .music-dock .transport:has(.transport-seek:not([hidden])) {height:auto;min-height:66px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px}
@@ -75,7 +76,7 @@
   .music-dock .repeat-option .repeat-mark,
   .music-dock [data-repeat=sequence] .sequence-mark {display:block}
   .music-dock [data-repeat=sequence] .repeat-mark {display:none}
-  .music-dock [data-repeat=one] .repeat-one {display:block;position:absolute;top:6px;right:3px;padding:0 1px;background:#141b1e;font-size:10px;pointer-events:none}
+  .music-dock [data-repeat=one] .repeat-one {display:block;position:absolute;top:6px;right:3px;padding:0 1px;background:#141b1e;font-size:11px;pointer-events:none}
   .music-dock #music-repeat {opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
   .music-dock #music-volume {width:62px}
 }

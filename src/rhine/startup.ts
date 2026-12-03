@@ -21,7 +21,7 @@ export function mountEntry(surface: HTMLElement) {
   let attempt = 0;
   let pending: 'sound' | 'silent' | undefined;
 
-  function load() {
+  function preload() {
     const url = document.querySelector<HTMLElement>('#viewport')!.dataset.catalogUrl!;
     // The cassette is mandatory on the web and remains optional in wallpaper mode.
     // Match GLTFLoader's Fetch credentials so the same response satisfies both.
@@ -34,9 +34,11 @@ export function mountEntry(surface: HTMLElement) {
       hint.dataset.cassettePreload = '';
       document.head.append(hint);
     }
-    // Scene dependencies are safe to evaluate before a record is selected.
-    // Start their download alongside the catalog, then mount the terminal UI.
-    preparing ??= Promise.all([loadArchiveCatalog(url), import('./scene')]).then(() => import('./main')).then(async terminal => {
+    return Promise.all([loadArchiveCatalog(url), import('./scene')]);
+  }
+
+  function load() {
+    preparing ??= preload().then(() => import('./main')).then(async terminal => {
       await terminal.prepareTerminal();
       return terminal;
     }).catch(error => {
@@ -126,5 +128,22 @@ export function mountEntry(surface: HTMLElement) {
   status.textContent = '进入后按 Enter 可跳过片头';
   if (document.activeElement === document.body) {
     (!entryAudioPreferences.sound && !entryAudioPreferences.music ? silent : audible).focus({ preventScroll:true });
+  }
+  // Start fetching on keyboard focus or hover over an entry choice. Resting
+  // on the landing page or reading a linked article stays lightweight.
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
+  if (!connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType ?? '')) {
+    let warmed = false;
+    const warm = () => {
+      if (warmed || document.hidden) return;
+      warmed = true;
+      void preload().catch(() => { warmed = false; });
+    };
+    for (const choice of [audible, silent]) {
+      choice.addEventListener('pointerenter', warm);
+      choice.addEventListener('focus', warm);
+    }
   }
 }

@@ -43,6 +43,7 @@ button {
   background: #cbb397;
   color: #151713;
 }
+#stage { --archive-accent: #d8bb89; }
 #viewport {
   width: 100vw;
   height: 100dvh;
@@ -110,7 +111,7 @@ button {
   font-weight: 750;
 }
 .brand > div {
-  font-size: 19px;
+  font-size: max(19px, var(--terminal-min-text, 0px));
   line-height: 23px;
   letter-spacing: 0.587px;
   font-weight: 600;
@@ -144,7 +145,7 @@ button {
   position: absolute;
   right: 59px;
   bottom: 108px;
-  font-size: 18px;
+  font-size: max(18px, var(--terminal-min-text, 0px));
   z-index: 5;
   display: flex;
   align-items: center;
@@ -202,7 +203,7 @@ button {
   position: absolute;
   left: 931px;
   top: 529px;
-  font-size: 22px;
+  font-size: max(22px, var(--terminal-min-text, 0px));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -210,7 +211,7 @@ button {
   opacity: 0;
 }
 .auth-status > span:first-child {
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
 }
 .auth-status i {
   width: 3px;
@@ -224,7 +225,7 @@ button {
   left: 800px;
   width: 420px;
   text-align: left;
-  font-size: 18px;
+  font-size: max(18px, var(--terminal-min-text, 0px));
   opacity: 0;
 }
 .scan {
@@ -286,7 +287,7 @@ button {
   right: 60px;
   top: 121px;
   z-index: 10;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
   letter-spacing: 1.1px;
   opacity: 0.55;
   padding: 10px 0;
@@ -307,7 +308,7 @@ button {
   bottom: 30px;
   left: 0;
   width: 100%;
-  font-size: 22px;
+  font-size: max(22px, var(--terminal-min-text, 0px));
   text-align: center;
   color: #66645f;
   opacity: 0.75;
@@ -326,7 +327,7 @@ button {
   transition: opacity 0.8s;
 }
 .system-nav button {
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
   line-height: 1;
   min-height: 28px;
   letter-spacing: 0.7px;
@@ -342,7 +343,7 @@ button {
   height: 23px;
 }
 .key {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   border: 1px solid #a6a49c;
   display: inline-flex;
   justify-content: center;
@@ -371,7 +372,7 @@ button {
   width: 950px;
 }
 .eyebrow {
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   letter-spacing: 1.3px;
   margin-bottom: 22px;
   color: #77756d;
@@ -428,7 +429,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 16px;
+  font-size: max(16px, var(--terminal-min-text, 0px));
   opacity: 0;
   transform: translateY(8px);
   transition:
@@ -436,7 +437,7 @@ button {
     transform 0.7s 0.4s;
 }
 .file-summary > span:last-child {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   color: #666257;
 }
@@ -446,7 +447,7 @@ button {
   gap: 70px;
   margin-left: 58px;
   margin-top: 58px;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   opacity: 0;
   transition: opacity 0.7s 0.4s;
@@ -464,7 +465,7 @@ button {
   left: 60px;
 }
 .tiny-label {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1.7px;
 }
 .archive-counter > div {
@@ -482,7 +483,7 @@ button {
   color: #8f8a80;
 }
 .count-total {
-  font-size: 22px;
+  font-size: max(22px, var(--terminal-min-text, 0px));
   color: #726f67;
 }
 .archive-navigation {
@@ -531,12 +532,12 @@ button {
   min-width: 140px;
 }
 .column-navigation > div > span {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 1.2px;
   color: #726f67;
 }
 .column-navigation strong {
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
   font-weight: 400;
 }
 #selected-number,
@@ -584,7 +585,7 @@ button {
   bottom: 60px;
   left: 505px;
   color: #858077;
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 0.9px;
 }
 .archive-hint > span {
@@ -597,7 +598,7 @@ button {
   position: absolute;
   left: 60px;
   bottom: 264px;
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   color: #6f675b;
   letter-spacing: 1px;
 }
@@ -606,7 +607,7 @@ button {
   bottom: 35px;
   left: 59px;
   right: 59px;
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 0.9px;
   display: flex;
   gap: 44px;
@@ -635,7 +636,7 @@ button {
   margin: 0 5px;
 }
 .system-footer button {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
 }
 .system-footer button:hover {
@@ -661,11 +662,11 @@ button {
   font-size: 24px;
 }
 .back-button span {
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
 }
 .back-button small {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   margin-left: 18px;
   color: #88877f;
   border: 1px solid #b8b3a9;
@@ -684,20 +685,20 @@ button {
   letter-spacing: -1px;
 }
 .object-caption > div {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 1.8px;
   margin-top: 7px;
   color: #76736a;
 }
 .object-caption > small {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   display: block;
   margin-top: 34px;
   color: #817b70;
 }
 .object-caption > small span {
-  font-size: 18px;
+  font-size: max(18px, var(--terminal-min-text, 0px));
   margin-left: 18px;
 }
 .detail-content {
@@ -713,11 +714,11 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1.4px;
 }
 .detail-kicker span:last-child {
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   color: #77756b;
 }
 .detail-content h2 {
@@ -734,7 +735,7 @@ button {
   gap: 23px;
 }
 .detail-title-cn > span {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   color: #77756a;
   letter-spacing: 1px;
 }
@@ -750,13 +751,13 @@ button {
   margin: 28px 0 34px;
 }
 .metadata dt {
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 0.7px;
   color: #807b70;
 }
 .metadata dd {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
 }
 .metadata dd i {
   display: inline-block;
@@ -773,13 +774,13 @@ button {
   border-bottom: 1px solid #bdb8ad;
 }
 .detail-tabs button {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   color: #989184;
   position: relative;
   padding: 0 0 14px;
 }
 .detail-tabs button span {
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   margin-left: 8px;
 }
 .detail-tabs button.active {
@@ -808,12 +809,12 @@ button {
   scrollbar-color: #bbb4a6 transparent;
 }
 .panel-label {
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   color: #888074;
 }
 .tab-panel p {
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
   line-height: 1.95;
   margin: 14px 0 0;
   color: #5a584e;
@@ -827,13 +828,13 @@ button {
 .research-notes li {
   display: flex;
   gap: 14px;
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   line-height: 1.7;
   margin: 8px 0;
   color: #5a584e;
 }
 .research-notes li span {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   color: #a38e72;
   line-height: 22px;
 }
@@ -841,16 +842,16 @@ button {
   display: flex;
   justify-content: space-between;
   margin-top: 21px;
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   gap: 12px;
 }
 .log-row b {
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   font-weight: 400;
   color: #7a8163;
 }
 .tab-panel .log-note {
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
 }
 .detail-actions {
   display: flex;
@@ -864,7 +865,7 @@ button {
   color: #f0eee5;
   height: 46px;
   flex: 1;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   text-align: left;
   padding: 0 18px;
@@ -874,7 +875,7 @@ button {
   transition: background 0.2s;
 }
 .solid-button > span {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   color: #bcbfb1;
   letter-spacing: 0;
 }
@@ -882,7 +883,7 @@ button {
   background: #4b4a3b;
 }
 .export-button {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   width: 105px;
   text-align: left;
@@ -898,7 +899,7 @@ button {
 .detail-footnote {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: max(8px, var(--terminal-min-text, 0px));
   letter-spacing: 0.6px;
   color: #9a9487;
   margin-top: 22px;
@@ -941,7 +942,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   border-bottom: 1px solid #c2bdb1;
   padding-bottom: 20px;
@@ -957,7 +958,7 @@ button {
   padding-top: 35px;
 }
 .modal-top button {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   display: flex;
   gap: 24px;
   align-items: center;
@@ -992,7 +993,7 @@ button {
   gap: 23px;
 }
 .terminal-modal h2 small {
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
   color: #817a6c;
   font-weight: 400;
   letter-spacing: 2px;
@@ -1048,12 +1049,12 @@ button {
   padding: 0;
   height: 100%;
   outline: none;
-  font-size: 19px;
+  font-size: max(19px, var(--terminal-min-text, 0px));
   color: #292b21;
 }
 .search-field input::placeholder {
   color: #9f988a;
-  font-size: 17px;
+  font-size: max(17px, var(--terminal-min-text, 0px));
   letter-spacing: 0.5px;
 }
 .search-field .key {
@@ -1067,7 +1068,7 @@ button {
   padding: 25px 0 24px;
 }
 .category-filters button {
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   color: #8c8373;
   transition: color 0.2s;
   display: inline-flex;
@@ -1101,7 +1102,7 @@ button {
   scrollbar-width: thin;
   border-top: 1px solid #bfb7a7;
   border-bottom: 1px solid #bfb7a7;
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   color: #82796a;
   letter-spacing: 1px;
 }
@@ -1129,12 +1130,12 @@ button {
   display: flex;
   align-items: center;
   gap: 25px;
-  font-size: 16px;
+  font-size: max(16px, var(--terminal-min-text, 0px));
   min-width: 0;
   padding-right: 24px;
 }
 .result-name > b {
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
   flex: 0 0 58px;
   font-weight: 400;
 }
@@ -1145,22 +1146,22 @@ button {
 }
 .result-name small {
   display: block;
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 0.7px;
   color: #9b907e;
   margin-top: 7px;
 }
 .result-name > i {
   color: #ad9170;
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   font-style: normal;
 }
 .result-row > span:nth-child(2) {
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   color: #7d7565;
 }
 .result-row > span:last-child {
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 0.5px;
   color: #6b6d54;
   display: flex;
@@ -1184,14 +1185,14 @@ button {
   right: 53px;
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   color: #8d8575;
 }
 .modal-bottom i {
   font-style: normal;
   color: #858a6b;
-  font-size: 8px;
+  font-size: max(8px, var(--terminal-min-text, 0px));
   margin: 0 8px;
 }
 .empty-results {
@@ -1207,17 +1208,17 @@ button {
   color: #a39b8a;
 }
 .empty-results > strong {
-  font-size: 18px;
+  font-size: max(18px, var(--terminal-min-text, 0px));
   font-weight: 400;
   margin-top: 20px;
 }
 .empty-results > p {
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   color: #8b8271;
   margin: 15px 0 25px;
 }
 .empty-results > button {
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   border-bottom: 1px solid #8d826c;
   padding-bottom: 8px;
 }
@@ -1235,7 +1236,7 @@ button {
   font-size: 33px;
 }
 .settings-intro {
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   color: #87806f;
   margin: 0 0 34px;
@@ -1250,9 +1251,9 @@ button {
 .settings-list .audio-toggle { padding: 20px 0 12px; border-bottom: 0; }
 .settings-list .audio-toggle span { margin-top: 7px; }
 .settings-list .audio-volume { justify-content: flex-start; gap: 12px; padding: 8px 0 18px; }
-.settings-list .audio-volume span { margin: 0; font-size: 10px; white-space: nowrap; }
+.settings-list .audio-volume span { margin: 0; font-size: max(10px, var(--terminal-min-text, 0px)); white-space: nowrap; }
 .settings-list .audio-volume input { position: static; width: 100%; min-width: 60px; height: 22px; opacity: 1; accent-color: #565c46; }
-.audio-volume output { min-width: 36px; text-align: right; font-size: 10px; font-variant-numeric: tabular-nums; }
+.audio-volume output { min-width: 36px; text-align: right; font-size: max(10px, var(--terminal-min-text, 0px)); font-variant-numeric: tabular-nums; }
 .audio-volume input:focus-visible { outline: 2px solid #a67d48; outline-offset: 4px; }
 .settings-list label {
   display: flex;
@@ -1264,14 +1265,14 @@ button {
   position: relative;
 }
 .settings-list strong {
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   letter-spacing: 0.8px;
   font-weight: 400;
   display: block;
 }
 .settings-list label span {
   display: block;
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   color: #938977;
   margin-top: 9px;
 }
@@ -1329,7 +1330,7 @@ button {
 }
 .motion-settings-head strong {
   display: block;
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   letter-spacing: 0.8px;
   font-weight: 400;
 }
@@ -1337,14 +1338,14 @@ button {
   display: block;
   margin-top: 7px;
   color: #938977;
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
 }
 .motion-settings-head button {
   min-height: 32px;
   padding: 0 9px;
   border: 1px solid #c9c1b2;
   color: #6f695b;
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   white-space: nowrap;
 }
 .motion-settings-head button[aria-pressed="true"] {
@@ -1361,12 +1362,12 @@ button {
 }
 .motion-advanced summary {
   cursor: pointer;
-  font-size: 13px;
+  font-size: max(13px, var(--terminal-min-text, 0px));
   padding: 15px 0;
 }
 .motion-advanced summary span {
   margin-left: 16px;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   color: #807866;
 }
 .motion-groups {
@@ -1380,7 +1381,7 @@ button {
 .motion-settings legend {
   padding: 0;
   color: #8e826f;
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
 }
 .motion-setting {
@@ -1398,7 +1399,7 @@ button {
 }
 .motion-setting strong {
   display: block;
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   letter-spacing: 0.6px;
   font-weight: 400;
 }
@@ -1406,7 +1407,7 @@ button {
   display: block;
   margin-top: 5px;
   color: #938977;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
 }
 .motion-setting input {
   position: absolute;
@@ -1424,12 +1425,12 @@ button {
   margin-top: 26px;
 }
 .settings-shortcuts > span {
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   color: #8e826f;
 }
 .settings-shortcuts p {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   color: #776f60;
   margin-top: 19px;
 }
@@ -1437,7 +1438,7 @@ button {
   font-family: inherit;
   padding: 5px;
   border: 1px solid #c9c1b2;
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   margin: 0 9px 0 18px;
 }
 .settings-shortcuts kbd:first-child {
@@ -1449,14 +1450,14 @@ button {
   justify-content: space-between;
 }
 .settings-bottom button {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 0.8px;
   display: flex;
   align-items: center;
   gap: 20px;
 }
 .settings-bottom button span {
-  font-size: 20px;
+  font-size: max(20px, var(--terminal-min-text, 0px));
   line-height: 1;
 }
 .toast {
@@ -1468,7 +1469,7 @@ button {
   padding: 15px 27px;
   background: #30362a;
   color: #f1efdf;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
   opacity: 0;
   pointer-events: none;
   transition:
@@ -1504,7 +1505,7 @@ button {
   height: 100%;
 }
 .loading > span {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 2px;
   color: #888277;
 }
@@ -1532,13 +1533,13 @@ button {
   font-size: 29px;
 }
 .error-state p {
-  font-size: 18px;
+  font-size: max(18px, var(--terminal-min-text, 0px));
   line-height: 2;
   color: #7c7568;
 }
 .error-state button {
   margin-top: 30px;
-  font-size: 16px;
+  font-size: max(16px, var(--terminal-min-text, 0px));
   border-bottom: 1px solid;
   padding-bottom: 8px;
 }
@@ -1744,26 +1745,26 @@ button {
 }
 /* Reading sizes for the extended research workspace. */
 .metadata dt {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
 }
 .metadata dd {
-  font-size: 17px;
+  font-size: max(17px, var(--terminal-min-text, 0px));
 }
 .tab-panel p {
-  font-size: 18px;
+  font-size: max(18px, var(--terminal-min-text, 0px));
   line-height: 1.8;
 }
 .research-notes li {
-  font-size: 16px;
+  font-size: max(16px, var(--terminal-min-text, 0px));
 }
 .panel-label {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
 }
 .detail-tabs button span {
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
 }
 .tab-panel .log-note {
-  font-size: 16px;
+  font-size: max(16px, var(--terminal-min-text, 0px));
 }
 .cinema-caption {
   font-size: 24px;
@@ -1772,7 +1773,7 @@ button {
   text-shadow: 0 1px 5px #4a4740;
 }
 .powered {
-  font-size: 19px;
+  font-size: max(19px, var(--terminal-min-text, 0px));
 }
 .boot-background svg {
   opacity: 0.09;
@@ -1854,11 +1855,11 @@ button {
   margin-top: 25px;
   padding: 12px 0 8px;
   border-bottom: 1px solid #8e897b;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
   letter-spacing: 0.3px;
 }
 .viewer-open span {
-  font-size: 20px;
+  font-size: max(20px, var(--terminal-min-text, 0px));
 }
 .viewer-open:hover {
   color: #946b3c;
@@ -1903,16 +1904,16 @@ button {
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: 22px;
+  font-size: max(22px, var(--terminal-min-text, 0px));
   pointer-events: auto;
   padding: 12px 0;
 }
 .viewer-back span {
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
 }
 .viewer-back kbd {
   font-family: inherit;
-  font-size: 10px;
+  font-size: max(10px, var(--terminal-min-text, 0px));
   border: 1px solid #b8b3a9;
   padding: 4px;
   color: #817b70;
@@ -1923,7 +1924,7 @@ button {
   padding-top: 12px;
 }
 .viewer-heading > span {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1.8px;
   color: #79766a;
 }
@@ -1934,7 +1935,7 @@ button {
 }
 .viewer-heading p {
   margin: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   color: #858073;
 }
@@ -1966,7 +1967,7 @@ button {
   transform: translateX(0);
 }
 .viewer-parts > div {
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   margin-bottom: 24px;
   color: #7e7a6d;
@@ -1981,16 +1982,16 @@ button {
   position: absolute;
   left: 0;
   top: 2px;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   color: #9b947f;
 }
 .viewer-parts strong {
-  font-size: 16px;
+  font-size: max(16px, var(--terminal-min-text, 0px));
   font-weight: 400;
 }
 .viewer-parts small {
   display: block;
-  font-size: 9px;
+  font-size: max(9px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   margin-top: 6px;
   color: #827b6c;
@@ -2010,7 +2011,7 @@ button {
   flex-wrap: wrap;
   gap: 18px;
   width: 400px;
-  font-size: 12px;
+  font-size: max(12px, var(--terminal-min-text, 0px));
   color: #787568;
 }
 .viewer-actions {
@@ -2022,7 +2023,7 @@ button {
 .viewer-actions button {
   min-width: 166px;
   padding: 19px 24px;
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
   transition:
     background 0.2s,
     color 0.2s;
@@ -2042,7 +2043,7 @@ button {
   width: 400px;
   text-align: right;
   pointer-events: auto;
-  font-size: 14px;
+  font-size: max(14px, var(--terminal-min-text, 0px));
 }
 .viewer-reset span {
   margin-left: 18px;
@@ -2053,7 +2054,7 @@ button {
   bottom: 37px;
   transform: translateX(-50%);
   color: #85806f;
-  font-size: 11px;
+  font-size: max(11px, var(--terminal-min-text, 0px));
   letter-spacing: 1px;
   pointer-events: none;
 }
@@ -2063,7 +2064,7 @@ button {
   top: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  font-size: 15px;
+  font-size: max(15px, var(--terminal-min-text, 0px));
   color: #7c7565;
 }
 .viewer-loading[hidden] {
@@ -2124,7 +2125,7 @@ button {
   transition: none;
 }
 .scan > span {
-  font-size: 22px;
+  font-size: max(22px, var(--terminal-min-text, 0px));
   white-space: nowrap;
   padding-left: 0;
 }

@@ -296,14 +296,17 @@ export class TerminalAudio {
   private playedKeys = 0;
   private entryPending = false;
   private hostPaused = false;
+  private musicMuted = false;
   setHostPaused(paused: boolean) {
     this.hostPaused = paused;
     if (paused) this.hide();
     else this.visibility();
   }
-  constructor() {
-    document.addEventListener("pointerdown", this.gesture, { capture: true });
-    document.addEventListener("keydown", this.gesture, { capture: true });
+  constructor({ gesture = true } = {}) {
+    if (gesture) {
+      document.addEventListener("pointerdown", this.gesture, { capture: true });
+      document.addEventListener("keydown", this.gesture, { capture: true });
+    }
     document.addEventListener("visibilitychange", this.visibility);
     window.addEventListener("pagehide", this.hide);
     window.addEventListener("pageshow", this.visibility);
@@ -324,10 +327,16 @@ export class TerminalAudio {
     this.loading?.controller.abort();
     this.hide();
   }
+  setMusicMuted(muted: boolean) {
+    if (this.musicMuted === muted) return;
+    this.musicMuted = muted;
+    if (muted) this.stopMusic();
+    else if (this.unlocked && !this.entryPending) void this.activate();
+  }
   async unlock() {
     this.unlocked = true;
     await this.activate();
-    return this.context?.state === "running" && (!this.prefs.music || Boolean(this.buffers));
+    return this.context?.state === "running" && (this.musicMuted || !this.prefs.music || Boolean(this.buffers));
   }
   restartBoot() {
     this.stopEffects();
@@ -419,7 +428,7 @@ export class TerminalAudio {
       if (id !== this.requestId || this.disposed || document.hidden) return;
       if (c.state !== "running") return;
       if (id !== this.requestId || document.hidden || this.disposed) return;
-      if (this.prefs.music) {
+      if (this.prefs.music && !this.musicMuted) {
         await this.loadMusic(c);
         if (id === this.requestId && !this.entryPending) this.startMusic();
       }
@@ -460,6 +469,7 @@ export class TerminalAudio {
       this.hostPaused ||
       this.tracks.length ||
       !this.prefs.music ||
+      this.musicMuted ||
       this.disposed ||
       document.hidden
     )

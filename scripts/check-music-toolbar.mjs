@@ -9,7 +9,10 @@ const { values } = parseArgs({ options: {
 if (!values.site) throw Error('Pass --site http://localhost:<port>/GameDevXLib/');
 const base = new URL(values.site.endsWith('/') ? values.site : values.site + '/');
 const { chromium } = createRequire(import.meta.url)(values.playwright || 'playwright-core');
-const browser = await chromium.launch(values.edge ? {executablePath:values.edge} : {channel:'msedge'});
+const browser = await chromium.launch({
+  ...(values.edge ? {executablePath:values.edge} : {channel:'msedge'}),
+  args:['--enable-webgl','--enable-unsafe-swiftshader'],
+});
 const report = {};
 const article = 'notes/gdc-2015-foddy-physics/';
 
@@ -17,7 +20,7 @@ const article = 'notes/gdc-2015-foddy-physics/';
 // assertions exercise precise positions, pause requests and delayed readiness.
 function installTestProvider() {
   const sessions = [];
-  const state = {sessions, holdReady:false};
+  const state = {sessions, holdReady:false, blockPlay:false};
   window.spotifyProbe = state;
   window.onSpotifyIframeApiReady({
     createController(node, options, done) {
@@ -29,13 +32,16 @@ function installTestProvider() {
       const session = {uri:options.uri, frame, commands:[], paused:true, destroyed:false};
       sessions.push(session);
       session.emit = (name, data={}) => handlers.get(name)?.({data});
-      session.update = (isPaused, position=17000) => {
+      session.update = (isPaused, position=17000, isBuffering=false) => {
         session.paused = isPaused;
-        session.emit('playback_update', {isPaused, position, duration:142000});
+        session.emit('playback_update', {isPaused, position, duration:142000, isBuffering});
       };
       const controller = {
         addListener: (name, fn) => handlers.set(name, fn),
-        play() {session.commands.push('play'); session.update(false);},
+        play() {
+          session.commands.push('play');
+          if (!state.blockPlay) session.update(false);
+        },
         pause() {session.commands.push('pause'); session.update(true);},
         togglePlay() {session.commands.push('toggle'); session.update(!session.paused);},
         seek(seconds) {session.commands.push('seek:'+seconds); session.update(session.paused,seconds*1000);},
@@ -139,7 +145,7 @@ async function checkLive() {
       });
     });
     await openToolbar(page);
-    const first=page.locator('.queue-track[data-kind=sp]').first();
+    const first=page.locator('.queue-track[data-kind=sp][data-id="0JobBuLW1W123TWkwl6nwu"]');
     const id=await first.getAttribute('data-id');
     await first.click();
     const expected='https://open.spotify.com/embed/track/'+id;
@@ -225,7 +231,7 @@ async function checkControls() {
     await page.locator('#dock #music-volume').fill('28');
     await page.locator('#dock #music-repeat').selectOption('one');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('gdx-preset-playback')).volume),28);
-    assert.match(await page.locator('#spotify-availability').textContent(),/音量与循环由平台决定/);
+    assert.match(await page.locator('#spotify-availability').textContent(),/可顺序播放或循环/);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#time').innerText(),'0:17');
     assert.equal(await page.locator('#duration').innerText(),'2:22');
@@ -550,6 +556,7 @@ async function checkSpotifyDiscovery() {
     assert.equal(await page.locator('#spotify-imported').getAttribute('aria-current'),'true');
     assert.equal(await page.locator('#spotify-link-tools').getAttribute('open'),null);
     assert(await page.locator('#dock [data-act=previous]').isDisabled());
+    assert(await page.locator('#dock #music-repeat').isDisabled());
     assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).uri),'spotify:playlist:'+id);
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('gdx-spotify-link')),'spotify:playlist:'+id);
     const frame=page.locator('#medium iframe');
@@ -565,6 +572,138 @@ async function checkSpotifyDiscovery() {
   } finally {await page.close();}
 }
 
+async function checkSpotifyQueue() {
+  const page=await browser.newPage({viewport:{width:Number(values.width||390),height:800}});
+  await page.route('https://open.spotify.com/embed/iframe-api/v1',route=>route.fulfill({
+    contentType:'text/javascript',body:'('+installTestProvider.toString()+')()',
+  }));
+  try {
+    await openToolbar(page);
+    const rows=page.locator('.queue-tracks .queue-track[data-kind=sp]');
+    const select=page.locator('#music-repeat');
+    const command=name=>page.locator('#dock [data-act="'+name+'"]');
+    const start=async row=>{
+      const title=await row.getAttribute('data-title');
+      await row.click();
+      await expectTitle(title);
+    };
+    const expectTitle=title=>page.waitForFunction(value=>
+      document.querySelector('#now').textContent===value &&
+      document.querySelector('#dock').hasAttribute('data-playing'), title);
+    const finish=clearPosition=>page.evaluate(reset=>{
+      const current=window.spotifyProbe.sessions.at(-1);
+      if (reset) current.update(false, 141200);
+      current.update(true, reset ? 0 : 142000);
+    },clearPosition);
+
+    await start(rows.first());
+    await select.selectOption('sequence');
+    await finish(false);
+    await expectTitle(await rows.nth(1).getAttribute('data-title'));
+
+    const before=await page.evaluate(()=>window.spotifyProbe.sessions.length);
+    await select.selectOption('one');
+    await finish(true);
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('seek:0') &&
+      document.querySelector('#dock').hasAttribute('data-playing'));
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),before);
+
+    await select.selectOption('all');
+    await start(rows.last());
+    await finish(true);
+    await expectTitle(await rows.first().getAttribute('data-title'));
+
+    await start(rows.last());
+    await select.selectOption('sequence');
+    await finish(false);
+    assert.equal(await page.locator('#dock[data-playing]').count(),0);
+    assert.equal(await page.locator('#now').textContent(),await rows.last().getAttribute('data-title'));
+
+    await start(rows.first());
+    const count=await page.evaluate(()=>window.spotifyProbe.sessions.length);
+    await command('start').click();
+    await finish(false);
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),count,'manual pause advanced the queue');
+    await page.evaluate(()=>{window.spotifyProbe.blockPlay=true;});
+    await page.locator('#filter').fill('Liyue');
+    const liyue=page.locator('.queue-tracks [data-id="0JobBuLW1W123TWkwl6nwu"]');
+    await liyue.click();
+    await page.waitForFunction(()=>/尚未开始|has not started/i.test(document.querySelector('#hint').textContent));
+    assert(await page.locator('#spotify-album-fallback').isVisible());
+    assert.equal(await page.locator('#liyue-official').getAttribute('href'),'https://www.youtube.com/watch?v=d5MrlIKlDno');
+    assert.equal(await page.locator('#source').getAttribute('href'),'https://open.spotify.com/track/0JobBuLW1W123TWkwl6nwu');
+    await page.evaluate(()=>{window.spotifyProbe.blockPlay=false;});
+    await command('start').click();
+    await expectTitle('Liyue');
+    report.spotifyQueue={inOrder:true, endOfList:true, wrap:true, repeatOne:true, manualPause:true, liyueRetry:true};
+  } finally {await page.close();}
+}
+
+async function checkInlineArchive() {
+  const page=await browser.newPage({viewport:{width:1280,height:720}});
+  await page.route('https://open.spotify.com/embed/iframe-api/v1',route=>route.fulfill({
+    contentType:'text/javascript',body:'('+installTestProvider.toString()+')()',
+  }));
+  const requests=[];
+  page.on('request',request=>{
+    if (request.resourceType()==='document' && request.frame()===page.mainFrame()) requests.push(request.url());
+  });
+  await page.addInitScript(()=>{
+    window.archiveProbe={prewarm:0};
+    addEventListener('gdx-rhine-prewarmed',()=>{ window.archiveProbe.prewarm=performance.now(); });
+  });
+  try {
+    await page.goto(new URL('?mode=3d',base).href,{waitUntil:'domcontentloaded'});
+    await page.locator('.entry-start').hover();
+    await page.waitForFunction(()=>document.querySelector('link[data-cassette-preload]'),null,{timeout:15000});
+    assert.equal(await page.locator('#three-scene canvas').count(),0);
+    await page.locator('.entry-start').click();
+    await page.waitForFunction(()=>window.rhine?.stats()?.audio?.tracks===3,null,{timeout:30000});
+    await page.locator('[data-action=skip]:visible').first().click();
+    await page.waitForFunction(()=>window.rhine.stats().mode==='archive');
+    const record=await page.evaluate(()=>{
+      window.archiveProbe.canvas=document.querySelector('#three-scene canvas');
+      return window.rhine.stats().selected;
+    });
+    assert(await page.evaluate(()=>window.archiveProbe.prewarm>0),'the renderer was not warmed before the scene became interactive');
+
+    await page.locator('.music-launcher [data-act=library]').click();
+    await page.locator('#dock.inline-music').waitFor();
+    assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),3);
+    await page.locator('[data-collection=sp]').click();
+    await page.locator('.queue-tracks [data-id="0JobBuLW1W123TWkwl6nwu"]').click();
+    await page.locator('#dock[data-playing]').waitFor();
+    assert.equal(requests.length,1,'the first Spotify choice navigated the archive');
+    assert.equal(await page.evaluate(()=>window.rhine.stats().selected),record);
+    assert(await page.evaluate(()=>window.archiveProbe.canvas===document.querySelector('#three-scene canvas')));
+    assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),0);
+
+    await page.locator('#default-music').click();
+    await page.locator('#dock[data-playing]').waitFor();
+    assert.equal(await page.locator('#now').textContent(),'默认背景音乐');
+    assert(await page.locator('#music-repeat').isDisabled());
+    assert.equal(await page.locator('#track-license').textContent(),'MIT');
+    assert(await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).destroyed));
+    await page.locator('#dock [data-act=start]').click();
+    assert.equal(await page.locator('#dock[data-playing]').count(),0);
+    await page.locator('#dock [data-act=start]').click();
+    await page.locator('#dock[data-playing]').waitFor();
+    await page.locator('#dock [data-act=library]').click();
+
+    await page.locator('.system-nav a[href$="/library/"]:visible').click();
+    const libraryUrl=new URL('library/',base).href;
+    await page.waitForURL(libraryUrl);
+    await page.frameLocator('#reading').locator('.library').waitFor();
+    assert.equal(requests.length,1);
+    assert(await page.locator('#dock[data-playing]').count());
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>document.querySelector('#reading').hidden);
+    assert.equal(await page.evaluate(()=>window.rhine.stats().selected),record);
+    assert(await page.locator('#dock[data-playing]').count());
+    report.inlineArchive={earlyPreload:true, renderedBeforeCut:true, sameCanvas:true, restoredDefault:true, persistentAcrossReading:true};
+  } finally {await page.close();}
+}
+
 try {
   await checkReadingPosition();
   await checkControls();
@@ -572,6 +711,8 @@ try {
   await checkVolumeFallback();
   await checkSpotifyDiscovery();
   await checkRecovery();
+  await checkSpotifyQueue();
+  await checkInlineArchive();
   if(values.live) await checkLive();
   console.log(JSON.stringify(report,null,2));
 } finally {await browser.close();}

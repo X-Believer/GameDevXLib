@@ -13,6 +13,24 @@ export function bindMusicPreferences(dock, onChange) {
     if (Number.isInteger(settings?.volume) && settings.volume>=0 && settings.volume<=100) volume.value=String(settings.volume);
   } catch {}
 
+  let provider = 'preset';
+  let english = false;
+
+  function labelScope() {
+    const spotify = provider.startsWith('spotify');
+    const managed = provider === 'spotify';
+    controls.toggleAttribute('data-spotify', spotify);
+    repeat.disabled = provider === 'spotify-link' || provider === 'ambient';
+    if (spotify) volume.setAttribute('aria-describedby', scope.id);
+    else volume.removeAttribute('aria-describedby');
+    repeat.removeAttribute('aria-describedby');
+    scope.textContent = english ? 'Preset volume' : '预设音量';
+    scope.title = english ? 'Spotify controls its own volume' : 'Spotify 音量由平台控制';
+    repeat.title = managed ? (english ? 'Repeat mode for site Spotify tracks' : '适用于本站 Spotify 选曲') :
+      provider === 'spotify-link' ? (english ? 'Use repeat in the Spotify player' : '请在 Spotify 播放器中设置循环') :
+      provider === 'ambient' ? (english ? 'The background soundtrack loops' : '默认背景音乐会循环') : '';
+  }
+
   function update() {
     controls.dataset.repeat=repeat.value;
     level.value=volume.value+'%';
@@ -32,13 +50,13 @@ export function bindMusicPreferences(dock, onChange) {
   return {
     get repeat() { return repeat.value; },
     get volume() { return Number(volume.value); },
-    setSpotify(isSpotify) { controls.toggleAttribute('data-spotify',isSpotify); },
+    setProvider(value) { provider=value; labelScope(); },
     focus() { repeat.focus({preventScroll:true}); },
-    localize(english) {
+    localize(isEnglish) {
+      english=isEnglish;
+      labelScope();
       repeat.setAttribute('aria-label',english?'Repeat mode':'循环模式');
       volume.setAttribute('aria-label',english?'Volume':'音量');
-      scope.textContent=english?'Presets':'预设';
-      scope.title=english?'These controls set preferences for preset music':'这两个控件用于调整预设音乐';
       for (const [value,zh,en] of [['sequence','顺序播放','Play in order'],['all','列表循环','Repeat list'],['one','单曲循环','Repeat track']]) {
         repeat.querySelector('option[value="'+value+'"]').textContent=english?en:zh;
       }
