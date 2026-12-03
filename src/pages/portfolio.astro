@@ -1,0 +1,42 @@
+---
+import Layout from '../components/Layout.astro';
+import ArchiveLogo from '../components/ArchiveLogo.astro';
+import { notes } from '../lib/catalog.js';
+import { isEnglish, notePath, sitePath } from '../lib/paths.js';
+
+const title = isEnglish ? 'Portfolio' : '作品集';
+const projects = notes.filter(note => note.categories.includes('portfolio'));
+---
+<Layout title={title}>
+  <section class="portfolio" aria-labelledby="portfolio-title">
+    <header>
+      <div>
+        <h1 id="portfolio-title">{title}</h1>
+        <p>Shuyang Xing</p>
+      </div>
+      <ArchiveLogo class="portfolio-logo" />
+    </header>
+    {projects.length ? <div class="cards">
+      {projects.map(project => <a class="card" href={notePath(project.id)}>
+        <h2>{project.title}</h2>
+        <p>{project.subtitle}</p>
+      </a>)}
+    </div> : <p class="portfolio-empty">{isEnglish ? 'Projects will appear here as they are published.' : '作品发布后会在这里展示。'}</p>}
+    <a class="portfolio-back" href={sitePath('browse/')}>{isEnglish ? 'Browse the archive' : '浏览学习资料'} <span aria-hidden="true">↗</span></a>
+  </section>
+</Layout>
+
+<style>
+  .portfolio { max-width: 66rem; margin: clamp(1.5rem, 5vw, 4.5rem) auto; }
+  .portfolio header {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    background: #15232d; padding: clamp(1.1rem, 3vw, 2.4rem); border-block: 1px solid #53646c;
+  }
+  .portfolio h1 { margin: 0; font-size: clamp(2.2rem, 5.4vw, 4rem); line-height: 1.12; }
+  .portfolio header p { margin: .6rem 0 0; color: #d8bb89; font: .88rem/1.5 ui-monospace,monospace; }
+  .portfolio :global(.portfolio-logo) { width: clamp(6rem, 15vw, 11.5rem); color: #e5e9e1; flex: none; }
+  .portfolio .cards, .portfolio-empty { margin-block: 1.5rem; }
+  .portfolio-empty { border-inline-start: 2px solid #d8bb89; padding: .75rem 1rem; color: #bcc8cc; }
+  .card h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+  .portfolio-back { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; color: #d8bb89; text-decoration: underline; }
+</style>

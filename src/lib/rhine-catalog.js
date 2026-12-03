@@ -75,5 +75,8 @@ export function createRhineCatalog(notes) {
     records.find(record => record.category === visibleColumns[2]);
   const first = records.indexOf(opening);
   if (first > 0) records.unshift(...records.splice(first, 1));
-  return { records, columns: visibleColumns, categories: visibleColumns };
+  return {
+    records, columns: visibleColumns, categories: visibleColumns,
+    portfolioCount: notes.filter(note => note.categories.includes('portfolio')).length,
+  };
 }

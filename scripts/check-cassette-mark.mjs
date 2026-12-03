@@ -1,3 +1,4 @@
+import { locateArchiveShelf } from './locate-archive-shelf.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -81,7 +82,7 @@ try {
       await stable('archive');
       const rows=[];
       for(const lane of [2,4,0,1,3]) {
-        const button=page.locator('.spine-index button').nth(lane);
+        const button=(await locateArchiveShelf(page,lane));
         if(width<500)await button.tap();else await button.click();
         await stable('archive');
         const row=await snapshot('lane-'+lane);
@@ -114,7 +115,7 @@ try {
       }
       assert.equal(profiles.size,4,'Selected records must use distinct reel profiles');
       const lane=0;
-      await page.locator('.spine-index button').nth(lane).click();
+      await (await locateArchiveShelf(page,lane)).click();
       const first=await page.locator('#record-full').getAttribute('href');
       await page.locator('[data-action="next"]').click();
       await stable('archive');

@@ -1,3 +1,4 @@
+import { locateArchiveShelf } from './locate-archive-shelf.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -129,7 +130,7 @@ try {
       if (label !== 'before' && device === 'desktop') {
         const colors = new Set();
         for (let lane = 0; lane < 5; lane++) {
-          await page.locator('.spine-index button').nth(lane).click();
+          await (await locateArchiveShelf(page,lane)).click();
           const category = await page.locator('#record-category').innerText();
           await page.locator('.selected-record [data-action="open"]').click();
           await page.waitForFunction(() => window.rhine.stats().mode === 'detail' && !document.querySelector('#detail-content').inert);

@@ -1,3 +1,4 @@
+import { locateArchiveShelf } from './locate-archive-shelf.mjs';
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -34,7 +35,7 @@ try {
   await ready();
   const opening = await selected();
   assert.equal(opening, "gdc-2008-portal");
-  await page.locator(".spine-index button").last().click();
+  await (await locateArchiveShelf(page,4)).click();
   const chosen = await selected();
   assert.notEqual(chosen, opening);
   const article = new URL("notes/" + encodeURIComponent(chosen) + "/", site);

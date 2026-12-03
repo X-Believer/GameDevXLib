@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { parseArgs } from 'node:util';
+import { locateArchiveShelf } from './locate-archive-shelf.mjs';
+
+const {values} = parseArgs({options:{site:{type:'string'},playwright:{type:'string'}}});
+const {chromium} = createRequire(import.meta.url)(values.playwright || 'playwright-core');
+const site = new URL(values.site);
+const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
+const home = (root, params='') => new URL('?mode=3d&scene=archive' + params,root).href;
+const order = page => page.locator('.spine-tab').evaluateAll(nodes =>
+  nodes.map(node=>node.dataset.lane ?? 'portfolio'));
+const previous = page => page.locator('[data-spine-step="-1"]');
+const next = page => page.locator('[data-spine-step="1"]');
+const waitForTabs = page => page.locator('.spine-tab').first().waitFor({timeout:45000});
+const savedSelection = page => page.evaluate(()=>window.rhine.stats().selected);
+try {
+  const desktop = await browser.newPage({viewport:{width:1600,height:900},reducedMotion:'reduce'});
+  await desktop.goto(home(site));
+  await waitForTabs(desktop);
+  const initial=await order(desktop);
+  assert.equal(initial.length,5);
+  const selected=await savedSelection(desktop);
+  const seen=new Set(initial);
+  for(let count=0;count<6;count++) {
+    await next(desktop).click();
+    for (const item of await order(desktop)) seen.add(item);
+  }
+  assert.deepEqual(await order(desktop),initial);
+  assert.deepEqual([...seen].sort(),['0','1','2','3','4','portfolio']);
+  await previous(desktop).click();
+  await next(desktop).click();
+  assert.deepEqual(await order(desktop),initial);
+  assert.equal(await savedSelection(desktop),selected,'scrolling changed the selected record');
+  const first=desktop.locator('.spine-tab').first();
+  await first.focus();
+  await desktop.keyboard.press('End');
+  const portfolio=desktop.locator('.spine-tab[href$="/portfolio/"]');
+  assert(await portfolio.isVisible());
+  assert.equal(await portfolio.evaluate(link=>link===document.activeElement),true);
+  await desktop.keyboard.press('ArrowRight');
+  assert.equal(await desktop.locator('.spine-tab[data-lane="0"]').evaluate(tab=>tab===document.activeElement),true);
+  await desktop.locator('.spine-pages').hover();
+  const beforeWheel=await order(desktop);
+  await desktop.mouse.wheel(0,121);
+  await desktop.waitForFunction(first=>(document.querySelector('.spine-tab')?.dataset.lane ?? 'portfolio')!==first,beforeWheel[0]);
+  const shelf=await locateArchiveShelf(desktop,4);
+  await shelf.click();
+  await desktop.waitForFunction(()=>document.querySelector('.spine-tab[data-lane="4"]')?.getAttribute('aria-pressed')==='true');
+  assert.notEqual(await savedSelection(desktop),selected);
+
+  const mobile = await browser.newPage({viewport:{width:320,height:720},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const en = new URL('en/',site);
+  await mobile.goto(home(en));
+  await waitForTabs(mobile);
+  const beforeSwipe = await order(mobile);
+  assert.equal(beforeSwipe.length,2);
+  const bounds = await mobile.locator('.spine-pages').boundingBox();
+  const cdp = await mobile.context().newCDPSession(mobile);
+  const point = x => ({x, y:bounds.y+bounds.height/2});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(bounds.x+bounds.width-12)]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(bounds.x+24)]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await mobile.waitForFunction(first=>(document.querySelector('.spine-tab')?.dataset.lane ?? 'portfolio')!==first,beforeSwipe[0]);
+  const tile=mobile.locator('.spine-tab[href$="/en/portfolio/"]');
+  for(let i=0;i<6&&!await tile.isVisible();i++) await next(mobile).tap();
+  const count=Number((await tile.locator('small').textContent()).split(' ')[0]);
+  await tile.tap();
+  await mobile.waitForURL(new URL('portfolio/',en).href);
+  await mobile.getByRole('heading',{name:'Portfolio',exact:true}).waitFor();
+  assert.equal(await mobile.locator('.portfolio .card').count(),count);
+  if (!count) await mobile.getByText('Projects will appear here as they are published.',{exact:true}).waitFor();
+
+  const noJS = await browser.newPage({javaScriptEnabled:false});
+  await noJS.goto(new URL('browse/',site).href);
+  await noJS.getByRole('link',{name:/作品集/}).click();
+  await noJS.getByRole('heading',{name:'作品集',exact:true}).waitFor();
+  assert.equal(await noJS.locator('.portfolio .card').count(),count);
+  console.log(JSON.stringify({desktop:initial.length,mobile:beforeSwipe.length,categoryCount:seen.size,projects:count,mouse:true,keyboard:true,wheel:true,touch:true,bilingual:true,noJsBrowse:true}));
+} finally { await browser.close(); }

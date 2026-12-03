@@ -1,3 +1,4 @@
+import { locateArchiveShelf } from './locate-archive-shelf.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -44,9 +45,8 @@ try {
       assert(Object.values(visible.found).every(size=>size>=10.98),JSON.stringify({width,height,...visible}));
       assert(visible.scrollWidth<=width && visible.footerContained,JSON.stringify({width,height,...visible}));
       if (width===1920) {
-        const shelves=page.locator('.spine-index button');
-        assert.equal(await shelves.count(),5);
-        for (const shelf of await shelves.all()) {
+        for (let lane=0; lane<5; lane++) {
+          const shelf=await locateArchiveShelf(page,lane);
           await shelf.click();
           assert.equal(await shelf.getAttribute('aria-pressed'),'true');
           assert.equal(await shelf.evaluate(el=>getComputedStyle(el).borderBlockStartColor),'rgb(216, 187, 137)');

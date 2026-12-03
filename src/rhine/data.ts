@@ -22,11 +22,13 @@ interface Catalog {
   records: ArchiveRecord[];
   categories: string[];
   columns: string[];
+  portfolioCount: number;
 }
 
 export let records: ArchiveRecord[] = [];
 export let categories: string[] = [];
 export let archiveColumns: string[] = [];
+export let portfolioCount = 0;
 let lanes: number[][] = [];
 const locations = new Map<number, {lane: number; row: number; slot: number}>();
 let pending: Promise<void> | undefined;
@@ -53,6 +55,7 @@ function install(content: Catalog) {
   records = content.records;
   categories = ["全部档案", ...content.categories];
   archiveColumns = content.columns;
+  portfolioCount = content.portfolioCount ?? 0;
   lanes = byLane;
 }
 

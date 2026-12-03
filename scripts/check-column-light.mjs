@@ -1,3 +1,4 @@
+import { locateArchiveShelf } from './locate-archive-shelf.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -114,15 +115,15 @@ try {
         }
         return row;
       }
-      await page.locator('.spine-index button').nth(4).waitFor();
-      const rows=[],button=page.locator('.spine-index button').nth(4);
+      await (await locateArchiveShelf(page,4)).waitFor();
+      const rows=[],button=(await locateArchiveShelf(page,4));
       if(fast)await button.tap();else await button.click();
       rows.push(await capture('shelf','archive',4));
       const href=await page.locator('#record-full').getAttribute('href');
       await page.locator('[data-action="next"]').click();
       rows.push(await capture('neighbor','archive',4,false));
       assert.notEqual(await page.locator('#record-full').getAttribute('href'),href);
-      await page.locator('.spine-index button').nth(0).click();
+      await (await locateArchiveShelf(page,0)).click();
       rows.push(await capture('switched','archive',0,name==='desktop'||name==='mobile'));
       await page.locator('.selected-record .read-file').click();
       rows.push(await capture('detail','detail',0,name==='mobile'));

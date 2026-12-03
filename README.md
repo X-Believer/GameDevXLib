@@ -2,7 +2,7 @@
 
 Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终端探索资料，通过静态文章直达代码、案例及一手来源。
 
-[English edition](https://x-believer.github.io/GameDevXLib/en/) · [中文档案馆](https://x-believer.github.io/GameDevXLib/) · [检索资料](https://x-believer.github.io/GameDevXLib/library/) · [GAS 面试自测](https://x-believer.github.io/GameDevXLib/interview/) · [版本节点](docs/milestones.md) · [内容标准](docs/editorial.md) · [来源与署名](NOTICES.md)
+[English edition](https://x-believer.github.io/GameDevXLib/en/) · [中文档案馆](https://x-believer.github.io/GameDevXLib/) · [检索资料](https://x-believer.github.io/GameDevXLib/library/) · [GAS 面试自测](https://x-believer.github.io/GameDevXLib/interview/) · [版本节点](docs/milestones.md) · [内容标准](docs/editorial.md) · [来源与署名](NOTICES.md) · [内容维护](AGENTS.md)
 
 [GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 收录 2003–2026 连续 24 个大会年份。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
 
@@ -23,6 +23,8 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 启动扫描后直接进入档案架。入口和目录中的 GDX 标志可点击重播。打开磁带可查看按档案类型区分的卷轴造型。[轻量资料目录](https://x-believer.github.io/GameDevXLib/browse/)
 
 GAS 面试自测共 112 题。新增的 100 道情景题覆盖能力与效果、战斗与伤害、联机与角色、界面与移动。每题有知识点、参考回答、追问与源码行链接，可先看情景口述，再展开解析。[中文题库](https://x-believer.github.io/GameDevXLib/interview/) · [English question bank](https://x-believer.github.io/GameDevXLib/en/interview/)
+
+磁带栏目支持循环滚动。个人作品会在发布后进入独立展示页。[作品集](https://x-believer.github.io/GameDevXLib/portfolio/)
 
 ## 从一个开发问题开始
 

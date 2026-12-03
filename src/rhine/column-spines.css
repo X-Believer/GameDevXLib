@@ -1,4 +1,4 @@
-/* The raised paper tab marks the active shelf across all five categories. */
+/* The raised paper tab marks the active physical shelf. */
 #stage .spine-index { display: none; }
 #stage[data-mode="archive"] .spine-index {
   display: grid;
@@ -6,11 +6,29 @@
   right: auto;
   bottom: 158px;
   width: min(39%, 720px);
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  pointer-events: auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: stretch;
   gap: 3px;
 }
-#stage .spine-index button {
+#stage .spine-pages {
+  display: grid;
+  grid-template-columns: repeat(var(--spine-visible, 5), minmax(0, 1fr));
+  gap: 3px;
+  min-width: 0;
+  touch-action: pan-y;
+}
+#stage .spine-step {
+  align-self: stretch;
+  width: 44px;
+  min-height: 44px;
+  color: var(--archive-accent);
+  border: 1px solid #3c4a52;
+  background: #182731;
+  font-size: 26px;
+}
+#stage .spine-step:hover { background: #29404b; }
+#stage .spine-index .spine-tab {
   position: relative;
   display: grid;
   align-content: space-between;
@@ -27,16 +45,17 @@
   color: var(--archive-accent);
   text-align: left;
   font: 550 max(17px, var(--terminal-min-text, 0px))/1.25 MiSans, system-ui, sans-serif;
-  touch-action: manipulation;
+  touch-action: pan-y;
+  text-decoration: none;
 }
-#stage .spine-index button span { word-break: keep-all; }
+#stage .spine-tab span { overflow-wrap: anywhere; }
 #stage .spine-index small {
   color: #adbec1;
   font: max(13px, var(--terminal-min-text, 0px))/1.2 MiSans, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
-#stage .spine-index button:hover { background: #29404b; }
-#stage .spine-index button[aria-pressed="true"] {
+#stage .spine-tab:hover { background: #29404b; }
+#stage .spine-tab[aria-pressed="true"] {
   border-color: #e0c69b;
   border-block-start-color: var(--archive-accent);
   background: #e0c69b;
@@ -44,19 +63,19 @@
   box-shadow: inset 3px 0 #ae9062;
   transform: translateY(-4px);
 }
-#stage .spine-index button[aria-pressed="true"] small { color: #35444a; }
-#stage .spine-index button:focus-visible { outline: 2px solid #fff1d7; outline-offset: 2px; z-index: 1; }
+#stage .spine-tab[aria-pressed="true"] small { color: #35444a; }
+#stage .spine-index :is(.spine-tab,.spine-step):focus-visible { outline: 2px solid #fff1d7; outline-offset: 2px; z-index: 1; }
 #stage[data-mode="archive"][data-layout="compact"] .spine-index {
   left: 50%; right: var(--edge); bottom: 47px; width: auto;
 }
-#stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-index button {
+#stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-tab {
   min-height: 55px; padding: 5px; gap: 3px; font-size: max(12px, var(--terminal-min-text, 0px));
 }
 #stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-index small { font-size: max(11px, var(--terminal-min-text, 0px)); }
 #stage[data-mode="archive"][data-layout="portrait"] .spine-index {
   left: var(--edge); right: var(--edge); bottom: calc(var(--bottom-edge) + 36px); width: auto;
 }
-#stage[data-layout="portrait"] .spine-index button > span > span { display: block; }
+#stage[data-layout="portrait"] .spine-tab > span > span { display: block; }
 #stage[data-layout="portrait"] .archive-counter {
   bottom: calc(var(--bottom-edge) + 108px); left: var(--edge);
 }

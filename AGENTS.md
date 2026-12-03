@@ -1,0 +1,59 @@
+# GameDevXLib 内容维护
+
+本指南供接手仓库的智能体使用。GameDevXLib 是 Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。网站由 Astro 生成，Pagefind 提供浏览器端全文搜索，发布入口是 GitHub Pages。开发、预览和缓存优先放在 E 盘。
+
+## 添加或修改档案
+
+1. 先核对一手来源及技术版本。UE 知识点优先用 Epic 官方文档、项目源码或已明确记录的实验。源码链接尽量固定提交和行号。GDC 文章写清看过的材料范围，保留演讲者、年份和关键观点的时间点。项目推演、浏览器验证和 UE 实测使用各自对应的表述。
+2. 中文正文放在 `content/notes/<slug>.md`，英文正文放在 `content/en-notes/<slug>.md`。两版文件名一致，标题和正文都译成目标语言。对应章节和可独立链接的段落保持一致的顺序。已有档案应沿用原来的 slug，避免损坏公开链接、搜索返回和阅读记录。
+3. 参考同类文章的首部元数据。`title`、`subtitle`、`kind`、`group`、`categories`、`status` 和 `sources` 是必需项。`categories` 使用 `src/lib/catalog.js` 定义的 ID。`kind` 使用 `src/lib/rhine-catalog.js` 已映射的文章类型。两个语言版本共用 `kind`、`group`、`status` 的内部值。已有英文界面词条集中在 `src/lib/ui-english.json`。
+4. `sources` 至少写一条可公开访问的原始来源。`sourceAuthors`、`speakers`、`interviewees` 按角色填写。`related` 引用已存在的档案 slug。技术代码保留必要节选，注明版本与许可，并用注释解释关键行为。UE 面试情景题可用 `interviewScenario` 先展示问题，正文依次解释知识点、参考回答和追问。
+5. 场景图和实验资源放在 `public/labs/` 下对应主题目录。Markdown 可写 `/labs/topic/diagram.svg`，构建会生成正确的站点路径。图片配简洁替代文字，图表同时在正文里说明结论。配图、代码、附件都要能追溯来源。
+
+例如，一篇未来的个人作品档案可沿用现有的项目类型。将示例来源改成实际公开项目后再发布。
+
+```yaml
+---
+title: "作品标题"
+subtitle: "说明玩家体验和这篇档案读到的内容"
+kind: "项目索引"
+group: "作品集"
+categories: ["portfolio", "source"]
+status: "仓库索引"
+sourceAuthors: ["Shuyang Xing"]
+sources:
+  - label: "项目仓库"
+    url: "https://github.com/X-Believer"
+---
+```
+
+含 `portfolio` 的双语档案会进入「作品集」，同步更新磁带栏目中的作品计数。分类里的详情仍可通过三维档案与全文检索打开。作品页正文可以写设计目标、本人负责的部分、关键实现和迭代结果，并链接公开演示或代码。
+
+## GDC 录像与字幕
+
+在 `src/lib/screenings.json` 的 `pages` 中用文章 slug 关联 YouTube 视频 ID，再在 `videos` 中按相邻条目填写原始视频信息。同一录像可被多个档案引用。核对讲者、上传方、总时长、时间点及嵌入权限。页面使用现有 `VideoSource.astro` 组件，加载录像时会暂停阅读配乐。原讲稿、课程字幕或录音可用作核读依据，公开档案应能用自己的分析独立阅读。
+
+## 音乐与授权信息
+
+| 内容 | 修改位置与验证方式 |
+| --- | --- |
+| Spotify 选曲 | 在 `src/lib/soundtrack.ts` 的游戏分组中填写 Spotify 的 22 位 ID、曲名、游戏和艺人。打开官方曲目页并检查嵌入元数据。抽测浏览器中的卡片和播放状态。Spotify 提供播放和账号权限。 |
+| 预设音乐 | 在 `src/lib/open-soundtrack.ts` 添加稳定 ID、曲名、艺人、原始来源及许可。对应完整录音放入 `public/soundtracks/<id>.mp3`。核对公开托管、再分发以及转码所需权利，在 `NOTICES.md` 补齐署名、许可和改动。 |
+| 默认背景音乐 | 现有三轨在 `public/rhine/audio/`，混音和循环由 `src/rhine/audio.ts` 管理。核对三轨同步、循环边界、总线音量和页面切换。上游署名见 `NOTICES.md` 与 `public/rhine/licenses/`。 |
+| 播放器界面与循环 | `src/pages/music.astro` 定义曲库，`src/lib/music-shell.js` 负责站内切换，`src/lib/spotify-player.js` 处理 Spotify 嵌入事件。回归覆盖首播失败提示、切歌、循环、静音、页面续播和 GDC 录像暂停。 |
+
+Spotify 曲目保留平台原页。曲目及分享歌单的实际可播范围要在浏览器核对；测试替身可以验证站内逻辑，真实嵌入用于核对平台卡片。使用外链时记录来源及发行方。私人网盘材料、凭据和原始音视频与发布文件分别管理。
+
+## 构建与发布核对
+
+```powershell
+npm ci
+npm run build
+node scripts/check-site.mjs
+```
+
+- 使用 Node.js 20.19+ 或与仓库依赖兼容的更新版本，安装前看 `package-lock.json`。需要单独放置下载缓存时，可以给 `npm ci` 传入 E 盘上的 `--cache` 路径。
+- `npm run build` 依次构建中文、英文、三维档案 JSON 和 Pagefind。用 `check-site.mjs` 核对双语数量、锚点、公共资源及索引。用 `npm run preview` 启动本地静态站点，按终端显示的地址打开 `/GameDevXLib/`。修改档案后用中文和英文各搜索一次具体标题或源码符号，确认结果能打开对应正文。
+- 修改音乐时，在可访问的本地静态构建上运行 `node scripts/check-music-toolbar.mjs --site <网址> --playwright <playwright-core 路径> --width 320 --bilingual`。当前曲库的预期 Spotify 数量可用 `--tracks` 传入。需要额外检查真实 Spotify 卡片时加 `--live`。
+- 修改磁带界面时，在同一预览上运行 `node scripts/check-category-carousel.mjs --site <网址> --playwright <playwright-core 路径>` 和 `node scripts/check-archive-typography.mjs --site <网址> --playwright <playwright-core 路径>`，并检查手机和桌面视口、栏目滚动、键盘焦点、阅读入口及主题对比度。
+- 源码和双语正文保存在 `main`，已构建的网站保存在 `gh-pages`。确认本次变更通过回归后，再按本次任务的发布范围同步到远端。正式发布脚本 `node scripts/publish-pages.mjs` 读取干净、与远端同步的 `main` 和本地 `dist`。带版本节点的改动更新 `CHANGELOG.md` 和 `docs/milestones.md`，公开站可访问后复核一次。

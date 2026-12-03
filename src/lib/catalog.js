@@ -1,6 +1,7 @@
 import { z } from "astro:content";
 
 export const categories = [
+  { id: "portfolio", name: "作品集", icon: "pad", description: "Shuyang Xing 的游戏开发作品。" },
   { id: "industry", name: "行业报道", icon: "book", description: "对照新闻与开发团队的一手材料，分析游戏制作中的实际决策。" },
   { id: "books", name: "书籍研读", icon: "book", description: "按章节与版本研读游戏开发著作。" },
   { id: "jams", name: "Game Jam", icon: "pad", description: "从参赛规则、作品说明和评选结果分析设计。" },

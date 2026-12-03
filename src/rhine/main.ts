@@ -36,10 +36,12 @@ import "./logo-replay";
 import "./logo-replay.css";
 import { loadBootWebfonts } from "./boot-lettering";
 import { wrap, type ArchiveNavigation } from "./archive-loop";
+import { mountCategoryCarousel } from "./category-carousel";
 import {
   records,
   categories,
   archiveColumns,
+  portfolioCount,
   columnFiles,
   fileLocation,
 } from "./data";
@@ -126,7 +128,11 @@ $("#stage").innerHTML = `
     <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
     <div class="archive-counter"><span class="tiny-label">ARCHIVE / SELECT</span><div><span id="selected-number">01</span><i>/</i><span class="count-total">12</span></div></div>
     <div class="archive-navigation"><button data-action="prev" aria-label="上一个档案">↑</button><div id="file-ticks" class="file-ticks"></div><button data-action="next" aria-label="下一个档案">↓</button></div>
-    <nav class="column-navigation spine-index" aria-label="档案栏目"></nav>
+    <nav class="column-navigation spine-index" aria-label="${isEnglish ? "Archive categories" : "档案栏目"}">
+      <button type="button" class="spine-step" data-spine-step="-1" aria-label="${isEnglish ? "Scroll categories left" : "向左滚动栏目"}">‹</button>
+      <div class="spine-pages"></div>
+      <button type="button" class="spine-step" data-spine-step="1" aria-label="${isEnglish ? "Scroll categories right" : "向右滚动栏目"}">›</button>
+    </nav>
     <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取</div>
   </section>
   <section id="detail-ui" class="detail-ui" aria-label="档案内容" hidden>
@@ -320,6 +326,7 @@ const spineButtons = archiveColumns.map((name, lane) => {
   const quantity = document.createElement("small");
   const count = columnFiles(lane).length;
   button.type = "button";
+  button.className = "spine-tab";
   button.dataset.lane = String(lane);
   button.setAttribute("aria-label", `${name}，${count}篇`);
   // Keep the two parts of the category readable even on a 320px screen.
@@ -331,9 +338,18 @@ const spineButtons = archiveColumns.map((name, lane) => {
   } else title.textContent = name;
   quantity.textContent = `${count} 篇`;
   button.append(title, quantity);
-  spineIndex.append(button);
   return button;
 });
+const portfolio = document.createElement("a");
+portfolio.className = "spine-tab";
+portfolio.href = sitePath("portfolio/");
+const portfolioTitle = document.createElement("span");
+portfolioTitle.textContent = isEnglish ? "Portfolio" : "作品集";
+const portfolioSize = document.createElement("small");
+portfolioSize.textContent = isEnglish ? `${portfolioCount} ${portfolioCount === 1 ? "project" : "projects"}` : `${portfolioCount} 件作品`;
+portfolio.append(portfolioTitle, portfolioSize);
+const categoryCarousel = mountCategoryCarousel(spineIndex, [...spineButtons, portfolio],
+  () => motionActive("surfaceTransitions"));
 const codeOptions = {
   ...numberOptions,
   format: { minimumIntegerDigits: 3, useGrouping: false },
@@ -701,6 +717,7 @@ function updateSelection(navigation?: ArchiveNavigation) {
   spineButtons.forEach((button, index) => {
     button.setAttribute("aria-pressed", String(index === lane));
   });
+  categoryCarousel.select(lane);
   const firstTick = Math.max(0, Math.min(files.indexOf(selected) - 3, files.length - fileTicks.length));
   fileTicks.forEach((button, slot) => {
     const index = files[firstTick + slot];
@@ -1309,8 +1326,6 @@ document.addEventListener("keydown", (e) => {
   if (["ArrowLeft", "ArrowRight"].includes(e.key) && mode !== "boot") {
     e.preventDefault();
     stepColumn(e.key === "ArrowLeft" ? -1 : 1);
-    if (spineIndex.contains(document.activeElement))
-      spineButtons[fileLocation(selected).lane].focus({ preventScroll: true });
   }
   if (["ArrowUp", "ArrowDown"].includes(e.key) && mode !== "boot") {
     e.preventDefault();
