@@ -176,3 +176,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.3.2](https://github.com/X-Believer/GameDevXLib/tree/v5.3.2)**　Spotify 曲库增加官方登录入口。登录在独立标签页完成，站内继续通过官方嵌入播放并保留原曲入口。
 
 **[v5.3.3](https://github.com/X-Believer/GameDevXLib/tree/v5.3.3)**　将预设音乐的循环方式和短音量滑杆放到播放底栏同一行。首页和阅读页的底栏在播放前也能调整偏好。
+
+**[v5.3.4](https://github.com/X-Believer/GameDevXLib/tree/v5.3.4)**　宽屏三维档案架的标志移到「研读路线」和档案编号之间。纵向手机布局保留标题下方的可重播标志。

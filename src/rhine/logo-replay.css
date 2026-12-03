@@ -31,8 +31,9 @@
   display: none;
   position: absolute;
   z-index: 2;
-  top: 22%;
+  top: 60%;
   left: 3.2%;
+  translate: 0 -50%;
   width: 170px;
   color: var(--theme-ink, #e2e9e5);
 }
@@ -40,7 +41,12 @@
 :is([data-layout="compact"], [data-layout="portrait"]) .archive-shelf-logo {
   top: calc(var(--top-edge) + 56px);
   left: var(--edge);
+  translate: none;
   width: clamp(94px, 17vw, 142px);
+}
+/* Compact landscape also has the reading trails card when there is room. */
+@media (min-width: 701px) and (min-height: 541px) {
+  [data-layout="compact"] .archive-shelf-logo { top: 60%; translate: 0 -50%; }
 }
 @media (max-height: 440px) and (orientation: landscape) {
   [data-layout="compact"] .archive-shelf-logo { top: calc(var(--top-edge) + 56px); width: 90px; }

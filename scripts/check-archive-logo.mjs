@@ -37,6 +37,7 @@ async function replay(page, button, {touch, reduced}) {
 try {
   for(const {width,height,touch,reduced} of [
     {width:1600,height:900,touch:false,reduced:false},
+    {width:1024,height:768,touch:false,reduced:false},
     {width:390,height:844,touch:true,reduced:false},
     {width:320,height:568,touch:true,reduced:true},
   ]) {
@@ -66,8 +67,9 @@ try {
         assert(cuts.some(([phase,frame])=>phase==='scan'&&frame<569));
         assert(cuts.every(([phase,frame])=>phase!=='welcome'&&(frame<569||frame>=673)));
         assert.equal(await page.locator('.catalog-welcome').count(),0);
-        if(touch)await page.locator('.mobile-entry').tap();
-        else await page.locator('#skip').click();
+        const skip=page.locator(touch || width<1100 ? '.mobile-entry' : '#skip');
+        if(touch) await skip.tap();
+        else await skip.click();
       }
       const shelf=page.locator('.archive-shelf-logo');
       await replay(page,shelf,{touch,reduced});
@@ -75,8 +77,14 @@ try {
       const brand=await page.locator('#stage .brand').boundingBox();
       assert(box.x<width*.16,'The shelf logo belongs in the left column');
       assert(box.y>=brand.y+brand.height-2,'The shelf logo overlaps the title');
-      const guide=await page.locator('.gdx-trail').boundingBox();
-      if (guide) assert(box.y+box.height<=guide.y,'The shelf logo overlaps the reading trails');
+      const guide=page.locator('.gdx-trail');
+      const counter=await page.locator('.archive-counter').boundingBox();
+      if (width>700 && height>540) {
+        await guide.waitFor();
+        const guideBox=await guide.boundingBox();
+        assert(box.y>=guideBox.y+guideBox.height+8,'The shelf logo should sit below the reading trails');
+      }
+      assert(box.y+box.height<=counter.y,'The shelf logo overlaps the archive counter');
       await page.screenshot({path:join(work,'shelf-'+width+'.png')});
       await page.goto(new URL(reduced?'en/browse/':'browse/',values.site).href);
       const directory=page.locator('.directory-logo');
@@ -89,5 +97,5 @@ try {
       assert.deepEqual(errors,[]);
     } finally {await context.close();}
   }
-  console.log('Verified the shorter live opening and keyboard/touch logo replay on the entry, shelf and directories at 1600, 390 and 320 px.');
+  console.log('Verified the shorter live opening and keyboard/touch logo replay on the entry, shelf and directories at 1600, 1024, 390 and 320 px.');
 } finally {await browser.close();}
