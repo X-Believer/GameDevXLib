@@ -1,4 +1,5 @@
 ---
+import MusicReader from './MusicReader.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import MusicLauncher from '../components/MusicLauncher.astro';
 import MusicPanel from './MusicPanel.astro';
@@ -19,6 +20,7 @@ const links = [
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <MusicReader />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#11181B" />
     <link rel="icon" type="image/svg+xml" href={sitePath('gdx-mark.svg')} />

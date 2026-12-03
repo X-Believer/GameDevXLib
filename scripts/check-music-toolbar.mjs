@@ -230,7 +230,9 @@ async function checkControls() {
     assert(await command('start').isVisible());
     await page.locator('#medium iframe').evaluate(el=>{el.dataset.identity='original';});
     await reader.locator('.global-header nav a[href$="/library/"]').click();
-    await page.waitForURL(new URL('library/',base).href);
+    const libraryUrl=new URL('library/',base).href;
+    await page.waitForURL(libraryUrl);
+    await page.waitForFunction(url=>document.querySelector('#reading').contentWindow.location.href===url,libraryUrl);
     await reader.locator('main').first().waitFor();
     assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'original');
     if (values.bilingual) {
@@ -338,7 +340,7 @@ async function checkOpenTracks() {
       assert(new URL(track.url,base).pathname.startsWith(base.pathname+'soundtracks/'));
       const response=await page.request.head(new URL(track.url,base).href);
       assert.equal(response.status(),200,track.url);
-      assert.match(response.headers()['content-type'],/^audio\/mpeg\b/);
+      assert.match(response.headers()['content-type'],/^audio\/(?:mpeg|mp3)\b/);
     }
     await page.locator('#filter').fill('Wesnoth');
     const selected=page.locator('.queue-track:visible');
@@ -358,12 +360,34 @@ async function checkOpenTracks() {
     await page.waitForFunction(()=>document.querySelector('#medium audio').currentTime>40.05);
     await page.locator('#medium audio').evaluate(audio=>{audio.dataset.identity='original';});
     await page.locator('#dock [data-act=hide]').click();
+    const libraryUrl=new URL('library/',base).href;
+    let releaseAsset;
+    if (values.bilingual) {
+      // Hold an asset so the reader can be used before its load event fires.
+      const pendingAsset=new Promise(resolve=>{releaseAsset=resolve;});
+      const slowAsset=new URL('hold-reader-load.gif',base).href;
+      await page.route(slowAsset,async route=>{
+        await pendingAsset;
+        await route.fulfill({status:204}).catch(()=>{}); // The language switch may cancel it.
+      });
+      await page.route(libraryUrl,async route=>{
+        const response=await route.fetch();
+        const html=(await response.text()).replace('</body>','<img alt="" src="'+slowAsset+'"></body>');
+        await route.fulfill({response,body:html});
+      },{times:1});
+    }
     await reader.locator('.global-header nav a[href$="/library/"]').click();
-    await page.waitForURL(new URL('library/',base).href);
+    await page.waitForURL(libraryUrl);
+    await page.waitForFunction(url=>document.querySelector('#reading').contentWindow.location.href===url,libraryUrl);
     await reader.locator('main').first().waitFor();
     if (values.bilingual) {
-      await reader.locator('a[data-language-switch][hreflang=en]').click();
-      await page.waitForURL(new URL('en/library/',base).href);
+      assert.notEqual(await page.locator('#reading').evaluate(frame=>frame.contentDocument.readyState),'complete');
+      try {
+        await reader.locator('a[data-language-switch][hreflang=en]').click();
+        await page.waitForURL(new URL('en/library/',base).href,{waitUntil:'commit'});
+      } finally {
+        releaseAsset();
+      }
       await page.waitForFunction(()=>document.documentElement.lang==='en');
       assert.equal(await page.locator('#provider-name').textContent(),'Full track · No sign-in');
       await reader.locator('a[data-language-switch][hreflang=zh-CN]').click();

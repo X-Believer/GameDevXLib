@@ -1,0 +1,10 @@
+<script is:inline>
+  (() => {
+    const frame = window.frameElement;
+    if (frame?.id !== 'reading') return;
+    // Report clicks before slow styles, images or other assets fire the iframe load event.
+    document.addEventListener('click', event => {
+      frame.dispatchEvent(new CustomEvent('gdx:reader-click', {detail:event}));
+    });
+  })();
+</script>

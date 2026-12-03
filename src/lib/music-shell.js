@@ -82,8 +82,8 @@ function readable(value) {
   } catch {}
   return null;
 }
-let current = readable(initial.get('read')) || new URL(base+'browse/', location.origin);
-history.replaceState({reader:current.href}, '', current.href);
+const initialReader = readable(initial.get('read')) || new URL(base+'browse/', location.origin);
+history.replaceState({reader:initialReader.href}, '', initialReader.href);
 let firstLoad = true;
 let pendingUrl;
 
@@ -101,7 +101,6 @@ function openPanel(open) {
   expand.title = expand.getAttribute('aria-label');
 }
 function navigate(url, push) {
-  current = url;
   pendingUrl = url.href;
   if (push) history.pushState({reader:url.href}, '', url.href);
   reader.contentWindow.location.replace(url.href);
@@ -110,6 +109,19 @@ window.addEventListener('popstate', () => {
   const url = readable(location.href);
   if (url && (pendingUrl || reader.contentWindow.location.href) !== url.href) navigate(url,false);
 });
+reader.addEventListener('gdx:reader-click', ({detail:event}) => {
+  const link = event.target.closest?.('a[href]');
+  if (!link || link.ownerDocument!==reader.contentDocument || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  const target = new URL(link.href);
+  if (target.origin !== location.origin) {link.target='_blank';link.rel='noopener';return;}
+  if ([rootBase+'music/',rootBase+'en/music/'].includes(target.pathname)) {event.preventDefault();openPanel(true);return;}
+  if (!readable(target) || !target.pathname.endsWith('/')) return;
+  const page = readable(reader.contentWindow.location.href);
+  if (target.pathname === page?.pathname && target.search === page.search && target.hash) return;
+  event.preventDefault();
+  navigate(target,true);
+});
+
 reader.addEventListener('load', () => {
   let doc, url;
   try { doc = reader.contentDocument; url = readable(reader.contentWindow.location.href); } catch { return; }
@@ -124,7 +136,6 @@ reader.addEventListener('load', () => {
     if (initiated !== expected.href && !entryRedirect) return;
   }
   pendingUrl = undefined;
-  current = url;
   history.replaceState({reader:url.href}, '', url.href);
   document.title = doc.title;
   applyLocale(url.pathname.startsWith(rootBase+'en/'));
@@ -138,21 +149,9 @@ reader.addEventListener('load', () => {
       demo.dispatchEvent(new Event('change'));
     }
   }
-  doc.addEventListener('click', event => {
-    const link = event.target.closest?.('a[href]');
-    if (!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-    const target = new URL(link.href);
-    if (target.origin !== location.origin) {link.target='_blank';link.rel='noopener';return;}
-    if ([rootBase+'music/',rootBase+'en/music/'].includes(target.pathname)) {event.preventDefault();openPanel(true);return;}
-    if (!readable(target) || !target.pathname.endsWith('/')) return;
-    if (target.pathname === current.pathname && target.search === current.search && target.hash) return;
-    event.preventDefault();
-    navigate(target,true);
-  });
   function syncAddress() {
     const next = readable(reader.contentWindow.location.href);
     if (!next || pendingUrl || next.href === location.href) return;
-    current = next;
     history.replaceState({reader:next.href},'',next.href);
   }
   for (const event of ['hashchange','popstate','gdx:reader-location']) {
@@ -401,4 +400,4 @@ document.addEventListener('keydown',event=>{
 applyLocale(english);
 openPanel(action==='library');
 if(['start','previous','next'].includes(action))loadTrack(adjacentTrack(action==='previous'?-1:action==='next'?1:0));
-reader.src=current.href;
+reader.src=initialReader.href;
