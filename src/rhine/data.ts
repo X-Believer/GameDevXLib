@@ -3,6 +3,7 @@ export interface ArchiveRecord {
   title: string;
   en: string;
   kind: string;
+  kindLabel?: string;
   department: string;
   category: string;
   date: string;

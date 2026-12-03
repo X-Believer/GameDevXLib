@@ -7,6 +7,8 @@ import { notePath, sitePath } from '../lib/paths.js';
 // fields in the same order, so search can reuse those links without a request.
 const fields = ['subtitle', 'kind', 'group', 'year', 'status', 'categories', 'keywords', 'people'];
 const columns = Object.fromEntries(fields.map(key => [key, notes.map(note => note[key])]));
+const people = new Map(notes.flatMap(n => n.people.map(label => [n.personKeys[label], label])));
+columns.people = notes.map(n => n.people.map(label => n.personKeys[label]));
 const options = field => [...new Set(columns[field].filter(Boolean))].sort();
 ---
 <Layout title="资料检索" active="资料库">
@@ -22,7 +24,7 @@ const options = field => [...new Set(columns[field].filter(Boolean))].sort();
       <label>年份<select id="year"><option value="">全部年份</option>{options('year').reverse().map(y => <option>{y}</option>)}</select></label>
       <label>类型<select id="kind"><option value="">全部类型</option>{options('kind').map(k => <option>{k}</option>)}</select></label>
       <label>研读状态<select id="statusFilter"><option value="">全部状态</option>{options('status').map(s => <option>{s}</option>)}</select></label>
-      <label>作者与讲者<select id="person"><option value="">全部人物</option>{[...new Set(columns.people.flat())].sort().map(name => <option>{name}</option>)}</select></label>
+      <label>作者与讲者<select id="person"><option value="">全部人物</option>{[...people].sort((a,b) => a[1].localeCompare(b[1])).map(([key,label]) => <option value={key}>{label}</option>)}</select></label>
       <button type="button" id="reset">清除</button>
     </div>
     <p class="count-line" id="summary" role="status"></p>

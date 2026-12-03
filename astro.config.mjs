@@ -2,11 +2,17 @@ import { defineConfig } from 'astro/config';
 import { createHash } from 'node:crypto';
 import { deferTerminalStyles } from './scripts/defer-terminal-styles.mjs';
 
-const base = '/GameDevXLib';
+const english = process.env.GDX_LOCALE === 'en';
+const root = '/GameDevXLib';
+const base = root + (english ? '/en' : '');
 function projectLinks() {
   function visit(node, seen) {
     if (['link', 'image', 'definition'].includes(node.type) && /^\/(?!\/)/.test(node.url)) {
-      node.url = base + node.url;
+      node.url = (/^\/(?:rhine|social)\/|\.(?:zip|svg|png|jpe?g|webp|json|py)(?:[?#]|$)/i.test(node.url) ? root : base) + node.url;
+    }
+    if (node.type === 'html') {
+      // Figures in the original Markdown refer to the shared lab captures.
+      node.value = node.value.replace(/(\b(?:srcset|src|href)=["'])\.\.\/\.\.\/labs\/(?=[^"']+\.(?:webp|png|jpe?g|svg)["'])/gi, '$1' + root + '/labs/');
     }
     if (node.type === 'paragraph') {
       const hash = createHash('sha256').update(plainText(node)).digest('hex').slice(0, 12);
@@ -50,6 +56,21 @@ function projectLinks() {
 export default defineConfig({
   site: 'https://x-believer.github.io',
   base,
+  outDir: english ? './dist/en' : './dist',
+  publicDir: './public',
+  vite: {
+    // Both editions resolve the same real font and media files. Only the root build copies them.
+    plugins: english ? [{
+      name: 'reuse-root-public-assets',
+      apply: 'build',
+      configResolved(config) { config.build.copyPublicDir = false; },
+    }] : [],
+    experimental: {
+      renderBuiltUrl(file, { type }) {
+        if (english && type === 'public') return root + '/' + file;
+      },
+    },
+  },
   integrations: [deferTerminalStyles()],
   trailingSlash: 'always',
   markdown: { remarkPlugins: [projectLinks], shikiConfig: { theme: 'github-dark' } }

@@ -20,6 +20,7 @@ export class ArchivePlayground {
   private marker: HTMLButtonElement;
   private score: HTMLElement;
   private message: HTMLElement;
+  private previousMessage = "";
   private retry: HTMLButtonElement;
   private bar: HTMLElement;
   private hudTransition: SurfaceTransition;
@@ -172,7 +173,10 @@ export class ArchivePlayground {
     const score = String(this.round.score).padStart(2, "0");
     if (this.score.textContent !== score) this.score.textContent = score;
     const message = over ? this.round.reason : context.paused ? "已暂停" : "点击抬起的档案，接住下一道波纹";
-    if (this.message.textContent !== message) this.message.textContent = message;
+    if (this.previousMessage !== message) {
+      this.previousMessage = message;
+      this.message.textContent = message;
+    }
     this.bar.style.transform = `scaleX(${this.round.status === "playing" ? this.round.remaining / this.round.total : 0})`;
     this.position();
   }

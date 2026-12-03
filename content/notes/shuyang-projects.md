@@ -10,11 +10,11 @@ sources: [{"label":"GAS_Learning_Throne","url":"https://github.com/X-Believer/GA
 related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8","piccolo-component-overrides"]
 ---
 
-## About Shuyang
+## 关于 Shuyang
 
-I'm Shuyang Xing, an Unreal Engine game developer. Give me a multiplayer gameplay bug, a stubborn ability, or a tool that slows a designer down, and I want to know exactly what happens between the input and the result. This archive is where I connect those questions to code, experiments, and the developers who shaped my thinking.
+我是 Shuyang Xing，一名 Unreal Engine 游戏开发者。遇到联机不同步、技能触发异常，或者一个让设计师反复点击的工具，我总想弄清楚从输入到结果究竟发生了什么。这个档案馆记录了我为这些问题读过的代码、做过的实验，以及帮助过我的开发者分享。
 
-**Technical interests** include Unreal Engine C++, Blueprints, Gameplay Ability System, multiplayer replication and dedicated servers, Epic Online Services, gameplay UI and editor tooling.
+**技术方向**包括 Unreal Engine C++、蓝图、Gameplay Ability System、网络复制与专用服务器、Epic Online Services、游戏界面和编辑器工具。
 
 ## 从问题选项目
 

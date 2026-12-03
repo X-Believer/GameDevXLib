@@ -25,7 +25,8 @@ const calendar = Array.from({length: years[0] - first + 1}, (_,i) => {
 const interviews = collection.flatMap(note => note.sources.filter(source => source.interview).map(source => {
   let href = notePath(note.id);
   if (note.status === '年度导读') {
-    const heading = note.headings.find(item => item.text === source.label);
+    const original = note.sourceRefs.find(ref => ref.url === source.url);
+    const heading = note.headings[note.sourceHeadings.findIndex(item => item.text === original?.label)] || note.headings.find(item => item.text === source.label);
     if (!heading) throw new Error('Missing interview heading in ' + note.id + ': ' + source.label);
     href += '#' + encodeURIComponent(heading.slug);
   }

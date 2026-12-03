@@ -68,42 +68,74 @@ for (const [file, html] of cache) {
     }
   }
 }
-const notes = (await readdir("content/notes")).filter((s) => s.endsWith(".md"));
-const homePage = cache.get(resolve(dist, "index.html"));
-const catalogURL = homePage.match(/\bdata-catalog-url="([^"]+)"/)?.[1];
-assert.ok(catalogURL?.startsWith(base + "catalog/"), "Missing three-dimensional archive catalog URL");
-const catalogFile = catalogURL.slice(base.length);
-assert.match(catalogFile, /^catalog\/[a-f0-9]{64}\.json$/);
-const raw = await readFile(resolve(dist, catalogFile));
-const fingerprint = createHash("sha256").update(raw).digest("hex");
-assert.equal(catalogFile, "catalog/" + fingerprint + ".json", "Archive catalog fingerprint mismatch");
-const { records } = JSON.parse(raw);
-assert.deepEqual(records.map(record => record.id + ".md").sort(), [...notes].sort(), "Archive and article IDs differ");
-for (const record of records) {
-  const article = cache.get(resolve(dist, "notes", record.id, "index.html"));
-  assert.ok(article, record.href);
-  const body = article.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
-  assert.ok(body && /<article\b[^>]*\bdata-pagefind-body\b/.test(body), "Indexed article must be inside the page body: " + record.id);
-  assert.equal(record.href, base + "notes/" + record.id + "/");
-  for (const section of [...record.headings, ...record.passages]) {
-    assert.ok(section.href.startsWith(record.href + "#"), section.href);
-    const anchor = decodeURIComponent(section.href.slice(record.href.length + 1));
-    assert.ok(article.includes('id="' + anchor + '"'), section.href);
+// A valid HTML link does not guarantee that a deferred CSS chunk can load its fonts.
+for (const locale of ["", "en"]) {
+  const assetDir = resolve(dist, locale, "_astro");
+  const requests = new Set();
+  for (const name of await readdir(assetDir)) {
+    if (!name.endsWith(".css")) continue;
+    const stylesheet = await readFile(resolve(assetDir,name),"utf8");
+    const cssURL = new URL(base + (locale ? locale + "/" : "") + "_astro/" + name,host);
+    for (const match of stylesheet.matchAll(/url\(\s*["']?([^)"'\s]+\.woff2?)["']?\s*\)/g)) {
+      const request = new URL(match[1],cssURL);
+      if (request.origin === host) requests.add(request.pathname);
+    }
+  }
+  assert.ok(requests.size, "Expected font declarations in the terminal stylesheet");
+  for (const path of requests) {
+    assert.ok(path.startsWith(base) && await exists(resolve(dist,path.slice(base.length))), "Missing font: " + path);
   }
 }
-for (const note of notes)
+const notes = (await readdir("content/notes")).filter((s) => s.endsWith(".md"));
+for (const lang of ["zh", "en"]) {
+  const localeDir = lang === "en" ? resolve(dist, "en") : dist;
+  const localeBase = base + (lang === "en" ? "en/" : "");
+  const homePage = cache.get(resolve(localeDir, "index.html"));
+  const catalogURL = homePage.match(/\bdata-catalog-url="([^"]+)"/)?.[1];
+  assert.ok(catalogURL?.startsWith(localeBase + "catalog/"), "Missing three-dimensional archive catalog URL");
+  const catalogFile = catalogURL.slice(localeBase.length);
+  assert.match(catalogFile, /^catalog\/[a-f0-9]{64}\.json$/);
+  const raw = await readFile(resolve(localeDir, catalogFile));
+  const fingerprint = createHash("sha256").update(raw).digest("hex");
+  assert.equal(catalogFile, "catalog/" + fingerprint + ".json", "Archive catalog fingerprint mismatch");
+  const { records } = JSON.parse(raw);
+  assert.deepEqual(records.map(record => record.id + ".md").sort(), [...notes].sort(), "Archive and article IDs differ");
+  for (const record of records) {
+    const article = cache.get(resolve(localeDir, "notes", record.id, "index.html"));
+    assert.ok(article, record.href);
+    assert.ok(article.includes('lang="' + (lang === 'zh' ? 'zh-CN' : 'en') + '"'), record.href);
+    const otherBase = base + (lang === 'en' ? '' : 'en/');
+    assert.ok(article.includes('href="' + otherBase + 'notes/' + record.id + '/"'), 'Missing corresponding language switch for ' + record.href);
+    const otherDir = lang === 'en' ? dist : resolve(dist,'en');
+    const counterpart = cache.get(resolve(otherDir,'notes',record.id,'index.html'));
+    const otherIds = new Set(Array.from(counterpart.matchAll(/\bid="([^"]+)"/g),m => m[1]));
+    for (const heading of [...record.headings,...record.passages]) {
+      const id = decodeURIComponent(heading.href.split('#')[1]);
+      assert.ok(otherIds.has(id), 'Counterpart is missing anchor for ' + heading.href);
+    }
+    const body = article.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
+    assert.ok(body && /<article\b[^>]*\bdata-pagefind-body\b/.test(body), "Indexed article must be inside the page body: " + record.id);
+    assert.equal(record.href, localeBase + "notes/" + record.id + "/");
+    for (const section of [...record.headings, ...record.passages]) {
+      assert.ok(section.href.startsWith(record.href + "#"), section.href);
+      const anchor = decodeURIComponent(section.href.slice(record.href.length + 1));
+      assert.ok(article.includes('id="' + anchor + '"'), section.href);
+    }
+  }
+  for (const note of notes)
+    assert(
+      cache.has(resolve(localeDir, "notes", note.slice(0, -3), "index.html")),
+      note,
+    );
   assert(
-    cache.has(resolve(dist, "notes", note.slice(0, -3), "index.html")),
-    note,
+    await exists(resolve(localeDir, "pagefind/pagefind.js")),
+    "Search module missing",
   );
-assert(
-  await exists(resolve(dist, "pagefind/pagefind.js")),
-  "Search module missing",
-);
-const index = JSON.parse(await readFile(resolve(dist, "pagefind/pagefind-entry.json"), "utf8"));
-assert.equal(index.languages.zh?.page_count, notes.length, "Incorrect number of indexed articles");
-const filters = await readdir(resolve(dist, "pagefind/filter"));
-assert.ok(filters.filter(name => name.endsWith(".pf_filter")).length >= 6, "Expected the six article search facets");
+  const index = JSON.parse(await readFile(resolve(localeDir, "pagefind/pagefind-entry.json"), "utf8"));
+  assert.equal(index.languages[lang]?.page_count, notes.length, "Incorrect number of indexed articles");
+  const filters = await readdir(resolve(localeDir, "pagefind/filter"));
+  assert.ok(filters.filter(name => name.endsWith(".pf_filter")).length >= 6, "Expected the six article search facets");
+}
 if (failures.length)
   throw new Error(JSON.stringify(failures.slice(0, 25), null, 2));
 console.log(
@@ -111,5 +143,5 @@ console.log(
     documents.length +
     " static pages, " +
     notes.length +
-    " notes, the catalog fingerprint, project-relative links and anchors.",
+    " notes in each language, both catalog fingerprints, project-relative links and anchors.",
 );

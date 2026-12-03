@@ -4,7 +4,7 @@ import { notePath } from '../lib/paths.js';
 
 const featured = byId.get('fiedler-fixed-timestep');
 if (!featured) throw new Error('The featured fixed-timestep article is missing');
-const calculation = featured.headings.find(heading => heading.text === '把六次显示帧算一遍');
+const calculation = featured.headings[featured.sourceHeadings.findIndex(heading => heading.text === '把六次显示帧算一遍')];
 const article = notePath(featured.id);
 const example = calculation ? article + '#' + calculation.slug : article;
 const source = featured.sources[0];

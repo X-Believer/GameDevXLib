@@ -108,3 +108,13 @@ body #gdx-connect .loading-mark svg { width: 100%; height: 100%; }
   #viewport > #loading .entry-controls { align-items: flex-start; text-align: left; }
   :is(#loading,#gdx-connect) .entry-shortcuts { justify-content: flex-start; }
 }
+
+@media (max-width: 900px) {
+  :is(#loading,#gdx-connect) .entry-shortcuts {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0 clamp(8px,3vw,16px);
+    justify-content: center;
+  }
+  :is(#loading,#gdx-connect) .entry-shortcuts .listen-link {display:none}
+}

@@ -820,7 +820,7 @@ export class ArchiveScene {
       drawEditionSeal(c, record.kind);
       c.fillStyle = "#1c292d";
       c.font = "bold 70px MiSans, sans-serif";
-      c.fillText(record.kind, 219, 119, 760);
+      c.fillText(record.kindLabel || record.kind, 219, 119, 760);
       c.fillRect(220, 149, 745, 3);
       c.font = "36px MiSans, sans-serif";
       c.fillText(record.department, 220, 214, 725);

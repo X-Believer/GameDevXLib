@@ -1,3 +1,9 @@
 export const projectBase = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-export const sitePath = path => projectBase + path.replace(/^\/+/, '');
+export const rootBase = projectBase.replace(/en\/$/, '');
+export const isEnglish = rootBase !== projectBase;
+export function sitePath(path) {
+  const clean = path.replace(/^\/+/, '');
+  const shared = /^(?:rhine|social)\/|\.(?:svg|zip|png|jpe?g|webp|py)(?:[?#]|$)/i.test(clean);
+  return (shared ? rootBase : projectBase) + clean;
+}
 export const notePath = id => sitePath('notes/' + encodeURIComponent(id) + '/');

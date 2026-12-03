@@ -31,7 +31,8 @@ const projects = [
     zip: 'ue53-gas-cooldown-repro.zip', question: '交换两个授予标签的顺序，分别观察 HUD 起表值和冲刺标签的实际结束时间。',
   },
 ].map(project => {
-  const heading = byId.get(project.id)?.headings.find(h => h.text === project.section);
+  const note = byId.get(project.id);
+  const heading = note?.headings[note.sourceHeadings.findIndex(h => h.text === project.section)];
   if (!heading) throw new Error('Missing lab section: ' + project.id + ' / ' + project.section);
   return { ...project, href: notePath(project.id) + '#' + heading.slug };
 });

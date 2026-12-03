@@ -1,5 +1,5 @@
 import { searchArticles } from "./search-initial.js";
-import { projectBase, sitePath, notePath } from "./paths.js";
+import { projectBase, sitePath, notePath, isEnglish } from "./paths.js";
 import { highlightedExcerpt } from "./search-excerpt.js";
 
 const directory = document.querySelector("#catalog-links");
@@ -39,7 +39,7 @@ const aliases = new Map([
   ["技能系统", "GAS"],
   ["技能系统组件", "AbilitySystemComponent"],
   ["gameplay ability system", "GAS"],
-  ["slay the spire", "杀戮尖塔"],
+  [isEnglish ? "杀戮尖塔" : "slay the spire", isEnglish ? "Slay the Spire" : "杀戮尖塔"],
   ["网络回滚", "回滚"],
 ]);
 
@@ -60,8 +60,10 @@ function sync(push = false) {
     if (field.value) params.set(key, field.value);
   if (page > 1) params.set("page", page);
   const url = location.pathname + (params.size ? "?" + params : "");
-  if (url !== location.pathname + location.search)
+  if (url !== location.pathname + location.search) {
     history[push ? "pushState" : "replaceState"](null, "", url);
+    window.dispatchEvent(new Event('gdx:reader-location'));
+  }
 }
 
 function localMatches(text, selected) {
@@ -159,7 +161,7 @@ async function render() {
         const sub = hit.sub_results?.find((section) =>
           section.url.includes("#"),
         );
-        const isQuestion = hit.meta.kind === "面试题";
+        const isQuestion = hit.meta.kind === "面试题" || /interview question/i.test(hit.meta.kind);
         const normalizedTitle = hit.meta.title
           .normalize("NFKC")
           .toLowerCase()

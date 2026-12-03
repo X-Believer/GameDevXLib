@@ -1,0 +1,32 @@
+---
+import { sitePath } from '../lib/paths.js';
+const en = import.meta.env.BASE_URL.replace(/\/$/,'').endsWith('/en');
+const root = sitePath('').replace(/en\/$/,'');
+const path = Astro.url.pathname.slice(sitePath('').length);
+const href = root + (en ? '' : 'en/') + path;
+---
+<a class="language-switch" data-language-switch href={href} hreflang={en?'zh-CN':'en'} lang={en?'zh-CN':'en'} aria-label={en?'切换为简体中文':'Switch to English'}>{en?'中文':'English'}</a>
+<script>
+  function update(event: Event) {
+    const link=(event.target as Element)?.closest?.('a[data-language-switch]') as HTMLAnchorElement | null;
+    if(!link) return;
+    const next = new URL(link.href);
+    next.search = location.search;
+    const scene = (window as any).rhine?.stats?.();
+    if (scene && ['detail','archive'].includes(scene.mode)) {
+      next.searchParams.set('scene',scene.mode);
+      next.searchParams.set('record',scene.selected);
+    }
+    next.hash = location.hash;
+    link.href = next.href;
+    if(event.type==='click') {
+      try { localStorage.setItem('gdx-language', link.hreflang==='en'?'en':'zh'); } catch {}
+    }
+  }
+  document.addEventListener('click', update, true);
+  document.addEventListener('focusin', update);
+  document.addEventListener('pointerdown', update);
+</script>
+<style>
+.language-switch {display:inline-flex;align-items:center;min-height:42px;padding:0 .45rem;color:inherit;font:600 13px/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+</style>

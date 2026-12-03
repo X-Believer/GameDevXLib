@@ -80,8 +80,11 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
 import { logo, brandHeading } from "./brand";
 
 function routeLinks() {
+  const alternate = new URL(location.href);
+  const english = sitePath('').endsWith('/en/');
+  alternate.pathname = english ? alternate.pathname.replace('/en/', '/') : alternate.pathname.replace(sitePath(''), sitePath('en/'));
   const music = sitePath("music/") + "?" + new URLSearchParams({read: location.pathname + location.search + location.hash});
-  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}">GDC 年鉴</a><a href="${sitePath("saved/")}">阅读清单</a><a href="${music}" aria-label="阅读配乐">配乐</a>`;
+  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}">GDC 年鉴</a><a href="${sitePath("saved/")}">阅读清单</a><a href="${music}" aria-label="阅读配乐">配乐</a><a data-language-switch href="${alternate.href}" hreflang="${english ? 'zh-CN' : 'en'}">${english ? '中文' : 'English'}</a>`;
 }
 
 $("#stage").innerHTML = `
@@ -178,6 +181,7 @@ function writeArchiveLocation() {
   url.searchParams.set("scene", "archive");
   url.searchParams.set("record", id);
   history.replaceState(history.state, "", url);
+  window.dispatchEvent(new Event("gdx:reader-location"));
 }
 
 function rememberSelection() {
@@ -362,8 +366,10 @@ const rollingTitles = [
 const selectedCode = createRollingNumber($("#selected-code"), codeOptions);
 const hoverCode = createRollingNumber($("#hover-code"), codeOptions);
 let musicSuppressed = false;
+// The persistent Spotify toolbar owns background music inside its reading frame.
+const inReadingPlayer = window.frameElement?.id === "reading";
 function configureAudio() {
-  audio.configure({ ...prefs, music: prefs.music && !musicSuppressed });
+  audio.configure({ ...prefs, music: prefs.music && !musicSuppressed && !inReadingPlayer });
 }
 configureAudio();
 let started = false;
@@ -641,14 +647,14 @@ function updateSelection(navigation?: ArchiveNavigation) {
   const { lane } = fileLocation(selected);
   const files = columnFiles(lane);
   $(".selected-record").dataset.lane = String(lane);
-  $("#record-kind").textContent = r.kind;
+  $("#record-kind").textContent = r.kindLabel || r.kind;
   $("#record-kind-seal").setAttribute("d", editionPath(r.kind));
   $("#record-accession").textContent = "GDX / " + String(selected + 1).padStart(3, "0");
   $("#record-heading").textContent = r.title;
   const sourceLink = $<HTMLAnchorElement>("#record-source");
   sourceLink.href = r.source;
   const sourceHost = sourceLink.hostname.replace(/^www\./, "");
-  sourceLink.textContent = r.lead === "未标注" ? sourceHost : r.lead + " · " + sourceHost;
+  sourceLink.textContent = !r.lead ? sourceHost : r.lead + " · " + sourceHost;
   const fullArticle = $<HTMLAnchorElement>("#record-full");
   fullArticle.href = r.href;
   fullArticle.setAttribute("aria-label", "阅读全文 · " + r.title);
@@ -714,6 +720,7 @@ function replayBootAfterModal(forcePreview: boolean) {
       url.searchParams.delete("record");
       url.searchParams.delete("scene");
       history.replaceState(history.state, "", url);
+      window.dispatchEvent(new Event("gdx:reader-location"));
     }
   }
   bootStart = performance.now() / 1000 - 1.76;
@@ -780,7 +787,7 @@ function renderDetail() {
       <div class="preview-section"><span>${escapeHtml(r.category)}</span><span>${escapeHtml(r.department + year)}</span></div>
       <h2 id="preview-title">${escapeHtml(r.title)}</h2>
       <dl class="preview-byline">
-        ${r.lead === "未标注" ? "" : `<div><dt>相关人物</dt><dd>${escapeHtml(r.lead)}</dd></div>`}
+        ${!r.lead ? "" : `<div><dt>相关人物</dt><dd>${escapeHtml(r.lead)}</dd></div>`}
         <div><dt>资料来源</dt><dd><a class="preview-primary-source" href="${escapeHtml(r.source)}" target="_blank" rel="noopener">${escapeHtml(r.sourceLabel || source)} <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
     </header>
@@ -1625,7 +1632,7 @@ export async function prepareTerminal() {
       ),
       document.fonts.load(
         "400 20px MiSans",
-        "身份信息确认请求已接收开始处理权限验证通过欢迎访问GameDevXLib内部资料档案编号保密级别商业区选择档案：0123456789 SHUYANG XING",
+        sitePath("").endsWith("/en/") ? "Archive terminal access granted, record number 0123456789 SHUYANG XING" : "身份信息确认请求已接收开始处理权限验证通过欢迎访问GameDevXLib内部资料档案编号保密级别商业区选择档案：0123456789 SHUYANG XING",
       ),
       document.fonts.load(
         "600 20px MiSans",

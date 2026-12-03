@@ -1,4 +1,5 @@
-import { notePath } from './paths.js';
+import { notePath, isEnglish } from './paths.js';
+import { english } from './locale-dom.js';
 
 // The native array displays five lanes. Each note owns one physical slot;
 // its other subjects remain available through the library's faceted index.
@@ -36,6 +37,8 @@ function excerpt(text) {
 }
 
 export function createRhineCatalog(notes) {
+  const display = isEnglish ? english : value => value;
+  const visibleColumns = columns.map(display);
   const records = notes.map(note => {
     const category = lanes.get(note.kind);
     if (!category) throw new Error('Assign a terminal lane to note kind: ' + note.kind);
@@ -52,11 +55,12 @@ export function createRhineCatalog(notes) {
       title: note.title,
       en: [englishKinds[note.kind], note.year].filter(Boolean).join(' / '),
       kind: note.kind,
-      department: note.group,
-      category,
-      date: note.year || '未标注年份',
-      lead: note.people.join(' / ') || note.editor || '未标注',
-      clearance: note.status,
+      ...(isEnglish ? {kindLabel:display(note.kind)} : {}),
+      department: display(note.group),
+      category: display(category),
+      date: note.year || display('未标注年份'),
+      lead: note.people.map(display).join(' / ') || display(note.editor || ''),
+      clearance: display(note.status),
       abstract: note.subtitle,
       source: note.sources[0].url,
       sourceLabel: note.sources[0].label,
@@ -68,8 +72,8 @@ export function createRhineCatalog(notes) {
   });
   // Keep the introductory Portal study on the middle lane as earlier talks enter the catalog.
   const opening = records.find(record => record.id === 'gdc-2008-portal') ??
-    records.find(record => record.category === columns[2]);
+    records.find(record => record.category === visibleColumns[2]);
   const first = records.indexOf(opening);
   if (first > 0) records.unshift(...records.splice(first, 1));
-  return { records, columns, categories: columns };
+  return { records, columns: visibleColumns, categories: visibleColumns };
 }

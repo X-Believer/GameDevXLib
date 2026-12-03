@@ -79,17 +79,34 @@ const schema = z.object({
   related: z.array(requiredText).default([]),
 });
 
-const files = import.meta.glob("../../content/notes/*.md", { eager: true });
+const originalFiles = import.meta.glob("../../content/notes/*.md", { eager: true });
+const englishFiles = import.meta.env.BASE_URL.replace(/\/$/,'').endsWith('/en')
+  ? import.meta.glob("../../content/en-notes/*.md", { eager: true }) : null;
+const files = englishFiles || originalFiles;
 export const notes = Object.entries(files)
   .map(([path, file]) => {
-    const parsed = schema.safeParse(file.frontmatter);
+    const original = englishFiles ? originalFiles[path.replace("/en-notes/", "/notes/")] : file;
+    const parsed = schema.safeParse({
+      ...file.frontmatter,
+      // The editorial type, shelf, and filter query keys keep their stable identities.
+      kind: original.frontmatter.kind, group: original.frontmatter.group, status: original.frontmatter.status,
+    });
     if (!parsed.success) throw new Error(path + ": " + parsed.error.message);
     const id = path.split("/").pop().replace(/\.md$/, "");
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
       throw new Error("Invalid article slug: " + id);
     const { sourceAuthors, speakers, interviewees } = parsed.data;
+    const personKeys = {};
+    for (const role of ['sourceAuthors', 'speakers', 'interviewees']) {
+      for (const [index, displayName] of parsed.data[role].entries()) {
+        personKeys[displayName] = original.frontmatter[role]?.[index] || displayName;
+      }
+    }
     return {
       ...parsed.data,
+      personKeys,
+      sourceHeadings: original.getHeadings().filter(h => h.depth === 2 || h.depth === 3),
+      sourceRefs: original.frontmatter.sources,
       id,
       people: [...new Set([...sourceAuthors, ...speakers, ...interviewees])],
       studyPassages: file.frontmatter.studyPassages,
@@ -110,4 +127,4 @@ for (const note of notes) {
 }
 export const totalIn = (id) =>
   notes.filter((n) => n.categories.includes(id)).length;
-export const exampleQueries = ["120ms 开火", "杀戮尖塔", "PlayerState"];
+export const exampleQueries = englishFiles ? ["prediction", "Slay the Spire", "PlayerState"] : ["120ms 开火", "杀戮尖塔", "PlayerState"];

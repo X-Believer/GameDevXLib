@@ -1,12 +1,15 @@
 ---
+import LanguageSwitch from '../components/LanguageSwitch.astro';
+import MusicLauncher from '../components/MusicLauncher.astro';
 import MusicPanel from './MusicPanel.astro';
 import Icon from './Icon.astro';
 import ShareMeta from './ShareMeta.astro';
 import { bootMarkContour } from '../rhine/brand';
-import { sitePath } from '../lib/paths.js';
+import { sitePath, isEnglish } from '../lib/paths.js';
 import '../style.css';
 
 const { title, description, article = false, listeningPage = false, active = '' } = Astro.props;
+const navLabels = {'首页':'Home','资料库':'Library','面试题':'GAS practice','GDC 年鉴':'GDC','阅读清单':'Reading list'};
 const links = [
   ['首页', ''], ['资料库', 'library/'], ['面试题', 'interview/'],
   ['GDC 年鉴', 'gdc/'], ['阅读清单', 'saved/']
@@ -23,22 +26,25 @@ const links = [
     <ShareMeta title={title} description={description} article={article} />
   </head>
   <body class:list={['archive-folio',{'article-folio':article}]}>
-    <a class="skip" href="#main">跳至正文</a>
-    <header class="global-header">
-      <div class="shell bar">
-        <a class="brand" href={sitePath('')}><svg class="brand-mark" width="36" height="28" viewBox="40 0 230 144" aria-hidden="true" focusable="false"><path d={bootMarkContour} /></svg><b>GameDevXLib</b></a>
-        <nav aria-label="主导航">{links.map(([label, href]) =>
-          <a href={sitePath(href)} aria-current={active === label ? 'page' : undefined}>{label}</a>)}</nav>
-        {!listeningPage && <MusicPanel />}
-        <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库">
-          <Icon name="github" size={19}/><span>GitHub</span>
-        </a>
-      </div>
-    </header>
-    <main class="shell" id="main"><slot /></main>
-    <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href={sitePath('notes/shuyang-projects/')}>关于我与项目</a><a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md">来源与许可</a><a href="https://github.com/X-Believer">GitHub</a></footer>
+    <div class="folio-scroll">
+      <a class="skip" href="#main">跳至正文</a>
+      <header class="global-header">
+        <div class="shell bar">
+          <a class="brand" href={sitePath('')}><svg class="brand-mark" width="36" height="28" viewBox="40 0 230 144" aria-hidden="true" focusable="false"><path d={bootMarkContour} /></svg><b>GameDevXLib</b></a>
+          <nav aria-label="主导航">{links.map(([label, href]) =>
+            <a href={sitePath(href)} aria-current={active === label ? 'page' : undefined}>{isEnglish ? navLabels[label] : label}</a>)}</nav>
+          <LanguageSwitch />
+          {!listeningPage && <MusicPanel />}
+          <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库">
+            <Icon name="github" size={19}/><span>GitHub</span>
+          </a>
+        </div>
+      </header>
+      <main class="shell" id="main"><slot /></main>
+      <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href={sitePath('notes/shuyang-projects/')}>关于我与项目</a><a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md">来源与许可</a><a href="https://github.com/X-Believer">GitHub</a></footer>
+    </div>
     <script>
-      import { sitePath } from '../lib/paths.js';
+      import { sitePath, isEnglish } from '../lib/paths.js';
       document.addEventListener('keydown', event => {
         if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey ||
           (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input,textarea,select')))) return;
@@ -48,5 +54,6 @@ const links = [
         else location.href = sitePath('library/?focus=1');
       });
     </script>
+    <MusicLauncher />
   </body>
 </html>
