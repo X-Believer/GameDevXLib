@@ -1,4 +1,13 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){const browse = "/GameDevXLib/en/browse/";
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>
+  (() => {
+    const frame = window.frameElement;
+    if (frame?.id !== 'reading') return;
+    // Report clicks before slow styles, images or other assets fire the iframe load event.
+    document.addEventListener('click', event => {
+      frame.dispatchEvent(new CustomEvent('gdx:reader-click', {detail:event}));
+    });
+  })();
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){const browse = "/GameDevXLib/en/browse/";
 
       (() => {
       const key = 'gdx-archive-mode';
