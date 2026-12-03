@@ -143,7 +143,7 @@ $("#stage").innerHTML = `
     <article id="detail-content" class="detail-content"></article>
   </section>
   <div class="powered">POWERED BY <b>GAMEDEVXLIB</b><i></i></div>
-  <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span><a class="profile-link" href="https://github.com/X-Believer/" target="_blank" rel="noopener noreferrer">SHUYANG XING</a> <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks(true)}</nav><button data-action="replay" title="重播启动流程" aria-label="重播启动流程"><span class="wide-replay-label">REINITIALIZE ↗</span><span class="compact-replay-label">${isEnglish ? "Replay" : "重播"} ↗</span></button></footer>
+  <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span><a class="profile-link" href="https://github.com/X-Believer/" target="_blank" rel="noopener noreferrer">SHUYANG XING</a> <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks(true)}</nav><div class="system-footer-actions"><button data-action="replay" title="重播启动流程" aria-label="重播启动流程"><span class="wide-replay-label">REINITIALIZE ↗</span><span class="compact-replay-label">${isEnglish ? "Replay" : "重播"} ↗</span></button></div></footer>
   <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
 `;
 
@@ -600,6 +600,8 @@ const fileTicks = [
   ...$("#file-ticks").querySelectorAll<HTMLButtonElement>("button"),
 ];
 
+const homeFullscreen = document.querySelector<HTMLElement>(".home-fullscreen");
+
 function setMode(next: Mode) {
   if (workbench?.enabled && next === "detail") next = "archive";
   const previousMode = mode;
@@ -623,6 +625,9 @@ function setMode(next: Mode) {
     configureAudio();
   }
   $("#stage").dataset.mode = next;
+  const fullscreenHost = next === "boot" ? document.body : $(".system-footer-actions");
+  if (homeFullscreen && homeFullscreen.parentElement !== fullscreenHost)
+    fullscreenHost.append(homeFullscreen);
   workbench?.syncVisibility();
   if (previousMode !== next) fit();
   $("#boot").inert = next !== "boot";

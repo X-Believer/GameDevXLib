@@ -617,6 +617,12 @@ button {
   pointer-events: none;
   transition: opacity 0.8s;
 }
+.system-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
 .system-footer > span {
   display: flex;
   align-items: center;

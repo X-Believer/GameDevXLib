@@ -9,6 +9,19 @@ const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','
 const control = page => page.locator('[data-fullscreen-ui] button');
 const whenFullscreen = (page, active) =>
   page.waitForFunction(expected => (document.fullscreenElement === document.documentElement) === expected,active);
+async function verifyFooter(page) {
+  const group=page.locator('.system-footer-actions:has(.home-fullscreen)');
+  await group.waitFor();
+  const measurements=await group.evaluate(el=>{
+    const replay=el.querySelector('[data-action=replay]').getBoundingClientRect();
+    const button=el.querySelector('[data-fullscreen-toggle]').getBoundingClientRect();
+    const shelves=document.querySelector('.spine-index').getBoundingClientRect();
+    return { replayFirst:replay.right<=button.left, inside:button.right<=innerWidth+1,
+      aligned:Math.abs(replay.top+replay.height/2-(button.top+button.height/2))<=1,
+      clearsShelves:!shelves.height||shelves.bottom<=button.top+1 };
+  });
+  assert(Object.values(measurements).every(Boolean),JSON.stringify(measurements));
+}
 const chapter = 'notes/gdc-2015-foddy-physics/';
 try {
   const desktop = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
@@ -21,6 +34,12 @@ try {
   await control(desktop).click();
   await whenFullscreen(desktop,false);
   await desktop.locator('.entry-silent').click();
+  await verifyFooter(desktop);
+  await control(desktop).click();
+  await whenFullscreen(desktop,true);
+  await verifyFooter(desktop);
+  await control(desktop).click();
+  await whenFullscreen(desktop,false);
   await desktop.locator('.system-nav .settings-button').click();
   const settings = desktop.locator('.settings-bottom [data-fullscreen-toggle]');
   await settings.click();
@@ -49,6 +68,10 @@ try {
   });
   assert(header.buttonWidth>=44&&header.inside&&header.sameRow&&!header.overlap,JSON.stringify(header));
   assert.equal(await mobile.evaluate(()=>document.fullscreenElement),null);
+  await mobile.goto(new URL('en/?mode=3d&scene=archive',site).href);
+  await verifyFooter(mobile);
+  await control(mobile).tap();
+  await mobile.getByText('Fullscreen is unavailable in this mobile browser.',{exact:true}).waitFor();
   await mobile.close();
 
   const reader = await browser.newPage({viewport:{width:900,height:740}});
@@ -73,5 +96,5 @@ try {
   await content.getByRole('button',{name:'Exit fullscreen'}).click();
   await whenFullscreen(reader,false);
   assert(await reader.locator('#dock[data-playing]').isVisible());
-  console.log('Verified native fullscreen on Edge, archive settings, mobile fallback and sizing, bilingual fullscreen reading, and uninterrupted audio.');
+  console.log('Verified native fullscreen on Edge, archive settings and footer placement, mobile fallback and sizing, bilingual fullscreen reading, and uninterrupted audio.');
 } finally { await browser.close(); }

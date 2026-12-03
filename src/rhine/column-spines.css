@@ -1,3 +1,5 @@
+/* Keep the compact category buttons clear of the footer's 44 px fullscreen control. */
+#stage:has(.system-footer-actions .home-fullscreen) { --fullscreen-footer-offset: 16px; }
 /* The raised paper tab marks the active physical shelf. */
 #stage .spine-index { display: none; }
 #stage[data-mode="archive"] .spine-index {
@@ -66,24 +68,24 @@
 #stage .spine-tab[aria-pressed="true"] small { color: #35444a; }
 #stage .spine-index :is(.spine-tab,.spine-step):focus-visible { outline: 2px solid #fff1d7; outline-offset: 2px; z-index: 1; }
 #stage[data-mode="archive"][data-layout="compact"] .spine-index {
-  left: 50%; right: var(--edge); bottom: 47px; width: auto;
+  left: 50%; right: var(--edge); bottom: calc(47px + var(--fullscreen-footer-offset, 0px)); width: auto;
 }
 #stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-tab {
   min-height: 55px; padding: 5px; gap: 3px; font-size: max(12px, var(--terminal-min-text, 0px));
 }
 #stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-index small { font-size: max(11px, var(--terminal-min-text, 0px)); }
 #stage[data-mode="archive"][data-layout="portrait"] .spine-index {
-  left: var(--edge); right: var(--edge); bottom: calc(var(--bottom-edge) + 36px); width: auto;
+  left: var(--edge); right: var(--edge); bottom: calc(var(--bottom-edge) + 36px + var(--fullscreen-footer-offset, 0px)); width: auto;
 }
 #stage[data-layout="portrait"] .spine-tab > span > span { display: block; }
 #stage[data-layout="portrait"] .archive-counter {
-  bottom: calc(var(--bottom-edge) + 108px); left: var(--edge);
+  bottom: calc(var(--bottom-edge) + 108px + var(--fullscreen-footer-offset, 0px)); left: var(--edge);
 }
 #stage[data-layout="portrait"] .archive-counter .tiny-label { display: none; }
 #stage[data-layout="portrait"] .archive-counter > div { align-items: baseline; font-size: max(21px, var(--terminal-min-text, 0px)); gap: 3px; margin: 0; }
 #stage[data-layout="portrait"] .archive-counter :is(i, .count-total) { font-size: max(13px, var(--terminal-min-text, 0px)); }
 #stage[data-layout="portrait"] .archive-navigation {
-  left: max(79px, 22%); right: var(--edge); bottom: calc(var(--bottom-edge) + 97px);
+  left: max(79px, 22%); right: var(--edge); bottom: calc(var(--bottom-edge) + 97px + var(--fullscreen-footer-offset, 0px));
   transform: none; justify-content: space-between; gap: 0;
 }
 #stage[data-layout="portrait"] .archive-navigation > button { flex: none; width: 44px; }

@@ -50,8 +50,13 @@ const label = isEnglish ? 'Enter fullscreen' : '进入全屏';
     inset-block-start:max(14px, env(safe-area-inset-top));
     inset-inline-end:max(18px, env(safe-area-inset-right));
   }
-  :global(body:has(#stage:is([data-layout="portrait"],[data-layout="compact"]))) .home-fullscreen {
-    inset-block-start:max(78px, calc(env(safe-area-inset-top) + 64px));
+  :global(.system-footer-actions) .home-fullscreen {
+    position:relative; z-index:auto; inset:auto;
+  }
+  :global(.system-footer-actions) .home-fullscreen button { inline-size:100%; block-size:100%; }
+  :global(.system-footer-actions) .home-fullscreen button:hover { color:#f1dfb8; }
+  :global(.system-footer-actions) .fullscreen-status {
+    inset-block-start:auto; inset-block-end:100%; margin:0 0 .4rem;
   }
   @media print { .page-fullscreen { display:none; } }
 </style>
