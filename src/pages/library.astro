@@ -59,6 +59,6 @@ const options = field => [...new Set(columns[field].filter(Boolean))].sort();
 
 <style>
   .library-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  .library-heading .library-logo { width:clamp(98px, 11vw, 168px); flex:none; color:#e0e6df; margin-inline-end:.25rem; }
-  .library-heading .library-logo:hover { color:#ddc69c; }
+  .library-heading :global(.library-logo) { width:clamp(98px, 11vw, 168px); flex:none; color:#e0e6df; margin-inline-end:.25rem; }
+  .library-heading :global(.library-logo):hover { color:#ddc69c; }
 </style>

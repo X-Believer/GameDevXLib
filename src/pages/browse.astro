@@ -56,8 +56,8 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
     margin-block: clamp(1.5rem, 4vw, 4.25rem) clamp(1.5rem, 3.2vw, 3rem);
   }
   .directory-heading { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1rem; }
-  .directory-heading .directory-logo { width:clamp(94px, 9vw, 140px); color:#e0e6df; }
-  .directory-heading .directory-logo:hover { color:#ddc69c; }
+  .directory-heading :global(.directory-logo) { width:clamp(94px, 9vw, 140px); color:#e0e6df; }
+  .directory-heading :global(.directory-logo):hover { color:#ddc69c; }
   h1 {
     margin: 0;
     line-height: 1.12;

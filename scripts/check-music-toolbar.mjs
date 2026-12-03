@@ -205,6 +205,11 @@ async function checkControls() {
     const id=await selected.getAttribute('data-id');
     assert.equal(await page.locator('#source').getAttribute('href'),'https://open.spotify.com/track/'+id);
     assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
+    await command('options').click();
+    assert(await page.locator('#spotify-options').isVisible());
+    assert(!await page.locator('#music-volume').isVisible());
+    await page.keyboard.press('Escape');
+    assert(!await page.locator('#playback-options').isVisible());
     assert.equal(await page.locator('#time').innerText(),'0:17');
     assert.equal(await page.locator('#duration').innerText(),'2:22');
     await page.locator('#seek').focus();
@@ -221,7 +226,6 @@ async function checkControls() {
     assert(await page.evaluate(()=>window.spotifyProbe.sessions.slice(0,-1).every(s=>s.destroyed)));
     await page.evaluate(()=>window.spotifyProbe.sessions[0].update(true,40000));
     assert.equal(await page.locator('#time').innerText(),'0:17','stale controller changed current time');
-    await command('library').click();
     assert.equal(await panel.isVisible(),false);
     await command('hide').click();
     assert(await command('restore').isVisible());
@@ -330,6 +334,7 @@ async function checkOpenTracks() {
     const reader=await openToolbar(page,'local');
     const rows=page.locator('.queue-track[data-kind=local]');
     assert.equal(await rows.count(),13);
+    assert.equal(await page.locator('[data-collection=local]').innerText(),'预设音乐');
     assert.equal(mediaRequests.length,0,'media must wait for a track selection');
     const library=await rows.evaluateAll(items=>items.map(row=>({
       url:row.dataset.audio,license:row.dataset.license,source:row.dataset.source,
@@ -352,6 +357,25 @@ async function checkOpenTracks() {
     });
     assert.equal(await page.locator('#track-license').innerText(),'CC BY-SA 4.0');
     assert.equal(await page.locator('#credit').innerText(),'Mattias Westlund');
+    const options=page.locator('#dock [data-act=options]');
+    await options.click();
+    await page.locator('#music-volume').fill('24');
+    assert.equal(await page.locator('#music-level').innerText(),'24%');
+    assert.equal(await page.locator('#medium audio').evaluate(audio=>audio.volume),.24);
+    await page.locator('#music-volume').fill('0');
+    assert(await page.locator('#medium audio').evaluate(audio=>audio.muted));
+    await page.locator('#music-volume').fill('24');
+    assert(!await page.locator('#medium audio').evaluate(audio=>audio.muted));
+    const repeat=page.locator('#music-repeat');
+    await repeat.selectOption('one');
+    assert(await page.locator('#medium audio').evaluate(audio=>audio.loop));
+    await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.2;});
+    await page.waitForFunction(()=>{
+      const audio=document.querySelector('#medium audio');
+      return audio.src.endsWith('/wesnoth-return.mp3') && audio.currentTime>0 && audio.currentTime<3 && !audio.paused;
+    });
+    await repeat.selectOption('all');
+    await options.click();
     await page.locator('#seek').evaluate(slider=>{
       slider.value='40';
       slider.dispatchEvent(new Event('input'));
@@ -390,6 +414,7 @@ async function checkOpenTracks() {
       }
       await page.waitForFunction(()=>document.documentElement.lang==='en');
       assert.equal(await page.locator('#provider-name').textContent(),'Full track · No sign-in');
+      assert.equal(await page.locator('[data-collection=local]').textContent(),'Preset music');
       await reader.locator('a[data-language-switch][hreflang=zh-CN]').click();
       await page.waitForURL(new URL('library/',base).href);
       await page.waitForFunction(()=>document.documentElement.lang==='zh-CN');
@@ -411,8 +436,48 @@ async function checkOpenTracks() {
       const audio=document.querySelector('#medium audio');
       return audio?.src.endsWith('/tmw-birdsong.mp3') && !audio.paused && audio.currentTime>0;
     });
+    assert.equal(await page.locator('#medium audio').evaluate(audio=>audio.volume),.24);
+    await page.locator('#dock [data-act=library]').click();
+    await page.locator('#filter').fill('Sail Away');
+    await page.locator('.queue-track:visible').click();
+    await page.waitForFunction(()=>{
+      const audio=document.querySelector('#medium audio');
+      return audio.src.endsWith('/tmw-sail-away.mp3') && !audio.paused && Number.isFinite(audio.duration);
+    });
+    await options.click();
+    await repeat.selectOption('sequence');
+    await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.15;});
+    await page.waitForFunction(()=>document.querySelector('#medium audio').ended);
+    assert.equal(await page.locator('#dock[data-playing]').count(),0);
+    assert.match(await page.locator('#medium audio').getAttribute('src'),/tmw-sail-away\.mp3$/);
+    const settings=new URL('music/?transport=options',base);
+    await page.goto(settings.href);
+    assert.equal(await repeat.inputValue(),'sequence');
+    assert.equal(await page.locator('#music-volume').inputValue(),'24');
     assert.equal(spotifyRequests,0,'native playback contacted Spotify');
-    report.openTracks={count:library.length,seekPastPreview:true,keptAcrossNavigation:true,lecturePaused:true,autoAdvance:true};
+    report.openTracks={count:library.length,seekPastPreview:true,keptAcrossNavigation:true,lecturePaused:true,autoAdvance:true,repeatTrack:true,sequenceEnds:true,volumePersists:true};
+  } finally {await page.close();}
+}
+
+async function checkVolumeFallback() {
+  const page=await browser.newPage();
+  try {
+    await page.addInitScript(()=>{
+      Object.defineProperty(HTMLMediaElement.prototype,'volume',{configurable:true,get(){return 1;},set(){}});
+      const create=AudioContext.prototype.createGain;
+      AudioContext.prototype.createGain=function(){
+        const node=create.call(this);
+        window.lastReadingGain=node.gain;
+        return node;
+      };
+    });
+    await openToolbar(page,'local');
+    await page.locator('.queue-track[data-kind=local]').first().click();
+    await page.locator('[data-act=options]').click();
+    await page.locator('#music-volume').fill('32');
+    await page.waitForFunction(()=>Math.abs((window.lastReadingGain?.value??0)-.32)<.001);
+    assert.equal(await page.locator('#music-level').innerText(),'32%');
+    report.volumeFallback='Web Audio gain responds when element volume is reserved for the device';
   } finally {await page.close();}
 }
 
@@ -420,6 +485,7 @@ try {
   await checkReadingPosition();
   await checkControls();
   await checkOpenTracks();
+  await checkVolumeFallback();
   await checkRecovery();
   if(values.live) await checkLive();
   console.log(JSON.stringify(report,null,2));

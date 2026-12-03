@@ -19,7 +19,7 @@ const tracks = [
     <div class="queue">
       <header><h2>阅读配乐</h2><button id="shuffle" type="button" title="随机选曲">随机选曲</button><label><input id="filter" type="search" placeholder="查找曲目、游戏或音乐人" aria-label="查找曲目、游戏或音乐人"/></label></header>
       <div class="collections" aria-label="配乐来源">
-        <button type="button" data-collection="local" aria-pressed="true">免登录完整版</button>
+        <button type="button" data-collection="local" aria-pressed="true">预设音乐</button>
         <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
       </div>
       <div class="queue-tracks" aria-label="配乐曲目">
@@ -36,6 +36,22 @@ const tracks = [
       <p id="spotify-availability" hidden>如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。</p>
       <p id="hint" role="status">选一首曲目，或按播放键开始。</p>
     </div>
+  </div>
+  <div id="playback-options" hidden aria-label="播放设置" role="group">
+    <fieldset id="preset-options">
+      <label class="repeat-option"><span id="repeat-label">循环模式</span>
+        <select id="music-repeat">
+          <option value="sequence">顺序播放</option>
+          <option value="all" selected>列表循环</option>
+          <option value="one">单曲循环</option>
+        </select>
+      </label>
+      <label class="volume-option"><span id="volume-label">音量</span>
+        <input id="music-volume" type="range" min="0" max="100" step="1" value="55"/>
+        <output id="music-level" for="music-volume" aria-hidden="true">55%</output>
+      </label>
+    </fieldset>
+    <p id="spotify-options" tabindex="-1" hidden>循环和音量适用于预设音乐。Spotify 的播放选项由 Spotify 提供。</p>
   </div>
   <MusicTransport now={tracks[0].title} game={tracks[0].game}/>
 </section>

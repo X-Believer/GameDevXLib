@@ -71,11 +71,21 @@ try {
       }
       const shelf=page.locator('.archive-shelf-logo');
       await replay(page,shelf,{touch,reduced});
+      const box=await shelf.boundingBox();
+      const brand=await page.locator('#stage .brand').boundingBox();
+      assert(box.x<width*.16,'The shelf logo belongs in the left column');
+      assert(box.y>=brand.y+brand.height-2,'The shelf logo overlaps the title');
+      const guide=await page.locator('.gdx-trail').boundingBox();
+      if (guide) assert(box.y+box.height<=guide.y,'The shelf logo overlaps the reading trails');
       await page.screenshot({path:join(work,'shelf-'+width+'.png')});
       await page.goto(new URL(reduced?'en/browse/':'browse/',values.site).href);
-      await replay(page,page.locator('.directory-logo'),{touch,reduced});
+      const directory=page.locator('.directory-logo');
+      await replay(page,directory,{touch,reduced});
+      assert((await directory.boundingBox()).width<=140,'The directory mark must leave room for the search entry');
       await page.goto(new URL(reduced?'en/library/':'library/',values.site).href);
-      await replay(page,page.locator('.library-logo'),{touch,reduced});
+      const library=page.locator('.library-logo');
+      await replay(page,library,{touch,reduced});
+      assert((await library.boundingBox()).width<=168,'The library mark must remain beside the heading');
       assert.deepEqual(errors,[]);
     } finally {await context.close();}
   }

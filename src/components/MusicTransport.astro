@@ -1,9 +1,12 @@
 ---
+import { isEnglish } from '../lib/paths.js';
 const { launcher = false } = Astro.props;
+const optionsLabel = isEnglish ? 'Playback settings' : '播放设置';
 const marks = {
   previous: 'M17 5 7 12l10 7z M5 5v14', next: 'm7 5 10 7-10 7z M19 5v14',
   play: 'm8 5 10 7-10 7z', pause: 'M8 5v14 M16 5v14',
   list: 'M4 5h16M4 12h10M4 19h7m7-9v10l5-5',
+  options: 'M4 7h16M4 17h16M9 4v6M15 14v6',
   down: 'm5 9 7 7 7-7', up: 'm5 15 7-7 7 7',
 };
 const { now, game } = Astro.props;
@@ -17,6 +20,7 @@ const { now, game } = Astro.props;
   </div>
   {!launcher && <div class="transport-seek" hidden><output id="time" aria-label="播放时间">0:00</output><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度"/><output id="duration" aria-label="曲目时长">0:00</output></div>}
   <div class="transport-menu"><button type="button" id="expand" data-act="library" aria-expanded="false" aria-label="展开曲库" title="展开曲库"><svg viewBox="0 0 24 24"><path d={marks.list}/></svg><span>曲库</span></button>
+    <button type="button" data-act="options" aria-label={optionsLabel} title={optionsLabel} aria-expanded={launcher ? undefined : "false"} aria-controls={launcher ? undefined : "playback-options"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks.options}/></svg></button>
     <button type="button" data-act="hide" title="隐藏音乐栏" aria-label="隐藏音乐栏"><svg viewBox="0 0 24 24"><path d={marks.down}/></svg></button></div>
 </div>
 <button type="button" class="dock-restore" data-act="restore" aria-label="显示音乐栏"><svg viewBox="0 0 24 24"><path d={marks.up}/></svg>音乐</button>

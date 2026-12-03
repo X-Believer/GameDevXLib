@@ -1,4 +1,5 @@
 import { musicAlbum, musicGame } from './music-labels.js';
+import { createPresetVolume } from './music-volume.js';
 
 const base = document.body.dataset.base;
 const rootBase = base.replace(/en\/$/,'');
@@ -38,7 +39,17 @@ function applyLocale(value) {
   );
   const collections=dock.querySelector('.collections');
   collections.setAttribute('aria-label',lang('配乐来源','Music sources'));
-  collectionButtons[0].textContent=lang('免登录完整版','Full tracks · No sign-in');
+  collectionButtons[0].textContent=lang('预设音乐','Preset music');
+  const optionsLabel=lang('播放设置','Playback settings');
+  label(optionsButton,optionsLabel);
+  optionsPanel.setAttribute('aria-label',optionsLabel);
+  document.querySelector('#repeat-label').textContent=lang('循环模式','Repeat mode');
+  document.querySelector('#volume-label').textContent=lang('音量','Volume');
+  for (const [value,zh,en] of [['sequence','顺序播放','Play in order'],['all','列表循环','Repeat list'],['one','单曲循环','Repeat track']]) {
+    repeat.querySelector('option[value="'+value+'"]').textContent=lang(zh,en);
+  }
+  providerOptions.textContent=lang('循环和音量适用于预设音乐。Spotify 的播放选项由 Spotify 提供。',
+    'Repeat and volume controls apply to preset music. Spotify manages its own playback options.');
   document.querySelector('#empty').textContent=lang('没有匹配的曲目。','No matching tracks.');
   for (const [key,zh,en] of [['previous','上一首','Previous track'],['next','下一首','Next track'],['hide','隐藏音乐栏','Hide music bar'],['restore','显示音乐栏','Show music bar']])label(dock.querySelector('[data-act="'+key+'"]'),lang(zh,en));
   const restore=dock.querySelector('[data-act=restore]');
@@ -60,6 +71,28 @@ const panel = document.querySelector('#panel');
 const expand = document.querySelector('#expand');
 const play = document.querySelector('#pause');
 const seek = document.querySelector('#seek');
+const optionsPanel = document.querySelector('#playback-options');
+const optionsButton = dock.querySelector('[data-act=options]');
+const presetOptions = document.querySelector('#preset-options');
+const providerOptions = document.querySelector('#spotify-options');
+const repeat = document.querySelector('#music-repeat');
+const volume = document.querySelector('#music-volume');
+const level = document.querySelector('#music-level');
+const presetVolume = createPresetVolume();
+
+try {
+  const saved = JSON.parse(localStorage.getItem('gdx-preset-playback'));
+  if ([...repeat.options].some(option=>option.value===saved?.repeat)) repeat.value=saved.repeat;
+  if (Number.isInteger(saved?.volume) && saved.volume>=0 && saved.volume<=100) volume.value=String(saved.volume);
+} catch {}
+function showVolume() {
+  level.value=volume.value+'%';
+  volume.setAttribute('aria-valuetext',level.value);
+}
+function savePresetOptions() {
+  try { localStorage.setItem('gdx-preset-playback',JSON.stringify({repeat:repeat.value,volume:Number(volume.value)})); } catch {}
+}
+showVolume();
 const medium = document.querySelector('#medium');
 const hint = document.querySelector('#hint');
 const source = document.querySelector('#source');
@@ -89,16 +122,28 @@ let pendingUrl;
 
 function showDock(visible) {
   dock.classList.toggle('is-hidden', !visible);
-  if (!visible) openPanel(false);
+  if (!visible) {openPanel(false);openOptions(false);}
   try { localStorage.setItem('gdx-dock-hidden', visible ? '0' : '1'); } catch {}
 }
 function openPanel(open) {
-  if (open && dock.classList.contains('is-hidden')) showDock(true);
+  if (open) {
+    if (dock.classList.contains('is-hidden')) showDock(true);
+    openOptions(false);
+  }
   panel.hidden = !open;
   expand.setAttribute('aria-expanded', String(open));
   expand.setAttribute('aria-controls','panel');
   expand.setAttribute('aria-label', open ? lang('收起曲库','Close track library') : lang('展开曲库','Open track library'));
   expand.title = expand.getAttribute('aria-label');
+}
+function openOptions(open, focus = false) {
+  if (open) {
+    if (dock.classList.contains('is-hidden')) showDock(true);
+    openPanel(false);
+  }
+  optionsPanel.hidden=!open;
+  optionsButton.setAttribute('aria-expanded',String(open));
+  if (open && focus) (presetOptions.hidden ? providerOptions : repeat).focus();
 }
 function navigate(url, push) {
   pendingUrl = url.href;
@@ -181,6 +226,8 @@ function displayTrack() {
   document.querySelector('#album').textContent=musicAlbum(game,kind,english);
   document.querySelector('#provider-name').textContent=isSpotify?'Spotify':lang('完整播放 · 免登录','Full track · No sign-in');
   document.querySelector('#spotify-availability').hidden=!isSpotify;
+  presetOptions.hidden=isSpotify;
+  providerOptions.hidden=!isSpotify;
   document.querySelector('#license-details').hidden=isSpotify;
   document.querySelector('#credit').textContent=credit;
   const licenseLink=document.querySelector('#track-license');
@@ -210,10 +257,11 @@ function filterTracks() {
   document.querySelector('#shuffle').disabled=!hasMatches;
 }
 
-function adjacentTrack(offset) {
+function adjacentTrack(offset, wrap = true) {
   const kind=tracks[index].dataset.kind;
   const siblings=tracks.filter(row=>row.dataset.kind===kind);
   const position=siblings.indexOf(tracks[index]);
+  if (!wrap && position+offset >= siblings.length) return -1;
   return tracks.indexOf(siblings[(position+offset+siblings.length)%siblings.length]);
 }
 
@@ -250,6 +298,7 @@ function pauseMusic() {
 
 async function playAudio(audio) {
   wantPlayback=true;
+  presetVolume.apply(audio,Number(volume.value),true);
   try {
     await audio.play();
   } catch (error) {
@@ -265,7 +314,7 @@ function loadAudio(url) {
   const audio=document.createElement('audio');
   localAudio=audio;
   audio.preload='metadata';
-  audio.volume=.55;
+  audio.loop=repeat.value==='one';
   const ifCurrent=callback=>()=>{if(localAudio===audio)callback();};
   const progress=ifCurrent(()=>updateProgress(audio.currentTime,audio.duration));
   for (const event of ['durationchange','timeupdate']) audio.addEventListener(event,progress);
@@ -278,7 +327,11 @@ function loadAudio(url) {
     if(audio.paused && !audio.ended)wantPlayback=false;
     setPlaying(false);
   }));
-  audio.addEventListener('ended',ifCurrent(()=>{if(wantPlayback)loadTrack(adjacentTrack(1));}));
+  audio.addEventListener('ended',ifCurrent(()=>{
+    const next=adjacentTrack(1,repeat.value==='all');
+    if(wantPlayback && next>=0) loadTrack(next);
+    else pauseMusic();
+  }));
   audio.addEventListener('error',ifCurrent(()=>{
     wantPlayback=false;
     setPlaying(false);
@@ -297,6 +350,7 @@ async function loadTrack(nextIndex) {
     const previous=localAudio;
     localAudio=undefined;
     previous.pause();
+    presetVolume.release();
     previous.removeAttribute('src');
     previous.load();
   }
@@ -356,6 +410,15 @@ for (const button of collectionButtons) button.addEventListener('click',()=>{
   filterTracks();
 });
 filter.addEventListener('input',filterTracks);
+repeat.addEventListener('change',()=>{
+  if(localAudio) localAudio.loop=repeat.value==='one';
+  savePresetOptions();
+});
+volume.addEventListener('input',()=>{
+  showVolume();
+  presetVolume.apply(localAudio,Number(volume.value),true);
+  savePresetOptions();
+});
 seek.addEventListener('input',()=>{
   seeking=true;
   document.querySelector('#time').textContent=clock(Number(seek.value));
@@ -382,6 +445,7 @@ dock.addEventListener('click',event=>{
     case 'previous': loadTrack(adjacentTrack(-1));break;
     case 'next': loadTrack(adjacentTrack(1));break;
     case 'library': openPanel(panel.hidden);break;
+    case 'options': openOptions(optionsPanel.hidden, true);break;
     case 'hide': showDock(false);dock.querySelector('[data-act=restore]').focus();break;
     case 'restore': showDock(true);dock.querySelector('[data-act=hide]').focus();break;
   }
@@ -395,9 +459,12 @@ window.addEventListener('message',event=>{
   }
 });
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&!panel.hidden){openPanel(false);expand.focus();}
+  if (event.key!=='Escape') return;
+  if (!optionsPanel.hidden) {openOptions(false);optionsButton.focus();}
+  else if (!panel.hidden) {openPanel(false);expand.focus();}
 });
 applyLocale(english);
 openPanel(action==='library');
+openOptions(action==='options',true);
 if(['start','previous','next'].includes(action))loadTrack(adjacentTrack(action==='previous'?-1:action==='next'?1:0));
 reader.src=initialReader.href;
