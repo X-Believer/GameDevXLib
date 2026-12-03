@@ -46,14 +46,11 @@ try {
         const motion=fast ? undefined : {preset:'custom',idleWave:false,pointerParallax:false};
         localStorage.setItem('GameDevXLib:rhine-settings:v1',JSON.stringify({sound:false,music:false,quality:true,
           colorTheme:theme,superPerformance:fast,motion}));
-        const proto=WebGL2RenderingContext.prototype, live=new Set(), locations=new WeakSet(), programs=new Set();
-        const create=proto.createTexture,remove=proto.deleteTexture,loc=proto.getUniformLocation,send=proto.uniform3f;
-        let focus;
+        const proto=WebGL2RenderingContext.prototype,live=new Set();
+        const create=proto.createTexture,remove=proto.deleteTexture;
         proto.createTexture=function(){const t=create.call(this);if(t)live.add(t);return t;};
         proto.deleteTexture=function(t){live.delete(t);return remove.call(this,t);};
-        proto.getUniformLocation=function(p,n){const v=loc.call(this,p,n);if(v && n==='gdxColumnFocus'){locations.add(v);programs.add(p);}return v;};
-        proto.uniform3f=function(u,x,y,z){if(locations.has(u))focus=[x,y,z];return send.call(this,u,x,y,z);};
-        window.qaShelfGPU=()=>({textures:live.size,programs:programs.size,focus});
+        window.qaShelfGPU=()=>({textures:live.size});
         function observe(){
           const s=window.rhine?.stats();
           if(s?.loaded && s.drawCalls>0 && !s.returningFiles) {
@@ -90,12 +87,31 @@ try {
             reduced:s.motion.reduced,gpu:window.qaShelfGPU()};
         },id);
         assert.equal(row.fast,fast);
-        if(after) {
-          assert.ok(row.gpu.programs>0);
-          if(mode==='archive')assert.ok(row.gpu.focus?.[2]>.995,JSON.stringify(row.gpu));
-          else assert.ok(row.gpu.focus?.[2]<.002,JSON.stringify(row.gpu));
-        } else assert.equal(row.gpu.programs,0);
-        if(save)await page.screenshot({path:join(out,name+'-'+id+'.png')});
+        if(save) {
+          const shot=await page.screenshot({path:join(out,name+'-'+id+'.png')});
+          if(theme==='dark' && mode==='archive') {
+            row.blueCoverage=await page.evaluate(async encoded=>{
+              const image=new Image();
+              image.src='data:image/png;base64,'+encoded;
+              await image.decode();
+              const canvas=document.createElement('canvas');
+              canvas.width=image.width; canvas.height=image.height;
+              const ctx=canvas.getContext('2d');
+              ctx.drawImage(image,0,0);
+              // Sample the rack. Leave the archive header and bottom navigation out.
+              const pixels=ctx.getImageData(0,Math.round(image.height*.15),
+                Math.round(image.width*.72),Math.round(image.height*.50)).data;
+              let blue=0;
+              for(let i=0;i<pixels.length;i+=4) {
+                const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+                if(b>65 && b>g*1.1 && g>r*1.25 && b>r*1.6 && b-r>27) blue++;
+              }
+              return blue/(pixels.length/4);
+            },shot.toString('base64'));
+            if(after) assert.ok(row.blueCoverage < .035,
+              name+' '+id+' has a blue column ('+(100*row.blueCoverage).toFixed(1)+'% of rack sample)');
+          }
+        }
         return row;
       }
       await page.locator('.spine-index button').nth(4).waitFor();

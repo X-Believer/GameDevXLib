@@ -22,19 +22,22 @@ try {
         localStorage.setItem('GameDevXLib:rhine-settings:v1',JSON.stringify({sound:false,music:false,quality:true,colorTheme:'dark',rendering:performance
           ? {scale:80,pixelRatio:1,antialias:'off',shadows:1024,aoSamples:0,aoResolution:.5,depthOfField:0,transmission:.5,anisotropy:4}
           : {scale:125,pixelRatio:2,antialias:'smaa',shadows:4096,aoSamples:32,aoResolution:1,depthOfField:100,transmission:1,anisotropy:16}}));
-        const rows=new Map(), names=new WeakMap(), proto=WebGL2RenderingContext.prototype;
-        function gpu(gl) {
-          let r=rows.get(gl);
-          if (!r) {r={textures:new Set(),bars:new Map(),color:new Map()};rows.set(gl,r);}
-          return r;
-        }
-        const texture=proto.createTexture,del=proto.deleteTexture,location=proto.getUniformLocation,scalar=proto.uniform1f,color=proto.uniform3f;
-        proto.createTexture=function(){const t=texture.call(this);if(t)gpu(this).textures.add(t);return t;};
-        proto.deleteTexture=function(t){gpu(this).textures.delete(t);return del.call(this,t);};
-        proto.getUniformLocation=function(p,n){const u=location.call(this,p,n);if(u && ['gdxShelfBars','gdxShelfInk'].includes(n))names.set(u,{p,n});return u;};
-        proto.uniform1f=function(u,v){const key=names.get(u);if(key?.n==='gdxShelfBars')gpu(this).bars.set(key.p,v);return scalar.call(this,u,v);};
-        proto.uniform3f=function(u,x,y,z){const key=names.get(u);if(key?.n==='gdxShelfInk')gpu(this).color.set(key.p,[x,y,z]);return color.call(this,u,x,y,z);};
-        window.qaGPU=()=>[...rows.values()].map(r=>({textures:r.textures.size,bars:[...r.bars.values()],color:[...r.color.values()]}));
+        const rows=new Map(), locations=new WeakMap(), proto=WebGL2RenderingContext.prototype;
+        const lookup=proto.getUniformLocation, send=proto.uniform1f;
+        proto.getUniformLocation=function(program,name){
+          const location=lookup.call(this,program,name);
+          if(location && name==='gdxEdition') locations.set(location,program);
+          return location;
+        };
+        proto.uniform1f=function(location,value){
+          const program=locations.get(location);
+          if(program){
+            if(!rows.has(this)) rows.set(this,new Map());
+            rows.get(this).set(program,value);
+          }
+          return send.call(this,location,value);
+        };
+        window.qaGPU=()=>[...rows.values()].map(programs=>[...programs.values()]);
       },{performance});
       const page=await ctx.newPage(), errors=[];
       page.on('pageerror',e=>errors.push(e.message));
@@ -70,19 +73,30 @@ try {
         assert.equal(row.selectedLane,lane);
         assert.equal(row.motion.reduced,reduced);
         assert.equal(row.renderQuality.antialias,performance?'off':'smaa');
-        if(!before) {
-          assert.ok(row.gpu.some(g=>g.bars.includes(lane+1)),'GPU received the correct number of marks for lane '+lane);
-          const color=await button.evaluate(b=>getComputedStyle(b).getPropertyValue('--spine-accent').trim());
-          const linear=color.slice(1).match(/../g).map(hex=>{
-            const c=parseInt(hex,16)/255;
-            return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
-          });
-          assert.ok(row.gpu.some(g=>g.color.some(rgb=>rgb.every((c,i)=>Math.abs(c-linear[i])<.00001))),
-            'The submitted GPU color matches the navigation accent for lane '+lane);
-        }
+        if(!before) assert.ok(row.gpu.some(values=>values.some(value=>value>0)),
+          'Selected cassette received a print plate in lane '+lane);
         rows.push(row);
         if(lane===4 || (name==='desktop'&&lane===0))
           await page.screenshot({path:join(out,name+'-archive-'+lane+'.png')});
+      }
+      if(!before) {
+        const records=await page.evaluate(async()=>{
+          const url=document.querySelector('#viewport').dataset.catalogUrl;
+          return (await (await fetch(url)).json()).records;
+        });
+        const shapes=new Set();
+        // Slots are one-based on the GPU. Zero leaves the boot model unprinted.
+        for(const [kind,edition] of [['章节研读',2],['课程对读',3],['Jam 作品分析',4],['GDC 精读',5]]) {
+          const index=records.findIndex(record=>record.kind===kind);
+          assert.ok(index>=0,kind);
+          await page.evaluate(i=>window.rhine.select(i),index);
+          await stable('archive');
+          await page.waitForFunction(({kind,edition,id})=>window.rhine.stats().selected===id &&
+            document.querySelector('#record-kind').textContent===kind && window.qaGPU().some(values=>values.includes(edition)),
+            {kind,edition,id:records[index].id});
+          shapes.add(await page.locator('#record-kind-seal').getAttribute('d'));
+        }
+        assert.equal(shapes.size,4);
       }
       const lane=0;
       await page.locator('.spine-index button').nth(lane).click();
@@ -94,13 +108,14 @@ try {
       await stable('detail');
       const detail=await snapshot('detail');
       assert.equal(detail.selectedLane,lane);
-      if(!before) assert.ok(detail.gpu.some(g=>g.bars.includes(1)));
+      const edition=detail.gpu[0]?.find(value=>value>0);
+      if(!before) assert.ok(edition,'Detail cassette displays a print plate');
       rows.push(detail);
       await page.screenshot({path:join(out,name+'-detail.png')});
       await page.locator('[data-action="model-viewer"]').click();
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
-      if(!before) await page.waitForFunction(()=>window.qaGPU().some((g,i)=>i>0&&g.bars.includes(1)));
+      if(!before) await page.waitForFunction(edition=>window.qaGPU().slice(1).some(values=>values.includes(edition)),edition);
       rows.push(await snapshot('viewer'));
       await page.screenshot({path:join(out,name+'-viewer.png')});
       await page.locator('[data-viewer="close"]').click();
