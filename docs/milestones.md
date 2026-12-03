@@ -148,3 +148,12 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v4.0.0](https://github.com/X-Believer/GameDevXLib/tree/v4.0.0)**　260 条增至 325 条。按文章阅读状态剔除 19 条年度导读、1 条资料导读、1 条学习路线和 1 条仓库索引后，实质文章为 303 篇；325 个稳定地址全部进入 Pagefind。91 篇课程对读区分私有字幕、公开讲义及固定版本源码，10 个个人学习仓库均有专题材料。另有 42 篇 Jam、35 篇章节及 31 场 GDC 演讲精读。27 个档案提供 21 场官方录像。346 个静态页面通过构建检查。手机筛选器在 320、390 像素下保持视口宽度；三种宽度实际验证分页返回焦点和四种磁带印章。Spotify 的双向控制使用官方 API；真实服务加载与模拟状态回归分别记录，不以控件就绪推断整曲可播。书籍与 Jam 的阅读/实玩范围均以文章说明为准。
 
 **[v4.1.0](https://github.com/X-Believer/GameDevXLib/tree/v4.1.0)**　在 325 条档案（303 篇实质研读）的基础上，把曲库扩至 35 个入口。新增 Birdsong、Clouds Calling、DrearyDay、Sail Away，逐曲核对 The Mana World 的音乐仓库、Ogg 文件、署名与条款，4 首均在未登录 Edge 中实际播放。v4.0.0 公网已通过七组分类检索与无结果回归。后续可优先深化通过学习路径进入的跨仓案例，并随原作者开放材料更新章节解读。
+
+
+## v5.0.0 · 中英文档案与阅读配乐
+
+每种语言都构建 346 个页面，其中 325 篇档案进入本语言的 Pagefind 索引。两份目录用同一个条目编号关联，源码文件、第三方资料和音源保留可核查的原始地址。升级后的构建会比较两份文章清单，校验三维目录的内容指纹，并检查站内 URL、章节锚点与另一种语言的入口。
+
+首页新增可切换的十个实验。资料架选中时沿用黑色磁带外壳，封签用于区分资料类型。底部音乐栏按需连接 Spotify，使用同一个播放器承接两种语言的阅读页面。复测音乐控件可运行 `scripts/check-music-toolbar.mjs`，指定预览地址、Playwright 和浏览器路径，使用 `--tracks 35 --bilingual`；添加 `--live` 可测试官方播放器连接。
+
+[中文档案馆](https://x-believer.github.io/GameDevXLib/) · [English archive](https://x-believer.github.io/GameDevXLib/en/) · [英文资料架实图](screenshots/bilingual-v5/english-shelf.jpg) · [版本代码](https://github.com/X-Believer/GameDevXLib/tree/v5.0.0)
