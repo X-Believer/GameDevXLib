@@ -23,7 +23,11 @@ function applyLocale(value) {
   const shuffle=document.querySelector('#shuffle');
   shuffle.title=shuffle.textContent=lang('随机选曲','Shuffle pick');
   filter.placeholder=lang('查找曲目、游戏或音乐人','Find a track, game or artist');filter.setAttribute('aria-label',filter.placeholder);
-  document.querySelector('#source').textContent=lang('在 Spotify 打开 ↗','Open on Spotify ↗');
+  document.querySelector('#spotify-availability').textContent = lang(
+    '如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。',
+    'If the embed offers a preview, open the track on Spotify. Full playback depends on track availability, region and account.'
+  );
+  document.querySelector('#source').textContent=lang('去 Spotify 听完整版 ↗','Listen on Spotify ↗');
   document.querySelector('#empty').textContent=lang('没有匹配的曲目。','No matching tracks.');
   for (const [key,zh,en] of [['previous','上一首','Previous track'],['next','下一首','Next track'],['hide','隐藏音乐栏','Hide music bar'],['restore','显示音乐栏','Show music bar']])label(dock.querySelector('[data-act="'+key+'"]'),lang(zh,en));
   const restore=dock.querySelector('[data-act=restore]');
@@ -47,6 +51,7 @@ const play = document.querySelector('#pause');
 const seek = document.querySelector('#seek');
 const medium = document.querySelector('#medium');
 const hint = document.querySelector('#hint');
+document.querySelector('#source').addEventListener('click', () => pauseMusic());
 const tracks = [...document.querySelectorAll('.queue-track')];
 const initial = new URLSearchParams(location.search);
 const action = initial.get('transport') || 'library';

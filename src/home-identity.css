@@ -118,3 +118,6 @@ body #gdx-connect .loading-mark svg { width: 100%; height: 100%; }
   }
   :is(#loading,#gdx-connect) .entry-shortcuts .listen-link {display:none}
 }
+
+.profile-link { color: inherit; text-decoration: none; }
+.profile-link:is(:hover, :focus-visible) { color: #ddc69c; text-decoration: underline; text-underline-offset: .25em; }

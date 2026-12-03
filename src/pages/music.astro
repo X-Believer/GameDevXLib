@@ -22,8 +22,9 @@ const tracks = soundtrackGroups.filter(group => group.type === 'sp').flatMap(gro
       </div>
     </div>
     <div class="provider">
-      <div class="provider-head"><strong>Spotify</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">在 Spotify 打开 ↗</a></div>
+      <div class="provider-head"><strong>Spotify</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">去 Spotify 听完整版 ↗</a></div>
       <div id="medium"></div>
+      <p id="spotify-availability">如站内只显示试听，请在 Spotify 打开曲目。完整播放取决于 Spotify 的曲目、地区与账号条件。</p>
       <p id="hint" role="status">选择一首原声后将连接 Spotify，可播时长由平台和地区决定。</p>
     </div>
   </div>
@@ -51,6 +52,6 @@ body{height:100dvh;display:flex;flex-direction:column}
 .queue-track b{font-weight:400;margin-left:auto;color:var(--brass)}
 .queue-track[aria-current=true]{box-shadow:inset 2px 0 var(--brass);background:#222c2e}
 .provider-head{min-height:32px}.provider-head a{color:var(--brass);font-size:13px}
-#medium iframe{display:block;width:100%;border:0;margin-top:6px}#hint,#empty{color:#b7c2c1;font-size:13px;margin:8px 0}
+#medium iframe{display:block;width:100%;border:0;margin-top:6px}#hint,#empty,#spotify-availability{color:#b7c2c1;font-size:13px;margin:8px 0}
 @media(max-width:650px){#panel{display:block;padding:9px 0}.queue-tracks{max-height:100px}#panel header{flex-wrap:nowrap}#panel header label{min-width:0}#filter{width:100%;font-size:14px}.provider-head{margin-top:5px}}
 </style>

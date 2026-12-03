@@ -50,3 +50,6 @@ npm run preview
 从干净的 `main` 推送源码后，执行 `npm run publish:pages`。命令重建站点、校验每条站内路径、将经过验证的静态输出提交到 `gh-pages`，然后由 GitHub Pages 发布。Git 对象缓存在项目内的 `.pages-publish/objects.git/`。每次生成独立临时索引，并通过常规快进推送接续已公布的版本。失败时诊断留在本次临时目录。
 
 每篇中文资料放在 `content/notes/<slug>.md`，对应译文放在 `content/en-notes/<slug>.md`。两种语言采用相同的 slug、栏目编号和来源链接。沿用稳定 slug，更新来源和阅读状态。代码与内容分开提交，经构建与主要交互检查后合并到 main；里程碑用带注释标签记录，可通过标签对照或恢复。
+
+
+原创站点代码和构建工具采用 [MIT](LICENSE)。正文、图表、字体和嵌入媒体详见[来源与署名](NOTICES.md)。

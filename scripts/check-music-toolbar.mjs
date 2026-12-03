@@ -141,6 +141,7 @@ async function checkLive() {
     await first.click();
     const expected='https://open.spotify.com/embed/track/'+id;
     await page.waitForFunction(url => document.querySelector('#medium iframe')?.src.startsWith(url), expected);
+    assert.match(await page.locator('#medium iframe').getAttribute('allow'), /(?:^|[; ]+)encrypted-media(?:[; ]|$)/);
     const provider=page.frameLocator('#medium iframe');
     const name=await first.getAttribute('data-title');
     await provider.getByText(name,{exact:true}).first().waitFor({timeout:30000});

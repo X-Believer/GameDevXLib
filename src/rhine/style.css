@@ -2132,3 +2132,6 @@ button {
 [data-mode="detail"] .boot {
   visibility: hidden;
 }
+
+.system-footer .profile-link { color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+.system-footer .profile-link:is(:hover, :focus-visible) { color: #ddc69c; }

@@ -157,3 +157,10 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 首页新增可切换的十个实验。资料架选中时沿用黑色磁带外壳，封签用于区分资料类型。底部音乐栏按需连接 Spotify，使用同一个播放器承接两种语言的阅读页面。复测音乐控件可运行 `scripts/check-music-toolbar.mjs`，指定预览地址、Playwright 和浏览器路径，使用 `--tracks 35 --bilingual`；添加 `--live` 可测试官方播放器连接。
 
 [中文档案馆](https://x-believer.github.io/GameDevXLib/) · [English archive](https://x-believer.github.io/GameDevXLib/en/) · [英文资料架实图](screenshots/bilingual-v5/english-shelf.jpg) · [版本代码](https://github.com/X-Believer/GameDevXLib/tree/v5.0.0)
+
+
+## v5.1.0 · 磁带面板与播放入口
+
+重做详情与拆解查看器的磁带封面。每类档案使用自己的中央图标。资料架使用单层角标，移除逐实例的条纹编号缓冲。Spotify 嵌入仍负责播放，原曲按钮提供前往 Spotify 的路径。
+
+[版本代码](https://github.com/X-Believer/GameDevXLib/tree/v5.1.0) · [项目许可](../LICENSE) · [来源与署名](../NOTICES.md)

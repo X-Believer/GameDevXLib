@@ -1,5 +1,7 @@
 # 来源与署名
 
+GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文档案正文、本站编辑图表和截图保留各自的著作权，单独标注许可的材料按其署名与许可使用。第三方代码、模型、字体、商标、录音和影像继续适用各自的条款。复制本仓库的软件时，请保留随附的版权和许可文本。
+
 首页适配自 LBEILC 的 RhineLabUI，固定版本为 `12cc5e4013acb9408f753ff71de6b8492299b7c8`。开场时间轴、相机、场景、档案盒 GLB、拆解查看器和三首原创配乐来自上游。模型由 LBEILC 制作，字标、封签、资料、研读路线与初始接入画面由 GameDevXLib 重新设计。网页渲染优化的上游贡献包含 PacificSauryMan 的工作。[上游源码及许可说明](https://github.com/LBEILC/RhineLabUI/tree/12cc5e4013acb9408f753ff71de6b8492299b7c8) · [MIT 许可副本](licenses/RhineLabUI.txt) · [上游优化署名](public/rhine/licenses/PR15-ATTRIBUTION.md)
 
 首页的 GameDevXLib 字标、图标下方的英文和三维终端使用小米 MiSans，字体分片采用随包许可。入口的中文说明和按键使用系统字体。滚字组件使用 Rolling Number，键入提示音由 Web Audio 合成。上游固定英文短语的图形署名保存在资源目录。对照图左侧展示样板运行画面，用于对照镜头与阶段。原作相关名称与标志归相应权利人所有。[字体来源](public/rhine/fonts/NOTICE.txt) · [小米许可](public/rhine/fonts/MiSans-license.pdf) · [滚字许可](public/rhine/licenses/rolling-number.txt) · [固定字形说明](public/rhine/assets/boot-lettering-notice.txt)
@@ -10,13 +12,13 @@
 
 ## 第三方播放器
 
-Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。展开面板、选择曲目后，点击加载才会向 Spotify 发出请求。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
+Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会连接 Spotify。选曲偏好保存在读者本机。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
 
 档案中的录像来自 GDC 和 Unreal Engine 官方频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人；页面仅提供官方嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)
 
 ### 阅读配乐
 
-阅读配乐使用 Spotify 官方嵌入播放器。曲库中的每首歌都链接到对应录音，播放器保留 Spotify 的控件、封面和原站入口。读者点击加载后，Spotify 会依据所在地区、设备、浏览器和平台播放权限提供可用片段或完整录音。录音及封面由平台与相应权利人提供。[Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds) · [Spotify Embeds 条款](https://developer.spotify.com/documentation/embeds/terms)
+阅读配乐使用 Spotify 官方嵌入播放器。曲库中的每首歌都链接到对应录音，播放器保留 Spotify 的控件、封面和原站入口。读者点击加载后，Spotify 会依据所在地区、设备、浏览器与账号提供可用片段或完整录音。曲库提供原曲入口，读者可以在 Spotify 播放。录音及封面由平台与相应权利人提供。[Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds) · [Spotify Embeds 条款](https://developer.spotify.com/documentation/embeds/terms)
 
 | 游戏 | 录音来源与署名 |
 | --- | --- |
