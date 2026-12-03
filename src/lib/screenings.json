@@ -20,7 +20,11 @@
     "gdc-2021-alpha-point": "X2FBFFBDJf0",
     "gdc-2023": "05FCjQR--Sc",
     "gdc-2024-larian-cinematics": "MdmY9Mt-vz8",
-    "gdc-2024": "MdmY9Mt-vz8"
+    "gdc-2024": "MdmY9Mt-vz8",
+    "gdc-2015-horneman-fiction": "f8VIlfTtypg",
+    "gdc-2016-rain-world-grips": "sVntwsrjNe4",
+    "gdc-2017-menzel-level-pacing": "FhKjv7CPUqw",
+    "gdc-2018-gage-three-reads": "YISKcRDcDJg"
   },
   "videos": {
     "05FCjQR--Sc": {
@@ -81,6 +85,22 @@
     },
     "c2YRVWZupwo": {
       "title": "Integrating Narrative into Game Design: A Portal Post-Mortem",
+      "channel": "GDC Festival of Gaming"
+    },
+    "f8VIlfTtypg": {
+      "title": "The Design in Narrative Design",
+      "channel": "GDC Festival of Gaming"
+    },
+    "sVntwsrjNe4": {
+      "title": "The Rain World Animation Process",
+      "channel": "GDC Festival of Gaming"
+    },
+    "FhKjv7CPUqw": {
+      "title": "Level Design Workshop: A Narrative Approach to Level Design",
+      "channel": "GDC Festival of Gaming"
+    },
+    "YISKcRDcDJg": {
+      "title": "Building Games That Can Be Understood at a Glance",
       "channel": "GDC Festival of Gaming"
     }
   }
