@@ -1,1 +1,0 @@
-const e=document.querySelector("[data-listen]");e&&(e.search=new URLSearchParams({read:location.pathname+location.search+location.hash}).toString(),window.parent!==window&&document.referrer&&new URL(document.referrer).origin===location.origin&&e.addEventListener("click",n=>{n.preventDefault(),parent.postMessage({type:"gdx:open-music"},location.origin)}));
