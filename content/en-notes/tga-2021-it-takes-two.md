@@ -42,7 +42,7 @@ The shed introduces the hammer and nails in manageable spaces before combining t
   <figcaption>Cody keeps spraying sap on the right while May ignites it on the left. Each player has a separate aim point, and both can see how the other player’s actions change the fight.<br>Image published by Electronic Arts, scaled proportionally and encoded as WebP.<br>This website is not endorsed by or affiliated with EA or its licensors.<br><a href="https://www.ea.com/games/it-takes-two/it-takes-two">Screenshot source</a> · <a href="https://help.ea.com/en/articles/security-and-rules/ea-content-policy/">EA content policy</a></figcaption>
 </figure>
 
-<p><a class="game-gallery" href="https://store.steampowered.com/app/1426210/It_Takes_Two/">View full-size game screenshots · Electronic Arts · It Takes Two screenshots ↗</a></p>
+<p><a class="game-gallery" href="https://www.ea.com/games/it-takes-two/it-takes-two">View full-size game screenshots · Electronic Arts · It Takes Two screenshots ↗</a></p>
 
 ## Make a partner’s specialty useful to both players
 

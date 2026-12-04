@@ -42,7 +42,7 @@ sources:
   <figcaption>右侧科迪继续喷射树液，左侧小梅的点火已经引发爆炸。分屏保留了两人的准星，也让各自看见对方的行动怎样改变战场。<br>画面由 Electronic Arts 发布，按比例缩放并编码为 WebP。<br>This website is not endorsed by or affiliated with EA or its licensors.<br><a href="https://www.ea.com/games/it-takes-two/it-takes-two">截图来源</a> · <a href="https://help.ea.com/en/articles/security-and-rules/ea-content-policy/">EA 游戏内容政策</a></figcaption>
 </figure>
 
-<p><a class="game-gallery" href="https://store.steampowered.com/app/1426210/It_Takes_Two/">查看高清实机截图 · Electronic Arts · It Takes Two screenshots ↗</a></p>
+<p><a class="game-gallery" href="https://www.ea.com/games/it-takes-two/it-takes-two">查看高清实机截图 · Electronic Arts · It Takes Two screenshots ↗</a></p>
 
 ## 让伙伴更擅长的事也能帮到我
 

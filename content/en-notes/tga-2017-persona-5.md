@@ -37,7 +37,7 @@ Say that the deadline is still several days away. You can spend time pushing int
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
-<p><a class="game-gallery" href="https://www.mobygames.com/game/86408/persona-5/screenshots/">View full-size game screenshots · MobyGames · Persona 5 original screenshots ↗</a></p>
+<p><a class="game-gallery" href="https://www.gamespot.com/articles/new-ps4-persona-5-screenshots-emerge/1100-6427047/">View full-size game screenshots · GameSpot · Persona 5 PS4 screenshots ↗</a></p>
 
 ## Let progress answer two questions
 

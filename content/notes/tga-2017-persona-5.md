@@ -37,7 +37,7 @@ sources:
   <figcaption>GameDevXLib 原创机制图</figcaption>
 </figure>
 
-<p><a class="game-gallery" href="https://www.mobygames.com/game/86408/persona-5/screenshots/">查看高清实机截图 · MobyGames · Persona 5 original screenshots ↗</a></p>
+<p><a class="game-gallery" href="https://www.gamespot.com/articles/new-ps4-persona-5-screenshots-emerge/1100-6427047/">查看高清实机截图 · GameSpot · Persona 5 PS4 screenshots ↗</a></p>
 
 ## 让进度同时回答两个问题
 
