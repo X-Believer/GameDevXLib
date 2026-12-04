@@ -1,4 +1,4 @@
-import{f as Ts,c as wh,b as Ch,r as Il}from"./hoisted.Bq33rdfW.js";import{f as Nu}from"./brand.CMZICjc2.js";import{a as Nl}from"./audio.PJEuskFf.js";/**
+import{f as Ts,c as wh,b as Ch,r as Il}from"./hoisted.QFFpNnHI.js";import{f as Nu}from"./boot-tracks.B6gOhTuv.js";import{a as Nl}from"./audio.DSwCREj0.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
