@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label":"Kevin Bruner · 2013 年 3 月原刊，2024 年重发，见 The “No Good Choice” game mechanic","url":"https://www.gamedeveloper.com/design/classic-postmortem-telltale-games-the-walking-dead-2012"}]
 ---
 
+Telltale 的《行尸走肉》让玩家扮演幸存者李，在尸群围困中照顾女孩克莱门汀，也要和一群互不信任的成年人同行。当冲突发生，观众看到的是角色吵架。坐在手柄前的人可能还得决定这支队伍接下来会带上谁。
+
 ## 什么时候值得让玩家亲自表态？
 
 下文涉及第一季第二、三集的情节选择。Kevin Bruner 回忆，第三集里队伍内部发生严重冲突，初稿准备用外部威胁把所有人赶回车上。一旦这样安排，玩家只能被动接受某位成员继续随行。团队最终允许玩家当场决定是否留下她。选择之所以有分量，是因为玩家已经有理由对这件事产生强烈态度，而两种回答都能引出值得处理的后果。[第三集选择的改写过程](https://www.gamedeveloper.com/design/classic-postmortem-telltale-games-the-walking-dead-2012)

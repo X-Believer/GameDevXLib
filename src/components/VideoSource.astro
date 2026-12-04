@@ -1,8 +1,11 @@
 ---
-const {video}=Astro.props;
+import { isEnglish } from '../lib/paths.js';
+const {video, development=false}=Astro.props;
+const label=development ? (isEnglish ? 'Watch the developers discuss the game' : '观看开发者讲解') :
+  (isEnglish ? 'Watch the talk' : '观看讲演录像');
 ---
 <details class="screening" data-pagefind-ignore>
-  <summary><span aria-hidden="true">▷</span> 观看讲演录像 <small>{video.channel} · YouTube</small></summary>
+  <summary><span aria-hidden="true">▷</span> {label} <small>{video.channel} · YouTube</small></summary>
   <p lang="en">{video.title}</p>
   <button type="button" disabled data-video={video.id}>加载 YouTube 播放器</button>
   <a href={'https://www.youtube.com/watch?v='+video.id}>在 YouTube 观看 ↗</a>

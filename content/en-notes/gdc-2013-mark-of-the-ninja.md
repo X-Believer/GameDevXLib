@@ -14,6 +14,8 @@ related: ["gdc-2013","gdc-2008-portal","gdc-2012-decisions"]
 
 **Reading scope.** The archive read Nels Anderson's published Word manuscript from the opening to the handoff to questions, checking its sections against all 83 OpenDocument slides in the same package. Anderson notes that he varied the wording onstage. For the live questions and demonstrations, use the recording. References below use slide order. [Publication notes](https://www.above49.ca/2013/04/gdc-13-slides-text.html?m=0) · [Manuscript and slides](https://www.dropbox.com/s/3khp4y3voia7dxk/GDC_13%20-%20Nels%20-%20Ninja.zip?dl=0) · [Conference recording](https://www.gdcvault.com/play/1017791/Of-Choice-and-Breaking-New)
 
+Mark of the Ninja is a side-view stealth game. The player finds concealment on a wall, above a room or through a vent, then decides whether a tool can change the route. Focus is a pause for choosing targets before throwing a tool. Those verbs make the speaker's idea of planning concrete. You might choose to deal with a light before dropping into the space it illuminates. [The speaker's publication notes](https://www.above49.ca/2013/04/gdc-13-slides-text.html?m=0)
+
 ## What does the world do while the player is hidden?
 
 Anderson recalls Thief. A guard who does not know where the player is keeps patrolling, giving the player time to observe, intervene and predict what comes next. A guard who attacks on entering the room poses a different question about reacting to an attack already underway. Mark of the Ninja aimed to let players ask what would happen **if** they made a sound now. Anderson treats player planning and authored encounters as ends of a continuum with worthwhile games across it. [Slides 27–38](https://www.dropbox.com/s/3khp4y3voia7dxk/GDC_13%20-%20Nels%20-%20Ninja.zip?dl=0)
@@ -29,6 +31,8 @@ Suppose a ninja drops from the ceiling and wants to break a light before landing
 ## Retry distance changes willingness to experiment
 
 A player who has learned patrols A and B but fails at C will probably repeat A and B, including the waiting. The team aimed to put checkpoints between encounters and restart quickly. With shorter retries, even a lethal trap can support exploration. Large open 2D spaces also left testers lost. Tighter encounter spaces kept alternatives local: walls, ceilings, grapple points and vents. The memorable scale Anderson discusses came from this game's playtests. He explicitly disclaims a rigorous empirical measurement, so a 3D prototype should measure its own needs. [Slides 51–61](https://www.dropbox.com/s/3khp4y3voia7dxk/GDC_13%20-%20Nels%20-%20Ninja.zip?dl=0)
+
+Choose one target in the pause and watch what the guard does after time resumes. If disabling the light leaves his patrol intact, the tool changed visibility. If a sound draws his attention, the route has changed in another way. Clear feedback for both consequences helps the player take a lesson into the next room.
 
 ## An Unreal test for too much or too little information
 

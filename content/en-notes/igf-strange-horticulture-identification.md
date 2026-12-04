@@ -14,6 +14,8 @@ sources: [{"label": "Rob Donkin · identification system / encyclopedia and clue
 
 ## A real-life encyclopedia could be extremely useful if placed on a small shelf.
 
+You work in a shop that sells unusual plants. When a customer describes a need, pick up candidates from the shelf and compare their leaf edges, flowers or other features with the guidebook. If both plants have curled leaves and the entry only sketches one flower, that flower can help you rule out the competing candidate.
+
 In identifying plants in the wild, there are many candidate species, so reference books need to provide sufficient illustrations and descriptions. Rob Donkin points out that there are few candidates on game shelves. If every entry had a full description of the appearance, the task would simply boil down to finding an identical image. The team varies the effective features across different questions: sometimes it relies on sketches, sometimes on text describing leaf curling, and sometimes it requires careful observation of odors and textures. [Plant Identification and Illustrated Catalog Design Q&A](https://www.gamedeveloper.com/design/finding-right-plant-job-strange-horticulture)
 
 ## Valid leads should be considered alongside other candidates.

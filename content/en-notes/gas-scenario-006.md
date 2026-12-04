@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDAT_PlayMontageAndWaitForEvent.cpp · UGDAT_PlayMontageAndWaitForEvent::PlayMontageAndWaitForEvent", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L93"}, {"label": "GDGA_FireGun.cpp · Task->ReadyForActivation()", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L48"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-005", "gas-scenario-007", "gas-1"]
-interviewScenario: "A montage task factory returns a valid object and the C++ caller binds its output delegates. The breakpoint in Activate never fires. How do you tell successful creation from successful startup?"
+interviewScenario: "A montage task moves from Blueprint to C++. The factory returns an object and the completion and cancellation delegates are bound. The montage never plays, and the task's Activate breakpoint is never hit. Should you check the asset or the task lifecycle first?"
 ---
 
 ## Concepts
 
-An AbilityTask factory commonly constructs the object and stores parameters. A Blueprint latent node handles the later activation step. A caller using the C++ factory must arrange that step.
+An AbilityTask handles asynchronous work while an ability is running. Creating the object prepares its arguments. A Blueprint async node takes the extra activation step, while a direct C++ call exposes those two stages separately.
 
 ## Suggested answer
 
-PlayMontageAndWaitForEvent creates the task with NewAbilityTask, stores the montage and other parameters, then returns. The sample C++ caller binds the output delegates and explicitly calls ReadyForActivation(). Trace the factory, readiness call and task Activate in order. Once activation is confirmed, inspect the animation instance, montage and PlayMontage return value to diagnose playback independently.
+Follow PlayMontageAndWaitForEvent in the sample. The factory stores the montage and event filters, then returns the task. The sample's C++ caller binds the output delegates and calls ReadyForActivation(). Only then can the task enter Activate and try to play the montage. If the factory ran but Activate did not, check whether the caller requested that startup.
+
+Log the same task at the factory, ReadyForActivation, Activate and the PlayMontage return. If Activate still never runs, keep tracing task scheduling. Once execution reaches playback, look at the AnimInstance, asset and return value. An asset that fails immediately is also a useful test for whether the delegates are ready before the task starts.
 
 ## Follow-up
 

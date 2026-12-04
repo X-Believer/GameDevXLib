@@ -14,6 +14,8 @@ sources: [{"label": "Chris Kerr Interviews Jonathan Burroughs · Questions and A
 
 ## Before the conversation begins, or after it ends
 
+Virginia is a first-person story in which a newly qualified FBI agent investigates a missing boy. The player learns about the people around her as the scenes change. The game can cut past a journey or part of an exchange and leave the player time to move through the pieces that remain. Sound at the cut helps them anticipate where their attention should go next.
+
 If characters without dialogue stand face-to-face for a long time, players will start to wait for them to speak. Jonathan Burroughs says that "Virginia" arranges scenes before or after the conversation, then uses physical movements and music to convey emotions. So even when a door just closes and characters look at each other but do not pursue the interaction, these moments can be meaningful enough to be understood. The mention of the door is an example of this approach; the original interview focused on choosing the boundaries of scenes. [The Director Discusses the Freedom from Dialogue and Its Constraints on the Script](https://www.gamedeveloper.com/design/road-to-the-igf-variable-state-s-i-virginia-i-)
 
 ## Sounds can be processed before the visuals.

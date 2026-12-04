@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDGameplayAbility.cpp · UGDGameplayAbility::OnAvatarSet", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L18"}, {"label": "GDGameplayAbility.cpp · ActivationBlockedTags.AddTag", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L14"}, {"label": "GDGameplayAbility.h · ActivateAbilityOnGranted", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Public/Characters/Abilities/GDGameplayAbility.h#L32"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-002", "gas-scenario-004", "gas-1"]
-interviewScenario: "The hero receives a passive with ActivateAbilityOnGranted enabled during a stun. After the stun ends the spec exists, but the expected persistent effect never appears. Where would you look for the activation attempt?"
+interviewScenario: "The hero is stunned when the server grants a passive ability marked ActivateAbilityOnGranted. It would apply a lasting effect once activated. After the stun clears, the ability is still on the ASC list and the effect is absent. How would you find the step that stopped?"
 ---
 
 ## Concepts
 
-Granting creates a spec. Automatic activation still has eligibility checks. Removing a blocking tag changes what a later attempt can do.
+Once granted, the ability has an FGameplayAbilitySpec on the ASC, including a handle that can be used for later activation attempts. A passive effect applied from activation only appears after that logic runs. The list confirms the grant, and the activation needs its own trace.
 
 ## Suggested answer
 
-Break in OnAvatarSet and record the spec handle, the result of TryActivateAbility and the owned tags at that instant. The base ability blocks activation under State.Debuff.Stun. This hook calls TryActivateAbility(Spec.Handle, false) and schedules no retry on failure. If the design requires recovery, observe stun removal on a machine permitted to activate the ability, confirm the same spec is still granted and inactive, and retry there.
+Check that the sample's OnAvatarSet entered the ActivateAbilityOnGranted branch for this spec. TryActivateAbility(Spec.Handle, false) then checks the conditions at that moment. The base ability blocks State.Debuff.Stun, so log the return value and tags while the stun is still present. This automatic path tries once. Removing the tag makes another attempt eligible, if the project schedules one.
+
+Trace the same handle through the grant, the automatic attempt during stun and removal of the last stun tag. If the design calls for a retry, observe the tag clearing on the side allowed to activate and confirm the spec still exists and is inactive. Apply two sources of stun and remove one first to verify the retry waits until the last source is gone.
 
 ## Follow-up
 

@@ -420,25 +420,7 @@ footer.shell {
   color: var(--accent);
   margin-right: 10px;
 }
-.toc {
-  margin: 18px 0;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-}
-.toc ul {
-  display: grid;
-  gap: 3px 20px;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  padding: 0;
-  margin: 8px 0 0;
-  list-style: none;
-}
-.toc .subheading {
-  padding-left: 14px;
-}
-.toc a:hover {
-  color: var(--accent);
-}
+.reader :is(#reader-start,#reader-sources,.prose h2,.prose h3) {scroll-margin-top:1.5rem}
 .prose a.permalink {
   margin-left: 0.45em;
   opacity: 0.55;

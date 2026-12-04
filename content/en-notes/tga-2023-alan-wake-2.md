@@ -22,18 +22,30 @@ sources:
 
 [Nomination record](https://gameinformer.com/2023/11/13/here-are-the-nominees-for-the-game-awards-2023)
 
+## What you do in the game
+
+Alan Wake 2 alternates between two leads. FBI investigator Saga Anderson comes to a small Washington town to investigate a murder. Writer Alan Wake tries to escape a place where the story he writes can affect the world around him. Both search for supplies and use light against threats, but Saga also interviews people and takes evidence back to a mental space she can walk around. Her investigation shows how the game turns a troubling impression into a question worth following.
+
 ## Move between the scene and the case board
 
 Gather a clue in the field and place it under a question on a case board in the Mind Place. Profiling a suspect can unlock conversation options, taking the outcome of that work back into the field. The board also preserves the shape of the investigation so it is easier to resume after a long break.
+
+At a scene, you inspect an object and hear an additional piece of information in conversation. Back at the Case Board you can assign the clues to the questions they address, distinguishing the established connection from the part still missing. A later lead may point to a place or a person, giving you a specific reason to head back into town. The game makes room for two kinds of unease. Danger may be nearby in the field, while the quiet room asks you to admit how little the evidence proves.
+
+The board works with the economy of a horror excursion. A physical space demands knowledge of exits, threats and supplies. The mental space lets the player reconstruct the purpose of that excursion. It also supports memory. Returning a day later, you can see why a place was worth visiting. The sticking point is whether a clue opens an action. A connection you already understood can otherwise feel like a form waiting to be filed.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2023-alan-wake-2-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Gather a clue → Connect evidence → Follow a new lead">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://www.playstation.com/en-us/games/alan-wake-2/">View full-size game screenshots · PlayStation · Alan Wake 2 ↗</a></p>
+
 ## Make organization serve suspense
 
 The strongest move is giving the character the organizing work a quest log normally does. Investigating and surviving ask for different kinds of attention, and a pause between them can sharpen the next scare. A clue with one obvious destination offers less latitude: the physical action confirms a narrative step with little room to test a theory.
+
+I like that the board gives a suspicion somewhere to sit before the game can prove it. An investigator can record two conflicting accounts and only later discover which needs a follow-up. Film can schedule that realization with an edit. A game has to accommodate players who found the evidence in a different order. Gathering it in one place helps, and the same interaction still has to move briskly for a player who has already made the connection.
 
 ## Reporting and critical reception
 

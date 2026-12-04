@@ -20,11 +20,25 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 游戏名称用于识别所分析的作品，权利归各自所有者。TGA 提名记录、报道和评论保留原始链接。文章配图是 GameDevXLib 原创的玩法流程示意图，由站点以 WebP 托管。
 
+鉴赏文章中的实机截图分别适用下表的授权。图片独立于站点代码许可，文章图注保留原始出处、署名和压缩说明。外部高清图库链接由原发布站提供。
+
+| 实机截图 | 署名与使用条件 |
+| --- | --- |
+| 《巫师 3》对话选项 | BANDAI NAMCO Europe，按 CC BY 3.0 转载，已缩放并压缩为 WebP。[原图](https://commons.wikimedia.org/wiki/File:The_Witcher_3_Wild_Hunt_-_Dialogue_options.jpg) · [许可](https://creativecommons.org/licenses/by/3.0/) |
+| 《蔚蓝》平台关卡 | Maddy Makes Games，缩放和 WebP 编码后的图像继续采用 CC BY-SA 4.0。[原图](https://commons.wikimedia.org/wiki/File:Celeste_screenshot_01.png) · [许可](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 《星际拓荒》早期版本雕像 | Alex Beachum，缩放和 WebP 编码后的图像继续采用 CC BY-SA 3.0。[原图](https://commons.wikimedia.org/wiki/File:Outer_Wilds_-_Nomai_statue_screenshot.jpg) · [许可](https://creativecommons.org/licenses/by-sa/3.0/) |
+| 《宝可梦传说 阿尔宙斯》祝庆村 | The Pokémon Company International 官方宣传媒体图库，用于非商业编辑用途，保留发布方提供的 1080p JPEG。[图库](https://press.pokemon.com/en/Pokemon-Legends-Arceus/Focus/Pokemon-Legends-Arceus-Key-Art-August-18-2021-81673) · [媒体条款](https://press.pokemon.com/en/Assets-Use-Terms) |
+| 《最终幻想 VII 重生》克劳德战斗截图 | © SQUARE ENIX · CHARACTER DESIGN: TETSUYA NOMURA / ROBERTO FERRARI · LOGO ILLUSTRATION: © YOSHITAKA AMANO。官方原图按比例缩放并转换为 WebP，用于非商业个人站点。[原图页面](https://ffvii.square-enix-games.com/en-us/games/rebirth) · [使用条款](https://www.square-enix-games.com/en_US/documents/live-streaming-and-video-image-posting-guidelines-for-final-fantasy-vii-rebirth) |
+| 《地平线 黎明时分 冰尘雪野》机械兽 | PlayStation Taiwan，按 CC BY 3.0 转载，已缩放并压缩为 WebP。[原图](https://commons.wikimedia.org/wiki/File:Horizon_Zero_Dawn_-_Tramplers.jpg) · [许可](https://creativecommons.org/licenses/by/3.0/) |
+| 《艾尔登法环》斗技场更新录像实机帧 | Bandai Namco Entertainment America，按 CC BY 3.0 转载并编码为 WebP。[原始录像](https://commons.wikimedia.org/wiki/File:ELDEN_RING_%E2%80%94_Free_Colosseum_Update_Trailer.webm) · [许可](https://creativecommons.org/licenses/by/3.0/) |
+| 《Hi-Fi RUSH》战斗判定与连击 | Xbox MENA，按 CC BY 3.0 转载，已缩放并压缩为 WebP。[原图](https://commons.wikimedia.org/wiki/File:Hi-Fi_Rush_gameplay.jpg) · [许可](https://creativecommons.org/licenses/by/3.0/) |
+| 《双人成行》树液与引爆分屏 | Electronic Arts 发布的实机图，按比例缩放并编码为 WebP。用于个人非商业网站。This website is not endorsed by or affiliated with EA or its licensors. [游戏页](https://www.ea.com/games/it-takes-two/it-takes-two) · [EA 游戏内容政策](https://help.ea.com/en/articles/security-and-rules/ea-content-policy/) |
+
 ## 第三方播放器
 
 Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。只有读者提交分享链接后，本站才向 Spotify 请求该条目的嵌入信息。最近一条链接保留在当前标签页的会话中，分享链接的附加参数不写入存储。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)
 
-档案中的录像来自 GDC 和 Unreal Engine 官方频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人；页面仅提供官方嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)
+档案中的录像来自大会、开发商与发布采访的媒体频道。点击加载后，页面通过 YouTube 隐私增强模式连接服务，保留平台控件及原站入口。视频、字幕和音乐的权利归各自权利人，页面使用平台嵌入及引用链接。若权利人关闭嵌入，可使用原站入口。可在仓库 Issues 提出署名修正或移除请求，附上具体页面和原始出处。[YouTube 嵌入说明](https://support.google.com/youtube/answer/171780) · [反馈入口](https://github.com/X-Believer/GameDevXLib/issues)
 
 ### 阅读配乐
 

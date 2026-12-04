@@ -10,6 +10,8 @@ status: "字幕与提交对读"
 sources: [{"label": "本节随附的课程提交", "url": "https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/c415b295a43d96a5340ee36c49eaabbe0f1cc97a"}, {"label": "学习仓库 · 参数构造", "url": "https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/Abilities/AuraDamageGameplayAbility.cpp#L81-L87"}, {"label": "学习仓库 · 网络掩码", "url": "https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AuraAbilityTypes.cpp#L72-L91"}]
 ---
 
+在 Aura 里，玩家点地释放奥术碎片，技能可以在几个不同的位置造成范围伤害。想象两枚碎片落得很开，一只敌人只在左侧碎片的外半径内。用这只敌人检查，左右两次计算可以取同一份技能半径设置，但每次都需要自己的落点。`GameplayEffectContext` 随这次伤害传递这些数据，技能资产则提供可复用的默认值。先在图上标出两枚碎片的位置，再读位标志和序列化，就能看出丢掉某个字段会改变哪一次命中。
+
 ## 一根碎片留下哪四项信息？
 本节英文字幕共 270 条，最后一个时间码为 19:29.270。开头讨论的情形是多枚碎片分别落地，每次计算都需要当前碎片的命中原点。两枚碎片可以共享技能默认的内、外半径，却不应共享世界坐标。项目在构造参数时写入开关、两个半径和本次调用给出的原点。效果上下文把这四项信息继续传给伤害计算。面试时可以让对方画出两个落点，并指出哪三个字段允许相同。[参数构造](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/Abilities/AuraDamageGameplayAbility.cpp#L81-L87)
 

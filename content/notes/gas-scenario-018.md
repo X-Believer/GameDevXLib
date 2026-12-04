@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDAttributeSetBase.cpp · UGDAttributeSetBase::OnRep_Stamina", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp#L288"}, {"label": "GDAttributeSetBase.cpp · DOREPLIFETIME_CONDITION_NOTIFY(UGDAttributeSetBase, Stamina, COND_None, REPNOTIFY_Always)", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp#L232"}, {"label": "README.md · REPNOTIFY_Always", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L730"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-017", "gas-scenario-019", "gas-1"]
-interviewScenario: "客户端预先显示耐力 80，服务器随后也给出 80。有人想把耐力复制通知改成“仅本地数值不同才通知”，理由是 UI 没有可见变化。该改动要验证什么？"
+interviewScenario: "本地预测先把耐力画成 80。随后服务器发送的权威耐力也是 80。评审提议只在数字改变时执行 OnRep_Stamina，避免重复播界面动画。预测同步有哪一部分仍要验证？"
 ---
 
 ## 知识点
 
-显示数字相同和 GAS 已收到权威属性更新是两个判断。副本收到属性时，RepNotify 能把旧数据交回 GAS 处理，界面是否播放动画可以独立决定。
+HUD 数字相同，预测属性与权威属性仍可能分别更新。RepNotify 把同步变化交给 GAS。界面的动画判断可以在它收到更新后，按真正的显示变化决定。
 
 ## 参考回答
 
-查看 GetLifetimeReplicatedProps，Stamina 使用 COND_None、REPNOTIFY_Always；OnRep_Stamina 又把 OldStamina 传给 GAMEPLAYATTRIBUTE_REPNOTIFY。README 指出预测值与服务器到达值一致时仍应执行通知。记录复制字段的到达、OnRep 和属性委托，分别测试服务器确认 80 与纠正为 75。界面可按真正的显示差值去重，不宜为消掉一次动画而绕过 GAS 的通知。
+样例在 GetLifetimeReplicatedProps 对 Stamina 使用 COND_None 与 REPNOTIFY_Always。在 OnRep_Stamina，旧值交给 GAMEPLAYATTRIBUTE_REPNOTIFY，让 ASC 处理从服务器抵达的属性。README 特别解释了本地已经预测到相同数值时需要通知的原因。应保留这一同步，再由 UI 对显示去重。
+
+测试预测 80 后权威确认 80，以及权威修正到 75。跟踪收到复制字段、运行 OnRep、属性委托与界面播放四个点。第一种可以同步完成而不播动画，第二种应显示修正。
 
 [项目源码节选，注释为本站补写](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp#L288-L291)。
 

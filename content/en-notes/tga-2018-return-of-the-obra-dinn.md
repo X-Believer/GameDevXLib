@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2018)
 
+## What you do in the game
+
+Return of the Obra Dinn is a first-person investigation set aboard a merchant ship that returns unexpectedly in the early nineteenth century. As an insurance investigator, you go on board to determine the names and fates of its passengers and crew. You move through the empty ship looking for remains, then use a watch to walk through frozen memories. A book holds a drawing of the group and the ship's records, giving you places to collect or test a suspicion.
+
 ## From one death scene to corroboration
 
 The watch plays a brief stretch of audio before letting you walk through a frozen scene. A name heard in one memory can be tested against the same face’s position, clothes, or behavior in another, then checked against the manifest and group sketch. The book validates correct, complete fates in groups of three, making half-formed observations worth keeping even when they do not yet solve a case.
+
+Imagine hearing a surname called during a confused exchange. You can locate the room but there are three people here. Check where those faces appear in a different memory and notice whether two are often working with the same watch. When two names still fit, you can enter a fate you trust and remember which room is worth a second look. The design gives partial observations a purpose before they add up to an answer.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2018-return-of-the-obra-dinn-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Revisit a scene → Cross-check → Validate in threes">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://obradinn.com/">View full-size game screenshots · Lucas Pope · Return of the Obra Dinn screenshots ↗</a></p>
+
 ## Delay confirmation until there is a case
 
 Immediate confirmation of each answer could turn deduction into trying combinations. Batching keeps enough uncertainty to make another clue valuable. My favorite effect is seeing a familiar crew member pass through the same compartment at a different time and discovering new meaning in the earlier moment. A long break makes that fragile. A logbook can locate a scene more readily than it can recover your train of thought.
+
+The monochrome image sets the mood and shapes observation. With limited facial detail, clothing, position and the sound of a voice gain weight. Batching answers keeps the player interested in several clues at once. It's worth giving a deduction multiple entry points so someone who listens well and someone who studies the ship's layout both have evidence they can use.
 
 ## Reporting and critical reception
 

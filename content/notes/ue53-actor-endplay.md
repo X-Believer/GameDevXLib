@@ -19,6 +19,8 @@ sources:
 related: ["looman-framework-lifetime","ue-gameplay-timer-cadence","gas-7"]
 ---
 
+在 UE 编辑器里测试一个会绑定委托的 Actor，结束测试时，代码得收回运行期间建立的关系。关卡里主动销毁一次对象和点击停止 PIE 都会让它离开当前世界。下面故意只改变退出方式，观察哪些清理入口真的运行了。
+
 **在这次 UE 5.3.2 实测中，正常停止 PIE 时，仍在场的 Actor 收到 `EndPlay(EndPlayInEditor)` 和 `OnEndPlay`。它的 `Destroyed()` 覆盖与 `OnDestroyed` 监听都没有运行。** 同一局内主动对另一个实例调用 `Destroy()`，这两个入口都会运行，且退出原因为 `Destroyed`。[Epic 的生命周期说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.3) · [原生 Destroyed 的调用范围](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor/Destroyed?application_version=5.3)
 
 容易答错的是另一个追问：“`Destroyed` 和 `EndPlay` 谁先？”有人在原生 C++ 覆盖的第一行打日志，有人在蓝图红色事件上打日志，得到的答案完全可以相反。以下记录会指明每次观察的是哪一层。

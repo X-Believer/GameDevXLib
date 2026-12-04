@@ -13,6 +13,8 @@ sources: [{"label":"个人实现 · HUD 根据新旧槽广播两次","url":"http
 
 仓库里火球已经只有一个输入槽，HUD 却在旧位置留了一份图标。若此时再去“移除多授予的技能”，很可能把正确的数据也破坏了。先确认多出的是一个规格，还是一个过期的界面格子。
 
+这个场景出现在 Aura 的快捷栏。能力组件保存火球所属的输入槽，屏幕下方每个格子则靠事件刷新自己的图标。把已经装备在槽 1 的火球移动到槽 2，可以同时记录能力组件里的当前槽，以及两个格子各自收到的事件。槽 2 亮起只说明它收到了新数据。若槽 1 仍有图标，检查旧格子是否收到带 `PreviousSlotTag` 的清空信息。再选一项从未装备的技能首次放入槽位，确认没有误清其他格子。
+
 ## 一次移动会影响两个位置
 
 装备结果同时携带能力标记、最新状态、目标槽以及此前的槽。Overlay 控制器先构造一个代表空能力的资料，把它指向 PreviousSlotTag 并广播；随后再构造携带真实能力和 SlotTag 的资料，刷新目标格。单独更新新槽足以让新图标出现，却无法告诉旧槽该清空。技能菜单有相似的两步，还会结束选槽等待并取消当前选择。[个人实现 · HUD 根据新旧槽广播两次](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/UI/WidgetController/OverlayWidgetController.cpp#L110-L125) · [个人实现 · 技能菜单结束装备操作](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/UI/WidgetController/SpellMenuWidgetController.cpp#L150-L171)

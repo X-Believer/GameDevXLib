@@ -13,6 +13,8 @@ sources: [{"label":"服务读取目标与写布尔键","url":"https://github.com
 
 AI 站在墙后不行动，与它在目标消失后还尝试行动，看起来像同一棵行为树的问题。先观察黑板里 TargetActor 和“在攻击范围内”两个键，往往能把问题分成感知、条件计算和任务执行三个阶段。
 
+在 Rogue 的战斗示例里，行为树服务定期刷新供后续节点使用的黑板。这里 `TargetActor` 给服务一个测量对象，攻击范围布尔键则把测量结果留给攻击分支。调试时可以把日志分为两组。第一组只跟踪服务是否写过这两个键，第二组记录攻击分支实际走到哪一步。目标失效后，即使后面的攻击任务因为缺少对象而退出，也仍需回头确认服务有没有覆盖上一次的范围结果。
+
 ## 已知目标和失去目标走了不同分支
 
 服务每次更新先读 TargetActor，拿到控制器和 Pawn 后才比较距离与视线。距离不超过 2000，并且 LineOfSightTo 成功时写 true；两项中只要一项失败就写 false。距离恰好等于 2000 也在范围内。这个布尔值合并两个理由，调距离阈值时最好同时记录视线结果。[服务读取目标与写布尔键](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32)

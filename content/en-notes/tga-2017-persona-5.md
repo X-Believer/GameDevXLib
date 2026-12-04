@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://www.gematsu.com/2017/12/game-awards-2017-winners-announced)
 
+## How two lives fit into one week
+
+The original Persona 5 follows a high-school transfer student in Tokyo. Classes, work and meeting people fill one part of the day. The other life takes him into a world shaped by people's minds with the Phantom Thieves. Palaces have deadlines, and a trip spends resources that the party needs for its turn-based fights. Time after school is limited, so a very ordinary constraint connects city life with the other world's battles.
+
 ## Give relationships a cost in time
 
 With a few days left before a Palace deadline, you can advance the infiltration now or spend the available time with a teammate. Raising a Confidant rank can earn advantages in combat or exploration. Because both choices take time, curiosity about a character and preparing your team can naturally become the same decision.
+
+Say that the deadline is still several days away. You can spend time pushing into the Palace to establish a route early, or visit a Confidant and improve a relationship that can unlock useful abilities. An incorrect guess about the number of trips can consume a day you intended to spend elsewhere. A well-prepared expedition can also free up more days, which can go back into a relationship or a social stat. The calendar lets a decision in either world change the options in the other.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2017-persona-5-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Plan the day → Grow a Confidant → Infiltrate prepared">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://www.mobygames.com/game/86408/persona-5/screenshots/">View full-size game screenshots · MobyGames · Persona 5 original screenshots ↗</a></p>
+
 ## Let progress answer two questions
 
 When making an appointment you are deciding whom you care about and what help the next operation might need. One action serves an emotional and a strategic purpose. If important benefits are too well hidden, first-time players can feel pushed toward an optimization guide. Signaling the kind of help a relationship could unlock leaves them a meaningful choice.
+
+Putting both kinds of decision on one calendar gives a meeting with a friend a real cost. Some players will start optimizing because they worry about missing an opportunity far down the line. Clear scheduling should tell them what part of the day a choice spends, how a relationship is likely to move and how far away the deadline is. Making the immediate cost legible gives players a better chance of planning around people and activities they actually care about.
 
 ## Reporting and critical reception
 

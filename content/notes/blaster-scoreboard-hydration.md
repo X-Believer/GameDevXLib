@@ -13,9 +13,13 @@ sources: [{"label":"个人实现 · 队伍比分的复制字段","url":"https://
 
 一位玩家在红队已得三分时进入比赛。他的 HUD 显示 0；红队再得一分，界面直接跳到 4。这个症状提供了一个排查线索：计分逻辑可能一直保留着正确值，出问题的是界面第一次出现时读了什么。
 
+这里讨论的是团队模式里开局显示的总比分。GameState 保留比赛已经发生的事实，HUD 是玩家屏幕上的展示对象。晚加入的客户端需要当前状态，只有下一次得分时才发生的通知无法替代首次显示。可以把红蓝总分和文本框中写入的值分别记下来。
+
 ## 游戏状态和界面各保存哪一种值？
 
 GameState 中红蓝比分是可复制字段。服务端加分后会尝试更新本地 HUD；客户端收到变化，也在各自的 OnRep 中把**当前总分**交给控制器。因此一次从 0 跳到 4 的显示变化，可以来自一次把 4 写入控件的正常通知。观察时在同一个窗口同时记录 GameState 值与实际文本，两者相同或不同会导向完全不同的原因。[个人实现 · 队伍比分的复制字段](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Public/Game/BlasterGameState.h#L29-L46) · [个人实现 · 比分变更与通知](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameState.cpp#L38-L76)
+
+一种很实用的观察，是在红队仍为三分时，切走再重新创建角色面板。屏幕重新出现后，比分是否能当场还原？如果它能读取游戏状态中已有的三分，首次进入和重建界面就能共享这条初始化逻辑。后续记分只需把最新总分同步到界面。
 
 ## 控件比复制晚到会怎样？
 

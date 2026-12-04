@@ -12,6 +12,8 @@ related: ["gdc-2014","gas-8","gdc-2016"]
 sources: [{"label":"GDC Vault · 50 Camera Mistakes","url":"https://www.gdcvault.com/play/1020460/"},{"label":"GDC 官方全场录像","url":"https://www.youtube.com/watch?v=C7307qRmlMI"},{"label":"按官方视频 ID 对应的机器转录","url":"https://dklassic.github.io/GDC-transcript/?v=C7307qRmlMI"}]
 ---
 
+在《风之旅人》里，玩家控制一位旅者，穿过沙漠和遗迹，向远处的山峰前进。设想旅者转过一堵残墙。人能顺利走过，绕在身后的镜头却可能被墙挡住。如果系统立刻把视角拨向另一侧，玩家也许还能看见旅者，却失去了刚才追踪的出口。John Nesky 为该作设计动态镜头，这场演讲追问的正是自动避障该保住哪项信息。 [thatgamecompany 游戏介绍](https://thatgamecompany.com/journey/) · [GDC 场次](https://www.gdcvault.com/play/1020460/)
+
 本文从开场读到听众问答，最后一个字幕时间为 1:00:41。转录包含专名和术语误听，讲者身份以 GDC 节目页为准。下面按设计决策整理，时间链接都指向大会录像的相应位置。
 
 ## 相机的首个参数，是玩家必须看见什么

@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label": "Tiff Liu · Three Cases of Cultural Background, Folk Mechanisms, and Ritual Narratives", "url": "https://www.gamedeveloper.com/design/detention-postmortem-localizing-a-taiwanese-game-for-western-audiences"}]
 ---
 
+Detention is a point-and-click horror adventure set in an imagined Taiwanese school during martial law. Players explore classrooms and corridors, using objects and notes to deal with immediate threats. Someone familiar with a local taboo may recognize how to avoid a spirit. A newcomer needs clues in the school that lead to an action they can actually perform. [Red Candle Games’ press kit](https://redcandlegames.com/presskit/sheet.php?p=detention)
+
 ## What should players first understand?
 
 Facing unfamiliar spirits, what players are most eager to know is what they can do right now. Tiff Liu, a member of the Chitu Club, distinguished between two uses of notes during her postmortem. Some entries provide survival or puzzle-solving clues, while others use the campus furnishings and signs to supplement the social context. If both story elements and urgent actions are crammed into the same long paragraph, people who are facing danger for the first time may not be able to absorb both. [Examples of notes and notices provided by developers](https://www.gamedeveloper.com/design/detention-postmortem-localizing-a-taiwanese-game-for-western-audiences)

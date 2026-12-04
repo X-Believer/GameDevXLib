@@ -11,6 +11,8 @@ related: ["gdc-2009","gdc-2013"]
 sources: [{"label":"Amit Patel · Introduction to the A* Algorithm（含互动图与代码）","url":"https://www.redblobgames.com/pathfinding/a-star/introduction.html"},{"label":"配套实现索引 · Implementation of A*","url":"https://www.redblobgames.com/pathfinding/a-star/implementation.html"}]
 ---
 
+在自己的潜行关卡里，出口只隔着一扇重门。推门要九秒，绕过三段走廊只要四秒。若守卫一看到门后的出口就停止搜索，它每次都会选慢路。沿着这个例子读 Patel 的教程：先决定地图中的门该如何表示，再看搜索在哪一步才有资格宣布找到了最低代价。
+
 本文完整阅读 2014 年发布的 *Introduction to the A\* Algorithm*，覆盖地图表示、广度优先、提前退出、移动成本、启发式与文末选型。配套实现页用于定位 C++ 示例，下文的门与走廊案例为本站另建的实验。[原文](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
 
 ## 「最短」是由图定义的

@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "DefaultInput.ini · ActionName=\"Ability3\"", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Config/DefaultInput.ini#L131"}, {"label": "GDHeroCharacter.cpp · FGameplayAbilityInputBinds", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L318"}, {"label": "README.md · The `DisplayName` does not matter.", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L1776"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-006", "gas-scenario-008", "gas-1"]
-interviewScenario: "设计师把一个新普通动作命名为 Blink，在 EGDAbilityInputID 里保留 Ability3，只把 DisplayName 改为 Blink。手柄实体按键有输入，普通能力没有激活。为什么确认动作又允许名字不一样？"
+interviewScenario: "给手柄按键配置一个名为 Blink 的旧式 Input Action。能力的 AbilityInputID 仍指向枚举 Ability3，只把它在编辑器的 DisplayName 改成 Blink。物理输入可见，普通能力却没启动。怎样解释确认动作能用另外的名字？"
 ---
 
 ## 知识点
 
-这个样例使用旧式 Input Action 和枚举。普通能力输入按枚举成员名匹配，编辑器显示名影响展示。Confirm 与 Cancel 在绑定参数中另有显式映射。
+这个 UE 5.3 样例使用旧式输入绑定。物理键先映射到 Input Action 的名字，ASC 再把普通动作名对应到 EGDAbilityInputID 的真实成员名，最后用 Spec 的输入 ID 找能力。DisplayName 提供给编辑器显示。
 
 ## 参考回答
 
-先查 DefaultInput.ini 的 ActionName 与真实枚举标识符，再核对授予时使用的 AbilityInputID。项目把 ConfirmTarget、CancelTarget 字符串和 Confirm、Cancel 的枚举值分别传入绑定函数，它们是被明确指定的特例。保留现有输入时可把 Blink 功能映射到名为 Ability3 的动作，或让枚举成员、动作、技能配置一致后重新绑定。
+对比 DefaultInput.ini、枚举声明和授予时的 AbilityInputID，确认三个位置怎样对应。现有枚举成员 Ability3 可以继续使用，输入 ActionName 也回到 Ability3。若希望统一改名，则一起改枚举、输入动作和能力配置，并重新生成绑定。ConfirmTarget 和 CancelTarget 是项目在 FGameplayAbilityInputBinds 显式传入的动作字符串，同时分别指定了对应的枚举值，故可以使用与成员不同的名字。
+
+先把 Blink 这个按键映射到 Ability3 动作，看能力能否再次触发。单独改变物理键，保持动作名与已授予的输入 ID，确认这个实验覆盖的是按键重绑而非 ASC 自己的绑定。
 
 ## 追问
 

@@ -11,6 +11,10 @@ status: "源码对读"
 sources: [{"label":"Firing ability","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"README · Core concepts","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts"},{"label":"Epic · Gameplay Ability System overview","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 ---
 
+Follow one shot. After the player presses Fire, the character needs to establish whether shooting is allowed. A confirmed hit still needs a damage calculation, a health update and feedback. The sample divides those jobs among GAS objects, which gives the interview answer a causal order.
+
+Follow one shot. After the player presses Fire, the character needs to establish whether shooting is allowed. A confirmed hit still needs a damage calculation, a health update and feedback. The sample divides those jobs among GAS objects, which gives the interview answer a causal order.
+
 ## Reference answer
 
 The `AbilitySystemComponent` (ASC) manages granted abilities, activation, attributes, effects and tags. It also participates in replication. A `GameplayAbility` coordinates one ability’s activation conditions and execution. An `AttributeSet` holds numeric attributes and applies rules to them. A `GameplayEffect` describes a change to attributes or state. A `GameplayTag` represents a state or condition that other rules can match. An `AbilityTask` handles asynchronous work during an ability. A `GameplayCue` usually supplies audiovisual feedback associated with an effect. An ability can use the subset it needs.

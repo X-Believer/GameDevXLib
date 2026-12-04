@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDPlayerState.cpp · AGDPlayerState::StunTagChanged", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L165"}, {"label": "GDGameplayAbility.cpp · ActivationBlockedTags.AddTag", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L14"}, {"label": "GDMinionCharacter.cpp · AGDMinionCharacter::StunTagChanged", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L81"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-011", "gas-scenario-013", "gas-1"]
-interviewScenario: "一个持续吟唱的能力有 Ability.NotCanceledByStun。英雄被眩晕时吟唱继续；主动结束吟唱，再按键却启动失败。这是同一条规则自相矛盾吗？"
+interviewScenario: "英雄正在引导一个带 Ability.NotCanceledByStun 的技能。施加眩晕后引导仍继续，用操作主动结束它，再趁眩晕还在重按同一技能，启动却被拒绝。哪两个检查分别负责这两个结果？"
 ---
 
 ## 知识点
 
-AbilityTags 描述正在运行的能力，CancelAbilities 可以用它筛选对象。ActivationBlockedTags 用来检查持有者此刻可否开始一轮新激活。
+眩晕可以影响两个不同的生命周期阶段。新眩晕能触发对已启动能力的取消筛选。已有眩晕也能成为下一次启动的阻塞条件。所读标签以及被检查的对象各自独立。
 
 ## 参考回答
 
-沿 PlayerState::StunTagChanged 看正计数分支，取消标签是 Ability，忽略标签是 Ability.NotCanceledByStun。随后检查通用能力构造函数，它仍把拥有者的 State.Debuff.Stun 列入启动阻塞。把试验分成“已经运行时获得眩晕”和“持有眩晕时再按下”两次。若策划要求两种都豁免，应分别调整中断与启动策略。
+看 PlayerState::StunTagChanged 的正计数分支。它按 Ability 选出要取消的活动能力，并通过 Ability.NotCanceledByStun 忽略某些类别，因此已经开始的引导可以继续。再次按下时走新的激活检查。通用能力构造设置的 ActivationBlockedTags 仍包含 State.Debuff.Stun，ASC 此时仍持有眩晕，故启动失败。
+
+做两种测试并单独记录当前 ASC 的眩晕状态和正在执行的能力分类。先运行引导再施加眩晕，用来测中断。先施加眩晕再开始引导，用来测启动。若策划要求两种情况都豁免，分别实现两种策略，并补一次普通能力仍受影响的对照。
 
 ## 追问
 

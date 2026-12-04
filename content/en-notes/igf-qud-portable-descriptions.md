@@ -14,6 +14,8 @@ sources: [{"label": "Developer Interview · Module Composition, Handwritten Narr
 
 ## When a door becomes intelligent
 
+Caves of Qud sends a role-playing character through a far-future landscape. A creature or object examined in one place may appear again during a conversation or after it moves. The producer uses a door to illustrate how modular behaviors combine. Think about when a player reads a description and which facts the sentence can still stand behind by then.
+
 Producer Jason Grinblat uses a door as an example. A door itself carries the experiences of separation and control over access; if the system can also make it a communicative, transactional, and even playable conscious entity, players can easily envision new uses for the combination of these two elements. Assembling components is just the first step; each part must also possess a personality that is recognizable to players. [Developer Q&A on Component Design](https://www.gamedeveloper.com/design/encouraging-player-creativity-in-caves-of-qud)
 
 ## Writing "standing at the street corner in uniform" implies making two state commitments

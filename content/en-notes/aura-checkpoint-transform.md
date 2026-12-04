@@ -13,9 +13,13 @@ sources: [{"label": "Matching actors and restoring their state in order", "url":
 
 A designer moves a checkpoint stone two meters away from a doorway. Returning players should keep credit for reaching it. Should loading an old save also move the stone back? Aura lets each kind of actor answer that question.
 
+The chapter starts with a checkpoint actor already placed in the map. Its transform describes where it is and how it faces. Its reached state preserves an action the player previously took. When the level changes, the map can supply the new placement and the old save can still provide the progress. This is the actor’s restore path. A change to the actual respawn location also deserves a check of which data the player spawning path reads.
+
 ## Three steps after a name match
 
 The loader visits actors implementing the save interface in the current map and matches each one to its record by name. It first calls `ShouldLoadTransform` to decide whether to restore the saved transform. Next it deserializes the actor's saved properties. Finally it calls `LoadActor` so the actor can update its presentation from those properties. Running that last step too early could draw the checkpoint using the level's default values. [Matching actors and restoring their state in order](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/Game/AuraGameModeBase.cpp#L151-L173)
+
+Imagine loading a matching record that contains both coordinates and stored properties. The actor first decides whether to accept the old coordinates. Its persistent properties can then tell it that it was activated before. Apply the derived appearance and collision behavior after the saved field arrives so both reflect the same restored fact.
 
 ## What does the stone remember?
 

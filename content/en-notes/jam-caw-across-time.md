@@ -24,6 +24,8 @@ sources:
 
 ## Receive the gift before arranging its delivery
 
+The puzzle platformer puts a crow in an ancient clocktower. You jump around it and use a phone to contact another version of yourself. Work out what the crow needs now, then remember when the object must come from. The tower turns each door and key into something that can set the conditions for the next version of the crow.
+
 The crow can call its future self and request an item. The game asks players to close the time loop and lets them switch between selves, put down a key, or hang up. Receiving an item completes only half the transaction. Players have enjoyed the result of a future action and still have to make that delivery happen. [Creator’s game page](https://antidissmist.itch.io/caw-across-time)
 
 ## Why keep more than an inventory?

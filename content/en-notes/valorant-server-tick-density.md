@@ -11,6 +11,8 @@ status: "工程师原文专题研读 · Tick 预算、子系统与整机压测"
 sources: [{"label": "Brent Randall · VALORANT’s 128-Tick Servers", "url": "https://www.riotgames.com/en/news/valorants-128-tick-servers"}]
 ---
 
+In VALORANT, a defender can hold a corner while an attacker swings into view. Both clients need timely positions from the server. Riot set the server simulation to 128 updates a second partly for this reason. That raised a hosting problem. Running more matches leaves less CPU time for each one, but a match in the middle of a firefight still has to finish the next tick on time.
+
 ## The frame interval is related to the clock, and CPU time should also be allocated for other tasks.
 
 Riot engineer Brent Randall started with an update rate of 128 times per second, with each round lasting approximately 7.8125 milliseconds. The team calculated by assuming one physical core handles three matches, resulting in about 2.60 milliseconds per match. They then allocated 10% for the operating system, scheduling, and other software on the same machine, reducing the target time per match to approximately 2.34 milliseconds. This was the engineering budget under the deployment conditions, measuring the processing time consumed per frame for a simulated match. [Target Derivation](https://www.riotgames.com/en/news/valorants-128-tick-servers)

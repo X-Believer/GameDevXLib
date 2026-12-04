@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDAT_PlayMontageAndWaitForEvent.cpp · UGDAT_PlayMontageAndWaitForEvent::Activate", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L109"}, {"label": "GDAT_PlayMontageAndWaitForEvent.cpp · AddGameplayEventTagContainerDelegate", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L125"}, {"label": "GDAT_PlayMontageAndWaitForEvent.cpp · UGDAT_PlayMontageAndWaitForEvent::OnGameplayEvent", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L82"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-021", "gas-scenario-023", "gas-1"]
-interviewScenario: "A door ability uses the sample’s montage-and-event task. After refactoring it plays the montage before registering for gameplay events. Only the earliest notify occasionally disappears. How would you test the change?"
+interviewScenario: "An ability waits for a notification near the beginning of a door montage. A refactor moves PlayMontage before gameplay-event registration, and only the earliest notification sometimes disappears. How do you verify whether ordering or the asset caused it?"
 ---
 
 ## Concepts
 
-Starting animation can re-enter game code. Covering the start of playback with a subscription and verifying the ability is still alive afterward are separate lifetime requirements.
+Starting playback can enter other game code. An asynchronous task needs its listener in place in time, and an ability may finish while playback starts. Code that resumes after the call needs to check whether the task can still broadcast.
 
 ## Suggested answer
 
-The original Activate registers the EventTags delegate on the ASC before calling PlayMontage. After a successful return it checks ShouldBroadcastAbilityTaskDelegates because playback may already have ended the ability. Number the registration, playback, OnGameplayEvent and OnDestroy calls. Compare a notify at the beginning with a later one. If the early event precedes registration, restore the original order and retain the post-playback validity check.
+The original Activate registers the EventTags callback before requesting playback. After a successful call it checks ShouldBroadcastAbilityTaskDelegates again, because the ability might have ended during playback setup. Sequence the registration, playback call, event and OnDestroy in the trace. If the event came before the registration, restore the original order and preserve the check after playback.
+
+Compare early and late notification positions in the same asset. Then make the first event immediately finish the ability. Check delivery of the early notification and cleanup when playback starts a path that ends the ability.
 
 ## Follow-up
 

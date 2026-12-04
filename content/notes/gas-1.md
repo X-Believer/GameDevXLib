@@ -11,6 +11,10 @@ status: "源码对读"
 sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp"},{"label":"README：核心概念","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts"},{"label":"官方：GAS 总览","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 ---
 
+先从一枪的过程想。玩家按下开火键，角色要判断当前能否射击。确认命中后，项目还要算出伤害、更新目标生命、播放反馈。下面的样例用 GAS 把这些步骤分给不同对象，面试时可以沿着这条因果顺序逐个解释。
+
+先从一枪的过程想。玩家按下开火键，角色要判断当前能否射击。确认命中后，项目还要算出伤害、更新目标生命、播放反馈。下面的样例用 GAS 把这些步骤分给不同对象，面试时可以沿着这条因果顺序逐个解释。
+
 ## 参考回答
 
 `AbilitySystemComponent`（ASC）管理技能授予、激活、属性、效果和标签，也是网络同步的重要入口；`GameplayAbility` 组织一次技能的流程与激活条件；`AttributeSet` 存放并约束数值；`GameplayEffect` 描述数值或状态改变；`GameplayTag` 表示可组合的状态和条件；`AbilityTask` 处理技能内异步等待；`GameplayCue` 主要承载与效果关联的视听表现。它们不是必须每次全部出场。

@@ -13,6 +13,8 @@ sources: [{"label": "Termination and health callbacks", "url": "https://github.c
 
 One match is waiting for its map; another is saving its final result. Both can appear healthy on a process dashboard. Before using a health signal to make an operational decision, inspect what its callback actually measures.
 
+Separate the dedicated game server from its hosting service. The server runs the map and multiplayer match. The GameLift side checks process health and can call the termination callback when it needs the process to shut down. Whether players can join belongs to the map and game session. In a controlled test, delay map readiness and log the hosting health callback and a separate map-ready event. A successful health response can arrive first. Use the same tracing approach for termination by recording the callback, the `ProcessEnding` notification, and any match cleanup the project expects to observe.
+
 ## Read the two callbacks
 
 The sample's health callback logs and returns true. It shows that the callback ran, without checking map readiness, game-thread progress or pending result writes. The termination callback logs the request and calls `ProcessEnding`. AWS's lifecycle documentation also describes SDK cleanup and log collection. The project's short callback shows the notification step. [Termination and health callbacks](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L96-L108) · [Stephen Ulibarri's public course outline](https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/)

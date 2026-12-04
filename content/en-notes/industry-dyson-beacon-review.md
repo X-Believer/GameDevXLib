@@ -12,6 +12,8 @@ status: "制作人采访中的生产案例研读"
 sources: [{"label": "Contact Le · Zhou Yubo Interviewed Kat, witnessed the segment \"The Universe of a Few People\"", "url": "https://www.chuapp.com/article/291217.html", "interview": {"format": "Public Interview Text", "guest": "Kat"}}]
 ---
 
+Dyson Sphere Program centers on building an automated factory. Players inspect how a facility works up close and pull back to find a structure inside a busy site. ChuApp's interview with Youthcat producer Kat describes a five-day task for a holographic beacon. It is a production example of when to settle the feature's visible identity before spending time on rendering and detail.
+
 ## What is due on the first day?
 
 If the task list only states "completing the holographic beacon in five days," the artist might spend three days refining their most satisfactory direction, only to realize on the fourth day that the planner expects it to be easily recognizable among a row of buildings. Kat's process outlined in the interview with Touch Music includes early confirmation of potential issues that could waste time in later stages: On the first day, multiple creative sketches are produced, and the producer and planner choose the direction; during the middle phase, the plan is finalized, and the last two days are dedicated to coloring and finishing details. [The five-day beacon process described by the studio](https://www.chuapp.com/article/291217.html)
@@ -19,6 +21,8 @@ If the task list only states "completing the holographic beacon in five days," t
 ## What work will be eliminated due to the deadline for the major version?
 
 The interview also discussed another cost associated with continuous updates: ensuring that new features are compatible with older save files from 2021 onwards. The new buildings visible on the screen represent only a portion of the production progress. Whether existing buildings, logistics, or other related data will continue to function after players transfer old factories to the new version is another matter that requires time to be considered. Keeping the testing of historical save files until the last day can easily lead to unexposed compatibility issues and a final round of artistic adjustments competing for the same window of time. [Version in interviews versus constraints of old save files](https://www.chuapp.com/article/291217.html)
+
+On a timesheet, an early silhouette study might look like any other hour of art production. Give the first review a question a teammate can answer. Can they pick out the beacon from the expected camera distance among several neighboring structures? That explains why variants come first and detailed color work comes later.
 
 ## Split the student project tasks into two sub-deliverables that can be rejected
 

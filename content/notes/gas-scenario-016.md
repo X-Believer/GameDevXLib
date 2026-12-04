@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "AsyncTaskCooldownChanged.cpp · UAsyncTaskCooldownChanged::OnActiveGameplayEffectAddedCallback", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AsyncTaskCooldownChanged.cpp#L19"}, {"label": "AsyncTaskCooldownChanged.cpp · UAsyncTaskCooldownChanged::CooldownTagChanged", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AsyncTaskCooldownChanged.cpp#L26"}, {"label": "README.md · concepts-ge-cooldown-listen", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L70"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-015", "gas-scenario-017", "gas-1"]
-interviewScenario: "把冷却 UI 改为只看秒数，遇到 -1 就当作冷却结束。开启 UseServerCooldown 后，拥有者按键瞬间图标变亮，稍后服务器的数据才使图标变暗。读错了哪一种通知？"
+interviewScenario: "开启 UseServerCooldown 后，界面刚按键就收到两个 -1，于是点亮按钮。下一次收到服务器时长，又让按钮变暗。该怎样判断第一次通知是冷却结束还是等待确认？"
 ---
 
 ## 知识点
 
-事件的种类也携带语义。同一个负数可以是尚未收到权威时长的占位值，也可以出现在结束事件里。单个浮点数不足以描述状态。
+冷却回调同时给出事件类型、剩余时间和持续时长。样例在多个事件里使用负数占位。只看其中一个浮点数，会把开始、待确认和结束混在一起。
 
 ## 参考回答
 
-在客户端分开记录 OnCooldownBegin 与 OnCooldownEnd。节点在使用服务器时长且发现本地预测效果时，会通过 Begin 广播两个 -1，让界面先显示待确认；校正效果到达后，另一个 Begin 分支给出实际时长。End 来自所监听标签计数归零，也带两个 -1。根据事件类型和等待状态更新 UI，分别验证预测开始、权威起表及最后的标签移除。
+检查 OnCooldownBegin 和 OnCooldownEnd 的来源。要求服务器时长且客户端先放了预测效果时，Begin 用两个 -1 报告倒计时待确认。收到权威效果后，Begin 另一个分支给实际时长。End 则来自所监听标签计数归零。UI 可在待确认时继续禁用按钮，收到权威数据再显示时间，并以 End 处理解除。
+
+在有延迟的拥有客户端记录事件名、标签和两个数值，找出待确认的 Begin、带时间的 Begin 与 End。测试开始时暂时无秒数以及移除标签这两种看起来相同的 -1。
 
 ## 追问
 

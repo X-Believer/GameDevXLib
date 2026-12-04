@@ -11,6 +11,8 @@ related: ["gdc-2009", "gdc-2013"]
 sources: [{"label": "Amit Patel · Introduction to the A* Algorithm (including interactive diagrams and code)", "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"}, {"label": "Companion implementation index · Implementation of A*", "url": "https://www.redblobgames.com/pathfinding/a-star/implementation.html"}]
 ---
 
+In a stealth level, the exit is right behind a heavy door. Pushing it open takes nine seconds. Three corridor segments take only four. If a guard stops searching the moment it discovers the exit behind the door, it will pick the slower route every time. This example gives Patel’s tutorial two questions to answer. How should the search represent the door, and when can it declare that it has found the cheapest route?
+
 Full text of the article published in 2014 *Introduction to the A\* Algorithm*Coverage map representation, breadth-first search, early exit, movement cost, heuristic methods, and final selection. The accompanying implementation page provides examples in C++. The door and corridor scenario mentioned below is an experiment created separately for this archive. [Original article](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
 
 ## "Shortest" is defined by the diagram

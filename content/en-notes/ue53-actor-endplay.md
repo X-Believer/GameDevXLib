@@ -11,6 +11,8 @@ sources: [{"label": "Epic · UE 5.3 Actor Lifecycle", "url": "https://dev.epicga
 related: ["looman-framework-lifetime", "ue-gameplay-timer-cadence", "gas-7"]
 ---
 
+Consider an Actor that binds a delegate during a Play In Editor session. Its cleanup needs to undo the connections created during play. Explicitly destroying it in the level and pressing Stop both remove it from the current world. The experiment changes only how the Actor leaves and records which cleanup hooks actually run.
+
 **In this UE 5.3.2 test, when the PIE is stopped normally, the still-online Actor receives `EndPlay(EndPlayInEditor)` and `OnEndPlay`. Its `Destroyed()` method overrides the `OnDestroyed` listener, but it does not run.** If the same Actor actively calls `Destroy()` on another instance within the same game session, both methods will run, and the reason for exiting is `Destroyed`. [Epic's Lifecycle Description](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.3) · [Scope of Native Destroyed Calls](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor/Destroyed?application_version=5.3)
 
 The easily mistaken question is another follow-up: "Which comes first, `Destroyed` or `EndPlay`?" Someone logged a message in the first line of the native C++ override, while another logged a message on the red event in the blueprint. The answers were completely opposite. The following records will indicate which layer each observation was made from.

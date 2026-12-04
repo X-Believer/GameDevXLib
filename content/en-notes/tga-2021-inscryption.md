@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://www.videogameschronicle.com/news/deathloop-leads-the-game-awards-2021-nominations/)
 
+## What you do in the game
+
+Inscryption opens with the player sitting across from a card dealer in a cabin. You choose encounters on a path between card battles, adding creatures or improving what you have. Attacks resolve in opposing lanes, so a defended lane and an empty one have different outcomes. A balance scale records the difference between the two sides and gives you a way to read how much damage you can risk. The cabin contains clues of its own. This study stays with the opening card game.
+
 ## A creature can block damage or pay for a replacement
 
 A low-cost creature on the board can be sacrificed to summon one that costs blood. Removing it can also leave a lane unguarded and allow direct damage on the next attack. A stronger card in the wrong position may simply open another lane. Offense, sacrifices, and the remaining tolerance on the scoring scale have to be considered together.
+
+If a strong card needs blood, look at the inexpensive creature currently blocking a lane. You can sacrifice it at once or place some cover before you hand its position over. Read the scale and the attack that is coming before you spend the creature. The order matters because you are choosing which column will defend as well as which card will attack.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2021-inscryption-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Choose a sacrifice → Summon and defend → Resolve open lanes">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://store.steampowered.com/app/1092790/Inscryption/">View full-size game screenshots · Devolver Digital · Inscryption screenshots ↗</a></p>
+
 ## Show the cost on the board where it can be read
 
 Taking a card off the table means the cost is more than a counter in the corner. The missing blocker is visible, and the player can try to cover the gap before the opponent acts. Cabin puzzles give exploration a kind of progress outside a run. Later rule shifts have to manage both expectations: changing too much can make hard-earned judgment about your deck difficult to reuse.
+
+An openly visible price is part of the appeal. The empty space after a sacrifice is a reminder to budget for the next turn. Puzzles in the cabin give a lost run another point of interest, especially when a discovery comes back to the table as a card or an idea worth trying.
 
 ## Reporting and critical reception
 

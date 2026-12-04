@@ -11,6 +11,8 @@ related: ["ue-gameplay-timer-cadence", "ue-primary-assets-bundles", "looman-fram
 sources: [{"label":"Epic · Optimization Guidelines for UMG（UE 5.3）","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/optimization-guidelines-for-umg-in-unreal-engine?application_version=5.3"},{"label":"Epic · Slate Insights（UE 5.3）","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/slate-insights-in-unreal-engine?application_version=5.3"},{"label":"GASDocumentation · PlayerState 的属性订阅及回调","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L144-L195"},{"label":"GASDocumentation · CreateHUD","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerController.cpp#L11-L57"},{"label":"GASDocumentation · 蓝图监听任务与解除绑定","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AsyncTaskAttributeChanged.cpp#L23-L62"}]
 ---
 
+同一个血条可能指两种界面。玩家盯着的是屏幕角落的 HUD，其他角色身上还可能有悬浮显示。GASDocumentation 里，初始化、属性变化和实际绘制经过不同部件。若角色站着不动而性能跟踪仍有活动，先找出哪个控件在跑，再把「读取生命值」「摆放控件」「重绘」分别记下来。这三个动作都可能消耗时间，但着手的位置不同。
+
 ## 先找出哪一层在干活
 
 一个静止的血条可能仍在做三种工作。UMG 的传统属性绑定会反复向游戏对象取值。控件文本或尺寸改变后，Slate 可能需要重算布局。即使布局没变，绘制数据发生变化的控件也可能需要重新绘制。观察到「每帧调用了取值函数」，只能确认第一项。直接给整块 HUD 套缓存，很难解释取值函数为什么还在运行。[Epic 的事件更新和 Invalidation 指南](https://dev.epicgames.com/documentation/en-us/unreal-engine/optimization-guidelines-for-umg-in-unreal-engine?application_version=5.3)
@@ -41,6 +43,8 @@ UIHUDWidget->SetHealthPercentage(
 | 可以接受低更新率的复杂装饰 | Retainer Panel 把子树绘制到纹理，可控制刷新节奏 | 多一份渲染目标，显示变化可能等到下一次刷新 |
 
 还要看控件树的构造时刻。隐藏一个复杂的详情页仍可能付出其子控件的构造和内存成本。常开的血条可随 HUD 创建，偶尔查看的角色生平页则可在首次打开时创建。若每行属性都嵌套 Canvas Panel，优先检查其层级和遮挡是否确有需要，再试用垂直或水平排列。这样可以把打开菜单的构造尖峰与它打开后的持续开销分别处理。[Epic 关于加载、布局及缓存取舍的指南](https://dev.epicgames.com/documentation/en-us/unreal-engine/optimization-guidelines-for-umg-in-unreal-engine?application_version=5.3)
+
+改成属性变化通知以后，先跑三个场景。空闲十秒，确认取值工作确实减少。触发一次伤害，确认显示只刷新该变的部分。关闭再创建 HUD，确认开始时读取了现值。如果第三轮失效，问题通常是只监听变化却漏掉首次赋值，先修生命周期再谈渲染缓存。
 
 ## 做一轮能区分原因的实验
 

@@ -11,6 +11,10 @@ status: "作者材料与获奖记录对读"
 sources: [{"label":"设计师在 PlayStation.Blog 的地图说明","url":"https://blog.playstation.com/archive/2015/04/16/cheat-way-victory-ps4-bound-shooter-screencheat/"},{"label":"PAX Aus Indie Showcase 历届名单","url":"https://aus.paxsite.com/en-us/features/indie-showcase/archive.html"},{"label":"GGJ 作品沿革","url":"https://globalgamejam.org/ggj-success-stories"}]
 ---
 
+《Screencheat》是分屏射击游戏。对手的角色在自己的画面里看不见，玩家便用对手那块屏幕上能看到的房间来推断他在哪。分屏从只显示各人视角的界面变成了一条定位线索，关卡的颜色与地标要让这条线索真的能用。
+
+《Screencheat》是分屏射击游戏。对手的角色在自己的画面里看不见，玩家便用对手那块屏幕上能看到的房间来推断他在哪。分屏从只显示各人视角的界面变成了一条定位线索，关卡的颜色与地标要让这条线索真的能用。
+
 ## 分屏里的一间屋子，有多少信息值得看？
 
 在《Screencheat》的场地中，其他角色是隐形的，玩家能看到对方那一格画面显示的环境。设计师 Nicholas McDonnell 解释，地图用颜色划分区域，再用不同的空间结构和局部地标帮助玩家定位。他举的 Garden 地图有两座相对的宅邸，地下通道把它们连起来。此时场景装饰多了一项工作：别人只看一眼截下来的画面，也要能把这一角放回整张地图。[设计师对地图与分屏规则的说明](https://blog.playstation.com/archive/2015/04/16/cheat-way-victory-ps4-bound-shooter-screencheat/)

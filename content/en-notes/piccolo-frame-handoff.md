@@ -13,6 +13,8 @@ sources: [{"label": "GAMES104 Lecture 2 · Pages 17–19 of PDF", "url": "https:
 
 When debugging object movement, the coordinates in the logic window have changed, but the display does not reflect these changes promptly. If you try to acquire the rendering thread lock from the beginning, you might miss a more direct issue: has the change for that frame been passed to the rendering system?
 
+This note follows the single-threaded main loop in the Piccolo sample. Pick a visible mesh and move it right during the logic update of frame N. For the mesh on screen to follow, the render update needs the data that describes the change. The swap area holds update records waiting to be read, while the logic object already has its new position. For frame N, record the logic position, the pending change on the logic side, and the record received on the render side. If logic moved right and rendering received no change, you have a concrete place to put breakpoints around the handoff.
+
 ## Follow a frame to the transition point
 
 Lecture 2 first shows animation and rendering updates within one frame, then explores different thread arrangements. In this revision, Piccolo's tickOneFrame runs logic, exchanges logic and rendering data, then runs the rendering update. This entry point explicitly executes the steps sequentially on one thread. It lets us study the producer/consumer data contract before deciding whether the two systems need separate threads. [GAMES104 Lecture 2, PDF pp. 17–19](https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=17) · [Learning repository: frame execution order](https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/engine.cpp#L68-L79)

@@ -13,6 +13,8 @@ sources: [{"label": "Binding the completion delegate and submitting the request"
 
 The player presses Host and the button disables. A boolean comes back as soon as the request is submitted. Showing “Room created” at that point would put the menu ahead of the platform.
 
+This follows the Blaster menu’s path for creating an online session. A button click goes to the menu, then a subsystem submits a registration request to the online session interface. Once the lobby exists, the menu has a reason to send the host there. Treat registration and travel as adjacent steps when choosing how to show progress and when to make Host available again.
+
 ## One request, two results
 
 The plugin registers a completion delegate and keeps its handle before calling the session interface. An immediate failure clears that binding and broadcasts failure. An accepted request waits for `OnCreateSessionComplete`; the callback clears the handle and broadcasts the actual result. The menu calls `ServerTravel` on success and restores Host on failure. [Binding the completion delegate and submitting the request](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L39-L60) · [Unbinding and broadcasting completion](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L139-L148) · [How the menu handles the create result](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/Menu.cpp#L75-L97)
@@ -24,6 +26,8 @@ Press Host and submit the request
       Completion fails    -> restore Host
       Completion succeeds -> travel to the lobby
 ```
+
+If the service interface rejects a submission immediately, the UI cannot count on a later completion event. If it does accept the request, the menu still needs a route for its eventual result and should avoid creating a second operation from a repeated click. Follow the delegate handle, delivery of the result, and the number of travel calls for one click to see whether each terminal path reaches the UI.
 
 ## Which early exit can strand the UI?
 

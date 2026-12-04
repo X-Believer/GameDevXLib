@@ -14,6 +14,8 @@ sources: [{"label": "Pixpil Interviewees · Channeling Parenthood", "url": "http
 
 ## Following behind, having something to do at critical moments
 
+This role-playing adventure starts in an underground settlement. John and Sam leave that home together and explore unfamiliar towns. Letting players direct the two characters separately gives their relationship a practical expression. You have to decide who can get through an obstacle first and when the other person needs to catch up.
+
 The youngest member, Xiao Shan, would follow John's lead. The two members of Pixpil are parents themselves, and the relationship between parents and children provides many opportunities for them to write about these moments. However, during the playtest, Xiao Shan's presence was always limited. The team added abilities and control mechanisms for her, ultimately allowing the two to act independently, even though they anticipated that doing so would increase the technical difficulty. [Accessing the art of parenting](https://www.gamedeveloper.com/business/road-to-the-igf-pixpil-s-i-eastward-i-)
 
 ## Relations can be written within verbs

@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDGA_CharacterJump.cpp · HasAuthorityOrPredictionKey", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L18"}, {"label": "README.md · concepts-p-windows", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L119"}, {"label": "README.md · WaitDelay", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L2618"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-013", "gas-scenario-015", "gas-1"]
-interviewScenario: "把本地预测能力的临时速度效果从激活时挪到 WaitDelay 完成回调。客户端先显示了一次加速，服务器更新到达又有一次表现。该怎样验证这是不是同一条预测链？"
+interviewScenario: "临时移速加成原本在本地预测能力刚启动时施加。把它挪到 WaitDelay 的回调后，客户端先显示加速，服务器复制下来后像又加了一次。怎样确认两边的效果是否属于同一预测？"
 ---
 
 ## 知识点
 
-一次能力激活的预测键有有效窗口。异步工作完成时，最初的窗口可能已结束。延迟了动作也改变了预测与权威结果可否配对。
+预测键帮助 GAS 配对本地暂定结果与服务器结果。预测工作依赖有效窗口，延迟任务醒来时已经离开最初的执行作用域。
 
 ## 参考回答
 
-项目跳跃在执行入口检查 HasAuthorityOrPredictionKey；这只证明它在那个入口做了判定。README 的 Creating New Prediction Windows in Abilities 一节说明普通 WaitDelay 的回调不会自动开新的作用域。为新能力在即时与延迟分支分别记录网络角色、键值、活动效果及服务器到达时间，先排除重复绑定。若这一步确实要预测，可按文档在合适的同步点建立新窗口；若能接受等待，改让服务器决定并单独提供本地显示。
+样例跳跃的 HasAuthorityOrPredictionKey 检查发生在入口。项目 README 的预测窗口章节指出，普通 WaitDelay 不会替完成回调创建新窗口。分别在客户端和服务器日志里记录能力激活、任务回调、应用效果的预测键与活动句柄。若需要继续预测，可以在合适的网络同步点建立新窗口，再在其有效范围内应用效果。能接受等待的技能则可在服务器应用，由本地先提供表现。
+
+先用即时与延迟各跑一轮，控制同样延迟并给效果、显示更新单独编号。持有两份活动效果与界面播放两次提示，要用不同证据区分。
 
 [项目源码节选，注释为本站补写](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L18-L23)。
 

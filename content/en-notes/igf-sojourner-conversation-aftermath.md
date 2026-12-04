@@ -14,6 +14,8 @@ sources: [{"label": "Echodog Games · Dialogue Collaboration, Subsequent States,
 
 ## Remove "Talking about winning this person" from the task objectives
 
+The player travels with a caravan and brings what they encounter back to a shop at home. In a conversation, the two sides take turns playing cards and try to join compatible symbols. What you can contribute depends on your hand and on what the other person has just laid down. That interaction makes it easier to understand why the developers wanted a failed conversation to continue into the story.
+
 The developers of Echodog aim to make conversations both cooperative and potentially contentious. If there is no agreement after one attempt, the player will interpret it as a mistake and seek the system's default correct option. Therefore, the team decided to continue the process, allowing the cumulative effects of interactions to be reflected in character relationships and decks. After making a mistake in speech, players must still meet up with each other, adding a new layer of meaning to subsequent conversations. [The development team discusses why dialogue can continue to progress](https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-)
 
 ## Let important consequences have an impact, without requiring every card to have a unique line of dialogue.

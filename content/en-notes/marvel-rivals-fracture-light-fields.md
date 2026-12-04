@@ -14,6 +14,8 @@ sources: [{"label": "NetEase Chief Technical Planner Ruan Weikang Discusses Scen
 
 ## The player opened a gap, how does the renderer know the new shape?
 
+Players in Marvel Rivals use hero abilities to contest space as a team. Breaking a wall that covered a lane can let a player see an opponent and give a teammate a new approach. The destruction also has to reach both collision and the geometry used for lighting. Only then does the opening agree with the routes and the room the players can see.
+
 After the wall collapses, the areas of the sky and interior that should light up depend on the new shape of the building. Ruan Weikang recalled that when the team upgraded to UE5, they used software ray tracing with path-dependent distance fields. However, the Geometry Collection assets used by Chaos were unable to generate the required distance fields. The assets could be broken down beautifully, but this resulted in light leakage or incorrect lighting updates after the breakage. This experience has a clear context related to specific engine versions and rendering paths. [Questions and answers about Lumen and Chaos in the original interview](https://www.unrealengine.com/developer-interviews/unreal-engine-powers-marvel-rivals-to-create-a-new-multiverse-of-marvel-heroes?lang=zh-CN)
 
 ## Let the shapes of computational lighting follow the fragments involved in destruction

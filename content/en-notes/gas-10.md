@@ -1,6 +1,6 @@
 ---
 title: "Reviewing a firing ability in C++"
-subtitle: "Which failure paths in the sample deserve attention first, and what would a successful fix change?"
+subtitle: "Review the firing ability. Reproduce a failed commit that still creates a task, then inspect an invalid hero reference and a damage target that is not a character. Prioritize fixes by the effects you can verify."
 kind: "面试题"
 year: ""
 group: "项目追问"
@@ -13,7 +13,9 @@ sources: [{"label": "Firing ability", "url": "https://github.com/tranek/GASDocum
 
 ## Interview answer
 
-Start with two control-flow errors visible in the source. When `CommitAbility` fails, `UGDGA_FireGun::ActivateAbility` calls `EndAbility` and then falls through to the code that creates and activates a montage task. Similarly, if the cast to `AGDHeroCharacter` fails in `EventReceived`, execution continues toward `Hero->GetGunComponent()`. Return immediately after ending the ability on each failure path.
+Start with two control-flow findings. In ActivateAbility a failed CommitAbility calls EndAbility, then execution still reaches montage selection and task creation. Force a commit failure, observe the factory call and verify that an early return removes it. In EventReceived, a failed cast from avatar to Hero also ends the ability. Return from that callback before the next statement attempts to read the muzzle from Hero.
+
+Next check the target and asset assumptions. The earlier TargetCharacter guard in PostGameplayEffectExecute protects only its own block. A later call to IsAlive can still receive a null pointer. Decide which avatars may take damage before choosing between a target restriction and separating health updates from character-specific reactions. A missing effect spec, failed deferred spawn and invalid animation or task configuration deserve tests next. Force those failures and verify that execution exits before writing health, creating a live actor or leaving a subscription.
 
 There is a separate target-side issue. `PostGameplayEffectExecute` checks `TargetCharacter` before reading its previous alive state, then calls `TargetCharacter->IsAlive()` again outside that guarded block. Either establish a valid target contract or handle an unsupported target before dereferencing it.
 

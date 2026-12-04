@@ -16,6 +16,8 @@ related: ["gdc-2025-mission-kontrol","gdc-2014-camera-mistakes","gdc-2025-jazz-p
 
 ## 一项能力，谁能亲手改到满意
 
+远征队进入陌生大陆，沿地图寻找能打破绘母诅咒的道路。踏入战斗后，回合制选招和实时闪避、招架在同一场交锋中交替。两种场景给程序不同的任务：战斗系统需要把本次攻击双方与镜头对起来，探索系统需要在坐骑能飞到的地方及时准备可落脚的地面。报道中的两组工程实践沿着这两种游玩状态展开。
+
 最初两人做项目时，创意总监 Guillaume Broche 和 Guillermin 在蓝图里共同编辑玩法逻辑。Guillermin 后来有一段时间是团队唯一的程序员。他回顾蓝图工作流时，既提到其他岗位可以自己尝试改动，也提到生产和审查上的代价。对另一个小团队，更值得考查的是一次具体的修改。设计师要调一次技能的起跳与落地，哪些工作可以当天独立完成，哪些改动还得排程序的队？[原访，选择引擎与团队规模两问](https://www.unrealengine.com/developer-interviews/inside-the-development-journey-of-clair-obscur-expedition-33#:~:text=What%20was%20your%20experience%20like%20when%20evaluating%20which%20engine)
 
 他们用 Sequencer 把技能制成短演出，播放时动态绑定本场战斗的角色。一个敌人可能从不同起点跳向我方角色，因此有些属性需要暴露给 Sequencer，通过专门的轨道打关键帧。这个例子可以帮助划分职责。演出者能控制动作如何展开，战斗系统则掌握此刻是谁攻向谁。评审时可以把同一招分别放进两种站位。假如镜头很好看，落点却总回到第一次制作时的位置，就找到了一个仍然写死的场景假设。[原访，战斗镜头问答](https://www.unrealengine.com/developer-interviews/inside-the-development-journey-of-clair-obscur-expedition-33#:~:text=The%20combat%20features%20a%20cinematic%20camera)

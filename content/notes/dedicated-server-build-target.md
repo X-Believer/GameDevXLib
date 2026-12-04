@@ -11,6 +11,10 @@ related: []
 sources: [{"label":"Server Target 选择游戏模块","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplateServer.Target.cs#L6-L14"},{"label":"普通 Game Target 使用相同模块","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate.Target.cs#L6-L14"},{"label":"随仓 SDK 的目标判定","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L65"},{"label":"GameMode 里的编译边界","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L13-L19"},{"label":"Stephen Ulibarri · 课程公开目录","url":"https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"}]
 ---
 
+设想同一个 GameMode 在编辑器里可以启动一局，部署到 GameLift 的服务器却走另一条初始化路径。先辨认两个运行实例是用哪个目标和构建定义编出来的，再查游戏逻辑。源码在磁盘上相同，参与编译的路径取决于生成哪个目标。
+
+设想同一个 GameMode 在编辑器里可以启动一局，部署到 GameLift 的服务器却走另一条初始化路径。先辨认两个运行实例是用哪个目标和构建定义编出来的，再查游戏逻辑。源码在磁盘上相同，参与编译的路径取决于生成哪个目标。
+
 进编辑器能正常开局，也能看到匹配规则执行，但在 GameLift 上看不到就绪消息。先确认正在运行的可执行文件是如何构建的。同一份 GameMode 源码，在不同 Target 中可以形成不同的程序。
 
 ## 为什么只看模块名不够？

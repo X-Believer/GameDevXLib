@@ -13,6 +13,8 @@ sources: [{"label":"GAMES104 第 2 讲 · PDF 第 12–13 页","url":"https://sl
 
 在资源浏览器里能看到文件，运行时却加载不出来。“文件存在”和“引擎获得了可用的对象”之间还有几步。第 2 讲把离线导入、运行时引用和生命周期分别放在资源层讨论，读示例时可以先沿一个具体的地址前进。[GAMES104 第 2 讲 · PDF 第 12–13 页](https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=12)
 
+这里沿用 GAMES104 的 Piccolo C++ 教学引擎。比如我们要让测试场景里的一只箱子出现，运行时先按资源地址加载对象定义，再按定义装配绘制它所需的网格组件。调试时记下两个可以分别观察的信号，一个是运行时有没有创建这只箱子的对象，另一个是该对象有没有拿到网格组件。前者失败时从定义加载入口看，前者成功而后者失败时要沿定义里的组件列表继续查。这样，屏幕上同样的一片空白就有了不同的诊断入口。
+
 ## 一次读取要跨过三道边界
 
 AssetManager 的 loadAsset 接受资源地址和目标类型，先用 getFullPath 得出路径并打开文件，再把文本交给 JSON 解析器。打不开与解析报错有不同日志，都会返回 false。之后才会调用 Serializer::read 填充目标。外层返回成功所代表的事实，是代码已经走完这条读取路径；要确认“这个类型需要的字段都正确”，还需要观察类型约束和调用方用到的数据。[学习仓库 · 路径、文件、解析和反序列化](https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/resource/asset_manager/asset_manager.h#L19-L46)

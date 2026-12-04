@@ -14,6 +14,8 @@ sources: [{"label": "Kitty Calis · Distilling progression into one-minute bites
 
 ## Countdown has reached zero. What should still be remembered?
 
+The game begins when the character picks up a cursed sword. You set out from a house in a top-down view, look for paths and useful items, and start again after sixty seconds. An item or shortcut can extend a familiar route to a place you could not reach in time. That change in reachable ground is a way to see what the interview means by progress.
+
 Kitty Calis says Minit began as a jam prototype. The team kept adding constraints until the time limit, controls and black-and-white presentation were clearly defined. A character gets only one minute per run, but items already collected carry over, including the faster shoes and watering can. Unlocking a secret teleport route can help on a later run too. Time resets the pace while letting earlier choices leave their mark on the world. [Q&A on One-Minute Progress](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
 
 ## Walking the same path a second time, the reasons should change.

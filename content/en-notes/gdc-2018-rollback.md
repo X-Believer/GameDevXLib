@@ -32,6 +32,8 @@ related:
 
 **Reading material.** Michael Stallone describes replacing the network model after *Mortal Kombat X* shipped. This study follows the full English machine transcript through the final questions about PC performance and save size, around 59:27, and cross-checks the timelines and save strategy against the conference slides. The implementation figures belong to this two-player, peer-to-peer, 60 Hz fighting game. [Official recording](https://www.youtube.com/watch?v=7jb0FOcImdg) · [Conference slides](https://media.gdcvault.com/gdc2018/presentations/Stallone_Michael_8FramesIn16ms.pdf) · [Transcript](https://dklassic.github.io/GDC-transcript/?v=7jb0FOcImdg)
 
+In an online fighting game, two players press buttons on separate machines. An input can arrive after the local simulation has already advanced. Lockstep waits before proceeding. A rollback system can proceed using a provisional input and restore a replayable earlier state when the actual input disagrees. Michael Stallone describes one particular implementation. Keep simulation, transmission and rendering on separate lines to see where its sixteen-millisecond budget goes. [Conference slides](https://media.gdcvault.com/gdc2018/presentations/Stallone_Michael_8FramesIn16ms.pdf)
+
 ## Players practice a rhythm
 
 In the lockstep version, both machines needed the controller inputs for a frame before advancing it. When remote delay varied, so did the interval between a local press and the move coming out. A practiced combo could require a new rhythm in every match. The replacement kept three fixed frames of input delay, advanced the simulation, and rolled back up to seven frames when needed. Stable delay helped practice transfer across matches. The trade-off was occasionally showing a remote pose that turned out to be wrong. [03:00–11:59 · Input delay and prediction](https://www.youtube.com/watch?v=7jb0FOcImdg&t=180s)
@@ -45,6 +47,8 @@ The peers exchange controller input. The latest historical frame with both input
 ## Was the stress test too harsh, or did it predict a live problem?
 
 The team made a switch that rolled back seven frames and replayed them on every frame. Internal QA found real inputs much smoother because people rarely change their buttons every frame. In public testing, however, one peer really could remain at maximum rollback depth for an extended period. Longer frame times widened the gap between peers, making the next rollback deeper and the next frame slower. The team adjusted the leading peer’s pace to bring them together. The stress test measured a cost ceiling. Telemetry explained how often the live game reached it and why. [36:48–41:40 · Testing and peer drift](https://www.youtube.com/watch?v=7jb0FOcImdg&t=2208s)
+
+In a diagnostic replay, mark when an input actually arrived locally and the first simulation frame that used a different prediction. The distance gives a replay depth. Time spent doing that work still depends on the cost of state operations and simulation. Logging both makes it possible to discuss a frame-time spike separately from the count of rollbacks.
 
 ## Find the first divergence in an Unreal Engine prototype
 

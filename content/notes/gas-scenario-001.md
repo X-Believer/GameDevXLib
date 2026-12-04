@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDHeroCharacter.cpp · AGDHeroCharacter::PossessedBy", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L77"}, {"label": "GDHeroCharacter.cpp · AGDHeroCharacter::OnRep_PlayerState", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L268"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}, {"label": "Epic Games · Ability System Component and Attributes", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-002", "gas-1"]
-interviewScenario: "给幸存的英雄临时换控制器，再让原玩家接管。角色没有死亡，法力却从 20/100 变成 100/100。哪一步混淆了接管和重生？"
+interviewScenario: "英雄剩 20 点法力，上限 100。让临时控制器接管这具仍存活的 Pawn，再交还给原玩家。法力在重新接管时跳到 100。沿 UE 5.3 样例的服务器流程，怎样找出哪一步把换控当成了重生？"
 ---
 
 ## 知识点
 
-ActorInfo 绑定描述谁拥有能力、谁在场景中执行能力。这个绑定可以因接管而更新。是否补满资源属于游戏规则，需要独立的触发条件。
+在这个样例中，玩家的能力系统组件（ASC）及属性集挂在 PlayerState。当前英雄 Pawn 是 Avatar，也就是技能在场景里实际操作的身体。接管后需要重新确认这两个对象的绑定。是否重置法力由项目的生成规则决定。
 
 ## 参考回答
 
-沿服务器的 PossessedBy 跟踪。它取 PlayerState 的 ASC，以 PS 和当前 Pawn 初始化 ActorInfo，然后应用 DefaultAttributes、清 DeadTag，再把生命、法力、耐力写到各自上限。客户端 OnRep_PlayerState 也有相似流程。建议记录接管前、初始化后、SetMana 后的三次读数；让首次生成、死亡重生、存活换控走同一测试，确认只有设计指定的情形补满。
+从服务器的 PossessedBy 向下追踪。它从 PlayerState 取得 ASC，用 InitAbilityActorInfo 把当前 Pawn 绑定为 Avatar。随后 InitializeAttributes 应用默认属性，代码又清除死亡标签，并调用 SetMana(GetMaxMana())，同一段也把生命和耐力写满。这个样例把每次接管当成生成或重生。换控还能进入这段逻辑，法力就会被写回上限。客户端 OnRep_PlayerState 也有相近的初始化，排查时要分开记双方读数。
+
+验证时分别测试首次生成、死亡后重生、存活换控。记录服务器上的 Pawn 和 PlayerState 标识、接管前的 Mana、InitializeAttributes 之后的 Mana，以及 SetMana 写入的值。这样可以分清默认效果与显式写满各改了什么。修在能区分进入原因的服务器路径，让 ActorInfo 重绑和重生恢复各自按条件执行。
 
 ![同一 PlayerState 持有 ASC，重生时替换 Avatar。](/labs/gas-scenarios/actor-info.svg)
 

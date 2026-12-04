@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDGA_CharacterJump.cpp · UGDGA_CharacterJump::CanActivateAbility", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L30"}, {"label": "GDGameplayAbility.cpp · State.Debuff.Stun", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L15"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-010", "gas-scenario-012", "gas-1"]
-interviewScenario: "给跳跃技能做一个排错 HUD。站在地上但被眩晕时失败，解除眩晕后在空中也可能失败。只显示“技能在冷却”会误导玩家，应该怎样定位？"
+interviewScenario: "做一个跳跃技能的排错 HUD。角色站着但中了眩晕时按键失败。解晕后，单段跳中的角色又不能从空中启动。两次都被界面标为冷却，你会在哪里区分原因？"
 ---
 
 ## 知识点
 
-能力的通用激活资格和角色移动资格是两层判断。失败原因容器可从父类获得信息，样例的自定义移动检查并没有给每一种失败都添加标签。
+样例先做 GAS 通用激活资格检查，再把是否允许跳跃交给当前 Character。两层判断都可能返回 false，后者还要读取移动和跳跃状态。失败原因没写入时，最终的布尔值只说明启动被拒绝。
 
 ## 参考回答
 
-在 CanActivateAbility 分别记录 Super 的结果和 Character->CanJump()。前者失败时函数会提前返回；只有通过后才会取 Avatar 做角色检查。分别控制眩晕和角色跳跃计数或移动状态，记录是哪一层返回 false。需要在 HUD 区分时，可给自定义失败分支增加明确原因，并防止空原因被界面当作冷却失败。
+在跳跃类的 CanActivateAbility 里先观察 Super。眩晕在通用能力的阻塞标签列表内，因此父类条件失败会提前返回。通过后再取 Avatar 并判断 Character->CanJump()。样例的角色检查直接返回结果，没有往 OptionalRelevantTags 里为移动失败追加自己的原因。若 HUD 需要明确说明，在自定义失败分支补充原因并在界面为没有原因的失败保留通用提示。
+
+分别复现地面正常、地面眩晕、在空中且无剩余跳跃次数三种情况。记录父类检查结果、目标角色的 CanJump 与收集到的失败标签。切到允许二段跳的配置重复空中测试，可验证 HUD 用的是实际资格而非位置猜测。
 
 ## 追问
 

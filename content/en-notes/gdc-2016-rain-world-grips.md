@@ -35,6 +35,8 @@ A creature climbs a wall. A few legs reach ahead while others cling to their hol
 
 **Reading material.** This study compares the official 2016 GDC Animation Bootcamp recording with 489 English machine-transcript entries covering 00:02–29:09, including the closing questions on the physics implementation. Speaker names follow the GDC session record. [Official session](https://www.gdcvault.com/play/1023475/Animation-Bootcamp-Rainworld-Animation) · [Full transcript](https://dklassic.github.io/GDC-transcript/?v=sVntwsrjNe4)
 
+In Rain World, a slugcat finds food and shelter in ruins and tunnels shared with hostile creatures. The talk follows one of those creatures, the many-armed Daddy Long Legs. Watching it move makes it easier to separate the central body, the tentacles in contact with a surface and the decorative movement along a curve. The developers give each of these a different job. [The conference session](https://www.gdcvault.com/play/1023475/Animation-Bootcamp-Rainworld-Animation)
+
 ## How can a tentacle keep working off screen?
 
 The speakers separate a tentacle into layers. A terrain path tells it how to pass around a wall. A small number of physical points describe where it actually is, with distance constraints acting when adjacent points move too far apart or too close together. Additional bends and hanging details are drawn from those states. The dependency runs from physics to appearance. A decorative tendril can sway without pulling the gripping tentacle off course. When the camera moves away, the game can skip corresponding visual updates while keeping a basis for interaction with terrain. [From 08:00 · Simulation and appearance](https://www.youtube.com/watch?v=sVntwsrjNe4&t=480s)
@@ -44,6 +46,8 @@ The speakers separate a tentacle into layers. A terrain path tells it how to pas
 In the step-by-step Daddy Long Legs example, the ideal foot position might be in empty space. A separate candidate is improved continually: sample a nearby point each frame and replace the candidate if it can grip terrain and scores better. A third point is the target the extending leg has actually committed to. Once it grips, the leg holds until the moving body leaves it trailing, then releases and adopts a new candidate. If the current search result drove the tip directly, even a marginal improvement could send the foot in a new direction and make a grip impossible to read. [From 17:00 · Ideal point, candidate, and grip](https://www.youtube.com/watch?v=sVntwsrjNe4&t=1020s)
 
 Support also explains weight. The speakers change the effect of gravity and motion toward the destination according to the number of tentacles touching terrain. Without support the creature falls. With several grips it moves more effectively. Smooth curves and extra tendrils dress the finished creature, while the support relationships remain. Seeing contact decrease just before the body drops gives the player a visible cause. [From 21:00 · Contact count and motion](https://www.youtube.com/watch?v=sVntwsrjNe4&t=1260s)
+
+Watch one limb when there is a better candidate foothold. Finding it does not require releasing a limb already bearing weight. The body first has to move far enough that the old contact becomes a constraint. Check when one limb releases and whether the loss of support is visible in what the body does next.
 
 ## Draw the debug points before adding skin
 

@@ -14,6 +14,8 @@ sources: [{"label": "Andrejs Klavins · Word Slots, Verification Granularity, an
 
 ## People have figured it out, so how does the system know?
 
+The game leaves a series of eighteenth-century deaths in scenes you can examine more than once. You inspect people, documents and objects, collect names or action words, and fill out a scroll explaining what happened. Before committing to who did what, you might reopen a letter to check whether two people belong to the same household. Validation has to leave space for that trip back to the evidence.
+
 Open-ended text input allows players to organize their conclusions on their own, but even if they guess the correct murderer, they may still struggle with phrasing and grammar. On the other hand, listing three complete answers for selection can sometimes make it easy for players to reveal key inferences by simply reading the options. Andrejs Klavins explains that *The Case of the Golden Idol* provides a grammatical and semantic framework on the scroll, allowing players to fill in the blanks with words obtained from the scene. Players can express their understanding, but they still need to connect characters, actions, and causes themselves. [Interview to answer the provided questions](https://www.gamedeveloper.com/design/case-of-the-golden-idol)
 
 ## Over-verification can turn deduction into permutations and combinations.

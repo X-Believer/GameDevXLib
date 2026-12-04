@@ -21,6 +21,8 @@ sources:
 
 ## Your previous self becomes the next opponent
 
+UVSU is a puzzle platformer built around dealing with your earlier actions. Follow one platform through a pair of rounds. As the hero, you choose when to cross. As an enemy, the same position can mark where you need to intercept that movement. A route that leaves the later role without room to act gives you a reason to rewind a whole iteration.
+
 Players alternate roles across rounds, taking a turn as hero and then as enemy. The wisdom of a move may become clear only after changing sides. The creators point out two pause-menu actions: restart this round, or go back to the previous round. They revise decisions at different levels. [Creators’ game page](https://dietzribi.itch.io/uvsu)
 
 ## The failure is here, but the mistake might be one round back

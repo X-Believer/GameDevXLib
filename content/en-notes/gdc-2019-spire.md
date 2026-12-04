@@ -29,6 +29,8 @@ sources:
   url: https://dklassic.github.io/GDC-transcript/?v=7rqfbvnO_H0
 ---
 
+Slay the Spire can offer a new card after a battle. Once selected, it enters the deck that the player will draw from in future fights. The timing of that reward and the rest of the deck both affect its result. The talk starts from a real balancing question and follows what the developers check after a high win rate catches their attention.
+
 **GDC 2019 · Anthony Giovannetti · Mega Crit Games**\
 **Reading material.** This study follows the full public English machine transcript, including the Q&A from roughly 22:33 to 35:19, alongside the 22-page slide deck. The transcript mishears a few names and repeats material at the end. The timestamps are starting points for checking the recording. [GDC recording](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [Conference slides](https://media.gdcvault.com/gdc2019/presentations/Giovannetti_Anthony_SlayTheSpire.pdf) · [Time-coded transcript](https://dklassic.github.io/GDC-transcript/?v=7rqfbvnO_H0)
 

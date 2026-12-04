@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://www.gamespot.com/articles/the-game-awards-2020-nominees-have-been-announced/1100-6484580/)
 
+## What you do in the game
+
+Supergiant's Hades casts you as Zagreus, son of the ruler of the dead, trying to leave the Underworld. Each attempt sends him through rooms of enemies armed with a weapon and boons from the Olympians. A reward symbol on a door can hint at what the next room offers. Death returns him to the House, where some resources contribute to persistent improvements and the residents can comment on what has happened. The House gives the player a reason to linger between attempts.
+
 ## Write the last attempt back into the world
 
 After returning to the House, you can talk to residents, spend some resources brought back, or switch weapons before another attempt. Certain lines react to circumstances in the run even if it ended in a loss. Finally making it through a familiar obstacle before falling farther along can therefore yield a new response. The next attempt builds on both what you learned in combat and what the characters had to say.
+
+Take a weapon that feels good at close range. The next door might offer an Olympian blessing that makes you commit to an attack, a special or a dash. If you reach unfamiliar territory before losing, someone at the House may react to the obstacle you cleared. The exact configuration of boons can change again. The encounter has still given you a lasting reason to care about the attempt.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2020-hades-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Attempt an escape → Record encounters → Hear a response">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://store.steampowered.com/app/1145360/Hades/">View full-size game screenshots · Supergiant Games · Hades screenshots ↗</a></p>
+
 ## Let failure leave more than one kind of mark
 
 The durable reward is a sense that the world remembers an attempt you lost. Even a fight whose mechanics have become familiar can give way to a fresh conversation. I also enjoy the shift in tempo from dashing out of danger to standing still for a chat. Sustaining that payoff takes many conditional lines and story sequences that can tolerate key events happening in different orders.
+
+The two scales of progress ask different things of each system. Boons must make the next few minutes interesting. Conversation has to make it worth pausing when you return. Dialogue triggers need to respect a player's actual knowledge and the sequence in which new subjects become relevant.
 
 ## Reporting and critical reception
 

@@ -13,6 +13,8 @@ sources: [{"label": "Binding the delegate and checking for cached data", "url": 
 
 A remote task that only subscribes to future target-data notifications can wait forever for a click that has already arrived. Swap the two events on paper before trying to reproduce a lucky ordering in a networked PIE session.
 
+In Aura, the controlling player clicks the ground. The local ability task sends the hit information, including the position, through the ability system to the server. The server-side task needs data for that activation to continue the cast. Imagine two successive casts at different locations. They may share an ability spec, but each cast must use its own ground hit. The code combines the spec handle with a prediction key to identify the activation. When one click seems to disappear, establish whether the server already cached data for that activation before inspecting when the task bound its callback.
+
 ## The listener is ready first
 
 For an actor that is not locally controlled, the task binds the target-data delegate using the spec handle and activation prediction key. Then it calls `CallReplicatedTargetDataDelegatesIfSet`. If the cache is empty, no delegate fires, and the task calls `SetWaitingOnRemotePlayerData()`. The existing binding can now handle a subsequent arrival. [Binding the delegate and checking for cached data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32)

@@ -14,6 +14,8 @@ sources: [{"label": "Trine Laier · Paper Figures, Casual Files, and Gaming Acti
 
 ## Why was the first wolf that was drawn not kept?
 
+This is a family documentary you can move through. Trine Laier models the player character on herself and lets the player follow her father, look for material about the family and the Cold War, and choose when to stay with a recording or a document. The early paper puppet was a way to keep an actual person recognizable inside that investigation.
+
 Trine Laier said that when preparing to introduce the project to others, she first drew her father as a wounded wolf, but felt that this image was far from his actual appearance. Therefore, she cut out the photo and pasted it onto cardboard to create a character that resembled a clay figure. This change allowed the family's original faces to remain in the game, and both the strength and fragility of the paper could reflect her complex feelings about the family's history. [Questions about paper art forms in the original interview](https://www.gamedeveloper.com/business/road-to-the-igf-i-cosmic-top-secret-i-)
 
 ## Paper is both the body of the character and the material for the file.

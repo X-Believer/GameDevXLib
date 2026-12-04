@@ -4,6 +4,8 @@
 
 ## 添加或修改档案
 
+按档案类型采用 [GameDevXLib 写作指南](docs/writing-style.md)。先在开头交代读者理解正文需要的背景，再用一个操作、场景或日志把概念讲清楚。
+
 1. 先核对一手来源及技术版本。UE 知识点优先用 Epic 官方文档、项目源码或已明确记录的实验。源码链接尽量固定提交和行号。GDC 文章写清看过的材料范围，保留演讲者、年份和关键观点的时间点。项目推演、浏览器验证和 UE 实测使用各自对应的表述。
 2. 中文正文放在 `content/notes/<slug>.md`，英文正文放在 `content/en-notes/<slug>.md`。两版文件名一致，标题和正文都译成目标语言。对应章节和可独立链接的段落保持一致的顺序。已有档案应沿用原来的 slug，避免损坏公开链接、搜索返回和阅读记录。
 3. 参考同类文章的首部元数据。`title`、`subtitle`、`kind`、`group`、`categories`、`status` 和 `sources` 是必需项。`categories` 使用 `src/lib/catalog.js` 定义的 ID。`kind` 使用 `src/lib/rhine-catalog.js` 已映射的文章类型。两个语言版本共用 `kind`、`group`、`status` 的内部值。已有英文界面词条集中在 `src/lib/ui-english.json`。
@@ -33,7 +35,7 @@ sources:
 
 按 TGA 颁奖年份使用 `tga-<year>-<game>` 作为双语档案的共同 slug，设置 `kind: "游戏鉴赏"`、`group: "TGA 提名档案"`、`status: "机制与评论"` 和 `categories: ["game-appreciation", "design"]`。填写两版的 `year` 和 `award: { name, winner }`，英文版翻译奖项名称。获奖记录应在公布后更新，入围时只标为提名。为每篇提供三条不同的来源，依次为提名记录、游戏报道或开发者访谈、独立评论。
 
-分三节写出可以在游戏中识别的机制实例、设计上的价值与取舍、报道和评论分别观察到了什么。机制图遵循深蓝底的站内图式，图像和替代文字均按语言制作。压缩为 WebP 后放在 `public/labs/game-appreciation/`，文章的 `figure` 使用 `../../labs/game-appreciation/<slug>-<zh|en>.webp`，声明尺寸并启用延迟加载。当前画布是 960 × 336，单图限制 55 KB。公开截图、宣传物和媒体图片需要核对原始授权及署名，原创示意图保留站点署名。运行 `node scripts/check-game-appreciation.mjs` 核对两版资源、来源与索引。
+开篇说明玩家角色、目标和一轮基本玩法。机制分析要能跟着一个具体场景读下去，再讨论设计价值、限制和产业观察。原创机制图遵循深蓝站内图式，压缩 WebP 放在 `public/labs/game-appreciation/`，声明尺寸并延迟加载，单图限制 55 KB。确有公开编辑转载许可的实机截图库放在 `public/labs/game-screenshots/`，正文标明发布方、权限页和画面中要观察的内容，仅按许可压缩。其他高清图库提供原站入口。游戏开发者录像登记在 `src/lib/screenings.json`，使用统一播放器。运行 `node scripts/check-game-appreciation.mjs` 核对两版资源、来源与索引。
 
 ## GDC 录像与字幕
 

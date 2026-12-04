@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://www.gamespot.com/articles/the-game-awards-2020-nominees-have-been-announced/1100-6484580/)
 
+## What you do in the game
+
+DOOM Eternal is a first-person shooter that sends the Slayer across demon-infested worlds. A typical arena contains waves of enemies, raised platforms and gaps you can cross with a dash. Movement keeps you alive long enough to choose another target. Guns do much of the damage. The chainsaw, Flame Belch and close-range Glory Kill also manage ammunition, armor and health, so the enemy roster determines which recovery moves are available.
+
 ## Take the resource you are running out of
 
 Chainsaw an eligible enemy for ammunition, light an enemy with Flame Belch for armor, or stagger and finish one with a Glory Kill for health. Imagine a heavy demon and two weaker enemies remain. Saving a weaker target for the next resupply can be better than clearing it immediately. Cover and a workable dash route determine whether you can collect that resource in time.
+
+Suppose your favorite weapon runs dry just as you drop to the arena floor. Look for a small demon you can reach and check your fuel. A chainsaw kill turns it into ammunition before you turn back to face the heavy enemy. If armor went first, light an enemy in your path and pick up armor as you move through. These routes may cover the same ground and sustain different resources. Once you can recognize a good supply target, there is a reason to leave one alive.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2020-doom-eternal-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Spot a shortfall → Choose tool and foe → Resupply on attack">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://store.steampowered.com/app/782330/DOOM_Eternal/">View full-size game screenshots · Bethesda · DOOM Eternal screenshots ↗</a></p>
+
 ## Use resource management to choose the next move
 
 I like how retreat and initiative can share a route. When health is low, moving toward a finishable target is both a risk and a recovery plan. Converting a shortfall into an action makes a quick circuit of the arena purposeful. The cost is a narrower room for a favorite weapon: sustained fighting demands rotations and more attention to meters than some run-and-gun players enjoy.
+
+This is a resource system doing work usually assigned to choreography. Scarcity can give an arena lap a rhythm of firing, relocating, resupplying and selecting the next weapon. Clear pickups and meters let a struggling player understand whether the next attempt calls for better aim or a better supply route.
 
 ## Reporting and critical reception
 

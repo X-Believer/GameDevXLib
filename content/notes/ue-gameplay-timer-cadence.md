@@ -11,6 +11,8 @@ related: ["ue-umg-event-invalidation", "looman-framework-lifetime"]
 sources: [{"label":"Tom Looman · Using C++ Timers in Unreal Engine","url":"https://tomlooman.com/unreal-engine-cpp-timers/"},{"label":"Epic · Game Mode and Game State，含同步服务器时钟","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine"},{"label":"GASDocumentation · HeroDied","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L24-L43"},{"label":"GASDocumentation · 倒计时 RPC 声明","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Public/Player/GDPlayerController.h#L31-L35"}]
 ---
 
+一次击杀之后，玩家进入观战，HUD 显示五秒后重生。有的客户端最后一秒还没数完，服务器已经让角色回来了。排查时先画两条时间轴。服务器从确认死亡起决定何时重生，客户端从收到数据后才开始显示。还要在各自时间轴上留出帧刻度，Timer 到期时真正执行也要等游戏线程调度。下面用 UE 5.3 的 GASDocumentation 串起这两个环节。
+
 ## 顺着五秒钟走一遍
 
 GASDocumentation 的 `AGASDocumentationGameMode::HeroDied` 先让控制器接管旁观 Pawn，然后把该控制器作为参数绑定给 `RespawnHero`，以 `RespawnDelay` 安排一次回调。代码另行向拥有者的 PlayerController 发送倒计时时长。GameMode 在服务器上运行，玩家界面在客户端处理 RPC。网络传递花掉的时间，使这两个「五秒」可能从不同的时刻开始。项目头文件的注释已经点出了这个误差。[HeroDied 的调度](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L24-L43) · [客户端 RPC](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Public/Player/GDPlayerController.h#L31-L35)
@@ -49,6 +51,8 @@ const int32 DisplaySeconds = FMath::CeilToInt(Remaining);
 
 3. 把显示零秒和玩法重生分别处理。服务器尚未确认完成时，界面可以显示「等待进入」。暂停、时间膨胀和跨地图旅行时要先决定规则使用模拟时间还是真实时间。上例采用世界模拟时间，在同一世界内对齐服务器与客户端。[Epic 的 Game State 时钟说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine)
 4. 若支持等待期间取消、离线或重新分配角色，为每名玩家保存句柄，在对应退出路径清理，回调再验证目标控制器和这次等待是否仍有效。绑定对象是 GameMode，作为参数传入的 Controller 有自己的生命周期。界面的显示刷新计时器也应在状态结束或界面释放时清理。
+
+写实验日志时，把安排重生的服务端时间、客户端接收时间和回调真正执行的帧号分成三列。人工延迟增加后若主要改变第一列与第二列之间的差，就先检查传输与显示依据。若同一次更新里出现多次短周期回调，再看帧内计时器调度。这样能避免把所有偏差都归到 Timer 的设定值上。
 
 ## 怎样复现并定位误差
 

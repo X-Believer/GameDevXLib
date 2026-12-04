@@ -12,6 +12,8 @@ sources: [{"label":"GDC 官方讲稿与幻灯（86 页）","url":"https://media.
 related: ["gdc-2025","gdc-2014-camera-mistakes","gdc-2008-portal"]
 ---
 
+《Penny’s Big Breakaway》是 Evening Star 的 3D 平台游戏。玩家操纵 Penny 穿过有高差的关卡，用悠悠球摆荡、弹起或加速。角色带着上一段积累的动量进入下一段，这正是下文两位速通者能在同一个转角走出不同路线的前提。 [Fajardo 的讲稿，第 3–6 页](https://media.gdcvault.com/gdc2025/Slides/EstebanFajardo_JazzPlatformingInPennysBigBreakaway.pdf#page=3)
+
 同一个转角，两名速通玩家走出了两种解法。一人踩悠悠球弹起，接冲刺爬墙，另一人先摆到高处，再骑上悠悠球蓄速。单看这个片段，讲者判断不出谁最终用时更短。如果你负责设计这面墙，是否会把其中一种做法当成漏洞修掉？要回答它，得先想清楚玩家在练什么。[讲稿第 50–52 页](https://media.gdcvault.com/gdc2025/Slides/EstebanFajardo_JazzPlatformingInPennysBigBreakaway.pdf#page=50)
 
 **阅读依据**　Esteban Fajardo 是这款游戏的设计师，参与制作了空中摆荡的早期原型。本文通读了 GDC 2025 的 86 页大会 PDF，从开场备注读到致谢，页码按 PDF 页序计。演示中的操作以讲者备注和图中路线为依据。下面的 UE 灰盒实验由本站设计。[GDC Vault 场次](https://gdcvault.com/play/1035507/Jazz-Platforming-in-Penny-s) · [作者作品集](https://estebanfajardo.com/portfolio/)

@@ -16,6 +16,8 @@ Two players fail to complete a pattern in ten seconds. One has never seen this s
 
 **Reading scope.** After his March 9, 2007 GDC talk, Ernest W. Adams prepared an approximate written account. The archived manuscript in volume two, Appendix Q, runs from printed pages 166–185 (PDF pages 168–187). It moves from difficulty to play without challenge and then to the requirements of interactive stories. The author's reconstruction differs from a verbatim transcript. [Appendix Q](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168) · [Author's session notes](https://www.designersnotebook.com/Lectures/lectures.htm)
 
+A completion figure cannot tell you whether players struggled to read the rule, see the solution or execute it. Adams's 2007 lecture is about the difficulty a task produces for the person doing it. The timed puzzle below is a worked case in which one variable can change at a time, and another activity can take its place. [University archive of the author's text](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168)
+
 ## Find the step where the task gets difficult
 
 Adams separates the skill a task demands from the pressure of its time limit. The game's available abilities, experience in this particular game, and skills brought from elsewhere also affect how hard it feels. Unlocking a tool at the same point for two people can leave one reading patterns while the other still learns the controls. The manuscript's additive and subtractive relationships suggest possible causes. They do not supply a shared numerical difficulty scale for Sudoku and action games. [Six factors, printed pp. 167–170](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=169)
@@ -25,6 +27,8 @@ In a proposed test, remove the timer and record when a player first recognizes t
 ## Some interactions are worth repeating without failure
 
 Adams discusses virtual travel, different viewpoints on a scene and science-museum-like exhibits. An action can be appealing because the player wants to see what happens. Try removing scoring and time pressure from a paper garden where moving the viewpoint gradually reveals a hidden landscape. Does the player still want to try a second angle? This archive exercise isolates the appeal of exploration and could sit between two high-pressure sections. [Play without challenge, printed pp. 171–181](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=173)
+
+A person's second attempt may look easier because they already know the rule or have practiced the controls. Note which versions each participant has tried. To find out whether an object invites exploration without a penalty, show some newcomers that version first. Then their responses do not depend on what the object did to their score last time.
 
 ## A missed input and a deliberate choice tell different stories
 

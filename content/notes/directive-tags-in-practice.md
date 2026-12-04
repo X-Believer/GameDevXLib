@@ -11,6 +11,10 @@ related: ["gas-3","unreal-directive"]
 sources: [{"label":"Unreal Directive · Gameplay Tag Patterns","url":"https://unrealdirective.com/resources/gameplay-tags/patterns/"},{"label":"GASDocumentation · Gameplay Tags","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"},{"label":"Epic Games · FGameplayTagContainer 层级匹配与精确匹配","url":"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer"}]
 ---
 
+这份练习围绕角色开火与受控状态。Gameplay Tag 是项目给动作、状态或事件使用的一组有层级的名字。角色可以拥有一个状态名，技能也能带上标识自己的名字。读代码时先找名字属于谁，再找是哪一次输入或状态变化触发了查询。
+
+这份练习围绕角色开火与受控状态。Gameplay Tag 是项目给动作、状态或事件使用的一组有层级的名字。角色可以拥有一个状态名，技能也能带上标识自己的名字。读代码时先找名字属于谁，再找是哪一次输入或状态变化触发了查询。
+
 ## 把一次晕眩拆成两个时刻
 
 角色正在蓄力时受到晕眩，设计上通常有两条要求：正在进行的蓄力被中止，随后按下蓄力键也无法重新启动。第一条需要找到已运行的技能并取消；第二条需要在之后每次激活时查看拥有者状态。只实现后一条，就会看到角色晕眩时把刚才的技能放完。[原文 GAS: Ability blocking and canceling](https://unrealdirective.com/resources/gameplay-tags/patterns/)

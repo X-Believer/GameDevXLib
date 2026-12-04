@@ -21,6 +21,8 @@ sources:
 
 ## Plan for the part you cannot control
 
+Emergency Protocol is a set of top-down robot puzzles. You guide the robot toward a goal and plan for stretches when direct control is out of reach. To understand the design, imagine a training room where your last useful input has to put the robot in a position that carries it through the next stretch.
+
 The creators ask players to plan the robot’s path while they can still control it. Once it enters a stretch where corrections are unavailable, its previous position and direction limit what can happen next. Before it crosses the boundary, ask players to predict where it will end up. That reveals more than asking whether they understand the level. [Creators’ game page](https://haruzter.itch.io/emergency-protocol)
 
 ## Keep the jam build and the subsequent revision distinct

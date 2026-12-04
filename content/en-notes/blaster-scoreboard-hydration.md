@@ -13,9 +13,13 @@ sources: [{"label": "Personal Implementation · Team Score Copy Field", "url": "
 
 A player entered the game when the Red Team had already scored three points. His HUD displayed 0; when the Red Team scored another point, the interface immediately changed to 4. This symptom provides a clue for troubleshooting: the scoring logic may be retaining the correct value all the time, and the issue lies with what was read during the first appearance of the interface.
 
+This scoreboard belongs to the team mode and displays accumulated match totals. The GameState owns facts about the match. The HUD is their presentation on a player’s screen. A late join needs the score already earned. A notification that only arrives when somebody scores again cannot fill that first screen. Log the replicated totals and the values written into the text widgets separately.
+
 ## What types of values are saved for the game state and interface?
 
 The red and blue scores in GameState are replicated fields. After awarding points the server tries to update its local HUD. On clients, each score's OnRep passes its **current total** to the controller. A display that jumps from 0 to 4 can therefore be a perfectly ordinary notification that writes 4 to the widget. Log the GameState value and the actual widget text in the same window. Whether they agree determines which path to inspect. [Replicated team score fields](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Public/Game/BlasterGameState.h#L29-L46) · [Updating and notifying score changes](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameState.cpp#L38-L76)
+
+A practical comparison is to recreate the character overlay while Red is still on three. Does the recreated panel immediately recover the total? If it can read that existing value from the GameState, initial entry and widget recreation share one initialization path. The later score event only has to push the updated total.
 
 ## What happens if controls arrive later than copying?
 

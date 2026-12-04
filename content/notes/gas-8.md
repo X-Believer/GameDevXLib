@@ -1,6 +1,6 @@
 ---
 title: "从 UGDGA_FireGun 追踪开火链路"
-subtitle: "从 UGDGA_FireGun 入口开始，把本项目的开火链路逐步讲清楚，并指出权威边界。"
+subtitle: "玩家按下开火键，先看到枪口动作，随后服务器生成投射物。沿样例找到决定能否继续、何时真正生成、动画与技能何时结束的代码。"
 kind: "面试题"
 year: ""
 group: "项目追问"
@@ -14,7 +14,11 @@ related: ["gas-5","gas-10"]
 
 ## 参考回答
 
-技能按 `InstancedPerActor` 实例化；激活时 `CommitAbility`，按瞄准 Tag 选腰射/机瞄蒙太奇；自定义 `UGDAT_PlayMontageAndWaitForEvent` 监听动画和 Gameplay Event。收到 `Event.Montage.SpawnProjectile` 后，只有服务器按枪口和相机方向计算出生变换，构造携带 `Data.Damage` 的 GE Spec，再 `SpawnActorDeferred` 创建投射物，设置 Spec 与射程后 `FinishSpawning`。正常淡出时 `OnBlendOut` 已绑定技能的 `OnCompleted`，可以在蒙太奇完全播完前结束技能。中断或取消走 `OnCancelled`。`Event.Montage.EndAbility` 也能提前结束，创建 Task 时传入的 `bStopWhenAbilityEnds=false` 允许动画继续播放。`AGDProjectile` 设置 `bReplicates = true` 和投射物运动组件；至于命中时如何应用伤害，要继续检查资源中的蓝图子类/GE 配置，不能从这个 C++ 文件臆断。
+先沿 UGDGA_FireGun::ActivateAbility 走。该技能按 Actor 实例化，进入时调用 CommitAbility，并根据 ASC 上的瞄准与移除标签选择腰射或机瞄动画。它创建 UGDAT_PlayMontageAndWaitForEvent，接上淡出、完成、中断、取消和事件回调，再显式调用 ReadyForActivation。样例的提交失败分支少了 return，审查运行状态时要考虑它也会继续走到这段。
+
+开火的权威分支在事件回调里。只有 Owner 有服务端权威且收到精确的 Event.Montage.SpawnProjectile 时，代码才从枪口和相机方向得到变换，在伤害 Spec 写入 Data.Damage，用 SpawnActorDeferred 建立投射物，填好 Spec 与 Range 再 FinishSpawning。投射物 Actor 已开启复制，命中时怎样应用伤害仍要看实际蓝图类及 GE 资源。
+
+最后看收尾。自然淡出和正常结束都绑定 OnCompleted，中断或取消各自走取消路径，Event.Montage.EndAbility 也可以提前结束技能。创建任务时把 bStopWhenAbilityEnds 设为 false，解释了有些自然结束后收枪动画仍在播的情况。
 
 ## 知识点详解
 

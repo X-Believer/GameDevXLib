@@ -1,6 +1,6 @@
 ---
 title: "What is the difference between an attribute's base and current values?"
-subtitle: "What do BaseValue and CurrentValue represent, and which changes belong in PreAttributeChange or PostGameplayEffectExecute?"
+subtitle: "A character’s speed attribute rises from 600 to 750 temporarily and returns to 600 when the effect expires. Use those readings to explain BaseValue, CurrentValue and attribute callbacks."
 kind: "面试题"
 year: ""
 group: "基础概念"
@@ -13,7 +13,9 @@ sources: [{"label": "Project attribute set", "url": "https://github.com/tranek/G
 
 ## Interview answer
 
-`BaseValue` is the underlying value of a Gameplay Attribute. `CurrentValue` includes the modifiers that currently apply. An instant Gameplay Effect (GE) can change the base value. A movement-speed buff with a duration can change the current value for as long as its modifier is active.
+Assume the character has a base MoveSpeed of 600 and no other modifiers. A nonperiodic duration effect that adds 150 gives a CurrentValue of 750 while active, with BaseValue still at 600. Removing the effect removes its contribution, so the current value returns to 600. An instant +150 effect instead executes a change to the base.
+
+Follow the write path to find the callback. The sample uses PreAttributeChange to constrain the new MoveSpeed to 150–1000 and to preserve the health fraction on a MaxHealth change. When a damage effect executes, PostGameplayEffectExecute consumes the temporary Damage value, clears it and clamps the resulting Health. Check whether a particular write comes from execution or aggregation, then look for the constraint on that path.
 
 In this sample, `PreAttributeChange` clamps movement speed to 150–1000 and adjusts health when maximum health changes. `PostGameplayEffectExecute` handles the outcome of an executed GE. It consumes the temporary `Damage` value, clears it, and subtracts positive damage from `Health`, clamping the result between zero and `MaxHealth`.
 

@@ -18,6 +18,8 @@ sources:
   url: https://itch.io/jam/gmtk-2025/results
 ---
 
+Draftula was made for the loop-themed GMTK Game Jam 2025. In each round the player builds a castle for the count, deciding how a room fits into the layout already on the table. What carries over into the next century can change the available rooms, so placement has consequences beyond the current round.
+
 ## Two kinds of construction pay off at different times
 
 The count returns every hundred years and builds a castle. Placement affects room bonuses. Between centuries, gems unlock new rooms that can help future castles grow taller. What can I place now, and which choices will I have on my return? Those questions operate on different timescales. This study follows the jam version’s description. The creator also links a demo of the full version. [Creator’s game page](https://joespacio.itch.io/draftula)

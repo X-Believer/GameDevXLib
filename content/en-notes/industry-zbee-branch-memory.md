@@ -11,6 +11,8 @@ status: "署名评论专题研读"
 sources: [{"label": "indienova · zBee“Peering into the Possibilities Labyrinth: The Unique Aesthetics of Multilinear Narratives”", "url": "https://m.sohu.com/a/1037119399_485902"}]
 ---
 
+Slay the Princess begins on a woodland path. A voice sends you to a cabin to kill the princess held in its basement. Dialogue choices let you decide whom to trust and whether to act. When you return to a familiar door, opening it can mean something entirely different because of what you now think of the person behind it. [Black Tabby Games’ introduction](https://blacktabbygames.com/press-stp)
+
 ## The same door, has a different meaning when pushed a second time
 
 In their comments, zBee describes the experience of "Slay the Princess" as follows: The world can send the player back to the entrance of a basement, but the player will continue with their judgment of the princess based on the previous path taken. Even if the character in this round has never seen what happened in the previous round, a simple greeting from the princess could be interpreted as a test. The concept of "interpenetration of entities" discussed by the author can be understood as a comparison that occurs within the player's mind. This phenomenon can occur on two completely independent storylines, and the program does not even need to save variables from the previous version. [Chapter discussing "Slay the Princess"](https://m.sohu.com/a/1037119399_485902)

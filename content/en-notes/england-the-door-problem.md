@@ -11,6 +11,10 @@ related: ["gdc-2008", "gdc-2009"]
 sources: [{"label": "Liz England · The Door Problem of Game Design · Published in Game Developer", "url": "https://www.gamedeveloper.com/design/-quot-the-door-problem-quot-of-game-design"}]
 ---
 
+Liz England explains game design through a familiar object. When a player approaches a door, the level, art, animation and code have to agree about what happens. Start with the player's question about getting through, then follow that one door into the jobs the team has to do.
+
+Liz England explains game design through a familiar object. When a player approaches a door, the level, art, animation and code have to agree about what happens. Start with the player's question about getting through, then follow that one door into the jobs the team has to do.
+
 ## When the player stands in front of the door, they are already making a decision.
 
 A door can be a prop, a passage that can be used directly, a target waiting to be unlocked, or a feature specifically designed for enemies to appear through. Similarly, a narrow gap in art design can lead players to search for keys, or it can require them to spend five minutes trying to break a non-logical wall. If the production notes only state that "the door can be opened and closed," it becomes easy for the level design, art team, and programming to create something reasonable on their own, but which can be difficult to understand when combined.

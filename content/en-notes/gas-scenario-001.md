@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDHeroCharacter.cpp · AGDHeroCharacter::PossessedBy", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L77"}, {"label": "GDHeroCharacter.cpp · AGDHeroCharacter::OnRep_PlayerState", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L268"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}, {"label": "Epic Games · Ability System Component and Attributes", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-002", "gas-1"]
-interviewScenario: "Briefly hand a surviving hero to another controller, then return control to the player. Mana goes from 20/100 to 100/100 without a death. Where does possession acquire respawn semantics?"
+interviewScenario: "A living hero has 20 mana out of 100. A temporary controller takes over the same Pawn and hands it back to the original player. Mana jumps to 100 on possession. Where would you trace the UE 5.3 sample to find which step treated the takeover as a respawn?"
 ---
 
 ## Concepts
 
-ActorInfo connects the owner and the avatar. Possession may require a new binding. Refilling a resource requires a separate gameplay decision.
+In this sample, the PlayerState holds the Ability System Component (ASC) and the attribute set. The current Pawn is the avatar, the body that abilities act through. A new possession is a reason to check that binding again. Refilling resources is a separate rule chosen by the project.
 
 ## Suggested answer
 
-Follow PossessedBy on the server. It takes the ASC from PlayerState, initializes it with the PS and the current pawn, applies DefaultAttributes, clears DeadTag, and writes the maximum health, mana and stamina into the current pools. OnRep_PlayerState contains similar client-side work. Log mana before possession, after attribute initialization and after SetMana. Compare initial spawn, death and reacquiring a living pawn before moving the refill to the appropriate event.
+Start at PossessedBy on the server. It gets the ASC from the PlayerState and calls InitAbilityActorInfo with the current Pawn as avatar. It then applies default attributes, clears the death tag and calls SetMana(GetMaxMana()), alongside similar writes for health and stamina. This sample treats possession as a spawn or respawn. A living takeover still enters the block that writes the maximum. The client's OnRep_PlayerState has a similar setup path, so keep client and server observations separate.
+
+Compare first spawn, death and respawn, and a controller change while alive. On the server, log the Pawn and PlayerState identifiers, mana before possession, mana after InitializeAttributes and the value passed into SetMana. The trace separates any effect of applying defaults from the explicit refill. Gate the refill on the actual respawn or spawn rule, and let the binding run whenever the avatar needs it.
 
 ![The PlayerState retains its ASC while respawn replaces the avatar.](/labs/gas-scenarios/actor-info.svg)
 

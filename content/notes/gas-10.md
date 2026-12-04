@@ -1,6 +1,6 @@
 ---
 title: "开火技能的 C++ 代码审查"
-subtitle: "现场 code review：这段项目代码有哪些值得追问的健壮性问题？请按影响排序说明修法。"
+subtitle: "评审样例开火技能。先复现一次提交失败仍创建任务，再检查事件回调中无效的英雄引用和非角色受击目标。按可确认的影响安排修复与验证。"
 kind: "面试题"
 year: ""
 group: "项目追问"
@@ -13,7 +13,9 @@ sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentat
 
 ## 参考回答
 
-首先，`UGDGA_FireGun::ActivateAbility` 在 `CommitAbility` 失败后调用 `EndAbility` 却没有 `return`，后续仍可能创建并激活 Task；应立即返回。其次，`EventReceived` 中 Hero 转型失败后也只 `EndAbility`，仍继续解引用 `Hero`；同样需要返回。再次，`PostGameplayEffectExecute` 在检查 `TargetCharacter` 是否为空的分支里，后面却直接调用 `TargetCharacter->IsAlive()`；应确保目标类型符合约束或安全退出。最后，`DamageEffectSpecHandle.Data.Get()`、`SpawnActorDeferred` 结果及蒙太奇/Task 等关键资源也值得做有效性检查，失败时有清晰结束路径。回答时区分已由代码直接证明的缺陷与需要运行时验证的风险。
+我会先把控制流问题钉在两处。第一处在 ActivateAbility，CommitAbility 返回失败后虽然调用 EndAbility，当前函数却继续选择蒙太奇并创建任务。让提交明确失败一次，观察任务工厂是否仍被调用，再加早退验证。第二处在 EventReceived，Avatar 转为 Hero 失败也只结束能力。下一句读取 Hero 的枪口之前，要从这次回调返回。
+
+再检查目标及资源的约束。PostGameplayEffectExecute 前一处 TargetCharacter 检查只保护那个分支，后面的 IsAlive 仍可能面对空指针。先决定哪些 Avatar 可参与结算，再决定限制目标还是把生命结算与角色反应拆开。效果 Spec、延迟生成结果和动画/任务资源的有效性属于下一组边缘测试。通过缺资产的配置实际走一遍，在写属性、生成 Actor 或登记回调前看到受控退出。
 
 ## 知识点详解
 

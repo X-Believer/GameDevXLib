@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://www.videogameschronicle.com/news/deathloop-leads-the-game-awards-2021-nominations/)
 
+## What you do in the game
+
+Raz is a young psychic who wants to join the Psychonauts. The basic language is that of a 3D platform game, with jumps, enemies and psychic powers. Many levels take place inside another character's mind. The routes and obstacles give you a way to discover how someone's anxieties, memories or wishes fit together. In Hollis's level, the Mental Connection ability gives thoughts positions in the space you can move through.
+
 ## Connections change traversal and the mindscape
 
 Mental Connection lets Raz travel between reachable thought nodes and link certain ideas together. The Hollis level makes the consequences of influencing those associations visible: professional and personal worries take on a very different shape once those thoughts are joined. A mechanically successful connection and a decision Raz should have made can be judged separately.
+
+Follow a thought node upward after you first discover it. Working out how to move from node to node can let Raz reach a place he could not jump to before. The game then asks what happens if he links selected thoughts. The same input that gave you a reliable route changes somebody's associations. The transformed scenery makes that consequence available to see and navigate.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2021-psychonauts-2-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Find thought nodes → Link two ideas → See the space change">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://store.steampowered.com/app/607080/Psychonauts_2/">View full-size game screenshots · Xbox Game Studios · Psychonauts 2 screenshots ↗</a></p>
+
 ## Make the consequences of a mistake spatial
 
 When a room’s shape, sound, and jumps all change, the player can feel the reach of the interference. The theme can arrive through space as well as dialogue. There is a limit to the metaphor: a strong image helps someone navigate, but treating it as the whole person would flatten the character. Additional memories and background give that exaggerated space room for a more complicated portrait.
+
+Reusing the control makes the consequence easier to understand. A tool that helped the player move also gives Raz a responsibility toward the person whose mind it affects. Smaller memories and conversations allow a fuller impression of Hollis to coexist with the exaggerated layout.
 
 ## Reporting and critical reception
 

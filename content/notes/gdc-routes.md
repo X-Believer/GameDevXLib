@@ -10,6 +10,10 @@ status: "学习路线"
 sources: [{"label":"GDC Vault 免费目录","url":"https://gdcvault.com/free"},{"label":"GDC 官方视频频道","url":"https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ"},{"label":"Game Developer 的 GDC 采访与报道","url":"https://www.gamedeveloper.com/series/gdc"}]
 ---
 
+从手头的项目问题选路线。正在做技能联机，就从一个技能的输入、服务器结果和远端反馈开始记录。正在调第三人称手感，就先留下一个能重现视野问题的场景。看完相应演讲，用表里的成果做一次最小验证。
+
+从手头的项目问题选路线。正在做技能联机，就从一个技能的输入、服务器结果和远端反馈开始记录。正在调第三人称手感，就先留下一个能重现视野问题的场景。看完相应演讲，用表里的成果做一次最小验证。
+
 | 学习目标 | 建议顺序 | 可以留下的项目成果 |
 | --- | --- | --- |
 | GAS 与多人 FPS | Overwatch 架构与 Statescript → 回滚 → Knockout City | 技能的本地、服务器和远端职责表，延迟与丢包测试记录 |

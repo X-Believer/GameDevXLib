@@ -11,6 +11,10 @@ related: []
 sources: [{"label": "Server target and game module", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplateServer.Target.cs#L6-L14"}, {"label": "Game target using the same module", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate.Target.cs#L6-L14"}, {"label": "Bundled SDK target checks", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L65"}, {"label": "Conditional branch in the GameMode", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L13-L19"}, {"label": "Stephen Ulibarri's public course outline", "url": "https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"}]
 ---
 
+Suppose the same GameMode starts a match in the editor and takes a different initialization path on a GameLift server. Identify which target and build definitions produced each running instance before tracing game logic. The source is shared, while the selected build determines what code is present.
+
+Suppose the same GameMode starts a match in the editor and takes a different initialization path on a GameLift server. Identify which target and build definitions produced each running instance before tracing game logic. The source is shared, while the selected build determines what code is present.
+
 The match starts correctly in the editor, but GameLift sees no ready process. First identify how the running executable was built. Two targets that share a GameMode source file can compile different initialization paths.
 
 ## The module name alone cannot identify the program

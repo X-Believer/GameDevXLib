@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDHeroAIController.cpp · bWantsPlayerState = true", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/AI/GDHeroAIController.cpp#L8"}, {"label": "GDHeroCharacter.cpp · AGDHeroCharacter::PossessedBy", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L77"}, {"label": "GDMinionCharacter.cpp · AGDMinionCharacter::BeginPlay", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L47"}, {"label": "Epic Games · Actor Owner and Owning Connection", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-owner-and-owning-connection-in-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-051", "gas-scenario-053", "gas-11"]
-interviewScenario: "同一关卡中 AI 英雄换控制器后没有技能，小兵照常行动。如何从 ASC 的宿主解释这个差异？"
+interviewScenario: "同一张地图既有 AI 控制的英雄，也有小兵。把敌方英雄的 Controller 换成团队的通用 AIController 后，它仍有角色模型，却拿不到启动能力。小兵保持正常。先检查哪个依赖？"
 ---
 
 ## 知识点
 
-AI 是控制方式。英雄和小兵可以使用同类控制逻辑，却有不同的 GAS 对象结构与初始化条件。
+控制器决定谁在驱动角色。这个样例还将英雄和小兵的 ASC 放在不同位置。英雄的能力、属性依托 PlayerState，小兵把 ASC 建在自己的 Character 上，所以换控制器可能只影响英雄的初始化。
 
 ## 参考回答
 
-项目的英雄 AIController 设置 bWantsPlayerState，英雄在 PossessedBy 拿到 AGDPlayerState 后才初始化 ActorInfo、属性和技能。小兵自己持有 ASC，在 BeginPlay 传入 this、this。分别记录新控制器是否生成正确类型的 PlayerState、两个 ASC 的 Owner 与 Avatar，再查授予的 Spec 数。建议先恢复英雄所需的 PlayerState 契约，然后单独比较 AI 行为树。
+查看英雄用的 AIController，它设置 bWantsPlayerState。再沿英雄 PossessedBy 观察是否拿到了 AGDPlayerState。样例在成功取得它之后才接线 ASC、设置 ActorInfo、初始化属性并发放技能。小兵直接在自己的 BeginPlay 传 this、this，所以不依赖该条件。
+
+在服务端让同一个英雄先后用原版与通用控制器，分别记录 PlayerState 的类、ASC 所在对象、Owner、Avatar 和实际授予数。确认初始化路径成立以后，再比较行为树是否发了技能请求。
 
 ## 追问
 

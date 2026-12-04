@@ -1,0 +1,139 @@
+---
+import { isEnglish } from '../lib/paths.js';
+
+interface Props {
+  headings: { text: string; slug: string; depth: number }[];
+}
+const { headings } = Astro.props;
+const title = isEnglish ? 'Article outline' : '文章大纲';
+---
+<details class="article-outline" data-article-outline data-pagefind-ignore>
+  <summary aria-label={title} title={title} aria-controls="reader-outline">
+    <svg width="20" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 4h12v17l-6-4-6 4zM9 8h6m-6 3h6"/>
+    </svg>
+  </summary>
+  <nav class="outline-panel" id="reader-outline" aria-label={title}>
+    <strong class="outline-title">{title}</strong>
+    <ol>
+      <li><a href="#reader-start">{isEnglish ? 'Article start' : '文章开头'}</a></li>
+      {headings.map(heading => <li class:list={[{'outline-subheading':heading.depth === 3}]}>
+        <a href={'#'+heading.slug}>{heading.text}</a>
+      </li>)}
+      <li><a href="#reader-sources">{isEnglish ? 'Sources and related reading' : '来源与关联阅读'}</a></li>
+    </ol>
+  </nav>
+</details>
+
+<script>
+  const outline = document.querySelector<HTMLDetailsElement>('[data-article-outline]');
+  const bookmark = outline?.querySelector('summary');
+  if (outline && bookmark) {
+    const control = outline;
+    const handle = bookmark;
+    function close(restoreFocus = false) {
+      control.open = false;
+      if (restoreFocus) handle.focus({preventScroll:true});
+    }
+    outline.addEventListener('click', event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('.outline-panel a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const id = decodeURIComponent(new URL(link.href).hash.slice(1));
+      const target = document.getElementById(id);
+      if (!target) return;
+      close();
+      const answer = target.closest<HTMLDetailsElement>('details.answer');
+      if (answer) answer.open = true;
+      requestAnimationFrame(() => {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && outline.open && !event.defaultPrevented) {
+        event.preventDefault();
+        close(true);
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (outline.open && event.target instanceof Node && !outline.contains(event.target)) close();
+    });
+  }
+</script>
+
+<style>
+  .article-outline {
+    --outline-offset: max(0px, env(safe-area-inset-left));
+    --outline-bottom: calc(var(--dock-height, 0px) + max(12px, env(safe-area-inset-bottom)));
+    position: fixed;
+    inset-inline-start: var(--outline-offset);
+    inset-block-start: clamp(104px, 38dvh, 310px);
+    z-index: 75;
+  }
+  .article-outline summary {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    min-block-size: 48px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #9f8b68;
+    border-inline-start: 0;
+    border-radius: 0 5px 5px 0;
+    background: #17252de3;
+    color: #f1d7a4;
+    opacity: .72;
+    cursor: pointer;
+  }
+  .article-outline summary::-webkit-details-marker {display:none}
+  .article-outline[open] summary,
+  .article-outline summary:hover,
+  .article-outline summary:focus-visible {opacity:1}
+  .article-outline :is(summary,a):focus-visible {outline: 2px solid #f1d7a4; outline-offset: -3px}
+  .outline-panel {
+    position: fixed;
+    inset-inline-start: calc(var(--outline-offset) + 44px);
+    inset-block-start: max(12px, env(safe-area-inset-top));
+    inset-block-end: var(--outline-bottom);
+    inline-size: min(25rem, calc(100vw - var(--outline-offset) - 54px));
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(.75rem, 3vw, 1.4rem);
+    background: #141f26;
+    color: #e7eeec;
+    border: 1px solid #55656d;
+    box-shadow: 6px 8px 27px #080f17ba;
+  }
+  .article-outline[open] .outline-panel {animation: outline-enter 185ms ease-out both}
+  @keyframes outline-enter {
+    from {transform: translateX(calc(-1 * min(25rem, 100vw)));opacity:0}
+    to {transform: translateX(0);opacity:1}
+  }
+  .outline-title {display:block; padding: .25rem 0 .8rem; color:#f1d7a4; border-bottom:1px solid #50616a; font-size:1.15rem}
+  .outline-panel ol {margin:.25rem 0 0;padding:0;list-style:none}
+  .outline-panel a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: .35rem .5rem;
+    border-bottom: 1px solid #30434d;
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+  }
+  .outline-panel a:hover {background: #24353e; color: #f1d7a4}
+  .outline-subheading {padding-inline-start: .9rem}
+  @media (max-width: 500px) {
+    .article-outline summary {
+      justify-items: start;
+      padding-inline-start: 4px;
+      background: linear-gradient(to right, #17252de8 60%, #17252d00);
+      border-inline-end: 0;
+    }
+  }
+  @media (max-height: 320px) { .article-outline {inset-block-start:72px} }
+  @media (prefers-reduced-motion: reduce) { .article-outline[open] .outline-panel {animation:none} }
+  @media print { .article-outline {display:none} }
+</style>

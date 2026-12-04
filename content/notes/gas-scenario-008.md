@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDHeroCharacter.cpp · AGDHeroCharacter::BindASCInput", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L313"}, {"label": "GDHeroCharacter.cpp · ASCInputBound = true", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L321"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-007", "gas-scenario-009", "gas-1"]
-interviewScenario: "本地重绑方案为同一个角色创建新的 InputComponent，再调用 SetupPlayerInputComponent。移动轴已恢复，ASC 也有效，所有能力键却失灵。怎样验证旧的绑定标志？"
+interviewScenario: "本地玩家不更换 Pawn，但按键配置流程替换了 InputComponent，并重新跑 SetupPlayerInputComponent。移动成功，冲刺、跳跃等绑定到 ASC 的能力键都失灵。为什么 ASCInputBound 还会显示已绑定？"
 ---
 
 ## 知识点
 
-布尔值只能回答是否曾成功绑定。它没有标识当时是哪一个输入组件，也不能说明该对象仍是当前组件。
+设置移动轴和建立技能绑定，会写进某个具体的 InputComponent。ASCInputBound 保存是否已经成功绑定过的布尔值。组件替换时，两者会指向不同的生命周期。
 
 ## 参考回答
 
-给首次绑定和组件替换后的第二次调用分别打印 InputComponent 地址和 ASCInputBound。对同一个角色对象，第一次成功后标志为真，第二次会跳过 GAS 绑定，而轴绑定仍在 SetupPlayerInputComponent 中执行。若产品需要支持组件替换，可记录已绑定组件并在对象变化时办理解除、重绑。对同一组件连续调用两次以及替换一次分别计数，避免同时留下两份回调。
+样例在 SetupPlayerInputComponent 和 OnRep_PlayerState 都尝试 BindASCInput，谁先凑齐 ASC 和有效组件就绑定，然后置 ASCInputBound。替换组件后，移动输入写进新对象，而 BindASCInput 因标志为真跳过。支持换组件时，可以记录上次建立技能绑定的组件。对象确实变化后，在必要处移除旧绑定并给新对象建立一份。
+
+给每次 Setup 与 BindASCInput 记组件对象标识、布尔状态、注入的技能绑定计数。连续两次调用同一个组件应只建一份，再给新组件调用时它也要刚好得到一份。把旧组件保留到测试结束，有助于查重复触发。
 
 ## 追问
 

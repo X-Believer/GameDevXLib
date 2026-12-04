@@ -14,6 +14,8 @@ sources: [{"label": "Tim Keenan · Old Devices and Command Line Q&A", "url": "ht
 
 ## From two people's space salvage to a single console
 
+In Duskers you are the operator sending drones into abandoned freighters to recover supplies. Orders at the console have consequences for a hatch, a corridor or a particular machine. When power and spare parts are running low and the ship contains something dangerous, that distance from the drone changes how much you can see and how directly you can help.
+
 Tim Keenan initially envisioned a cooperative exploration of abandoned ships: one person in the control room, another on board the ship. When considering the scale of development, he decided to keep himself as the control room operator, while assigning his companion to act as a controllable drone. As the concept of abandoned ships and outdated equipment took shape, the originally playful nature of the partnership turned into a sense of loneliness and unease. [Keenan Discusses Concepts and Old Equipment](https://www.gamedeveloper.com/design/road-to-the-igf-misfits-attic-s-i-duskers-i-)
 
 ## One command explains both what I can do and where I am located.

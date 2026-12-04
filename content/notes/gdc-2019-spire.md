@@ -12,6 +12,8 @@ related: ["gdc-2019","gdc-2012"]
 sources: [{"label":"GDC 官方录像","url":"https://www.youtube.com/watch?v=7rqfbvnO_H0"},{"label":"GDC 讲义","url":"https://media.gdcvault.com/gdc2019/presentations/Giovannetti_Anthony_SlayTheSpire.pdf"},{"label":"社区机器转录","url":"https://dklassic.github.io/GDC-transcript/?v=7rqfbvnO_H0"}]
 ---
 
+《杀戮尖塔》每场战斗结束后可能给玩家新的卡牌。选进牌组后，它会和现有卡牌一道进入下一场的抽牌循环，因此奖励出现的时机和原来的牌组都影响使用结果。这场演讲从一个实际数据问题切入，解释开发者怎样在看见胜率之后检查它为何升高。
+
 **GDC 2019 · Anthony Giovannetti · Mega Crit Games**  
 **阅读依据**　通读整场公开英语机器转录，覆盖开场、主讲和约 22:33 至 35:19 的现场问答，同时核对大会的 22 页讲义。机器转录有专名误听和结尾重复，以下时间为回看起点。原始录像、讲义与转录可以对照阅读。[GDC 录像](https://www.youtube.com/watch?v=7rqfbvnO_H0) · [大会讲义](https://media.gdcvault.com/gdc2019/presentations/Giovannetti_Anthony_SlayTheSpire.pdf) · [带时间轴的社区转录](https://dklassic.github.io/GDC-transcript/?v=7rqfbvnO_H0)
 

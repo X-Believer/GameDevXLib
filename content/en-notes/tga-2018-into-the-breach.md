@@ -22,18 +22,28 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2018)
 
+## What you do in the game
+
+Into the Breach is a turn-based tactics game in which you command three mechs on compact eight-by-eight battlefields. Islands are under attack by giant creatures called the Vek. Hold out for a fixed number of turns and protect objectives such as buildings or a train. Damage to powered buildings can drain the grid that sustains the campaign, so one careless turn can leave less margin for the next map. In each round you can arrange movement and attacks after inspecting the enemy's announced intentions.
+
 ## Read the threat, then change the board
 
 Enemy attacks show their targets before the player acts. When two creatures threaten two buildings, a cannon with knockback may shift one attacker so its blow lands on the other. That only works if you have checked the terrain, target positions, and resolution order. Many apparent dead ends hide a solution in a weapon’s secondary effect.
+
+Say a creature has prepared a strike against an occupied building and your cannon can push it. Check where that move would leave the creature pointing and what the next tile would collide with. If the new line runs through another creature, its own attack may finish the job. You might accept damage to a mech when a push still threatens a building. The same shot can change where a unit stands, who takes the next hit and where another unit can intervene.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2018-into-the-breach-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Read telegraphs → Push an attacker → Redirect the strike">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://www.subsetgames.com/itb.html">View full-size game screenshots · Subset Games · Into the Breach screenshots ↗</a></p>
+
 ## Clear information makes sacrifices meaningful
 
 Once threats are legible, deciding what to sacrifice becomes the challenge. Taking a hit on a mech and accepting grid damage are both explainable outcomes. A compact board lets one move revise several attacks, so a small cast still produces complex turns. Such a design depends on legible collision, electrical chains, and turn order. If any are poorly signaled, a logical loss can feel arbitrary.
+
+The grid gives these temporary sacrifices a longer horizon. A player who takes damage to a mech should be able to show what survived because of the decision. Telegraphs have a heavy responsibility here, since the board must let you reconstruct the order, collision and lasting costs of a turn.
 
 ## Reporting and critical reception
 

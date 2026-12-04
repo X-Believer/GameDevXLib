@@ -12,6 +12,10 @@ status: "开发与本地化访谈对读"
 sources: [{"label": "Original Interview with Nintendo Japan · Team9 and Flyhigh Works", "url": "https://www.nintendo.com/jp/topics/article/ed6f532f-c51d-419a-b5f6-b649ce44e672", "interview": {"format": "Public Interview Text", "guest": "Team9 / Flyhigh Works"}}]
 ---
 
+Team9's Word Game places written characters in the spaces its protagonist walks through. A character carries meaning, occupies a place on screen and can sometimes be moved or split. That gives the Japanese localization team several things to preserve at once and explains why a difference of two characters matters in its interview.
+
+Team9's Word Game places written characters in the spaces its protagonist walks through. A character carries meaning, occupies a place on screen and can sometimes be moved or split. That gives the Japanese localization team several things to preserve at once and explains why a difference of two characters matters in its interview.
+
 ## Even if the sentences are coherent, the mechanism may still malfunction.
 
 In the regular menu, lengthening sentences often affects layout. In "Text Game," players stand next to the characters and can move, split, or combine them; with more characters, even the accessible areas may change. Team9 discussed using square Chinese characters as visual elements during an interview with Nintendo. Flyhigh Works, responsible for the Japanese localization, explained that they need to balance the number of characters and sentence meaning, striving to keep the length difference within two words in many cases. This is the standard set by the team for this work; whether it fits within one grid still depends on the specific level. [Questions and answers regarding word count and layout in interviews](https://www.nintendo.com/jp/topics/article/ed6f532f-c51d-419a-b5f6-b649ce44e672)

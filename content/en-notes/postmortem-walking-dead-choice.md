@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label": "Kevin Bruner · \"The No Good Choice\" game mechanic, originally published in March 2013, reissued in 2024, available in \"The No Good Choice\" game mechanic", "url": "https://www.gamedeveloper.com/design/classic-postmortem-telltale-games-the-walking-dead-2012"}]
 ---
 
+Telltale’s The Walking Dead follows Lee, a survivor trying to protect a young girl named Clementine and travel with adults who have little reason to trust one another. An argument is a scene a viewer can watch. For the person holding the controller, it can also be the moment they have to decide who the group will take with it.
+
 ## When is it worth letting players express their opinions?
 
 The following text discusses the plot choices made in the second and third episodes of the first season. Kevin Bruner recalls that in the third episode, there was a serious conflict within the team. The initial plan was to use an external threat to force everyone back into the vehicle. Once this was arranged, players would be forced to accept that one member would continue to accompany them. The team ultimately allowed players to decide on the spot whether to stay or not. The decision was significant because players already had strong opinions about the matter, and both choices could lead to consequences that needed to be addressed. [The rewriting process for the third episode selection](https://www.gamedeveloper.com/design/classic-postmortem-telltale-games-the-walking-dead-2012)

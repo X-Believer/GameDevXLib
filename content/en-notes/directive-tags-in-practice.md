@@ -11,6 +11,10 @@ related: ["gas-3", "unreal-directive"]
 sources: [{"label": "Unreal Directive · Gameplay Tag Patterns", "url": "https://unrealdirective.com/resources/gameplay-tags/patterns/"}, {"label": "GASDocumentation · Gameplay Tags", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"}, {"label": "Epic Games · FGameplayTagContainer - Level Matching and Exact Matching", "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer"}]
 ---
 
+The exercise follows a character firing and receiving a disabling effect. Gameplay Tags are hierarchical names a project assigns to actions, states or events. A character can own a state tag, while an ability can carry a tag that identifies its kind. Start by asking who holds the tag and when the query runs.
+
+The exercise follows a character firing and receiving a disabling effect. Gameplay Tags are hierarchical names a project assigns to actions, states or events. A character can own a state tag, while an ability can carry a tag that identifies its kind. Start by asking who holds the tag and when the query runs.
+
 ## Split a Dizziness into Two Moments
 
 When a character is charging and experiences dizziness, there are typically two requirements in design: the ongoing charge must be interrupted, and pressing the charge button afterward cannot restart it. The first requirement involves finding and canceling any active skills; the second requires checking the owner's status every time the skill is activated afterward. If only the second requirement is implemented, the character will exhaust the skill they were just using when experiencing dizziness. [GAS: ability blocking and cancellation](https://unrealdirective.com/resources/gameplay-tags/patterns/)

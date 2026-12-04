@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label": "Mark Cooke · Two Sessions on \"Feedback Made Easy\" and \"Solo vs Co-op\"", "url": "https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access"}]
 ---
 
+Inkbound is a turn-based tactics game that can be played alone or cooperatively. Players build up their abilities during a run, then make decisions about positioning and enemy threats each turn. Two players can report an unavailable button while playing with entirely different parties, abilities, and combat states. Capturing that context is one reason to put the feedback form inside the game. [Shiny Shoe’s Steam description](https://store.steampowered.com/app/1062810/Inkbound)
+
 ## What can screenshots show to players, and what can save files reveal?
 
 Mark Cooke notes that the PC version of Inkbound allows players to submit feedback directly within the game. Players can write down their issues, and the system will incorporate screenshots, logs, save files, and some game states into the report. For example, if someone says "the turn button is broken," a screenshot could show that the button is grayed out, the save file might indicate that some actions are still pending, and the log would help identify the specific operations that just occurred. Each of these three elements supports different troubleshooting steps, allowing players to focus on the most relevant technical details without having to leave the game to determine which one is most important. [Feedback entry design for the production team](https://www.gamedeveloper.com/production/postmortem-inkbound-s-journey-in-early-access)

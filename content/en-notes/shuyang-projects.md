@@ -10,6 +10,10 @@ sources: [{"label":"GAS_Learning_Throne","url":"https://github.com/X-Believer/GA
 related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8","piccolo-component-overrides"]
 ---
 
+The project links are organized by development problem. Start with a sample that has a clear input and damage result when studying networked abilities. For editor tooling, start with an action a designer regularly repeats. The table points you to a repository where each problem can be followed in code.
+
+The project links are organized by development problem. Start with a sample that has a clear input and damage result when studying networked abilities. For editor tooling, start with an action a designer regularly repeats. The table points you to a repository where each problem can be followed in code.
+
 ## About Shuyang
 
 I'm Shuyang Xing, an Unreal Engine game developer. Give me a multiplayer gameplay bug, a stubborn ability, or a tool that slows a designer down, and I want to know exactly what happens between the input and the result. This archive is where I connect those questions to code, experiments, and the developers who shaped my thinking.

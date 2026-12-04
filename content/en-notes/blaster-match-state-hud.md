@@ -13,9 +13,13 @@ sources: [{"label": "Personal Implementation · Server-Side Notification Control
 
 When testing with two windows, there is a phenomenon that can easily lead to confusion: the host's scoring interface appears, but the client is still waiting to start. First, print out the current stage of the game on both the server and the remote side. If both are already in the InProgress state, proceed to check the controller creation process. If the remote side is still in the WaitingToStart state, start by investigating how the stage reached the controller. This approach can significantly reduce the number of troubleshooting paths needed.
 
+Blaster is the course’s networked shooter. A match moves through warmup, active play and the result period. The GameMode advances that state on the server, and each player controller translates the current phase into the panel its player sees. In a two-window test, identify which display belongs to a remote client. The host showing the correct panel does not establish what the other controller received.
+
 ## At the same stage, the host and the remote side use different entry points.
 
 After the server's GameMode changes phase, it enumerates the player controllers and passes the new phase to each one. Every controller stores MatchState. On a remote client, replication triggers OnRep_MatchState, which dispatches to the handler for the received value. On entering InProgress, this implementation checks the HUD and any existing character overlay, creates the overlay if needed and hides the warmup announcement. Reaching this branch on the host proves only that the server-side path works. [Server notification to controllers](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameMode.cpp#L61-L72) · [Dispatching state and creating widgets](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L709-L774)
+
+Separate the transition into the server deciding to start, the remote controller receiving that state, and the controller presenting its active-play panel. If the receive and presentation events are far apart, log whether the HUD and its child widget exist at that moment. That makes it possible to distinguish a UI that became ready late from a slow state update.
 
 ## What will be received upon joining later?
 

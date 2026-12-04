@@ -14,6 +14,8 @@ sources: [{"label":"Kitty Calis · Distilling progression into one-minute bites"
 
 ## 倒计时归零，哪些东西还应该记得？
 
+游戏从角色捡起一把受诅咒的剑开始。你用鸟瞰视角离开小屋，寻找能去的地点、能对付的障碍和前进需要的物品，六十秒后重新出发。下一轮可以再走熟悉的一条岔路，却会因为新物品或捷径抵达原先来不及去的地方。每轮的距离变化是理解这篇访谈的切入点。
+
 Kitty Calis 说，《Minit》从 Jam 原型出发，团队不断给游戏增加限制，从时长、控制到黑白画面都变得明确。角色每次只能活动一分钟，但已经取得的物品能保留，例如加速的鞋子和浇水壶，开通的秘密传送路线也能帮助下次冒险。时间重置带来新的节奏，玩家的选择仍能在世界上留下后果。[关于一分钟进展的问答](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
 
 ## 同一条路第二次走，理由应该发生变化

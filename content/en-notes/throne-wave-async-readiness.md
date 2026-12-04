@@ -13,9 +13,13 @@ sources: [{"label": "Personal Implementation · Asynchronous Request Submission 
 
 By repeatedly playing through the editor, I always encounter new enemies at the end of the countdown. If I switch to a different machine to load this level, can the same countdown still ensure that the enemies are already present? First, write down two times on paper: the moment when gameplay allows for their appearance, and the moment when resources are truly ready. Only when the latter is later than the former, does the difference between the two become apparent.
 
+Throne’s survival mode alternates between preparation time and enemy waves. The countdown sets the gameplay rhythm and lets players prepare for the next encounter. The data table specifies which enemy classes a wave will need, while a separate resource request brings those classes into memory. A class that stayed cached across editor runs can hide the difference on a machine loading the level for the first time.
+
 ## How does a soft reference become a generable class?
 
 The data table stores soft class references. PreLoadNextWaveEnemies clears the previous wave's mapping, then requests an asynchronous load for every non-null reference in the current wave. The completion callback writes the reference-to-class entry only after it receives the class. TrySpawnWaveEnemies later retrieves it with FindChecked. Issuing the request early can overlap the wait with other work, but the entry is unavailable until the callback arrives. [Submitting asynchronous requests per wave](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Gamemodes/ThroneSurvivalGameMode.cpp#L110-L130) · [Retrieving a class from the preload map](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Gamemodes/ThroneSurvivalGameMode.cpp#L154-L163)
+
+For one wave, log the classes it needs next to those already loaded. If one class is missing at zero, you can see exactly why the spawning code lacks all of its inputs. Repeat the same check with warmed resources. Comparing those two timelines helps identify whether the wait belongs to the game’s preparation period or to a particular completion callback.
 
 ## What can a slow resource reveal?
 

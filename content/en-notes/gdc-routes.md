@@ -10,6 +10,10 @@ status: "学习路线"
 sources: [{"label": "GDC Vault Free Catalog", "url": "https://gdcvault.com/free"}, {"label": "GDC Official Video Channel", "url": "https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ"}, {"label": "GDC Interviews and Reports from Game Developer", "url": "https://www.gamedeveloper.com/series/gdc"}]
 ---
 
+Choose a route around a problem already present in your project. For a networked ability, trace one input through to the server's result and remote feedback. For third-person feel, record a place where the camera loses important information. Use the suggested deliverable to test what the talks taught you.
+
+Choose a route around a problem already present in your project. For a networked ability, trace one input through to the server's result and remote feedback. For third-person feel, record a place where the camera loses important information. Use the suggested deliverable to test what the talks taught you.
+
 | Learning objectives | Suggested Order | Resizable project outputs |
 | --- | --- | --- |
 | GAS and Multiplayer FPS | Overwatch Architecture and Statescript → Rollback → Knockout City | Local, server, and remote responsibility tables for skills, delay and packet loss test records |

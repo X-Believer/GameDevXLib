@@ -22,18 +22,30 @@ sources:
 
 [Nomination record](https://gameinformer.com/2026/11/17/here-are-the-nominees-for-the-game-awards-2026)
 
+## What you do in the game
+
+007 First Light follows James Bond before he earns the number. Still a young operative, he undertakes infiltrations and investigations in third person, observing guards and selecting routes and gadgets before handling the action when conditions change. This article looks at infiltration, especially how a player who has already attracted notice can keep pursuing a goal through a performance of belonging or a new use of the environment.
+
 ## Being spotted gives you another move
 
 At a restricted door, the player can watch a guard's sightline and use a distraction to create a gap, or talk past certain guards with a bluff. An exterior route may offer handholds around the checkpoint. These approaches make different kinds of openings legible. One buys a moment when the guard is looking away. Another buys a moment when the guard is willing to hear an explanation.
+
+At a gala, notice guests going upstairs and staff looking after a restricted door. Find a path that lets you see what the guard is doing. A distraction can open a moment inside while an exterior route can give you something to climb around the checkpoint. When somebody has begun questioning you, a bluff only works in suitable encounters, so the person’s response tells you whether to continue. A spatial problem can become a small social one within a few seconds.
+
+Prior route knowledge changes how much risk that choice carries. If you have seen a second exit, you can approach somebody suspicious with a better fallback. A good gadget may create time by moving attention away from the problem. A fixed dialogue reward repeated everywhere would leave movement and social mechanics separate. Here, observing a corridor first can be part of the plan to bluff if necessary.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2026-007-first-light-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Read the guard → Choose a route → Take the opening">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://store.steampowered.com/app/3768760/007_First_Light/">View full-size game screenshots · IO Interactive · 007 First Light on Steam ↗</a></p>
+
 ## Make room to recover from mistakes
 
 The pleasure is in recovering from a decision you just made. You can size up the guard and decide whether to maintain the act, take another route, or fight. A slip can become a story about how you got away with it. That only works with clear feedback. If one excuse works on everyone, or you can only guess who will believe you, the recovery loses its strategic value.
+
+I would compare two visits to the same checkpoint. One focuses on avoiding notice. The other asks whether the original destination stays reachable once something goes wrong, and what information lets the player change course. A short, readable stage between suspicion and open combat gives an individual mistake room to become part of the player’s spy story.
 
 ## Reporting and critical reception
 

@@ -16,6 +16,8 @@ related: ["gdc-2012-decisions","gdc-2010-social-context"]
 
 **阅读材料。** Ernest W. Adams 在 2007 年 3 月 9 日 GDC 讲演后整理了近似全文。本文使用大学公开存档卷二附录 Q，从开头的难度问题、无挑战游玩读到最后对互动故事的要求，覆盖印刷页 166–185，对应 PDF 页 168–187。作者明确区分了整理稿与现场逐字记录。[附录 Q 起页](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168) · [讲者的场次说明](https://www.designersnotebook.com/Lectures/lectures.htm)
 
+只有一张通关统计表时，很难知道玩家的失败发生在读规则、找解法还是执行解法的阶段。Adams 在 2007 年的讲稿针对这类情况讨论难度。下文的倒计时谜题只是一个可一次改动一个变量的例子，读者可以把自己的任务换进去。[作者讲稿所在的大学存档](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168)
+
 ## 找到“难”发生的那一步
 
 Adams 首先拆开任务本身所需的技能和施加给玩家的时间压力。二者还受到系统提供的能力、玩家在本作内积累的经验，以及玩家原有经验等影响。比如让两人都在同一天解锁新工具，不代表两人的体感难度会同时下降相同幅度。有人已从前几关学会分辨图案，有人仍在学习怎样操作工具。讲稿里的加减关系帮助设计师提出原因，不提供一种能把数独和动作游戏换算成同一个难度分数的方法。[印刷页 167–170，六项因素](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=169)
@@ -25,6 +27,8 @@ Adams 首先拆开任务本身所需的技能和施加给玩家的时间压力�
 ## 有些互动值得保留，即使没有失败条件
 
 中段讲到虚拟旅行、从不同视角体验同一场景，以及类似科学博物馆的互动。共同点是玩家愿意尝试一个动作，因为想看发生什么。设计关卡时可以问：若取消倒计时和积分，这件事还有没有让人想试第二遍的反馈？例如在一座纸面花园里移动观察点，看原本遮住的景物逐渐显现。这项原创练习用来辨认探索本身的回报，很适合放在两段高压挑战之间。[印刷页 171–181，无挑战游玩与观察](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=173)
+
+有时同一名玩家的第二次测试会显得简单，因为他已经知道第一条规则，或练过输入。试验报告中应写明每个人玩过哪些版本。若要看没有挑战时是否有探索乐趣，也可以先让新手遇见那个装置，避免他只把装置认成会扣分的机关。
 
 ## 技巧失败和有意选择，适合承担不同的剧情后果
 

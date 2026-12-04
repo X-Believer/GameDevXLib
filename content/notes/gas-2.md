@@ -1,6 +1,6 @@
 ---
 title: "属性基础值与当前值"
-subtitle: "Attribute 的 BaseValue 和 CurrentValue 有何区别？PreAttributeChange 与 PostGameplayEffectExecute 应各处理什么？"
+subtitle: "同一个角色的速度属性从 600 临时变成 750，效果结束后又回到 600。怎样用这三次读数解释 BaseValue、CurrentValue 与属性回调？"
 kind: "面试题"
 year: ""
 group: "基础概念"
@@ -13,7 +13,9 @@ sources: [{"label":"属性集实现","url":"https://github.com/tranek/GASDocumen
 
 ## 参考回答
 
-BaseValue 是属性的基础值；CurrentValue 是叠加当前有效修饰后的使用值。持续性加速可改变当前计算结果，Instant GE 通常改基础值。`PreAttributeChange` 适合约束即将呈现的值，例如本项目把 `MoveSpeed` 限在 150～1000，并在最大生命值变化时按比例调整当前生命值；它并不能代替对所有写入路径的校验。`PostGameplayEffectExecute` 用来处理 GE 执行后的结果：本项目读取临时 `Damage` 属性，将它清零，再扣 `Health` 并钳制到 `[0, MaxHealth]`。
+假设没有其他修饰，角色的 MoveSpeed 基础值是 600。给他一份非周期、持续性的 +150 加速效果，有效期间读取的 CurrentValue 是 750，BaseValue 仍是 600。效果结束、贡献撤掉以后，CurrentValue 回到 600。换成一次瞬时 +150 的效果，执行时修改的是基础值。
+
+接下来按修改路径找回调。样例在 PreAttributeChange 把即将呈现的 MoveSpeed 限在 150 到 1000，并在 MaxHealth 改变时处理保持血量比例。真正执行了一次伤害 GE 时，PostGameplayEffectExecute 消费临时 Damage、清零，再扣 Health 并把它钳在有效范围。审查某个写入时，先弄清它来自执行还是活动修饰的聚合，再确认有无对应的约束。
 
 ## 知识点详解
 

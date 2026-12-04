@@ -21,6 +21,10 @@ sources:
   url: https://globalgamejam.org/ggj-success-stories
 ---
 
+Screencheat is a split-screen shooter in which opponents' characters are invisible on your own view. You infer where somebody is by looking at the room shown on their part of the screen. A layout that ordinarily just separates views becomes a source of positional information, and the map must make that information readable.
+
+Screencheat is a split-screen shooter in which opponents' characters are invisible on your own view. You infer where somebody is by looking at the room shown on their part of the screen. A layout that ordinarily just separates views becomes a source of positional information, and the map must make that information readable.
+
 ## What can a glimpse of someone else’s room tell you?
 
 Other characters are invisible. The players can see the environment on each other’s screens. Designer Nicholas McDonnell describes maps divided into color zones, with distinctive structures and smaller landmarks to narrow down a location. Garden, for instance, has two facing mansions linked by an underground passage. Scenery must help someone place a single cropped view back onto the whole map. [Designer on maps and split screen](https://blog.playstation.com/archive/2015/04/16/cheat-way-victory-ps4-bound-shooter-screencheat/)

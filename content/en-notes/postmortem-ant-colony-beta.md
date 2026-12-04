@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label": "Mike Connor · Quality over Quantity and Optional Betas", "url": "https://www.gamedeveloper.com/design/postmortem-how-empires-of-the-undergrowth-came-together-in-over-7-years-of-early-access"}]
 ---
 
+In Empires of the Undergrowth, you expand a nest, send workers for food, and direct colonies into battle. Changing the resources an ant requires can affect when a colony can reinforce and whether it can protect its queen. Testers willing to start a fresh run for that change and early-access players trying to finish a campaign need different release cadences. [The developer’s Steam description](https://store.steampowered.com/app/463530/Empires_of_the_Undergrowth/)
+
 ## Who's time is spent on each delivery?
 
 Community Manager Mike Connor noted that creating a complete package for release requires at least one developer to spend a day, and the process can take even longer if issues arise. Some players are eager to test new content, while others prefer to pay for a full experience during the beta phase. If updates are released immediately after any numerical balance changes, feedback from both groups can easily mix together, leading to fragmented development time. [Connor's review of the payout costs and player expectations](https://www.gamedeveloper.com/design/postmortem-how-empires-of-the-undergrowth-came-together-in-over-7-years-of-early-access)

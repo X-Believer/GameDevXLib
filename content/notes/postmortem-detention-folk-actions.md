@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label":"Tiff Liu · 文化背景、民俗机制及仪式叙事三组案例","url":"https://www.gamedeveloper.com/design/detention-postmortem-localizing-a-taiwanese-game-for-western-audiences"}]
 ---
 
+《返校》是一款以台湾戒严时期的架空校园为背景的点击式恐怖冒险。玩家在教室和走廊之间调查，用找到的物件和笔记应付眼前的危险。读过某种禁忌的人或许马上知道该怎么避开灵体。第一次听说它的人，需要先从校内的线索学会一个可执行的动作。[赤烛游戏的资料页](https://redcandlegames.com/presskit/sheet.php?p=detention)
+
 ## 玩家需要先明白哪一件事？
 
 面对陌生的灵体，玩家最急于知道的是眼下能怎么做。赤烛成员 Tiff Liu 在复盘里区分了笔记的两种用法。有些条目给出求生或解谜线索，有些借校园里的陈设、告示补充社会背景。若把故事资料和紧急操作都挤进同一个长段落，首次面对危险的人很可能两样都读不进去。[开发者所举的笔记与告示案例](https://www.gamedeveloper.com/design/detention-postmortem-localizing-a-taiwanese-game-for-western-audiences)

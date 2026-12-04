@@ -11,6 +11,10 @@ sources: [{"label":"Pearson / Peachpit · 第五章节选，第 79–96 页","ur
 related: ["book-internal-economy"]
 ---
 
+设想玩家在制作台上点下一次按钮，配方要两块木板和一枚铆钉。库存里木板够，铆钉缺一个。先看界面应给出怎样的结果，再用《Game Mechanics》里的资源流图标出物品所在的库存和转移发生的时刻。
+
+设想玩家在制作台上点下一次按钮，配方要两块木板和一枚铆钉。库存里木板够，铆钉缺一个。先看界面应给出怎样的结果，再用《Game Mechanics》里的资源流图标出物品所在的库存和转移发生的时刻。
+
 木工台上写着“木板 × 2，铆钉 × 1”。你有两块木板，没有铆钉。按下制作后，箱子没出现，木板却不见了。可能确实有漏洞，也可能工作台已经开工、只是没有把材料预留状态显示出来。要决定该改哪里，先得说清这次点击究竟允许哪一笔资源转移。
 
 **阅读范围。** 本文依据英文版《Game Mechanics: Advanced Game Design》第五章 *Machinations* 的出版社节选，印刷页 79–96。节选到转换器说明为止。下面的工作台、库存数字和测试步骤是本站例子。[第五章公开 PDF](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf) · [全书目录](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273)

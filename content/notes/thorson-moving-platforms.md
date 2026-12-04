@@ -13,6 +13,8 @@ sources:
     url: "https://www.maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html"
 ---
 
+在《蔚蓝》里，玛德琳可以贴在墙面，也可以站在会移动的平台上。假如她扒着活动墙的侧面，墙一动，游戏就要把她向同一方向带走。若墙正朝她压过来，同样的一格位移又该把她推开。两种反馈差在计算顺序，背后则是它与《TowerFall》共用的一套像素碰撞做法。
+
 ## 墙在第五个像素，角色每步只走 0.26，怎么碰得到？
 
 Maddy 为两款平台游戏选了一个约束：角色与实体平台的碰撞盒按整数像素摆放，速度可以有小数。移动层接收本次位移，把小数存到下一次；角色自行决定重力、速度和撞墙后的行为。在有障碍的轴上，移动层每走一像素都检查下一格。这样，慢速角色不必靠放大碰撞盒或抖动来表达小数位置。[作者关于 Actor 的实现](https://www.maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html)

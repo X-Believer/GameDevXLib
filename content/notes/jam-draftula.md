@@ -11,6 +11,8 @@ status: "评委入选记录与作者说明对读"
 sources: [{"label":"Draftula · 作者发布页","url":"https://joespacio.itch.io/draftula"},{"label":"GMTK 2025 · Mark’s Favourites","url":"https://itch.io/jam/gmtk-2025/results"}]
 ---
 
+《Draftula》以 GMTK Game Jam 2025 的循环主题为背景。玩家每一轮给伯爵搭一座城堡，需要决定眼前的房间怎样接到已有布局里。到了下个世纪，能留下的成长会改变新一轮有哪些房间可用，这让一次摆放同时牵涉眼前和之后的计划。
+
 ## 两种建造，两个回报时刻
 
 伯爵每隔一百年归来，先要给自己建起城堡。作者说明，放置房间的位置影响加成，世纪之间又可以花宝石获得新房间，让城堡逐步建得更高。玩家眼前能摆什么，和下次回来有哪些牌可打，属于两个时间尺度。本文依据 Jam 版作品说明，作者另列了完整版试玩入口。[作者作品页](https://joespacio.itch.io/draftula)

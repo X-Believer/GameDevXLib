@@ -1,6 +1,6 @@
 ---
 title: "How do Gameplay Tags represent character state?"
-subtitle: "How do tags, effects and abilities work together to block activation or cancel an ability that is already running?"
+subtitle: "A hero is stunned while preparing to fire. An effect keeps that state active, during which some abilities stop or cannot start. Use that sequence to explain the roles of effects, abilities and Gameplay Tags."
 kind: "面试题"
 year: ""
 group: "基础概念"
@@ -13,7 +13,9 @@ sources: [{"label": "Firing ability", "url": "https://github.com/tranek/GASDocum
 
 ## Interview answer
 
-A boolean works well for a single flag. For states such as stunned, dead, or aiming down sights, several systems may grant a state, query it, or react when it clears. Hierarchical Gameplay Tags give those systems a shared vocabulary. A Gameplay Effect can grant a tag for its lifetime, and a Gameplay Ability can declare which tags block activation. The server still decides authoritative outcomes such as applying damage and granting abilities.
+Start with the source of the state. A gameplay effect (GE) can grant State.Debuff.Stun to the Ability System Component (ASC) for as long as the effect is active. When the tag arrives, the project can choose which running gameplay abilities (GAs) to cancel. Another press of Fire then goes through the activation rules, which inspect whether the ASC still owns stun. These are three points in time: the effect granting the state, cancellation of existing activity and a new activation check.
+
+Tags give those systems a shared state they can query. If effects A and B both grant stun, ending A can leave B's contribution in place. A boolean solution would need to track which sources set it and which have expired. State queries still work alongside the authority rules for applying damage or granting an ability.
 
 In the UE 5.3 sample, `UGDGameplayAbility` includes the stun tag in `ActivationBlockedTags`. A newly stunned player also needs a way to interrupt abilities that are already running. `AGDPlayerState::StunTagChanged` handles the transition from no stun to a positive stun count. It calls `CancelAbilities` for abilities matching `Ability`, excluding those marked `Ability.NotCanceledByStun`. The character's death path likewise cancels abilities and adds `State.Dead`. [Base ability defaults](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L9-L17) · [Player stun callback](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L390-L401)
 

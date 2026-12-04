@@ -1,6 +1,6 @@
 ---
 title: "Gameplay Tags 如何描述角色状态"
-subtitle: "GameplayTag、GE 和 GA 的阻挡/取消关系怎么理解？为什么不用一组布尔值表示“眩晕、死亡、瞄准”？"
+subtitle: "英雄在准备开火时被眩晕。眩晕由效果维持，期间其他技能可能被停止或无法开始。用这次过程解释 GE、GA 和 Gameplay Tag 怎样分工。"
 kind: "面试题"
 year: ""
 group: "基础概念"
@@ -13,7 +13,9 @@ sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentat
 
 ## 参考回答
 
-Tag 是分层命名的状态标识，可用于技能激活要求、阻挡、取消及效果条件；GE 可以授予状态或修改属性，GA 决定能否激活及执行过程。布尔值也能表示简单状态，但随着多个系统共同读写、持续时间和组合条件增多，Tag 更容易集中查询和声明规则。不能把 Tag 当成自动权威判定：造成伤害、授予技能等仍须遵守服务器权威。
+先看状态怎么产生。Gameplay Effect（GE）可以在生效期间给角色的能力系统组件 ASC 授予状态标签，例如 State.Debuff.Stun。角色现有的 Gameplay Ability（GA）能否继续，由项目在眩晕出现时筛选需要取消的能力。此后再次按开火键，能力的启动条件会检查 ASC 当前是否仍持有眩晕。这个过程分别经过效果授予、活动能力取消和新激活的资格判断。
+
+标签让几套规则共享同一个可查询的状态。若 A 和 B 两份独立效果都给眩晕，A 结束后 B 仍能维持它。简单的布尔开关要额外记录是谁设的、哪些来源已撤回。使用标签也要明确同步与权威，伤害和能力授予仍各走自己的权威路径。
 
 项目中 `UGDGA_FireGun` 使用 `Ability.Skill.Ability1` 和 `Ability.Skill` 标签，并按 `State.AimDownSights` 选择蒙太奇；角色死亡时取消技能并添加 `State.Dead`。在 UE 5.3 样例中，基类 `UGDGameplayAbility` 的 `ActivationBlockedTags` 包含眩晕，阻止下一次激活。正在运行的技能由另一处逻辑打断。玩家的 `AGDPlayerState::StunTagChanged` 在眩晕计数由零变为正数时调用 `CancelAbilities`，匹配 `Ability` 并排除 `Ability.NotCanceledByStun`。[基类默认标签](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGameplayAbility.cpp#L9-L17) · [玩家眩晕回调](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L390-L401)
 

@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDAT_PlayMontageAndWaitForEvent.cpp · UGDAT_PlayMontageAndWaitForEvent::OnGameplayEvent", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L82"}, {"label": "GDGA_FireGun.cpp · MontageToPlay, FGameplayTagContainer()", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L41"}, {"label": "GDGA_FireGun.cpp · UGDGA_FireGun::EventReceived", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L46"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-014", "gas-scenario-016", "gas-1"]
-interviewScenario: "能力正等待动画的制作事件，另一个系统给同一 ASC 发来 UI 事件。调试器显示任务的 EventReceived 也执行了。事件确实到达，是否足以认定制作已经成功？"
+interviewScenario: "制作技能在播放动画，等待锤子落下的 Gameplay Event。此时 UI 系统向同一个 ASC 发了另一种事件，EventReceived 输出也被执行。收到事件后，还应验证什么才能发放产物？"
 ---
 
 ## 知识点
 
-事件监听的范围取决于订阅的标签容器。收到一个匹配事件、收到业务所需的特定标签，以及完成整段动画，是不同条件。
+任务监听的范围由订阅的标签容器决定，回调会带回实际抵达的事件标签。制作完成是业务条件，要同时明确哪个通知可以提交结果。
 
 ## 参考回答
 
-样例的 C++ 调用以空 FGameplayTagContainer 创建蒙太奇事件任务，任务声明说明空容器会接收所有事件。OnGameplayEvent 复制载荷并把这次实际的 EventTag 写入副本再广播。原能力的下游处理还会比较具体标签。让两个不同标签携带相同载荷发送到同一 ASC，检查输出的 EventTag 与业务计数；制作能力可收窄订阅或在出口验证精确标签。
+示例 C++ 创建蒙太奇事件任务时传空的 FGameplayTagContainer，该任务约定会接收所有事件。OnGameplayEvent 把实收 EventTag 写入复制的载荷后广播。下游应在发放前核对预期的制作标签，也可缩小任务的订阅范围。若业务需要区分共享父标签的两个动作，就比较具体标签。
+
+向同一个 ASC 连发一个 UI 标签和一个制作标签，故意用相同载荷。核对任务收到的实际 EventTag 和制作结果计数，确保只有目标事件能发放。
 
 ## 追问
 

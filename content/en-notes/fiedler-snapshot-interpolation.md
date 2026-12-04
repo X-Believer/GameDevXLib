@@ -11,6 +11,10 @@ related: ["gas-5", "gdc-2015"]
 sources: [{"label": "Gaffer On Games · Snapshot Interpolation", "url": "https://gafferongames.com/post/snapshot_interpolation/"}]
 ---
 
+Picture two views of the same online match. Local movement should respond when you press a key, while the remote character's visible motion must be reconstructed from arriving positions. This reading follows that remote path from a regular server update to the position drawn on this frame.
+
+Picture two views of the same online match. Local movement should respond when you press a key, while the remote character's visible motion must be reconstructed from arriving positions. This reading follows that remote path from a regular server update to the position drawn on this frame.
+
 ## Why does high-frequency transmission still experience pauses?
 
 The server sends a status update every 100 milliseconds, while the client receives three packets at 30, 158, and 213 milliseconds respectively. This is an educational example of time series. The screen updates based on the arrival times: the first posture hold lasts 128 milliseconds, and the second only lasts 55 milliseconds; the uniform rhythm from the server has been distorted at the client end. It is possible to maintain a slightly later playback clock locally, and reconstruct the screen position between two known server samples.

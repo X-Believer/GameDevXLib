@@ -28,6 +28,8 @@ sources:
 
 ## A firefly carries a spatial rule
 
+Mobia heads into a misty forest, and the player searches for new areas by moving and jumping. The screen edges do not always connect as they would in a conventional platformer. The firefly gives you a way to try a different crossing, so an apparent wall can become a question worth revisiting. This is why making the opening cue brighter changes what the player considers doing.
+
 This platformer combines screen wrapping and unusual geometry. The creators explain how positioning the firefly lets the character travel through walls, gain momentum, or roll. Players first have to notice that the firefly is worth manipulating and then learn how its position changes movement. A button prompt alone may never get them past that first step. [Creators’ game page](https://twice-twice.itch.io/mobias-trip)
 
 ## One revision reveals three different failures

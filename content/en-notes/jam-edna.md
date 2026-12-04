@@ -21,6 +21,8 @@ sources:
 
 ## A walkable connection and a visible connection are different
 
+Edna needs to cross a castle. She can move and jump normally, or transfer control to a statue she can see. Imagine finding a lever high up with no ladder underneath. Look for a statue near it. If a door cuts off the sightline, you may need to open it from somewhere your current body can reach. Moving a body and possessing a new one change different kinds of route.
+
 Players can possess statues in sight. Doors, switches, and mirrors also shape the puzzle. Trace the level twice. First draw the connections the current body can walk. Then mark the statues it can target from its present position. Moving a door can change both diagrams. A statue across a gap can still be the nearest useful next move. [Creators’ game page](https://kz.itch.io/edna)
 
 ## What does rewind buy the player?

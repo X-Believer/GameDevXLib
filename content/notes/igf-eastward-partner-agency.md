@@ -14,6 +14,8 @@ sources: [{"label":"Pixpil 受访 · Channeling parenthood","url":"https://www.g
 
 ## 跟在身后，和在关键时刻有事可做
 
+这部角色扮演冒险从地下定居点起步。约翰和小珊离开原来的生活，一起探索陌生的城镇。关键变化是玩家能够分别指挥他们：伙伴关系于是和谁能先过障碍、何时需要让对方跟上有关。做双人角色的首次试玩，也可以先观察哪一个人承担了所有必要行动。
+
 最早的小珊会跟着约翰行动。Pixpil 的两位成员本身是家长，父母与孩子的关系提供了许多他们想写的时刻；可是在试玩里，小珊的存在感始终有限。团队为她加入能力和控制方式，最终允许两人分开行动，即使他们已经预见到这样做会提高技术难度。[访问中的 Channeling parenthood](https://www.gamedeveloper.com/business/road-to-the-igf-pixpil-s-i-eastward-i-)
 
 ## 关系可以写在动词里

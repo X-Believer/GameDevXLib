@@ -22,18 +22,30 @@ sources:
 
 [Nomination record](https://gameinformer.com/the-game-awards-2025/2025/12/11/every-winner-at-the-game-awards-2025-updated-live)
 
+## What you do in the game
+
+Melinoë leaves her camp night after night to take on Chronos, the Titan of Time. Each outing runs through rooms of enemies and offers boons from the gods, with preparation carrying on back at camp. Normal attacks, Specials and a Cast that shapes the ground all have a role. Charging some actions produces an Omega version at a cost in Magick. The interesting question is how a moving fight gives Melinoë enough time to use one.
+
 ## Make room before committing to a spell
 
 Against approaching enemies, use the ordinary Cast to restrict their movement and find time to channel an Omega attack into the same area. Normal and charged actions share their controls. A longer commitment spends Magick and temporarily changes how freely you can move, making the position chosen before the charge part of the decision.
+
+Enter a room with quick pursuers and a ranged threat. Identify a side you can retreat toward, draw the close enemies into an area where the Cast can influence them, then decide whether to leave or spend another moment charging an attack. If there is enough control, an Omega move can deal with several approaching targets. If a new threat has already entered the space, the useful choice may be to save the charge and take a cleaner exit. Controlling ground buys a window without choosing how you spend it.
+
+Boons can change the payoff of a move and the economics of Magick. More dependable recovery makes frequent charged attacks practical, but the layout still has to allow you to finish one. Charge time and frequent displacement impose a threshold that moves with the enemies. The same build can favor a different speed when the room’s threats come from another direction.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2025-hades-ii-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Bind the targets → Charge and spend → Tune the tempo">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://www.supergiantgames.com/games/hades-ii/">View full-size game screenshots · Supergiant Games · Hades II Media ↗</a></p>
+
 ## One weapon can support different tempos
 
 Progression can change the pace at which a weapon is played. Reliable Magick recovery can make frequent charges and spend-triggered Hexes viable, while a leaner build still depends on ordinary attacks. Early players may have to see several boons or Arcana cards before understanding why a slower tempo is worth learning.
+
+A combination that changes where I want to stand interests me more than one that only raises a damage number. It changes how much time I am willing to give the enemy. That payoff depends on clear approaches and borders. If a charged action fails without legible spatial feedback, there is little basis for changing the plan in the next room.
 
 ## Reporting and critical reception
 

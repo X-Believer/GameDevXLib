@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDCharacterMovementComponent.cpp · State.Debuff.Stun", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterMovementComponent.cpp#L29"}, {"label": "GDCharacterMovementComponent.cpp · GetMaxSpeed", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDCharacterMovementComponent.cpp#L15"}, {"label": "Epic Games · UCharacterMovementComponent::CallServerMove (UE 5.3)", "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/UCharacterMovementComponent/CallServerMove?application_version=5.3"}]
 related: ["gas-scenario-094", "gas-scenario-096", "gas-7"]
-interviewScenario: "The stun icon clears, but the character’s speed cap stays zero. How do you distinguish a leftover tag, the wrong ASC, and a dead-state mismatch?"
+interviewScenario: "The hero holds Sprint throughout a stun. The icon clears but the movement component still returns a speed cap of zero. How do you distinguish the wrong ASC, a stun tag that remains and a character already on the dead branch?"
 ---
 
 ## Concepts
 
-A visible icon, an owned tag, and a valid alive state can diverge. These checks precede movement mode requests in the speed rule.
+The icon is an observation by the widget. The movement component computes a cap from the character and the ASC. In this sample it checks alive first and stun second, then considers sprint or aim. Diagnose it in that order.
 
 ## Suggested answer
 
-Log the exact GetMaxSpeed exit. Inspect IsAlive, then State.Debuff.Stun, plus the ASC pointer and MoveSpeed on the same owner. Do not substitute the icon state for the owned tag. If the mismatch affects one endpoint, compare server effect removal with client delivery. Test both adding and removing stun while sprint is held.
+Log each early exit in GetMaxSpeed. If IsAlive fails, identify the character and check that its health data and avatar are ready. If the alive check passes, log the ASC actually queried for State.Debuff.Stun, its count and the current MoveSpeed. The branch responsible for zero tells you which object to trace next.
+
+Stun the hero while sprinting and let the effect clear. Compare authoritative effect removal, the change to the owner's tag count and the speed-cap results on both peers. Record when the icon hides as another observation of the same incident.
 
 ## Follow-up
 

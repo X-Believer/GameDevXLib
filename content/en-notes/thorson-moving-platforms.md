@@ -11,6 +11,8 @@ related: ["patel-pathfinding-astar", "gdc-2013-mark-of-the-ninja"]
 sources: [{"label": "Maddy Makes Games · Celeste & TowerFall Physics · Author's Full Text and C# Pseudocode", "url": "https://www.maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html"}]
 ---
 
+In Celeste, Madeline can cling to walls and stand on moving platforms. If she hangs from the side of a moving wall, the wall needs to carry her when it shifts. If the wall instead moves into her, the same one-pixel step needs to push her aside. The two results depend on the order of the checks, part of a collision approach also used in TowerFall.
+
 ## The wall is at the fifth pixel, and the character moves only 0.26 steps per step. How can it reach it?
 
 Maddy has chosen a constraint for two platform games: the collision boxes for characters and entities are positioned in integer pixels, while speeds can be represented with decimals. The movement layer receives the current displacement and stores the decimals for the next frame; the character determines its gravity, speed, and behavior after colliding with walls. On axes with obstacles, the movement layer checks every pixel as it moves. This way, slow-moving characters do not need to rely on enlarged collision boxes or jittering to represent decimal positions. [The author's implementation of the Actor](https://www.maddymakesgames.com/articles/celeste_and_towerfall_physics/index.html)

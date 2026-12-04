@@ -27,6 +27,10 @@ related:
 - book-internal-economy
 ---
 
+Imagine a workbench recipe that needs two planks and a rivet. The player has enough wood and is missing the rivet. Decide what they should see after pressing Craft, then use the resource-flow notation from Game Mechanics to mark which store holds the materials and when a transfer can happen.
+
+Imagine a workbench recipe that needs two planks and a rivet. The player has enough wood and is missing the rivet. Decide what they should see after pressing Craft, then use the resource-flow notation from Game Mechanics to mark which store holds the materials and when a transfer can happen.
+
 The bench lists two planks and one rivet. You have the planks but no rivet. You press Craft. No crate appears, yet both planks disappear. That could be a bug, or the bench may have started an order without showing you the reserved materials. To decide what to change, first specify which transfer one click is supposed to authorize.
 
 **Reading scope.** The publisher’s excerpt from Chapter 5, *Machinations*, of the English edition of *Game Mechanics: Advanced Game Design* covers printed pages 79–96 and ends with converters. The workbench, inventory quantities, and test sequence below are examples for this archive. [Chapter 5 excerpt](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf) · [Book contents](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273)

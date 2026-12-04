@@ -14,6 +14,8 @@ sources: [{"label": "Tim Dawson · Room Layout and Free Placement: A Pair of Q&A
 
 ## Where an item can be placed depends on where the player wishes to put it.
 
+Unpacking follows someone through a series of homes. You open boxes, pull out belongings and find places for them in each room. Some players want to finish the job quickly. Others want a set of cups to stay together and might move several things to give them room. The interview examines what the room contributes to that second impulse.
+
 Tim Dawson observed that some people would rearrange the entire kitchen to place a set of cups in the desired position. The game can accommodate various arrangements, but players are willing to create challenges for themselves. The team also deliberately made some shelves shorter, so that similar items need to be placed separately. Sometimes, kitchen drawers need to be rotated to fit all items, while there is still space on other surfaces. [Dawson Discusses Spatial Constraints and Player Custom Rules](https://www.gamedeveloper.com/design/telling-story-someones-belongings-unpacking)
 
 ## A limited shelf can lead to more choices than just a "decoration score".

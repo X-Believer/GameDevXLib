@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label":"Dewi Tanner · 2012 年 6/7 月原刊，2024 年重发，见 Modularized approach to Kinect scanning","url":"https://www.gamedeveloper.com/design/classic-postmortem-nanaonhas-haunt-2012"}]
 ---
 
+《Haunt》是一款用 Kinect 体感操控的鬼屋冒险。你一面穿过房间，一面用手给屏幕里的手电筒指方向。只想把光扫向门缝时，身体也会不自觉地偏过去。团队要决定哪些部位的动作算走路，哪些算照明，还得让玩家在鬼屋里马上看出游戏听懂了没有。
+
 ## 一只挥动的手可能在做两件完全不同的事
 
 人自然站立时会换重心，走动时手臂也会摆动。若每一帧都要求系统从许多手势中猜一个答案，普通动作很容易触发玩家没打算执行的指令。《Haunt》的团队把很多互动限制在当前情境，只检查眼下需要的动作，再让玩家看见系统接受了什么。开发者把这种组织方式和早期在体感游戏里遇到的误识别联系起来。[开发团队对输入模块的回顾](https://www.gamedeveloper.com/design/classic-postmortem-nanaonhas-haunt-2012)

@@ -11,6 +11,8 @@ related: ["ue-umg-event-invalidation", "tom-looman"]
 sources: [{"label":"Tom Looman · Asset Manager for Data Assets & Async Loading","url":"https://tomlooman.com/unreal-engine-asset-manager-async-loading/"},{"label":"Epic · Asset Management（UE 5.3）","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3"},{"label":"GASDocumentation · GameMode 加载和使用英雄类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L13-L22"}]
 ---
 
+想象玩家只翻开角色图鉴的首屏。UI 需要几个名字和头像，加载报告却显示骨骼网格和材质也一起驻留。先确定哪份数据认识这些对象，以及它以什么方式引用它们。这里说的「主资产」是可以通过稳定标识向 Asset Manager 请求的条目，「Bundle」是用用途名区分的一组引用。弄清二者的关系，再来看点击角色后要走哪条异步链。
+
 ## 沿着一次头像请求找依赖
 
 假设角色图鉴有一百个条目。列表要名字和头像，选中角色才需要三维模型。如果每份角色资料都硬引用一个角色蓝图，打开列表时，加载器可能顺着蓝图继续加载网格、材质及其他硬依赖。把入口改成异步，可以让调用方先返回，却没有缩小这棵依赖树。要决定这次读多少，先把「我在找谁」和「我要用它做什么」分别写进数据模型。
@@ -49,6 +51,8 @@ UAssetManager::Get().LoadPrimaryAsset(ProfileId, Bundles, Ready);
 ## 关掉界面之后，资源由谁负责
 
 可提前预取下一页出现概率高的头像。Looman 区分了两种生命周期。预加载请求可以由持有的 streamable handle 表达临时需求，丢弃最后一个相关句柄后，其他所有者仍可能留住资源。显式 `LoadPrimaryAsset` 建立的加载状态通常由管理方显式卸载或调整 Bundle。切换页签时，图鉴和角色选择界面可能同时使用同一张头像。可以让共享的资源管理层统计各界面的使用需求，在最后一个使用方退出时才放弃加载状态。实际回收还取决于其余引用和垃圾回收时机。[Looman 的 Preloading Assets 小节](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) · [Epic 的 Asset Manager 与 Streamable Manager 说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3)
+
+复现时可以按下两条请求分别查。先清掉场景中可能已经引用模型的对象，再只打开图鉴列表，用资源审计确认加载边界。接着单独打开预览，记录本次新增的网格。只看一次累计内存，容易把角色早先被关卡用到的加载归给新开的图鉴。
 
 ## 对照项目，给改动设一个验收条件
 

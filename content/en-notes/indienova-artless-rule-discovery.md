@@ -14,6 +14,8 @@ sources: [{"label": "Triple Duck Interview with Artless · indienova: Sohu accou
 
 ## Can the original riddle still stand if we change the way symbols are pronounced?
 
+In Epiphany, the player pays attention to which attempts a puzzle accepts and works out what its shapes and symbols constrain. Imagine a route that succeeds until one mark on an unfamiliar grid changes. Forming a theory about that mark comes before applying it to another route. The interview explains how altering rules in an existing design made that part of discovery stand out to Artless.
+
 In Artless's review, "Enlightenment" borrowed the intermediate prototype from "The Witness." One experiment involved replacing the symbols in the puzzle with a different set, while another involved redefining the meanings of the symbols, such as changing the counting of sides to counting corners. These changes were intended to challenge the assumptions that seemed natural in the original work. He gradually realized that what he cherished most was the period when players first encountered a new rule and began to try to explain the phenomena. [Questions and answers during the interview with Triple Ducks about the origin of "Enlightenment"](https://www.sohu.com/a/902607642_485902)
 
 ## Admit one explanation, and be prepared to refute it

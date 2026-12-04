@@ -10,6 +10,10 @@ status: "固定版本源码走读与控制流推演"
 sources: [{"label":"跳跃策略与激活路径","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L8-L39"}]
 ---
 
+这题发生在玩家已经按下跳跃键以后。GAS 样例的能力先尝试提交，再进入角色的跳跃代码。调试时同时记下能力是否仍处于激活状态，以及当前 C++ 函数有没有结束，才能解释为什么两条日志会一起出现。
+
+这题发生在玩家已经按下跳跃键以后。GAS 样例的能力先尝试提交，再进入角色的跳跃代码。调试时同时记下能力是否仍处于激活状态，以及当前 C++ 函数有没有结束，才能解释为什么两条日志会一起出现。
+
 ## 沿着一次提交失败往下读
 
 这份 UE 5.3 样例在构造函数中把跳跃设为 NonInstanced。激活时先检查权威端身份或预测键，再调用 CommitAbility。如果提交失败，代码调用 EndAbility；紧随其后的角色转换和 Jump 仍位于同一个外层分支。EndAbility 结束的是技能生命周期，它不会替调用者跳出当前的 C++ 函数。

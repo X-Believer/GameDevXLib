@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDGA_CharacterJump.cpp · HasAuthorityOrPredictionKey", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L18"}, {"label": "README.md · concepts-p-windows", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L119"}, {"label": "README.md · WaitDelay", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#L2618"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-013", "gas-scenario-015", "gas-1"]
-interviewScenario: "Move a temporary speed buff from the activation body of a locally predicted ability into a WaitDelay callback. The client shows the buff once and again when server state arrives. How would you test whether both applications share a valid prediction scope?"
+interviewScenario: "A temporary speed boost was applied at the start of a locally predicted ability. After moving it into a WaitDelay callback, the client shows the boost and later looks as though it gets a second one from the server. How do you tell if those effects are part of the same prediction?"
 ---
 
 ## Concepts
 
-An activation prediction key has a validity window. By the time latent work finishes, the original window may have closed. Moving the application changes how its predicted and authoritative copies can be reconciled.
+A prediction key helps GAS reconcile provisional results with the server. Predicted work needs a valid window. When a delayed task resumes, the scope in which the ability first executed may have closed.
 
 ## Suggested answer
 
-The sample jump checks HasAuthorityOrPredictionKey at entry. That establishes only what this particular entry checks. The README explains that a normal WaitDelay callback does not open another prediction window. For the proposed ability, compare roles, keys, active effects and arrival times in immediate and delayed branches, and rule out duplicate subscriptions. If the delayed operation needs prediction, establish a new window at a suitable synchronization point. Otherwise the server can apply the effect while the client supplies presentation feedback.
+The sample jump checks HasAuthorityOrPredictionKey at its entry point. The sample README explains that WaitDelay does not open a new window for its callback. On both peers, trace activation, the task callback and each effect application with its key and active handle. If the later step must be predicted, create a new window at an appropriate synchronization point and apply the effect inside it. A server-applied effect with a local visual is also useful when waiting is acceptable.
+
+Compare the immediate and delayed branches under the same latency. Label effect operations and visual callbacks separately. Two active effects are a different finding from two UI animations.
 
 [Project excerpt with editorial comments](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L18-L23).
 

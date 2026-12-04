@@ -13,9 +13,13 @@ sources: [{"label":"个人实现 · 服务端通知控制器","url":"https://git
 
 开两个窗口测试时，有一种现象很容易误导人：主机的计分界面出现了，客户端却仍在等开场。先在服务器和远端各打印一次当前比赛阶段。若两边已经都是 InProgress，继续查控件创建；若远端仍是 WaitingToStart，从阶段如何到达控制器查起。这样一次观察就能砍掉一半排查路径。
 
+Blaster 是一套课程用的联网射击工程。一场比赛依次经历预热、进行与结算。GameMode 推动服务端的比赛阶段，玩家控制器把当前阶段转换成玩家窗口里要显示的界面。排查前确定第二个窗口是远端客户端，主机本地有画面不能替它回答状态有没有到达。
+
 ## 同一阶段，主机和远端走不同的入口
 
 服务端 GameMode 改变阶段后枚举玩家控制器，把阶段交给每个控制器。控制器保存 MatchState；该属性在远端发生复制更新时，OnRep_MatchState 根据收到的值调用对应处理函数。进入 InProgress 时，个人实现先检查 HUD 和既有的角色信息面板，再按需创建面板，将热身公告隐藏。主机能走到创建逻辑，只能说明服务器这一侧工作正常。[个人实现 · 服务端通知控制器](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameMode.cpp#L61-L72) · [个人实现 · 状态分发与控件创建](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L709-L774)
+
+把一次切换拆成服务端确定开赛、远端收到阶段、控制器把角色面板显示出来。如果第二步和第三步间隔很长，可以单独记录远端 HUD 对象及它当时的子控件。这样能看出是否先收到状态、后创建界面，避免把界面准备晚当成状态复制慢。
 
 ## 晚加入该收到什么？
 

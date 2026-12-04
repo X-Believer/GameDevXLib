@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDGA_FireGun.cpp · FireIronsightsMontage", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L37"}, {"label": "GDGA_FireGun.cpp · State.AimDownSights.Removal", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L35"}, {"label": "Epic Games · Gameplay Effects (UE 5.3 API)", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GameplayEffect?application_version=5.3"}]
 related: ["gas-scenario-032", "gas-scenario-034", "gas-9"]
-interviewScenario: "State.AimDownSights and its Removal child are visible together. What happens if you test the first condition alone?"
+interviewScenario: "The hero holds Aim, releases it and fires immediately. At that moment, the ASC matches both State.AimDownSights and State.AimDownSights.Removal. Which animation should the sample choose, and how would you prove it?"
 ---
 
 ## Concepts
 
-Animation selection depends on the effective state. Hierarchical matching and a transitional removal tag affect what a single tag query appears to say.
+Hip fire and aiming use different montages. The ability consults the ASC to choose one. HasMatchingGameplayTag uses the tag hierarchy, so a query for the parent aiming tag alone cannot distinguish active aim from a state that includes a removal child.
 
 ## Suggested answer
 
-The ability defaults to FireHipMontage. It picks FireIronsightsMontage only if ADS matches and State.AimDownSights.Removal does not. Record both queries and the asset chosen at the decision point. Fire while steadily aiming, during removal, and after removal. The transition should not briefly select the aimed animation again.
+FireGun starts with FireHipMontage. It switches to FireIronsightsMontage only if the aiming query matches and State.AimDownSights.Removal does not. Both queries are true in the described frame, so the hip-fire default stays in place.
+
+Log both query results plus the selected asset at the branch. Compare sustained aim, release with removal still present and fully cleared aim. This distinguishes a questionable tag read or asset assignment from a conclusion based only on the button state.
 
 ## Follow-up
 

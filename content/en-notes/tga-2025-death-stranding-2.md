@@ -22,18 +22,30 @@ sources:
 
 [Nomination record](https://gameinformer.com/the-game-awards-2025/2025/12/11/every-winner-at-the-game-awards-2025-updated-live)
 
+## What you do in the game
+
+Sam is still a porter reconnecting people and places by moving cargo through a damaged world. This sequel takes him into Mexico and Australia. A delivery begins with packing cargo alongside equipment and plotting a route. Weather, slopes, rivers and hostile territory can change the cost of that route. As the network is extended, it can surface structures other players left and give you a chance to leave equipment for future travelers.
+
 ## A route plan can become public infrastructure
 
 At a river, you might pack a ladder or budget time for a detour. Once the area is connected to the chiral network, a shared bridge or road can change the calculation. Investing materials in a useful spot may make that crossing cheaper for later trips by you and by other players. The cargo is delivered, but the route can keep producing value.
+
+Suppose a facility sits across a river and the cargo needs to arrive intact. The straight route would be quick if you already knew the crossing was safe. Look at the slopes and approaches and decide whether bringing equipment is worth the space it takes from the load. After an area comes online, a bridge built by somebody else can turn a hazardous stretch into a usable vehicle route. Take heavier goods later and the bridge may change which end of the valley you approach from.
+
+Cargo constraints make the crossing matter in the first place. The network gives a reason for the crossing becoming easier later. Together they give infrastructure a purpose. An investment can save somebody else a detour, a difficult unload, or the risk of losing an item. The value of one bridge can look trivial to a lightly equipped traveler and decisive to a courier on a particular delivery.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2025-death-stranding-2-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Pack and plan → Build or borrow → Ease the next trip">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://www.gamespot.com/gallery/death-stranding-2-screenshots/2900-6560/">View full-size game screenshots · GameSpot · Death Stranding 2 screenshot gallery ↗</a></p>
+
 ## Let cooperation work without a meeting
 
 Players can infer someone else's needs without meeting them. A bridge's location tells you where a previous courier thought the terrain was worth improving. Dense infrastructure reduces some of the first-time friction and may also remove the chance to solve it yourself. Unconnected areas preserve a clear contrast with what building together can change.
+
+The game keeps a sense of other people around without scheduling them to appear together. Timing that assistance is tricky. A free, perfect shortcut on the first visit could erase the moment when the player learns the ground. When an area has had time to become familiar, it is easier to see the problem that somebody’s structure solved and to leave an answer for the next person.
 
 ## Reporting and critical reception
 

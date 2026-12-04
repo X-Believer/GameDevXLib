@@ -11,6 +11,8 @@ status: "原始开发日志专题研读 · Latency Hiding 与 Latency State，0.
 sources: [{"label": "Tomas · Friday Facts #83，Latency Hiding / Latency State", "url": "https://www.factorio.com/blog/post/fff-83"}]
 ---
 
+In Factorio, players mine ore, lay conveyors, and use machines to turn raw materials into parts. In multiplayer, people working in different places still need to see the same factory. Suppose another player has just replaced the machine beside you as you try to open its panel. How long should your screen wait for the shared simulation to catch up? The development log uses that small action to explain why a smoothly running factory can still feel sluggish to operate.
+
 ## Should each item on the conveyor belt be moved, or should it be decided by the player?
 
 In this log written for 0.12 development, Tomas explains why opening the machine panel during multiplayer can also be sluggish: all parties must apply player commands in the same order, and local inputs need to wait before taking effect. The entire factory is constantly changing, with a large number of objects moving on the conveyor belts, and frequently transmitting the entire world's state does not meet the requirements of the game at that time. The team instead focused on selecting a set of actions that players respond to most sensitively, including walking, opening interfaces, and placing entities, to improve their immediate feedback. [Author's Explanation of Determinism and Operation Delay](https://www.factorio.com/blog/post/fff-83)

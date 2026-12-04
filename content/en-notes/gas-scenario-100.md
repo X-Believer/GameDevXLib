@@ -12,6 +12,10 @@ related: ["gas-scenario-099", "gas-7"]
 interviewScenario: "The team switched the HUD to delegates, but a Blueprint may still read every stat on Tick. The display looks fine either way. What evidence would you need?"
 ---
 
+The player is idle and the resource-bar animation has finished. Its visible value should stay steady. To see whether the HUD still reads attributes underneath, compare a reproducible idle window with a sequence of damage and mana changes, then count how often the UI is asked to update.
+
+The player is idle and the resource-bar animation has finished. Its visible value should stay steady. To see whether the HUD still reads attributes underneath, compare a reproducible idle window with a sequence of damage and mana changes, then count how often the UI is asked to update.
+
 ## Concepts
 
 Event-driven presentation should scale with changes in state. Idle and burst conditions measure different workload shapes. A C++ delegate registration only proves there is an event path.

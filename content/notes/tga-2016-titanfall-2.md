@@ -22,18 +22,28 @@ sources:
 
 [提名记录](https://www.gamedeveloper.com/business/the-game-awards-lists-i-titanfall-2-i-and-i-overwatch-i-among-2016-goty-nominees)
 
+## 一场战役先教会你怎样移动
+
+《泰坦陨落 2》的单人战役讲述步枪兵杰克·库珀与泰坦 BT 并肩行动。玩家时而以铁驭身份借跑墙、跳跃和滑行穿过步兵活动空间，时而进入更重大的泰坦战斗。不同体型先给同一场战争两种移动尺度。下面谈到中期关卡《因果》的机关，保留剧情结果。
+
 ## 用同一地点的两种状态解题
 
 在 Effect and Cause 关卡里，玩家能在两个时间状态之间立刻切换。某个状态里挡住路的物体，在另一个状态中可以不存在。玩家先对照两边的空间，接着把切换接进跳跃或规避，再用相同的规则完成更紧张的交战。
+
+举个简化例子。眼下走廊地板已经塌了，再往前是铁驭够不到的距离。观察另一时间状态，完整的墙恰好可以跑过去。起跑后进入另一状态，旧走廊能继续提供着力面。抵达平台后，在某一个时间的敌人开始包抄，你还可以切过去重新判断落脚点或进入射线的位置。输入是切换状态，规则是同一空间有两份可用的地形和危险，反馈可靠地显示眼前哪一版可以站、跑和躲。
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2016-titanfall-2-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="对照同一空间 → 瞬时切换 → 把切换接入动作">
   <figcaption>GameDevXLib 原创机制图</figcaption>
 </figure>
 
+<p><a class="game-gallery" href="https://steamcommunity.com/app/1237970/screenshots/">查看高清实机截图 · Steam Community · Titanfall 2 gameplay screenshots ↗</a></p>
+
 ## 在玩法仍有余味时收束
 
 这一关的长处是每次加压都在检验已学会的同一套关系。把这套切换铺满全战役，制作团队就要不断为两份空间和美术更新对应关系，玩家也容易形成机械的切换习惯。短关卡给足探索与运用的时间，又把新鲜感留给了下一段。
+
+关卡为一种机关安排了熟悉、变式和结尾三个环节。玩家先在相对安静的位置对齐两份地图，随后在移动和战斗中调用同一种判断。要是每次切换都要从头解释位置关系，节奏会被迫停下。已有的跑墙和射击动作仍然可靠，所以陌生之处集中在什么时候切换，以及切换后会面对哪种问题。
 
 ## 报道和评论怎么看
 

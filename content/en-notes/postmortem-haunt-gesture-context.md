@@ -11,6 +11,8 @@ status: "开发成员复盘专题研读"
 sources: [{"label": "Dewi Tanner · 2012년 6월/7월에 처음 발표된 글, 2024년에 다시 게재됨. 관련 내용은 \"Modularized approach to Kinect scanning\"을 참조하십시오.", "url": "https://www.gamedeveloper.com/design/classic-postmortem-nanaonhas-haunt-2012"}]
 ---
 
+Haunt is a haunted-house adventure controlled with Kinect. You move through rooms and aim the on-screen flashlight with your body. Even when you only mean to sweep the beam across a doorway, you may lean in the same direction. The team had to decide which bodily movements signalled walking and which signalled aiming, then make the result immediately visible.
+
 ## A waving hand might be doing two completely different things
 
 When a person stands upright, their center of gravity changes, and their arms also swing as they move. If the system is required to guess one answer from many gestures for each frame, simple actions can easily trigger commands that the player does not intend to perform. The team behind Haunt has limited many interactions to the current situation, only checking the actions needed at that moment, and then letting the player see what the system has accepted. The developers associate this organizational approach with the misidentification they encountered in earlier motion-sensing games. [Review of the input module by the development team](https://www.gamedeveloper.com/design/classic-postmortem-nanaonhas-haunt-2012)

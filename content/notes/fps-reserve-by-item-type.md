@@ -13,6 +13,8 @@ sources: [{"label":"储备按类型更新并决定是否刷新","url":"https://g
 
 玩家当前拿着 A，拾取了只能给 B 使用的资源。界面还显示 A 的数量，玩家容易以为拾取失败。实现时，先把“玩家拥有哪些储备”和“HUD 当前正在显示哪一项”分开，才有清楚的反馈依据。
 
+把 A 想成手里的步枪，B 想成背包里的手枪。拾到一盒手枪备弹时，手枪的库存理应增加，但 HUD 仍然显示当前步枪的备弹。如果刚才捡到的手枪弹已经记进表，切到手枪后才会在那一栏看见增加。测试时同时记录拾取物的类型标签、表内对应库存和 HUD 的读数，也要把枪内弹匣单独记下。这样能分清是资源进错类型、换枪没刷新，还是读者把弹匣和备弹当成了同一个数字。
+
 ## 一张表和两个读数
 
 在具有权威的对象上，新增资源按装备类型的 Gameplay Tag 写进表，首次出现的类型从零开始。只有准确匹配当前类型时，才同步当前储备快照并广播对应界面变化。换到 B 时，服务端从表里取 B 的库存。这里使用 FindChecked，依赖新装备对应的表项事先存在；新增装备类型时要把这份前提纳入配置检查。[储备按类型更新并决定是否刷新](https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Combat/CombatComponent.cpp#L161-L183) [切换时读取相应类型的库存](https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Combat/CombatComponent.cpp#L444-L459)

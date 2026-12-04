@@ -26,7 +26,67 @@
     "gdc-2017-menzel-level-pacing": "FhKjv7CPUqw",
     "gdc-2018-gage-three-reads": "YISKcRDcDJg",
     "igf-duskers-command-console": "kzQDVtysXjA",
-    "igf-qud-portable-descriptions": "jV-DZqdKlnE"
+    "igf-qud-portable-descriptions": "jV-DZqdKlnE",
+    "tga-2014-bayonetta-2": "VkyFJLdMUtE",
+    "tga-2014-dragon-age-inquisition": "4Q5_RsII_Ho",
+    "tga-2014-hearthstone": "pyjDMPTgxxk",
+    "tga-2014-shadow-of-mordor": "a2MbREd58wM",
+    "tga-2015-metal-gear-solid-v": "pqu0nRb0puM",
+    "tga-2015-super-mario-maker": "A_aMxmwTRO4",
+    "tga-2015-the-witcher-3-wild-hunt": "nAkH86__g0o",
+    "tga-2016-doom-2016": "2KQNpQD8Ayo",
+    "tga-2016-inside": "RdN06E6Xn9E",
+    "tga-2016-overwatch": "mxlhFslsbu0",
+    "tga-2016-titanfall-2": "hPczwsRkVGk",
+    "tga-2017-cuphead": "Z9H0K1KdmDI",
+    "tga-2017-hellblade-senuas-sacrifice": "TRv6HzkRdwk",
+    "tga-2017-horizon-zero-dawn": "50mIKB-NACU",
+    "tga-2017-persona-5": "jGb3BNgU7SE",
+    "tga-2017-super-mario-odyssey": "MDc68tGMp3Y",
+    "tga-2017-zelda-breath-of-the-wild": "QyMsF31NdNc",
+    "tga-2018-celeste": "4RlpMhBKNr0",
+    "tga-2018-god-of-war-2018": "lJZWKBDXXFY",
+    "tga-2018-into-the-breach": "s_I07Iq_2XM",
+    "tga-2018-return-of-the-obra-dinn": "eTUMnE6gzoE",
+    "tga-2019-control-2019": "IEPvMS0tx2k",
+    "tga-2019-death-stranding": "hFUqGJlR2r0",
+    "tga-2019-disco-elysium": "eH6mUTHZ5C4",
+    "tga-2019-outer-wilds": "QaGu9tGCNbI",
+    "tga-2019-sekiro-shadows-die-twice": "ipBDs0gnPRg",
+    "tga-2019-slay-the-spire": "7rqfbvnO_H0",
+    "tga-2020-doom-eternal": "zZnq_f7IFGA",
+    "tga-2020-ghost-of-tsushima": "Ibe1JBF5i5Y",
+    "tga-2020-hades": "9LykrwmUu8I",
+    "tga-2020-spiritfarer": "SvszPTLzTPs",
+    "tga-2020-the-last-of-us-part-ii": "SC3C7GMMfDU",
+    "tga-2021-deathloop": "LqC0TfPmgbA",
+    "tga-2021-inscryption": "-Hcx2-8yE8A",
+    "tga-2021-it-takes-two": "LEmaqo71jII",
+    "tga-2021-metroid-dread": "afUI8nIrGgI",
+    "tga-2021-psychonauts-2": "AKoy_KMVIyU",
+    "tga-2022-elden-ring": "KWNAm3jmnRM",
+    "tga-2022-god-of-war-ragnarok": "C5gfkeFXDq8",
+    "tga-2022-stray": "w11F9aVgOEA",
+    "tga-2022-tunic": "A5A7uoJAOvY",
+    "tga-2023-alan-wake-2": "bBw0bBUdTZY",
+    "tga-2023-baldurs-gate-3": "MdmY9Mt-vz8",
+    "tga-2023-cocoon": "_xbGK_5wlfs",
+    "tga-2023-hi-fi-rush": "pG4UxqRMNX0",
+    "tga-2023-super-mario-bros-wonder": "DLyW2rmVukk",
+    "tga-2023-zelda-tears-of-the-kingdom": "N-dPDsLTrTE",
+    "tga-2024-animal-well": "tffo3U4owwE",
+    "tga-2024-astro-bot": "Hf_M7K7UeyY",
+    "tga-2024-balatro": "Eme-KftcA8w",
+    "tga-2024-final-fantasy-vii-rebirth": "iSoelj2mk_w",
+    "tga-2024-metaphor-refantazio": "JoG2zH-Pl6o",
+    "tga-2025-clair-obscur-expedition-33": "BLUbu8he0og",
+    "tga-2025-death-stranding-2": "hREnHNV4AaQ",
+    "tga-2025-hades-ii": "UWFfmD8n-xA",
+    "tga-2025-hollow-knight-silksong": "Gv6CRPqkpuU",
+    "tga-2026-007-first-light": "qGIMQ7TvhI4",
+    "tga-2026-resident-evil-requiem": "tooB3GgtU8Y",
+    "tga-2015-undertale": "JJWXlVClFt0",
+    "tga-2015-bloodborne": "gExoq4CGDHo"
   },
   "videos": {
     "05FCjQR--Sc": {
@@ -112,6 +172,238 @@
     "jV-DZqdKlnE": {
       "title": "End-to-End Procedural Generation in Caves of Qud",
       "channel": "GDC Festival of Gaming"
+    },
+    "VkyFJLdMUtE": {
+      "title": "Nintendo Treehouse: Live @ E3 2014 -- Day 3: Bayonetta 2",
+      "channel": "Nintendo of America"
+    },
+    "4Q5_RsII_Ho": {
+      "title": "Dragon Age: Inquisition - Memories and Lessons #DAI",
+      "channel": "Mark Darrah on Games"
+    },
+    "pyjDMPTgxxk": {
+      "title": "Hearthstone: 10 Bits Of Design Wisdom",
+      "channel": "GDC Festival of Gaming"
+    },
+    "a2MbREd58wM": {
+      "title": "Middle-Earth: Shadow of Mordor - Michael de Plater Interview",
+      "channel": "Gamereactor"
+    },
+    "pqu0nRb0puM": {
+      "title": "MGSV: TPP - Freedom of Infiltration Gameplay Demo",
+      "channel": "metalgearsolid"
+    },
+    "A_aMxmwTRO4": {
+      "title": "Super Mario Maker - Let's Play with Mr Tezuka & Mr Miyamoto (Wii U)",
+      "channel": "Nintendo UK"
+    },
+    "nAkH86__g0o": {
+      "title": "10 Key Quest Design Lessons from 'The Witcher 3' and 'Cyberpunk 2077'",
+      "channel": "GDC Festival of Gaming"
+    },
+    "2KQNpQD8Ayo": {
+      "title": "Embracing Push Forward Combat in DOOM",
+      "channel": "GDC Festival of Gaming"
+    },
+    "RdN06E6Xn9E": {
+      "title": "Low Complexity, High Fidelity: The Rendering of INSIDE",
+      "channel": "GDC Festival of Gaming"
+    },
+    "mxlhFslsbu0": {
+      "title": "Developer Update | Year in Review | Overwatch",
+      "channel": "PlayOverwatch"
+    },
+    "hPczwsRkVGk": {
+      "title": "The Making of Titanfall 2’s ‘Effect and Cause’, Revealed by Respawn Entertainment Senior Designer",
+      "channel": "Game Brain"
+    },
+    "Z9H0K1KdmDI": {
+      "title": "Why Cuphead Is Such a Challenging Game - IGN Unfiltered",
+      "channel": "IGN"
+    },
+    "TRv6HzkRdwk": {
+      "title": "Hellblade: Senua's Sacrifice | Ninja Theory's Tameem Antoniades on Creating a Game about Psychosis",
+      "channel": "BAFTA Guru"
+    },
+    "50mIKB-NACU": {
+      "title": "Animation Bootcamp: Bringing Life to the Machines of Horizon Zero Dawn",
+      "channel": "GDC Festival of Gaming"
+    },
+    "jGb3BNgU7SE": {
+      "title": "Katsura Hashino, directing Persona 5",
+      "channel": "Archipel"
+    },
+    "MDc68tGMp3Y": {
+      "title": "開発者が紹介する スーパーマリオ オデッセイ [E3 2017]",
+      "channel": "Nintendo 公式チャンネル"
+    },
+    "QyMsF31NdNc": {
+      "title": "Breaking Conventions with The Legend of Zelda: Breath of the Wild",
+      "channel": "GDC Festival of Gaming"
+    },
+    "4RlpMhBKNr0": {
+      "title": "Level Design Workshop: Designing Celeste",
+      "channel": "GDC Festival of Gaming"
+    },
+    "lJZWKBDXXFY": {
+      "title": "God of War - Raising Kratos: Full Length Feature",
+      "channel": "PlayStation"
+    },
+    "s_I07Iq_2XM": {
+      "title": "Into the Breach Design Postmortem",
+      "channel": "GDC Festival of Gaming"
+    },
+    "eTUMnE6gzoE": {
+      "title": "GDC Live Q&A: Lucas Pope and Return of the Obra Dinn",
+      "channel": "GDC Festival of Gaming"
+    },
+    "IEPvMS0tx2k": {
+      "title": "Interview with Remedy Entertainment about CONTROL",
+      "channel": "Danny Peña / Gamertag Radio"
+    },
+    "hFUqGJlR2r0": {
+      "title": "Death Stranding - Mind of Kojima | PS4",
+      "channel": "PlayStation"
+    },
+    "eH6mUTHZ5C4": {
+      "title": "The Making of Disco Elysium - Part One: Foundations",
+      "channel": "Noclip"
+    },
+    "QaGu9tGCNbI": {
+      "title": "Sparking Curiosity-Driven Exploration Through Narrative in 'Outer Wilds'",
+      "channel": "GDC Festival of Gaming"
+    },
+    "ipBDs0gnPRg": {
+      "title": "New Gameplay And Details On Creating Sekiro's Combat",
+      "channel": "Game Informer"
+    },
+    "zZnq_f7IFGA": {
+      "title": "DOOM Eternal: Hugo Martin's Game Director Playthrough - Ch. 1 Hell on Earth",
+      "channel": "Bethesda Softworks"
+    },
+    "Ibe1JBF5i5Y": {
+      "title": "Procedural Grass in 'Ghost of Tsushima'",
+      "channel": "GDC Festival of Gaming"
+    },
+    "9LykrwmUu8I": {
+      "title": "GDC plays Hades with Greg Kasavin",
+      "channel": "GDC Festival of Gaming"
+    },
+    "SvszPTLzTPs": {
+      "title": "Spiritfarer - Nicolas Guérin & William Dubé of Thunder Lotus Games | Game Maker's Notebook Podcast",
+      "channel": "Academy of Interactive Arts & Sciences"
+    },
+    "SC3C7GMMfDU": {
+      "title": "Grounded II: Making The Last of Us Part II",
+      "channel": "Naughty Dog"
+    },
+    "LqC0TfPmgbA": {
+      "title": "How a Time Loop Influenced 'Deathloop's' Narrative Design",
+      "channel": "GDC Festival of Gaming"
+    },
+    "-Hcx2-8yE8A": {
+      "title": "Inscryption - Official Developer Overview",
+      "channel": "GameTrailers"
+    },
+    "LEmaqo71jII": {
+      "title": "It Takes Two with Josef Fares, Hazelight Studios | The AIAS Game Maker's Notebook Podcast",
+      "channel": "Academy of Interactive Arts & Sciences"
+    },
+    "afUI8nIrGgI": {
+      "title": "Metroid Dread - Development History - Nintendo Switch | E3 2021",
+      "channel": "Nintendo of America"
+    },
+    "AKoy_KMVIyU": {
+      "title": "Double Fine PsychOdyssey · Episode 01: The Color of the Sky in Your World",
+      "channel": "Double Fine Productions"
+    },
+    "KWNAm3jmnRM": {
+      "title": "ELDEN RING – Taipei Game Show 2022",
+      "channel": "Bandai Namco Entertainment Southeast Asia"
+    },
+    "C5gfkeFXDq8": {
+      "title": "'God of War Ragnarök': Building the UI for a AAA Sequel",
+      "channel": "GDC Festival of Gaming"
+    },
+    "w11F9aVgOEA": {
+      "title": "Stray - Gameplay Walkthrough | Let's Play Indies!",
+      "channel": "PlayStation"
+    },
+    "A5A7uoJAOvY": {
+      "title": "The Design Evolution of Tunic | Developer Breakdown",
+      "channel": "noclip_2"
+    },
+    "bBw0bBUdTZY": {
+      "title": "Alan Wake 2 – Behind The Scenes | Remedy's Dream Game",
+      "channel": "Remedy Entertainment"
+    },
+    "_xbGK_5wlfs": {
+      "title": "Pondering Orbs: The Rendering and Art Tools of 'COCOON'",
+      "channel": "GDC Festival of Gaming"
+    },
+    "pG4UxqRMNX0": {
+      "title": "Developing 'Hi-Fi RUSH' Backwards and Finding Our Positive Gameplay Loop",
+      "channel": "GDC Festival of Gaming"
+    },
+    "DLyW2rmVukk": {
+      "title": "2D and Tomorrow: How the Devs of ‘Super Mario Bros. Wonder’ Find Joy in Making Side-Scrolling Games",
+      "channel": "GDC Festival of Gaming"
+    },
+    "N-dPDsLTrTE": {
+      "title": "Tunes of the Kingdom: Evolving Physics and Sounds for ‘The Legend of Zelda: Tears of the Kingdom’",
+      "channel": "GDC Festival of Gaming"
+    },
+    "tffo3U4owwE": {
+      "title": "The Making of Animal Well | Documentary",
+      "channel": "Second Wind"
+    },
+    "Hf_M7K7UeyY": {
+      "title": "Creator to Creator: Nicolas Doucet (Astro Bot) to Brian Fleming (Ghost of Tsushima) | Sony",
+      "channel": "Sony"
+    },
+    "Eme-KftcA8w": {
+      "title": "Talking with Balatro Dev @LocalThunk",
+      "channel": "Dan Gheesling"
+    },
+    "iSoelj2mk_w": {
+      "title": "FINAL FANTASY VII REBIRTH - Tribeca Panel",
+      "channel": "FINAL FANTASY"
+    },
+    "JoG2zH-Pl6o": {
+      "title": "Metaphor: ReFantazio Deep Dive Interview | Official Xbox Podcast",
+      "channel": "XBOX"
+    },
+    "BLUbu8he0og": {
+      "title": "Clair Obscur Expedition 33: Small Team, Massive Game | Technical Secrets Behind Making Hit RPG",
+      "channel": "GDC Festival of Gaming"
+    },
+    "hREnHNV4AaQ": {
+      "title": "PlayStation® Presents DEATH STRANDING 2: ON THE BEACH Special Panel at SXSW | 3.09.2025",
+      "channel": "KOJIMA PRODUCTIONS"
+    },
+    "UWFfmD8n-xA": {
+      "title": "Why Supergiant Games Chose to Make a Sequel to Hades - Developing Hell II",
+      "channel": "Noclip"
+    },
+    "Gv6CRPqkpuU": {
+      "title": "Hollow Knight: Silksong - Details from Team Cherry",
+      "channel": "Team Cherry"
+    },
+    "qGIMQ7TvhI4": {
+      "title": "Beyond the Light Episode 1 - Gameplay Dev Diary",
+      "channel": "IO Interactive"
+    },
+    "tooB3GgtU8Y": {
+      "title": "Resident Evil Requiem may be the continuation for ALL Resi fans | Developer Interview",
+      "channel": "GamesRadar"
+    },
+    "JJWXlVClFt0": {
+      "title": "UNDERTALE 10th Anniversary Stream - Day 1",
+      "channel": "Fangamer"
+    },
+    "gExoq4CGDHo": {
+      "title": "Making Bloodborne: Part 1 - Souls Evolved",
+      "channel": "IGN"
     }
   }
 }

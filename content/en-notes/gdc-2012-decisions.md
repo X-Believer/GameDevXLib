@@ -16,6 +16,8 @@ related: ["gdc-2012","gdc-2019"]
 
 Meier begins with two three-button menus. On one, everyone chooses A. On the other, people press whatever button comes to hand. Their selection charts might look entirely different, yet neither menu gives players much to think about. Meier also allows that rhythm games and some puzzles derive their appeal from something else. [00:20–03:48, the opening examples](https://www.youtube.com/watch?v=WggIdtrqgKg&t=20s)
 
+In a Civilization-style strategy game, a production decision commits a city for several future turns. Unexplored borders give a scout a purpose. An army approaching the city immediately changes what a defender is worth. The decision begins before the production menu, when the player interprets the situation. Sid Meier's talk examines the options, the information and the consequences within that shared turn. [Conference session](https://www.gdcvault.com/play/1016165/Interesting)
+
 ## A difference matters when it meets a situation
 
 A fast, hard-to-control car and a slower, more maneuverable one offer a real trade-off if players can anticipate the straight or the bends ahead and assess their own skill. Civilization repeatedly asks what to build next. Unexplored terrain favors a scout, an approaching army favors defense, and new land can favor a settler. The menu stays the same while the reasons change. Observe whether a player changes their choice between situations and can explain why. [07:00–10:18, trade-offs](https://www.youtube.com/watch?v=WggIdtrqgKg&t=420s)
@@ -29,6 +31,8 @@ In Civilization Revolution a leader can mention troops the player recently moved
 ## A good question can become a chore the twelfth time
 
 An audience member contrasts choosing production for one's first city with making that choice for twelve. Meier discusses larger, more worthwhile projects as late-game production grows and faster units as the map expands. The burden depends on how many worthwhile decisions players can hold at once. He also discusses continuous autosaves in prototypes, letting designers restart just before a late decision instead of replaying five hours to reach it. [48:50–51:03, audience questions](https://www.youtube.com/watch?v=WggIdtrqgKg&t=2930s) · [57:20–60:34, iteration and cutting](https://www.youtube.com/watch?v=WggIdtrqgKg&t=3440s)
+
+Replay from a saved position and ask players to forecast what the choice will do. Check the outcome a few turns later. A forecast that disagrees with the rules points to a problem with information or feedback. A correct forecast and a repeated choice call for comparing what the other choices could accomplish in that situation.
 
 ## An Unreal exercise for two kinds of uninteresting choice
 

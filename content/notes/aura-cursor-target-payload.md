@@ -13,9 +13,13 @@ sources: [{"label":"个人实现 · 本地采样与发送","url":"https://github
 
 玩家点击地面后立刻看见技能反馈。远端服务器没有玩家屏幕上的鼠标，要知道这次点击指向哪里，就得把“刚才点到的东西”变成可以随技能传递的数据。
 
+Aura 是一套用 Unreal Gameplay Ability System（GAS）制作俯视动作 RPG 的课程工程。这里看的是需要光标位置的主动技能。鼠标投向关卡时，本机可以做碰撞查询；服务端处理这次技能时，再用目标数据告诉技能应该观察哪个位置或对象。先把这两个动作分开，后面就能理解一次点击为什么同时带位置和施放身份。
+
 ## 命中结果为什么外面还有一层句柄？
 
 本机任务从技能的 ActorInfo 拿到玩家控制器，按项目的 ECC_Target 通道取一次光标命中。代码把 FHitResult 放进 FGameplayAbilityTargetData_SingleTargetHit，再把这项数据加入 FGameplayAbilityTargetDataHandle。这里一次点击只有一个命中，后面的技能逻辑仍能用统一的目标数据接口。调试时先看命中是否符合关卡的碰撞设置，再看任务有没有发送；这两步失败都会表现为技能打向意外的位置。[个人实现 · 本地采样与发送](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L34-L58)
+
+例如鼠标落在怪物脚边，地面和怪物又使用不同的目标碰撞响应。碰撞查询先决定这次射线实际碰到哪个组件，打包只负责把结果交给技能。若双方记录到了同一个 ImpactPoint，但策划想让光标优先选怪物，应核对命中通道或选择规则。若本地记录正确而服务端没有消费这份数据，再沿本次激活去查发送与接收。
 
 ## 同一种技能连续点两次，怎么区分？
 

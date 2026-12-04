@@ -1,6 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import VideoSource from '../../components/VideoSource.astro';
+import ArticleOutline from '../../components/ArticleOutline.astro';
 import screenings from '../../lib/screenings.json';
 import SaveNote from '../../components/SaveNote.astro';
 import PracticeQuestion from '../../components/PracticeQuestion.astro';
@@ -29,7 +30,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       <a data-archive-home={n.id} href={sitePath('')}>首页</a><span>/</span><a href={sitePath(appreciation ? 'categories/game-appreciation/#group-'+n.year : 'library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
       {lessons.map(({ trail, position }) => <a data-trail={trail.id} hidden href={trail.href}>{trail.name}路线 · 第 {position} 课 / 共 {trail.steps.length} 课</a>)}
     </nav>
-    <h1 data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
+    <h1 id="reader-start" data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
     <div class="reader-meta">
       <span data-pagefind-filter={'kind:'+n.kind} data-pagefind-meta="kind">{n.kind}</span>
       <span data-pagefind-filter={'group:'+n.group} data-pagefind-meta="group">{n.group}</span>
@@ -55,15 +56,13 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       </section> :
       <p class="subtitle" data-pagefind-weight="3">{n.subtitle}</p>}
     {import.meta.env.BASE_URL.replace(/\/$/,'').endsWith('/en') && <p data-pagefind-ignore class="translation-credit">Translated from the Chinese edition with machine assistance.</p>}
-    {video && <VideoSource video={{id:videoId,...video}} />}
+    {video && !appreciation && <VideoSource video={{id:videoId,...video}} />}
     <SaveNote id={n.id} />
     {n.keywords && <p class="keywords" data-pagefind-weight="8">{n.keywords}</p>}
-    {n.headings.length >= 2 && <details class="toc" open>
-      <summary>文章目录</summary>
-      <ul>{n.headings.map(h => <li class={h.depth === 3 ? 'subheading' : undefined}><a href={'#'+h.slug}>{h.text}</a></li>)}</ul>
-    </details>}
+    <ArticleOutline headings={n.headings} />
     {gas ? <details class="answer"><summary>{n.interviewScenario ? (isEnglish ? "Reveal the explanation" : "展开参考解析") : "参考答案与带注释的项目代码"}</summary><div class="prose"><Content /></div></details> :
       <div class="prose"><Content /></div>}
+    {video && appreciation && <VideoSource video={{id:videoId,...video}} development />}
     {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
       <nav class="lesson-nav" data-trail-pending data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>
@@ -77,7 +76,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
         </div>
       </nav>
     )}
-    <aside class="article-end" data-pagefind-ignore>
+    <aside id="reader-sources" class="article-end" data-pagefind-ignore>
       <details class="sources"><summary>原始资料（{n.sources.length}）</summary><ul>{n.sources.map(s => <li><a href={s.url}>{s.label}</a></li>)}</ul></details>
       <h2>关联阅读</h2>{related.map(x => <a class="related" href={notePath(x.id)}>{x.title}</a>)}
     </aside>
@@ -181,4 +180,13 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   .prose .appreciation-diagram { margin:1.2rem 0 1.55rem; }
   .prose .appreciation-diagram img { display:block; max-width:100%; height:auto; border:1px solid #405963; }
   .prose .appreciation-diagram figcaption { margin-block-start:.42rem; color:var(--muted); font-size:.86rem; }
+  .prose .game-screenshot { margin: 1.2rem 0 1.55rem; }
+  .prose .game-screenshot figcaption { margin-block-start:.42rem; color:var(--muted); font-size:.88rem; }
+  .prose .game-gallery {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color:var(--accent);
+    text-underline-offset:.25em;
+  }
 </style>

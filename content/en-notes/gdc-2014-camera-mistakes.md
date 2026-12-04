@@ -12,6 +12,8 @@ related: ["gdc-2014","gas-8","gdc-2016"]
 sources: [{"label":"GDC Vault · 50 Camera Mistakes","url":"https://www.gdcvault.com/play/1020460/"},{"label":"GDC · complete official recording","url":"https://www.youtube.com/watch?v=C7307qRmlMI"},{"label":"Machine transcript matched to the official video ID","url":"https://dklassic.github.io/GDC-transcript/?v=C7307qRmlMI"}]
 ---
 
+In Journey, you guide a traveler across a desert and through ruins toward a distant mountaintop. Picture the traveler rounding the corner of a ruined wall. The character gets through while the orbiting camera loses its line of sight. An automatic turn can bring the traveler back into view while taking the exit you were following out of the frame. John Nesky designed Journey’s dynamic camera. His talk asks what an automatic correction should preserve in moments like this. [thatgamecompany’s game overview](https://thatgamecompany.com/journey/) · [GDC session](https://www.gdcvault.com/play/1020460/)
+
 This study follows the talk from the opening through the audience questions. The last caption is timestamped 1:00:41. The machine transcript mishears some names and technical terms. The speaker credit follows the GDC program. The discussion below groups examples by design decision, with timestamps linking to the conference recording.
 
 ## Start with what the player needs to see

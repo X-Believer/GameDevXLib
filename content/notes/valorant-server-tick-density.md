@@ -11,6 +11,8 @@ status: "工程师原文专题研读 · Tick 预算、子系统与整机压测"
 sources: [{"label":"Brent Randall · VALORANT’s 128-Tick Servers","url":"https://www.riotgames.com/en/news/valorants-128-tick-servers"}]
 ---
 
+《无畏契约》里，防守方守着转角，进攻方一露头，两人的电脑就要尽快看到服务器判定的位置。Riot 因此把服务器模拟推进到每秒 128 次。接下来的问题出在机房：同时开着的比赛越多，每场能独占的 CPU 时间越少，仍在交火的那局不能随意拖后一帧。
+
 ## 帧间隔属于时钟，CPU 时间还得分给其他比赛
 
 Riot 工程师 Brent Randall 给出的起点是每秒更新 128 次，每轮只有约 7.8125 毫秒。团队以一颗物理核心承载三场比赛来倒推，先得到每场约 2.60 毫秒，再给操作系统、调度和同机软件留出 10%，于是单场目标降到约 2.34 毫秒。这是当时部署条件下的工程预算，衡量的是一场模拟每帧可消耗的处理时间。[原文中的目标推导](https://www.riotgames.com/en/news/valorants-128-tick-servers)

@@ -1,6 +1,6 @@
 ---
 title: "Following a shot through UGDGA_FireGun"
-subtitle: "Trace the firing ability from activation to projectile spawn. At which steps does server authority matter?"
+subtitle: "The player presses Fire, sees the weapon animation and then gets a server-spawned projectile. Find the checks that decide when the ability can continue, when spawning occurs and when the animation or ability ends."
 kind: "面试题"
 year: ""
 group: "项目追问"
@@ -14,7 +14,11 @@ related: ["gas-5","gas-10"]
 
 ## Interview answer
 
-`UGDGA_FireGun` uses `InstancedPerActor`. On its successful activation path it calls `CommitAbility` and chooses a firing montage for hip fire or aiming down sights. The custom `UGDAT_PlayMontageAndWaitForEvent` task listens for animation callbacks and Gameplay Events. In C++, the ability binds the callbacks, then calls `ReadyForActivation()` to start the task.
+Follow UGDGA_FireGun::ActivateAbility first. The ability is instanced per actor. It commits, then selects a hip-fire or aim-down-sights montage from the ASC's aiming and removal tags. It creates UGDAT_PlayMontageAndWaitForEvent, attaches the blendout, completion, interruption, cancellation and gameplay event callbacks, then calls ReadyForActivation. The sample's failure branch lacks an early return after a failed commit, so consider that path when tracing which tasks start.
+
+The authoritative branch occurs in the event callback. The Owner must have server authority and the exact Event.Montage.SpawnProjectile tag must arrive. The code derives a muzzle transform from the muzzle and camera direction, writes Data.Damage into the effect spec, creates the projectile with SpawnActorDeferred, and assigns the spec and range before FinishSpawning. The actor is replicated. How a hit applies damage still depends on the actual Blueprint projectile class and GE configuration.
+
+Natural blendout and completion are both connected to OnCompleted. Interruption or cancellation follows the cancellation path, and Event.Montage.EndAbility can end the ability early. The task is created with bStopWhenAbilityEnds set to false, so a natural shutdown can leave the tail of the weapon animation playing.
 
 When `Event.Montage.SpawnProjectile` arrives, only the server computes the muzzle transform, builds the outgoing Gameplay Effect spec carrying `Data.Damage`, and spawns a projectile. The projectile's C++ base class enables replication and has a projectile movement component. To establish how a hit actually applies the effect, follow the configured projectile Blueprint and GE assets beyond the C++ spawn path. [Projectile base class](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/GDProjectile.cpp)
 

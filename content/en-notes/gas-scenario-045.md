@@ -12,6 +12,10 @@ related: ["gas-scenario-044", "gas-scenario-046", "gas-9"]
 interviewScenario: "A balance sheet treats “half at 100” as a linear decrease. Explain the sample formula with three inputs and distinguish armour from a depletable shield."
 ---
 
+Treat this as a combat tuning check. Keep the attacker's raw damage constant and change the same target's armor. Observe the damage result and the armor present before the next hit. Those observations distinguish a damage multiplier from a resource consumed by the hit.
+
+Treat this as a combat tuning check. Keep the attacker's raw damage constant and change the same target's armor. Observe the damage result and the armor present before the next hit. Those observations distinguish a damage multiplier from a resource consumed by the hit.
+
 ## Concepts
 
 Armour changes a damage multiplier through its denominator. A shield usually represents a pool that can be depleted, with an explicit place in the resolution order.

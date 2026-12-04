@@ -13,6 +13,8 @@ sources: [{"label": "Granting newly eligible abilities", "url": "https://github.
 
 At level six a dim spell icon lights up, but Equip is still unavailable. The new level lets the player choose whether to learn this spell. Spending the first point records that choice. A single learned/unlearned flag cannot express both moments.
 
+Aura is a top-down RPG sample. Its skill panel lists abilities such as Fire Bolt, while the hotbar shows which abilities have an input slot. An ability spec is a grant record held by the ability system, with a level and runtime tags. Reaching the required character level lets the server create that record and mark it `Eligible`. Spending a point unlocks the ability, and picking a slot equips it. These steps give each symptom a different starting point. If the icon is still gray at level six, trace the same ability tag through the server grant and the client’s `Eligible` update. When the icon has lit up and the hotbar is still unchanged, follow the point-spending and equip actions.
+
 ## What does reaching the threshold grant?
 
 Aura scans the ability data and skips entries with an invalid ability tag, an unmet level requirement or an existing spec. For a newly eligible entry it creates a level-one ability spec, adds the Eligible status tag, grants the spec and notifies the client. Running the scan again at the same level will skip the spec it just granted. Opening a menu should therefore never create a second copy through this path. [Granting newly eligible abilities](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AuraAbilitySystemComponent.cpp#L293-L309)

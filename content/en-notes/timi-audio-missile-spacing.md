@@ -14,6 +14,8 @@ sources: [{"label": "Ivan's AppSo Interview with Tianmei · Missile Phases and T
 
 ## How much auditory time is occupied by a wave of attacks?
 
+This flight game uses sound to guide the player's attention. To avoid a missile, a player listening to the encounter needs enough information to identify the approaching threat, choose a direction and tell whether the response worked. Spacing therefore determines how long each cue stays legible alongside everything else the encounter plays.
+
 "Long Sky Shadows" conveys the battle situation through sound. The main creators of Tianmei mentioned that the sequence of missiles in the first and second dialogue scenes was adjusted dozens of times. The team changed the type, number, and interval of these adjustments, sometimes even moving them by just 0.1 seconds. This represents the precision of individual adjustments; the original interview did not provide a set response time for such adjustments. The key is how much time players have after hearing a sound to identify the threat, make a choice, and hear the results of their actions. [AppSo's Q&A on Level Design for the Team](https://www.ifanr.com/app/1209726)
 
 ## There are at least three possible reasons for a failure.

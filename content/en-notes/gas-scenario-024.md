@@ -9,16 +9,18 @@ status: "项目源码推演"
 sourceAuthors: ["Dan Kestranek", "Epic Games"]
 sources: [{"label": "GDAT_PlayMontageAndWaitForEvent.cpp · UGDAT_PlayMontageAndWaitForEvent::StopPlayingMontage", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L209"}, {"label": "GDAT_PlayMontageAndWaitForEvent.cpp · UGDAT_PlayMontageAndWaitForEvent::OnDestroy", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AbilityTasks/GDAT_PlayMontageAndWaitForEvent.cpp#L185"}, {"label": "Epic Games · Gameplay Ability System", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.3"}]
 related: ["gas-scenario-023", "gas-scenario-025", "gas-1"]
-interviewScenario: "The hero starts gathering, then begins opening a door. The old task receives cancellation late. Both abilities may use the same montage asset. What evidence can the old task safely use?"
+interviewScenario: "A character gathers with A, then opens a door with B. Both abilities happen to use the same montage. A receives a late cancellation while B is playing. What can the old task verify before it stops the playback it owns?"
 ---
 
 ## Concepts
 
-The montage asset and the ability currently driving it each carry information about ownership. Sharing an asset does not establish that the old ability still owns the live playback. Task destruction also needs to remove multicast subscriptions.
+One montage asset can be played several times. A stop request needs to distinguish the asset, the ability that started it and who owns the current playback. The task also has to clean up its own event registrations.
 
 ## Suggested answer
 
-StopPlayingMontage requires both the ASC’s animating ability and current montage to match. Only then does it unbind the active instance’s blend-out and end delegates and call CurrentMontageStop. OnDestroy removes the ability cancellation and ASC gameplay-event delegates as well. Test two distinct abilities with one asset and log both pointers and the stop result. If the same ability instance can launch the same asset concurrently, these comparisons alone cannot distinguish playback generations.
+StopPlayingMontage checks both the ASC's GetAnimatingAbility() and GetCurrentMontage(). If both still match, it unbinds the blendout and end callbacks on the instance and calls CurrentMontageStop. OnDestroy cleans up the cancelled-ability and gameplay event registrations. Matching the ability as well as the asset protects playback once B owns it.
+
+Give two different abilities the same montage. Record the current ability and asset, stop result and whether B remains active. If the same ability instance can reenter with the same asset, track the playback generation separately to distinguish those requests.
 
 ## Follow-up
 
