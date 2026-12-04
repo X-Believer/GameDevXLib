@@ -123,8 +123,10 @@ $("#stage").innerHTML = `
   </section>
   <svg id="inspection-marks" viewBox="0 0 1920 1080" aria-hidden="true"><path id="inspection-lines"/><g id="inspection-corners"></g><circle id="inspection-point" r="1.8"/></svg>
   <div id="inspection-text" aria-hidden="true">ARCHIVE ACCESS:<strong>PUBLIC ARCHIVE</strong></div>
+  <div id="archive-logo-slot" hidden>
+    <button class="logo-replay archive-shelf-logo" type="button" inert data-logo-replay aria-label="${isEnglish ? "Replay the GDX Archive logo" : "重播 GDX 档案馆标志动效"}">${archiveLogo}</button>
+  </div>
   <section id="archive-ui" class="archive-ui" aria-label="档案选择">
-    <button class="logo-replay archive-shelf-logo" type="button" data-logo-replay aria-label="${isEnglish ? "Replay the GDX Archive logo" : "重播 GDX 档案馆标志动效"}">${archiveLogo}</button>
     <div class="archive-callout">
       <div class="film-file-caption"><div class="eyebrow">INTERNAL DATABASE <span>／</span> <span id="archive-category">机构档案</span></div><button class="file-title" data-action="open">FILE NUMBER: <span id="selected-id">X-<span id="selected-code">001</span></span><span class="file-open">↗</span></button><div class="callout-rule"><i></i></div><div class="file-summary"><span id="selected-title">GameDevXLib</span><span id="selected-clearance">STUDY NOTES</span></div></div>
       <article class="selected-record" aria-labelledby="record-heading">
@@ -254,11 +256,19 @@ if (reviewParams.get("review") === "1") {
 }
 let toastTimer: ReturnType<typeof setTimeout>;
 let previousFocus: HTMLElement | null = null;
+const quickViewFade = 160;
+const shelfLogo = $(".archive-shelf-logo");
+const shelfLogoTransition = new SurfaceTransition(
+  $("#archive-logo-slot"),
+  undefined,
+  quickViewFade,
+  quickViewFade,
+);
 const detailTransition = new SurfaceTransition(
   $("#detail-ui"),
   undefined,
-  180,
-  180,
+  quickViewFade,
+  quickViewFade,
 );
 const tabTransition = new ContentTransition();
 let modalTransition: SurfaceTransition | undefined;
@@ -482,6 +492,7 @@ function savePrefs() {
       counter.finish(),
     );
   if (!motionActive("surfaceTransitions")) {
+    shelfLogoTransition.finish();
     detailTransition.finish();
     modalTransition?.finish();
     tabTransition.finish();
@@ -660,18 +671,21 @@ function setMode(next: Mode) {
   );
   $(".system-nav").inert = next === "boot" || Boolean(modal);
   $(".system-footer").inert = next === "boot" || Boolean(modal);
+  const reduced = !motionActive("surfaceTransitions");
+  shelfLogo.inert = next !== "archive";
+  if (previousMode !== next) {
+    if (next === "archive") shelfLogoTransition.show(reduced || previousMode === "boot");
+    else shelfLogoTransition.hide(reduced || next === "boot");
+  }
   if (next === "detail") {
-    if (previousMode !== "detail")
-      detailTransition.show(!motionActive("surfaceTransitions"));
+    if (previousMode !== "detail") detailTransition.show(reduced);
   } else if (
     previousMode === "detail" ||
     (next === "boot" && !$("#detail-ui").hidden)
   ) {
     pendingDetailFocus = false;
     tabTransition.cancel();
-    detailTransition.hide(
-      !motionActive("surfaceTransitions") || next === "boot",
-    );
+    detailTransition.hide(reduced || next === "boot");
     if (!modal && next === "archive")
       $(".read-file").focus({ preventScroll: true });
   }

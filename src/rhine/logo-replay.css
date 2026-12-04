@@ -27,17 +27,23 @@
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-.archive-shelf-logo {
-  display: none;
+/* The shelf mark fades with the quick view, independently of the archive HUD. */
+#archive-logo-slot {
   position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+}
+#stage[data-workbench="true"] #archive-logo-slot { display: none; }
+.archive-shelf-logo {
+  position: absolute;
   top: 60%;
   left: 3.2%;
   translate: 0 -50%;
   width: 170px;
   color: var(--theme-ink, #e2e9e5);
 }
-#stage[data-mode="archive"]:not([data-workbench="true"]) .archive-shelf-logo { display: inline-grid; }
+#stage[data-mode="archive"] .archive-shelf-logo { pointer-events: auto; }
 :is([data-layout="compact"], [data-layout="portrait"]) .archive-shelf-logo {
   top: calc(var(--top-edge) + 56px);
   left: var(--edge);

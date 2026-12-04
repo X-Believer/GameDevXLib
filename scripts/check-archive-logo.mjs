@@ -34,6 +34,52 @@ async function replay(page, button, {touch, reduced}) {
   assert.equal(page.url(),url);
 }
 
+async function checkQuickViewFade(page, reduced) {
+  for (const opening of [true, false]) {
+    const result = await page.evaluate(open => {
+      const logo = document.querySelector('.archive-shelf-logo');
+      const slot = logo.parentElement;
+      const preview = document.querySelector('#detail-ui');
+      document.querySelector(open ? '.read-file' : '.back-button').click();
+      const states = [slot, preview].map(element => {
+        const animation = element.getAnimations()[0];
+        if (!animation) return null;
+        const {duration} = animation.effect.getTiming();
+        animation.pause();
+        animation.currentTime = 0;
+        const from = Number(getComputedStyle(element).opacity);
+        animation.currentTime = duration / 2;
+        const midpoint = Number(getComputedStyle(element).opacity);
+        animation.currentTime = duration;
+        const to = Number(getComputedStyle(element).opacity);
+        animation.currentTime = duration / 2;
+        animation.play();
+        return {duration, from, midpoint, to};
+      });
+      return {states, logoInert:logo.inert, previewInert:preview.inert};
+    }, opening);
+    assert.equal(result.logoInert, opening);
+    assert.equal(result.previewInert, !opening);
+    if (reduced) {
+      assert.deepEqual(result.states, [null, null]);
+    } else {
+      assert.equal(result.states[0].duration, result.states[1].duration);
+      for (const [index, state] of result.states.entries()) {
+        const fadingIn = opening === (index === 1);
+        assert(state.duration > 0 && state.duration <= 200);
+        assert.equal(state.from, fadingIn ? 0 : 1);
+        assert(state.midpoint > 0 && state.midpoint < 1);
+        assert.equal(state.to, fadingIn ? 1 : 0);
+      }
+    }
+    await page.waitForFunction(open =>
+      document.querySelector('#archive-logo-slot').hidden === open &&
+      document.querySelector('#detail-ui').hidden === !open &&
+      !document.querySelector('#archive-logo-slot').getAnimations().length &&
+      !document.querySelector('#detail-ui').getAnimations().length, opening);
+  }
+}
+
 try {
   for(const {width,height,touch,reduced} of [
     {width:1600,height:900,touch:false,reduced:false},
@@ -86,6 +132,7 @@ try {
       }
       assert(box.y+box.height<=counter.y,'The shelf logo overlaps the archive counter');
       await page.screenshot({path:join(work,'shelf-'+width+'.png')});
+      await checkQuickViewFade(page, reduced);
       await page.goto(new URL(reduced?'en/browse/':'browse/',values.site).href);
       const directory=page.locator('.directory-logo');
       await replay(page,directory,{touch,reduced});
@@ -97,5 +144,5 @@ try {
       assert.deepEqual(errors,[]);
     } finally {await context.close();}
   }
-  console.log('Verified the shorter live opening and keyboard/touch logo replay on the entry, shelf and directories at 1600, 1024, 390 and 320 px.');
+  console.log('Verified the shorter live opening logo replay, quick-view crossfade and reduced motion at 1600, 1024, 390 and 320 px.');
 } finally {await browser.close();}
