@@ -86,6 +86,13 @@ import { brandHeading } from "./brand";
 import { isEnglish } from "../lib/paths.js";
 import { fullscreenLabel, pageIsFullscreen } from "../lib/fullscreen.js";
 
+const homeLabel = isEnglish ? "Return to start screen" : "返回初始页";
+const homeLink = `<a class="archive-home" href="${sitePath("?mode=3d")}" aria-label="${homeLabel}" title="${homeLabel}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="m3 11 9-8 9 8M5.5 9v11.5h13V9M10 20.5v-6h4v6"/>
+  </svg>
+</a>`;
+
 function routeLinks(compact = false) {
   const alternate = new URL(location.href);
   const english = sitePath('').endsWith('/en/');
@@ -143,7 +150,7 @@ $("#stage").innerHTML = `
     <article id="detail-content" class="detail-content"></article>
   </section>
   <div class="powered">POWERED BY <b>GAMEDEVXLIB</b><i></i></div>
-  <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span><a class="profile-link" href="https://github.com/X-Believer/" target="_blank" rel="noopener noreferrer">SHUYANG XING</a> <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks(true)}</nav><div class="system-footer-actions"><button data-action="replay" title="重播启动流程" aria-label="重播启动流程"><span class="wide-replay-label">REINITIALIZE ↗</span><span class="compact-replay-label">${isEnglish ? "Replay" : "重播"} ↗</span></button></div></footer>
+  <footer class="system-footer"><span><i class="status-light"></i> SESSION AUTHORIZED${isWallpaper ? '<button type="button" class="three-toggle" data-action="toggle-three" aria-pressed="true" title="卸载三维模型，保留 2D 界面">3D 开启</button>' : ""}</span><span><a class="profile-link" href="https://github.com/X-Believer/" target="_blank" rel="noopener noreferrer">SHUYANG XING</a> <i>／</i> <span id="clock">00:00:00</span></span><nav class="mobile-library-links" aria-label="资料导航">${routeLinks(true)}</nav><div class="system-footer-actions"><button data-action="replay" title="重播启动流程" aria-label="重播启动流程"><span class="wide-replay-label">REINITIALIZE ↗</span><span class="compact-replay-label">${isEnglish ? "Replay" : "重播"} ↗</span></button>${isWallpaper ? "" : homeLink}</div></footer>
   <div id="modal-root"></div><div id="toast" class="toast" role="status"></div>
 `;
 
@@ -611,6 +618,10 @@ const fileTicks = [
 
 const homeFullscreen = document.querySelector<HTMLElement>(".home-fullscreen");
 
+function setArchiveAudioScene(scene: Mode) {
+  audio.setScene(scene === "detail" && !isWallpaper ? "archive" : scene);
+}
+
 function setMode(next: Mode) {
   if (workbench?.enabled && next === "detail") next = "archive";
   const previousMode = mode;
@@ -627,7 +638,7 @@ function setMode(next: Mode) {
   if (next === "detail" && mode !== "detail") recordAccess();
   mode = next;
   syncWallpaperBackground();
-  audio.setScene(next);
+  setArchiveAudioScene(next);
   if (next !== "boot" && audioPreview) {
     audioPreview = false;
     audioPreviewRequest++;
@@ -636,7 +647,7 @@ function setMode(next: Mode) {
   $("#stage").dataset.mode = next;
   const fullscreenHost = next === "boot" ? document.body : $(".system-footer-actions");
   if (homeFullscreen && homeFullscreen.parentElement !== fullscreenHost)
-    fullscreenHost.append(homeFullscreen);
+    fullscreenHost.insertBefore(homeFullscreen, fullscreenHost.querySelector(".archive-home"));
   workbench?.syncVisibility();
   if (previousMode !== next) fit();
   $("#boot").inert = next !== "boot";
@@ -1235,7 +1246,7 @@ document.addEventListener("click", (e) => {
     viewer ??= new ModelViewer(
       $("#stage"),
       () => {
-        audio.setScene(mode);
+        setArchiveAudioScene(mode);
         audio.play("page-close");
       },
       (sound) => audio.play(sound === "tick" ? "ui-tick" : sound),

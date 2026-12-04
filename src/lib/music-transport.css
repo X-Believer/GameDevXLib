@@ -34,6 +34,8 @@
 .music-dock[data-playing] .play-glyph {display:none}
 .music-dock .transport-menu {margin-left:auto;border-left:1px solid var(--border);padding-left:12px}
 .music-dock .transport-seek {gap:8px;flex:1 1 220px;max-width:380px;font:11px ui-monospace,monospace;color:#c2cdcc}
+.music-dock .transport-seek output {flex:none;min-inline-size:5ch;text-align:center}
+.music-dock .transport-seek #seek:disabled {opacity:.7}
 .music-dock input[type=range] {width:100%;min-width:0;accent-color:var(--brass)}
 .music-dock .dock-restore {display:none;border:1px solid var(--border);border-bottom:0;border-radius:4px 4px 0 0;font-size:12px;letter-spacing:.05em;background:#161e21;color:var(--brass);height:28px;min-height:28px;padding:1px 10px}
 .music-dock .dock-restore svg {width:13px}
@@ -41,16 +43,14 @@
 .music-dock.is-hidden .transport {display:none}
 .music-dock.is-hidden .dock-restore {display:inline-flex;pointer-events:auto}
 @media (max-width:650px) {
- .music-dock .transport {height:54px;gap:2px}
  .music-dock .groove {width:29px;height:29px}
  .music-dock .track-info {gap:7px;flex:1 1 90px}
  .music-dock .track-info strong {font-size:13px}
  .music-dock .track-info small {font-size:11px}
  .music-dock .transport-menu {padding:0;border:0;margin-left:4px}
  .music-dock .transport-menu span {display:none}
- .music-dock .transport:has(.transport-seek:not([hidden])) {height:auto;min-height:66px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px}
+ .music-dock .transport {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:minmax(44px,1fr) 20px;gap:0 4px}
  .music-dock .transport-seek {grid-column:1/-1;grid-row:2;max-width:none;height:20px}
- .music-dock .transport-menu {grid-column:3;grid-row:1}
  .music-dock .transport-seek input {height:18px;margin:0}
 
  .music-dock .transport-keys {gap:0}
@@ -82,8 +82,7 @@
 }
 @media(max-width:650px) {
   .music-dock .transport-preferences {grid-column:3;grid-row:1;gap:2px}
-  .music-dock .transport:has(.transport-seek:not([hidden])) {grid-template-columns:minmax(0,1fr) auto auto auto}
-  .music-dock .transport-menu {grid-column:4;gap:0;margin-left:0}
+  .music-dock .transport-menu {grid-column:4;grid-row:1;gap:0;margin-left:0}
   .music-dock .repeat-option {width:32px}
   .music-dock #music-volume {width:clamp(44px,12vw,56px);min-height:44px}
 }

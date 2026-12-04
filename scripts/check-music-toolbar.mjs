@@ -196,6 +196,24 @@ async function checkControls() {
   const filter=page.locator('#filter');
   try {
     const reader=await openToolbar(page);
+    const seek=page.locator('#seek');
+    const filterLayout=()=>page.locator('.track-discovery').evaluate(row=>{
+      const input=row.querySelector('#filter').getBoundingClientRect();
+      const login=row.querySelector('#spotify-signin');
+      const button=login.getBoundingClientRect();
+      return { aligned:Math.abs(input.right-row.getBoundingClientRect().right)<=1,
+        nextToLogin:login.hidden || (Math.abs(input.top-button.top)<=1 && input.left>=button.right) };
+    });
+    assert.deepEqual(await filterLayout(),{aligned:true,nextToLogin:true});
+    await page.locator('[data-collection=local]').click();
+    assert.deepEqual(await filterLayout(),{aligned:true,nextToLogin:true});
+    assert.equal(await page.locator('#spotify-signin').isVisible(),false);
+    await page.locator('[data-collection=sp]').click();
+    await reader.locator('#reader-start').click();
+    assert.equal(await panel.isVisible(),false);
+    assert.equal(await command('library').getAttribute('aria-expanded'),'false');
+    assert(await seek.isVisible() && await seek.isDisabled());
+    await command('library').click();
     assert.equal(connections,0,'Spotify contacted before a track was requested');
     const login=page.locator('#spotify-signin');
     const loginURL='https://accounts.spotify.com/login';
@@ -230,6 +248,7 @@ async function checkControls() {
     assert.equal(await page.locator('#dock .transport-preferences').getAttribute('data-spotify'),'');
     await page.locator('#dock #music-volume').fill('28');
     await page.locator('#dock #music-repeat').selectOption('one');
+    assert(await panel.isVisible(),'Controls within the music bar closed the track library');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('gdx-preset-playback')).volume),28);
     assert.match(await page.locator('#spotify-availability').textContent(),/可顺序播放或循环/);
     await page.keyboard.press('Escape');
@@ -331,6 +350,10 @@ async function checkControls() {
     await page.evaluate(()=>{window.spotifyProbe.holdReady=true;});
     await command('next').click();
     await page.waitForFunction(()=>window.spotifyProbe.sessions.length===4);
+    assert(await seek.isVisible() && await seek.isDisabled());
+    assert.equal(await seek.inputValue(),'0');
+    assert.equal(await page.locator('#time').textContent(),'0:00');
+    assert.equal(await page.locator('#duration').textContent(),'—');
     await reader.locator('.screening summary').click();
     await reader.locator('.screening button[data-video]').click();
     await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('pause'));
@@ -649,7 +672,12 @@ async function checkInlineArchive() {
     if (request.resourceType()==='document' && request.frame()===page.mainFrame()) requests.push(request.url());
   });
   await page.addInitScript(()=>{
-    window.archiveProbe={prewarm:0};
+    window.archiveProbe={prewarm:0, loopStarts:0};
+    const start=AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start=function(...args) {
+      if (this.loop) window.archiveProbe.loopStarts++;
+      return start.apply(this,args);
+    };
     addEventListener('gdx-rhine-prewarmed',()=>{ window.archiveProbe.prewarm=performance.now(); });
   });
   try {
@@ -661,15 +689,31 @@ async function checkInlineArchive() {
     await page.waitForFunction(()=>window.rhine?.stats()?.audio?.tracks===3,null,{timeout:30000});
     await page.locator('[data-action=skip]:visible').first().click();
     await page.waitForFunction(()=>window.rhine.stats().mode==='archive');
-    const record=await page.evaluate(()=>{
+    await page.evaluate(()=>{
       window.archiveProbe.canvas=document.querySelector('#three-scene canvas');
-      return window.rhine.stats().selected;
     });
     assert(await page.evaluate(()=>window.archiveProbe.prewarm>0),'the renderer was not warmed before the scene became interactive');
 
-    await page.locator('.music-launcher [data-act=library]').click();
+    const launcher=page.locator('.music-launcher');
+    assert(await launcher.locator('#seek').isVisible() && await launcher.locator('#seek').isDisabled());
+    await page.locator('.read-file').click();
+    await page.waitForFunction(()=>window.rhine.stats().mode==='detail');
+    const quickViewAudio=await page.evaluate(()=>{
+      const {scene,tracks}=window.rhine.stats().audio;
+      return {scene,tracks,loopStarts:window.archiveProbe.loopStarts};
+    });
+    assert.deepEqual(quickViewAudio,{scene:'archive',tracks:3,loopStarts:3});
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>window.rhine.stats().mode==='archive');
+    assert.equal(await page.evaluate(()=>window.archiveProbe.loopStarts),3);
+
+    await launcher.locator('[data-act=library]').click();
     await page.locator('#dock.inline-music').waitFor();
     assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),3);
+    await page.mouse.click(480,24);
+    await page.locator('#panel').waitFor({state:'hidden'});
+    const record=await page.evaluate(()=>window.rhine.stats().selected);
+    await page.locator('#dock [data-act=library]').click();
     await page.locator('[data-collection=sp]').click();
     await page.locator('.queue-tracks [data-id="0JobBuLW1W123TWkwl6nwu"]').click();
     await page.locator('#dock[data-playing]').waitFor();

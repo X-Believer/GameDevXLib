@@ -23,9 +23,11 @@ async function verifyFooter(page) {
     const replay=el.querySelector('[data-action=replay]').getBoundingClientRect();
     const control=el.querySelector('[data-fullscreen-toggle]');
     const button=control.getBoundingClientRect();
+    const home=el.querySelector('.archive-home').getBoundingClientRect();
     const style=getComputedStyle(control);
     const shelves=document.querySelector('.spine-index').getBoundingClientRect();
-    return { replayFirst:replay.right<=button.left, inside:button.right<=innerWidth+1,
+    return { replayFirst:replay.right<=button.left, homeLast:button.right<=home.left,
+      inside:home.right<=innerWidth+1 && home.left>=0, homeTouchSize:innerWidth>600 || (home.width>=44 && home.height>=44),
       aligned:Math.abs(replay.top+replay.height/2-(button.top+button.height/2))<=1,
       clearsShelves:!shelves.height||shelves.bottom<=button.top+1,
       iconOnly:style.backgroundColor==='rgba(0, 0, 0, 0)' && style.borderTopWidth==='0px',
@@ -91,6 +93,9 @@ try {
   await verifyFooter(mobile);
   await control(mobile).tap();
   await mobile.getByText('Fullscreen is unavailable in this mobile browser.',{exact:true}).waitFor();
+  await mobile.getByRole('link',{name:'Return to start screen'}).tap();
+  await mobile.waitForURL(new URL('en/?mode=3d',site).href);
+  await mobile.locator('#loading[data-entry=waiting] .entry-start').waitFor();
   await mobile.close();
 
   const reader = await browser.newPage({viewport:{width:900,height:740}});

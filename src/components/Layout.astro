@@ -7,10 +7,10 @@ import MusicPanel from './MusicPanel.astro';
 import Icon from './Icon.astro';
 import ShareMeta from './ShareMeta.astro';
 import { bootMarkContour } from '../rhine/brand';
-import { sitePath, isEnglish } from '../lib/paths.js';
+import { sitePath, isEnglish, tapeArchivePath } from '../lib/paths.js';
 import '../style.css';
 
-const { title, description, article = false, listeningPage = false, active = '' } = Astro.props;
+const { title, description, article = false, archiveRecord, listeningPage = false, active = '' } = Astro.props;
 const navLabels = {'首页':'Home','资料库':'Library','面试题':'GAS practice','GDC 年鉴':'GDC','游戏鉴赏':'Game Appreciation','阅读清单':'Reading list'};
 const links = [
   ['首页', ''], ['资料库', 'library/'], ['面试题', 'interview/'],
@@ -32,7 +32,8 @@ const links = [
       <a class="skip" href="#main">跳至正文</a>
       <header class="global-header">
         <div class="shell bar">
-          <a class="brand" href={sitePath('')}>
+          <a class="brand" href={archiveRecord ? tapeArchivePath(archiveRecord) : sitePath('')}
+            aria-label={archiveRecord ? (isEnglish ? 'GameDevXLib — Return to tape archive' : 'GameDevXLib — 返回磁带页') : undefined}>
             <svg class="brand-mark" width="36" height="28" viewBox="40 0 230 144" aria-hidden="true" focusable="false">
               <path d={bootMarkContour} />
               {article && <path d="M65 56l18 14-18 14M260 60l-46 10 46 10" stroke-width="11" />}

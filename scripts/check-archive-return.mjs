@@ -90,8 +90,18 @@ try {
   assert.equal(await back.count(), 0);
   await page.goto(article.href);
   assert.equal(await back.count(), 0);
+  for (const locale of ["", "en/"]) {
+    if (locale) await page.goto(new URL(locale + "notes/" + encodeURIComponent(chosen) + "/", site).href);
+    const logo = page.locator(".global-header .brand");
+    assert.match(await logo.getAttribute("aria-label"), /返回磁带页|Return to tape archive/);
+    await logo.click();
+    await ready();
+    assert.equal(await selected(), chosen);
+    assert.equal(new URL(page.url()).pathname, new URL(locale, site).pathname);
+    assert.equal(new URL(page.url()).searchParams.get("scene"), "archive");
+  }
   const checked = { opening, chosen, chapter: new URL(chapterUrl).hash, immediateReload: latest,
-    invalidSlugFallback: opening, labAndDirectReadingHaveNoArchiveReturn: true };
+    invalidSlugFallback: opening, labAndDirectReadingHaveNoArchiveBreadcrumb: true, articleLogoReturnsToTape: true };
   await writeFile(join(artifacts, "archive-return.json"), JSON.stringify(checked, null, 2) + "\n");
   console.log("Archive return checks passed.", checked);
 } finally {

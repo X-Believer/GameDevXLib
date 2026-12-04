@@ -6,4 +6,5 @@ export function sitePath(path) {
   const shared = /^(?:rhine|social)\/|\.(?:svg|zip|png|jpe?g|webp|py)(?:[?#]|$)/i.test(clean);
   return (shared ? rootBase : projectBase) + clean;
 }
+export const tapeArchivePath = id => sitePath('?' + new URLSearchParams({mode: '3d', scene: 'archive', record: id}));
 export const notePath = id => sitePath('notes/' + encodeURIComponent(id) + '/');

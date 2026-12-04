@@ -21,17 +21,22 @@ const tracks = [
 <section id="dock" class="music-dock" aria-label="阅读配乐">
   <div id="panel" hidden>
     <div class="queue">
-      <header><h2>阅读配乐</h2><button id="shuffle" type="button" title="随机选曲">随机选曲</button><label><input id="filter" type="search" placeholder="查找曲目、游戏或音乐人" aria-label="查找曲目、游戏或音乐人"/></label></header>
-      <div class="collections" aria-label="配乐来源">
-        <button type="button" data-collection="local" aria-pressed="true">预设音乐</button>
-        <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
-        <button type="button" id="default-music" data-kind="ambient"
-          data-id={defaultMusic.id} data-game={defaultMusic.game} data-title={defaultMusic.title}
-          data-source={defaultMusic.source} data-credit={defaultMusic.credit}
-          data-license="MIT" data-license-url={rootBase+'rhine/licenses/LICENSE'}>
-          默认背景音乐
-        </button>
-        <a id="spotify-signin" href="https://accounts.spotify.com/login" target="_blank" rel="noopener noreferrer" title="在新标签页打开 Spotify 登录" aria-describedby="spotify-signin-help" hidden>登录 Spotify</a>
+      <header><h2>阅读配乐</h2><button id="shuffle" type="button" title="随机选曲">随机选曲</button></header>
+      <div class="queue-controls">
+        <div class="collections" aria-label="配乐来源">
+          <button type="button" data-collection="local" aria-pressed="true">预设音乐</button>
+          <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
+          <button type="button" id="default-music" data-kind="ambient"
+            data-id={defaultMusic.id} data-game={defaultMusic.game} data-title={defaultMusic.title}
+            data-source={defaultMusic.source} data-credit={defaultMusic.credit}
+            data-license="MIT" data-license-url={rootBase+'rhine/licenses/LICENSE'}>
+            默认背景音乐
+          </button>
+        </div>
+        <div class="track-discovery">
+          <a id="spotify-signin" href="https://accounts.spotify.com/login" target="_blank" rel="noopener noreferrer" title="在新标签页打开 Spotify 登录" aria-describedby="spotify-signin-help" hidden>登录 Spotify</a>
+          <input id="filter" type="search" placeholder="查找曲目、游戏或音乐人" aria-label="查找曲目、游戏或音乐人"/>
+        </div>
       </div>
       <div id="spotify-discovery" hidden>
         <a id="spotify-search" href="https://open.spotify.com/search" target="_blank" rel="noopener noreferrer">搜索 Spotify 全库</a>

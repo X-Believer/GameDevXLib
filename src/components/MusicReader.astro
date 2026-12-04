@@ -2,6 +2,10 @@
   (() => {
     const frame = window.frameElement;
     if (frame?.id !== 'reading') return;
+    // Capture reading-surface clicks even when a control stops them from bubbling.
+    document.addEventListener('click', () => {
+      frame.dispatchEvent(new Event('gdx:reader-surface-click'));
+    }, true);
     // Report clicks before slow styles, images or other assets fire the iframe load event.
     document.addEventListener('click', event => {
       frame.dispatchEvent(new CustomEvent('gdx:reader-click', {detail:event}));
