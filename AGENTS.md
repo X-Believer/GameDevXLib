@@ -29,6 +29,12 @@ sources:
 
 含 `portfolio` 的双语档案会进入「作品集」，同步更新磁带栏目中的作品计数。分类里的详情仍可通过三维档案与全文检索打开。作品页正文可以写设计目标、本人负责的部分、关键实现和迭代结果，并链接公开演示或代码。
 
+## 游戏鉴赏
+
+按 TGA 颁奖年份使用 `tga-<year>-<game>` 作为双语档案的共同 slug，设置 `kind: "游戏鉴赏"`、`group: "TGA 提名档案"`、`status: "机制与评论"` 和 `categories: ["game-appreciation", "design"]`。填写两版的 `year` 和 `award: { name, winner }`，英文版翻译奖项名称。获奖记录应在公布后更新，入围时只标为提名。为每篇提供三条不同的来源，依次为提名记录、游戏报道或开发者访谈、独立评论。
+
+分三节写出可以在游戏中识别的机制实例、设计上的价值与取舍、报道和评论分别观察到了什么。机制图遵循深蓝底的站内图式，图像和替代文字均按语言制作。压缩为 WebP 后放在 `public/labs/game-appreciation/`，文章的 `figure` 使用 `../../labs/game-appreciation/<slug>-<zh|en>.webp`，声明尺寸并启用延迟加载。当前画布是 960 × 336，单图限制 55 KB。公开截图、宣传物和媒体图片需要核对原始授权及署名，原创示意图保留站点署名。运行 `node scripts/check-game-appreciation.mjs` 核对两版资源、来源与索引。
+
 ## GDC 录像与字幕
 
 在 `src/lib/screenings.json` 的 `pages` 中用文章 slug 关联 YouTube 视频 ID，再在 `videos` 中按相邻条目填写原始视频信息。同一录像可被多个档案引用。核对讲者、上传方、总时长、时间点及嵌入权限。页面使用现有 `VideoSource.astro` 组件，加载录像时会暂停阅读配乐。原讲稿、课程字幕或录音可用作核读依据，公开档案应能用自己的分析独立阅读。
@@ -47,6 +53,8 @@ Spotify 曲目保留平台原页。曲目及分享歌单的实际可播范围要
 ## 小游戏
 
 栏目中的经典游戏名称、本站玩法名、双语介绍、来源链接、按钮和数量来自 `src/lib/arcade-catalog.js`。画布玩法位于 `src/rhine/arcade-games.js`，卡牌与面板位于 `src/rhine/arcade.js`。先对照原作一手资料确认核心规则，采用原创关卡与图形，沿用深蓝和金色。长按动作在目录登记为 `holdActions`，画布模型通过 `release` 结束持有状态。检查键盘、触屏、暂停、退出以及窗口失焦，确认帧循环和计时器正确释放。运行 `scripts/check-arcade-rules.mjs` 和 `scripts/check-arcade.mjs` 验证核心规则、入口、关闭恢复和语言。
+
+单人桥牌的牌局逻辑位于 `src/rhine/bridge-rules.js`，界面和电脑节奏位于 `src/rhine/arcade-bridge.js`。叫牌策略使用电脑自己的手牌和公开叫牌历史。检查四家不叫、首叫定约花色、明手亮牌、必须跟牌、加倍和局况计分，运行 `node scripts/check-bridge-rules.mjs`。
 
 ## 构建与发布核对
 

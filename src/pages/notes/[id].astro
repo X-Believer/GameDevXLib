@@ -17,14 +17,16 @@ const video = screenings.videos[videoId];
 const lessons = lessonsForNote(n.id);
 const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
+const appreciation = category === 'game-appreciation';
 const related = n.related.length ? n.related.map(id => byId.get(id)) :
-  notes.filter(other => other.id !== n.id && other.categories.includes(category)).slice(0, 2);
+  notes.filter(other => other.id !== n.id && other.categories.includes(category))
+    .sort((a,b)=>appreciation ? Number(b.year===n.year)-Number(a.year===n.year) : 0).slice(0, 2);
 ---
 <Layout title={n.title} description={n.subtitle} article>
   <article class="reader" data-pagefind-body>
     <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
       <a id="back-to-search" data-result={'result-'+n.id} hidden>返回检索结果</a>
-      <a data-archive-home={n.id} href={sitePath('')}>首页</a><span>/</span><a href={sitePath('library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
+      <a data-archive-home={n.id} href={sitePath('')}>首页</a><span>/</span><a href={sitePath(appreciation ? 'categories/game-appreciation/#group-'+n.year : 'library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
       {lessons.map(({ trail, position }) => <a data-trail={trail.id} hidden href={trail.href}>{trail.name}路线 · 第 {position} 课 / 共 {trail.steps.length} 课</a>)}
     </nav>
     <h1 data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>
@@ -33,11 +35,12 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       <span data-pagefind-filter={'group:'+n.group} data-pagefind-meta="group">{n.group}</span>
       <span data-pagefind-filter={'status:'+n.status}>{n.status}</span>
       {n.year && <span data-pagefind-filter="year">{n.year}</span>}
+      {n.award && <span>{n.award.name} · {n.award.winner ? (isEnglish ? 'Winner' : '获奖') : (isEnglish ? 'Nominee' : '提名')}</span>}
       {n.categories.map(c => <span data-pagefind-filter={'category:'+c}></span>)}
     </div>
     <div class="credits">
       {[
-        ['原资料作者', n.sourceAuthors],
+        [appreciation ? (isEnglish ? 'Development studio' : '开发团队') : '原资料作者', n.sourceAuthors],
         ['演讲者', n.speakers],
         ['受访者', n.interviewees]
       ].filter(([, people]) => people.length).map(([role, people]) =>
@@ -173,4 +176,9 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   .lesson-links { margin-top: .75rem; }
   .lesson-links a { flex: 1 1 16rem; min-width: 0; min-height: 44px; overflow-wrap: anywhere; padding-block: .3rem; font-weight: 650; text-underline-offset: .2em; }
   .lesson-links small { display: block; margin-bottom: .15rem; color: var(--accent); font-weight: 500; }
+</style>
+<style is:global>
+  .prose .appreciation-diagram { margin:1.2rem 0 1.55rem; }
+  .prose .appreciation-diagram img { display:block; max-width:100%; height:auto; border:1px solid #405963; }
+  .prose .appreciation-diagram figcaption { margin-block-start:.42rem; color:var(--muted); font-size:.86rem; }
 </style>

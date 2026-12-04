@@ -42,7 +42,7 @@ import {
   records,
   categories,
   archiveColumns,
-  portfolioCount,
+  portfolioCount, appreciationCount,
   columnFiles,
   fileLocation,
 } from "./data";
@@ -342,20 +342,29 @@ const spineButtons = archiveColumns.map((name, lane) => {
   button.append(title, quantity);
   return button;
 });
-const portfolio = document.createElement("a");
-portfolio.className = "spine-tab";
-portfolio.href = sitePath("portfolio/");
-const portfolioTitle = document.createElement("span");
-portfolioTitle.textContent = isEnglish ? "Portfolio" : "作品集";
-const portfolioSize = document.createElement("small");
-portfolioSize.textContent = isEnglish ? `${portfolioCount} ${portfolioCount === 1 ? "project" : "projects"}` : `${portfolioCount} 件作品`;
-portfolio.append(portfolioTitle, portfolioSize);
-const categoryItems: HTMLElement[] = [...spineButtons, portfolio];
+function linkedShelf(id: string, path: string, title: string, quantity: string) {
+  const link = document.createElement("a");
+  link.className = "spine-tab";
+  link.dataset.shelf = id;
+  link.href = sitePath(path);
+  const label = document.createElement("span");
+  label.textContent = title;
+  const count = document.createElement("small");
+  count.textContent = quantity;
+  link.append(label, count);
+  return link;
+}
+const portfolio = linkedShelf("portfolio", "portfolio/", isEnglish ? "Portfolio" : "作品集",
+  isEnglish ? `${portfolioCount} ${portfolioCount === 1 ? "project" : "projects"}` : `${portfolioCount} 件作品`);
+const appreciation = linkedShelf("game-appreciation", "categories/game-appreciation/",
+  isEnglish ? "Game Appreciation" : "游戏鉴赏", isEnglish ? `${appreciationCount} studies` : `${appreciationCount} 篇`);
+const categoryItems: HTMLElement[] = [...spineButtons, appreciation, portfolio];
 if (!isWallpaper) {
   const games = document.createElement("button");
   games.type = "button";
   games.className = "spine-tab";
   games.dataset.arcadeShelf = "";
+  games.dataset.shelf = "arcade";
   games.setAttribute("aria-haspopup", "dialog");
   const title = document.createElement("span");
   title.textContent = isEnglish ? "Mini games" : "小游戏";
@@ -1015,7 +1024,7 @@ function renderResults() {
     .filter(
       ({ r, i }) =>
         (modal !== "saved" || saved.has(r.id)) &&
-        (filter === "全部档案" || r.category === filter) &&
+        (filter === "全部档案" || r.category === filter || (filter === "游戏鉴赏" && r.kind === "游戏鉴赏")) &&
         (matchesRhineQuery(r, searchQuery) || (searchQuery.trim().length > 0 && displayCode(i) === searchQuery.trim().toUpperCase())),
     );
   $("#search-results").innerHTML = results.length

@@ -33,13 +33,13 @@ try {
   const dialog=opening(desktop);
   await dialog.waitFor();
   assert(requests.some(isArcadeChunk),'no separate games chunk requested');
-  assert.equal(await dialog.locator('[data-game]').count(),5);
+  assert.equal(await dialog.locator('[data-game]').count(),6);
   const shelfFrames=await desktop.evaluate(()=>window.rhine.stats().renderedFrames);
   assert(Number.isInteger(shelfFrames));
 
   await desktop.evaluate(()=>{ window.originalGameRandom=Math.random; Math.random=()=>.5; });
   const classics = {
-    maze:'吃豆人', runner:'小恐龙跑酷', defense:'外星侵略者', stack:'俄罗斯方块', cards:'记忆翻牌',
+    maze:'吃豆人', runner:'小恐龙跑酷', defense:'外星侵略者', stack:'俄罗斯方块', cards:'记忆翻牌', bridge:'桥牌',
   };
   const pick=async id=>{
     const tile=dialog.locator('[data-game="'+id+'"]');
@@ -53,7 +53,7 @@ try {
     const source=dialog.locator('[data-classic-source]');
     await source.waitFor();
     assert.match(await source.getAttribute('href'),/^https:\/\//);
-    const live=id!=='cards';
+    const live=id!=='cards' && id!=='bridge';
     if(live) await dialog.getByRole('button',{name:'继续',exact:true}).waitFor();
     await intro.press('Space');
     await source.waitFor({state:'hidden'});
@@ -117,6 +117,29 @@ try {
     await card(deck.lastIndexOf(i)).click();
   }
   await dialog.getByText('玩家 2 获胜。',{exact:true}).waitFor();
+  await back();
+
+  await pick('bridge');
+  const bridge=dialog.locator('.arcade-bridge');
+  const yourCall=bridge.getByText('轮到你叫牌。',{exact:true});
+  await yourCall.waitFor();
+  assert.equal(await bridge.locator('.bridge-seat-2 .bridge-card').count(),13);
+  assert.equal(await bridge.locator('.bridge-seat-0 .bridge-card').count(),0);
+  await bridge.locator('[data-bridge-action=bid]').click();
+  await bridge.locator('[data-bridge-action="continue"], [data-bridge-action="play"]:enabled, [data-bridge-action="call"][data-call-code="-1"]').first().waitFor();
+  for(let i=0;i<8 && await bridge.getAttribute('data-phase')==='auction';i++) {
+    await bridge.locator('[data-call-code="-1"]').click();
+    if(await bridge.getAttribute('data-phase')==='auction') {
+      await bridge.locator('[data-bridge-action="play"]:enabled, [data-bridge-action="continue"], [data-call-code="-1"]').first().waitFor();
+    }
+  }
+  await bridge.locator('.bridge-contract').waitFor();
+  assert.match(await bridge.locator('.bridge-contract').textContent(),/需 [7-9]|需 1[0-3]/);
+  const advanceBridge=bridge.locator('[data-bridge-action="continue"], [data-bridge-action="play"]:enabled');
+  for(let i=0;i<3;i++) await advanceBridge.first().click();
+  await dialog.locator('[data-arcade-reset]').click();
+  await yourCall.waitFor();
+  assert.equal(await bridge.locator('.bridge-seat-2 .bridge-card').count(),13);
   await desktop.evaluate(()=>{ Math.random=window.originalGameRandom; });
   await desktop.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});
@@ -149,8 +172,13 @@ try {
   await opening(phone).locator('[data-game=runner]').tap();
   await controls.getByRole('button',{name:'Jump'}).tap();
   await controls.getByRole('button',{name:'Duck'}).tap();
+  await opening(phone).locator('[data-arcade-back]').tap();
+  await opening(phone).locator('[data-game=bridge]').tap();
+  await opening(phone).getByRole('heading',{name:'Contract Bridge',exact:true}).waitFor();
+  await opening(phone).locator('.bridge-calls').waitFor();
+  assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
   await close(phone).tap();
   await opening(phone).waitFor({state:'hidden'});
   await phone.close();
-  console.log('Verified five playable games, lazy loading, paused 3D rendering, keyboard, touch, bilingual UI and return to the same archive.');
+  console.log('Verified six playable games, bridge auction and play, lazy loading, paused 3D rendering, keyboard, touch, bilingual UI and return to the same archive.');
 } finally {await browser.close();}

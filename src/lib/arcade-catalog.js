@@ -52,4 +52,12 @@ export const arcadeCatalog = [
     summary:['翻开封签，找齐六组相同的档案。','Flip the labels and match six pairs.'],
     keys:['每次翻两张。配对成功后牌会保留。可切换双人轮流模式，配对成功继续翻，翻错换人，拿到配对最多的人获胜。','Turn two cards at a time. Matches stay visible. In the two-player mode, a match earns another turn, a miss passes play, and the most pairs wins.'],
   },
+  {
+    id:'bridge', mark:'bridge', title:['桥牌','Contract Bridge'],
+    variant:['单人牌桌','Solo table'],
+    intro:['定约桥牌由四人分组进行，面对面是搭档。叫牌决定将牌花色或无将，以及庄家一方承诺赢取的墩数。首攻后明手亮牌，由庄家代打。每墩要尽量跟出同花色，赢墩的人领打下一墩。','Four players form two partnerships. The auction sets the trump suit or notrump and the number of tricks the declaring side promises. Dummy is exposed after the opening lead and played by declarer. Players must follow suit when able, and the winner leads the next trick.'],
+    source:'https://www.worldbridge.org/world-bridge-academy/bridge-starter-pack/',
+    summary:['与电脑搭档叫牌、做庄或防守，打完一副完整的定约桥牌。','Bid with a computer partner and play a complete deal as declarer or defender.'],
+    keys:['你坐南家，其余三席由电脑操作。1♠ 需要至少赢 7 墩，3NT 需要 9 墩。轮到你时可选亮起的合法牌。每墩结束点「下一墩」，结算显示本副南北方得分。','You sit South with three computer players. A 1♠ contract needs at least seven tricks, and 3NT needs nine. Play an enabled card, then select Next trick after each trick. The result shows the board score for North–South.'],
+  },
 ];

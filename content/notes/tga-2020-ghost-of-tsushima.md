@@ -1,0 +1,40 @@
+---
+title: "《对马岛之魂》｜风提供方向，地形决定怎么走"
+subtitle: "境井仁穿行在各具色调的对马岛地貌间。草原、树林和聚落经常承担导航，远方地标和近处动势都能给玩家线索。最有辨识度的设计是指引之风：目标方向会通过草叶、布料和粒子在场景里表现出来。"
+kind: "游戏鉴赏"
+group: "TGA 提名档案"
+categories: ["game-appreciation", "design"]
+status: "机制与评论"
+sourceAuthors: ["Sucker Punch Productions"]
+year: "2020"
+award:
+  name: "最佳艺术指导"
+  winner: true
+keywords: "TGA 2020 对马岛之魂 风提供方向，地形决定怎么走 Ghost of Tsushima"
+sources:
+  - label: "提名记录 · The Game Awards — 2020 winners and event archive"
+    url: "https://thegameawards.com/rewind/year-2020"
+  - label: "报道 · PlayStation Blog — Crafting the world of Tsushima"
+    url: "https://blog.playstation.com/2020/07/09/crafting-the-world-of-tsushima/"
+  - label: "评论 · GameSpot — Ghost Of Tsushima Review: You Khan Do It"
+    url: "https://www.gamespot.com/reviews/ghost-of-tsushima-review-you-khan-do-it/1900-6417501/"
+---
+
+[提名记录](https://thegameawards.com/rewind/year-2020)
+
+## 风提供方向，地形决定怎么走
+
+选好目的地后，玩家可以唤起一阵风。顺着植被和碎叶的动向，大致知道应该朝哪边，接下来还要自己找山脚的入口或河谷的渡口。再唤一次就能校正方向。这个过程保留了头朝景色、脚走地形的关系，适合顺手看看路上出现的别处。
+
+<figure class="appreciation-diagram">
+  <img src="../../labs/game-appreciation/tga-2020-ghost-of-tsushima-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="选定目的地 → 观察草木风向 → 用地标修正路线">
+  <figcaption>GameDevXLib 原创机制图</figcaption>
+</figure>
+
+## 导航可以维持玩家看世界的方式
+
+好处在于附近与远处同时可读。草向哪里偏只是下一步，山势和地标则给更长的路线定形，玩家无须频繁在小地图与风景间跳视线。风也有局限。进到植被稀少的地点，或在山崖前才发现通路在背面，方向提示无法代替路径信息；让地图继续可查，比强求一种提示包揽所有导航更实际。
+
+## 报道和评论怎么看
+
+PlayStation Blog 的制作文章说明 Sucker Punch 如何让植被、布料和粒子共同响应指引之风，以及植物如何构成地貌色调。GameSpot 从实玩强调风景带来的沉浸感，也指出部分典型开放世界活动会显得重复。 [报道 · PlayStation Blog — Crafting the world of Tsushima](https://blog.playstation.com/2020/07/09/crafting-the-world-of-tsushima/) · [评论 · GameSpot — Ghost Of Tsushima Review: You Khan Do It](https://www.gamespot.com/reviews/ghost-of-tsushima-review-you-khan-do-it/1900-6417501/)

@@ -9,7 +9,7 @@ const site = new URL(values.site);
 const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
 const home = (root, params='') => new URL('?mode=3d&scene=archive' + params,root).href;
 const order = page => page.locator('.spine-tab').evaluateAll(nodes =>
-  nodes.map(node=>node.dataset.lane ?? (node.hasAttribute('data-arcade-shelf')?'arcade':'portfolio')));
+  nodes.map(node=>node.dataset.lane ?? node.dataset.shelf));
 const previous = page => page.locator('[data-spine-step="-1"]');
 const next = page => page.locator('[data-spine-step="1"]');
 const waitForTabs = page => page.locator('.spine-tab').first().waitFor({timeout:45000});
@@ -22,12 +22,12 @@ try {
   assert.equal(initial.length,5);
   const selected=await savedSelection(desktop);
   const seen=new Set(initial);
-  for(let count=0;count<7;count++) {
+  for(let count=0;count<8;count++) {
     await next(desktop).click();
     for (const item of await order(desktop)) seen.add(item);
   }
   assert.deepEqual(await order(desktop),initial);
-  assert.deepEqual([...seen].sort(),['0','1','2','3','4','arcade','portfolio']);
+  assert.deepEqual([...seen].sort(),['0','1','2','3','4','arcade','game-appreciation','portfolio']);
   await previous(desktop).click();
   await next(desktop).click();
   assert.deepEqual(await order(desktop),initial);
@@ -46,7 +46,7 @@ try {
   await desktop.locator('.spine-pages').hover();
   const beforeWheel=await order(desktop);
   await desktop.mouse.wheel(0,121);
-  await desktop.waitForFunction(first=>(document.querySelector('.spine-tab')?.dataset.lane ?? (document.querySelector('.spine-tab')?.hasAttribute('data-arcade-shelf')?'arcade':'portfolio'))!==first,beforeWheel[0]);
+  await desktop.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.lane ?? item?.dataset.shelf)!==first; },beforeWheel[0]);
   const shelf=await locateArchiveShelf(desktop,4);
   await shelf.click();
   await desktop.waitForFunction(()=>document.querySelector('.spine-tab[data-lane="4"]')?.getAttribute('aria-pressed')==='true');
@@ -64,9 +64,9 @@ try {
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(bounds.x+bounds.width-12)]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(bounds.x+24)]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await mobile.waitForFunction(first=>(document.querySelector('.spine-tab')?.dataset.lane ?? (document.querySelector('.spine-tab')?.hasAttribute('data-arcade-shelf')?'arcade':'portfolio'))!==first,beforeSwipe[0]);
+  await mobile.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.lane ?? item?.dataset.shelf)!==first; },beforeSwipe[0]);
   const tile=mobile.locator('.spine-tab[href$="/en/portfolio/"]');
-  for(let i=0;i<7&&!await tile.isVisible();i++) await next(mobile).tap();
+  for(let i=0;i<8&&!await tile.isVisible();i++) await next(mobile).tap();
   const count=Number((await tile.locator('small').textContent()).split(' ')[0]);
   await tile.tap();
   await mobile.waitForURL(new URL('portfolio/',en).href);

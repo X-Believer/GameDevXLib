@@ -1,0 +1,40 @@
+---
+title: "《合金装备 V：幻痛》｜让据点行动改变母基地"
+subtitle: "《幻痛》的据点潜入既受任务目标约束，也能顺手解决玩家自己设下的小目标。比如，本来只想救出一名目标，观察哨兵后却发现，还可以为母基地回收一员有用的新兵。把潜入与后勤连起来的富尔顿回收，为这种转念提供了规则基础。"
+kind: "游戏鉴赏"
+group: "TGA 提名档案"
+categories: ["game-appreciation", "design"]
+status: "机制与评论"
+sourceAuthors: ["Kojima Productions"]
+year: "2015"
+award:
+  name: "年度游戏"
+  winner: false
+keywords: "TGA 2015 合金装备 V：幻痛 让据点行动改变母基地 Metal Gear Solid V: The Phantom Pain"
+sources:
+  - label: "提名记录 · Gematsu · The Game Awards 2015 winners and nominees"
+    url: "https://www.gematsu.com/2015/12/the-game-awards-2015-winners-announced"
+  - label: "报道 · Konami · Freedom of Infiltration gameplay demos"
+    url: "https://www.konami.com/games/eu/en/topics/308/"
+  - label: "评论 · PC Gamer · Metal Gear Solid V: The Phantom Pain review"
+    url: "https://www.pcgamer.com/metal-gear-solid-5-review/"
+---
+
+[提名记录](https://www.gematsu.com/2015/12/the-game-awards-2015-winners-announced)
+
+## 让据点行动改变母基地
+
+侦察时先观察守卫和路线，想招募的人可以用非致命手段制服。等附近没有巡逻队员，再用气球把他带回母基地。任务内多出的暴露风险能换来后续研发与编组的选择，有些载具回收还取决于装备升级。
+
+<figure class="appreciation-diagram">
+  <img src="../../labs/game-appreciation/tga-2015-metal-gear-solid-v-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="侦察目标 → 选择回收 → 反哺研发">
+  <figcaption>GameDevXLib 原创机制图</figcaption>
+</figure>
+
+## 给未计划的行动一个理由
+
+回收把“我能这样做”变成“我为什么愿意这样做”，同时使战场上不同资源更可辨。系统太慷慨时，所有人和载具都可能退化成要扫一遍的收藏品。值得借鉴的是让撤离成本与回报一起被看见，使玩家有充分理由现场放弃一个机会。
+
+## 报道和评论怎么看
+
+Konami 的潜入演示用同类目标的多种打法展示选择空间。PC Gamer 的评论则记录回收资源、扩大基地与研发装备如何串起游玩过程，并指出基地菜单的管理感没有前线活动那么有趣。能互相供给的两套玩法，未必需要在时长上占同样比重。 [报道 · Konami · Freedom of Infiltration gameplay demos](https://www.konami.com/games/eu/en/topics/308/) · [评论 · PC Gamer · Metal Gear Solid V: The Phantom Pain review](https://www.pcgamer.com/metal-gear-solid-5-review/)

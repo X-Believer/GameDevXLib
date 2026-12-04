@@ -1,0 +1,40 @@
+---
+title: "《奥伯拉丁的回归》｜从一幕命案走到另一幕佐证"
+subtitle: "一艘失踪的商船驶回港口，保险调查员要弄清船上六十人的身份与下落。游戏提供船员名册、甲板图和能回到死亡瞬间的怀表，留下真正费脑的工作：确定谁在场，以及一条线索能和哪一幕互相印证。"
+kind: "游戏鉴赏"
+group: "TGA 提名档案"
+categories: ["game-appreciation", "design"]
+status: "机制与评论"
+sourceAuthors: ["3909 LLC / Lucas Pope"]
+year: "2018"
+award:
+  name: "最佳艺术指导"
+  winner: true
+keywords: "TGA 2018 奥伯拉丁的回归 从一幕命案走到另一幕佐证 Return of the Obra Dinn"
+sources:
+  - label: "提名记录 · The Game Awards — 2018 winners and event archive"
+    url: "https://thegameawards.com/rewind/year-2018"
+  - label: "报道 · Game Developer — Road to the IGF: Lucas Pope’s Return of the Obra Dinn"
+    url: "https://www.gamedeveloper.com/business/road-to-the-igf-lucas-pope-s-i-return-of-the-obra-dinn-i-"
+  - label: "评论 · GameSpot — Return Of The Obra Dinn Review: The Good Ship"
+    url: "https://www.gamespot.com/reviews/return-of-the-obra-dinn-review-the-good-ship/1900-6417017/"
+---
+
+[提名记录](https://thegameawards.com/rewind/year-2018)
+
+## 从一幕命案走到另一幕佐证
+
+怀表先播放事发前的一小段声音，接着让玩家在定格场景里走动观察。你可以从一幕听到称呼，在另一幕观察同一张脸的位置、服装或行动，再与名册和群像核对。游戏会按三项一组确认填写完整且正确的下落。记下尚不能确认的人，常常比急着补满空格更有用。
+
+<figure class="appreciation-diagram">
+  <img src="../../labs/game-appreciation/tga-2018-return-of-the-obra-dinn-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="重访死亡场景 → 跨场景比对 → 成组验证下落">
+  <figcaption>GameDevXLib 原创机制图</figcaption>
+</figure>
+
+## 把确认留给证据充分的时候
+
+逐项亮起的正确提示容易把推理变成试组合。三项一组保留了适度的不确定性，让玩家仍需寻找第二条线索。我尤其喜欢船员在不同时间穿过同一个舱室的设计。旧画面没有改变，玩家的理解变了。代价是搁置几天再回来时，认出脸和记得推理来由会是两件事，日志能帮忙定位却无法替你找回所有联想。
+
+## 报道和评论怎么看
+
+Game Developer 的访谈说明 Lucas Pope 如何把灾难分段、再用日志串联失序的场景。GameSpot 的评测则从首次登船的角度，关注有限视野、单色图像、声音和服装怎样构成线索。 [报道 · Game Developer — Road to the IGF: Lucas Pope’s Return of the Obra Dinn](https://www.gamedeveloper.com/business/road-to-the-igf-lucas-pope-s-i-return-of-the-obra-dinn-i-) · [评论 · GameSpot — Return Of The Obra Dinn Review: The Good Ship](https://www.gamespot.com/reviews/return-of-the-obra-dinn-review-the-good-ship/1900-6417017/)

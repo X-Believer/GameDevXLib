@@ -1,6 +1,7 @@
 import { arcadeCatalog } from '../lib/arcade-catalog.js';
 import { isEnglish } from '../lib/paths.js';
 import { canvasGames, gameSize } from './arcade-games.js';
+import { mountBridge } from './arcade-bridge.js';
 import './arcade.css';
 
 const language = isEnglish ? 1 : 0;
@@ -42,6 +43,7 @@ function createArcade() {
         '<p data-classic-intro></p><a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a></details></div>' +
       '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
       '<div class="arcade-cards" hidden></div>' +
+      '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
       '<p class="arcade-result" role="status"></p>' +
       '<div class="arcade-controls" aria-label="'+text('游戏操作','Game controls')+'"></div>' +
       '<div class="arcade-session">' +
@@ -58,6 +60,7 @@ function createArcade() {
   const canvas=dialog.querySelector('canvas');
   const ctx=canvas.getContext('2d',{alpha:false});
   const cards=dialog.querySelector('.arcade-cards');
+  const bridge=dialog.querySelector('.arcade-bridge');
   const controls=dialog.querySelector('.arcade-controls');
   const result=dialog.querySelector('.arcade-result');
   const score=dialog.querySelector('[data-score]');
@@ -151,9 +154,12 @@ function createArcade() {
     classic.open=false;
     controls.replaceChildren();
     canvas.setAttribute('aria-label',item.title[language]);
-    canvas.hidden=item.id==='cards';
+    const tabletop=item.id==='cards' || item.id==='bridge';
+    canvas.hidden=tabletop;
     cards.hidden=item.id!=='cards';
-    pause.hidden=item.id==='cards';
+    bridge.hidden=item.id!=='bridge';
+    score.hidden=item.id==='bridge';
+    pause.hidden=tabletop;
     cardMode.hidden=item.id!=='cards';
     pause.disabled=false;
     pause.textContent=text('暂停','Pause');
@@ -162,6 +168,8 @@ function createArcade() {
       cardMode.setAttribute('aria-pressed',String(twoPlayers));
       cardMode.setAttribute('aria-label',text('双人模式','Two players'));
       model=makePairs(cards,refresh,twoPlayers);
+    } else if(item.id==='bridge') {
+      model=mountBridge(bridge,{english:isEnglish});
     } else {
       if(!ctx) {
         result.textContent=text('当前浏览器无法绘制小游戏。','This browser could not draw the game.');
@@ -190,8 +198,9 @@ function createArcade() {
     }
     menu.hidden=true;
     play.hidden=false;
-    if(model) { refresh();schedule(); }
-    (item.id==='cards' ? cards.querySelector('button') : canvas).focus({preventScroll:true});
+    if(model && item.id!=='bridge') { refresh();schedule(); }
+    const first=item.id==='bridge'?bridge:item.id==='cards'?cards.querySelector('button'):canvas;
+    first.focus({preventScroll:true});
   }
 
   function showMenu() {
@@ -267,7 +276,11 @@ function createArcade() {
       cardMode.focus({preventScroll:true});
       return;
     }
-    if ('arcadeReset' in button.dataset && current) { pick(current); return; }
+    if ('arcadeReset' in button.dataset && current) {
+      if(current.id==='bridge') model.restart();
+      else pick(current);
+      return;
+    }
     if (button.dataset.game) { pick(arcadeCatalog.find(item=>item.id===button.dataset.game)); return; }
     const action=button.dataset.arcadeAction;
     if (action) {

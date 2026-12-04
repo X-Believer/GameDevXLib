@@ -1,0 +1,40 @@
+---
+title: "《小丑牌》｜分数结算创造改造空间"
+subtitle: "熟悉的扑克牌型负责让人快速上手，商店里的小丑牌却会改变每张牌值多少钱。几轮之后，同样一对牌可能变成构筑的中心。"
+kind: "游戏鉴赏"
+group: "TGA 提名档案"
+categories: ["game-appreciation", "design"]
+status: "机制与评论"
+sourceAuthors: ["LocalThunk"]
+year: "2024"
+award:
+  name: "年度游戏"
+  winner: false
+keywords: "TGA 2024 小丑牌 分数结算创造改造空间 Balatro"
+sources:
+  - label: "提名记录 · Gematsu · The Game Awards 2024 nominees"
+    url: "https://www.gematsu.com/2024/11/the-game-awards-2024-nominees-announced"
+  - label: "报道 · Game Developer · LocalThunk on poker as onboarding"
+    url: "https://www.gamedeveloper.com/business/localthunk-knew-balatro-needed-to-draw-players-in-with-poker"
+  - label: "评论 · PC Gamer · Balatro review"
+    url: "https://www.pcgamer.com/balatro-review/"
+---
+
+[提名记录](https://www.gematsu.com/2024/11/the-game-awards-2024-nominees-announced)
+
+## 分数结算创造改造空间
+
+每轮要在有限出牌和弃牌次数内达到目标分数，牌型先提供筹码和倍率，小丑牌则再改写计算。拿到鼓励对子的小丑牌后，稳定打出小牌可能比追求难凑的同花更好。除了买对应的牌，还可以删掉杂牌，减少自己必须重新抽牌的次数。
+
+<figure class="appreciation-diagram">
+  <img src="../../labs/game-appreciation/tga-2024-balatro-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="建立基础牌型 → 小丑改写计分 → 回店调整牌组">
+  <figcaption>GameDevXLib 原创机制图</figcaption>
+</figure>
+
+## 让入门语言简短，让组合活下去
+
+我看重的是结算时逐步亮起的加成。玩家能看出这轮成功来自底分、乘数还是意外触发，所以回到商店时有理由调整构筑。到高目标分的阶段，数值容易压过牌面趣味；限制小丑槽位和资金能迫使玩家继续做取舍。
+
+## 报道和评论怎么看
+
+Game Developer 转述 LocalThunk 的对谈，指出锄大地是重要灵感，熟悉的扑克牌术语帮助降低理解门槛。PC Gamer 的评测从首轮弃牌和初次进店写起，展示玩家什么时候开始改写原来的牌型判断。 [报道 · Game Developer · LocalThunk on poker as onboarding](https://www.gamedeveloper.com/business/localthunk-knew-balatro-needed-to-draw-players-in-with-poker) · [评论 · PC Gamer · Balatro review](https://www.pcgamer.com/balatro-review/)

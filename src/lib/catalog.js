@@ -1,6 +1,7 @@
 import { z } from "astro:content";
 
 export const categories = [
+  { id: "game-appreciation", name: "游戏鉴赏", icon: "pad", description: "按 TGA 提名年份阅读游戏设计分析。每篇对照报道与评论，用原创图解解释一个关键机制。" },
   { id: "portfolio", name: "作品集", icon: "pad", description: "Shuyang Xing 的游戏开发作品。" },
   { id: "industry", name: "行业报道", icon: "book", description: "对照新闻与开发团队的一手材料，分析游戏制作中的实际决策。" },
   { id: "books", name: "书籍研读", icon: "book", description: "按章节与版本研读游戏开发著作。" },
@@ -78,6 +79,7 @@ const schema = z.object({
     .string()
     .regex(/^(?:\d{4})?$/)
     .default(""),
+  award: z.object({ name: requiredText, winner: z.boolean() }).optional(),
   related: z.array(requiredText).default([]),
 });
 

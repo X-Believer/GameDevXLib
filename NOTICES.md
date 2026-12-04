@@ -14,6 +14,12 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 经典游戏名用于标识玩法来源。站内版本采用 GameDevXLib 自行编写的规则、关卡和画面，操作说明会标注本站玩法名。每款游戏的介绍都附原作或规则链接。[PAC-MAN](https://www.pacman.com/en/history/) · [Chrome Dino](https://blog.google/products-and-platforms/products/chrome/chrome-dino/) · [Space Invaders](https://www.taito.co.jp/taitomilestones/vol_05) · [Tetris](https://tetris.com/about) · [记忆翻牌规则](https://bicyclecards.com/how-to-play/concentration)
 
+桥牌牌桌、卡面和电脑逻辑由 GameDevXLib 实现。叫牌、跟牌和单副复式计分参考世界桥牌联合会规则。[WBF 初学者手册](https://www.worldbridge.org/world-bridge-academy/bridge-starter-pack/) · [复式桥牌竞赛规则](https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/)
+
+## 游戏鉴赏
+
+游戏名称用于识别所分析的作品，权利归各自所有者。TGA 提名记录、报道和评论保留原始链接。文章配图是 GameDevXLib 原创的玩法流程示意图，由站点以 WebP 托管。
+
 ## 第三方播放器
 
 Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。只有读者提交分享链接后，本站才向 Spotify 请求该条目的嵌入信息。最近一条链接保留在当前标签页的会话中，分享链接的附加参数不写入存储。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)

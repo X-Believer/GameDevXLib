@@ -2,25 +2,29 @@
 import Layout from '../../components/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, notes, totalIn } from '../../lib/catalog.js';
-import { notePath, sitePath } from '../../lib/paths.js';
+import { isEnglish, notePath, sitePath } from '../../lib/paths.js';
 
 export function getStaticPaths() {
   return categories.map(category => ({ params: { category: category.id }, props: { category } }));
 }
 const { category } = Astro.props;
 const articles = notes.filter(note => note.categories.includes(category.id));
+const appreciation = category.id === 'game-appreciation';
+const pageTitle = category.name + '资料目录';
+const yearLabel = isEnglish ? 'Award year' : '提名年份';
 const groups = new Map();
 for (const article of articles) {
-  const key = category.id === 'gas' ? article.group : article.kind;
+  const key = appreciation ? article.year : category.id === 'gas' ? article.group : article.kind;
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push(article);
 }
 const sections = Array.from(groups, ([name, records]) => ({
-  name, records: records.sort((a, b) => b.year.localeCompare(a.year)),
+  name, records: records.sort((a, b) => b.year.localeCompare(a.year) || Number(b.award?.winner ?? false)-Number(a.award?.winner ?? false)),
   id: 'group-' + name.replaceAll(' ', '-'),
 }));
+if (appreciation) sections.sort((a,b) => b.name.localeCompare(a.name));
 ---
-<Layout title={category.name + '资料目录'}>
+<Layout title={pageTitle} active={appreciation ? '游戏鉴赏' : ''}>
   <div class="index-sheet">
     <div class="index-title">
       <div class="index-intro">
@@ -30,7 +34,7 @@ const sections = Array.from(groups, ([name, records]) => ({
       <a class="find" href={sitePath('library/?category=' + category.id)}>在本类中全文检索 <span aria-hidden="true">↗</span></a>
       </div>
       <nav class="sections" aria-label="本类分组">
-        <h2>{category.id === 'gas' ? '题型' : '材料类型'}<a class="all-articles" href="#reading-list">全部 {articles.length} 篇 ↓</a></h2>
+        <h2>{appreciation ? yearLabel : category.id === 'gas' ? '题型' : '材料类型'}<a class="all-articles" href="#reading-list">全部 {articles.length} 篇 ↓</a></h2>
         <div>{sections.map(s => <a href={'#' + s.id} style={'--share:' + (100*s.records.length/articles.length) + '%'}>
           <span>{s.name}</span><small>{s.records.length} 篇</small>
         </a>)}</div>
@@ -45,7 +49,10 @@ const sections = Array.from(groups, ([name, records]) => ({
       <div class="index-groups" id="reading-list" tabindex="-1">{sections.map(s => <section aria-labelledby={s.id}>
         <h2 id={s.id}>{s.name}</h2>
         <ul>{s.records.map(n => <li><a href={notePath(n.id)}>
-          <span class="citation">{[n.year, n.people.slice(0, 2).join(' · ') || n.group].filter(Boolean).join(' / ')}</span>
+          <span class="citation">{appreciation && n.award ?
+            [n.award.name, n.award.winner ? (isEnglish ? 'Winner' : '获奖') : (isEnglish ? 'Nominee' : '提名'),
+              n.people[0]].filter(Boolean).join(' · ') :
+            [n.year, n.people.slice(0, 2).join(' · ') || n.group].filter(Boolean).join(' / ')}</span>
           <strong>{n.title}</strong>
           <span class="description">{n.subtitle}</span>
         </a></li>)}</ul>

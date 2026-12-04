@@ -17,6 +17,7 @@ const editions = [
   ["项目索引", "M9 3H15V8H9ZM12 8V12M5 16V12H19V16M2 16H8V21H2ZM16 16H22V21H16Z"],
   ["学习路线", "M4 5H9V10H4ZM15 15H20V20H15ZM9 7H17V15M4 17H9M7 15L9 17L7 19"],
   ["行业报道", "M3 5H18V18H3ZM18 8H21V20H6M6 8H11V12H6ZM13 8H15M13 11H15M6 15H15"],
+  ["游戏鉴赏", "M4 5H20V15H4ZM8 19H16M12 15V19M7 12L11 8L14 11L17 8"],
 ] as const;
 
 const indices = new Map<string, number>(editions.map(([name], i) => [name, i]));
@@ -41,7 +42,7 @@ export function drawEditionSeal(c: CanvasRenderingContext2D, kind: string) {
   c.restore();
 
   c.fillStyle = "#243038";
-  for (let bit = 0; bit < 4; bit++) {
+  for (let bit = 0; bit < (index > 15 ? 5 : 4); bit++) {
     const height = index & (1 << bit) ? 40 : 13;
     c.fillRect(27 + bit * 34, 35, 22, height);
   }

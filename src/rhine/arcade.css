@@ -45,6 +45,10 @@
 #archive-arcade .arcade-icon-pulse { transform:rotate(45deg) scale(.8); box-shadow:inset 0 0 0 5px #192d38,inset 0 0 0 9px #d8bb89; }
 #archive-arcade .arcade-icon-stack { background:repeating-linear-gradient(0deg,transparent,transparent 5px,#d8bb89 5px,#d8bb89 7px); }
 #archive-arcade .arcade-icon-cards { width:18px; border-radius:3px; transform:rotate(-12deg); box-shadow:4px 2px #192d38,6px 4px #d8bb89; }
+#archive-arcade .arcade-icon-bridge {
+  height:20px; margin-top:6px; border-width:0 2px 2px; transform:none;
+  background:radial-gradient(ellipse at 50% 102%, transparent 0 43%, var(--arcade-accent) 45% 55%, transparent 57%);
+}
 #archive-arcade .arcade-play { display:grid; gap:7px; margin-top:10px; }
 #archive-arcade [data-score] { color:var(--arcade-accent); font:13px/1.5 ui-monospace,monospace; }
 #archive-arcade .arcade-guide { color:#bfced0; font-size:.85rem; }
@@ -65,11 +69,50 @@
 #archive-arcade .arcade-cards [data-face="matched"] { background:#36413f; color:#f1dfae; }
 #archive-arcade .arcade-result { color:var(--arcade-accent); text-align:center; }
 #archive-arcade .arcade-result:empty { display:none; }
+#archive-arcade .arcade-bridge { min-width:0; display:grid; gap:8px; }
+#archive-arcade .arcade-bridge:focus-visible { outline:2px solid var(--arcade-accent); outline-offset:2px; }
+#archive-arcade .bridge-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:#c9d7dc; font-size:.81rem; }
+#archive-arcade :is(.bridge-contract,.bridge-status) { color:var(--arcade-accent); }
+#archive-arcade .bridge-table {
+  display:grid; gap:7px; padding:9px; text-align:center; border:1px solid #4a626a; border-radius:2px;
+  background:radial-gradient(ellipse at center,#213940,#14282f 77%);
+}
+#archive-arcade .bridge-seat { min-width:0; border:1px solid transparent; padding:2px; }
+#archive-arcade .bridge-seat[data-bridge-turn] { border-color:#927951; }
+#archive-arcade .bridge-seat h4 { color:#c5d4da; font-size:.78rem; margin:0 0 3px; }
+#archive-arcade .bridge-middle { display:grid; grid-template-columns:minmax(32px,1fr) minmax(112px,2.2fr) minmax(32px,1fr); align-items:center; gap:3px; }
+#archive-arcade .bridge-trick {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); min-height:53px; align-items:center;
+  border:1px solid #485d66; background:#10212a; font-variant-numeric:tabular-nums;
+}
+#archive-arcade .bridge-trick small { display:block; color:#aebfc6; font-size:.68rem; }
+#archive-arcade .bridge-card-back {
+  display:inline-block; vertical-align:middle; width:12px; height:16px; border:1px solid #82989d;
+  background:repeating-linear-gradient(45deg,#233c47 0 2px,#4a6068 2px 3px); border-radius:2px;
+}
+#archive-arcade .bridge-hand { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; }
+#archive-arcade .bridge-card {
+  display:inline-grid; min-width:37px; min-height:44px; padding:0 2px; place-items:center; border:1px solid #526b78;
+  background:#203947; color:#e9eee9; border-radius:2px; font-size:.85rem; font-variant-numeric:tabular-nums;
+}
+#archive-arcade button.bridge-card:not(:disabled) { border-color:#aa9164; background:#2b424d; }
+#archive-arcade .bridge-red { color:#f4ada4; }
+#archive-arcade .bridge-auction {
+  max-height:6.25rem; overflow:auto; overscroll-behavior:contain; padding:0 5px; border:1px solid #485c67;
+}
+#archive-arcade .bridge-auction-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; font-size:.83rem; }
+#archive-arcade .bridge-auction-grid > * { padding:.2rem .12rem; border-bottom:1px solid #344853; }
+#archive-arcade .bridge-auction-grid strong { position:sticky; top:0; background:#203640; color:#d9c296; }
+#archive-arcade .bridge-calls { display:flex; align-items:end; flex-wrap:wrap; gap:6px; }
+#archive-arcade .bridge-calls label { display:grid; min-width:min(8rem,100%); gap:3px; font-size:.79rem; color:#d0dee0; }
+#archive-arcade .bridge-calls select { color:inherit; background:#192d38; border:1px solid #485c67; font:inherit; min-height:44px; padding:4px; }
+#archive-arcade .bridge-auction-detail summary { color:var(--arcade-accent); cursor:pointer; }
 @media(max-width:430px) {
   #archive-arcade .arcade-menu { grid-template-columns:1fr; gap:5px; }
   #archive-arcade .arcade-menu button { min-height:63px; }
   #archive-arcade .arcade-session { justify-content:center; }
   #archive-arcade .arcade-direction-label { display:none; }
+  #archive-arcade .bridge-card { min-width:34px; }
 }
 
 @media (max-height: 520px) and (min-width: 520px) and (orientation: landscape) {
@@ -82,5 +125,6 @@
   #archive-arcade .arcade-guide { grid-area:2/2; }
   #archive-arcade .arcade-result { grid-area:3/2; }
   #archive-arcade .arcade-controls { grid-area:4/2; justify-content:flex-start; }
+  #archive-arcade .arcade-bridge { grid-column:1/-1; }
   #archive-arcade .arcade-direction-label { display:none; }
 }
