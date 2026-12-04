@@ -216,3 +216,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.9.1](https://github.com/X-Believer/GameDevXLib/tree/v5.9.1)**　验证外部图库所展示的画面，更新《女神异闻录 5》和《双人成行》的双语实机图库入口。
 
 **[v5.10.0](https://github.com/X-Believer/GameDevXLib/tree/v5.10.0)**　按写作流程再次复核 488 篇双语档案，更新 165 篇。新增 20 组双语机制示意和 6 张授权活动照片。原档案路径、小节锚点、代码和资料链接在发布前核对。
+
+**[v5.10.1](https://github.com/X-Believer/GameDevXLib/tree/v5.10.1)**　标签页图标使用站点的白色 X 标识，保留深色底衬以适应浅色和深色标签栏。首页、正文和独立音乐页共用一份 SVG。

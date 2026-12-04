@@ -16,6 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(sitePath('social/entry-v32.jpg'), Astro.site).href;
 const imageAlt = 'GameDevXLib 首页，右侧工程图标出球体扫掠薄墙时的球心和接触点。';
 ---
+<link rel="icon" type="image/svg+xml" sizes="any" href={sitePath('gdx-mark.svg?v=2')} />
 <link rel="canonical" href={canonical} />
 {['zh-CN','en'].map(lang=>{
   const root=sitePath('').replace(/en\/$/,'');
