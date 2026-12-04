@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#1b2b34" fill="none"/></pattern><marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#8ed6de"/></marker></defs>
+<g font-family="system-ui, Microsoft YaHei, sans-serif">
+<rect width="720" height="100%" fill="#101a21"/>
+<rect width="720" height="100%" fill="url(#grid)"/>
+<text x="32" y="53" fill="#f2f2e8" font-size="31" text-anchor="start">Frame 3: advance, then interpolate</text>
+<path d="M32 76L688 76" stroke="#48616e" stroke-width="2" fill="none" />
+<text x="34" y="118" fill="#bbcdd3" font-size="24" text-anchor="start">Time carried in</text>
+<rect x="38" y="141" width="176" height="53" rx="4" fill="#31525d" stroke="#48616e" />
+<text x="126" y="176" fill="#8ed6de" font-size="24" text-anchor="middle">10 ms</text>
+<rect x="218" y="141" width="176" height="53" rx="4" fill="#31525d" stroke="#48616e" />
+<text x="306" y="176" fill="#8ed6de" font-size="24" text-anchor="middle">10 ms</text>
+<rect x="398" y="141" width="176" height="53" rx="4" fill="#31525d" stroke="#48616e" />
+<text x="486" y="176" fill="#8ed6de" font-size="24" text-anchor="middle">10 ms</text>
+<rect x="578" y="141" width="53" height="53" rx="4" fill="#4a402e" stroke="#edd19a" />
+<text x="604" y="175" fill="#edd19a" font-size="18" text-anchor="middle">3 ms</text>
+<text x="34" y="255" fill="#bbcdd3" font-size="24" text-anchor="start">Last two completed states</text>
+<path d="M105 319L616 319" stroke="#8ed6de" stroke-width="4" fill="none" />
+<circle cx="105" cy="319" r="8" fill="#8ed6de" stroke="none" stroke-width="2" />
+<text x="105" y="360" fill="#8ed6de" font-size="28" text-anchor="middle">30</text>
+<circle cx="258.3" cy="319" r="8" fill="#edd19a" stroke="none" stroke-width="2" />
+<text x="258.3" y="360" fill="#edd19a" font-size="28" text-anchor="middle">33</text>
+<circle cx="616" cy="319" r="8" fill="#8ed6de" stroke="none" stroke-width="2" />
+<text x="616" y="360" fill="#8ed6de" font-size="28" text-anchor="middle">40</text>
+<text x="258" y="299" fill="#edd19a" font-size="23" text-anchor="middle">display</text>
+<text x="105" y="392" fill="#bbcdd3" font-size="21" text-anchor="middle">previous</text>
+<text x="616" y="392" fill="#bbcdd3" font-size="21" text-anchor="middle">current</text>
+</g>
+</svg>

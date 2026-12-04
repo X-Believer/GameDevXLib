@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="464" viewBox="0 0 720 464">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#1b2b34" fill="none"/></pattern><marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#8ed6de"/></marker></defs>
+<g font-family="system-ui, Microsoft YaHei, sans-serif">
+<rect width="720" height="100%" fill="#101a21"/>
+<rect width="720" height="100%" fill="url(#grid)"/>
+<text x="32" y="53" fill="#f2f2e8" font-size="31" text-anchor="start">Which tiles are in range?</text>
+<path d="M32 76L688 76" stroke="#48616e" stroke-width="2" fill="none" />
+<text x="181.5" y="112" fill="#f2f2e8" font-size="25" text-anchor="middle">Centre inside</text>
+<rect x="54" y="340" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="79.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="105" y="340" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="130.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="156" y="340" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="181.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="207" y="340" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="232.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="258" y="340" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="283.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="54" y="289" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="79.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="105" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="130.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="156" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="181.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="207" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="232.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="258" y="289" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="283.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="54" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="79.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="105" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="130.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="156" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="181.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="207" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="232.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="258" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="283.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="54" y="187" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="79.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="105" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="130.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="156" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="181.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="207" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="232.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="258" y="187" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="283.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="54" y="136" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="79.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="105" y="136" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="130.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="156" y="136" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="181.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="207" y="136" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="232.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="258" y="136" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="283.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<circle cx="181.5" cy="263.5" r="102" fill="none" stroke="#edd19a" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="258" y="187" width="51" height="51" rx="0" fill="none" stroke="#edd19a" stroke-width="3"/>
+<text x="283.5" y="220.5" fill="#edd19a" font-size="23" text-anchor="middle">A</text>
+<text x="181.5" y="436" fill="#8ed6de" font-size="30" text-anchor="middle">13 tiles</text>
+<text x="535.5" y="112" fill="#f2f2e8" font-size="25" text-anchor="middle">Square overlaps</text>
+<rect x="408" y="340" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="433.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="459" y="340" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="484.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="510" y="340" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="535.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="561" y="340" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="586.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="612" y="340" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="637.5" cy="365.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="408" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="433.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="459" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="484.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="510" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="535.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="561" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="586.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="612" y="289" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="637.5" cy="314.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="408" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="433.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="459" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="484.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="510" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="535.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="561" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="586.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="612" y="238" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="637.5" cy="263.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="408" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="433.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="459" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="484.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="510" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="535.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="561" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="586.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="612" y="187" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="637.5" cy="212.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="408" y="136" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="433.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="459" y="136" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="484.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="510" y="136" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="535.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="561" y="136" width="51" height="51" rx="0" fill="#345e63" stroke="#48616e" />
+<circle cx="586.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<rect x="612" y="136" width="51" height="51" rx="0" fill="#1a2b35" stroke="#48616e" />
+<circle cx="637.5" cy="161.5" r="2.5" fill="#bbcdd3" stroke="none" stroke-width="2" />
+<circle cx="535.5" cy="263.5" r="102" fill="none" stroke="#edd19a" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="612" y="187" width="51" height="51" rx="0" fill="none" stroke="#edd19a" stroke-width="3"/>
+<text x="637.5" y="220.5" fill="#edd19a" font-size="23" text-anchor="middle">A</text>
+<text x="535.5" y="436" fill="#8ed6de" font-size="30" text-anchor="middle">21 tiles</text>
+</g>
+</svg>
