@@ -11,7 +11,7 @@ related: []
 sources: [{"label": "Time Window and Win Thresholds", "url": "https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Elimination/EliminationComponent.cpp#L11-L19"}, {"label": "Two Calculations and Opponent Status", "url": "https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Elimination/EliminationComponent.cpp#L87-L127"}, {"label": "Recording different combo lengths", "url": "https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Player/ShooterPlayerState.cpp#L53-L65"}, {"label": "Stephen Ulibarri · Course Public Catalog", "url": "https://www.udemy.com/course/ue5-first-person-shooter/"}]
 ---
 
-When players are racing frantically, the screen may display both "continuous scoring" and "continual wins" at the same time. By highlighting both indicators on the total score changes, the most important distinction may be overlooked: continuous scoring has a time window, while continual wins require remembering the cumulative performance over a period of time.
+A few quick eliminations can trigger both a multikill announcement and a kill-streak award. The multikill checks how much time passed between consecutive eliminations. The streak keeps counting through longer gaps until that life ends. Feed the same event times to both counters and see when their results diverge.
 
 ## Look at the threshold, but also at when the count starts again.
 

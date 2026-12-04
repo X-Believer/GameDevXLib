@@ -18,6 +18,8 @@ sources:
   url: https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=54618
 ---
 
+From above, the character’s center still looks clear of the wall while its shoulder has clipped into it. Try one query for that frame. Is the distance left between the current center and the wall enough for the character’s body to fit?
+
 ## Distinguish the center of the character from its edge
 
 In Chapter 1, Sections 1.2–1.4, Zheng Guirong and Ye Jinfeng discuss signed distance fields for top-down maps. A positive value means the sample point is outside an obstacle, and its magnitude gives the distance to the boundary. Because the character has a radius, its body can overlap a wall while its center remains in open ground. The authors precompute distances for static terrain on a grid, interpolate nearby grid samples at runtime, and compare the result with the character’s radius. [Volume I sample](https://sails.overdrive.com/media/11727959)

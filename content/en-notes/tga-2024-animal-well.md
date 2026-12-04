@@ -28,7 +28,7 @@ Animal Well is a side-view puzzle and exploration game. You begin as a small cre
 
 ## Change where you stand and see what a tool does
 
-Consider the bubble wand. When you find water or a ledge just beyond your jump, try making a temporary bubble in a safe spot and landing on it. After seeing that the bubble can serve as a foothold, try setting up the next jump in a room with a different shape. A miss still supplies information. A landing that drifts off the way you expected invites a change in position. A bubble outside reach points toward timing and the shape of the current jump.
+At a pool you can make a bubble in a safe spot and find out whether you can land on it. In another room, the same wand may reach a ledge that was too high before. A miss tells you what to try next. A bubble off to one side calls for a new position, while one already beneath you gives you a reason to adjust the jump timing.
 
 A familiar toy can also become a way to probe a room when an animal and the local geometry interact. Look for whether a creature responds to something moving, then decide how to approach it. The map keeps track of where a problem occurred and the tool supplies feedback on why the first attempt failed. On returning, either the contents of your bag or the way you understand an old toy can make a route possible.
 

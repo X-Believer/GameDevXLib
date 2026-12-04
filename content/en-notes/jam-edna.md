@@ -21,9 +21,9 @@ sources:
 
 ## A walkable connection and a visible connection are different
 
-Edna needs to cross a castle. She can move and jump normally, or transfer control to a statue she can see. Imagine finding a lever high up with no ladder underneath. Look for a statue near it. If a door cuts off the sightline, you may need to open it from somewhere your current body can reach. Moving a body and possessing a new one change different kinds of route.
+Edna needs to cross a castle. Walking and jumping depend on the terrain, while possession depends on which statues she can see. Imagine a lever above you with no ladder in reach. Look for a statue beside it. If a door blocks your view, find a switch you can use with your current body. Opening the door can make a statue across a gap the next legal move.
 
-Players can possess statues in sight. Doors, switches, and mirrors also shape the puzzle. Trace the level twice. First draw the connections the current body can walk. Then mark the statues it can target from its present position. Moving a door can change both diagrams. A statue across a gap can still be the nearest useful next move. [Creators’ game page](https://kz.itch.io/edna)
+On a review sketch, draw one line for paths the current body can walk and use a second color for statues it can see. Doors, switches, and mirrors can change what those lines connect. A level plan that shows only platform heights can miss an entire chain of jumps between bodies. [Creators’ game page](https://kz.itch.io/edna)
 
 ## What does rewind buy the player?
 
@@ -32,5 +32,10 @@ Possessing a statue may reveal that the old target is now hidden. That decision 
 ## Give a colleague a level diagram to check
 
 Put statues A, B, and C on paper. Arrange an obstacle so A can see B and B can see C. Give the unmarked diagram to a tester and ask for a legal first move. Shift only the edge of the obstacle on the next attempt. If players can explain the occlusion yet still miss the target in the playable prototype, inspect highlighting and selection separately.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/edna-sightline-en.webp" width="900" height="570" loading="lazy" decoding="async" alt="A wall blocks the view from A to C. You can see B from A, then C from B.">
+  <figcaption>Archive paper level. Once you possess B, C becomes a visible target.</figcaption>
+</figure>
 
 The 2020 results put *Edna* in the first Top Marks tier and eighth in Overall. Those are separate criteria. [Category results](https://itch.io/jam/gmtk-2020/results)

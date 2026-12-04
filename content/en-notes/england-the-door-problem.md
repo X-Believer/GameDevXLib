@@ -11,9 +11,7 @@ related: ["gdc-2008", "gdc-2009"]
 sources: [{"label": "Liz England · The Door Problem of Game Design · Published in Game Developer", "url": "https://www.gamedeveloper.com/design/-quot-the-door-problem-quot-of-game-design"}]
 ---
 
-Liz England explains game design through a familiar object. When a player approaches a door, the level, art, animation and code have to agree about what happens. Start with the player's question about getting through, then follow that one door into the jobs the team has to do.
-
-Liz England explains game design through a familiar object. When a player approaches a door, the level, art, animation and code have to agree about what happens. Start with the player's question about getting through, then follow that one door into the jobs the team has to do.
+A corridor has two doors that look identical. One opens and the other is scenery. If players are supposed to tell them apart before walking up to them, level design, art, animation and code need to agree on what each door is for. Liz England uses that ordinary object to explain the work a game designer does.
 
 ## When the player stands in front of the door, they are already making a decision.
 

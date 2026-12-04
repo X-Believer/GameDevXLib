@@ -1,6 +1,6 @@
 ---
 title: "Why do a thousand mine carts need their maintenance manuals every frame?"
-subtitle: "Based on the access frequency of hot fields and cold fields, estimate how much data needs to be traversed during a single sequential traversal."
+subtitle: "Use hot and cold fields to estimate how much data a single pass touches and identify the fields the update actually needs."
 kind: "章节研读"
 group: "Game Programming Patterns · 原作者公开书稿"
 categories: ["books", "engine", "source"]
@@ -9,6 +9,8 @@ keywords: "Data Locality, Cold-Warm Separation, Caching, Sequential Access"
 status: "公开章节选段与实例推演"
 sources: [{"label": "Robert Nystrom · Hot/cold splitting", "url": "https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/data-locality.markdown#L614-L671"}]
 ---
+
+A mine cart updates its speed and distance every frame. Its maintenance record index is used when someone opens the maintenance screen. Scale that loop to a whole fleet and trace which fields it actually needs before estimating how many bytes it steps across.
 
 ## Find the field that is actually touched by the loop on each frame
 

@@ -18,7 +18,9 @@ interviewScenario: "两名玩家相互靠近，其中一人的生命和状态特
 
 ## 参考回答
 
-README 说明 NextDebugTarget 切换对象，AbilitySystem.Debug.NextCategory 只翻页，GAS 跟随 HUD 选择依赖 bUseDebugTargetFromHud。仓库配置已经启用它。先用明显不同的生命和标签做哨兵值，同时打印所选角色名与 GetAbilitySystemComponent() 返回的对象，再分别在两台客户机复验。若连命令都不可用，检查 GameMode 的 HUD 类，再继续查属性复制。
+先给自己和对手设出一眼能区分的生命值和标签，避免两个面板读数恰好一样。README 说明 `NextDebugTarget` 才切换对象，`AbilitySystem.Debug.NextCategory` 只翻页。仓库已启用 `bUseDebugTargetFromHud`，让 GAS 使用 HUD 选中的角色。若调试命令没生效，先确认 GameMode 所用的 HUD 类。
+
++每次切换时，同时记选中角色名、它返回的 ASC 和当前面板数值。到另一台客户端互换角色再跑一次。确认 ASC 的确属于对手后，再用这台客户端本应可见的数据范围解释哪些数值没有显示。
 
 ## 追问
 

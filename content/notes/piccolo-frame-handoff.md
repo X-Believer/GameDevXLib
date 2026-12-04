@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"GAMES104 第 2 讲 · PDF 第 17–19 页","url":"https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=17"},{"label":"学习仓库 · 一帧的执行顺序","url":"https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/engine.cpp#L68-L79"},{"label":"学习仓库 · 交换条件","url":"https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/render/render_swap_context.cpp#L33-L54"},{"label":"正式课程目录与录像入口","url":"https://games-cn.org/games104-slides/"}]
 ---
 
-调试物体运动时，逻辑窗口里的坐标已经改变，画面却迟迟没有跟上。若一开始就去找渲染线程的锁，可能会错过更直接的问题：这一帧的变更有没有交给渲染系统？
-
-本文跟踪的是 Piccolo 示例中的单线程主循环。可以选一个可见的网格，让它在第 N 帧的逻辑更新中向右移动。此时屏幕上的网格要跟上，渲染更新必须拿到描述这次变化的数据。交换区里放的是等待读取的更新记录，逻辑对象本身的位置已经有了新值。排查时在第 N 帧分别记下逻辑位置、逻辑侧的变更记录和渲染侧收到的内容。逻辑已经向右移动而渲染没收到变化时，正好可以定位到交换前后的断点。
+让 Piccolo 的一个可见网格在第 N 帧向右移。调试窗口已经显示新坐标，画面却还停在原地。这个版本的逻辑和渲染按单线程顺序运行，可以在同一帧分三处记录。确认逻辑对象的位置更新后，看它有没有生成待交换的变化，再看渲染侧是否拿到对应记录。
 
 ## 顺着一帧走到交接点
 

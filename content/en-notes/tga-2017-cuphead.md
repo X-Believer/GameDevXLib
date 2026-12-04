@@ -28,7 +28,7 @@ Cuphead and Mugman lose a bet at the Devil's casino and must recover contracts f
 
 ## How an animated pose becomes something you can practice
 
-Consider a boss whose arm can stretch into your path. Watch for the hand to draw back or the posture to change before choosing a jump or dash. Once the attack leaves your route, return to a place where you can keep shooting. Some incoming objects are pink and can be parried with a second jump input, adding to the meter that powers stronger attacks. The windup helps you avoid the blow. A separate color cue invites you to approach an object with a different action.
+When a boss draws back an arm, read where the swing is likely to land before choosing to jump or dash sideways. Once the danger clears your feet, bring your aim back to the boss. A pink parryable object gives you another option: press jump again in the air to turn an evasion into a parry. This simplified encounter shows how a visual cue turns into a choice about where to move.
 
 A change in the boss's shape often comes with a change in attack pattern. Once you recognize a first phase's pose, a new form asks you to choose a different distance. On a failed run the finish screen shows how far you progressed. The next attempt can have a concrete goal, such as reaching another phase with an extra hit point.
 

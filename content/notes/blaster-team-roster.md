@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"个人实现 · 首次加入分队","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/TeamsGameMode.cpp#L13-L34"},{"label":"个人实现 · 离开时移出名单","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/TeamsGameMode.cpp#L36-L53"},{"label":"个人实现 · 开局补齐未分队玩家","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/TeamsGameMode.cpp#L55-L80"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-新玩家总去人数少的队，看上去是一条再简单不过的规则。可如果退出的玩家还留在名单里，规则越认真执行，结果反而离真实人数越远。Blaster 把入队和退出放在服务端 GameMode，可以沿玩家生命周期逐步核对。
+Blaster 的服务器每来一位玩家，就把他分给人数少的一队。可以在中间让一名蓝队玩家退出，再观察下一位玩家去了哪里。如果退出的人仍挂在数组里，分队规则就会拿旧名单继续判断。顺着 GameMode 的登录和退出调用看，就知道应该在两处分别核对什么。
 
 ## 分到哪队，和记进哪张表，是两件事
 

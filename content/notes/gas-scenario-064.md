@@ -18,7 +18,14 @@ interviewScenario: "在同一地面场景给远端角色安排三次水平位置
 
 ## 参考回答
 
-项目的 GetPredictionData_Client 将两段平滑距离设为 92 和 140。参照 UE 5.3 的 SmoothCorrection，可在平滑已启用、起始网格偏移为零的模拟代理上，分别制造 80、110、160 单位的水平校正，记录胶囊位置与网格偏移。预期新偏移的长度分别为 80、92 和 0，再看它随帧收敛。若三例都跳变，先核对代理角色和当前平滑模式。
+在观察者客户端同时记录胶囊位置和可见网格的偏移。项目在 `GetPredictionData_Client` 把两段距离设成 92 和 140。给同一个已启用平滑的模拟代理分别制造 80、110、160 单位的水平校正，每次从零网格偏移开始。
+
+参照 UE 5.3 的 `SmoothCorrection`，第一组网格偏移起始长度应为 80，第二组限制到 92，第三组直接清零。前两组再记几帧，看偏移如何收敛。若观测中三组一开始都没有偏移，先核对代理角色和当前平滑模式，再回头检查位移数据。
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-064-zh.svg" width="960" height="320" loading="lazy" decoding="async" alt="三组胶囊水平校正分别为 80、110、160，网格的起始偏移长度对应 80、92、0。">
+  <figcaption>同一次校正，在日志里分别记录胶囊位置和可见网格的补偿量。</figcaption>
+</figure>
 
 ## 追问
 

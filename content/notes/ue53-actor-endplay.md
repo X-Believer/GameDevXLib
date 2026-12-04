@@ -21,13 +21,15 @@ related: ["looman-framework-lifetime","ue-gameplay-timer-cadence","gas-7"]
 
 在 UE 编辑器里测试一个会绑定委托的 Actor，结束测试时，代码得收回运行期间建立的关系。关卡里主动销毁一次对象和点击停止 PIE 都会让它离开当前世界。下面故意只改变退出方式，观察哪些清理入口真的运行了。
 
-**在这次 UE 5.3.2 实测中，正常停止 PIE 时，仍在场的 Actor 收到 `EndPlay(EndPlayInEditor)` 和 `OnEndPlay`。它的 `Destroyed()` 覆盖与 `OnDestroyed` 监听都没有运行。** 同一局内主动对另一个实例调用 `Destroy()`，这两个入口都会运行，且退出原因为 `Destroyed`。[Epic 的生命周期说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.3) · [原生 Destroyed 的调用范围](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor/Destroyed?application_version=5.3)
+**这次 UE 5.3.2 实验里，点击停止 PIE 后，仍在场的 Actor 进入 `EndPlay(EndPlayInEditor)`，也广播了 `OnEndPlay`。** 原生 `Destroyed()` 与 `OnDestroyed` 都没有走到。同一局里主动对另一实例调用 `Destroy()`，则会走到这两个入口，结束原因是 `Destroyed`。 [Epic 的生命周期说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.3) · [原生 Destroyed 的调用范围](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor/Destroyed?application_version=5.3)
 
-容易答错的是另一个追问：“`Destroyed` 和 `EndPlay` 谁先？”有人在原生 C++ 覆盖的第一行打日志，有人在蓝图红色事件上打日志，得到的答案完全可以相反。以下记录会指明每次观察的是哪一层。
+接着才谈顺序。在 C++ 的 `Destroyed()` 覆盖第一行记日志，看到的是进入原生函数。蓝图的 Event Destroyed 则在函数内部稍后被分派。两个观察者说的「Destroyed」不在同一行。
 
 ## 两份相同的 Actor，只改变退出方式
 
-实验使用 Windows 上的 Launcher UE **5.3.2，CL 29314046**。在独立空白项目的默认引擎地图启动单个 Play In Editor 世界。测试等待世界开始运行，然后生成同一个原生 Actor 类的两个实例。它们都在 `BeginPlay` 里绑定自己的两个动态委托，并在 `BeginPlay`、`EndPlay`、`Destroyed` 的 `Super` 调用前后记录函数名。第一次操作对实例 `LifeExplicit` 调用 `Destroy()`。第二次操作请求编辑器正常停止这局 PIE，`LifeStop` 一直存活到此时。
+实验用 Windows 上的 Launcher UE **5.3.2，CL 29314046**，在独立空白项目的默认地图启动一个 PIE 世界。等世界开始运行后，生成同一个原生 Actor 类的两个实例。它们在 `BeginPlay` 里绑定自己的两个动态委托，并在 `BeginPlay`、`EndPlay`、`Destroyed` 的 `Super` 调用前后写日志。
+
++先对 `LifeExplicit` 调用 `Destroy()`，再让编辑器正常停止这局 PIE。`LifeStop` 留在场内，一直活到第二步。
 
 独立启动编辑器运行两次，自动化测试均通过，两次回调日志顺序一致。下表省略了共同前缀。每个实例都先记录到一次 `BeginPlay.enter` 与 `BeginPlay.return`。
 
@@ -55,9 +57,9 @@ void ALifeProbeActor::Destroyed()
 }
 ```
 
-结合本机 5.3.2 对应源码可解释日志。显式销毁路径在 `LevelActor.cpp` 的 `UWorld::DestroyActor` 中调用 Actor 的原生 `Destroyed()`。父类 `AActor::Destroyed` 在 `Actor.cpp` 中先经 `RouteEndPlay` 分派结束，再触发供蓝图实现的 `ReceiveDestroyed`，然后广播 `OnDestroyed`。在前一段的父类 `EndPlay` 内，则先分派 `ReceiveEndPlay`，再广播 `OnEndPlay`。正常停止 PIE 走编辑器 `PlayLevel.cpp` 的世界清理路径，以 `EndPlayInEditor` 原因分派结束。[Epic 的 Blueprint Event End Play](https://dev.epicgames.com/documentation/en-us/unreal-engine/events-in-unreal-engine?application_version=5.3#eventendplay) · [Blueprint Event Destroyed](https://dev.epicgames.com/documentation/en-us/unreal-engine/events-in-unreal-engine?application_version=5.3#eventdestroyed)
+对照本机 5.3.2 源码。显式销毁时，`LevelActor.cpp` 中的 `UWorld::DestroyActor` 调用 Actor 的原生 `Destroyed()`。`Actor.cpp` 里的父类先用 `RouteEndPlay` 分派结束，接着触发蓝图的 `ReceiveDestroyed`，再广播 `OnDestroyed`。而父类 `EndPlay` 内部先分派 `ReceiveEndPlay`，再广播 `OnEndPlay`。正常停止 PIE 时，`PlayLevel.cpp` 的世界清理路径会以 `EndPlayInEditor` 为原因分派结束。 [Epic 的 Blueprint Event End Play](https://dev.epicgames.com/documentation/en-us/unreal-engine/events-in-unreal-engine?application_version=5.3#eventendplay) · [Blueprint Event Destroyed](https://dev.epicgames.com/documentation/en-us/unreal-engine/events-in-unreal-engine?application_version=5.3#eventdestroyed)
 
-因此，原生覆盖第一行观察到 `Destroyed.enter` 在前，蓝图的 Event Destroyed 却在 Event End Play 之后得到分派。表中是**实际测到的原生覆盖和委托日志**。蓝图两个事件的相对位置由同版引擎源码核对，实验 Actor 没有蓝图子类。Epic 还把 UObject 的垃圾回收列为后续阶段，这张表不能用来判断对象内存在哪一刻释放。[Epic 的生命周期与垃圾回收说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.3)
+表中实测的是原生覆盖和委托。`Destroyed.enter` 早于进入 `EndPlay`，而蓝图的 Event Destroyed 在 Event End Play 之后。后一个顺序来自同版引擎源码，实验对象没有蓝图子类。内存何时回收属于后续垃圾回收阶段，要另行测量。 [Epic 的生命周期与垃圾回收说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-actor-lifecycle?application_version=5.3)
 
 ## 运行同一份 C++ 实验
 

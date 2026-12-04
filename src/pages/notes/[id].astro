@@ -177,6 +177,16 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   .lesson-links small { display: block; margin-bottom: .15rem; color: var(--accent); font-weight: 500; }
 </style>
 <style is:global>
+  .prose .archive-figure, .prose .archive-photo { margin: 1.35rem 0 1.6rem; }
+  .prose .section-alias { scroll-margin-top: 1.5rem; }
+  .prose .archive-figure img { border: 1px solid #405963; box-sizing: border-box; }
+  .prose .archive-photo img { width: auto; max-height: 33rem; object-fit: contain; object-position: left; }
+  .prose :is(.archive-figure, .archive-photo) figcaption {
+    margin-block-start: .5rem;
+    color: var(--muted);
+    max-inline-size: 68ch;
+    font-size: .88rem;
+  }
   .prose .appreciation-diagram { margin:1.2rem 0 1.55rem; }
   .prose .appreciation-diagram img { display:block; max-width:100%; height:auto; border:1px solid #405963; }
   .prose .appreciation-diagram figcaption { margin-block-start:.42rem; color:var(--muted); font-size:.86rem; }

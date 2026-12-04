@@ -24,7 +24,7 @@ sources:
 
 ## 先分清战场和母基地
 
-《潜龙谍影 V：幻痛》以 1984 年为背景。玩家扮演苏醒的蛇，在阿富汗和非洲的行动区执行潜入、救援、破坏等任务，并重建雇佣兵组织钻石犬。地图上有可以绕行的岗哨，战场之外则是能收容人员和开展研发的母基地。狙击枪或非致命装备需要不同的准备，能否抽出时间识别和带走一个士兵，也会改变单次潜入的价值。
+1984 年，蛇从昏迷中醒来，在阿富汗和非洲的行动区执行潜入、救援和破坏任务，同时重建钻石犬。出击时可以绕开岗哨，也可以花额外时间把有用的人员送回母基地。有人负责研发之后，下次出击能带什么装备也会改变，两边的决定就这样连在了一起。
 
 ## 让据点行动改变母基地
 
@@ -48,3 +48,8 @@ sources:
 ## 报道和评论怎么看
 
 Konami 的潜入演示用同类目标的多种打法展示选择空间。PC Gamer 的评论则记录回收资源、扩大基地与研发装备如何串起游玩过程，并指出基地菜单的管理感没有前线活动那么有趣。能互相供给的两套玩法，未必需要在时长上占同样比重。 [报道 · Konami · Freedom of Infiltration gameplay demos](https://www.konami.com/games/eu/en/topics/308/) · [评论 · PC Gamer · Metal Gear Solid V: The Phantom Pain review](https://www.pcgamer.com/metal-gear-solid-5-review/)
+
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/kojima-fox-gdc-2013.webp" width="633" height="950" loading="lazy" decoding="async" alt="小岛秀夫在 GDC 2013 的 FOX Engine 演讲上">
+  <figcaption>系列创作者小岛秀夫在 2013 年 GDC 介绍《合金装备 V》使用的 FOX Engine。<br>Official GDC · CC BY 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Hideo_Kojima_-_Game_Developers_Conference_2013.jpg">原始照片</a> · <a href="https://creativecommons.org/licenses/by/2.0/">许可条款</a></figcaption>
+</figure>

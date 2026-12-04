@@ -18,7 +18,9 @@ An async Blueprint proxy can outlive a widget. Several proxy objects on the same
 
 ## Suggested answer
 
-Log task, ASC, attribute, and widget identities at ListenForAttributesChange and EndTask. The sample removes this instance from each delegate in EndTask, and the README calls for doing that from widget Destruct. Pair creation with teardown and group the duplicate callbacks by proxy identity. After ten swaps, only the current widget should receive each change.
+After the skin swap, use one hit that you know will change health. Log the async proxy and current widget identities. The three UI messages may come from three proxies, or one proxy may be firing three times. Trace each object back to `ListenForAttributesChange` and `EndTask`, noting the ASC and attribute it subscribed to.
+
++The sample’s `EndTask` calls `RemoveAll(this)` for each attribute, and the guide calls for ending the task in the widget’s `Destruct` event. After the fix, repeat the toggle ten times. Use one hit per cycle and check that only the current widget receives one notification.
 
 ## Follow-up
 

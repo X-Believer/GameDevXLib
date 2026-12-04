@@ -13,7 +13,7 @@ sources: [{"label": "Turn 10 · Xbox Wire, Blind Driving Assists and One Touch D
 
 ## Before turning, the driver needs to understand the relationship between themselves and the road.
 
-The voice team and accessibility team at Turn 10 worked alongside blind advisor Brandon Cole and other players to refine the blind driving assistance. The voice system can convey information such as the vehicle's position and orientation on the track, the approach and progress of curves, the required deceleration, and the timing of gear shifts for manual driving. The design goal is to give players the necessary information to make driving decisions and decide how to control the vehicle themselves. [Xbox Wire's Blind Driving Assists section](https://news.xbox.com/en-us/2023/04/27/forza-motorsport-accessibility-features-blind-driving/)
+On the approach to a bend, the driver needs to know where the car sits on the road, which way it points and how much speed to shed. Turn 10’s audio and accessibility teams worked with blind consultant Brandon Cole and other players to turn those facts into distinct sounds, including a separate cue for shifting a manual transmission. The speed cue still leaves the braking decision to the driver. [Xbox Wire's Blind Driving Assists section](https://news.xbox.com/en-us/2023/04/27/forza-motorsport-accessibility-features-blind-driving/)
 
 ## The more hints there are, the more a quiet learning environment is needed.
 

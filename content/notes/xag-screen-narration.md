@@ -10,7 +10,7 @@ status: "官方设计指南研读"
 sources: [{"label":"Microsoft Xbox Accessibility Guideline 106","url":"https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration"}]
 ---
 
-玩家连按三次向下键，光标已经选中药水，耳机里还在报第一把工具的耐久。每句语音都「念对了」，整家商店却无法凭声音操作。
+店里连按三次向下，屏幕上的焦点已经移到药水，耳机里却还在报第一件工具的耐久。玩家要在买到东西前知道现在确认的是哪一项。先让菜单跳到药水，观察上一条朗读有没有停，再听这次焦点是否报出药水的名字和可执行操作。
 
 ## 控件需要说出名字、角色和当前值
 

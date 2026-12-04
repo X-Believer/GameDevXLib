@@ -18,7 +18,9 @@ Input flags express requests. The mode priority belongs in the movement rule. GA
 
 ## Suggested answer
 
-GetMaxSpeed checks death and stun first, then sprint before ADS. With both held, sprint wins. Make the priority explicit in the shared movement decision, so prediction and server simulation use the same rule. Test both press orders and release either key. Inspect maximum and actual speed rather than relying on camera FOV.
+Hold both controls and trace the first branch `GetMaxSpeed` takes. It checks for death and stun, then tests Sprint before ADS, so it returns the 1.4 multiplier before reaching the aim branch. If aiming should win, make that priority part of the movement component’s rule and use it in both prediction and server simulation.
+
++Hold both in each press order, then release either one. Log the cap and actual speed so you can tell whether ADS took precedence and whether sprint resumed when you released Aim while still holding Sprint. Camera FOV alone cannot show which speed branch ran.
 
 ## Follow-up
 

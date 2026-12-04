@@ -25,6 +25,11 @@ sources:
 
 从最高的一行向下数，格心法的五行依次覆盖 1、3、5、3、1 格。改成只要格面接触就算，五行变为 3、5、5、5、3 格。增加的八格各自是 A 经过旋转或镜像的位置。两种情况下，玩家画面上的连续圆完全相同。提交技能前让目标脚下的格子亮起来，玩家就能预见自己采用的结算口径。[互动棋盘](/labs/grid-circle/)
 
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/circle-footprint-zh.svg" width="720" height="464" loading="lazy" decoding="async" alt="左图按格心筛选，得到 13 格。右图按格面与圆相交筛选，得到 21 格。边格 A 只有右图计入。">
+  <figcaption>本站原创示意 · 左图按格心筛选，得到 13 格。右图按格面与圆相交筛选，得到 21 格。边格 A 只有右图计入。</figcaption>
+</figure>
+
 ## 把地图裁小，保留同一道题
 
 对 128×128 张方格中心逐一求距离，要访问 16,384 格。若圆心在 (64, 64)，半径为 2，先从两个坐标的 62 到 66 构造候选框，就只剩 25 个中心需要测试。每格比较距离平方，输出的仍是同样的 13 个中心。Patel 还演示了按行用勾股关系计算最左、最右中心的做法。候选测试次数减少了，开平方、取整和写出格子仍然有成本。没有在目标机器上计时，仅凭少几次循环无法给出帧时间收益。[包围盒与裁剪](https://www.redblobgames.com/grids/circle-drawing/#bounding-box) · [逐行填充](https://www.redblobgames.com/grids/circle-drawing/#bounding-circle)

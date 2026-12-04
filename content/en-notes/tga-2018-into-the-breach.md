@@ -28,7 +28,7 @@ Into the Breach is a turn-based tactics game in which you command three mechs on
 
 ## Read the threat, then change the board
 
-Enemy attacks show their targets before the player acts. When two creatures threaten two buildings, a cannon with knockback may shift one attacker so its blow lands on the other. That only works if you have checked the terrain, target positions, and resolution order. Many apparent dead ends hide a solution in a weapon’s secondary effect.
+Before the mechs act, two Vek show which buildings they intend to attack. Start by checking where one attack would land if you pushed its attacker a tile sideways. If the new line hits the other Vek, an enemy’s move may help stop the second threat. The solution still depends on whether the tile is available and which attack resolves first.
 
 Say a creature has prepared a strike against an occupied building and your cannon can push it. Check where that move would leave the creature pointing and what the next tile would collide with. If the new line runs through another creature, its own attack may finish the job. You might accept damage to a mech when a push still threatens a building. The same shot can change where a unit stands, who takes the next hit and where another unit can intervene.
 

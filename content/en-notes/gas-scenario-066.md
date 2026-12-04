@@ -18,7 +18,14 @@ A controller captured by a timer and the pawn it possesses when the timer fires 
 
 ## Suggested answer
 
-HeroDied binds the controller into the timer delegate and stores the handle locally. RespawnHero later takes Controller->GetPawn() as its old spectator, unpossesses it and destroys it without verifying that it is the original spectator. Record pawn identities at death, early revive and timeout. Consider storing cancellable timers per controller or verifying the expected spectator and life identifier on callback. Test duplicate requests and departure as well.
+Log the pawn held by the same `Controller` at three points. When `HeroDied` schedules the timer, the controller holds spectator A. Two seconds later the added early-revive path gives it hero B. At five seconds the old `RespawnHero` calls `Controller->GetPawn()`, which now returns B. The callback unpossesses and destroys that pawn without checking whether it is the original spectator.
+
+Store a cancellable timer handle per controller to cancel the schedule on an early revive. The callback can also verify the expected spectator and life ID. Test repeat death requests and players leaving or being revived early to see whether callbacks can still affect a later life.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-066-en.svg" width="960" height="320" loading="lazy" decoding="async" alt="The controller starts with spectator A, takes hero B at two seconds, and the old callback looks up and destroys B at five seconds.">
+  <figcaption>The timer stores the controller and queries its current pawn when it runs.</figcaption>
+</figure>
 
 ## Follow-up
 

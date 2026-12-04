@@ -14,6 +14,11 @@ sources: [{"label": "GDC's Heart of a Gamer session", "url": "https://gdcvault.c
 
 One tester puts down the controller and asks where the score is. Another volunteers to stay and play. Would adding a score satisfy both? During the second half of his GDC 2005 keynote, Satoru Iwata describes that split after Nintendo of America's Bill Trinen demonstrates Electroplankton. The actions onstage give the feedback a context that an average satisfaction rating would lose. [GDC session](https://gdcvault.com/play/1014847/Heart-of-a) · [46:32, live demonstration](https://www.youtube.com/watch?v=RMrj8gdUfCU&t=2792s)
 
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/gdc-2005-entrance.webp" width="640" height="480" loading="lazy" decoding="async" alt="Entrance to the 2005 Game Developers Conference">
+  <figcaption>The entrance to the 2005 conference, where Satoru Iwata delivered his keynote.<br>Mike Rowehl · CC BY-SA 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2005_entrance.jpeg">Source photo</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">License</a></figcaption>
+</figure>
+
 ## Watch for the player's second intention
 
 Trinen places creatures with the stylus, then moves one and changes its sound. The first touch could be exploratory. Deliberately moving the same object again may mean the player has formed an idea about what they just heard. Iwata recalls some testers looking for a score or an opponent and others wanting to continue. He reports no proportions and does not establish that everyone asking about scores understood the connection between position and sound. [47:04, movement and pitch](https://www.youtube.com/watch?v=RMrj8gdUfCU&t=2824s) · [50:32, playtest reactions](https://www.youtube.com/watch?v=RMrj8gdUfCU&t=3032s)

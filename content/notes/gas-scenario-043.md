@@ -18,9 +18,14 @@ Spec 创建、源属性快照和目标当前属性求值属于不同阶段；Set
 
 ## 参考回答
 
-FireGun 在创建投射物前把 12 写进该枚投射物携带的 Spec。执行计算的捕获声明把源 Damage 设为快照，把目标 Armor 设为非快照。若命中时应用这份 Spec，且加甲在执行前已经生效，则为 12×100/(100+100)=6。把加甲改放在执行后，其他条件相同则为 12。用服务端的 Spec 创建、加甲生效、执行三处时间戳检查顺序，预先给靶子足够血量。
+先记住弹出膛时带走了什么。`FireGun` 把 12 写进投射物携带的 Spec，执行计算把源 `Damage` 声明为快照，目标 `Armor` 则在结算时求值。题目让其他伤害修饰都为零，所以关键就是结算时能不能读到这 100 点护甲。
 
-![出膛值在 Spec 中传递，目标护甲在命中结算时参与计算。](/labs/gas-scenarios/damage-flow.svg)
+护甲先于执行生效，结果是 `12 × 100 / (100 + 100) = 6`。把加甲挪到执行之后，同一发应扣 12。给靶子充足的生命值，在服务器分别记录建 Spec、加甲生效和执行伤害的时间。这样即使两次在画面上都像是「命中时加甲」，也能知道哪一步真正改变了结算。
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-043-zh.svg" width="960" height="320" loading="lazy" decoding="async" alt="两条时间线共用开火值 12。加甲先于命中结算时扣 6，晚于结算时扣 12。">
+  <figcaption>同一个伤害 Spec，交换加甲和执行的先后。</figcaption>
+</figure>
 
 [项目源码节选，注释为本站补写](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L87-L89)。
 

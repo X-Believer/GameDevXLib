@@ -11,9 +11,7 @@ related: ["gdc-2008","gdc-2009"]
 sources: [{"label":"Liz England · The Door Problem of Game Design · 作者发表于 Game Developer 的全文","url":"https://www.gamedeveloper.com/design/-quot-the-door-problem-quot-of-game-design"}]
 ---
 
-Liz England 的文章用游戏开发里一件看似寻常的事来解释设计工作。玩家走向一扇门时，关卡、美术、动画和代码都得给出同一个答案。下面从一次能不能过去的判断开始，再沿着这扇门追到不同工种的职责。
-
-Liz England 的文章用游戏开发里一件看似寻常的事来解释设计工作。玩家走向一扇门时，关卡、美术、动画和代码都得给出同一个答案。下面从一次能不能过去的判断开始，再沿着这扇门追到不同工种的职责。
+玩家在走廊里发现两扇一模一样的门，一扇能打开，另一扇只是布景。要让玩家走近之前就能分辨，关卡、美术、动画和程序得先对门的用途达成一致。Liz England 借这件寻常的事拆开了游戏设计的职责。
 
 ## 玩家站在门前时，已经在做决定
 

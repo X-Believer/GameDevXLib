@@ -12,7 +12,7 @@ sources: [{"label":"Zachary Quarles 原文 · Game Audio Theory: Ducking","url":
 related: ["gdc-2016","interview-expedition-33","interview-super-mario-wonder"]
 ---
 
-有人听见队友说了一句话，却没听清该往左还是往右。打开工程看，对白确实从头播到了尾。此时还有两个问题要分开查。**这条声音是否获得了播放机会？播放的时候，其他声音是否给它留下了能听清字词的空间？**
+队友的指路语音从头播到了尾，玩家却只听见一句模糊的话，没听出该往左还是往右。遇到这种问题，需要先确认声音确实获得了播放机会，再回到当时的混音里听一遍，看看是哪个声部盖住了关键字。
 
 2009 年 1 月 29 日，Day 1 Studios 当时的声音总监 Zachary Quarles 发表《Game Audio Theory: Ducking》。本文通读了从关卡节奏、声音优先级和总线分组，到《Fracture》工具实例如何设置衰减及恢复的全文。原作使用的是 Day 1 的 DESPAIR 引擎、FMOD 和内部工具。最后的 UE 实验是本站提供的迁移练习。[作者原文与履历](https://www.gamedeveloper.com/audio/game-audio-theory-ducking)
 

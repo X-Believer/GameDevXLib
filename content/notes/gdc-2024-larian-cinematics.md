@@ -12,7 +12,7 @@ sources: [{"label":"GDC 官方录像 · Larian Cinematics","url":"https://www.yo
 related: ["gdc-2024","gdc-2008-portal","interview-expedition-33"]
 ---
 
-吟游诗人 Alfira 的演奏需要手指按对和弦，然而 Jason Latino 说，团队在她那段普通对话上花的精力更多。歌曲可以沿一条时间线演下去。闲聊中，玩家可能从多个问题绕回同一句台词。进入这个镜头时，琴还在手里吗？上一镜是哪个姿势？这些问题在每条路径上都有可能得到不同答案。[录像 11:04，歌曲与闲聊](https://www.youtube.com/watch?v=MdmY9Mt-vz8&t=664s) · [12:21，手中乐器的连续性](https://www.youtube.com/watch?v=MdmY9Mt-vz8&t=741s)
+给吟游诗人 Alfira 做演出，手指得按对和弦，Larian 的过场总监 Jason Latino 却说，团队为她那段闲聊花的工夫更多。一首歌可以沿着同一条时间线演完，闲聊却允许玩家从几个问题绕回同一句台词。新镜头接上来时，琴还在谁手里？上一镜结束时，Alfira 是什么姿势？答案得看玩家是怎么聊到这一步的。 [录像 11:04，歌曲与闲聊](https://www.youtube.com/watch?v=MdmY9Mt-vz8&t=664s) · [12:21，手中乐器的连续性](https://www.youtube.com/watch?v=MdmY9Mt-vz8&t=741s)
 
 **材料范围**　这是 Larian 过场总监 Jason Latino 在 GDC 2024 的演讲。通读了与官方录像对应的英语机器转录，从开场到 53:47 结束的现场问答。个别演示对白和观众提问有漏句，下面的定位链接可直接回看演示。Swen Vincke 同年的项目全局复盘另有场次。[GDC Vault](https://gdcvault.com/play/1034616/Larian-Cinematics-A-Top-Down) · [英语机器转录](https://dklassic.github.io/GDC-transcript/?v=MdmY9Mt-vz8)
 

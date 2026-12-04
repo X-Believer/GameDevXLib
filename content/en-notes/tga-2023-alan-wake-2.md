@@ -50,3 +50,8 @@ I like that the board gives a suspicion somewhere to sit before the game can pro
 ## Reporting and critical reception
 
 Game Developer asked Remedy why it put the board and profiling a button press away and how it handled an interface that does not pause the world. GameSpot's review observes the broader pacing result: optional investigations can sustain long stretches without a fight. [Reporting · Game Developer · Remedy Mind Place postmortem interview](https://www.gamedeveloper.com/design/true-detective-meets-hearthstone-unlocking-the-metaphysical-mind-place-of-alan-wake-ii) · [Review · GameSpot · Alan Wake 2 review](https://www.gamespot.com/reviews/alan-wake-2-review-a-miracle-illuminated/1900-6418143/)
+
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/sam-lake-gdca-2025.webp" width="643" height="950" loading="lazy" decoding="async" alt="Sam Lake holding his 2025 Game Developers Choice Awards Lifetime Achievement Award">
+  <figcaption>Remedy creative director Sam Lake with the Lifetime Achievement Award at the 2025 Game Developers Choice Awards. He helped create the Alan Wake series.<br>Official GDC · CC BY 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Sam_Lake_-_Game_Developers_Choice_Awards_2025_-_03.jpg">Source photo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">License</a></figcaption>
+</figure>

@@ -20,7 +20,7 @@ sources:
 
 ## Three people have work to do, one can act
 
-Defense, collecting and processing loot, repairs, and firefighting all belong to one castle defense. Three people share the room, but only one has control at any moment. Passing control allocates the team’s scarcest resource: the opportunity to handle the next problem. The other two can still observe and decide what is urgent before taking over. [Creators’ game page](https://lukeinallcaps.itch.io/gooey-castle)
+The castle needs defending, fires need putting out, and someone has to turn the loot into material for repairs. Three players share the room and take turns at the controls. While one gathers supplies, the other two can watch the walls and call out which trouble needs attention when control changes hands. [Creators’ game page](https://lukeinallcaps.itch.io/gooey-castle)
 
 ## Which sentence makes a useful handoff?
 

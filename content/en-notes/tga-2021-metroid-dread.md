@@ -41,7 +41,7 @@ Look at the ceiling, slopes and possible exit before trying to pass through a pa
 
 ## Change who sets the terms without changing rooms
 
-I like the two readings of one hall. The hall feels long on the first visit. On the return, knowing its length gives you room to plan. Reusing spatial knowledge ties the fear to its payoff. Too many chases can crowd out unhurried exploration, and a long retry walk turns tension into routine. Clear area boundaries and nearby recovery points protect the rhythm.
+On the first run down the corridor, you want the next corner close. With the Omega Cannon, that same stretch gives you the distance to shoot the faceplate and charge the finishing shot. The layout you learned while fleeing now helps you prepare the encounter. A lengthy runback after every miss can turn that familiarity into repetition.
 
 Reusing the terrain gives pursuit an endpoint. A length of corridor that looked threatening gives you room to make the counterattack work. A reasonably readable approach from the enemy lets the player apply that spatial memory. Making the weapon temporary preserves the questions each new patrol zone asks.
 

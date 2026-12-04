@@ -28,7 +28,7 @@ Raz is a young psychic who wants to join the Psychonauts. The basic language is 
 
 ## Connections change traversal and the mindscape
 
-Mental Connection lets Raz travel between reachable thought nodes and link certain ideas together. The Hollis level makes the consequences of influencing those associations visible: professional and personal worries take on a very different shape once those thoughts are joined. A mechanically successful connection and a decision Raz should have made can be judged separately.
+Mental Connection moves Raz between thought nodes and lets him link certain ideas. Hollis’s level makes both uses part of the same action. You choose a path across the space, leave a new association in her mind, and see the environment change around it. Working out where the nodes take you also leaves a question about what Raz’s choice does to the person whose mind he is in.
 
 Follow a thought node upward after you first discover it. Working out how to move from node to node can let Raz reach a place he could not jump to before. The game then asks what happens if he links selected thoughts. The same input that gave you a reliable route changes somebody's associations. The transformed scenery makes that consequence available to see and navigate.
 

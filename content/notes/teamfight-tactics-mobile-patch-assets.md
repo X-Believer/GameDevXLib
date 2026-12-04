@@ -13,7 +13,7 @@ sources: [{"label":"Alex Sherrell、Gavin Jenkins · Bug Blog: TFT Bugs and Patc
 
 ## 玩家看到一件错装备，问题究竟住在哪里？
 
-11.15 版本加入光明装备后，一项美术资源改动同时进入线上及后续版本，移动端出现旧的暗影装备图与新装备图互相叠加的情形。这个例子容易误判：玩法与装备有关，修复位置却取决于哪一份数据负责绘制。团队说明，相关图像位于玩家本地，因此需要向 Apple 和 Android 重新发布客户端；问题只出现在移动端，桌面端无须跟着重新出包。[原文「Bug 2: Mobile Art Assets」](https://www.riotgames.com/en/news/bug-blog-tft-bugs-and-patches)
+《云顶之弈》加入光明装备后，手机玩家看到新装备图标上还压着一张旧的暗影装备图。两层画面叠在一起，容易让人先怀疑装备逻辑，但团队把问题追到了设备上的美术文件。变更同时进了线上版和后续版，修复需要重新发布移动客户端，桌面客户端没有受到这处图像问题的影响。 [原文「Bug 2: Mobile Art Assets」](https://www.riotgames.com/en/news/bug-blog-tft-bugs-and-patches)
 
 ## 先问设备上缺少什么，再决定如何发布
 

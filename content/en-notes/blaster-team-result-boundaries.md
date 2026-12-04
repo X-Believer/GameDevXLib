@@ -11,13 +11,15 @@ related: ["blaster-scoreboard-hydration"]
 sources: [{"label": "Personal Implementation · Choosing Team or Individual Results at Settlement", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L783-L796"}, {"label": "Order of Determination for Team Scores in Personal Implementation", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L835-L858"}, {"label": "Personal Learning Repository · This chapter has been completed and submitted.", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-The rule "If both red and blue teams score the same number of points, it is declared a draw" sounds natural. However, for a match where neither team scores any points, designers might prefer to announce "No winner". Both rules accept some similar inputs, and the order of judgment directly determines what players see.
+Both teams finish a Blaster match without scoring. Should the results screen say Draw or No Winner? At 0–0, whichever condition the code checks first decides what players read. Compare it with a match ending 2–2 to test whether that ordering matches the intended announcement.
 
 ## First, determine what kind of competition this is.
 
 During cooldown, the controller obtains GameState and the local PlayerState. In an individual match, it builds the announcement from the list of leaders. In a team match, it compares the two team totals. The code chooses the applicable rule, then passes its text to the same announcement widget. If a team match unexpectedly announces a player's name, first check which branch produced that text. [Choosing a team or individual result](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L783-L796)
 
-## Four groups of fractions are sufficient to cover the design decisions here
+<div id="four-groups-of-fractions-are-sufficient-to-cover-the-design-decisions-here" class="section-alias"></div>
+
+## Four score pairs cover the outcome rules
 
 | Red Team | Blue Team | Results obtained through personal implementation |
 | --- | --- | --- |

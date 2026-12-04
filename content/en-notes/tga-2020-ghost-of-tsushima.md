@@ -28,7 +28,7 @@ Ghost of Tsushima is an open-world action adventure set during the Mongol invasi
 
 ## Take a heading from the wind and a route from terrain
 
-With a destination selected, the player can call up a gust. Grass and moving leaves indicate the rough heading, while finding the entrance to a slope or a crossing through a valley is still up to the player. Another gust corrects the heading when needed. Eyes stay on the scenery and feet negotiate the ground, leaving room to notice a diversion.
+At the foot of a mountain, wind pushes the grass and leaves toward your destination while a cliff still blocks the horse. Follow the terrain to find a way up, then call another gust after the detour to check your bearings. The wind gives you a direction at a distance and leaves the route to what you can see on the ground.
 
 At the edge of a wood, set a house as your destination and look up when the nearby grass moves. If the road takes a bend at the bottom of the slope, watch for a treeline with a usable opening. Another gust tells you whether the detour has taken you too far away. The wind answers a direction question while the ground and the view supply information about the route and possible encounters.
 

@@ -18,7 +18,9 @@ Movement input and ASC activation use different paths. Component readiness, inpu
 
 ## Suggested answer
 
-The hero attempts BindASCInput from both SetupPlayerInputComponent and OnRep_PlayerState. It needs a valid input component and ASC, and ASCInputBound must still be false. Record both entry times, the bound component and the pressed InputID. Then check whether the owning client has a matching spec. Delay each dependency in turn and verify that the new pawn binds exactly once in either order.
+Since movement already works, check whether the key reaches the ASC through the new pawn’s ability bindings. The hero tries `BindASCInput` from `SetupPlayerInputComponent` and `OnRep_PlayerState`. The first call with a valid `InputComponent` and ASC installs the binding and sets `ASCInputBound`. Log the order of the two entry points and which component they use.
+
++If the binding exists, look for a granted spec with the key’s `InputID` on the owning client. Run once with the input component late and once with the `PlayerState` late, then compare with a respawn. Each new pawn should bind once, with ability input taking effect when the matching spec is present.
 
 ## Follow-up
 

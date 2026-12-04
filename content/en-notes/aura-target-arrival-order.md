@@ -11,9 +11,9 @@ related: ["aura-cursor-target-payload"]
 sources: [{"label": "Binding the delegate and checking for cached data", "url": "https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32"}, {"label": "Consuming and broadcasting the target data", "url": "https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68"}, {"label": "Shuyang Xing's chapter commit", "url": "https://github.com/X-Believer/GAS_Learning_Aura/commit/387489903c7e1df22da534d2edc35bbcc8740046"}, {"label": "Instructor's lesson 7 receive-target-data commit", "url": "https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/04b42850529345f1d8a59b0ad4b59887852a8130"}]
 ---
 
-A remote task that only subscribes to future target-data notifications can wait forever for a click that has already arrived. Swap the two events on paper before trying to reproduce a lucky ordering in a networked PIE session.
+When a player clicks the ground in Aura, an ability task sends the mouse hit to the server. The server needs that cast’s location before it can continue. If the packet arrives ahead of the server task, a listener that only waits for future notifications can sit there indefinitely.
 
-In Aura, the controlling player clicks the ground. The local ability task sends the hit information, including the position, through the ability system to the server. The server-side task needs data for that activation to continue the cast. Imagine two successive casts at different locations. They may share an ability spec, but each cast must use its own ground hit. The code combines the spec handle with a prediction key to identify the activation. When one click seems to disappear, establish whether the server already cached data for that activation before inspecting when the task bound its callback.
+Two successive casts can use the same ability spec. A prediction key distinguishes each activation, so check for the expected coordinates under that activation’s cache entry. The timelines below swap the order of registration and arrival.
 
 ## The listener is ready first
 
@@ -22,6 +22,10 @@ For an actor that is not locally controlled, the task binds the target-data dele
 ## The data is ready first
 
 Suppose the data is cached before task activation. The task still binds the delegate, but the cache check immediately invokes it with the stored data. No waiting is necessary. Both orderings reach the same callback. It consumes the cached data for that spec and activation key, checks whether task delegates should still broadcast, and forwards the data to its listeners. Consuming this entry leaves the next activation free to use its own key and payload. [Binding the delegate and checking for cached data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32) · [Consuming and broadcasting the target data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68)
+
+![Two timelines start with delegate binding or data caching and converge on consumption and broadcast.](/labs/archive-figures/aura-target-arrival-order-en.svg)
+
+*Original flow diagram. Both paths refer to the same activation and end at the same callback. Arrows show operation order.*
 
 ## Verify both orders deliberately
 

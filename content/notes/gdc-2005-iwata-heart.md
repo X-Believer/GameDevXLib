@@ -22,6 +22,11 @@ sources:
 
 如果一个试玩者放下手柄问“分数在哪儿”，另一个却主动留下继续玩，你会在下一版加计分吗？岩田聪在 2005 年 GDC 主题演讲的后半场谈到这样一组反应。当时在台上演示游戏的是任天堂美国的 Bill Trinen。把他的具体操作和岩田随后转述的试玩反馈连起来，可以看见一份平均满意度表会漏掉哪些信息。[GDC 场次](https://gdcvault.com/play/1014847/Heart-of-a) · [现场演示 46:32](https://www.youtube.com/watch?v=RMrj8gdUfCU&t=2792s)
 
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/gdc-2005-entrance.webp" width="640" height="480" loading="lazy" decoding="async" alt="2005 年 GDC 会场入口">
+  <figcaption>2005 年大会会场入口，当年岩田聪在大会发表主题演讲。<br>Mike Rowehl · CC BY-SA 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2005_entrance.jpeg">原始照片</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">许可条款</a></figcaption>
+</figure>
+
 ## 先看玩家有没有形成第二个意图
 
 在《电子浮游生物》的一个模式中，Trinen 先用笔在屏幕上放置生物，再把一个生物拖到另一个位置，改变它发出的音。这里有两个值得分别观察的动作。第一下触碰可能纯属尝试。第二次主动移动同一个对象，则可能意味着玩家已经对刚听到的结果有了想法。岩田随后回忆，有的试玩者在找分数或敌人，另一些人愿意继续操作。他没有给出两类人的比例，也没有说过找分数的人都已听懂位置与声音的关系。[移动与音符 47:04](https://www.youtube.com/watch?v=RMrj8gdUfCU&t=2824s) · [试玩者的反应 50:32](https://www.youtube.com/watch?v=RMrj8gdUfCU&t=3032s)

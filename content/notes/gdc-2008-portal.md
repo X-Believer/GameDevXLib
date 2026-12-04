@@ -14,8 +14,6 @@ related: ["gdc-2008","gdc-2012-decisions"]
 
 《Portal》的玩家在 Aperture 实验室醒来，拿着能在合适表面开门的设备，一间一间通过测试室。系统语音 GLaDOS 会在玩家刚学会动作或刚完成一小题时响起。Valve 的复盘把这段先学规则、再察觉实验室异样的过程作为关卡与写作共同负责的工作。
 
-《Portal》的玩家在 Aperture 实验室醒来，拿着能在合适表面开门的设备，一间一间通过测试室。系统语音 GLaDOS 会在玩家刚学会动作或刚完成一小题时响起。Valve 的复盘把这段先学规则、再察觉实验室异样的过程作为关卡与写作共同负责的工作。
-
 **阅读依据**　通读 Kim Swift 和 Erik Wolpaw 在 GDC 2008 的英语机器转录，含约 35 分钟起的观众提问，最后一条发言在 1:18:41。时间链接指向 GDC 录像。下文 UE 灰盒方案是本站练习。[会议信息](https://www.gdcvault.com/play/197/A-PORTAL-Post-Mortem-Integrating) · [同步转录](https://dklassic.github.io/GDC-transcript/?v=c2YRVWZupwo)
 
 ## 看玩家绕了几圈，再决定改哪一层

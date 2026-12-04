@@ -28,7 +28,7 @@ Return of the Obra Dinn is a first-person investigation set aboard a merchant sh
 
 ## From one death scene to corroboration
 
-The watch plays a brief stretch of audio before letting you walk through a frozen scene. A name heard in one memory can be tested against the same face’s position, clothes, or behavior in another, then checked against the manifest and group sketch. The book validates correct, complete fates in groups of three, making half-formed observations worth keeping even when they do not yet solve a case.
+The watch plays a fragment of sound before letting you walk around the frozen scene and look for the speaker. You can test a name heard in one memory against a face’s position, clothing and movement in another, then check the manifest. The game confirms complete, correct deductions in groups of three. An empty entry can stay open until another deck gives you a lead.
 
 Imagine hearing a surname called during a confused exchange. You can locate the room but there are three people here. Check where those faces appear in a different memory and notice whether two are often working with the same watch. When two names still fit, you can enter a fate you trust and remember which room is worth a second look. The design gives partial observations a purpose before they add up to an answer.
 
@@ -48,3 +48,8 @@ The monochrome image sets the mood and shapes observation. With limited facial d
 ## Reporting and critical reception
 
 Game Developer’s interview explains how Lucas Pope organized the disasters into episodes and added the book to connect out-of-order scenes. GameSpot’s reviewer focuses on the encounter itself, including the bounded vignettes, monochrome presentation, audio, and dress as sources of evidence. [Reporting · Game Developer — Road to the IGF: Lucas Pope’s Return of the Obra Dinn](https://www.gamedeveloper.com/business/road-to-the-igf-lucas-pope-s-i-return-of-the-obra-dinn-i-) · [Review · GameSpot — Return Of The Obra Dinn Review: The Good Ship](https://www.gamespot.com/reviews/return-of-the-obra-dinn-review-the-good-ship/1900-6417017/)
+
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/lucas-pope-igf-2025.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Lucas Pope during the 2025 awards at GDC">
+  <figcaption>Return of the Obra Dinn creator Lucas Pope during the 2025 awards at GDC.<br>Official GDC · CC BY 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Game_Developers_Choice_Awards_2025_-_Lucas_Pope_-_01.jpg">Source photo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">License</a></figcaption>
+</figure>

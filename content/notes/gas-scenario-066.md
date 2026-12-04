@@ -18,7 +18,14 @@ interviewScenario: "设计新增提前复活。玩家死亡两秒后已接管新
 
 ## 参考回答
 
-HeroDied 将 Controller 绑定到定时委托，计时器句柄是局部变量。RespawnHero 在回调当下用 Controller->GetPawn() 取得所谓的旧观察者，接着解除占有并销毁它；这里没有核对它是否仍是原观察者。建议记录这三个阶段的 Pawn 身份，并用提前复活验证旧回调可销毁谁。可按控制器保存可撤销的计时器，或让回调核对预期观察者和本次生命标识，测试重复触发及离场。
+先在三个时刻记下同一个 `Controller` 当前控制的对象。`HeroDied` 排定定时器时，控制器还指向观察者 A。两秒后，新增的提前复活已经让它接管英雄 B。到第五秒，旧的 `RespawnHero` 调用 `Controller->GetPawn()`，拿到的就是 B。它接着解除占有并销毁对象，代码没有核对这是不是原来那名观察者。
+
+按控制器保存可撤销的计时器句柄，可以在提前复活时取消排程。回调还可以核对预期观察者和本次生命标识。除了提前复活，复测重复通知和玩家离场，确认旧排程不会影响另一轮生命。
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-066-zh.svg" width="960" height="320" loading="lazy" decoding="async" alt="时间轴从死亡后的观察者 A 开始，2 秒控制器接管英雄 B，5 秒旧回调查询并销毁 B。">
+  <figcaption>排程记住的是控制器，第 5 秒才从它读取当前 Pawn。</figcaption>
+</figure>
 
 ## 追问
 

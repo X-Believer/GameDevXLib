@@ -43,7 +43,12 @@ The speakers separate a tentacle into layers. A terrain path tells it how to pas
 
 ## A leg needs to remember three positions
 
-In the step-by-step Daddy Long Legs example, the ideal foot position might be in empty space. A separate candidate is improved continually: sample a nearby point each frame and replace the candidate if it can grip terrain and scores better. A third point is the target the extending leg has actually committed to. Once it grips, the leg holds until the moving body leaves it trailing, then releases and adopts a new candidate. If the current search result drove the tip directly, even a marginal improvement could send the foot in a new direction and make a grip impossible to read. [From 17:00 · Ideal point, candidate, and grip](https://www.youtube.com/watch?v=sVntwsrjNe4&t=1020s)
+During the Daddy Long Legs walkthrough, the speakers separate three positions. The **ideal point** comes from the pose and may sit in midair. The search samples a nearby point each frame and keeps it as the **candidate** if it can grip the terrain and scores better. The leg reaches for a third point, its **committed target**. Once it has a grip, it stays planted until the body has moved far enough ahead to release it and use a new candidate. Feeding every promising point straight to the tip would let small improvements redirect the leg and obscure the moment it takes hold. [From 17:00 · Ideal point, candidate, and grip](https://www.youtube.com/watch?v=sVntwsrjNe4&t=1020s)
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/rain-world-grip-en.webp" width="900" height="570" loading="lazy" decoding="async" alt="A new candidate appears while the leg holds its old grip. The body moves forward, the leg releases, and the candidate becomes the target.">
+  <figcaption>Original schematic based on the talk. In the left panel, finding a candidate leaves the current grip in place.</figcaption>
+</figure>
 
 Support also explains weight. The speakers change the effect of gravity and motion toward the destination according to the number of tentacles touching terrain. Without support the creature falls. With several grips it moves more effectively. Smooth curves and extra tendrils dress the finished creature, while the support relationships remain. Seeing contact decrease just before the body drops gives the player a visible cause. [From 21:00 · Contact count and motion](https://www.youtube.com/watch?v=sVntwsrjNe4&t=1260s)
 

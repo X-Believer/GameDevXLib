@@ -11,9 +11,7 @@ related: []
 sources: [{"label": "Reading the target and writing the range result", "url": "https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32"}, {"label": "Other sources of AI target changes", "url": "https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L79-L99"}, {"label": "Tom Looman's public course outline", "url": "https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-An enemy behind a wall correctly holds its ground. An enemy that has lost its target might still think it can attack. Watch the target object and the in-range boolean together to distinguish perception, condition evaluation and task execution.
-
-In the Rogue combat sample, a behavior tree service periodically updates a blackboard shared by later nodes. Here `TargetActor` gives the service an object to measure, and the attack-range Boolean records the outcome for the attack branch. Trace blackboard writes and attack execution separately. When the target is removed, the attack task might already exit because it has no actor. The blackboard trace still needs to show whether the service overwrote its previous range result.
+A Rogue enemy can attack a player in front of it. Move the player behind a wall and the service still has a target, but cannot see it. Remove the player from the scene and the service has no target to measure. Compare `TargetActor` and the range flag for those two cases, then log the attack task separately. The task can stop on an invalid actor while the blackboard still carries the previous range result.
 
 ## Lost sight and lost target take different paths
 

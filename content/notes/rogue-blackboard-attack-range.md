@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"服务读取目标与写布尔键","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32"},{"label":"AI 的目标数据来源","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L79-L99"},{"label":"Tom Looman · 课程公开目录","url":"https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-AI 站在墙后不行动，与它在目标消失后还尝试行动，看起来像同一棵行为树的问题。先观察黑板里 TargetActor 和“在攻击范围内”两个键，往往能把问题分成感知、条件计算和任务执行三个阶段。
-
-在 Rogue 的战斗示例里，行为树服务定期刷新供后续节点使用的黑板。这里 `TargetActor` 给服务一个测量对象，攻击范围布尔键则把测量结果留给攻击分支。调试时可以把日志分为两组。第一组只跟踪服务是否写过这两个键，第二组记录攻击分支实际走到哪一步。目标失效后，即使后面的攻击任务因为缺少对象而退出，也仍需回头确认服务有没有覆盖上一次的范围结果。
+Rogue 的敌人原本能够攻击一名玩家。把玩家移到墙后，服务还能拿到目标，只是这一轮看不到他。再把玩家移出场景，服务连测量对象都找不到了。调试时记下两次的 `TargetActor` 和攻击范围布尔值，还要分开记录攻击任务有没有实际执行。若任务因为目标无效而退出，黑板上仍可能留着上次的范围判断。
 
 ## 已知目标和失去目标走了不同分支
 

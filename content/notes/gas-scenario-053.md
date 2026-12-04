@@ -18,7 +18,9 @@ interviewScenario: "客户端首次进入时可以移动但按技能键没反应
 
 ## 参考回答
 
-英雄从 SetupPlayerInputComponent、OnRep_PlayerState 两边尝试 BindASCInput。它要同时看到有效 InputComponent、ASC 和未设置的 ASCInputBound，成功后才置位。记录两次入口顺序、绑定对象和本机按键对应的 InputID，再检查拥有端是否已有匹配 Spec。建议分别延后两个依赖做回归，验收每次新 Pawn 都成功绑定一次。
+玩家已经能移动，先查按键有没有通过新 Pawn 的技能绑定送进 ASC。英雄在 `SetupPlayerInputComponent` 和 `OnRep_PlayerState` 都尝试 `BindASCInput`，哪个入口先同时拿到有效的 `InputComponent` 和 ASC，就建立绑定并置 `ASCInputBound`。记下两个入口的实际执行顺序和使用的组件标识。
+
++若确实绑定了，再在拥有端顺着这个按键对应的 `InputID` 查 Spec。测试时可以分别让输入组件和 `PlayerState` 晚到一次，再重生做对照。理想结果是每个新 Pawn 都只绑定一次，获得相应 Spec 后才会响应技能输入。
 
 ## 追问
 

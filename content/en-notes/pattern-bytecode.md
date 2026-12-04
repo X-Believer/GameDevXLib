@@ -1,6 +1,6 @@
 ---
 title: "Where do the operands of a subtraction go when an expression becomes bytecode?"
-subtitle: "Use a discount expression to traverse the evaluation order of a stack-based virtual machine, and provide a diagnostic location for incorrect instructions."
+subtitle: "Follow a discount calculation through a stack-based virtual machine and see where to diagnose operands popped in the wrong order."
 kind: "章节研读"
 group: "Game Programming Patterns · 原作者公开书稿"
 categories: ["books", "engine", "source"]
@@ -9,6 +9,8 @@ keywords: "Bytecode Stack Virtual Machine, Instructions, Operands, VM"
 status: "公开章节选段与实例推演"
 sources: [{"label": "Robert Nystrom · A stack machine", "url": "https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/bytecode.markdown#L444-L512"}]
 ---
+
+A shop applies two discounts of three to an item priced at twelve. After compilation the virtual machine reads 12, 2 and 3, then multiplies and subtracts. The arithmetic is straightforward. The part to trace is which side of the subtraction receives the discount when it comes off the stack.
 
 ## The subexpression needs to pass the result to the outer layer.
 

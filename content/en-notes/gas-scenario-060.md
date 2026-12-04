@@ -18,7 +18,9 @@ A one-shot static cue, the reliable hit-reaction RPC and health state are separa
 
 ## Suggested answer
 
-The README lists the projectile impact as a Static cue and documents unreliable multicast paths for cues. The attribute set writes health, while the character header declares PlayHitReact as a reliable multicast. Correlate the server health change, reaction and per-client spark for the same hit under clean and lossy conditions. If only the spark is missing, adjust visual presentation while retaining the existing authoritative damage path.
+Give each hit an ID you can match across logs. Record the authoritative health change, then compare it with the hit reaction and the sparks on each observer. The sample guide lists the firing impact as a static cue and documents unreliable cue multicast paths. The attribute set writes health, and the character declares `PlayHitReact` separately as a reliable multicast.
+
++Play the same shots with and without packet loss. When the trace shows only a missing spark on some observers, the fix belongs in presentation. Keep the server-side damage count in the acceptance check so it catches any duplicate resolution introduced by the visual fix.
 
 ## Follow-up
 

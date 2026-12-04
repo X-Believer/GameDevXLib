@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"创建实例是独立的可选步骤","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/AssetActions/QuickMaterialCreationWidget.cpp#L71-L89"},{"label":"样本使用选中的纹理","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/AssetActions/QuickMaterialCreationWidget.cpp#L371-L395"},{"label":"实例工厂与父材质绑定","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/AssetActions/QuickMaterialCreationWidget.cpp#L410-L427"},{"label":"Vince Petrelli · 课程公开目录","url":"https://www.udemy.com/course/unrealengine5-c-one-course-solution-for-extending-editor/"},{"label":"Epic · 创建和使用材质实例","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine"}]
 ---
 
-一个目录里同时有 M_Stone 和 MI_Stone，看起来工具已经支持换皮。点开实例却找不到粗糙度贴图的覆盖项。材质实例能继承父图的渲染结果；能在实例里改什么，则取决于父图向外暴露了哪些参数。[Epic · 创建和使用材质实例](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine)
+内容浏览器里同时有 `M_Stone` 和 `MI_Stone`。美术打开实例，想给石头换一张粗糙度贴图，却找不到那一项。实例已经继承了父材质，能在实例上调整哪些贴图，还要看父图把哪几个输入公开成参数。 [Epic · 创建和使用材质实例](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine)
 
 ## 创建对象和公开参数是两条路径
 

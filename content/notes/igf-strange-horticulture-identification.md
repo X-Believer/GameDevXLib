@@ -20,7 +20,7 @@ sources: [{"label":"Rob Donkin · identification system / encyclopedia and clue 
 
 ## 有效线索要跟其他候选放在一起看
 
-两位开发者先画植物、写词条和局部草图，再把它们放进游戏试玩。他们会让两株植物的叶片更像，或把图鉴插图的重点从叶子移到花朵。区别并不总在被寻找的那株植物身上，有时另一株画得太像或太不像，也会改变整道题。团队还提到，外部反馈帮助两位色觉有差异的开发者发现颜色描述与素材不符之处。[Rob Donkin 谈具体返工](https://www.gamedeveloper.com/design/finding-right-plant-job-strange-horticulture)
+开发者画完植物、写好词条和局部草图，会把它们摆进同一间店里试玩。有时需要让两株的叶片更像，让玩家借着花朵区别它们；有时只需改掉另一株太容易认出的样子。外部试玩还帮两位色觉有差异的制作者发现，文字说的颜色和画出来的并不总是一回事。 [Rob Donkin 谈具体返工](https://www.gamedeveloper.com/design/finding-right-plant-job-strange-horticulture)
 
 ## 给每次指认补上排除理由
 

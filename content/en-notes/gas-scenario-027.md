@@ -18,7 +18,9 @@ A gameplay attribute identifies a property of an AttributeSet class. Holding two
 
 ## Suggested answer
 
-The README documents selection of the first matching instance by class. Inspect both pointers and the item referenced by the spec, then apply the same attribute modification to each intended weapon and compare the actual destination. For duplicate weapons, an item field can hold the independent clip, with one character set for shared reserves by ammo type. The local GD firing ability only uses the character’s gun component. A duplicate-weapon inventory would be an extension.
+Selecting the second gun in the inventory identifies an item instance. The GE targets a property on `AmmoSet`. According to the sample guide, lookup returns the first match by class. Both sets can be registered on the ASC while a shot from the second gun still spends rounds from the first.
+
++Start the two sets at different counts. When firing each weapon, log the equipped item and the address of the attribute that changed. If identical weapons may coexist, keep each magazine on its item and reserve ammo shared by type on the character. The local firing ability currently reads the character’s gun component, so separate magazines require an extension.
 
 ## Follow-up
 

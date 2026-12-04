@@ -34,6 +34,19 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 | 《Hi-Fi RUSH》战斗判定与连击 | Xbox MENA，按 CC BY 3.0 转载，已缩放并压缩为 WebP。[原图](https://commons.wikimedia.org/wiki/File:Hi-Fi_Rush_gameplay.jpg) · [许可](https://creativecommons.org/licenses/by/3.0/) |
 | 《双人成行》树液与引爆分屏 | Electronic Arts 发布的实机图，按比例缩放并编码为 WebP。用于个人非商业网站。This website is not endorsed by or affiliated with EA or its licensors. [游戏页](https://www.ea.com/games/it-takes-two/it-takes-two) · [EA 游戏内容政策](https://help.ea.com/en/articles/security-and-rules/ea-content-policy/) |
 
+## 讲者与活动照片
+
+活动照片用于交代人物和会议背景。正文图注保留拍摄场合、署名、原图和许可。站内版本按比例缩放并转为 WebP。标为 CC BY-SA 的衍生照片沿用同一许可。
+
+| 图片 | 署名与许可 |
+| --- | --- |
+| 2005 年 GDC 会场入口 | Mike Rowehl · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) · [原图](https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2005_entrance.jpeg) |
+| 青沼英二在 2007 年 GDC | Rich Lem (image correction by Wilfredor) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [原图](https://commons.wikimedia.org/wiki/File:Eiji_Aonuma.jpg) |
+| Bennett Foddy 在 2018 年 GDC 会场 | Official GDC · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [原图](https://commons.wikimedia.org/wiki/File:Bennett_foddy_gdc_2018.jpeg) |
+| 小岛秀夫在 GDC 2013 的 FOX Engine 演讲上 | Official GDC · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [原图](https://commons.wikimedia.org/wiki/File:Hideo_Kojima_-_Game_Developers_Conference_2013.jpg) |
+| Lucas Pope 在 2025 年 GDC 的颁奖环节 | Official GDC · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [原图](https://commons.wikimedia.org/wiki/File:Game_Developers_Choice_Awards_2025_-_Lucas_Pope_-_01.jpg) |
+| Sam Lake 手捧 2025 年游戏开发者选择奖终身成就奖 | Official GDC · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [原图](https://commons.wikimedia.org/wiki/File:Sam_Lake_-_Game_Developers_Choice_Awards_2025_-_03.jpg) |
+
 ## 第三方播放器
 
 Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名与人员署名用于识别录音。账号、曲库和地区会影响实际可听范围。选择曲目或点击播放后，页面才会加载 Spotify 嵌入播放器。「登录 Spotify」会另开 Spotify 官方账号页，登录信息由 Spotify 处理。选曲偏好保存在读者本机。只有读者提交分享链接后，本站才向 Spotify 请求该条目的嵌入信息。最近一条链接保留在当前标签页的会话中，分享链接的附加参数不写入存储。加载第三方播放器后，服务商可接收 IP 地址、浏览器信息，并依其政策使用 Cookie 或类似技术。[Spotify 隐私政策](https://www.spotify.com/legal/privacy-policy/) · [Google 隐私政策](https://policies.google.com/privacy) · [Spotify Embeds](https://developer.spotify.com/documentation/embeds) · [Spotify 使用条款](https://developer.spotify.com/documentation/embeds/terms)

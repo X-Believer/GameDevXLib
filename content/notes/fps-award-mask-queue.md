@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"服务端累计多种条件","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Elimination/EliminationComponent.cpp#L49-L71"},{"label":"从低位到高位解码","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Player/ShooterPlayerState.cpp#L106-L117"},{"label":"依次消费播报队列","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Player/ShooterPlayerState.cpp#L120-L137"},{"label":"用类型查询表现后入队","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Player/ShooterPlayerState.cpp#L169-L192"},{"label":"Stephen Ulibarri · 课程公开目录","url":"https://www.udemy.com/course/ue5-first-person-shooter/"}]
 ---
 
-一次淘汰有可能既达成快速连续得分，又刷新连胜。用单个互斥类型表达时，总得牺牲一条反馈。项目把每个条件放到不同的二进制位，允许一次结算保留多个结果；计数这样的附加数据则单独传送。
+玩家刚完成一次淘汰。这一击既落在快速连续淘汰的时间窗里，也让本命累计达到另一项奖励的门槛。服务端可以在同一次结算里保留两条结果，每个满足的条件都占一个位。客户端拿到标记之后，才由播报队列安排玩家先看到哪条。
 
 ## 一个包可以带多项，但一帧只读一条
 

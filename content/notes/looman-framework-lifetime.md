@@ -11,6 +11,8 @@ related: ["gas-4","gas-7","tom-looman"]
 sources: [{"label":"Tom Looman · Unreal Gameplay Framework Guide for C++","url":"https://tomlooman.com/unreal-engine-gameplay-framework/"},{"label":"AGDPlayerState 构造","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L15"},{"label":"AGDHeroCharacter 初始化","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88"},{"label":"小兵初始化","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53"}]
 ---
 
+玩家按下开火键，打完这一轮后阵亡，先旁观，再控制新角色。上一具 Pawn 已经销毁，这名玩家的得分和队伍却还该留着。跟着这几个操作读 Looman 的框架教程，可以逐项定位哪些状态跨过重生，哪些只够用在眼前的角色身上。
+
 ## 从一次重生看框架的分工
 
 读这篇教程时，把玩家按下开火键、阵亡、旁观、重生写成四个时刻。对每条数据问两个问题：它应跨过哪一次对象销毁？哪台机器需要看见它？用这两列比背四个类名更容易找到归属。

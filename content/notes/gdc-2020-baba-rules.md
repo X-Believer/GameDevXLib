@@ -30,7 +30,7 @@ sources:
 
 ## 两句话挨在一起，第二句话的开头去了哪里？
 
-物体在格子上，字同样在格子上，可以成排、相交或只剩半句。游戏逻辑最后想问的是“这块石头现在可不可以推”。讲者把从格子到答案的过程拆开，在讲义第 12–14 页分别给出三轮检查。[录像 23:08–32:41](https://www.youtube.com/watch?v=Jf5O8S5GiOo&t=1388s) · [讲义第 12–14 页](https://media.gdcvault.com/gdc2020/presentations/Reading%20the%20rules_Teikari_Arvi.pdf#page=12)
+物体和字块都占着格子，字块可以排成行，也可以交叉或只剩半句。玩家推完一个字，程序得从新的排列里找到规则，再回答眼前那块石头能不能推。Teikari 在讲义第 12 至 14 页把这个过程拆成三轮检查。 [录像 23:08–32:41](https://www.youtube.com/watch?v=Jf5O8S5GiOo&t=1388s) · [讲义第 12–14 页](https://media.gdcvault.com/gdc2020/presentations/Reading%20the%20rules_Teikari_Arvi.pdf#page=12)
 
 | 检查 | 要保留什么 | 讲者的例子说明了什么 |
 | --- | --- | --- |

@@ -28,7 +28,7 @@ sources:
 
 ## 从一幕命案走到另一幕佐证
 
-怀表先播放事发前的一小段声音，接着让玩家在定格场景里走动观察。你可以从一幕听到称呼，在另一幕观察同一张脸的位置、服装或行动，再与名册和群像核对。游戏会按三项一组确认填写完整且正确的下落。记下尚不能确认的人，常常比急着补满空格更有用。
+怀表先让你听见事发前的一小段声音，再让你绕着定格场景寻找说话的人。这一幕里听见的名字，可以拿到另一幕，用一张脸的位置、衣着和动作同船员名册核对。游戏每次会确认三项完整且正确的判断。证据还接不上时，先留一个空位，下次登上别的甲板也许会用得上。
 
 先想象一位在慌乱中被喊到姓氏的船员。你只能确定喊声来自某个房间，里面可能站着三个人。接下来去看另一段记忆中三张脸出现的位置，记下其中两人是否经常和同一班水手工作。若掌握了一个相同姓氏的两名候选，可以暂时只写下较有把握的下落，随手记下哪个房间值得回头。这份工作允许你在知道答案之前就建立有效的证据链。
 
@@ -48,3 +48,8 @@ sources:
 ## 报道和评论怎么看
 
 Game Developer 的访谈说明 Lucas Pope 如何把灾难分段、再用日志串联失序的场景。GameSpot 的评测则从首次登船的角度，关注有限视野、单色图像、声音和服装怎样构成线索。 [报道 · Game Developer — Road to the IGF: Lucas Pope’s Return of the Obra Dinn](https://www.gamedeveloper.com/business/road-to-the-igf-lucas-pope-s-i-return-of-the-obra-dinn-i-) · [评论 · GameSpot — Return Of The Obra Dinn Review: The Good Ship](https://www.gamespot.com/reviews/return-of-the-obra-dinn-review-the-good-ship/1900-6417017/)
+
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/lucas-pope-igf-2025.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Lucas Pope 在 2025 年 GDC 的颁奖环节">
+  <figcaption>《奥伯拉丁的回归》的创作者 Lucas Pope 在 2025 年 GDC 的颁奖环节。<br>Official GDC · CC BY 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Game_Developers_Choice_Awards_2025_-_Lucas_Pope_-_01.jpg">原始照片</a> · <a href="https://creativecommons.org/licenses/by/2.0/">许可条款</a></figcaption>
+</figure>

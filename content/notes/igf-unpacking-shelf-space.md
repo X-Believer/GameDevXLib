@@ -16,7 +16,7 @@ sources: [{"label":"Tim Dawson · 房间布局与自由放置两组问答","url"
 
 《Unpacking》把一个人物多次搬家的经历做成一串房间。玩家开纸箱、取出物品，在新住处找能放下它们的位置。有人只想尽快整理完，也有人会因为几只杯子原本就在一起，愿意移动其他东西给它们让出空间。这篇访谈关心的正是房间如何容纳第二种玩法。
 
-Tim Dawson 观察到，有人会为了把一套杯子放在自己想要的位置，重新整理整个厨房。游戏可以宽容地接受多种摆法，玩家却愿意给自己设难题。团队还刻意让有些架子稍短，使同类物品需要分开放。厨房抽屉有时要转动物件才能全塞下，同时别的台面还有余地。[Dawson 谈空间约束和玩家自订规则](https://www.gamedeveloper.com/design/telling-story-someones-belongings-unpacking)
+Tim Dawson 见过有人为了一套杯子重新整理整个厨房。这个摆法是玩家自己想出来的，游戏允许不少其他安排。团队故意把有些架子做短，相似的物件未必能放在一起；抽屉里的东西转一下能全塞进去，旁边的台面却还有空位。玩家愿意多花几步，常常是因为在意哪件东西应该挨着哪件。 [Dawson 谈空间约束和玩家自订规则](https://www.gamedeveloper.com/design/telling-story-someones-belongings-unpacking)
 
 ## 有限的搁板，比一个“装修分数”更能引出取舍
 

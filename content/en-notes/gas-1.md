@@ -13,17 +13,17 @@ sources: [{"label":"Firing ability","url":"https://github.com/tranek/GASDocument
 
 Follow one shot. After the player presses Fire, the character needs to establish whether shooting is allowed. A confirmed hit still needs a damage calculation, a health update and feedback. The sample divides those jobs among GAS objects, which gives the interview answer a causal order.
 
-Follow one shot. After the player presses Fire, the character needs to establish whether shooting is allowed. A confirmed hit still needs a damage calculation, a health update and feedback. The sample divides those jobs among GAS objects, which gives the interview answer a causal order.
-
 ## Reference answer
 
-The `AbilitySystemComponent` (ASC) manages granted abilities, activation, attributes, effects and tags. It also participates in replication. A `GameplayAbility` coordinates one ability’s activation conditions and execution. An `AttributeSet` holds numeric attributes and applies rules to them. A `GameplayEffect` describes a change to attributes or state. A `GameplayTag` represents a state or condition that other rules can match. An `AbilityTask` handles asynchronous work during an ability. A `GameplayCue` usually supplies audiovisual feedback associated with an effect. An ability can use the subset it needs.
+Once the player presses Fire, the `AbilitySystemComponent` (ASC) manages ability grants and activation. It also provides access to attributes, effects and tags. The `GameplayAbility` determines when this shot can start and coordinates what follows. An `AbilityTask` can wait for the firing event in the animation.
+
+A `GameplayEffect` describes a change to attributes or state, and the target’s numeric attributes live in an `AttributeSet`. A `GameplayTag` gives rules a way to query a character’s state. A `GameplayCue` handles related sound and visuals. Follow the object responsible for each step before tracing the next one.
 
 In this sample, `UGDGA_FireGun::ActivateAbility` calls `CommitAbility` and then waits for an animation event using a custom task. When the fire event arrives, the server spawns the projectile and puts the `Data.Damage` value into a `GameplayEffectSpec`. This code establishes the firing sequence. To trace a hit through to a health change, inspect the corresponding Blueprint assets and damage Gameplay Effect as well.
 
 ## How the objects fit together
 
-In an interview, distinguish an ability’s definition from the data for a particular use. The GA class defines the ability’s rules. The sample constructs an `FGameplayAbilitySpec` containing the ability class, level, input ID and source object. The server passes that spec to `GiveAbility` to grant the ability. A GE defines an effect, while an `FGameplayEffectSpec` carries the level, effect context and `SetByCaller` magnitudes for an application. An AbilityTask lives during the ability and can wait for an animation or event. Registered AttributeSets hold base and current attribute values. The ASC exposes access to these values and tracks owned tags. For a firing question, walk through input, activation and effect application, then identify which machine has authority and what the player sees. The animation alone tells you little about whether damage was applied.
+At grant time, an `FGameplayAbilitySpec` supplies the ability class, level, input ID and source object to the server’s `GiveAbility` call. At launch, an `FGameplayEffectSpec` carries the effect level, context and `SetByCaller` value for the shot. When a log mentions a spec, ask whether it describes an ability the character has been granted or the effect data this shot carries.
 
 Project excerpt from `GDGA_FireGun.cpp`, with delegate bindings omitted:
 

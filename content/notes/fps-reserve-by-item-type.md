@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"储备按类型更新并决定是否刷新","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Combat/CombatComponent.cpp#L161-L183"},{"label":"一次填装如何转移数值","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Combat/CombatComponent.cpp#L142-L154"},{"label":"切换时读取相应类型的库存","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Combat/CombatComponent.cpp#L444-L459"},{"label":"Stephen Ulibarri · 课程公开目录","url":"https://www.udemy.com/course/ue5-first-person-shooter/"}]
 ---
 
-玩家当前拿着 A，拾取了只能给 B 使用的资源。界面还显示 A 的数量，玩家容易以为拾取失败。实现时，先把“玩家拥有哪些储备”和“HUD 当前正在显示哪一项”分开，才有清楚的反馈依据。
-
-把 A 想成手里的步枪，B 想成背包里的手枪。拾到一盒手枪备弹时，手枪的库存理应增加，但 HUD 仍然显示当前步枪的备弹。如果刚才捡到的手枪弹已经记进表，切到手枪后才会在那一栏看见增加。测试时同时记录拾取物的类型标签、表内对应库存和 HUD 的读数，也要把枪内弹匣单独记下。这样能分清是资源进错类型、换枪没刷新，还是读者把弹匣和备弹当成了同一个数字。
+玩家端着步枪捡到一盒手枪弹，准星旁的步枪备弹数字没变。此时该看的是手枪对应的库存。换上手枪，那栏余额才会反映刚才的拾取。做这个测试时，把拾取物类型、对应的备弹和枪内弹匣都记下来，换枪前后各看一次 HUD。
 
 ## 一张表和两个读数
 

@@ -19,7 +19,12 @@ In this log written for 0.12 development, Tomas explains why opening the machine
 
 ## Another person just built a wall right in front of you.
 
-When a local player presses the forward button, the screen immediately shows the character starting to move. After a round of simulated progression, the local player uses the real state as a new starting point and applies the actions that have not yet been confirmed. If at this point, the player receives an instruction from another player to build a wall in front of them, the same forward input will result in a different outcome: the player will stop when they reach the wall. Players may see a position bounce back, but there is no need to speculate what happened during this time on each conveyor belt. [Examples of Wall Building in the Latency State Section](https://www.factorio.com/blog/post/fff-83)
+You press forward and the local view can show a step immediately. When the agreed simulation advances, the client reapplies the pending input starting from the latest shared state. If your teammate’s wall is now present there, the same move stops at the wall. The correction may pull the character back on screen, using the positions of the wall and player. [Examples of Wall Building in the Latency State Section](https://www.factorio.com/blog/post/fff-83)
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/factorio-local-prediction-en.svg" width="720" height="420" loading="lazy" decoding="async" alt="The local view shows forward movement first. Reapplying the same input from the shared state stops the player before the confirmed wall.">
+  <figcaption>Original diagram · The local view shows forward movement first. Reapplying the same input from the shared state stops the player before the confirmed wall.</figcaption>
+</figure>
 
 ## Recording a single button press as two moments
 

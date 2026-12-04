@@ -14,7 +14,7 @@ sources: [{"label": "Game Developer · April 2024 Report", "url": "https://www.g
 
 ## Which moment is confirmed by a report?
 
-In April 2024, Justin Carter reported on the decision to use Godot for Slay the Spire 2, placing it within the context of Unity's fee-based pricing policy that has sparked concerns about trust. Reading "the team switched engines" easily leads one to assume that all assets, tools, and platforms have been verified. The report confirms the team's choice; however, whether they will be able to consistently produce stable content in the future remains to be seen based on subsequent development records. [Original article from Game Developer](https://www.gamedeveloper.com/business/slay-the-spire-devs-followed-through-on-abandoning-unity)
+In April 2024, Justin Carter reported that Mega Crit chose Godot for Slay the Spire 2 amid the loss of trust over Unity’s fee policy. The report establishes which engine the team chose. The earlier dance game helps explain how the team began to test whether its everyday workflow could work there. [Original article from Game Developer](https://www.gamedeveloper.com/business/slay-the-spire-devs-followed-through-on-abandoning-unity)
 
 ## What kind of evidence did they obtain in exchange for three weeks?
 

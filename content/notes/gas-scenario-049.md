@@ -18,7 +18,9 @@ interviewScenario: "给正在监听受伤的角色应用一次裸伤为零的伤
 
 ## 参考回答
 
-执行计算只在 MitigatedDamage 大于零时输出 Damage 修饰，但调用目标 ASC 的 ReceiveDamage 位于该判断之外。目标是项目的 GD ASC 时会广播 ReceivedDamage。任务 OnDamageReceived 收到它，只要 TriggerOnce 为真便 EndTask，销毁时解绑。记录两次执行的原伤、减伤值、广播与销毁顺序。若需求是“等到第一次有效扣血”，可在结束任务之前过滤，或改用有前后生命值的事件；在外层 UI 丢弃零值来不及保留任务。
+先沿零伤害那一击走。执行计算只在 `MitigatedDamage` 大于零时输出 `Damage` 修饰，所以这一击不扣血。但调用 `ReceiveDamage` 在判断之外，目标若使用项目的 GD ASC，`ReceivedDamage` 仍会广播。一次性监听收到事件便 `EndTask`，销毁时解绑，第二击到来时自然找不到这个监听。
+
++把两次执行的裸伤、减伤值、广播和销毁顺序排在一起。如果设计等的是「首次实际扣血」，在决定结束任务前过滤，或接到能比较前后生命的事件上。等事件到了 UI 再丢弃零值，任务早已退出。
 
 ## 追问
 

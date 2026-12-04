@@ -18,7 +18,9 @@ interviewScenario: "同一局内反复开关 HUD 皮肤，角色没换。三次�
 
 ## 参考回答
 
-在 ListenForAttributesChange 和 EndTask 分别记录任务对象、ASC、属性、Widget 实例。示例 EndTask 逐个 RemoveAll(this) 后让任务可释放，README 明确要求在 Widget Destruct 手动调用。换皮前后对比创建与清理配对，把同一攻击引发的三条日志按代理指针归组。改后循环开关十次，每次只有当前 Widget 收到通知。
+让一次确定会掉血的攻击发生在换肤之后。给监听者和当前 Widget 都打印对象标识，先判断三条日志是否来自三个代理，还是同一代理触发了三次。再把每个对象追到 `ListenForAttributesChange` 和 `EndTask`，核对它登记的是哪个 ASC、哪项属性。
+
++样例的 `EndTask` 会逐项执行 `RemoveAll(this)`，README 要求在 Widget 的 `Destruct` 中手动调用。修完后重复开关十次，每次只打一次，检查是否只有当前 Widget 得到一条通知。
 
 ## 追问
 

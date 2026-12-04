@@ -14,7 +14,7 @@ sources: [{"label":"Game Developer · 2024 年 4 月报道","url":"https://www.g
 
 ## 一篇报道确认的是哪个时刻？
 
-2024 年 4 月，Justin Carter 报道了《杀戮尖塔 2》采用 Godot 的决定，并将其放在 Unity 收费政策引发信任争议的背景下。读到“团队换了引擎”，很容易顺手把它理解为所有资产、工具和平台都已验证。报道能够确认团队的选择；至于它什么时候重新具备稳定产出内容的能力，还要看后续开发记录。[Game Developer 原报道](https://www.gamedeveloper.com/business/slay-the-spire-devs-followed-through-on-abandoning-unity)
+2024 年 4 月，Justin Carter 报道 Mega Crit 决定用 Godot 开发《杀戮尖塔 2》，当时 Unity 的收费政策已经引发开发者的信任争议。报道说清了团队选哪套引擎。要了解他们怎样判断日常工具和工作流程能不能搬过去，还要顺着时间往前追到那款跳舞游戏。 [Game Developer 原报道](https://www.gamedeveloper.com/business/slay-the-spire-devs-followed-through-on-abandoning-unity)
 
 ## 他们用三周换来了哪类证据？
 

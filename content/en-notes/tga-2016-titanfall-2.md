@@ -24,7 +24,7 @@ sources:
 
 ## The campaign teaches a way of moving first
 
-Titanfall 2 follows rifleman Jack Cooper and his Titan, BT. On foot as a pilot the player wall-runs, jumps and slides through the spaces infantry use. Boarding the Titan changes the scale and weight of a fight. The campaign has already made those modes familiar by the time it introduces a different kind of problem in the level Effect and Cause. The next example discusses its mechanic and leaves the story outcome aside.
+Titanfall 2’s campaign pairs rifleman Jack Cooper with BT. Cooper slides, jumps and wall-runs through infantry spaces. Inside the Titan, turning, taking cover and judging the distance to an enemy all work on a larger scale. That contrast explains why the mid-campaign mission Effect and Cause can build a puzzle around a wall-run. The next section describes the mission’s central mechanic.
 
 ## Solve problems across two states of one place
 

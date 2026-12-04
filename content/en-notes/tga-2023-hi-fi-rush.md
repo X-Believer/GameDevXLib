@@ -28,7 +28,7 @@ Chai wants to be a rock star. After a megacorporation’s procedure accidentally
 
 ## Allow the move, then show what better timing earns
 
-Approach a robot and start a sequence of light attacks. An early or late input can still produce the basic motion, and the game’s attacks and animation retain their musical alignment. Try again on the beat. The timing response, combo scoring and distinct feedback at the end of certain chains help you see the difference. Playing several exchanges lets you compare the results while still getting somewhere in the fight.
+Start a light combo on a robot and Chai still attacks if the first press is early. Land a press on the beat and the success feedback and score register the difference. Trying the same combo twice lets you compare the timing inside a fight and carry what you learned into the next string of attacks.
 
 Defense asks you to divide attention differently. Looking only at your own combo makes it easy to miss a nearby enemy. Reading a windup alongside the music helps you decide whether to dodge, parry or interrupt the plan. A few specialized enemies and challenges enforce timing more explicitly. The forgiving ordinary interaction gives those stretches something to build on.
 

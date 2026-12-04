@@ -13,11 +13,13 @@ sources: [{"label":"英雄角色","url":"https://github.com/tranek/GASDocumentat
 
 ## 参考回答
 
-先确定 ASC 属于谁：放在 `PlayerState` 上时，它可能跨 Pawn 的死亡/复活持续存在；更换 Pawn 后，样例在服务器以及收到新 PlayerState 的客户端（包括模拟代理）重新调用 `InitAbilityActorInfo(OwnerActor, AvatarActor)`。只重建表现、输入绑定和 Avatar 相关引用；哪些属性、GE、冷却、技能应保留或清除，要写成明确规则。避免重复授予启动技能和重复应用启动 GE。此项目在 `PossessedBy` 中初始化角色信息、恢复资源、加启动效果和技能，在 `OnRep_PlayerState` 中做客户端初始化和输入绑定；角色基类用标志位避免重复授予。它还通过 `SetTagMapCount(DeadTag, 0)` 清死标签，这需要特别检查标签来源是否可能不止一种。
+英雄死亡后，先看哪一部分还存在。ASC 挂在 `PlayerState` 上，Pawn 换了，组件可以继续用。服务器在 `PossessedBy` 用原 Owner 和新 Avatar 刷新 `InitAbilityActorInfo`。客户端则在收到 `PlayerState` 后走 `OnRep_PlayerState`，也包括收到它的模拟代理。两个时机会分开到达，所以要在各自拿齐对象时完成绑定。
+
+输入、动画和当前身体的引用要指向新 Pawn。接管时要不要补血，死亡后是否继承冷却，哪些效果和技能留下，则是游戏的重生规则。可以从下方两个入口分别查，确认实际改动符合预期。
 
 ## 知识点详解
 
-ASC 在 PlayerState 上时，OwnerActor 是 PlayerState，当前供技能执行的 AvatarActor 是被控制的 Hero。服务器 `PossessedBy` 和客户端 `OnRep_PlayerState` 触发时机不同，所以不能只在 `BeginPlay` 初始化；旧 ASC 指向新 Avatar 后，技能中取 Avatar、动画实例和输入绑定才有正确对象。复活策略至少分别定义：哪些启动技能继续存在、哪些持续 GE 清掉、冷却是否继承、Health/Mana/Stamina 是否补满。项目代码当前把 possession 当作生成/复活，并明确注明断线重连需要另外处理；这属于样例假设。
+以死亡后再次接管为例，先在服务器和客户端分别打印 `OwnerActor` 与 `AvatarActor`。Owner 仍应是 `PlayerState`，Avatar 则是当前 Hero。接着核对三个资源复位的时机。样例把 possession 当作出生或重生，注释里另行提到断线重连。若同一个存活英雄也会重新被接管，复用这条路径前要逐项检查哪些状态确实该重置。
 
 项目代码节选（`GDHeroCharacter.cpp` 与 `GDCharacterBase.cpp`）：
 

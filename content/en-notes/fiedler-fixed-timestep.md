@@ -18,7 +18,7 @@ sources:
 
 ## What does a hitch change?
 
-Imagine pushing a spring-loaded door twice, starting at the same angle and applying the same force. The second time, a dust effect causes one long frame. If the integrator takes its timestep straight from each rendering frame, the second run now uses a different sequence of step sizes. Exactly one second can elapse in both runs and the door can still strike its frame at a different point. Fiedler follows this numerical problem into two further decisions. When should physics run, and which position should the renderer draw? [Fiedler’s article](https://gafferongames.com/post/fix_your_timestep/)
+Push a spring door twice with the same force and let a dust effect stall one frame on the second run. If the integrator receives each frame’s elapsed time directly, both runs may cover one second while taking different steps along the way. Even the point where the door strikes the frame can change. Fiedler uses the numerical problem to separate integration, scheduling and presentation. [Fiedler’s article](https://gafferongames.com/post/fix_your_timestep/)
 
 One approach breaks a long frame into smaller pieces and immediately simulates the short remainder. Another advances by the same fixed step every time and carries unused time forward. Both can execute several steps in a long frame. Carrying the remainder gives the integrator a consistent step size, which makes replays easier to compare. Bit-for-bit agreement across machines also depends on input sampling, operation order, and floating-point behavior. [“Semi-fixed timestep” and “Free the physics”](https://gafferongames.com/post/fix_your_timestep/)
 
@@ -36,6 +36,11 @@ In this exercise, the timestep is 10 ms and an object moves in a straight line f
 | 34 ms | 4 | 0 ms | 100 | 90 |
 
 The third row is worth doing by hand. The previous frame left 4 ms. Add 29 ms to get 33 ms, enough for three steps. The last two known positions are now 30 and 40. With three-tenths of a step left, the renderer draws 33. By then 43 ms of real time have passed. Interpolating between known endpoints places the picture one fixed step behind. If you write that smoothed position back into the physics state, it becomes the starting point for the next simulation step.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/fixed-step-29ms-en.svg" width="720" height="420" loading="lazy" decoding="async" alt="Four milliseconds carry in and the frame adds 29. Physics advances three full steps, then the remaining three milliseconds place the display between 30 and 40.">
+  <figcaption>Original diagram · Four milliseconds carry in and the frame adds 29. Physics advances three full steps, then the remaining three milliseconds place the display between 30 and 40.</figcaption>
+</figure>
 
 ## What can you give up when physics falls behind?
 

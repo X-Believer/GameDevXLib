@@ -28,7 +28,7 @@ Death Stranding is set in a disaster-stricken United States whose settlements ha
 
 ## Let a difficult route become infrastructure
 
-A delivery begins with a route and a load to carry. Ladders and ropes break a dangerous slope into manageable sections. Once an area joins the chiral network, some structures left by other players can appear. Something that made your own climb hard can then become an opportunity to help an unseen traveler. Likes give builders a clue about whether their placement served a useful route.
+Sam reaches a steep stretch with a load on his back. A ladder or rope can divide the climb into shorter stages. Once the area joins the chiral network, the next delivery along that route may benefit from equipment another player left at the roughest point. You can leave a ladder where you just struggled, and likes tell its builder someone found it useful.
 
 At a stream, check the depth and look for rocks that will hold your weight. With a light load you might follow the bank to a shallower crossing. A ladder you packed at the last station gives you another route if weather or time makes a detour expensive. Connecting the area can bring other players' infrastructure into a later visit. A ford that took serious effort can become a dependable leg of a delivery route.
 

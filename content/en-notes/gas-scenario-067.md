@@ -18,7 +18,9 @@ The HUD's selected actor, the ASC it exposes, and the data visible on the curren
 
 ## Suggested answer
 
-The README uses NextDebugTarget to select an actor and AbilitySystem.Debug.NextCategory to change pages. Following the HUD target requires bUseDebugTargetFromHud, enabled in this repository. Give the actors distinctive health and tag values and log the selected actor and returned ASC alongside the display on each client. If the command itself is unavailable, check the GameMode's HUD class before investigating attribute replication.
+Give the two players visibly different health and tags so identical values cannot hide the problem. The sample guide uses `NextDebugTarget` to change targets and `AbilitySystem.Debug.NextCategory` to flip pages. The repository enables `bUseDebugTargetFromHud`, which tells GAS to follow the HUD’s chosen actor. If the target command does nothing, check the GameMode’s HUD class first.
+
++On each target change, log the selected actor’s name, the ASC it returns and the values in the panel. Repeat with the roles reversed on the other client. Once the ASC is confirmed to belong to the opponent, use the current client’s data visibility to explain anything still missing.
 
 ## Follow-up
 

@@ -21,6 +21,11 @@ The grid width is 1, the caster is at the origin, and the radius of the closed c
 
 From the highest row downwards, the five elements of the grid-based method cover grids 1, 3, 5, 3, 1 in sequence. However, if we consider only grid surface contact, the elements become 3, 5, 5, 5, 3 grids. The additional eight grids are positions of A after rotation or reflection. In both cases, the consecutive circles on the player's screen remain exactly the same. Before submitting the skill, make the grids under the target's feet light up, so that the player can foresee the settlement criteria they will use. [Interactive Board Game](/labs/grid-circle/)
 
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/circle-footprint-en.svg" width="720" height="464" loading="lazy" decoding="async" alt="The centre test selects 13 tiles. The overlap test selects 21. Tile A appears only in the overlap result.">
+  <figcaption>Original diagram · The centre test selects 13 tiles. The overlap test selects 21. Tile A appears only in the overlap result.</figcaption>
+</figure>
+
 ## Rescale the map while maintaining the same question
 
 To calculate the distance for each of the 128×128 squares, 16,384 squares need to be visited. If the center of the circle is at (64, 64) and the radius is 2, starting from coordinates 62 to 66, only 25 centers remain to be tested. By comparing the squared distances for each square, the same 13 centers are identified. Patel also demonstrated how to calculate the leftmost and rightmost centers using Pythagorean relationships. Although the number of candidate tests has decreased, operations such as taking the square root, rounding, and listing the squares still incur costs. No timing was performed on the target machine, and it is not possible to provide a frame time benefit from just a few iterations. [Bounding Box and Clipping](https://www.redblobgames.com/grids/circle-drawing/#bounding-box) · [Fill in the blanks](https://www.redblobgames.com/grids/circle-drawing/#bounding-circle)

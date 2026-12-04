@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#1b2b34" fill="none"/></pattern><marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#8ed6de"/></marker></defs>
+<g font-family="system-ui, Microsoft YaHei, sans-serif">
+<rect width="720" height="100%" fill="#101a21"/>
+<rect width="720" height="100%" fill="url(#grid)"/>
+<text x="32" y="53" fill="#f2f2e8" font-size="31" text-anchor="start">同一个洞口，换个时间回去</text>
+<path d="M32 76L688 76" stroke="#48616e" stroke-width="2" fill="none" />
+<rect x="42" y="112" width="295" height="237" rx="7" fill="#1a2b35" stroke="#48616e" />
+<text x="189" y="152" fill="#f2f2e8" font-size="26" text-anchor="middle">第一次来</text>
+<path d="M67 297V220h64l35 -35h125v112Z" fill="#253843" stroke="#48616e" stroke-width="3"/>
+<rect x="156" y="207" width="70" height="90" rx="0" fill="#0b1621" stroke="#8ed6de" />
+<path d="M65 297V214 q40 -12 85 0t80 -3t86 3V297Z" fill="#8e744c" stroke="#edd19a" stroke-width="2"/>
+<text x="192" y="330" fill="#edd19a" font-size="22" text-anchor="middle">入口已被沙堵住</text>
+<rect x="387" y="112" width="295" height="237" rx="7" fill="#1a2b35" stroke="#48616e" />
+<text x="534" y="152" fill="#f2f2e8" font-size="26" text-anchor="middle">下一轮提早来</text>
+<path d="M412 297V220h64l35 -35h125v112Z" fill="#253843" stroke="#48616e" stroke-width="3"/>
+<rect x="501" y="207" width="70" height="90" rx="0" fill="#0b1621" stroke="#8ed6de" />
+<path d="M410 297V287 q40 -12 85 0t80 -3t86 3V297Z" fill="#8e744c" stroke="#edd19a" stroke-width="2"/>
+<text x="537" y="330" fill="#edd19a" font-size="22" text-anchor="middle">趁沙没涨上来进去</text>
+<text x="360" y="393" fill="#bbcdd3" font-size="22" text-anchor="middle">时间窗口示意</text>
+</g>
+</svg>

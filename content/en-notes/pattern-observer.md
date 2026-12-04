@@ -1,6 +1,6 @@
 ---
 title: "Why did an achievement notification briefly stall character movement?"
-subtitle: "Synchronous notifications change the code dependencies, and it's still necessary to carefully arrange who will bear the cost of processing the callbacks."
+subtitle: "Follow a synchronous notification to see where callbacks spend time and what work can safely wait."
 kind: "章节研读"
 group: "Game Programming Patterns · 原作者公开书稿"
 categories: ["books", "engine", "source"]
@@ -9,6 +9,8 @@ keywords: "Observer Synchronous Broadcasting Achievements Timing Frame Consumpti
 status: "公开书稿选节与实例推演"
 sources: [{"label": "Original Author's Manuscript · Is it too fast?", "url": "https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/observer.markdown#L278-L300"}]
 ---
+
+A character enters an achievement trigger while the player is still holding forward. Suppose movement waits for the achievement listener to load an icon and save the unlock. A notification can then stall the frame that moved the character across the boundary. Follow the notification back to its caller and time each callback.
 
 ## Subscribers can be far away, yet the same call chain is still executed.
 

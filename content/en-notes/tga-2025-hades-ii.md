@@ -28,7 +28,7 @@ Melinoë leaves her camp night after night to take on Chronos, the Titan of Time
 
 ## Make room before committing to a spell
 
-Against approaching enemies, use the ordinary Cast to restrict their movement and find time to channel an Omega attack into the same area. Normal and charged actions share their controls. A longer commitment spends Magick and temporarily changes how freely you can move, making the position chosen before the charge part of the decision.
+When enemies approach from several directions, place an ordinary Cast to hold them back, then see whether you have time to charge an Omega Attack. Charging occupies time you could spend moving away and costs Magick, so position and resources both matter. If an enemy is already close, an ordinary move can help you recover a position from which to cast again.
 
 Enter a room with quick pursuers and a ranged threat. Identify a side you can retreat toward, draw the close enemies into an area where the Cast can influence them, then decide whether to leave or spend another moment charging an attack. If there is enough control, an Omega move can deal with several approaching targets. If a new threat has already entered the space, the useful choice may be to save the charge and take a cleaner exit. Controlling ground buys a window without choosing how you spend it.
 

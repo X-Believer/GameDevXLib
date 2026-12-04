@@ -12,7 +12,7 @@ related: ["gdc-2026", "gdc-2009-left-4-dead", "design-blockout-playtest"]
 sources: [{"label": "GDC Vault · Official Sessions, Speakers, and Videos", "url": "https://www.gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop"}, {"label": "GDC Vault · English Subtitles Conference Player", "url": "https://gdcvault.blazestreaming.com/?id=eb299ce786644681937fb41764f4635a"}, {"label": "Another interview with Game Developer Beth Elderkin and Sam Carlisle", "url": "https://www.gamedeveloper.com/production/gdc-side-quest-exploring-co-development-opportunities-with-sam-carlisle"}]
 ---
 
-Imagine you are standing under a rock face, and you can still climb a short distance. If your friend has enough stamina, he can go ahead or take something from your back to help you reach a next landing spot. Both actions are in accordance with the rules. How can we make him aware of the second option and still encourage him to stay? Nick Kaman from Aggro Crab discussed at the GDC 2026 Indie Development Session how the team at PEAK gradually created this situation. This article is based on the complete English subtitles from the official player.
+You reach a rock face with enough stamina for only a short climb. A friend with more can go ahead or take an item off your back so you can reach the next ledge. *PEAK* has to make that second choice visible and give a friend a reason to hang back. Aggro Crab’s Nick Kaman traced how the team arrived there at GDC 2026. This study follows the complete English captions in the official player.
 
 **[Play the official GDC live recording (30:10)](https://gdcvault.blazestreaming.com/?id=eb299ce786644681937fb41764f4635a)**　[Viewing Sessions and Speakers](https://www.gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop)
 

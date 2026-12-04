@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"个人实现 · 选择最近对象并同时更新两个键","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AI/BTService_FindNearestPlayer.cpp#L9-L37"},{"label":"随课提交 · 第 3 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/872a4f3a522f777f461a43a9278f2122d6b31eb6"},{"label":"随课提交 · 第 4 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/e3977debe6e2534de5d5dce0e418d03ed266da7b"},{"label":"随课提交 · 第 5 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/8074bea04bfc0151fab17b9c584671ae41c430d4"},{"label":"个人仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Aura/commit/742e879fb23e9e18f7c463e2b022982c20c58814"}]
 ---
 
-角色正在追最近的玩家，目标从场景中消失。下一次服务更新时，行为树需要回答两项问题：还有目标吗？若有，它距离多远？只有数值却没有对象，很容易让下游分支把过期的测量当成当前事实。
-
-这里的角色是 Aura 由 AI 控制的单位。一项行为树服务按配置更新感知结果，黑板则保存后续行为节点共享的目标和距离。服务先看自己的阵营标签，决定本轮应该找玩家还是敌人。可以让一个敌人面前只剩最后一名玩家，等待一次扫描后移除他，再等下一次扫描。分别记录两轮写入的对象和数值。第二轮的最大浮点数标记这次没有测量结果，读取距离来判断追击范围之前，先确认黑板里还有有效目标。
+Aura 的一名敌人正在追逐最后一位玩家。玩家离开场景后，行为树服务又扫了一遍，将目标和距离一并写入黑板，供后面的节点读取。可以先确认敌人的阵营标签指向玩家，再比较移除玩家前后两次扫描的结果。若本轮没有目标，写入的最大浮点数表示没有可测量的距离。要拿黑板里的距离判断能否追击，得先确认对象还在。
 
 ## 从一次扫描得到配套的两个结果
 

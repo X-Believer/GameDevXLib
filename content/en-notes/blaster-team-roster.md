@@ -11,7 +11,7 @@ related: []
 sources: [{"label": "Personal Implementation · First Team Join", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/TeamsGameMode.cpp#L13-L34"}, {"label": "Personal Implementation · Removal from the List upon Departure", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/TeamsGameMode.cpp#L36-L53"}, {"label": "Personal Implementation · Initial Placement for Unassigned Players", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/TeamsGameMode.cpp#L55-L80"}, {"label": "Personal Learning Repository · This chapter has been completed and submitted.", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-It seems like a simple rule for new players to join teams with fewer members. However, if players who have left the game still remain on the list, the more strictly this rule is enforced, the more it deviates from the actual number of players. By placing the processes of joining and leaving in the server-side GameMode, Blaster can verify this information over the player's lifecycle.
+Blaster’s server puts each arriving player on the smaller team. Try having a blue team member leave before the next player joins. If the departed player stays in the roster, the balance rule still uses the old headcount. Following the GameMode’s login and logout paths shows where each side of that count changes.
 
 ## Being assigned to a team and being recorded in the corresponding roster are two different things.
 

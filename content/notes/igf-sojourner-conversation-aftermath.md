@@ -20,7 +20,7 @@ Echodog 的开发者希望把交谈做成可以合作、也可以产生摩擦的
 
 ## 让重要后果有回声，不必让每张牌都有专属台词
 
-部分对话根据早前结果或其他行动替换台词，另一些故事就地收束。早期方案还想按哪种符号用得最多直接影响结果，后来主要观察这次交流总体是否合拍。开发者认为抽象的牌局已能让玩家建立自己的联想，逐个回应细碎状态会增加写作规模，有些分支的实际价值也很有限。[访谈关于叙事组合数量的回答](https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-)
+有的角色会在下次见面时换一句台词，回应前一次谈话或玩家后来做的事。也有些故事当场收住。团队试过按使用最多的符号直接改变结果，后来把重点放在整场谈话是否合拍。开发者认为，玩家已经能从抽象的牌局联想到人物是怎么聊起来的，为每一种细小变化另写对白会扩大制作量，许多回应又未必能被人记住。 [访谈关于叙事组合数量的回答](https://www.gamedeveloper.com/design/creating-conversations-from-card-game-mechanics-in-i-signs-of-the-sojourner-i-)
 
 ## 测一次后续碰面，而不只测当场的反馈
 

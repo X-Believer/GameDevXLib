@@ -1,7 +1,7 @@
 ---
 sourceAuthors: ["Unreal Directive", "Dan Kestranek", "Epic Games"]
 title: "Whose gameplay tags does GAS check when an ability activates?"
-subtitle: "Analyzing the Gameplay Tag Patterns and samples of Unreal Directives, examining the targets and timing of the testing tags with stun and firing."
+subtitle: "Use stun and weapon fire to trace tag ownership and timing in Unreal Directive’s Gameplay Tag Patterns and sample project."
 kind: "教程精读"
 group: "Unreal Directive"
 categories: ["engine", "authors"]
@@ -11,9 +11,7 @@ related: ["gas-3", "unreal-directive"]
 sources: [{"label": "Unreal Directive · Gameplay Tag Patterns", "url": "https://unrealdirective.com/resources/gameplay-tags/patterns/"}, {"label": "GASDocumentation · Gameplay Tags", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"}, {"label": "Epic Games · FGameplayTagContainer - Level Matching and Exact Matching", "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer"}]
 ---
 
-The exercise follows a character firing and receiving a disabling effect. Gameplay Tags are hierarchical names a project assigns to actions, states or events. A character can own a state tag, while an ability can carry a tag that identifies its kind. Start by asking who holds the tag and when the query runs.
-
-The exercise follows a character firing and receiving a disabling effect. Gameplay Tags are hierarchical names a project assigns to actions, states or events. A character can own a state tag, while an ability can carry a tag that identifies its kind. Start by asking who holds the tag and when the query runs.
+The player holds Fire, takes a hit and is stunned. When the weapon stops, and whether the player needs to press Fire again, depends on when the ability reads the relevant Gameplay Tags. Tags give abilities, states and events hierarchical names. Follow the firing input to find which object owns each tag and when the conditions are checked again.
 
 ## Split a Dizziness into Two Moments
 

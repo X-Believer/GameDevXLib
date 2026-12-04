@@ -13,7 +13,7 @@ sources: [{"label":"Turn 10 · Xbox Wire，Blind Driving Assists 和 One Touch D
 
 ## 在弯前，驾驶者要先知道自己和路的关系
 
-Turn 10 的声音团队和无障碍团队与盲人顾问 Brandon Cole 等玩家共同打磨了盲人驾驶辅助。声音可以传达车辆在赛道上的位置和朝向、弯道的接近及推进情况、需要减速的程度，以及手动挡的换挡时机。设计意图是让玩家获得驾驶决策需要的信息，自己判断如何操控。[Xbox Wire 的 Blind Driving Assists 一节](https://news.xbox.com/en-us/2023/04/27/forza-motorsport-accessibility-features-blind-driving/)
+进弯前，玩家要知道自己离路边多远、车头朝哪儿，以及还能开多快。Turn 10 的声音和无障碍团队与盲人顾问 Brandon Cole 等玩家一起，把这些信息做成可辨别的声音提示，连手动挡的换挡时机也有单独信号。听到减速提示以后，什么时候开始踩刹车仍由玩家判断。 [Xbox Wire 的 Blind Driving Assists 一节](https://news.xbox.com/en-us/2023/04/27/forza-motorsport-accessibility-features-blind-driving/)
 
 ## 提示越多，越需要一个安静的学习地点
 

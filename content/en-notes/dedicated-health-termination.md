@@ -11,9 +11,9 @@ related: []
 sources: [{"label": "Termination and health callbacks", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L96-L108"}, {"label": "Log paths registered by the process", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L110-L119"}, {"label": "Stephen Ulibarri's public course outline", "url": "https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"}, {"label": "AWS GameLift Servers process lifecycle", "url": "https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-interactions.html"}]
 ---
 
-One match is waiting for its map; another is saving its final result. Both can appear healthy on a process dashboard. Before using a health signal to make an operational decision, inspect what its callback actually measures.
+GameLift reports a healthy server process, but players cannot join yet. Delay map initialization on a test server, log the hosting health check, and record when the game marks the map ready. Any interval between those two events explains why the waiting room can remain closed after the health response.
 
-Separate the dedicated game server from its hosting service. The server runs the map and multiplayer match. The GameLift side checks process health and can call the termination callback when it needs the process to shut down. Whether players can join belongs to the map and game session. In a controlled test, delay map readiness and log the hosting health callback and a separate map-ready event. A successful health response can arrive first. Use the same tracing approach for termination by recording the callback, the `ProcessEnding` notification, and any match cleanup the project expects to observe.
+When GameLift reclaims the test process, track the termination callback, the `ProcessEnding` notification, and whether the game completes its own match cleanup.
 
 ## Read the two callbacks
 

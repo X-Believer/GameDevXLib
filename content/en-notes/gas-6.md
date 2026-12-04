@@ -13,7 +13,7 @@ sources: [{"label": "Damage execution calculation", "url": "https://github.com/t
 
 ## Interview answer
 
-The sample implements armor mitigation and health loss. Shields, critical hits and life steal are extensions to design. Start with a Gameplay Effect execution calculation for inputs that depend on the attacker, the target, or their tags. Capture the attributes you need and use a `SetByCaller` value for data particular to this attack. Decide when each input should be sampled.
+Agree on the expected result for one hit before choosing where to implement each step. Take 120 incoming damage against 50 armor and a 60-point shield. Armor first reduces damage to 80, the shield absorbs 60, and health drops by 20. If the shield takes 60 raw damage first, armor reduces the remaining 60 and health drops by 40. That difference decides where the shield belongs in the calculation.
 
 On the target, consume the temporary `Damage` attribute in the attribute set. That gives damage from different sources a common shield and health policy. The server can roll critical hits, resolve damage, then apply a healing effect to the attacker if the outcome qualifies for life steal. Gameplay Cues, animation and events can convey that outcome to players.
 
@@ -40,7 +40,7 @@ if (MitigatedDamage > 0.f) // The sample only emits a Damage modifier for positi
 // The server can base life steal on ActualHealthLoss.
 ```
 
-The full calculation first clamps armor to a nonnegative value. With 120 incoming damage and 50 armor, the armor formula produces 80. In the proposed pseudocode `IncomingDamage` is that **post-armor** amount. A 60-point shield absorbs 60, leaving 20 health damage, assuming enough health remains. A design that absorbs 60 raw damage first and applies armor to the remaining 60 instead deals 40 health damage. The same numbers make different promises to the player.
+The full calculation first clamps armor to a nonnegative value. For the armor-first rule, check the numbers at each boundary: the execution outputs 80, the attribute set consumes 60 shield, and the target loses 20 health if it has enough. To test a life-steal rule, repeat the attack on a low-health target and check whether healing uses the damage calculation’s output or the health actually lost.
 
 ## Follow-up
 

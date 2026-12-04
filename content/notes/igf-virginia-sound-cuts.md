@@ -20,8 +20,13 @@ sources: [{"label":"Chris Kerr 采访 Jonathan Burroughs · 声音与剪辑问�
 
 ## 声音可以先过门，画面可以后到
 
-团队让声音提前引出下一次切换，也会让上一场的声音在切入下一场后逗留，或将切点对齐乐拍、让音乐适应玩家推进的速度。玩家注意力集中在某段书面文字时，画面有时也会切走。Burroughs 解释，团队有意让这些文字成为背景，情绪和呈现可以承担更多叙事重量。[声音及实时剪辑问答](https://www.gamedeveloper.com/design/road-to-the-igf-variable-state-s-i-virginia-i-)
+一次切换前，下一场的声音可以先响起来。画面已经切走时，上一场的声音也可以多留片刻。团队还会把剪点放在乐拍上，或者随玩家的推进调整音乐。即使玩家正低头读一份文字，画面也可能切走。Burroughs 解释，团队把文字留在背景里，让场面和表演承担更多叙事。 [声音及实时剪辑问答](https://www.gamedeveloper.com/design/road-to-the-igf-variable-state-s-i-virginia-i-)
 
 ## 用同一段镜头试两次声音进入时机
 
 选一段原创剧情，从走廊切入会议室。先让会议室环境声与画面同时出现，再让它提前半秒进入；其余镜头完全相同。请试玩者说出他认为何时到达、出门前的人有什么顾虑。若他开始期待下一场且仍能辨认地点，声音桥就起到了导航作用。如果他误以为走廊里有人在场，则应重新调节时距或空间感。
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/virginia-sound-bridge-zh.webp" width="900" height="570" loading="lazy" decoding="async" alt="两条时间线的画面都在同一刻切向会议室。第二条的会议室声音提前半秒出现。">
+  <figcaption>本站的剪辑对照。第二版先让观众听见会议室，半秒之后才把画面切过去。</figcaption>
+</figure>

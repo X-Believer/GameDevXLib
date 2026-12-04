@@ -12,7 +12,7 @@ status: "GDC 现场文字采访专题研读 · 本地化流程及英文配音"
 sources: [{"label":"Gematsu · Sal Romano 在 GDC 2023 采访 Yu Namba","url":"https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023","interview":{"format":"GDC 现场采访","guest":"Yu Namba"}}]
 ---
 
-《ANONYMOUS;CODE》是 Science Adventure 系列的科幻视觉小说。玩家主要通过阅读故事接触到角色、世界设定和一系列贯穿作品的术语。英文录制要把这些词交给演员读出来。一处用法如果同时关系到旧作的约定与本作的剧情，早点找到它就能让后续审核和录音都少走回头路。[Gematsu 对制作人的现场访问](https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023)
+给科幻视觉小说《ANONYMOUS;CODE》录制英文对白时，演员会读到一些在 Science Adventure 旧作里出现过的词。译审得知道它这次只是一次客串，还是正在提醒玩家一条关键设定。早点把两种用法认出来，就有时间在录音前复核译法和读音。 [Gematsu 对制作人的现场访问](https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023)
 
 ## 出现过的名词，可能也是一条伏笔
 

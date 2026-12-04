@@ -11,9 +11,7 @@ related: ["gas-3","unreal-directive"]
 sources: [{"label":"Unreal Directive · Gameplay Tag Patterns","url":"https://unrealdirective.com/resources/gameplay-tags/patterns/"},{"label":"GASDocumentation · Gameplay Tags","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/README.md#concepts-gt"},{"label":"Epic Games · FGameplayTagContainer 层级匹配与精确匹配","url":"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer"}]
 ---
 
-这份练习围绕角色开火与受控状态。Gameplay Tag 是项目给动作、状态或事件使用的一组有层级的名字。角色可以拥有一个状态名，技能也能带上标识自己的名字。读代码时先找名字属于谁，再找是哪一次输入或状态变化触发了查询。
-
-这份练习围绕角色开火与受控状态。Gameplay Tag 是项目给动作、状态或事件使用的一组有层级的名字。角色可以拥有一个状态名，技能也能带上标识自己的名字。读代码时先找名字属于谁，再找是哪一次输入或状态变化触发了查询。
+角色按着开火键，下一刻却被击中并进入晕眩。哪一帧应该停火，恢复后还要不要重按，取决于规则在何时读到哪个对象的 Gameplay Tag。标签是项目给能力、状态与事件起的分层名字。这次沿开火一路跟进去，找谁持有标签，条件何时重新检查。
 
 ## 把一次晕眩拆成两个时刻
 

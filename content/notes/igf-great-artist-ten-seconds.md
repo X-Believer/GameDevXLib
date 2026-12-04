@@ -14,7 +14,7 @@ sources: [{"label":"Kris Graft 对话 Andi McClure、Michael Brough","url":"http
 
 ## 还没开始做战斗，滤镜已经好玩了
 
-Andi McClure 最初想做一款街机游戏，玩家的攻击会通过生成艺术手段改造场地。两人在 Ludum Dare 先做了图形滤镜，Michael Brough 发现光是玩这些滤镜就很有意思，建议干脆改做绘画程序。访谈中他把 Jam 开发时间概括为 72 小时，另花一天修整。值得借鉴的是原型留下什么：他们保留了已经能自成乐趣的操作。[原访谈的概念与开发时间问答](https://www.gamedeveloper.com/design/road-to-the-igf-mcclure-and-brough-s-i-become-a-great-artist-in-just-10-seconds-i-)
+Andi McClure 原想做一款街机游戏，让每次攻击触发图形变化。两人在 Ludum Dare 先动手做滤镜，Michael Brough 玩了一阵，觉得光在画布上试这些效果就已经有意思，便提议做成绘画程序。Brough 回顾说，Jam 做了 72 小时，后来又花一天修整。战斗尚未成形，一次按键能把画面变成什么，已经可以交给人试了。 [原访谈的概念与开发时间问答](https://www.gamedeveloper.com/design/road-to-the-igf-mcclure-and-brough-s-i-become-a-great-artist-in-just-10-seconds-i-)
 
 ## 第一次偶然画出来，第二次有意再做一遍
 

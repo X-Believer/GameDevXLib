@@ -13,7 +13,7 @@ sources: [{"label": "Lefland · \"Play Travel\" Issue 3: Shenzhen Chapter. The s
 
 ## Using one dining table, each project can still have its own responsible person.
 
-The two developers that Lefland met in Shenzhen were referred to as D and F. Members of the studio worked together, sharing responsibilities for daily life, and could simultaneously work on different projects. Each member was also responsible for their own ideas. D was in charge of special effects, planning, and programming, while F was responsible for art. According to reports, the team allocated 5% of the profits from each member's projects to the development of the alliance. This was a practice established at that time, and it should not be considered an industry-standard ratio for independent teams. [A Visit to Shenzhen on the Topic of Effective Team Collaboration](https://www.gameres.com/889085.html)
+Lefland visited a shared studio space in Shenzhen and referred to two developers as D and F. D worked on effects, design and programming, while F handled art. Members could pursue separate projects in the same office and contributed five percent of project revenue to the collective. That was this studio’s arrangement at the time of the report. [A Visit to Shenzhen on the Topic of Effective Team Collaboration](https://www.gameres.com/889085.html)
 
 ## Only by identifying who is proposing the idea can we see the true options.
 

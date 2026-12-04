@@ -11,7 +11,7 @@ related: ["blaster-scoreboard-hydration"]
 sources: [{"label":"个人实现 · 结算时选择团队或个人结果","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L783-L796"},{"label":"个人实现 · 团队比分的判定顺序","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L835-L858"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-“红蓝两队得分相同就显示平局”听上去很自然，但对一场双方都没有得分的比赛，设计师可能希望公告写“无人获胜”。这两个规则接受了部分相同的输入，判定的先后顺序直接决定玩家看见的话。
+假设团队赛结束时，红蓝两队一分未得。有人期待看到平局，也有人希望写「无人获胜」。两种文案会在 0∶0 争同一个结果，代码先判断哪项，就决定玩家最终看到什么。再拿一场双方各得两分的比赛对照，就能看出这条规则是否符合设计。
 
 ## 先决定这是哪种比赛
 

@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"按继承链选择行类型","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataAsset_DataListEntryMapping.cpp#L8-L23"},{"label":"运行时生成与编辑器校验","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Components/FrontendCommonListView.cpp#L11-L41"},{"label":"Vince Petrelli · 课程公开目录","url":"https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-音量和亮度都可以画成“文字＋滑杆”。以后亮度需要增加一段提示，设计师可能想只换它的外观。怎样既让两个设置共享现成布局，又给个别设置保留专用视图？
-
-在 FrontendUI 示例中，设置数据对象描述可读写的值，行控件负责把该值和交互画到菜单上。假设音量和亮度都沿用标量设置类的滑杆，但亮度需要额外显示一张参考图。可以为亮度的数据子类注册一条专用行映射，父类保留通用滑杆。打开实际设置菜单时，记录两个值对象查到的控件类，应当只有亮度使用新行。单独预览那张控件蓝图看不到从数据到控件的查找结果。
+设置菜单里，音量和亮度原本都用一行文字配滑杆。现在亮度要多放一张校准图，音量继续沿用旧行。可以给亮度设置的数据子类登记一个专用行，通用标量类仍登记旧的滑杆。打开实际菜单，从两个数据对象分别查到行控件，看看哪一个走了子类映射。
 
 ## 查找顺序本身就是显示规则
 

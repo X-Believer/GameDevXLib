@@ -18,6 +18,8 @@ sources:
   url: https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=54618
 ---
 
+While tuning damage, you multiply 1.5 by 2.25 and see an intermediate result of 864. Each of those numbers belongs in the calculation. To reconcile them, track which ones represent gameplay values and which ones still need to be rescaled.
+
 ## One stored integer, two ways to read it
 
 Zhou Xuan and Bai Rubing use the low bits of an integer for the fractional part. With the fractional width fixed, the stored integer equals the represented value times a constant scale. Operands already share units for addition and subtraction. Multiplication also multiplies the two scale factors. The book uses fixed point to support deterministic simulation. Here we check one arithmetic operation in isolation. [Volume I sample, Chapter 2, Sections 2.2–2.3](https://sails.overdrive.com/media/11727959)

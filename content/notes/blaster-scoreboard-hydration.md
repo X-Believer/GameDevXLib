@@ -11,9 +11,7 @@ related: ["blaster-match-state-hud","blaster-team-result-boundaries"]
 sources: [{"label":"个人实现 · 队伍比分的复制字段","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Public/Game/BlasterGameState.h#L29-L46"},{"label":"个人实现 · 比分变更与通知","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameState.cpp#L38-L76"},{"label":"个人实现 · 控件初始化与赋值","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L514-L548"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-一位玩家在红队已得三分时进入比赛。他的 HUD 显示 0；红队再得一分，界面直接跳到 4。这个症状提供了一个排查线索：计分逻辑可能一直保留着正确值，出问题的是界面第一次出现时读了什么。
-
-这里讨论的是团队模式里开局显示的总比分。GameState 保留比赛已经发生的事实，HUD 是玩家屏幕上的展示对象。晚加入的客户端需要当前状态，只有下一次得分时才发生的通知无法替代首次显示。可以把红蓝总分和文本框中写入的值分别记下来。
+红队已拿到三分，一位玩家此时加入，HUD 却从零开始显示。红队再得一分，数字一下跳到 4。打开调试器时，可以同时看 `GameState` 的红队比分和 HUD 上的数字。如果前者早已是 3，先追控件第一次出现时到底从哪取值。后续进球能更新画面，也就有了一条可以和初始化作对照的路径。
 
 ## 游戏状态和界面各保存哪一种值？
 

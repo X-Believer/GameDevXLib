@@ -28,7 +28,7 @@ The original Persona 5 follows a high-school transfer student in Tokyo. Classes,
 
 ## Give relationships a cost in time
 
-With a few days left before a Palace deadline, you can advance the infiltration now or spend the available time with a teammate. Raising a Confidant rank can earn advantages in combat or exploration. Because both choices take time, curiosity about a character and preparing your team can naturally become the same decision.
+The Palace deadline is a few days away, and there is one block of time after school. Exploring now tells you how many resources the next stretch might cost. Spending the afternoon with a Confidant can unlock help for the next infiltration. Both plans need the same afternoon, so the person you care about and the ability your team lacks can both shape the choice.
 
 Say that the deadline is still several days away. You can spend time pushing into the Palace to establish a route early, or visit a Confidant and improve a relationship that can unlock useful abilities. An incorrect guess about the number of trips can consume a day you intended to spend elsewhere. A well-prepared expedition can also free up more days, which can go back into a relationship or a social stat. The calendar lets a decision in either world change the options in the other.
 

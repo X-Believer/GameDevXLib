@@ -10,6 +10,8 @@ status: "作者站公开习题对读"
 sources: [{"label":"作者站 · 3D Math Problems 第 2 题","url":"https://www.gameenginebook.com/resources/GEA_MathProblems.pdf"},{"label":"书籍当前目录与 3D 数学章节","url":"https://www.gameenginebook.com/toc.html"}]
 ---
 
+两名目标站在哨兵身前同一条射线上。远处那位退得更远，方向和原来完全一样。如果只有远处那位通过了角度判定，就可以怀疑程序把位移长度混进了角度。下面把哨兵朝向和两名目标摆到同一张坐标图上，再用配套题的点积计算验证。
+
 ## 把“朝哪边”从“有多远”中取出来
 
 书站公开的第 2 题给出两个角色的位置和朝向，要求判定目标是否落在观察者的视锥中。只看前方半平面时，朝向与位移的点积取正就够了。若希望把视野限在左右各 45°，就要比较方向夹角；此时直接对未归一化的位移使用同一余弦阈值，会让距离影响结果。[配套题第 2 题](https://www.gameenginebook.com/resources/GEA_MathProblems.pdf#page=3)
@@ -26,6 +28,10 @@ const FVector Look = Forward.GetSafeNormal2D();
 const bool bInside = !ToTarget.IsNearlyZero() && !Look.IsNearlyZero()
     && FVector::DotProduct(Look, ToTarget) >= FMath::Cos(HalfAngleRadians);
 ```
+
+![A 为 (1,2)，B 为 (10,20)，共线且都在 45 度阈值的上方。](/labs/archive-figures/book-gea-vision-cone-zh.svg)
+
+*本站几何示意，绘出视锥的上半侧。两个目标都在同一条射线上，角度判定应给出相同结果。*
 
 ## 通过视锥后还要判断什么？
 

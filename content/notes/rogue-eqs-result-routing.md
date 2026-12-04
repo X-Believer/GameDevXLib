@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"开局的补给查询","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L37-L50"},{"label":"周期刷怪查询绑定","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L89-L106"},{"label":"读怪物表的完成回调","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L109-L137"},{"label":"生成补给的完成回调","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L179-L222"},{"label":"Tom Looman · 课程公开目录","url":"https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-EQS 调试器画出了合适的位置，关卡里出现的内容仍不对。此时继续修改位置评分可能白费工夫：查询决定“哪里合适”，完成回调决定“拿这个位置做什么”。
-
-在 Rogue 示例里，关卡有两个需要选址的动作。开局请求给补给找落点，定时请求给怪物找生成点。UE 的环境查询系统（EQS）返回查询找到的世界位置，生成什么类由接收位置的代码继续决定。假如调试图上的坐标都在预期位置，但补给出现在刷怪时刻，可以先沿着定时请求的完成函数往下查。它读取的是怪物表还是补给类数组，比图上的评分更能解释类型为什么会换。
+Rogue 的关卡开局时为补给找落点，之后用定时器为怪物找生成位置。一次定时更新过后，EQS 调试器标的点很合适，场地上出现的却是一份补给。环境查询系统找到的是一个世界位置。想知道为什么在这里出现的是补给，沿本次请求的完成委托往下看，看它最终读了怪物表还是补给类数组。
 
 ## 从两个请求分别画箭头
 

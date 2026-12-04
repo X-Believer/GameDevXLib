@@ -22,6 +22,11 @@ sources:
 
 GDC Vault 将本场收为 GDC 2007 游戏设计演讲 *Reflections of Zelda*，讲者为任天堂的青沼英二。本文读完 Nintendo World Report 现场记者 Aaron Kaluszka 按英语同传整理的全部 15 节，从开场谈《风之杖》到结尾引出《幻影沙漏》预告片。青沼以日语演讲；这里按同期人工转录的章节定位，关于台上演示的描述来自讲者解说。大会另留有全场录音。[大会场次与录音](https://www.gdcvault.com/play/753/Reflections-of) · [转录与语言说明](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation)
 
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/aonuma-gdc-2007.webp" width="1200" height="900" loading="lazy" decoding="async" alt="青沼英二在 2007 年 GDC">
+  <figcaption>青沼英二在 2007 年 GDC，本篇研读的《塞尔达传说》演讲也在该届大会举行。<br>Rich Lem (image correction by Wilfredor) · CC BY 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Eiji_Aonuma.jpg">原始照片</a> · <a href="https://creativecommons.org/licenses/by/2.0/">许可条款</a></figcaption>
+</figure>
+
 ## 同样是「直接操作」，先看玩家碰的是哪一个对象
 
 《风之杖》之后，团队一条线在家用机上探索写实的林克，另一条线尝试 DS。早期 DS 原型很有说服力地证明了两件事：机器能画出这个世界，触笔能控制地图上的角色。问题出在它们分别位于两块屏幕上。玩家的目光追踪上屏的林克，手却在下屏操作他的地图符号。青沼让团队把立体场景放到下屏，此后玩家可以直接碰想交互的角色和物体，也可以画回旋镖的路径、在地图上记笔记。改变屏幕分工，使触笔所指的东西与玩家希望影响的东西对上了。[第 4 节，DS 原型的前后两版](https://www.nintendoworldreport.com/feature/13088/eiji-aonumas-gdc-2007-presentation-zelda-ds-prototype)

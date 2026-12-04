@@ -18,7 +18,14 @@ Network smoothing handles the offset between the remote capsule and its visible 
 
 ## Suggested answer
 
-GetPredictionData_Client sets smoothing distances to 92 and 140. Following the UE 5.3 SmoothCorrection path, use a simulated proxy with smoothing enabled and zero initial mesh offset. Apply horizontal corrections of 80, 110 and 160 units and record both capsule position and mesh offset. The expected new offset magnitudes are 80, 92 and zero, followed by convergence. If all three snap, verify the role and smoothing mode first.
+On the observing client, log the capsule position and the visible mesh offset together. This project sets its two distance thresholds to 92 and 140 in `GetPredictionData_Client`. Give the same simulated proxy corrections of 80, 110 and 160 units on level ground. Enable smoothing and start each trial with zero mesh offset.
+
+From UE 5.3’s `SmoothCorrection`, expect initial mesh offsets of 80, 92 and zero. Follow the first two across several frames to see the offset decay. If all three start at zero in your trace, check the proxy role and smoothing mode before interpreting the position data.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-064-en.svg" width="960" height="320" loading="lazy" decoding="async" alt="Capsule corrections of 80, 110 and 160 correspond to initial mesh offsets of 80, 92 and 0.">
+  <figcaption>For each correction, record the capsule position alongside the visible mesh’s compensating offset.</figcaption>
+</figure>
 
 ## Follow-up
 

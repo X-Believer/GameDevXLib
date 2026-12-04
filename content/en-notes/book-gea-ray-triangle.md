@@ -10,9 +10,7 @@ status: "作者站公开习题对读"
 sources: [{"label":"Companion mathematics problems · Ray Versus Triangle","url":"https://www.gameenginebook.com/resources/GEA_MathProblems.pdf"},{"label":"Book contents and 3D mathematics chapter","url":"https://www.gameenginebook.com/toc.html"}]
 ---
 
-An editor can turn a click into a ray from the camera through the cursor, then find the object under it. If the ground is made from triangles, picking requires a hit inside an actual triangle. The companion exercise for Game Engine Architecture gives us a way to investigate why reaching the right height can still fail to select the floor.
-
-An editor can turn a click into a ray from the camera through the cursor, then find the object under it. If the ground is made from triangles, picking requires a hit inside an actual triangle. The companion exercise for Game Engine Architecture gives us a way to investigate why reaching the right height can still fail to select the floor.
+Click the floor in an editor and a ray runs from the camera through the cursor. It may cross the floor’s height outside the triangle you meant to select. The companion exercise for Game Engine Architecture separates the checks so you can tell whether the ray points the wrong way, missed the target triangle, or never met the plane.
 
 ## Crossing the floor’s height does not select a floor tile
 

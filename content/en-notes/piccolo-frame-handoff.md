@@ -11,9 +11,7 @@ related: []
 sources: [{"label": "GAMES104 Lecture 2 · Pages 17–19 of PDF", "url": "https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=17"}, {"label": "Learning Repository · Execution Order per Frame", "url": "https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/engine.cpp#L68-L79"}, {"label": "Learning Repository · Exchange Conditions", "url": "https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/render/render_swap_context.cpp#L33-L54"}, {"label": "Formal Course Catalog and Video Access", "url": "https://games-cn.org/games104-slides/"}]
 ---
 
-When debugging object movement, the coordinates in the logic window have changed, but the display does not reflect these changes promptly. If you try to acquire the rendering thread lock from the beginning, you might miss a more direct issue: has the change for that frame been passed to the rendering system?
-
-This note follows the single-threaded main loop in the Piccolo sample. Pick a visible mesh and move it right during the logic update of frame N. For the mesh on screen to follow, the render update needs the data that describes the change. The swap area holds update records waiting to be read, while the logic object already has its new position. For frame N, record the logic position, the pending change on the logic side, and the record received on the render side. If logic moved right and rendering received no change, you have a concrete place to put breakpoints around the handoff.
+Move a visible Piccolo mesh to the right on frame N. The debug view shows the new coordinate; the on-screen mesh stays put. Logic and rendering run in a single-threaded sequence in this version. Within that frame, trace the updated object position, the pending record on the logic side, and the record that reaches rendering.
 
 ## Follow a frame to the transition point
 

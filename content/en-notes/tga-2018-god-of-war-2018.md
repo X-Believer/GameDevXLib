@@ -28,7 +28,7 @@ This action adventure follows Kratos and his son Atreus across a world drawn fro
 
 ## One axe, two paths through the fight
 
-After a throw, the axe can remain in the scenery or an enemy, leaving Kratos free to fight barehanded. On recall it travels back through the encounter. Throw it at a distant target, move sideways, and an enemy in between may be caught by the return path. Choosing when to recall also means choosing when to return to the axe moveset.
+Kratos throws his axe at a distant enemy and can fight bare-handed when someone closes in. Move sideways before calling the axe back and its path to his hand changes, potentially striking another enemy on the way. Choosing when to recall means judging where to stand and when to return from bare-handed attacks to axe moves.
 
 Try sending the axe at a distant target and then moving to the side of a nearer enemy. Empty-handed strikes and Atreus's arrows give you options while the weapon is out. Before recalling it, take another step around the enemy. The button stays the same and the return path changes because Kratos has moved. A reaction along the path confirms a hit. The catching animation and sound tell you when the axe is ready for the next exchange.
 

@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"无放回抽样与最小距离","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L187-L214"},{"label":"尝试生成与占用位置","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L216-L223"},{"label":"Tom Looman · 课程公开目录","url":"https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-“目标数量 2”与“最终一定放下 2 个”是两个不同的关卡承诺。读取补给生成函数时，可以先只关注一件事：已接纳的位置会怎样改变下一次抽样的可行性？
+关卡想放两份补给，走廊里也有三个候选点，可测试时只生成了一份。如果先接受了中间那个点，左右各离它 6 个单位，在最小间距 10的规则下，两处都得放弃。下面用同一组位置再走一遍，看看首抽换到走廊一端时，哪一处会重新变成可用。
 
 ## 为什么先抽哪里会改变结局？
 
@@ -34,6 +34,10 @@ def place(order):
 assert place([6, 0, 12]) == [6]
 assert place([0, 6, 12]) == [0, 12]
 ```
+
+![首选位置 6 会拒绝两端。首选位置 0 仍可接纳位置 12。](/labs/archive-figures/rogue-powerup-spacing-zh.svg)
+
+*本站算例图。叉号表示与首选点的距离不足 10。图中的接纳结果只反映选址约束。*
 
 ## 区分通过选址与实际创建成功
 

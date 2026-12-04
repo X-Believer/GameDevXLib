@@ -13,7 +13,7 @@ sources: [{"label": "Production Team Signature Log · \"Sorry for the wait, this
 
 ## After the avalanche stopped the train
 
-The development log for the Wicker chapter begins with a interrupted journey. Nico enters the city for help, where traces of the past war remain. Against this backdrop, the production team deliberately described the domino pieces in the hotel: snow is still falling outside the window, and the room is warm; the domino pieces make a crisp sound when they fall. This small game provides a place for travelers to sit and relax. By changing the set of domino rules to the same ones, and moving them to a waiting platform with a countdown, the emotions felt by players will be different. [The production team introduces the Wicker and Hotel mini-game](https://www.taptap.cn/moment/812000934312808160)
+An avalanche stops the train, so Nico goes into Wickel for help. The developer diary lingers on a pause in the journey: snow outside, warmth in the hotel and the sharp sound of dominoes falling. The player can sit with the traveller and watch the last tile fall. Move the same rules to a platform with a departure countdown and the player may be arranging the same tiles while thinking about how much time is left. [The production team introduces the Wicker and Hotel mini-game](https://www.taptap.cn/moment/812000934312808160)
 
 ## The graffiti in the streets performs another role
 

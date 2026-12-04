@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"时间窗与连胜阈值","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Elimination/EliminationComponent.cpp#L11-L19"},{"label":"两种计算和对手状态","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Elimination/EliminationComponent.cpp#L87-L127"},{"label":"记录不同连击长度","url":"https://github.com/X-Believer/Learning_FPSMultiplayer/blob/eb646e5115ed4589b02d00f47c85a29f0815a82f/Source/FPS/Private/Player/ShooterPlayerState.cpp#L53-L65"},{"label":"Stephen Ulibarri · 课程公开目录","url":"https://www.udemy.com/course/ue5-first-person-shooter/"}]
 ---
 
-玩家疯狂追分时，屏幕可能同时出现“连续得分”和“连胜”。把两条提示都挂在总分变化上，会漏掉最重要的区别：连续得分有时间窗口，而连胜需要记住一段生命周期中的累计表现。
+玩家在几秒内接连淘汰对手，屏幕可能同时播报快速连杀和本命击杀累计。快速连杀关心的是两次事件之间隔了多久。本命累计会跨过长时间的空档，一直记到角色阵亡。下面用同一组淘汰时间给两个计数器喂数据，看看它们从哪一刻开始走出不同结果。
 
 ## 看阈值，更要看计数何时重新开始
 

@@ -18,7 +18,7 @@ sources:
     url: "https://www.gamedeveloper.com/production/gdc-side-quest-exploring-co-development-opportunities-with-sam-carlisle"
 ---
 
-设想你站在岩壁下，还能爬一小段。朋友体力充足，他可以先走，也可以从你背上取走一件东西，让你够到下一处落脚点。两种行动都符合规则。怎样让他察觉第二种选择，又愿意留下来？Aggro Crab 的 Nick Kaman 在 GDC 2026 独立开发专场讲了《PEAK》团队怎样逐步做出这种局面。本文根据官方播放器的完整英语字幕整理。
+你站在岩壁下，剩下的体力只够再爬一小段。体力充足的队友既可以先走，也可以替你分担一件行李，让你够到下一块落脚点。《PEAK》要让队友看出后一个办法，还愿意为此耽搁一下。Aggro Crab 的 Nick Kaman 在 GDC 2026 独立开发专场回顾了这个局面如何成形。本文依据官方播放器的完整英语字幕整理。
 
 **[播放 GDC 官方全场录像（30:10）](https://gdcvault.blazestreaming.com/?id=eb299ce786644681937fb41764f4635a)**　[查看场次与讲者](https://www.gdcvault.com/play/1035941/Putting-the-Friends-in-Friendslop)
 

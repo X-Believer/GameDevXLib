@@ -20,7 +20,7 @@ Kitty Calis 说，《Minit》从 Jam 原型出发，团队不断给游戏增加�
 
 ## 同一条路第二次走，理由应该发生变化
 
-第一次向东走，玩家也许只是想看看尽头有什么。第二次有了鞋子，就能更早赶到原来的尽头，把剩下的时间用于新区域。这样每次重走都有一次验证新能力或新知识的机会。Calis 还提到团队希望每个谜题都有不同之处，而秘密能否在限制中被发现，则靠反复试玩校准。[原访谈对谜题、秘密与时间限制的说明](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
+头一轮向东，你可能只是想看看路通到哪。拿到鞋子后再走一遍，能早到几秒，把这几秒用在原先够不着的地方。想给玩家一个回来的理由，可以让新装备在熟悉的路上先兑现一次。Calis 还提到团队希望谜题各有不同，通过一轮轮试玩观察玩家能否在时限里找到秘密。 [原访谈对谜题、秘密与时间限制的说明](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
 
 ## 画出三轮重生后的可达区域
 

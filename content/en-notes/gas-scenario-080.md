@@ -18,7 +18,14 @@ A percentage is derived from two inputs. Changing the denominator must invalidat
 
 ## Suggested answer
 
-MaxHealthChanged recomputes the overhead percentage but only calls SetMaxHealth on the main HUD. CreateHUD pushes an initial percentage. Subsequent behavior depends on the UMG implementation. Trace both setters, then have the main HUD recompute from both current values when either input changes. Assert that the final 50/200 bar is one quarter full.
+Follow `MaxHealthChanged` to each widget. The overhead bar recomputes `GetHealth / MaxHealth` in that callback. The main HUD receives `SetMaxHealth`. Its creation path sets the initial percentage, but keeping it current depends on the UMG implementation.
+
+Log what both setters receive and confirm that 200 reaches the main HUD. Have the widget update the percentage from its latest values whenever either input changes. Assert two separate results at the end: the label reads 50/200 and the bar is at 0.25.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-080-en.svg" width="960" height="320" loading="lazy" decoding="async" alt="Current health is 50 in both views. The bar is half full at a maximum of 100, and one quarter full at 200.">
+  <figcaption>The example gives final value pairs of 50/100 and 50/200. Check the numeric label and the fill in the same test.</figcaption>
+</figure>
 
 ## Follow-up
 

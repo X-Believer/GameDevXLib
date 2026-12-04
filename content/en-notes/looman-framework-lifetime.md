@@ -11,6 +11,8 @@ related: ["gas-4", "gas-7", "tom-looman"]
 sources: [{"label": "Tom Looman · Unreal Gameplay Framework Guide for C++", "url": "https://tomlooman.com/unreal-engine-gameplay-framework/"}, {"label": "AGDPlayerState Construction", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L15"}, {"label": "AGDHeroCharacter Initialization", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88"}, {"label": "Initialization of soldiers", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53"}]
 ---
 
+A player fires, dies, spectates and eventually controls a new character. The old Pawn is gone. The score and team still belong to the same player. Follow those actions through Looman’s framework guide to decide which state survives the respawn and which state belongs to the current character.
+
 ## From a Respawn to Framework Division of Labor
 
 When reading this tutorial, write the four moments as "player presses the fire button," "dies," "observes," and "respawn." Ask two questions for each piece of data: Which moment does it cross before object destruction? Which machine needs to see it? Using these two lists, it's easier to find the appropriate context than memorizing four class names.

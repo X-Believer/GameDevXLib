@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"个人实现 · 查奖励并发给来源角色","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AuraAttributeSet.cpp#L324-L337"},{"label":"个人实现 · 依据职业及等级计算奖励","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AuraAbilitySystemLibrary.cpp#L147-L156"},{"label":"个人实现 · 消费临时经验量","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AuraAttributeSet.cpp#L201-L214"},{"label":"随课提交 · 第 6 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/ce12b0424b93f75c854130754482ace099eb2e66"},{"label":"随课提交 · 第 7 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/4880f0ff704f3fa4e99bb603b68f1631b880ee27"},{"label":"随课提交 · 第 9 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/b438affa3175305a866a67cb57b49ed77ed9a3c0"},{"label":"个人仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Aura/commit/18a2b3501cf558f6480d141b33fb8c4fa6ef5d61"}]
 ---
 
-同一名玩家击败两种不同等级的敌人，经验奖励应该随敌人改变；角色再强，也不应仅因升级就改变同一只敌人的奖励基准。要读懂这条链，可以先把“用谁查价格”和“把钱付给谁”分成两栏。
+同一个玩家先后击败两名不同等级的敌人，拿到的经验可以不同。玩家升级后再打同样的敌人，敌人的基础奖励仍由它自己的配置决定。跟着这一次击杀读源码时，先从被击败的敌人拿到奖励数值，再沿攻击来源找到应该收到经验的角色。
 
 ## 两个角色分别提供什么？
 

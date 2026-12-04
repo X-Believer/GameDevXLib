@@ -18,7 +18,9 @@ A one-shot server timer decides the respawn. Sending a duration to start a clien
 
 ## Suggested answer
 
-HeroDied spawns and possesses a spectator, then schedules a timer for RespawnDelay, five seconds by default. Player controllers receive the same duration, and SetRespawnCountdown_Implementation needs an existing HUD. Record server scheduling, client receipt and actual server respawn. If alignment matters, expose a server deadline and calculate remaining time from synchronized server time, including when a HUD is created late.
+On the server, `HeroDied` first places the player in a spectator pawn and then schedules the respawn using `RespawnDelay`. The default notification tells the player controller “five seconds.” Even if the HUD exists and starts counting immediately on delivery, the server timer is already partway through. If the HUD does not exist, `SetRespawnCountdown_Implementation` can miss that initial update.
+
++Log when the server starts the timer, when the client receives the notification and when the server respawns the hero. Give the UI the server’s deadline and compute the remaining time from synchronized server time. A HUD created later can render off the same deadline.
 
 ## Follow-up
 

@@ -19,7 +19,12 @@ sources: [{"label":"Tomas · Friday Facts #83，Latency Hiding / Latency State",
 
 ## 另一个人刚好在你面前修了堵墙
 
-本地玩家按下向前走，画面可以立即表现角色起步。等共同认可的模拟推进一轮，本地用真实状态作为新起点，再应用尚未确认的操作。如果这时已经收到另一名玩家在前方造墙的指令，同样的向前输入会产生新结果：人走到墙前便停下。玩家可能看到位置回跳，但不用推测每条传送带在这期间发生了什么。[Latency State 小节里的造墙例子](https://www.factorio.com/blog/post/fff-83)
+你按下前进，本地画面可以马上让角色迈步。等各方认可的模拟推进一轮，客户端从最新的共同状态重新应用尚未确认的输入。如果同伴造的墙此时已经在共同状态里，同一道向前指令只能把你带到墙前。画面可能会把角色拉回来，这次修正用到的是墙和玩家的位置。 [Latency State 小节里的造墙例子](https://www.factorio.com/blog/post/fff-83)
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/factorio-local-prediction-zh.svg" width="720" height="420" loading="lazy" decoding="async" alt="本地先显示向前走。共享状态里确认墙的位置后，重放同一条输入，人物停在墙前。">
+  <figcaption>本站原创示意 · 本地先显示向前走。共享状态里确认墙的位置后，重放同一条输入，人物停在墙前。</figcaption>
+</figure>
 
 ## 把一次按键记录成两个时刻
 

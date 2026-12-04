@@ -11,7 +11,7 @@ related: []
 sources: [{"label": "GAMES104 Lecture 3 · Pages 14–18 of PDF", "url": "https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14"}, {"label": "Learning Repository · Type Matching and Component Assembly", "url": "https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/framework/object/object.cpp#L52-L101"}, {"label": "Formal Course Catalog and Video Access", "url": "https://games-cn.org/games104-slides/"}]
 ---
 
-There are two devices of the same model placed in the level. It is hoped that one of them will have a different appearance, while still inheriting the common capabilities defined in the public definitions. In Lecture 3, we use component combinations to explain object differences. The implementation of Piccolo can also answer a more specific question: when both the definition and the instance provide the same component, who will remain? [GAMES104 Lecture 3 · Pages 14–18 of PDF](https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14)
+A level contains two machines of the same model. An artist wants a different body on the one by the door while keeping its movement. Give that instance a different mesh component and leave both machines on the shared movement setup. Lecture 3 covers composition. Piccolo’s loader also has to decide which component wins when the definition and the instance supply the same type. [GAMES104 Lecture 3 · Pages 14–18 of PDF](https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14)
 
 ## Which component will enter the object first?
 

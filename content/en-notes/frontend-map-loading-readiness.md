@@ -11,9 +11,7 @@ related: []
 sources: [{"label": "Handle map switching based on the instance to which it belongs", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L68-L87"}, {"label": "Display, Remove, and Preload Handover", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L130-L184"}, {"label": "Ready Check and Delayed Removal", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242"}, {"label": "Vince Petrelli · Course Public Catalog", "url": "https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-When switching maps, there are three distinct moments: the resource pack is fully loaded, the game world begins to operate, and the player has a usable controller. If the loading completion callback lifts the mask immediately, players may see images that are not yet ready for input. Before checking, it's important to determine what this game considers "ready for display to the player."
-
-Imagine the player chooses Start on the front end and moves into the first playable map. The loading screen covers the interval between leaving the menu and handing the new scene to the player. This subsystem expresses what it is waiting for as a succession of conditions, so it can keep the overlay up while the world becomes ready.
+A player chooses Start in FrontendUI and sees the loading screen. The map package finishes loading quickly, but the first player controller may still be getting ready. Hiding the overlay at that point can reveal a world that does not respond to input. Slow down controller setup and log map completion, controller readiness and overlay removal separately.
 
 ## Which condition is still pending?
 

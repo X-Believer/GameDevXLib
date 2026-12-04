@@ -13,13 +13,13 @@ sources: [{"label": "Hero character", "url": "https://github.com/tranek/GASDocum
 
 ## Interview answer
 
-First identify what survives death. In this sample the hero's ASC lives on the `PlayerState`, so replacing the pawn leaves the component alive. Call `InitAbilityActorInfo` with the same owner and the new avatar, then refresh references, input bindings and presentation that depend on the pawn. Decide separately which abilities, active effects, cooldowns and resources survive.
+Start with what survives the death. The hero’s ASC lives on the `PlayerState`, so replacing the pawn leaves the component alive. Call `InitAbilityActorInfo` with the same owner and the new avatar, then refresh references to input, animation and the current body. Whether the hero keeps a cooldown, an active effect or an ability is a separate respawn rule.
 
 The server sets up the replacement pawn in `PossessedBy`. Clients, including simulated proxies receiving the new player state, refresh actor info in `OnRep_PlayerState`. These events arrive at different times. Initialization only in `BeginPlay` can leave the ASC referring to the wrong avatar or leave a client waiting for an owner it did not yet have.
 
 ## Reading the code
 
-The `PlayerState` is the `OwnerActor`; the current hero is the `AvatarActor`. Abilities use that avatar to find the body and animation instance. The first excerpt is from the hero's server possession path. The second shows the guard in the base character's ability-grant function.
+Log `OwnerActor` and `AvatarActor` on server and client after a death and replacement. The owner should still be the `PlayerState`, and the avatar should point at the new hero. Then check when the three resources refill. The first excerpt shows server possession and the second shows the startup-ability guard. Keeping those checks separate makes it easier to spot which rule also runs on a living hero that is merely possessed again.
 
 ```cpp
 // Server possession binds the ASC to its owner and new avatar.

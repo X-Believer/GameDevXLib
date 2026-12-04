@@ -43,7 +43,7 @@ Chips and multiplier combine to make the score. The order of some additive and m
 
 ## Use a familiar entry point and a flexible payoff
 
-The step-by-step scoring animation helps explain whether a hand worked through base chips, multiplication or an unexpected trigger. Players then have a reason to revise the build in the shop. At high targets the arithmetic can eclipse the original pleasure of the hands, so limits on Joker space and money keep the decisions alive.
+When a score suddenly jumps, the tally shows chips, multiplier and triggered effects in sequence. Knowing which Joker raised the total helps you decide what to buy or cut at the next shop. Large numbers can command all the attention in later rounds, but limited slots and money still make you explain what earns a place in the build.
 
 I like that the familiar vocabulary carries the first decision and the economy supports prolonged study of the rules. A recognized hand tells me what I can play. The shop and scoring feedback tell me why that play is valuable in this deck. If players cannot trace changes back to a card or purchase, strategy becomes harder to learn except by copying builds. A legible loss can leave a hypothesis worth testing on the next run.
 

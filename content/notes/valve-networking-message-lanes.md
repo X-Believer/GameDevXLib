@@ -13,12 +13,12 @@ sources: [{"label":"Valve · 固定提交中 ConfigureConnectionLanes 的说明�
 
 ## 同一条连接，可以把不同性质的消息分开排队
 
-想象一间联机大厅正在发送玩家自制预览图，下一秒房主点击“已准备”。若两者共用一条严格有序的消息流，小小的状态变化可能排在大文件后面。Valve 在公开接口中允许连接使用多条发送通道：每条通道各自编号，通道内按排队顺序发送，跨通道的消息可能换序。于是大厅状态与图片可以互相独立，但业务逻辑也要允许它们以两种顺序抵达。[固定提交中的接口注释](https://github.com/ValveSoftware/GameNetworkingSockets/blob/fb56c96a24aaf389cd712fbdcae6a3b7e5279987/include/steam/isteamnetworkingsockets.h#L398-L432)
+大厅在给玩家发送一张自制地图的预览图。这时房主点击「已准备」。如果两者按同一条严格有序的队列发送，这个很小的状态更新也可能排在图片之后。Valve 允许在一条连接上使用多条有编号的发送通道。把状态和图片送进不同通道后，仍要保持各自通道内的顺序，同时让接收端能处理两种到达次序。 [固定提交中的接口注释](https://github.com/ValveSoftware/GameNetworkingSockets/blob/fb56c96a24aaf389cd712fbdcae6a3b7e5279987/include/steam/isteamnetworkingsockets.h#L398-L432)
 
 ## 优先级决定先服务谁，权重决定同级如何分享
 
-`ConfigureConnectionLanes` 的优先级数值越小越靠前。在更高优先级的通道有消息待发时，更低优先级通道需要等候。只有优先级相同、且都有数据可发的通道才按权重近似分享带宽；闲置通道也不会攒下额度供以后突发使用。举个工作中的例子，若聊天和地图缩略图必须都能持续得到带宽，就得先讨论是否适合放在同级，而不是一味调大低优先级通道的权重。[源码中的调度规则与示例](https://github.com/ValveSoftware/GameNetworkingSockets/blob/fb56c96a24aaf389cd712fbdcae6a3b7e5279987/include/steam/isteamnetworkingsockets.h#L398-L432)
+`ConfigureConnectionLanes` 的优先级数值越小，通道越先得到发送机会。只要高优先级通道还有数据，低优先级就得等。同一优先级里，多条通道都有数据时才按权重近似分配带宽，闲置的通道不会把份额存起来。若聊天与地图缩略图都需要持续传输，可以先比较放在同一级时各自拿到的带宽。 [源码中的调度规则与示例](https://github.com/ValveSoftware/GameNetworkingSockets/blob/fb56c96a24aaf389cd712fbdcae6a3b7e5279987/include/steam/isteamnetworkingsockets.h#L398-L432)
 
 ## 记录等待时间，也记录乱序的后果
 
-在自用的本地两端原型里同时排入一张大图和少量大厅状态，把两者从同通道改为不同通道，比较“已准备”的显示延时和图片最终完成时间。再模拟状态先到、图片后到，检查 UI 是否会把旧图片误贴到下一张地图。给状态和图片都携带地图版本，是本例的一种应用层做法。协议的通道划分解决发送调度，版本关联要由使用它的业务负责。[Steamworks 接口手册](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#ConfigureConnectionLanes)
+可以做一个本地两端原型，让待发队列同时收到一张大图和一条 Ready 消息。先放同通道，再分开，比较 Ready 显示时间和图片完成时间。最后让状态先到、图片后到，查界面有没有把旧图贴到下一张地图上。给两条消息带上地图版本，接收端就能核对它们是否属于同一张。 [Steamworks 接口手册](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#ConfigureConnectionLanes)

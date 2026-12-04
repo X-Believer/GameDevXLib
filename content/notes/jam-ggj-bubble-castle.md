@@ -13,7 +13,7 @@ sources: [{"label":"项目与操作","url":"https://dimble.itch.io/ggj-2025"},{"
 
 ## 一次蓄力买到多高的跳板
 
-人物用 WASD 移动，方向键操控泡泡，松手发射。发射器按持续时间在起始尺寸和最大尺寸之间插值。若保持到充满，精灵会闪动，继续按住一段时间后手上的泡泡会破掉。对玩家来说，蓄力包含两个问题：这次要造多大的泡泡，以及还剩多久把它放出去。[作者操作说明](https://dimble.itch.io/ggj-2025) · [发射器实现](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd)
+用 WASD 移动角色，再按住方向键给泡泡蓄力。发射器按按键时长在起始尺寸和最大尺寸之间插值。泡泡充满时会闪，松手便能射出去；还继续捏在手里，它过一会儿就会破。玩家既要挑尺寸，也得在它破掉前放手。 [作者操作说明](https://dimble.itch.io/ggj-2025) · [发射器实现](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd)
 
 泡泡脚本的 `jump_force` 取“基础弹力乘尺寸向量长度”和 400 中较大的值。小泡泡因此也有一段可用的起跳下限。可以据此提出一个具体的关卡问题：如果两处台阶都低于下限能到达的高度，玩家为什么要冒着破裂的风险继续蓄力？较高的平台、方向变化或落点空间，才可能给较大的泡泡一个有意义的用途。这里读的是公开脚本中的属性计算，导出参数在不同场景可以另行配置。[泡泡源码](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/Bubble.gd)
 

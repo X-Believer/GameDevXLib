@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"GAMES104 第 2 讲 · PDF 第 12–13 页","url":"https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=12"},{"label":"学习仓库 · 路径、文件、解析和反序列化","url":"https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/resource/asset_manager/asset_manager.h#L19-L46"},{"label":"学习仓库 · 对象资源的实际调用方","url":"https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/framework/object/object.cpp#L81-L98"},{"label":"正式课程目录与录像入口","url":"https://games-cn.org/games104-slides/"}]
 ---
 
-在资源浏览器里能看到文件，运行时却加载不出来。“文件存在”和“引擎获得了可用的对象”之间还有几步。第 2 讲把离线导入、运行时引用和生命周期分别放在资源层讨论，读示例时可以先沿一个具体的地址前进。[GAMES104 第 2 讲 · PDF 第 12–13 页](https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=12)
-
-这里沿用 GAMES104 的 Piccolo C++ 教学引擎。比如我们要让测试场景里的一只箱子出现，运行时先按资源地址加载对象定义，再按定义装配绘制它所需的网格组件。调试时记下两个可以分别观察的信号，一个是运行时有没有创建这只箱子的对象，另一个是该对象有没有拿到网格组件。前者失败时从定义加载入口看，前者成功而后者失败时要沿定义里的组件列表继续查。这样，屏幕上同样的一片空白就有了不同的诊断入口。
+让一只箱子出现在 Piccolo 的测试场景里，先得从资源地址加载对象定义，再按定义装配网格组件。有路径记录却看不到箱子时，可以先在对象列表里找它。箱子没创建，就追定义加载。箱子已经在列表里而网格为空，再看定义里的组件是否装上。 [GAMES104 第 2 讲 · PDF 第 12–13 页](https://slides.games-cn.org/course/GAMES104_Lecture02.pdf#page=12)
 
 ## 一次读取要跨过三道边界
 

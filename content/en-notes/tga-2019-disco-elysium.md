@@ -41,7 +41,7 @@ Suppose a witness repeatedly steers away from a subject. A perceptive skill migh
 
 ## Let character building govern attention
 
-An upgrade can change how you read a situation. I like to treat the voices as witnesses: each notices something, and each can overstate its case. Two builds can leave the same interview with different interpretations. The burden on the writers is keeping the causal spine understandable to a character without those extra readings.
+I read the skills’ judgments as witness statements. Empathy notices a person’s expression while Authority may read the same pause as an opening to apply pressure. Different builds can pick up different parts of the same interview. Players with low skill values still need a path through the case, while an extra remark can change how they interpret a person.
 
 A skill works both as a lens and as a participant. Investing in it gives a player more of the evidence it notices and a stronger reason to take its interpretation seriously. Essential information still needs credible routes through the setting so different characters can conduct the investigation and come away with their own account.
 

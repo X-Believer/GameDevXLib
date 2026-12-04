@@ -13,7 +13,7 @@ sources: [{"label": "A week-long summary of the launch of \"Zhan Yao Raksasi\" r
 
 ## The attack was wasted; there are at least several different reasons for this.
 
-In the first week of testing, it was acknowledged that simply stating "the game feel is terrible" did not directly lead to necessary changes. There were areas for improvement in action sounds and animations, and different weapons had their own challenges. The team admitted they failed to convey these differences clearly to players. In the first week, they made automatic targeting configurable, adjusted the operation tolerance for some weapons, and also relaxed the requirements for dodging. Analyzing these changes separately, there were issues with each aspect: goal selection, action execution, and overall performance. [The first-week updates and weapon Q&A published by Indienova](https://www.gcores.com/articles/117286)
+A player swings, misses and reports that the weapon feels bad. The studio’s first-week answers point to more specific changes: configurable auto-lock, more forgiving input on some weapons and a small adjustment to dodging. The same missed swing can begin with the wrong target, a mistimed input or an animation the player could not read. [The first-week updates and weapon Q&A published by Indienova](https://www.gcores.com/articles/117286)
 
 ## Which question is the developer able to answer?
 

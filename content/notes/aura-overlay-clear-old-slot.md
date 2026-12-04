@@ -11,9 +11,9 @@ related: []
 sources: [{"label":"个人实现 · HUD 根据新旧槽广播两次","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/UI/WidgetController/OverlayWidgetController.cpp#L110-L125"},{"label":"个人实现 · 技能菜单结束装备操作","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/UI/WidgetController/SpellMenuWidgetController.cpp#L150-L171"},{"label":"随课提交 · 第 30 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/d7e129e4818fffd8b42f7bf354efc73df1a3a34c"},{"label":"随课提交 · 第 31 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/c3050f40952709b4c4f2b89e83bd268eb2d8e92e"},{"label":"随课提交 · 第 32 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/cb0bae2787107c78a3f78e3ca050b3a965536a90"},{"label":"个人仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Aura/commit/d759fa38a0d8b003a24eac91e757534f4c9db4ef"}]
 ---
 
-仓库里火球已经只有一个输入槽，HUD 却在旧位置留了一份图标。若此时再去“移除多授予的技能”，很可能把正确的数据也破坏了。先确认多出的是一个规格，还是一个过期的界面格子。
+在 Aura 里，把已装备的火球从快捷栏槽 1 换到槽 2，能力组件里只剩槽 2 的绑定，屏幕上却有两个火球图标。此时记下两个格子各自收到的事件。槽 2 已经亮起，可以接着追槽 1 有没有收到带 `PreviousSlotTag` 的清空信息。
 
-这个场景出现在 Aura 的快捷栏。能力组件保存火球所属的输入槽，屏幕下方每个格子则靠事件刷新自己的图标。把已经装备在槽 1 的火球移动到槽 2，可以同时记录能力组件里的当前槽，以及两个格子各自收到的事件。槽 2 亮起只说明它收到了新数据。若槽 1 仍有图标，检查旧格子是否收到带 `PreviousSlotTag` 的清空信息。再选一项从未装备的技能首次放入槽位，确认没有误清其他格子。
+移动之后，再把一项从未装备的技能放进空槽。这一次没有旧位置，其他格子上的图标应该维持原样。
 
 ## 一次移动会影响两个位置
 

@@ -13,17 +13,17 @@ sources: [{"label":"开火技能","url":"https://github.com/tranek/GASDocumentat
 
 先从一枪的过程想。玩家按下开火键，角色要判断当前能否射击。确认命中后，项目还要算出伤害、更新目标生命、播放反馈。下面的样例用 GAS 把这些步骤分给不同对象，面试时可以沿着这条因果顺序逐个解释。
 
-先从一枪的过程想。玩家按下开火键，角色要判断当前能否射击。确认命中后，项目还要算出伤害、更新目标生命、播放反馈。下面的样例用 GAS 把这些步骤分给不同对象，面试时可以沿着这条因果顺序逐个解释。
-
 ## 参考回答
 
-`AbilitySystemComponent`（ASC）管理技能授予、激活、属性、效果和标签，也是网络同步的重要入口；`GameplayAbility` 组织一次技能的流程与激活条件；`AttributeSet` 存放并约束数值；`GameplayEffect` 描述数值或状态改变；`GameplayTag` 表示可组合的状态和条件；`AbilityTask` 处理技能内异步等待；`GameplayCue` 主要承载与效果关联的视听表现。它们不是必须每次全部出场。
+按下开火键以后，`AbilitySystemComponent`（ASC）管理技能的授予和激活，也提供查属性、效果和标签的入口。`GameplayAbility` 负责这一次开火能否启动以及接下来的流程。需要等到动画发射帧时，让 `AbilityTask` 挂起等待。
+
+伤害或状态的变更由 `GameplayEffect` 描述，目标的数值存在 `AttributeSet`。`GameplayTag` 让规则能读到角色当前的状态，`GameplayCue` 则负责相关的视听反馈。先找到样例中负责该步骤的对象，再继续追下一步。
 
 在这个示例里，`UGDGA_FireGun::ActivateAbility` 先 `CommitAbility`，再通过自定义 Task 等动画事件；收到发射事件时由服务器创建投射物，把 `Data.Damage` 写入 `GameplayEffectSpec`。这只是发射链路；具体命中和扣血还要继续查蓝图资源及伤害 GE，不能仅凭这段 C++ 声称所有环节都已实现。
 
 ## 知识点详解
 
-面试时先分清“定义”和“运行实例”：GA 类定义技能规则。样例先构造包含技能类、等级、输入 ID、来源对象的 `FGameplayAbilitySpec`，服务器将它传给 `GiveAbility` 完成授予；GE 定义效果，`FGameplayEffectSpec` 则承载这一次施加效果的等级、上下文和 `SetByCaller` 数值。AbilityTask 是技能执行期间的异步对象，适合等待动画、事件等；它不是永久挂在角色上的状态。属性的基础值和当前值存放在注册给 ASC 的 AttributeSet 中，ASC 提供查询和修改入口，并跟踪所拥有的标签。回答流程题时，从输入/激活条件讲到效果结算，再讲网络权威和表现，不要把“播放动画”误当作“已造成伤害”。
+授予技能时，`FGameplayAbilitySpec` 把技能类、等级、输入 ID 和来源对象带给服务器的 `GiveAbility`。到了开火，项目用的是另一种记录，`FGameplayEffectSpec`，它携带这一次效果的等级、上下文和 `SetByCaller` 数值。两个名字里都有 Spec，排查时先问清自己是在看角色手里已有的技能，还是这一发弹携带的结算参数。
 
 项目代码节选（`GDGA_FireGun.cpp`，省略委托绑定）：
 

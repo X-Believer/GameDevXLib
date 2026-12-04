@@ -11,9 +11,7 @@ related: ["gas-5", "gdc-2015"]
 sources: [{"label": "Gaffer On Games · Snapshot Interpolation", "url": "https://gafferongames.com/post/snapshot_interpolation/"}]
 ---
 
-Picture two views of the same online match. Local movement should respond when you press a key, while the remote character's visible motion must be reconstructed from arriving positions. This reading follows that remote path from a regular server update to the position drawn on this frame.
-
-Picture two views of the same online match. Local movement should respond when you press a key, while the remote character's visible motion must be reconstructed from arriving positions. This reading follows that remote path from a regular server update to the position drawn on this frame.
+In the same networked match, one player expects the press of a movement key to move immediately, while another computer reconstructs that character from incoming snapshots. Follow the remote view to see why three equally spaced server samples can leave the character in one pose for quite different lengths of time.
 
 ## Why does high-frequency transmission still experience pauses?
 

@@ -14,8 +14,6 @@ related: ["gdc-2008","gdc-2012-decisions"]
 
 Portal wakes its player in the Aperture laboratory and sends them through test chambers with a device that opens portals on certain surfaces. The voice of GLaDOS often arrives just as a player learns an action or solves a small problem. Valve's retrospective treats learning the rules and discovering what is strange about the lab as shared work between level design and writing.
 
-Portal wakes its player in the Aperture laboratory and sends them through test chambers with a device that opens portals on certain surfaces. The voice of GLaDOS often arrives just as a player learns an action or solves a small problem. Valve's retrospective treats learning the rules and discovering what is strange about the lab as shared work between level design and writing.
-
 **Reading material.** This study follows the English machine transcript of Kim Swift and Erik Wolpaw’s 2008 GDC talk through the audience questions, which begin around the 35-minute mark. The last contribution is at 1:18:41. The timestamps link to the conference recording. The Unreal Engine graybox exercise at the end was designed for this archive. [GDC session](https://www.gdcvault.com/play/197/A-PORTAL-Post-Mortem-Integrating) · [Synchronized transcript](https://dklassic.github.io/GDC-transcript/?v=c2YRVWZupwo)
 
 ## Watch what players do before deciding what to change

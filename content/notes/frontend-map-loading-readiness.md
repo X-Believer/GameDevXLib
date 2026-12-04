@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"按所属实例处理地图切换","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L68-L87"},{"label":"显示、移除与预加载交接","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L130-L184"},{"label":"就绪检查与延迟移除","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242"},{"label":"Vince Petrelli · 课程公开目录","url":"https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-切换地图时，资源包读完、游戏世界开始运行、玩家有可用的控制器，是三个不同的时刻。若载入结束回调直接揭开遮罩，玩家就可能看见尚未准备好输入的画面。检查时先明确这款游戏认为什么算“可以把画面交给玩家”。
-
-设想玩家在前端菜单点了开始，要进入第一张游戏地图。加载画面负责遮住菜单离开与场景接管之间的间隙。这个工程的子系统把“还能等待什么”写成多个条件，帮助界面在真正切换输入与画面之前继续保留遮罩。
+玩家在 FrontendUI 菜单里点「开始」，看到加载画面。资源包很快读完，游戏却还在等第一个玩家控制器就绪。如果这时揭开遮罩，玩家虽然看得见世界，按键仍可能没有回应。可以故意拖慢控制器准备，分别记录地图回调、控制器可用和遮罩移除时刻。
 
 ## 哪一个条件还在等？
 

@@ -26,6 +26,11 @@ related: ["fiedler-fixed-timestep","gdc-2015","gdc-2014-camera-mistakes"]
 
 **Reading material.** This study follows all 527 English machine-caption entries for the official video, from the opening to the closing thanks at 23:58, where the available transcript ends. Foddy’s separate reference sheet is labelled as course material for autumn 2018 and helps with terminology. The UE experiment below was run independently for this archive in version 5.3.2. [GDC session](https://www.gdcvault.com/play/1021921/Designing-with-Physics-Bend-the) · [Full transcript](https://dklassic.github.io/GDC-transcript/?v=NwPIoVW65pE) · [Foddy’s reading material](https://foddy.net/blog/2017/01/physics-tips-for-game-developers/)
 
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/foddy-gdc-2018.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Bennett Foddy at GDC 2018">
+  <figcaption>Bennett Foddy at GDC 2018. This article studies a separate talk he gave in 2015.<br>Official GDC · CC BY 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Bennett_foddy_gdc_2018.jpeg">Source photo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">License</a></figcaption>
+</figure>
+
 ## Before changing gravity, identify what looks wrong
 
 Record a character falling from a platform. Measure the time to land and the distance travelled in character heights. Foddy observes that oversized scenery can make the same gravitational acceleration look slow on screen. He then estimates Mario’s jump using an assumed character height. Once the scale is consistent, the designer can deliberately choose a faster-than-real fall. [04:28 · Gravity and units](https://www.youtube.com/watch?v=NwPIoVW65pE&t=268s) · [05:09 · Gravity in platformers](https://www.youtube.com/watch?v=NwPIoVW65pE&t=309s)

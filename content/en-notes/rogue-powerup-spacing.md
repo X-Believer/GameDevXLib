@@ -11,7 +11,7 @@ related: []
 sources: [{"label": "Sampling without replacement and minimum spacing", "url": "https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L187-L214"}, {"label": "Attempting a spawn and recording its position", "url": "https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L216-L223"}, {"label": "Tom Looman's public course outline", "url": "https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-A target count of two does not guarantee that a greedy placement routine will place two objects. Each accepted position changes what the next candidate can satisfy.
+A level asks for two pickups and has three candidate markers in a corridor, yet the test creates only one. If the center is accepted first, both neighbors lie six units away and fail the ten-unit spacing rule. Follow the same three positions again with an end marker picked first to see which location is still available.
 
 ## Why does the first draw matter?
 
@@ -32,6 +32,10 @@ def place(order):
 assert place([6, 0, 12]) == [6]
 assert place([0, 6, 12]) == [0, 12]
 ```
+
+![Choosing 6 first rules out both ends. Choosing 0 first leaves 12 available.](/labs/archive-figures/rogue-powerup-spacing-en.svg)
+
+*Original diagram of the worked example. Crosses mark candidates less than ten units from the first pick. The selection says nothing about whether the spawn call succeeds.*
 
 ## Count actual spawns separately
 

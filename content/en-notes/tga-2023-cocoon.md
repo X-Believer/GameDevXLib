@@ -28,7 +28,7 @@ Cocoon puts an insect-like traveler inside spaces where mechanical devices take 
 
 ## A route can appear different from inside another world
 
-Suppose you see where a bridge should be but its surface becomes usable only with the appropriate orb. Locate the station that takes you into an orb-world, check the available exits, then decide what to take with you. Make a change on the inside and the way you arranged the orbs on the outside can still determine which entrance you reach next. A transport problem outside becomes a route problem inside.
+You can see where a bridge belongs, but its surface appears only when you bring the appropriate orb. Work out which orb gets you across and where there is a station to go inside it. The change you make inside may still leave the arrangement outside deciding your next entry point. Moving between the two views means checking what you are carrying each time.
 
 Color and power make that spatial calculation possible to remember. The material and palette of each setting help distinguish layers. Carrying an orb makes your current tool visible. Its effects on bridges, doors and other devices test the result of your theory. Later puzzles can complicate how these familiar elements relate without asking you to learn a fresh set of controls.
 

@@ -28,7 +28,7 @@ DOOM Eternal is a first-person shooter that sends the Slayer across demon-infest
 
 ## Take the resource you are running out of
 
-Chainsaw an eligible enemy for ammunition, light an enemy with Flame Belch for armor, or stagger and finish one with a Glory Kill for health. Imagine a heavy demon and two weaker enemies remain. Saving a weaker target for the next resupply can be better than clearing it immediately. Cover and a workable dash route determine whether you can collect that resource in time.
+A heavy demon and two smaller ones remain in the arena as your ammunition runs low. If you have fuel, chainsawing one small enemy replenishes ammo. The other can be staggered and finished later when you need health. Setting enemies alight gives you another route to armour. The resource you lack tells you whom to run toward, while the platforms and cover determine whether you can reach them.
 
 Suppose your favorite weapon runs dry just as you drop to the arena floor. Look for a small demon you can reach and check your fuel. A chainsaw kill turns it into ammunition before you turn back to face the heavy enemy. If armor went first, light an enemy in your path and pick up armor as you move through. These routes may cover the same ground and sustain different resources. Once you can recognize a good supply target, there is a reason to leave one alive.
 

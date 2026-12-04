@@ -11,9 +11,7 @@ related: []
 sources: [{"label": "Select Row Type by Inheritance Chain", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataAsset_DataListEntryMapping.cpp#L8-L23"}, {"label": "Runtime-generated and editor-verified", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Components/FrontendCommonListView.cpp#L11-L41"}, {"label": "Vince Petrelli · Course Public Catalog", "url": "https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-Both volume and brightness can be represented as "text + slider". In the future, a prompt may be added for increasing brightness. Designers might simply want to change its appearance. How can both settings share a ready-made layout, while still providing dedicated views for individual settings?
-
-In FrontendUI, a settings data object exposes a value, and a row widget displays that value and handles interaction. Suppose volume and brightness use the scalar setting’s slider, but brightness now needs a reference image. Register a dedicated row for the brightness data subclass and keep the general slider on its parent. Open the real settings screen and record the widget class selected for each value. Only brightness should use the new row. Previewing the widget Blueprint by itself never exercises the lookup from the settings object to that widget.
+Volume and brightness currently use the same label-and-slider row. Brightness now needs a calibration image, while volume should keep its current layout. Register a dedicated row for the brightness data subclass and leave the generic slider on the scalar base class. Open the actual menu and check which row widget each data object resolves to.
 
 ## The search order itself is the display rule
 

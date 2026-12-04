@@ -10,6 +10,8 @@ status: "公开书稿选节与实例推演"
 sources: [{"label":"原作者书稿 · It’s too fast?","url":"https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/observer.markdown#L278-L300"}]
 ---
 
+角色踏进成就触发区，玩家仍按住前进。假设移动要等成就监听器读完图标并写完存档才继续，原本只是弹一条提示的动作也会卡在移动帧里。沿着触发通知找到调用者，就能测哪段回调占住了这一帧。
+
 ## 订阅者可以远在别处，执行仍在同一条调用链上
 
 章节以成就系统观察游戏事件为出发点，并指出传统观察者模式会同步调用订阅者。发布者要等所有回调返回才能继续执行。设一个角色抵达地标，成就监听者先记录达成，再读图标、写存档。如果后两步也同步执行，玩家就会觉得抵达地标时移动顿了一下。[书稿对应小节](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/observer.markdown#L278-L300)

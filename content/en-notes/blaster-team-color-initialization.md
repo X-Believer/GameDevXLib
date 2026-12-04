@@ -11,7 +11,7 @@ related: ["blaster-team-roster"]
 sources: [{"label": "Personal Implementation · Team Settings and Copying callback", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerState.cpp#L75-L92"}, {"label": "Personal Implementation · Pawn: After obtaining the player's status, further checks are performed.", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L573-L581"}, {"label": "Personal Implementation: Normal State and Ablation Materials", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L746-L766"}, {"label": "Personal Learning Repository · This chapter has been completed and submitted.", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-The server list clearly indicates that one player belongs to the Red Team, but in another window, after respawn, he is wearing the default material. Changing the teaming rules may not be helpful at this point. It's better to ask separately: Which object stores the Team information, and which object actually owns this grid?
+A red team player respawns. The server roster still shows the correct team, but a remote client sees the new character wearing the default material. `PlayerState` keeps the player’s team. The new pawn owns its own mesh, so the color must be applied when both pieces are available.
 
 ## Long-term state, two arrival orders
 

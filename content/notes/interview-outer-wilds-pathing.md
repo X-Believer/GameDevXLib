@@ -20,7 +20,7 @@ related: ["design-blockout-playtest", "gdc-2008-portal", "gdc-2012-decisions"]
 
 ## 一条路可以透露方向，把发现留给终点
 
-团队已经把太阳系划成一处处值得调查的地点，问题出在两处地点之间。星球半径小，地平线很快就挡住远处的地标。到了地下，连靠抬头看一眼来选方向都困难。试玩者仍然在走，却常常在岔路口随手选一边。在这种地方继续增加景点，玩家也得走完一段路才知道刚才选了什么。团队开始给地下道路添沿途记号，并尝试含蓄的提示，让人抵达之前就有一点判断依据。[原访第 1、2 问](https://www.mobiusdigitalgames.com/news/the-intentionality-of-wandering#:~:text=So%20we%20decided%20to%20telegraph%20where%20paths%20lead)
+团队已经在太阳系里安排了许多值得调查的地方，却发现玩家经常在两处地点之间随便挑一条路。小星球的地平线很快就会遮住远处的地标，地下连抬头找方位都做不到。有些岔路要走一段以后才显出目的地，于是团队开始在地下加路标，也尝试用更含蓄的提示，让玩家在迈步前就能对两边产生不同的预期。 [原访第 1、2 问](https://www.mobiusdigitalgames.com/news/the-intentionality-of-wandering#:~:text=So%20we%20decided%20to%20telegraph%20where%20paths%20lead)
 
 Beachum 比较了两种写法。一种说这条路通往南部天文台，另一种只说它通往南极。前者给想调查天文台的人一个行动理由，仍留着设施的外观和内部情况供人发现。后者让已经听过南极传闻的人把两件事连起来，第一次听说南极的人却可能只得到一个方位。他把它们当作制作中的取舍。做白盒时，值得先想一想，**玩家站在这个岔口，凭此前可能见过的哪件事，会对其中一边格外感兴趣？** 如果理由来自玩家尚未获得的消息，这条提示就该用第一次到达的存档再试一次。[原访第 3 问](https://www.mobiusdigitalgames.com/news/the-intentionality-of-wandering#:~:text=This%20path%20goes%20to%20the%20Southern%20Observatory)
 

@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"个人实现 · 按波提交异步请求","url":"https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Gamemodes/ThroneSurvivalGameMode.cpp#L110-L130"},{"label":"个人实现 · 倒计时进入生成","url":"https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Gamemodes/ThroneSurvivalGameMode.cpp#L51-L73"},{"label":"个人实现 · 从预加载映射取类","url":"https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Gamemodes/ThroneSurvivalGameMode.cpp#L154-L163"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Throne/commit/aca1f5629e3ce1efac403dd9b3c1a5e1cad0646b"}]
 ---
 
-编辑器里反复试玩，总能在倒数结束时看见新敌人。换一台首次加载该关卡的机器，同样的倒数能否保证类已经存在？先在纸上写两个时间：玩法准许出场的时刻，资源真正就绪的时刻。只有后者晚于前者时，两者的区别才显出来。
-
-Throne 的生存模式交替安排准备时间与敌人波次。倒计时服务玩法节奏，告诉玩家什么时候该为下一轮出场做准备。数据表里下一波只是记录需要用哪些敌人类，实际把类加载到内存又要经过一次资源流程。本机多次测试后类常已在缓存，从而掩盖冷启动时两条时间线的差异。
+Throne 的生存模式在每波敌人前给玩家一段准备时间。编辑器里反复试玩，倒数一结束总能看到敌人；首次进关时，软引用指向的敌人类可能还没加载。冷启动时记两个时刻，一次是倒数结束，一次是类变得可用于生成。如果生成失败，把这两个时刻对上，再看该条目是否压根没有加载成功。
 
 ## 一条软引用怎样变成能生成的类？
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family="system-ui, Microsoft YaHei, sans-serif">
+<title>One projectile, two orders of execution</title>
+<rect width="960" height="320" rx="10" fill="#111b22"/>
+<path d="M32,0 L32,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M64,0 L64,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M96,0 L96,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M128,0 L128,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M160,0 L160,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M192,0 L192,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M224,0 L224,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M256,0 L256,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M288,0 L288,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M320,0 L320,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M352,0 L352,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M384,0 L384,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M416,0 L416,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M448,0 L448,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M480,0 L480,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M512,0 L512,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M544,0 L544,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M576,0 L576,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M608,0 L608,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M640,0 L640,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M672,0 L672,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M704,0 L704,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M736,0 L736,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M768,0 L768,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M800,0 L800,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M832,0 L832,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M864,0 L864,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M896,0 L896,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M928,0 L928,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,32 L960,32" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,64 L960,64" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,96 L960,96" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,128 L960,128" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,160 L960,160" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,192 L960,192" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,224 L960,224" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,256 L960,256" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,288 L960,288" stroke="#1b2b34" stroke-width="1"/>
+<text x="32" y="36" fill="#ddc69c" font-size="24" text-anchor="start">One projectile, two orders of execution</text>
+<text x="236" y="82" fill="#e8ebdf" font-size="19" text-anchor="middle">Launch · spec stores 12</text>
+<text x="617" y="82" fill="#e8ebdf" font-size="19" text-anchor="middle">Hit · execute damage</text>
+<path d="M216,146 L899,146" stroke="#526875" stroke-width="2"/>
+<circle cx="236" cy="146" r="5" fill="#aec1c5"/>
+<circle cx="617" cy="146" r="7" fill="#ddc69c"/>
+<path d="M216,228 L899,228" stroke="#526875" stroke-width="2"/>
+<circle cx="236" cy="228" r="5" fill="#aec1c5"/>
+<circle cx="617" cy="228" r="7" fill="#ddc69c"/>
+<path d="M236,105 L236,245" stroke="#aec1c5" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M617,105 L617,245" stroke="#ddc69c" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="34" y="152" fill="#e8ebdf" font-size="19" text-anchor="start">Armour first</text>
+<text x="34" y="234" fill="#e8ebdf" font-size="19" text-anchor="start">Armour later</text>
+<circle cx="441" cy="146" r="5" fill="#aec1c5"/>
+<text x="441" y="130" fill="#aec1c5" font-size="18" text-anchor="middle">Gain 100 armour</text>
+<circle cx="827" cy="228" r="5" fill="#aec1c5"/>
+<text x="827" y="211" fill="#aec1c5" font-size="18" text-anchor="middle">Gain 100 armour</text>
+<text x="634" y="169" fill="#ddc69c" font-size="18" text-anchor="start">Armour 100 → lose 6</text>
+<text x="635" y="253" fill="#ddc69c" font-size="18" text-anchor="start">Armour 0 → lose 12</text>
+<text x="32" y="303" fill="#aec1c5" font-size="16" text-anchor="start">Only the armour timing changes. Other modifiers are zero and the target has enough health.</text>
+</svg>

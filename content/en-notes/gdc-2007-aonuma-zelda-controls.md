@@ -16,6 +16,11 @@ At E3 2006, some players switched to first-person item use and watched the camer
 
 **Reading scope.** GDC lists Eiji Aonuma's 2007 design session as *Reflections of Zelda*. This reading covers all 15 sections of Aaron Kaluszka's Nintendo World Report transcript, from The Wind Waker to the Phantom Hourglass trailer. Aonuma spoke in Japanese. The reporter transcribed the live English interpretation; descriptions of onstage demonstrations follow that account. The GDC recording is separately available. [GDC session and recording](https://www.gdcvault.com/play/753/Reflections-of) · [Transcript and language note](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation)
 
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/aonuma-gdc-2007.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Eiji Aonuma at GDC 2007">
+  <figcaption>Eiji Aonuma at the 2007 conference, the same edition as the Zelda talk discussed in this article.<br>Rich Lem (image correction by Wilfredor) · CC BY 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Eiji_Aonuma.jpg">Source photo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">License</a></figcaption>
+</figure>
+
 ## Which object does the player mean to touch?
 
 An early DS prototype proved the hardware could display the world and the stylus could move the character on a map. Those two accomplishments were on different screens: the eye followed Link above while the hand controlled his symbol below. Moving the 3D world to the touch screen let players touch an object or character directly, draw a boomerang path and annotate the map. The representation under the stylus now matched the immediate intention. [Section 4, two DS prototypes](https://www.nintendoworldreport.com/feature/13088/eiji-aonumas-gdc-2007-presentation-zelda-ds-prototype)

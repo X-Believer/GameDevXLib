@@ -20,7 +20,7 @@ In identifying plants in the wild, there are many candidate species, so referenc
 
 ## Valid leads should be considered alongside other candidates.
 
-Two developers first draw plants, create entries for terms, and sketch out preliminary designs. They then incorporate these into a game playtest. They may make one plant's leaves more similar to another, or shift the focus of the illustration from leaves to flowers. The differences aren't always in the specific plant being sought; sometimes, another plant being drawn too closely or too differently can change the entire problem. The team also mentioned that external feedback helped two developers with different color sensitivities identify discrepancies between color descriptions and the actual materials used in the game. [Rob Donkin Discusses Specific Work Returns](https://www.gamedeveloper.com/design/finding-right-plant-job-strange-horticulture)
+The developers drew the plants and the small sketches, wrote the guide entries, then tried them together on the shelf. They might make two leaves look closer and move the guide’s illustration to the flowers, giving the player a different feature to check. Changing the most plausible alternative can affect the puzzle as much as redrawing the requested plant. Outside feedback also helped the developers, who differ in color perception, spot mismatches between descriptions and art. [Rob Donkin Discusses Specific Work Returns](https://www.gamedeveloper.com/design/finding-right-plant-job-strange-horticulture)
 
 ## Provide reasons for excluding each identification
 

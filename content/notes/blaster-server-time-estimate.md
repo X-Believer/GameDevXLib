@@ -11,11 +11,15 @@ related: ["blaster-match-state-hud"]
 sources: [{"label":"个人实现 · 校时 RPC","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L315-L329"},{"label":"个人实现 · 估算时钟与首次请求","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L551-L573"},{"label":"个人实现 · 服务端阶段边界","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameMode.cpp#L26-L58"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/EOS_Learning_Blaster/commit/408d2596e17a6e8f668cf2c6c9d3cf490f4b453c"}]
 ---
 
-房间里已经过去半分钟，新加入的玩家才刚创建自己的世界。如果界面直接拿各自的世界时间去减同一个截止值，两人看见的秒数就会不同。Blaster 给客户端提供了一个可持续查询的估算值，让界面能在两次网络消息之间自行更新。
+Blaster 的主机已经运行了半分钟，新玩家才刚刚连进同一局。两台机器各自从自己的世界时钟读数，如果直接减同一个服务端截止时间，屏幕上的秒数就会对不上。客户端估算服务器当前读数，在下一次同步前仍能刷新倒计时。对照一次往返里哪两个时间用同一只钟记录，就能手算这份估计。
 
 ## 把一次往返写在两只钟上
 
 假设客户端在自己的第 10.000 秒发出请求，第 10.120 秒收到回包。两次读数都来自客户端，可以相减得出 120 毫秒的往返时间。服务器附上收到请求时的时间戳，假设为 50.000 秒。Blaster 将往返时间平分，于是在收到回包的那一刻估计服务器时间为 50.060 秒。它保存的时钟差为 50.060 − 10.120，即 39.940 秒。此后客户端本地时钟再前进一秒，服务器估计值也前进一秒。[个人实现 · 校时 RPC](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L315-L329)
+
+![客户端 10.000 秒发送、10.120 秒收到回复。服务器在自己时钟的 50.000 秒收到请求。](/labs/archive-figures/blaster-server-time-estimate-zh.svg)
+
+*本站算例示意。横轴位置表示事件先后，时钟刻度只用于各自行内的数字。50.060 秒是按两程各 60 毫秒作出的估计。*
 
 ## 为什么校过时还有误差？
 

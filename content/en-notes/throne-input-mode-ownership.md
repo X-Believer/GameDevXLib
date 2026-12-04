@@ -11,7 +11,7 @@ related: []
 sources: [{"label": "Personal Implementation · Input Mode Switching", "url": "https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/ThroneFunctionLibrary.cpp#L192-L216"}, {"label": "Personal Learning Repository · This chapter has been completed and submitted.", "url": "https://github.com/X-Believer/GAS_Learning_Throne/commit/e655845e94a4184b0bf5b14c79f7b7d6944f8ad8"}]
 ---
 
-Click "Start" in the menu, and a new level is displayed. However, the character does not respond to the direction keys. At this point, three questions can be observed separately: whether the menu is still visible, whether the cursor is displayed, and who will receive the input. The control disappears from the viewport, answering only the first question.
+A player chooses Start in Throne. The level appears, then the character stands still as the player holds a direction key. Closing the menu took it off screen. Check whether the cursor is still visible and where the player controller routes input. That will tell you whether gameplay received input before you inspect character movement.
 
 ## Write switching as a pair of operations
 

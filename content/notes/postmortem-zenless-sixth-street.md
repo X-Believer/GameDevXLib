@@ -17,7 +17,7 @@ sources: [{"label":"Game Developer 获授权刊发 · Functions、The Metrics Is
 
 ## 同一套角色、镜头和操控，换到街区会发生什么？
 
-作者试过沿用高速战斗场地的尺度。战斗时，玩家关注移动中的威胁；逛街时，人会在门口停下，店面和天花板就有了日常生活作参照。于是前者能容纳高速动作的空间，在后者看起来大得出奇。团队转而为这里调整角色、镜头与控制的组合。进入美术阶段后，早期布局也经历了大幅变化，作者着力保住功能间的重要关系。这篇复盘解释的是早期方案，不能拿它当正式版街区的尺寸表。[尺度调整及后续改版](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
+战斗场里，玩家高速移动，眼睛跟着威胁走。同样的尺寸搬到六分街，人走到店门口会停步，店门、天花板和身边的角色突然有了生活中的尺寸可比。早期灰盒里的街角小店因此显得像个体育馆，团队后来专门为这条街调整了角色、镜头和操控。 [尺度调整及后续改版](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
 
 ## 把两种失败量给自己看
 

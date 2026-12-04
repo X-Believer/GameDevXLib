@@ -16,7 +16,7 @@ sources: [{"label":"Tim Keenan · 老旧设备与命令行问答","url":"https:/
 
 《Duskers》里，操控员躲在安全处，需要从太空里的废弃货船抢救物资。你用控制台派无人机去陌生船舱，每个命令都会落实到闸门、走廊或一台机器身上。越是担心供电、零件和船内威胁，越能体会到自己看着行动发生，却只能隔着屏幕提供帮助。
 
-Tim Keenan 最先设想的是合作探索废船：一个人守控制室，一个人进船。考虑开发规模时，他留下自己尤其想扮演的控制室操作员，把出门的同伴变成可调度的无人机。随着废船和老旧设备的概念逐渐成形，原来偏伙伴喜剧的气质也转向孤独和不安。[Keenan 谈概念与老旧设备](https://www.gamedeveloper.com/design/road-to-the-igf-misfits-attic-s-i-duskers-i-)
+Tim Keenan 起初想让两个人合作打捞废船，一人在控制室，另一人进舱。在确定项目做多大时，他保留自己最想扮演的操作员，让他通过控制台指挥无人机。无人机接过了原先同伴的工作，破旧设备和空船也把本来偏向伙伴喜剧的故事带到了更孤立、更不安的地方。 [Keenan 谈概念与老旧设备](https://www.gamedeveloper.com/design/road-to-the-igf-misfits-attic-s-i-duskers-i-)
 
 ## 一条指令同时解释了我能做什么、我身在何处
 

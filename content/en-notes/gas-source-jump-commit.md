@@ -10,13 +10,11 @@ status: "固定版本源码走读与控制流推演"
 sources: [{"label": "Jumping Strategies and Activation Paths", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L8-L39"}]
 ---
 
-Start after the player has pressed jump. This sample ability attempts to commit before calling the character's jump code. Track both the ability's active state and whether the current C++ function has returned. Those are the two observations needed to make sense of the logs.
-
-Start after the player has pressed jump. This sample ability attempts to commit before calling the character's jump code. Track both the ability's active state and whether the current C++ function has returned. Those are the two observations needed to make sense of the logs.
+After you press Jump, put one breakpoint in the failed `CommitAbility` branch and one before `Jump()`. The first tells you the commit failed. The second checks whether execution continues. Both breakpoints can fire in this sample, and the explanation is in the lines that follow `EndAbility`.
 
 ## Read down from a failed commit
 
-In this UE 5.3 example, the jump skill is set to NonInstanced in the constructor. When activated, the system first checks the authority or prediction key, then calls CommitAbility. If the commit fails, the code calls EndAbility; subsequent character transitions and jumps remain within the same outer branch. EndAbility terminates the skill lifecycle and does not allow the caller to exit the current C++ function.
+The sample constructor sets the jump to `NonInstanced`. On activation, the code checks authority or a prediction key before calling `CommitAbility`. When the commit fails, it calls `EndAbility`. The character cast and `Jump()` still sit in that same outer branch. Control reaches the cast unless the failure path returns.
 
 ## Marking beside the two return points
 
@@ -30,7 +28,7 @@ if (!CommitAbility(/* arguments for the current activation */)) {
 Character->Jump();
 ```
 
-Let's separate "activation successful" and "commitment successful at execution" into two columns. If both conditions are met, a jump will naturally be requested; if the commitment fails after activation, the current version will also proceed to Jump. Whether the character has left the ground also depends on its movement state, so reaching a breakpoint is more direct than observing the screen. The above is based on source code path judgment, and UE Multiplayer Session is not running this time.
+Record activation and commit as two separate observations. When activation succeeds and commit fails, check whether control still reaches `Jump()`. Leaving the ground also depends on the character’s movement state, so the breakpoint establishes whether the request went through. This is a source trace. Runtime verification belongs in the relevant play mode.
 
 ## How to answer interview follow-up questions
 

@@ -11,9 +11,7 @@ related: ["blaster-server-time-estimate"]
 sources: [{"label":"个人实现 · 服务端通知控制器","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Game/BlasterGameMode.cpp#L61-L72"},{"label":"个人实现 · 客户端初始快照","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L291-L313"},{"label":"个人实现 · 状态分发与控件创建","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerController.cpp#L709-L774"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/EOS_Learning_Blaster/commit/408d2596e17a6e8f668cf2c6c9d3cf490f4b453c"}]
 ---
 
-开两个窗口测试时，有一种现象很容易误导人：主机的计分界面出现了，客户端却仍在等开场。先在服务器和远端各打印一次当前比赛阶段。若两边已经都是 InProgress，继续查控件创建；若远端仍是 WaitingToStart，从阶段如何到达控制器查起。这样一次观察就能砍掉一半排查路径。
-
-Blaster 是一套课程用的联网射击工程。一场比赛依次经历预热、进行与结算。GameMode 推动服务端的比赛阶段，玩家控制器把当前阶段转换成玩家窗口里要显示的界面。排查前确定第二个窗口是远端客户端，主机本地有画面不能替它回答状态有没有到达。
+在 Blaster 里开两个测试窗口。主机已经看到计分界面，远端玩家屏幕上却还显示开场倒计时。服务器的 GameMode 推动比赛从预热进入对局，再进入结算。此时先在服务器和远端各打印一次比赛阶段。若两边都到了 `InProgress`，追客户端控件何时创建。若远端仍为 `WaitingToStart`，沿当前阶段怎样到达它的控制器查起。
 
 ## 同一阶段，主机和远端走不同的入口
 

@@ -10,6 +10,8 @@ status: "公开章节选段与实例推演"
 sources: [{"label":"Robert Nystrom · A stack machine","url":"https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/bytecode.markdown#L444-L512"}]
 ---
 
+商店给一件标价 12 的物品用掉两份各值 3 的折扣。规则被编成字节码后，虚拟机依次读到 12、2、3，随后做乘法和减法。算出 6 并不难，关键是调用减法时，栈顶的折扣落在减号哪一侧。
+
 ## 子表达式要把结果传给外层
 
 Nystrom 在 Bytecode 一章把嵌套表达式展开成顺序指令；指令通过一段值栈交换中间结果。常量指令把值压栈，运算指令取出参数，再把结果放回。顺序写在字节流里，值之间的依赖却要由编译顺序和弹栈约定共同维护。

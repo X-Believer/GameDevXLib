@@ -1,6 +1,6 @@
 ---
 title: "Focus moved to the next item. Why is the screen reader still announcing the old price?"
-subtitle: "Use quick browsing of the store to check the voice queue, control status, and processing of the decorator diagrams."
+subtitle: "Navigate a shop by sound to test announcements that follow focus, control states and which decorative icons can be skipped."
 kind: "教程精读"
 group: "Xbox Accessibility Guidelines"
 categories: ["design", "authors"]
@@ -10,7 +10,7 @@ status: "官方设计指南研读"
 sources: [{"label": "Microsoft Xbox Accessibility Guideline 106", "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration"}]
 ---
 
-The player pressed the down key three times, and the cursor was already selected on the Chinese herbal medicine. The headphones were still reporting the durability of the first tool. Every voice prompt was correct, but the entire store could not be operated through sound.
+Press Down three times in the shop. Focus has reached a potion, but narration is still announcing the first tool’s durability. Before confirming a purchase, the player needs to hear what is currently selected. Move to the potion and listen for the previous announcement to stop, then for the new item’s name and available action.
 
 ## Controls need to have their names, roles, and current values specified.
 

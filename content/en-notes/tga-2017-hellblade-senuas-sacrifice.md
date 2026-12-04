@@ -28,7 +28,7 @@ Hellblade follows Senua, a Pict warrior, on a journey that draws on images of th
 
 ## Hear a threat outside the camera
 
-Imagine Senua concentrating on the sword carrier in front of her. A warning from behind makes the player choose whether to dodge immediately, before the unseen threat can close the route. Moving away can also pull the first opponent out of range of a reply. Sound gives the player information that is useful before the next visual cue. The tight camera makes that information matter.
+The close camera follows Senua as she watches a swordsman in front of her, then a voice warns of danger behind. Dodging may avoid the attack from the rear and give up the opening directly ahead. The warning makes the second threat available to the player before it reaches the frame, giving them a moment to decide where to move.
 
 Exploration asks the player to find positions where shapes in the environment can line up with a rune. Sound, partial shapes and focus can all direct attention toward incomplete information. Combat makes you respond quickly, while a puzzle gives you time to check what you think you saw. Both depend on noticing how a clue changes with your position.
 

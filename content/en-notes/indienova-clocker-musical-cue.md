@@ -13,7 +13,7 @@ sources: [{"label": "A recording of the CGDC speech by Salt himself at the Cow C
 
 ## Just playing a recorded video with music doesn't cut it.
 
-In one ending of "Clocker," the father travels through the cracks of time, crossing mountain tops. His clothing and age change as he progresses. A jar of salt carries a voice with a distinct emotion that appears as the father ages. However, players can stop or turn back. If the story is played out in a linear manner from the beginning, the father might still appear young, and the song might have already been sung as time passes. [Autonomous CGDC Recordings by the Speaker, with the "Clocker" Case at the End](https://cowlevel.net/article/2070929)
+In an ending of Clocker, the father crosses a rift in time along a hillside. His clothing and age change as he walks. The designer wanted the vocal to enter when he aged, but the player could stop or walk back. Let the music play straight through and the song might already be about time passing while the father is still standing where he was. [Autonomous CGDC Recordings by the Speaker, with the "Clocker" Case at the End](https://cowlevel.net/article/2070929)
 
 ## Write the moment when music should reach the player's state in the game
 

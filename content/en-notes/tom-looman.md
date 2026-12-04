@@ -3,7 +3,7 @@ sourceAuthors: ["Tom Looman"]
 year: ""
 keywords: ""
 title: "Tom Looman’s Unreal Engine C++ tutorials"
-subtitle: "Starting with a cooperative Roguelike example, learn the C++ gameplay system and performance analysis tutorial."
+subtitle: "Start with Project Orion, then follow Looman’s tutorials on C++ gameplay systems and performance profiling."
 kind: "教程导读"
 group: "开发者教程"
 categories: ["authors", "engine", "source"]
@@ -11,9 +11,7 @@ status: "资料导读"
 sources: [{"label": "Introduction to Project Orion", "url": "https://tomlooman.com/unreal-engine-sample-game-action-roguelike/"}, {"label": "Tom Looman Tutorial Homepage", "url": "https://tomlooman.com/"}]
 ---
 
-If you can already write a UE Actor and want to see how a complete gameplay feature fits together, Project Orion gives you code you can trace. Pick an action with a visible result, such as starting an ability. Record where input arrives, what writes the state, and who presents feedback. Then return to Tom Looman's tutorials for the design behind those decisions.
-
-If you can already write a UE Actor and want to see how a complete gameplay feature fits together, Project Orion gives you code you can trace. Pick an action with a visible result, such as starting an ability. Record where input arrives, what writes the state, and who presents feedback. Then return to Tom Looman's tutorials for the design behind those decisions.
+Once you can write a UE Actor, Tom Looman’s Project Orion gives you a whole feature to trace. Start an ability successfully, then follow the input into the Action, find the check that permits it to run, and identify what supplies the visible feedback. If state later disappears on respawn or a joining client misses it, use that problem to pick the next guide.
 
 ## Starting from Project Orion
 

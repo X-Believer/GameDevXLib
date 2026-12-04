@@ -13,7 +13,7 @@ sources: [{"label": "Takahashi Keita · Originally published in December 2004, r
 
 ## Two balls of the same diameter, each possibly containing a different world
 
-If both balls are three meters in size, one gets rolled into a trash can and the other into a signboard. It's impossible to determine what happens after they collide with a wall based solely on their diameter. In the original postmortem of Katamari Damacy, Keita Takahashi proposed an intriguing idea: repeated collisions could cause the massive balls to break down and shrink back to very small sizes. The game retains a limited system for falling objects, but it doesn't go beyond large-scale shrinkage. [The original postmortem of "Falling apart"](https://www.gamedeveloper.com/design/postmortem-the-singular-design-of-namco-s-katamari-damacy-2004-)
+Two balls three metres across hit the same wall. One picked up a trash can and the other a signboard. Their diameter tells you little about which object should fall off. In the Katamari Damacy postmortem, Keita Takahashi recalls a more ambitious idea: collisions could keep breaking the ball apart until it was small again. The shipped game kept a limited amount of shedding. [The original postmortem of "Falling apart"](https://www.gamedeveloper.com/design/postmortem-the-singular-design-of-namco-s-katamari-damacy-2004-)
 
 ## The moment of reducing burdens also determines how far one can go back
 

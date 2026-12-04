@@ -43,7 +43,7 @@ Cargo constraints make the crossing matter in the first place. The network gives
 
 ## Let cooperation work without a meeting
 
-Players can infer someone else's needs without meeting them. A bridge's location tells you where a previous courier thought the terrain was worth improving. Dense infrastructure reduces some of the first-time friction and may also remove the chance to solve it yourself. Unconnected areas preserve a clear contrast with what building together can change.
+The spot where a bridge crosses the map tells you someone ran into trouble along that delivery route. Later players can use that decision to cross or extend the infrastructure without meeting the builder. When facilities become dense, a newcomer may never attempt the original crossing. The disconnected stretches give the improvements a clearer point of comparison.
 
 The game keeps a sense of other people around without scheduling them to appear together. Timing that assistance is tricky. A free, perfect shortcut on the first visit could erase the moment when the player learns the ground. When an area has had time to become familiar, it is easier to see the problem that somebody’s structure solved and to leave an answer for the next person.
 

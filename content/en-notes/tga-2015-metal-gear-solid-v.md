@@ -24,7 +24,7 @@ sources:
 
 ## The field and Mother Base are two parts of the same run
 
-The Phantom Pain opens in 1984, with Snake waking and rebuilding a private military company called Diamond Dogs. Missions in Afghanistan and Africa send the player on infiltrations, extractions and sabotage, with posts that can often be approached from several directions. Away from the field, Mother Base receives personnel and develops equipment. A sniper rifle and a quiet nonlethal loadout open different approaches. The chance to identify and bring back a skilled guard can change the value of a single infiltration.
+Snake wakes from a coma in 1984 and rebuilds Diamond Dogs while running infiltration, rescue and sabotage missions in Afghanistan and Africa. In the field you can bypass a guard post or spend extra time extracting someone useful for Mother Base. What the team develops there changes what you can take on later sorties, tying decisions in the field to the work at base.
 
 ## Turn outpost decisions into base resources
 
@@ -48,3 +48,8 @@ The connection gives a mission brief and a player's immediate goals space to div
 ## Reporting and critical reception
 
 Konami’s infiltration demonstration uses different approaches to illustrate the possibilities around a mission objective. PC Gamer follows those choices into recruiting, base management and equipment development, while finding the menus less compelling than field action. Two modes can support each other without occupying equal amounts of a player’s time. [Reporting · Konami · Freedom of Infiltration gameplay demos](https://www.konami.com/games/eu/en/topics/308/) · [Review · PC Gamer · Metal Gear Solid V: The Phantom Pain review](https://www.pcgamer.com/metal-gear-solid-5-review/)
+
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/kojima-fox-gdc-2013.webp" width="633" height="950" loading="lazy" decoding="async" alt="Hideo Kojima presenting on the FOX Engine at GDC 2013">
+  <figcaption>Series creator Hideo Kojima presenting the FOX Engine used by Metal Gear Solid V at GDC 2013.<br>Official GDC · CC BY 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Hideo_Kojima_-_Game_Developers_Conference_2013.jpg">Source photo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">License</a></figcaption>
+</figure>

@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"个人实现 · 输入模式切换","url":"https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/ThroneFunctionLibrary.cpp#L192-L216"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Throne/commit/e655845e94a4184b0bf5b14c79f7b7d6944f8ad8"}]
 ---
 
-点下菜单的“开始”，新关卡显示了，角色却不理方向键。此时菜单是否仍然可见、光标是否显示、输入由谁接收，是三个可以分别观察的问题。控件从视口消失，只回答了第一个。
+玩家在 Throne 主菜单点下「开始」。关卡已经显示，他按住方向键，角色仍站在原地。关闭菜单只把它移出了画面。看看光标是否仍可见、玩家控制器现在把输入交给谁，就能判断是游戏没有接管输入，还是接到了输入却没有移动。
 
 ## 把切换写成一对操作
 

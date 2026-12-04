@@ -22,7 +22,7 @@ sources:
     url: "https://www.spike-chunsoft.com/news/master-detective-archives-rain-code-areas-mystery-labyrinth-reasoning-deathmatch-basics-and-more-revealed/"
 ---
 
-记者问小高和刚，调查时漏掉证据，能否把这个错误一路带进推理？他的回答很明确。《超侦探事件簿 雾雨谜宫》要求玩家收齐本案所需证据，小死神才会开启谜迷宫。这给关卡设计师留下一道有意思的题。既然每个人进门时手里的材料都齐了，接下来究竟在考什么？下文涉及游戏开场的城市设定和办案机制，最后一节会揭示本站原创货梯题的解法。[Gematsu 第 3 问](https://www.gematsu.com/2023/03/master-detective-archives-rain-code-interview-with-kazutaka-kodaka-at-gdc-2023#:~:text=During%20an%20interrogation)
+调查时漏掉的证据，会不会等到推理时才发现？Gematsu 把这个问题交给《超侦探事件簿 雾雨谜宫》的主编剧小高和刚。在他的说明里，玩家要收齐本案所需的材料，小死神才会打开谜迷宫。每个人进门时手里的材料都齐了，推理要考的便是能否用对它们。下文会谈到开场的城市设定和办案规则，最后一节揭示本站货梯题的解法。 [Gematsu 第 3 问](https://www.gematsu.com/2023/03/master-detective-archives-rain-code-interview-with-kazutaka-kodaka-at-gdc-2023#:~:text=During%20an%20interrogation)
 
 这是旧金山 GDC 2023 展会期间的媒体采访。Sal Romano 于 3 月 28 日在 Gematsu 刊出十四组问答。Nick Tan 次日在 Shacknews 刊出自己观看二十分钟演示后的另一组十问，文中标明由公关代表现场口译。下文的问号编号按各家公开稿的提问顺序计算。发行商的展会公告也列出了主编剧小高和刚和闭门展示安排。[Gematsu 访谈](https://www.gematsu.com/2023/03/master-detective-archives-rain-code-interview-with-kazutaka-kodaka-at-gdc-2023) · [Shacknews 访谈](https://www.shacknews.com/article/134770/mystery-detective-archives-rain-code-preview-gdc-2023) · [发行商参展公告](https://www.spike-chunsoft.com/news/gdc2023/)
 

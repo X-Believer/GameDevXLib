@@ -24,7 +24,7 @@ related: ["gdc-2025-mission-kontrol","gdc-2014-camera-mistakes","gdc-2025-jazz-p
 
 ## 从空中看见、加载进来、能够落脚
 
-谈到世界地图时，Guillermin 提到了三项具体工作。团队调过 World Partition 的网格尺寸和加载范围，技术美术为这张地图配置了 HLOD 生成。允许自由飞行的坐骑 Esquie 还使用按自身体型调整的第二套导航网格，团队另外做了可生成和调整碰撞形状的工具，以处理空中到地面的衔接。[原访，World Map 问答](https://www.unrealengine.com/developer-interviews/inside-the-development-journey-of-clair-obscur-expedition-33#:~:text=The%20fact%20that%20players%20can%20explore%20the%20World%20Map)
+玩家骑着 Esquie 靠近地面时，远景可见、素材已加载和坐骑能落脚是三道不同的条件。Guillermin 说，团队调过 World Partition 的网格尺寸和加载范围，技术美术则为这张地图配置了 HLOD。体型更大的 Esquie 用另一套导航网格，从空中落到地面还需要团队自制工具处理可以生成、可以调整的碰撞形状。 [原访，World Map 问答](https://www.unrealengine.com/developer-interviews/inside-the-development-journey-of-clair-obscur-expedition-33#:~:text=The%20fact%20that%20players%20can%20explore%20the%20World%20Map)
 
 这几项工作有不同的验收办法。HLOD 可以在原始内容未加载时，用代理表示远处景物。于是玩家看得见远处的拱门，并不能单独证明拱门附近的实体碰撞已经就绪。即使地面已经加载，能让步行人物钻过的洞口，也未必容得下坐骑。实机发现“飞过去却落不下”时，可以逐项观察代理与原资产交接、实体碰撞可用时刻、对应体型的导航数据。仅凭画面截图，很难分清是哪一项导致故障。[Epic 的 HLOD 说明](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine) · [Epic 的导航网格设置](https://dev.epicgames.com/documentation/unreal-engine/navigation-mesh-settings-in-the-unreal-engine-project-settings)
 

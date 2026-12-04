@@ -13,7 +13,7 @@ sources: [{"label":"Mila Pavlin · Santa Monica Studio 的字幕、音效与方�
 
 ## 看完“齿轮响了”，玩家还缺哪条线索？
 
-想象角色站在两扇门之间，转动把手后，身后某处传来一声响。音效字幕若只有“齿轮转动”，玩家知道机关有反应，仍然难以判断下一步该往哪边看。《战神：诸神黄昏》的 UX 负责人 Mila Pavlin 介绍，过场和玩法都能提供音效字幕，影响解谜或叙事的关键声音还有可选的方向指示。上面的双门是用来说明问题的假设关卡。[原文对音效字幕与方向提示的说明](https://blog.playstation.com/2022/05/19/god-of-war-ragnarok-accessibility-features-revealed/)
+角色夹在两扇门之间，扳动把手后，身后有地方响了一声。只给一句“齿轮转动”，玩家知道机关动了，仍得猜该朝哪边看。《战神：诸神黄昏》的 UX 负责人 Mila Pavlin 介绍过音效字幕里的方向提示，这类信息在谜题里可以直接帮助玩家决定下一步。 [原文对音效字幕与方向提示的说明](https://blog.playstation.com/2022/05/19/god-of-war-ragnarok-accessibility-features-revealed/)
 
 ## 写得清楚，还要在真正游玩的背景上读得清楚
 

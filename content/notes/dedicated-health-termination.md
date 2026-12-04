@@ -11,9 +11,9 @@ related: []
 sources: [{"label":"结束通知和健康回调","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L96-L108"},{"label":"已登记日志的范围","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L110-L119"},{"label":"Stephen Ulibarri · 课程公开目录","url":"https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"},{"label":"AWS · 游戏进程与托管服务的交互","url":"https://docs.aws.amazon.com/gameliftservers/latest/developerguide/gamelift-sdk-interactions.html"}]
 ---
 
-一次对局在等待地图，另一次在写结算结果。如果监控看板只显示“进程健康”，运维人员很难区分两种情况。评估一条探针前，先问它实际测量了什么，再决定它能回答哪些问题。
+GameLift 的面板显示某个游戏进程健康，玩家却还不能加入。可以先让测试服务器暂缓地图初始化，记录 GameLift 询问健康的时刻，随后再记录游戏自己的关卡就绪事件。如果两条记录之间相隔几秒，正好能解释这段时间内玩家为什么还在等。
 
-把专用服务器和托管服务分开看。专用服务器运行地图和多人对局，GameLift 托管侧询问进程健康，并在需要收回进程时触发终止回调。玩家是否已经能加入，是关卡与会话自己的状态。测试时可以让服务器暂缓完成地图初始化，并记录托管健康回调和关卡就绪事件。前者已经返回成功而后者尚未出现时，就找到了原始症状的原因。终止分支也可以按这套思路看，沿回调、通知 `ProcessEnding` 和项目需要的对局收尾分别记录。
+等到 GameLift 回收测试进程，再看终止回调何时收到、何时发送 `ProcessEnding`，以及游戏有没有完成它自己的结算。
 
 ## 读取两个简短回调
 

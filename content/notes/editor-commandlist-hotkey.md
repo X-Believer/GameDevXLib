@@ -11,9 +11,7 @@ related: []
 sources: [{"label":"命令与默认组合键","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/CustomUICommand/SuperManagerUICommands.cpp#L8-L25"},{"label":"命令映射到动作","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/SuperManager.cpp#L498-L523"},{"label":"接入关卡编辑器命令列表","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/SuperManager.cpp#L280-L289"},{"label":"模块注册与卸载","url":"https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/SuperManager.cpp#L22-L49"},{"label":"Vince Petrelli · 课程公开目录","url":"https://www.udemy.com/course/unrealengine5-c-one-course-solution-for-extending-editor/"}]
 ---
 
-插件为锁定选择定义 Alt+W，为解锁定义 Alt+Shift+W。能在快捷键设置里搜索到它们，表明编辑器知道这两个动作的名字。要让当前视口执行操作，还要让负责处理这份输入的命令列表找到对应的回调。
-
-SuperManager 是 ExtendEditor 课程中给 UE 编辑器加工具的插件。这一节的锁定操作针对关卡选择。编辑器注册命令时，可以把它展示在偏好设置里；真正按下按键时，当前窗口或控件会参与输入分发。理解这层关系后，快捷键“存在但没执行”的症状才有明确的检查顺序。
+在 SuperManager 插件里，Alt+W 锁定选区，Alt+Shift+W 解锁。快捷键面板已经搜得到这两个动作，回到关卡视口按键却没反应。在内容浏览器和视口各按一次。如果同一组按键只在其中一处有效，就从那个窗口实际使用的命令列表追查绑定。
 
 ## 从定义顺着输入走一遍
 

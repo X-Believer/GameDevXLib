@@ -28,7 +28,7 @@ Tunic is an isometric action-adventure. A small fox wakes near the coast and exp
 
 ## The manual gives a rule to something you have already seen
 
-Take the items that improve personal attributes. Early on, some may look like consumables you would use on the spot. A later page sets the objects beside instructions involving a shrine. Return to one, try the connection, and preparing for the next enemy starts to seem more manageable. You also have a new reason to remember where other objects of that kind appeared. The manual answers a question you had already begun to ask.
+Your inventory already holds items that look ready to use. A manual page pictures them beside a shrine, so you bring them to one and see a stat increase. That gives all the similar items you collected a purpose. A single page can change the next route because it tells you what to do with something you found earlier.
 
 Pages are scattered along exploration routes and much of the text uses invented glyphs. Images, buttons and scenes serve as clues to what the writing might describe. You can check an upgrade at a nearby shrine. A clue about a particular part of a map might require another trip. A shortcut lowers the cost of that test, while the newly legible page changes what you notice on the trip back.
 

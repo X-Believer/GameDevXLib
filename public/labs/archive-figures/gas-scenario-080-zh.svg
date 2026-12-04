@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family="system-ui, Microsoft YaHei, sans-serif">
+<title>当前生命仍为 50，进度条从一半降到四分之一</title>
+<rect width="960" height="320" rx="10" fill="#111b22"/>
+<path d="M32,0 L32,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M64,0 L64,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M96,0 L96,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M128,0 L128,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M160,0 L160,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M192,0 L192,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M224,0 L224,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M256,0 L256,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M288,0 L288,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M320,0 L320,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M352,0 L352,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M384,0 L384,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M416,0 L416,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M448,0 L448,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M480,0 L480,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M512,0 L512,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M544,0 L544,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M576,0 L576,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M608,0 L608,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M640,0 L640,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M672,0 L672,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M704,0 L704,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M736,0 L736,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M768,0 L768,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M800,0 L800,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M832,0 L832,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M864,0 L864,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M896,0 L896,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M928,0 L928,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,32 L960,32" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,64 L960,64" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,96 L960,96" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,128 L960,128" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,160 L960,160" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,192 L960,192" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,224 L960,224" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,256 L960,256" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,288 L960,288" stroke="#1b2b34" stroke-width="1"/>
+<text x="32" y="36" fill="#ddc69c" font-size="24" text-anchor="start">当前生命仍为 50，进度条从一半降到四分之一</text>
+<text x="58" y="105" fill="#aec1c5" font-size="22" text-anchor="start">最大生命 100</text>
+<text x="519" y="105" fill="#aec1c5" font-size="22" text-anchor="start">最大生命 200</text>
+<rect x="59" y="128" width="382" height="48" rx="5" fill="#17242c" stroke="#526875"/>
+<rect x="59" y="128" width="191.0" height="48" rx="5" fill="#ddc69c" stroke="#ddc69c"/>
+<path d="M154.5,128 L154.5,176" stroke="#526875" stroke-width="1"/>
+<path d="M250.0,128 L250.0,176" stroke="#526875" stroke-width="1"/>
+<path d="M345.5,128 L345.5,176" stroke="#526875" stroke-width="1"/>
+<text x="59" y="224" fill="#aec1c5" font-size="17" text-anchor="start">显示比例</text>
+<text x="59" y="253" fill="#ddc69c" font-size="23" text-anchor="start">50 / 100 = 0.50</text>
+<rect x="520" y="128" width="382" height="48" rx="5" fill="#17242c" stroke="#526875"/>
+<rect x="520" y="128" width="95.5" height="48" rx="5" fill="#ddc69c" stroke="#ddc69c"/>
+<path d="M615.5,128 L615.5,176" stroke="#526875" stroke-width="1"/>
+<path d="M711.0,128 L711.0,176" stroke="#526875" stroke-width="1"/>
+<path d="M806.5,128 L806.5,176" stroke="#526875" stroke-width="1"/>
+<text x="520" y="224" fill="#aec1c5" font-size="17" text-anchor="start">显示比例</text>
+<text x="520" y="253" fill="#ddc69c" font-size="23" text-anchor="start">50 / 200 = 0.25</text>
+<text x="32" y="303" fill="#aec1c5" font-size="16" text-anchor="start">保留当前生命 50 的最终实际值，分别用新的最大生命计算显示比例。</text>
+</svg>

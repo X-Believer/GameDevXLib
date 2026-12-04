@@ -50,3 +50,8 @@ sources:
 ## 报道和评论怎么看
 
 Game Developer 采访 Remedy 团队，记录了为何把案件板与侧写移进随身可调用的空间，以及这种空间无法暂停世界带来的技术约束。GameSpot 的评测在成品里看到调查和可选支线怎样让长段无战斗时间仍然有吸引力。 [报道 · Game Developer · Remedy Mind Place postmortem interview](https://www.gamedeveloper.com/design/true-detective-meets-hearthstone-unlocking-the-metaphysical-mind-place-of-alan-wake-ii) · [评论 · GameSpot · Alan Wake 2 review](https://www.gamespot.com/reviews/alan-wake-2-review-a-miracle-illuminated/1900-6418143/)
+
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/sam-lake-gdca-2025.webp" width="643" height="950" loading="lazy" decoding="async" alt="Sam Lake 手捧 2025 年游戏开发者选择奖终身成就奖">
+  <figcaption>Remedy 的创意总监 Sam Lake 在 2025 年游戏开发者选择奖领奖。他参与了《心灵杀手》系列的创作。<br>Official GDC · CC BY 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Sam_Lake_-_Game_Developers_Choice_Awards_2025_-_03.jpg">原始照片</a> · <a href="https://creativecommons.org/licenses/by/2.0/">许可条款</a></figcaption>
+</figure>

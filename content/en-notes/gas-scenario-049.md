@@ -18,7 +18,9 @@ A damage execution notification and an actual health reduction are distinct even
 
 ## Suggested answer
 
-The execution outputs a Damage modifier only for positive MitigatedDamage, but the call to the target ASC’s ReceiveDamage sits outside that condition. A GD ASC broadcasts ReceivedDamage. Once the task receives it, TriggerOnce ends the task and destruction removes its binding. Log raw and mitigated values, broadcasts, and destruction for both executions. To wait for the first actual loss of health, filter before ending the task or subscribe to an event carrying health before and after. Discarding zero in the outer UI cannot preserve the task.
+Follow the zero-damage hit first. The execution emits a `Damage` modifier only when `MitigatedDamage` is positive, so health stays put. The call to `ReceiveDamage` is outside that condition. A target using the sample GD ASC still broadcasts `ReceivedDamage`. The one-shot task ends when it receives the notification and unregisters during teardown. By the next hit, the listener is gone.
+
++Compare raw and mitigated damage, notification and teardown in order for the two hits. If the rule means “wait until health is lost,” filter before ending the task or listen to an event that supplies before-and-after health. A widget discarding zero after receiving the callback is too late to preserve the listener.
 
 ## Follow-up
 

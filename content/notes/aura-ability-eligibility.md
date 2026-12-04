@@ -11,9 +11,9 @@ related: []
 sources: [{"label":"个人实现 · 遍历资料并授予资格","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AuraAbilitySystemComponent.cpp#L293-L309"},{"label":"个人实现 · 消耗点数改变状态或等级","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AuraAbilitySystemComponent.cpp#L311-L334"},{"label":"随课提交 · 第 12 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/feb9e6a916ad4f76d42347aeb5bd05ade1b2769f"},{"label":"随课提交 · 第 14 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/95423339d0ec77d230e2136d4bc4aeb4d5eca8eb"},{"label":"随课提交 · 第 15 节","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/c7c1117eff5a070dc26767c3604d784245a77bde"},{"label":"个人仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Aura/commit/d759fa38a0d8b003a24eac91e757534f4c9db4ef"}]
 ---
 
-升到 6 级，一枚原先灰暗的技能图标亮起来，但装备按钮仍不可用。对于有技能点的 RPG，“允许学习”和“已学会”恰好是两个有独立玩法意义的决定。只保存一个布尔值，很难把这段经历完整呈现给玩家。
+在 Aura 的技能面板里，设想角色升到 6 级后，一项尚未学会的技能图标亮了，装备按钮还是灰的。服务器刚为这项技能创建了一条能力规格，也就是能力系统保留的授予记录，并将它标记为 `Eligible`。等玩家花掉一个技能点，这项技能才会解锁。选定输入槽之后，快捷栏才会显示它。
 
-在 Aura 的俯视角 RPG 示例里，技能面板列出火球之类的能力，快捷栏显示哪些能力已经分配到输入槽。引擎中的能力规格可以理解为能力组件持有的一条授予记录，带着能力等级和运行时标签。角色达到等级门槛时，服务端就可以创建记录并标记 `Eligible`。玩家花技能点才会解锁，随后选择输入槽才会装备。看懂这三步，才能从界面反推故障。升到 6 级后如果图标仍灰着，先追服务端是否授予了同一能力标签和客户端是否收到 `Eligible`。图标已亮但快捷栏未变时，再检查技能点和装备操作。
+如果到了 6 级图标仍暗，用同一个能力标签检查服务器有没有授予规格，客户端有没有收到资格更新。图标已经点亮时，再沿着花点和装备操作查下去。
 
 ## 条件满足时，新增的是哪一种规格？
 

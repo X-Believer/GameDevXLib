@@ -28,7 +28,12 @@ Crops are plentiful but water is nearly gone. A generous crop card may still fai
 
 ## Two villages with the same total inventory
 
-Start both at `[1, 1, 2, 2]` and grant two extras. Put both into crops for village A to get `[3, 1, 2, 2]`. Split them between crops and water for B to get `[2, 2, 2, 2]`. Draw one of four slips and subtract one from the matching resource. One draw costs A a life. B survives all four. Both villages have eight units, yet the distance of the lowest stock from zero determines exposure.
+Both villages start at `[1, 1, 2, 2]` and have two units to add. A puts both into crops and gets `[3, 1, 2, 2]`; B splits them between crops and water to get `[2, 2, 2, 2]`. Draw one of four slips and take one unit from the named resource. A loses a life on a water draw. B has enough of every resource to get through the night. Both began with eight units, so the useful question at settlement is which draw can empty a reserve.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/cards-water-risk-en.webp" width="900" height="570" loading="lazy" decoding="async" alt="Both villages have eight units. Village A has one water and village B has two. Removing one costs A a life.">
+  <figcaption>Archive paper example. Follow the water row; the other three reserves stay as they were in this draw.</figcaption>
+</figure>
 
 Equal probabilities and a one-unit loss are assumptions of this paper test. If the next disaster is known to affect only crops, concentrating resources can become attractive. Before settlement in your own card UI, ask players which card removed which danger. Can they answer from what the interface shows?
 

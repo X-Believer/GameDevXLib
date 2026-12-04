@@ -60,7 +60,12 @@ Visibility also matters at entity creation. The creator needs to configure a new
 
 ## Work out two numbers before introducing worker threads
 
-Store integers A and B on a plain Actor, starting at 2 and 5. On each event, each component first reads the other, then sets **its own** value to the result plus one. For this exercise, internal writes take effect immediately and no other write occurs before the read. A Blueprint graph or an ordinary C++ function on the game thread can reproduce all three outcomes.
+Give a plain Actor two values, A = 2 and B = 5. When the event fires, each component reads the other and sets its own value to that number plus one. For this exercise, those writes take effect immediately and no other writes intervene. A Blueprint graph or a plain C++ function on the game thread can reproduce all three outcomes from the read rules alone.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/knockout-event-order-en.webp" width="900" height="570" loading="lazy" decoding="async" alt="A runs first and yields 6, 7. B runs first and yields 4, 3. Reading the same snapshot yields 6, 3.">
+  <figcaption>Archive exercise. In the first two rows, the component that runs second sees the update made by the first.</figcaption>
+</figure>
 
 | Read contract | A’s calculation | B’s calculation | Final (A, B) |
 | --- | --- | --- | --- |

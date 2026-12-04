@@ -12,11 +12,11 @@ status: "GDC 现场文字采访专题研读 · 本地化流程及英文配音"
 sources: [{"label": "Gematsu · Sal Romano Interviewed Yu Namba at GDC 2023", "url": "https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023", "interview": {"format": "GDC On-site Interview", "guest": "Yu Namba"}}]
 ---
 
-ANONYMOUS;CODE is a science-fiction visual novel in the Science Adventure series. Readers meet its characters and world through a script that includes terms used across several stories. An English localization also hands those terms to actors. Finding lines that matter to both an older convention and the new plot gives editors time to check them before recording. [Gematsu's interview with the localization producer](https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023)
+A term from an earlier Science Adventure game might pass as an aside in *ANONYMOUS;CODE*, or it might carry a piece of the new story. For a visual novel making the move to English recording, an editor needs to know which kind of line the actor is about to read. Finding those lines early gives the team time to check the translation and pronunciation before the session. [Gematsu's interview with the localization producer](https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023)
 
 ## Any previously mentioned nouns may also serve as foreshadowing elements.
 
-Localized producer Yu Namba told Gematsu that “ANONYMOUS;CODE” will follow the concept of Science Adventure's previous works, with some elements being minor inclusions and others being integral to the core setting. Therefore, the team consulted Andrew Hodgson, who has translated “STEINS;GATE”, for translation assistance. Namba and other editors from Spike Chunsoft reviewed the work before implementing the text and starting English recording. [Introduction to the workflow discussion in the on-site interview](https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023)
+Localization producer Yu Namba told Gematsu that *ANONYMOUS;CODE* draws on earlier Science Adventure games in ways that range from brief references to important details about the setting. Translator Andrew Hodgson had worked on *STEINS;GATE*. He prepared the translation with editors, and Namba and other Spike Chunsoft editors reviewed it before the lines went into the game and English recording began. [Introduction to the workflow discussion in the on-site interview](https://www.gematsu.com/2023/03/anonymouscode-interview-with-localization-producer-yu-namba-at-gdc-2023)
 
 ## A line of dialogue must withstand two interpretations
 

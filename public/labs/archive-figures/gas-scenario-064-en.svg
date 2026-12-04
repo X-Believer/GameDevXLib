@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family="system-ui, Microsoft YaHei, sans-serif">
+<title>Three lateral corrections on the same observer</title>
+<rect width="960" height="320" rx="10" fill="#111b22"/>
+<path d="M32,0 L32,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M64,0 L64,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M96,0 L96,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M128,0 L128,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M160,0 L160,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M192,0 L192,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M224,0 L224,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M256,0 L256,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M288,0 L288,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M320,0 L320,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M352,0 L352,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M384,0 L384,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M416,0 L416,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M448,0 L448,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M480,0 L480,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M512,0 L512,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M544,0 L544,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M576,0 L576,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M608,0 L608,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M640,0 L640,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M672,0 L672,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M704,0 L704,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M736,0 L736,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M768,0 L768,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M800,0 L800,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M832,0 L832,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M864,0 L864,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M896,0 L896,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M928,0 L928,320" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,32 L960,32" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,64 L960,64" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,96 L960,96" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,128 L960,128" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,160 L960,160" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,192 L960,192" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,224 L960,224" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,256 L960,256" stroke="#1b2b34" stroke-width="1"/>
+<path d="M0,288 L960,288" stroke="#1b2b34" stroke-width="1"/>
+<text x="32" y="36" fill="#ddc69c" font-size="24" text-anchor="start">Three lateral corrections on the same observer</text>
+<path d="M32,76 L70,76" stroke="#aec1c5" stroke-width="4"/>
+<text x="85" y="82" fill="#aec1c5" font-size="19" text-anchor="start">Capsule correction</text>
+<path d="M409,76 L447,76" stroke="#ddc69c" stroke-width="4"/>
+<text x="462" y="82" fill="#ddc69c" font-size="19" text-anchor="start">Initial mesh-offset length</text>
+<path d="M628,105 L628,257" stroke="#ddc69c" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M772,105 L772,257" stroke="#aec1c5" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="628" y="277" fill="#ddc69c" font-size="18" text-anchor="middle">92</text>
+<text x="772" y="277" fill="#aec1c5" font-size="18" text-anchor="middle">140</text>
+<text x="34" y="142" fill="#e8ebdf" font-size="19" text-anchor="start">80: full offset</text>
+<path d="M352,132 L592,132" stroke="#aec1c5" stroke-width="4"/>
+<circle cx="592" cy="132" r="3" fill="#aec1c5"/>
+<path d="M352,146 L592,146" stroke="#ddc69c" stroke-width="4"/>
+<circle cx="592" cy="146" r="4" fill="#ddc69c"/>
+<text x="606" y="152" fill="#ddc69c" font-size="16" text-anchor="start">80</text>
+<text x="34" y="195" fill="#e8ebdf" font-size="19" text-anchor="start">110: capped offset</text>
+<path d="M352,185 L682,185" stroke="#aec1c5" stroke-width="4"/>
+<circle cx="682" cy="185" r="3" fill="#aec1c5"/>
+<path d="M352,199 L628,199" stroke="#ddc69c" stroke-width="4"/>
+<circle cx="628" cy="199" r="4" fill="#ddc69c"/>
+<text x="642" y="205" fill="#ddc69c" font-size="16" text-anchor="start">92</text>
+<text x="34" y="248" fill="#e8ebdf" font-size="19" text-anchor="start">160: cleared offset</text>
+<path d="M352,238 L832,238" stroke="#aec1c5" stroke-width="4"/>
+<circle cx="832" cy="238" r="3" fill="#aec1c5"/>
+<path d="M352,252 L352,252" stroke="#ddc69c" stroke-width="4"/>
+<circle cx="352" cy="252" r="4" fill="#ddc69c"/>
+<text x="366" y="258" fill="#ddc69c" font-size="16" text-anchor="start">0</text>
+<text x="32" y="303" fill="#aec1c5" font-size="16" text-anchor="start">The offset decays. Smoothing is enabled on the simulated proxy and each trial starts at zero offset.</text>
+</svg>

@@ -13,7 +13,7 @@ sources: [{"label":"高桥庆太 · 2004 年 12 月原刊，2024 年重发，见
 
 ## 直径相同的两个球，里面可能是不同的世界
 
-如果两颗球都是三米大，一颗卷进了垃圾桶，另一颗卷进了招牌，单凭直径无法回答“撞上墙后掉什么”。在《块魂》原始复盘中，高桥庆太提过一个很有诱惑力的构想：一次次碰撞可以让庞大的球不断崩解，缩回很小的尺寸。游戏保留了有限的掉落，但没有把大规模回缩做到底。[原作复盘的 Falling apart 小节](https://www.gamedeveloper.com/design/postmortem-the-singular-design-of-namco-s-katamari-damacy-2004-)
+两个三米大的球撞上同一堵墙，一个卷进去的是垃圾桶，另一个卷进去的是招牌。只知道球的直径，谁也说不出该掉下来的是哪件东西。《块魂》的开发复盘里，高桥庆太回忆过一个更大胆的构想，让球在一次次碰撞后碎回很小的尺寸。成品保留了有限的物件掉落。 [原作复盘的 Falling apart 小节](https://www.gamedeveloper.com/design/postmortem-the-singular-design-of-namco-s-katamari-damacy-2004-)
 
 ## 减负的时刻，也决定了能回头多远
 

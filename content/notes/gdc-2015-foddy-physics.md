@@ -26,6 +26,11 @@ related: ["fiedler-fixed-timestep","gdc-2015","gdc-2014-camera-mistakes"]
 
 **阅读材料。** 本文通读了官方录像对应的 527 条英语机器字幕，从开场到 23:58 的致谢。可读文本到此结束。讲者另行发布的速查表现存版本标注为 2018 年秋季课程材料，便于回查术语；文末 UE 实验是本站在 5.3.2 上做的独立验证。[GDC 官方场次](https://www.gdcvault.com/play/1021921/Designing-with-Physics-Bend-the) · [完整字幕](https://dklassic.github.io/GDC-transcript/?v=NwPIoVW65pE) · [作者的阅读入口](https://foddy.net/blog/2017/01/physics-tips-for-game-developers/)
 
+<figure class="archive-photo">
+  <img src="../../labs/archive-photos/foddy-gdc-2018.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Bennett Foddy 在 2018 年 GDC 会场">
+  <figcaption>Bennett Foddy 在 2018 年 GDC 的讲者照片。本文分析的是他在 2015 年的另一场演讲。<br>Official GDC · CC BY 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Bennett_foddy_gdc_2018.jpeg">原始照片</a> · <a href="https://creativecommons.org/licenses/by/2.0/">许可条款</a></figcaption>
+</figure>
+
 ## 改重力以前，先判断画面上的哪一种关系出了问题
 
 先录一段角色从平台落地的画面。记录落下的时间，以及在这一段里经过了多少个角色身高。Foddy 提醒听众，场景里的东西如果做得过大，同一个重力加速度在画面里就显得慢。他接着展示按特定身高假设换算的马里奥跳跃，说明设计师可以在尺度一致后，有目的地追求比现实更快的落地。[04:28，重力和单位](https://www.youtube.com/watch?v=NwPIoVW65pE&t=268s) · [05:09，平台动作里的重力选择](https://www.youtube.com/watch?v=NwPIoVW65pE&t=309s)

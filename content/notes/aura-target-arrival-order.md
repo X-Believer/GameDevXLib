@@ -11,9 +11,9 @@ related: ["aura-cursor-target-payload"]
 sources: [{"label":"个人实现 · 绑定、检查缓存与等待","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32"},{"label":"个人实现 · 消费并广播","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Aura/commit/387489903c7e1df22da534d2edc35bbcc8740046"},{"label":"随课提交 · 第 7 节接收目标","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/04b42850529345f1d8a59b0ad4b59887852a8130"}]
 ---
 
-如果在远端任务里只写一句“收到目标数据时叫我”，有一种点击永远等不到：包已经到了，任务才刚开始监听。网络时序很难稳定复现这个顺序，先用两条纸面时间线读代码反而更清楚。
+在 Aura 中，玩家点一下地面，能力任务就把鼠标命中的目标数据发给服务器。服务器要拿到这次点击对应的落点才能继续施放。要是数据包赶在服务端任务开始前到达，只订阅后续通知的任务可能一直等着。
 
-在 Aura 中，操控角色的玩家点一下地面，本地能力任务会把这次命中的位置等信息交给能力系统，并发往服务端。服务端的远端任务需要拿到同一次激活的数据才能继续施放。设想玩家前后点两次不同位置，能力规格可能相同，每次激活却应该使用自己的落点。代码用规格句柄和预测键把数据对应到具体激活。排查某次点击无效时，先确认该激活的数据是否已在服务端缓存，再看任务何时绑定回调。
+玩家连续点两处时，可以使用同一种能力。代码还会用激活预测键区分每次施放。因此某一次点击无效时，要在那次激活的缓存里找坐标。下面两条时间线交换数据到达和任务注册的顺序。
 
 ## 当监听者先就位
 
@@ -22,6 +22,10 @@ sources: [{"label":"个人实现 · 绑定、检查缓存与等待","url":"https
 ## 当数据先就位
 
 换一个顺序：将数据记入缓存，再激活任务。注册委托这一步仍然要做；随后的缓存检查让已有数据立即触发对应委托。任务因此无需进入等待状态。两条路径汇合到同一个回调，先按本次规格与激活键消费缓存，再检查任务能否继续向自己的监听者广播。消费缓存结束的是这一份待处理数据的生命周期；下次施放有自己的键和数据。[个人实现 · 绑定、检查缓存与等待](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32) · [个人实现 · 消费并广播](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68)
+
+![两条时间线分别从注册委托和缓存数据开始，都到达消费并广播。](/labs/archive-figures/aura-target-arrival-order-zh.svg)
+
+*本站流程示意。两条路径针对同一次激活，最后进入同一个回调。箭头表示调用顺序。*
 
 ## 怎样在不依赖偶然网络抖动的情况下验证？
 

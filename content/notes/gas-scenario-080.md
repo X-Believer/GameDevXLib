@@ -18,7 +18,14 @@ interviewScenario: "最大生命从 100 提升到 200，当前生命的最终实
 
 ## 参考回答
 
-MaxHealthChanged 给头顶条直接算 GetHealth / MaxHealth，对主 HUD 只调用 SetMaxHealth。CreateHUD 首次手动写过百分比，后续由实际 UMG 实现如何维护决定。给两端 setter 加临时日志，确认最大值已到达，再让主 HUD 在任一输入更新后用最新快照重算比例。把 50/100 改成 50/200 的最终断言写成 0.25。
+先沿 `MaxHealthChanged` 分别跟到头顶条和主 HUD。头顶条在这里重新计算 `GetHealth / MaxHealth`。主 HUD 在同一个回调里只收到 `SetMaxHealth`，首次创建时写入的百分比能否更新，还要看具体 UMG 的实现。
+
+给两个入口记下收到的值，确认 200 已经传到主 HUD。然后在当前或最大生命任一项变化时，用手头的最新值重算比例。试验最后检查两件事：文字是 50/200，进度条是 0.25。
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-080-zh.svg" width="960" height="320" loading="lazy" decoding="async" alt="当前生命都是 50，最大生命 100 时填充一半，最大生命 200 时填充四分之一。">
+  <figcaption>这道题给出的两个最终实际值是 50/100 与 50/200。用同一条断言同时检查数值文字和进度条。</figcaption>
+</figure>
 
 ## 追问
 

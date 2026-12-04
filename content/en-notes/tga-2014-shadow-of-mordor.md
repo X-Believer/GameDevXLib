@@ -24,7 +24,7 @@ sources:
 
 ## Who you play in Mordor
 
-Shadow of Mordor follows Talion, a ranger who returns to Mordor after his death with the aid of the elven wraith Celebrimbor. Climbing, stealth and melee take the player across open areas occupied by Sauron's forces. Captains and warchiefs occupy positions in an army hierarchy and can carry distinctive strengths or weaknesses. A rank-and-file orc can become part of that hierarchy after crossing paths with Talion. The military chart gives injuries, escapes and promotions somewhere to go after the fight ends.
+After his death, the ranger Talion returns to Mordor with the help of the elven wraith Celebrimbor. You can watch a patrol from above, sneak through or fight it head-on. Names and ranks start to matter when an Orc you met before turns up with a promotion and you remember how the previous encounter went.
 
 ## Record a defeat in the enemy’s history
 

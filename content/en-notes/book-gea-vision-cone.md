@@ -17,6 +17,8 @@ sources:
   url: https://www.gameenginebook.com/toc.html
 ---
 
+Two targets stand along the same ray in front of a guard. The farther one backs away without changing direction from the guard. If only that farther target passes the angle test, check whether displacement length leaked into the calculation. Plot the guard’s heading and both targets before working through the exercise’s dot product.
+
 ## Separate direction from distance
 
 Problem 2 gives two characters’ positions and facing directions and asks whether a target lies inside an observer’s view cone. A positive dot product between the forward vector and the displacement is enough if all you want is the forward half-plane. To restrict the field of view to 45° on either side, you need an angle test. Comparing an unnormalized displacement against a fixed cosine threshold lets distance affect that test. [Companion exercises, Problem 2](https://www.gameenginebook.com/resources/GEA_MathProblems.pdf#page=3)
@@ -33,6 +35,10 @@ const FVector Look = Forward.GetSafeNormal2D();
 const bool bInside = !ToTarget.IsNearlyZero() && !Look.IsNearlyZero()
     && FVector::DotProduct(Look, ToTarget) >= FMath::Cos(HalfAngleRadians);
 ```
+
+![A at (1, 2) and B at (10, 20) lie on the same ray, outside the 45-degree threshold.](/labs/archive-figures/book-gea-vision-cone-en.svg)
+
+*Original geometry diagram showing the upper half of the view cone. Moving along the highlighted ray does not change the angular result.*
 
 ## What else must pass before the observer sees the target?
 

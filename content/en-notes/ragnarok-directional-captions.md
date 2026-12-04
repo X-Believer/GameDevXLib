@@ -13,7 +13,7 @@ sources: [{"label": "Subtitles and Sound Effects Settings by Mila Pavlin at Sant
 
 ## After watching "The Gear Rattled", what other clues do players still lack?
 
-Imagine a character standing between two doors; after turning the knob, a sound is heard somewhere behind them. If the sound effect subtitles only say "gear turns," players may not be able to determine which direction to look next. Mila Pavlin, the UX lead of "God of War: Eternal," explains that both cutscenes and gameplay can include sound effects, and key sounds that influence the puzzle-solving or narrative elements can also be accompanied by optional directional cues. The double doors mentioned above are just hypothetical levels used to illustrate the concept. [Explanation of Sound Subtitles and Direction Indicators](https://blog.playstation.com/2022/05/19/god-of-war-ragnarok-accessibility-features-revealed/)
+A character turns a handle between two doors and hears something move from behind. A caption that says ‘gears turning’ confirms a response and leaves the player guessing where to look. UX lead Mila Pavlin described directional sound captions in God of War Ragnarök. In a puzzle, that extra information can tell the player where to turn next. [Explanation of Sound Subtitles and Direction Indicators](https://blog.playstation.com/2022/05/19/god-of-war-ragnarok-accessibility-features-revealed/)
 
 ## Clearly written, and also clear when read in the context of actual gameplay.
 

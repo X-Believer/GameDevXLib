@@ -17,7 +17,7 @@ The author was involved in the creation of Zenless Zone Zero from its initial pl
 
 ## What would happen if the same set of characters, shots, and controls were transferred to a different neighborhood?
 
-The author tried to adopt the scale of high-speed combat areas. During battles, players focus on threats in motion; while shopping, people stop at the entrance, and storefronts and ceilings become a reference for everyday life. Thus, the space for high-speed actions in battles seems surprisingly large compared to shopping scenarios. The team then adjusted the combination of characters, cameras, and controls accordingly. After entering the art stage, the early layout underwent significant changes, and the author made efforts to maintain the important relationships between functions. This postmortem explains the early plans and should not be considered as an official size chart for the district. [Scale adjustment and subsequent revisions](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
+In combat, players move quickly and follow threats with their eyes. At a Sixth Street storefront, they stop, and the doorway, ceiling and character can be compared with their everyday counterparts. That made the corner shop in the early blockout feel like a sports hall. The team adjusted character, camera and controls for the street. [Scale adjustment and subsequent revisions](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
 
 ## Show two failures to yourself
 

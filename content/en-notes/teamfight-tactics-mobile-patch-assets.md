@@ -13,7 +13,7 @@ sources: [{"label": "Alex Sherrell、Gavin Jenkins · Bug Blog: TFT Bugs and Pat
 
 ## What exactly is the problem with the wrong equipment that the player has seen?
 
-With the 11.15 version's addition of Light Equipment, there was a change in the visual resources that affected both the online and subsequent versions. This led to a situation where the old Shadow Equipment images and the new Equipment images overlapped on mobile devices. This issue can be misleading: the gameplay is related to the equipment, but the fixing of the issue depends on which data is responsible for rendering it. The team explained that the relevant images are located locally on the player's device, so the client needs to be re-released for Apple and Android. The problem only occurs on mobile devices, so desktop versions do not need to be updated accordingly. [Bug 2: Mobile Art Assets](https://www.riotgames.com/en/news/bug-blog-tft-bugs-and-patches)
+When Teamfight Tactics added Radiant Items, mobile players saw an old Shadow Item image overlaid on top of the new art. The overlap could point investigation toward the item logic, but the team traced it to artwork stored on the device. The change had landed in both the live and upcoming builds, so the mobile clients needed a new release. The desktop client did not have this artwork issue. [Bug 2: Mobile Art Assets](https://www.riotgames.com/en/news/bug-blog-tft-bugs-and-patches)
 
 ## First, determine what is missing on the device, and then decide how to release it.
 

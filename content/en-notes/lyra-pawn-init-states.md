@@ -1,6 +1,6 @@
 ---
 title: "The pawn has spawned. What is local input still waiting for in Lyra?"
-subtitle: "Copy the PlayerState from the UE 5.6 example, expand the Pawn and hero components, and determine under which conditions the initialization stops."
+subtitle: "Trace PlayerState replication, the Pawn Extension Component and the Hero Component in UE 5.6 to see which dependency holds up local input."
 kind: "教程精读"
 group: "Gameplay Framework"
 categories: ["engine", "source"]
@@ -10,6 +10,8 @@ keywords: ["Lyra", "Game Framework Component Manager", "DataAvailable", "DataIni
 related: ["gas-1", "looman-framework-lifetime", "ue-gameplay-timer-cadence"]
 sources: [{"label": "Epic · Game Framework Component Manager · Initialization and Lyra Example", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/game-framework-component-manager-in-unreal-engine"}, {"label": "Epic · Lyra Sample Game · Access Point and System Instructions for Sample Acquisition", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lyra-sample-game-in-unreal-engine"}]
 ---
+
+Open two clients and respawn one player. The new Pawn is visible on both screens, but its owner cannot move it yet. Compare the initialization states in both windows. The remote proxy does not need a local input component on this machine. The owning client has to wait for its own input dependencies.
 
 ## The Same Pawn, Three Observers
 

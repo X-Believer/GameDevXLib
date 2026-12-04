@@ -15,6 +15,8 @@ sources:
     url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/lyra-sample-game-in-unreal-engine"
 ---
 
+打开两个客户端。一名玩家重生后，新角色已经显示在双方屏幕上，只有操控自己的那一端暂时收不到输入。此时把两个角色的初始化阶段写在同一张记录里。远端代理不需要这台机器上的输入组件，本地角色却要等到相关依赖就绪。
+
 ## 同一个 Pawn，三种观察者
 
 你在第二个客户端看见队友，队友走动正常，自己的新角色却偶尔按键无效。给两个 Pawn 都加一句“等待本地输入组件”会让问题更难查：远端队友在这台机器上根本没有本地玩家输入可等。本篇用 Epic 的组件管理器文档对读 LyraStarterGame 的 UE 5.6 本地源码，解开这两个角色为什么需要不同的初始化条件。[Epic 的初始化系统说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-framework-component-manager-in-unreal-engine)

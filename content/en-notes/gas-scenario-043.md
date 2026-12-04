@@ -18,9 +18,14 @@ Spec creation, source snapshots, and evaluating current target attributes happen
 
 ## Suggested answer
 
-FireGun writes 12 into the spec before passing it to the projectile. The execution declares a snapshot source Damage capture and a non-snapshot target Armor capture. If this spec is applied at impact and the armour gain has taken effect before execution, the result is 12 × 100 / (100 + 100) = 6. Move the armour gain after execution and the same shot deals 12. Timestamp spec creation, armour application, and execution on the server. Give the target enough health to observe the full difference.
+Start with what the projectile carries away from the shooter. `FireGun` writes 12 into its spec. The damage calculation snapshots source `Damage` and reads target `Armor` at execution. With every other modifier set to zero, the only question is whether the 100 armour is active when the calculation runs.
 
-![The spec carries damage at launch, while target armor participates when resolving the hit.](/labs/gas-scenarios/damage-flow.svg)
+Apply armour first and the target loses `12 × 100 / (100 + 100) = 6`. Apply it after execution and the target loses 12. Give the target enough health and log spec creation, armour application and damage execution on the server. The timestamps distinguish the two cases even if both look like “armour at impact” on screen.
+
+<figure class="archive-figure">
+  <img src="../../labs/archive-figures/gas-scenario-043-en.svg" width="960" height="320" loading="lazy" decoding="async" alt="Two timelines share a launch value of 12. Armour before execution means 6 damage; armour after execution means 12.">
+  <figcaption>Keep the damage spec constant and swap the order of armour application and execution.</figcaption>
+</figure>
 
 [Project excerpt with editorial comments](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/Abilities/GDGA_FireGun.cpp#L87-L89).
 

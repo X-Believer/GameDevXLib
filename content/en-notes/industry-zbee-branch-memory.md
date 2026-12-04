@@ -11,7 +11,7 @@ status: "署名评论专题研读"
 sources: [{"label": "indienova · zBee“Peering into the Possibilities Labyrinth: The Unique Aesthetics of Multilinear Narratives”", "url": "https://m.sohu.com/a/1037119399_485902"}]
 ---
 
-Slay the Princess begins on a woodland path. A voice sends you to a cabin to kill the princess held in its basement. Dialogue choices let you decide whom to trust and whether to act. When you return to a familiar door, opening it can mean something entirely different because of what you now think of the person behind it. [Black Tabby Games’ introduction](https://blacktabbygames.com/press-stp)
+Slay the Princess starts on a woodland path. A narrator sends you to a cabin to kill the princess held in its basement. Dialogue choices let you decide whom to believe and whether to act. Opening the door takes the same action on a return visit, but what happened last time can change how you hear the princess’s first words. [Black Tabby Games’ introduction](https://blacktabbygames.com/press-stp)
 
 ## The same door, has a different meaning when pushed a second time
 

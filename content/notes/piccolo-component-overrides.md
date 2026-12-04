@@ -11,7 +11,7 @@ related: []
 sources: [{"label":"GAMES104 第 3 讲 · PDF 第 14–18 页","url":"https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14"},{"label":"学习仓库 · 类型匹配与组件装配","url":"https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/framework/object/object.cpp#L52-L101"},{"label":"正式课程目录与录像入口","url":"https://games-cn.org/games104-slides/"}]
 ---
 
-关卡里放了两台同型号设备，希望其中一台有不同的外观，同时继续继承公共定义里的移动能力。第 3 讲用组件组合解释对象差异。Piccolo 的实现还能回答一个更具体的问题：当定义和实例都提供同一种组件，谁留下？[GAMES104 第 3 讲 · PDF 第 14–18 页](https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14)
+关卡里摆了两台同型号设备。美术要给靠门的一台换外壳，但仍想让它像另一台一样移动。可以给这台设备单独配一个网格组件，继续让两台共用移动配置。第 3 讲谈的是用组件组合塑造对象，Piccolo 还要在加载时决定实例和公共定义里的同类组件哪份生效。 [GAMES104 第 3 讲 · PDF 第 14–18 页](https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14)
 
 ## 看哪一份组件先进入对象
 

@@ -11,7 +11,7 @@ related: ["blaster-team-roster"]
 sources: [{"label":"个人实现 · Team 设置与复制回调","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerState.cpp#L75-L92"},{"label":"个人实现 · Pawn 获取玩家状态后补查","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L573-L581"},{"label":"个人实现 · 常态与消融材质","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L746-L766"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-服务器名单清楚地显示一位玩家属于红队，另一个窗口里他重生后却穿着默认材质。此时更改分队规则很可能帮不上忙。先分开问：哪一个对象保存 Team，哪一个对象实际拥有这具网格？
+一位红队玩家倒下后重生，服务端名单仍把他列在红队，远端窗口里新角色却穿着默认材质。先对照两个对象的变化。`PlayerState` 留着玩家的队伍，新出现的 Pawn 拿着自己的网格，等两者都就绪才能把红色应用到这具新网格。
 
 ## 一个长期状态，两种到达顺序
 

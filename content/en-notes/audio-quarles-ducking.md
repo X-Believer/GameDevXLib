@@ -12,7 +12,7 @@ sources: [{"label":"Zachary Quarles · Game Audio Theory: Ducking","url":"https:
 related: ["gdc-2016","interview-expedition-33","interview-super-mario-wonder"]
 ---
 
-A playtester heard a teammate speaking but missed whether they said “left” or “right.” In the editor, the dialogue played all the way through. That leaves two questions for the audio team. **Did the line get a voice? Once it started, did the mix give the player enough space to hear the words?**
+A teammate’s directions played from start to finish, but the listener missed the word that told them which way to go. Check whether the system actually played the line, then listen to the same moment in the full mix to find what covered the important word.
 
 On January 29, 2009, Zachary Quarles, then audio director at Day 1 Studios, published *Game Audio Theory: Ducking*. His account connects level pacing, voice priorities and bus routing with a specific example of attenuation and recovery in *Fracture*. Day 1 used its DESPAIR engine, FMOD and internal tools. The UE exercise at the end is this archive’s adaptation. [Original article and author bio](https://www.gamedeveloper.com/audio/game-audio-theory-ducking)
 

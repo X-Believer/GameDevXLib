@@ -10,6 +10,8 @@ status: "公开章节选段与实例推演"
 sources: [{"label":"Robert Nystrom · Hot/cold splitting","url":"https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/data-locality.markdown#L614-L671"}]
 ---
 
+矿车沿轨行驶时，每帧要更新速度和里程。只有进入维修界面，程序才会用到维修备注索引。把同一段逻辑放到一整列矿车上，先圈出这一帧会参与更新的字段，再算遍历一遍要跨多少字节。
+
 ## 找到循环每帧真正触碰的字段
 
 Nystrom 用 AI 组件说明冷热分离。每帧更新的状态若与偶发才用的掉落数据混在同一结构里，遍历的跨度就会变大。拆分的理由来自访问频率。给字段起名叫「配置」或「状态」并不会自动告诉我们它是冷还是热；要回到正在优化的具体循环。
