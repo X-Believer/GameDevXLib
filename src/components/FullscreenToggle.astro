@@ -26,10 +26,10 @@ const label = isEnglish ? 'Enter fullscreen' : '进入全屏';
   .page-fullscreen[hidden], .fullscreen-status[hidden] { display:none; }
   button {
     display:grid; place-items:center; min-inline-size:44px; min-block-size:44px;
-    padding:0; border:1px solid #47565d; border-radius:3px; background:#18242b;
+    padding:0; border:0; border-radius:3px; background:transparent;
     color:#dfc396; cursor:pointer; touch-action:manipulation;
   }
-  button:hover, button:focus-visible { border-color:#dfc396; }
+  button:hover { color:#f1dfb8; }
   button:focus-visible { outline:2px solid #dfc396; outline-offset:2px; }
   svg { inline-size:20px; block-size:20px; pointer-events:none; }
   .exit, [data-active] .enter { display:none; }
@@ -54,9 +54,8 @@ const label = isEnglish ? 'Enter fullscreen' : '进入全屏';
     position:relative; z-index:auto; inset:auto;
   }
   :global(.system-footer-actions) .home-fullscreen button {
-    inline-size:100%; block-size:100%; border:0; background:transparent;
+    inline-size:100%; block-size:100%;
   }
-  :global(.system-footer-actions) .home-fullscreen button:hover { color:#f1dfb8; }
   :global(.system-footer-actions) .fullscreen-status {
     inset-block-start:auto; inset-block-end:100%; margin:0 0 .4rem;
   }

@@ -87,6 +87,10 @@ summary {
   stroke-width: 13;
   stroke-linejoin: bevel;
 }
+.article-folio .brand-mark {
+  stroke: #fff;
+  stroke-width: 20;
+}
 .bar nav {
   gap: clamp(14px, 2.4vw, 36px);
 }

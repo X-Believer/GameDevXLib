@@ -9,6 +9,13 @@ const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','
 const control = page => page.locator('[data-fullscreen-ui] button');
 const whenFullscreen = (page, active) =>
   page.waitForFunction(expected => (document.fullscreenElement === document.documentElement) === expected,active);
+async function verifyIconOnly(button) {
+  const appearance = await button.evaluate(node => {
+    const style = getComputedStyle(node);
+    return [style.backgroundColor, style.backgroundImage, style.borderWidth];
+  });
+  assert.deepEqual(appearance, ['rgba(0, 0, 0, 0)', 'none', '0px']);
+}
 async function verifyFooter(page) {
   const group=page.locator('.system-footer-actions:has(.home-fullscreen)');
   await group.waitFor();
@@ -31,6 +38,7 @@ try {
   const desktop = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await desktop.goto(new URL('?mode=3d',site).href);
   const entryUrl=desktop.url();
+  await verifyIconOnly(control(desktop));
   await control(desktop).click();
   await whenFullscreen(desktop,true);
   assert.equal(desktop.url(),entryUrl);
@@ -44,7 +52,10 @@ try {
   await verifyFooter(desktop);
   await control(desktop).click();
   await whenFullscreen(desktop,false);
-  await desktop.locator('.system-nav .settings-button').click();
+  const settingsEntry=desktop.locator('.system-nav .settings-button');
+  assert.equal((await settingsEntry.innerText()).trim(), 'SETTINGS');
+  assert.deepEqual(await settingsEntry.locator(':scope > *').evaluateAll(nodes => nodes.map(node => node.className)), ['settings-label']);
+  await settingsEntry.click();
   const settings = desktop.locator('.settings-bottom [data-fullscreen-toggle]');
   await settings.click();
   await whenFullscreen(desktop,true);
@@ -61,6 +72,10 @@ try {
     Object.defineProperty(document,'webkitFullscreenEnabled',{value:false});
   });
   await mobile.goto(new URL(chapter,site).href);
+  await verifyIconOnly(control(mobile));
+  const brandMark=mobile.locator('.global-header .brand-mark');
+  assert.equal(await brandMark.evaluate(node => getComputedStyle(node).stroke), 'rgb(255, 255, 255)');
+  assert.equal(await brandMark.locator('path').count(), 2);
   await control(mobile).tap();
   await mobile.getByText('当前手机浏览器无法进入网页全屏。',{exact:true}).waitFor();
   const header=await mobile.locator('.global-header').evaluate(el=>{

@@ -355,8 +355,10 @@ button {
   opacity: 0.6;
   margin-left: 6px;
 }
-.settings-glyph {
-  font-size: 27px;
+.system-nav .settings-button {
+  min-width: 44px;
+  justify-content: center;
+  white-space: nowrap;
 }
 .archive-ui {
   opacity: 0;
