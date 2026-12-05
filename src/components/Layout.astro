@@ -6,7 +6,7 @@ import FullscreenToggle from './FullscreenToggle.astro';
 import MusicPanel from './MusicPanel.astro';
 import Icon from './Icon.astro';
 import ShareMeta from './ShareMeta.astro';
-import { bootMarkContour } from '../rhine/brand';
+import { bootMarkContour, whiteMarkDetails } from '../rhine/brand';
 import { sitePath, isEnglish, tapeArchivePath } from '../lib/paths.js';
 import '../style.css';
 
@@ -36,7 +36,7 @@ const links = [
             aria-label={archiveRecord ? (isEnglish ? 'GameDevXLib — Return to tape archive' : 'GameDevXLib — 返回磁带页') : undefined}>
             <svg class="brand-mark" width="36" height="28" viewBox="40 0 230 144" aria-hidden="true" focusable="false">
               <path d={bootMarkContour} />
-              {article && <path d="M65 56l18 14-18 14M260 60l-46 10 46 10" stroke-width="11" />}
+              <path d={whiteMarkDetails} stroke-width="11" />
             </svg>
             <b>GameDevXLib</b>
           </a>

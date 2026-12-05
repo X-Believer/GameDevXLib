@@ -39,6 +39,12 @@ try {
   const desktop = await browser.newPage({viewport:{width:1600,height:900}});
   await desktop.goto(new URL(article, base).href);
   const bookmark = desktop.locator('.article-outline summary');
+  assert.equal(await bookmark.innerText(),'','The bookmark should have no visible label');
+  assert.equal(await bookmark.getAttribute('aria-label'),'文章大纲');
+  const paper = bookmark.locator('.bookmark-paper');
+  assert.match(await paper.evaluate(node => getComputedStyle(node).clipPath), /^polygon\(/);
+  const buttonBounds = await bookmark.boundingBox();
+  const tucked = await paper.boundingBox();
   await bookmark.click();
   const outline = desktop.locator('#reader-outline');
   await outline.waitFor();
@@ -46,6 +52,8 @@ try {
   const [nav, panel, reader] = await Promise.all([
     desktop.locator('.global-header').boundingBox(), outline.boundingBox(), desktop.locator('article.reader').boundingBox(),
   ]);
+  assert(buttonBounds.y >= nav.y + nav.height - 1);
+  assert((await paper.boundingBox()).y >= tucked.y + 9,'The bookmark should pull out before the outline settles');
   assert(panel.y >= nav.y + nav.height && panel.y >= reader.y - 1);
   assert(panel.y + panel.height <= Math.min(900, reader.y + reader.height));
   assert(panel.height < 460, 'A short outline should only occupy the room it needs');
@@ -125,6 +133,14 @@ try {
   await fallback.reload();
   await fallback.locator('.annotation-mark').click();
   assert.equal(await fallback.locator('.annotation-text').innerText(),'旧浏览器仍能定位批注');
+  for (const path of [article,'interview/','library/','browse/','portfolio/','en/library/']) {
+    await fallback.goto(new URL(path, base).href);
+    const mark = fallback.locator('.global-header .brand-mark');
+    assert.equal(await mark.evaluate(node => getComputedStyle(node).stroke),'rgb(255, 255, 255)');
+    assert.equal(await mark.locator('path').count(),2,'Header variants must use the same full white mark');
+    const replay = fallback.locator('.logo-replay svg');
+    if (await replay.count()) assert.equal(await replay.evaluate(node => getComputedStyle(node).color),'rgb(255, 255, 255)');
+  }
   console.log('Reader outline and stored annotations passed on desktop and mobile in both languages.');
 } finally {
   await browser.close();

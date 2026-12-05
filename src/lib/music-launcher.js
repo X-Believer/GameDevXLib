@@ -1,5 +1,6 @@
 import { musicAlbum } from './music-labels.js';
 import { bindMusicPreferences } from './music-preferences.js';
+import { clickedLink, isMusicPage, readableUrl } from './music-navigation.js';
 
 const launcher = document.querySelector('.music-launcher');
 if (launcher && window === window.top) {
@@ -30,26 +31,46 @@ if (launcher && window === window.top) {
   } catch {}
   launcher.hidden = false;
   show(!hidden);
+  const launchUrl = launcher.dataset.launchUrl;
+  const rootBase = launchUrl.replace(/(?:en\/)?music\/$/, '');
+  let prepared;
   let opening;
+  let destination;
+
+  function prepareInline() {
+    prepared ??= Promise.all([fetch(launchUrl), import('./music-shell.js'), import('../rhine/entry-audio')])
+      .then(async ([result, player, terminal]) => {
+        if (!result.ok) throw new Error('Music panel unavailable');
+        const template = new DOMParser().parseFromString(await result.text(), 'text/html');
+        if (!template.querySelector('#dock') || !template.querySelector('#reading')) throw new Error('Music panel unavailable');
+        return { template, player, terminal };
+      }).catch(error => {
+        prepared = undefined;
+        throw error;
+      });
+    return prepared;
+  }
   async function openHere(action) {
-    const url=launcher.dataset.launchUrl;
-    const [result,player]=await Promise.all([fetch(url),import('./music-shell.js')]);
-    if (!result.ok) throw new Error('Music panel unavailable');
-    const template=new DOMParser().parseFromString(await result.text(),'text/html');
+    const { template, player, terminal } = await prepareInline();
     const dock=document.adoptNode(template.querySelector('#dock'));
     const reader=document.adoptNode(template.querySelector('#reading'));
     reader.hidden=true;
     reader.classList.add('inline-reader');
     dock.classList.add('inline-music');
+    dock.classList.toggle('is-hidden', root.dataset.dockFoot === 'hidden');
     launcher.replaceWith(reader,dock);
-    player.mountMusicShell({base:template.body.dataset.base, inline:true, action});
+    player.mountMusicShell({base:template.body.dataset.base, inline:true, action, destination, archiveAudio:terminal.audio});
+    if (destination || action === 'passive') return;
     const control=dock.querySelector(action==='library'?'#expand':'[data-act="'+action+'"]');
     control?.focus({preventScroll:true});
   }
 
   function launch(action) {
     if (document.querySelector('#viewport[data-catalog-url]')) {
-      opening ??= openHere(action).catch(() => openSeparate(action));
+      opening ??= openHere(action).catch(() => {
+        if (destination) location.assign(destination.href);
+        else openSeparate(action);
+      });
       return;
     }
     openSeparate(action);
@@ -62,7 +83,7 @@ if (launcher && window === window.top) {
       reader.searchParams.set('scene', scene.mode);
       reader.searchParams.set('record', scene.selected);
     }
-    const url = new URL(launcher.dataset.launchUrl, location.origin);
+    const url = new URL(launchUrl, location.origin);
     url.searchParams.set('read', reader.pathname + reader.search + reader.hash);
     url.searchParams.set('transport', action);
     const y = document.querySelector('.folio-scroll')?.scrollTop ?? window.scrollY;
@@ -82,11 +103,29 @@ if (launcher && window === window.top) {
     } else launch(action);
   });
   document.addEventListener('click', event => {
-    const link = event.target.closest?.('a[href]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || link.target === '_blank') return;
-    if (launcher.isConnected && link.origin === location.origin && link.pathname === launcher.dataset.launchUrl) {
+    const link = launcher.isConnected && clickedLink(event, document);
+    if (!link) return;
+    if (isMusicPage(new URL(link.href), rootBase)) {
       event.preventDefault();
       launch('library');
+      return;
     }
+    if (!link.closest('#stage[data-mode="archive"], #stage[data-mode="detail"]')) return;
+    const target = readableUrl(link.href, rootBase);
+    if (!target?.pathname.endsWith('/') || target.pathname === location.pathname) return;
+    event.preventDefault();
+    destination = target;
+    launch('passive');
   });
+  // Warm the reader only when the pointer or keyboard reaches a link out of the tape scene.
+  if (document.querySelector('#viewport[data-catalog-url]') && !navigator.connection?.saveData) {
+    const warm = event => {
+      const link = event.target.closest?.('#stage[data-mode="archive"] a[href], #stage[data-mode="detail"] a[href]');
+      if (!launcher.isConnected || !link || link.href === location.href || link.origin !== location.origin ||
+          !link.pathname.startsWith(rootBase) || link.pathname === location.pathname) return;
+      void prepareInline().catch(() => {});
+    };
+    document.addEventListener('pointerover', warm);
+    document.addEventListener('focusin', warm);
+  }
 }

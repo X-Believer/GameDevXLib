@@ -196,7 +196,7 @@ const requestedRecord = initialRecord();
 let locationTimer: ReturnType<typeof setTimeout> | undefined;
 
 function writeArchiveLocation() {
-  if (!interactiveLocation || mode === "boot") return;
+  if (!interactiveLocation || mode === "boot" || document.documentElement.hasAttribute("data-music-reading")) return;
   const url = new URL(location.href);
   const id = records[selected].id;
   if (url.searchParams.get("scene") === "archive" && url.searchParams.get("record") === id) return;

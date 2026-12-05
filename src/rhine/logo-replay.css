@@ -5,7 +5,7 @@
   padding: 0;
   min-width: 44px;
   min-height: 44px;
-  color: inherit;
+  color: #fff;
   background: none;
   border: 0;
   border-radius: 3px;
@@ -19,10 +19,14 @@
   height: auto;
   pointer-events: none;
 }
+.boot-logo svg { color: #fff; }
+[data-dark-surface="false"] :is(.archive-shelf-logo, .boot-logo) svg {
+  filter: drop-shadow(0 1px 2px #162026db);
+}
 .logo-replay svg text, .boot-logo svg text {
   font-family: GDXEntryBrand, MiSans, system-ui, sans-serif;
 }
-.logo-replay:hover, .logo-replay:active, .logo-replay[data-replaying] { color: #ddc69c; }
+.logo-replay:is(:hover, :active, [data-replaying]) svg { filter: drop-shadow(0 0 4px #e5d6b964); }
 .logo-replay:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
@@ -41,7 +45,6 @@
   left: 3.2%;
   translate: 0 -50%;
   width: 170px;
-  color: var(--theme-ink, #e2e9e5);
 }
 #stage[data-mode="archive"] .archive-shelf-logo { pointer-events: auto; }
 :is([data-layout="compact"], [data-layout="portrait"]) .archive-shelf-logo {

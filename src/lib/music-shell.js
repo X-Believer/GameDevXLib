@@ -2,12 +2,13 @@ import { musicAlbum, musicGame } from './music-labels.js';
 import { createPresetVolume } from './music-volume.js';
 import { bindMusicPreferences } from './music-preferences.js';
 import { readSpotifyLink, spotifySearchUrl } from './spotify-links.js';
+import { clickedLink, isMusicPage, readableUrl } from './music-navigation.js';
 
 import { createSpotifyPlayer } from './spotify-player.js';
 import { TerminalAudio } from '../rhine/audio';
 import './music-panel.css';
 
-export function mountMusicShell({base, inline = false, action:requestedAction}) {
+export function mountMusicShell({base, inline = false, action:requestedAction, destination, archiveAudio}) {
   const rootBase = base.replace(/en\/$/,'');
   let english = base !== rootBase;
   const lang = (zh,en) => english ? en : zh;
@@ -139,23 +140,16 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   });
   const initial = new URLSearchParams(location.search);
   const action = requestedAction || initial.get('transport') || 'library';
-
-  function readable(value) {
-    if (!value) return null;
-    try {
-      const url = new URL(value, location.origin);
-      const path = url.pathname;
-      if (url.origin === location.origin && path.startsWith(rootBase) && !/^(?:en\/)?music(?:\/index\.html|\/)?$/.test(path.slice(rootBase.length))) return url;
-    } catch {}
-    return null;
-  }
+  const readable = value => readableUrl(value, rootBase);
   const initialReader = readable(initial.get('read')) || new URL(base+'browse/', location.origin);
+  if (archiveAudio) reader.setAttribute('data-dock-owns-audio','');
   if (inline) history.replaceState({...history.state, gdxInlineHome:true}, '');
   else history.replaceState({reader:initialReader.href}, '', initialReader.href);
   let firstLoad = !inline;
   let activeDocument;
   let previousFocus;
   let pendingUrl;
+  let archiveUrl = location.href;
 
   function showDock(visible) {
     dock.classList.toggle('is-hidden', !visible);
@@ -208,10 +202,18 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   }
 
   function navigate(url, push) {
+    if (inline && !reader.hidden && url.href === archiveUrl) {
+      if (push) history.pushState({gdxInlineHome:true}, '', url.href);
+      pendingUrl = undefined;
+      setReaderVisible(false);
+      return;
+    }
+    if (inline && reader.hidden && push) archiveUrl = location.href;
     pendingUrl = url.href;
     if (push) history.pushState({reader:url.href}, '', url.href);
-    if (inline && reader.hidden) reader.src = url.href;
-    else reader.contentWindow.location.replace(url.href);
+    // The outer document owns history. Reusing the hidden reader must not add
+    // a second history entry for its previous document.
+    reader.contentWindow.location.replace(url.href);
     setReaderVisible(true);
   }
   const initialTitle = document.title;
@@ -227,16 +229,14 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   });
 
   function handleReaderClick(event, owner) {
-    const link = event.target.closest?.('a[href]');
-    if (!link || link.ownerDocument !== owner || event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || link.hasAttribute('download') ||
-        (link.target && link.target !== '_self')) return;
+    const link = clickedLink(event, owner);
+    if (!link) return;
     const target = new URL(link.href);
     if (target.origin !== location.origin) {
       if (owner !== document) {link.target='_blank';link.rel='noopener';}
       return;
     }
-    if ([rootBase+'music/',rootBase+'en/music/'].includes(target.pathname)) {
+    if (isMusicPage(target, rootBase)) {
       event.preventDefault();
       openPanel(true);
       return;
@@ -302,12 +302,14 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     const saved = localStorage.getItem('gdx-music-choice');
     index = Math.max(0,tracks.findIndex(el => trackKey(el) === saved));
   } catch {}
+  const inheritArchiveMusic = archiveAudio?.wantsMusic();
+  if (inheritArchiveMusic) index = tracks.indexOf(defaultMusic);
   let collection=initial.get('collection')==='spotify' || tracks[index].dataset.kind==='sp' ? 'sp' : 'local';
   try {
     const savedLink=readSpotifyLink(sessionStorage.getItem('gdx-spotify-link') || '');
     if (savedLink) setLinkedRow(savedLink);
   } catch {}
-  let localAudio, ambient, revision=0;
+  let localAudio, ambient=archiveAudio, revision=0;
   const spotify = createSpotifyPlayer({
     host:medium,
     progress:updateProgress,
@@ -323,7 +325,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
       }
     },
   });
-  let wantPlayback=false;
+  let wantPlayback=Boolean(inheritArchiveMusic);
   let seeking=false;
   function setPlaying(playing) {
     dock.toggleAttribute('data-playing',playing);
@@ -576,12 +578,14 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   }
 
   function configureAmbient(play) {
-    ambient.configure({sound:false, music:play, musicVolume:preferences.volume/100, soundVolume:0});
+    ambient.setPlaybackMusic(play, preferences.volume/100);
   }
   async function playAmbient() {
     const run=++revision;
-    ambient ??= new TerminalAudio({gesture:false});
-    ambient.setScene('archive');
+    if (!ambient) {
+      ambient = new TerminalAudio({gesture:false});
+      ambient.setScene('archive');
+    }
     wantPlayback=true;
     configureAmbient(true);
     message('loadingAmbient');
@@ -595,8 +599,9 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     if (nextIndex<0) return;
     const track=tracks[nextIndex].dataset;
     if (nextIndex===index && track.kind==='sp' && spotify.start(track)) return;
+    if (nextIndex===index && track.kind==='ambient' && wantPlayback) return;
     revision++;
-    window.dispatchEvent(new Event('gdx:music-override'));
+    if (!archiveAudio) window.dispatchEvent(new Event('gdx:music-override'));
     reader.setAttribute('data-dock-owns-audio','');
     reader.contentWindow.postMessage({type:'gdx:music-override'},location.origin);
     if (localAudio) {
@@ -607,7 +612,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
       previous.removeAttribute('src');
       previous.load();
     }
-    if (ambient) configureAmbient(false);
+    if (ambient && track.kind!=='ambient') configureAmbient(false);
     if (track.kind!=='sp') spotify.dispose();
     wantPlayback=true;
     index=nextIndex;
@@ -730,8 +735,21 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   });
   applyLocale(english);
   openPanel(action==='library');
+  if (inheritArchiveMusic) {
+    if (archiveAudio.stats().tracks) setPlaying(true);
+    else {
+      const run = revision;
+      void archiveAudio.unlock().then(available => {
+        if (run === revision && wantPlayback) setPlaying(available);
+      });
+    }
+  }
   if (action==='options') preferences.focus();
-  if(action==='start' && !startFavoriteQueue()) loadTrack(index);
+  if (action==='start') {
+    if (inheritArchiveMusic) pauseMusic();
+    else if (!startFavoriteQueue()) loadTrack(index);
+  }
   if(action==='previous'||action==='next') loadTrack(adjacentTrack(action==='previous'?-1:1));
-  if(!inline) reader.src=initialReader.href;
+  if (destination) navigate(destination,true);
+  else if (!inline) reader.src=initialReader.href;
 }

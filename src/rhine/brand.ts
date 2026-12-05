@@ -2,6 +2,7 @@
 // opening's moving stroke. Keep a single closed path for the dash timeline.
 export const bootMarkContour =
   "M58 18H105L155 55L205 18H252L181 72L252 126H205L155 89L105 126H58L129 72Z";
+export const whiteMarkDetails = "M65 56l18 14-18 14M260 60l-46 10 46 10";
 
 export const bootBrand = {
   name: "GAMEDEVXLIB",

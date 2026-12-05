@@ -8,12 +8,8 @@ const { headings } = Astro.props;
 const title = isEnglish ? 'Article outline' : '文章大纲';
 ---
 <details class="article-outline" data-article-outline data-pagefind-ignore>
-  <summary aria-label={title} title={title} aria-controls="reader-outline">
-    <svg width="20" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 4h12v17l-6-4-6 4zM9 8h6m-6 3h6"/>
-    </svg>
-    <span>{title}</span>
-    <svg class="pull" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
+  <summary aria-label={title} aria-controls="reader-outline">
+    <span class="bookmark-paper" aria-hidden="true"></span>
   </summary>
   <nav class="outline-panel" id="reader-outline" aria-label={title}>
     <strong class="outline-title">{title}</strong>
@@ -101,24 +97,46 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
   }
   :global(.reader :is(#reader-start,#reader-sources,.prose h2,.prose h3)) {scroll-margin-top:3.5rem}
   .article-outline summary {
-    display:flex;
-    align-items:center;
-    gap:.4rem;
-    min-block-size:44px;
-    padding-inline:.55rem .7rem;
+    position:relative;
+    display:block;
+    inline-size:44px;
+    block-size:44px;
+    overflow:hidden;
     list-style:none;
-    border-inline:1px solid #c6ac792e;
-    background:linear-gradient(#273438, #1b272c);
-    color:#dec99f;
-    font-size:.875rem;
     cursor:pointer;
+    touch-action:manipulation;
   }
   .article-outline summary::-webkit-details-marker {display:none}
-  .article-outline summary .pull {transition:transform .27s cubic-bezier(.2,.72,.2,1)}
-  .article-outline[open] .pull {transform:rotate(180deg)}
-  .article-outline[open] summary,
-  .article-outline summary:hover,
-  .article-outline summary:focus-visible {color:#f7e3bf; background:#303c3e}
+  .article-outline summary::before {
+    content:'';
+    position:absolute;
+    inset:0 2px auto;
+    height:4px;
+    z-index:1;
+    background:#141d22;
+    border-bottom:1px solid #818775;
+    box-shadow:0 2px 3px #0b1015b3;
+  }
+  .bookmark-paper {
+    position:absolute;
+    inset:-10px 7px auto;
+    block-size:43px;
+    clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+    background:
+      repeating-linear-gradient(97deg, #fff1c915 0 1px, transparent 1px 4px),
+      linear-gradient(#9c8155, #dec89d 30%, #cdb180 98%);
+    box-shadow:inset 1px 0 #f0d9ac, inset -1px 0 #a08458;
+    transition:transform 260ms cubic-bezier(.2,.8,.24,1);
+  }
+  .bookmark-paper::after {
+    content:'';
+    position:absolute;
+    inset:19px 7px auto;
+    block-size:6px;
+    border-block:1px solid #705933b3;
+  }
+  .article-outline:not([open]) summary:is(:hover,:focus-visible) .bookmark-paper {transform:translateY(3px)}
+  .article-outline[open] .bookmark-paper {transform:translateY(10px)}
   .article-outline :is(summary,a):focus-visible {outline: 2px solid #f1d7a4; outline-offset: -3px}
   .outline-panel {
     position:absolute;
@@ -136,11 +154,11 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     box-shadow:0 16px 34px #080e14bf;
     z-index:2;
   }
-  .article-outline[open] .outline-panel {animation:outline-enter 310ms cubic-bezier(.2,.72,.2,1) both}
+  .article-outline[open] .outline-panel {animation:outline-enter 280ms 65ms cubic-bezier(.2,.72,.2,1) both}
   @keyframes outline-enter {
-    from {clip-path:inset(0 0 100%); opacity:.5; transform:translateY(-5px)}
+    from {clip-path:inset(0 0 100%); opacity:.5}
     65% {opacity:1}
-    to {clip-path:inset(0 -34px -44px); opacity:1; transform:translateY(0)}
+    to {clip-path:inset(0 -34px -44px); opacity:1}
   }
   .outline-title {display:block; margin:0 1rem; padding:.75rem .45rem .55rem; color:#e8cf9e; border-bottom:1px solid #50616a; font-size:1rem}
   .outline-panel ol {margin:0;padding:.25rem 1rem .65rem;list-style:none}
@@ -157,7 +175,11 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
   .outline-subheading {padding-inline-start: .9rem}
   @media (prefers-reduced-motion: reduce) {
     .article-outline[open] .outline-panel {animation:none}
-    .article-outline summary .pull {transition:none}
+    .bookmark-paper {transition:none}
+  }
+  @media (forced-colors: active) {
+    .bookmark-paper {forced-color-adjust:none; background:CanvasText}
+    .bookmark-paper::after {border-color:Canvas}
   }
   @media print { :global(.reader-tools) {display:none} }
 </style>

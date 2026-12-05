@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({ options: {
   site: {type:'string'}, playwright: {type:'string'}, edge: {type:'string'},
-  tracks: {type:'string'}, width: {type:'string'}, bilingual: {type:'boolean'}, live: {type:'boolean'},
+  tracks: {type:'string'}, width: {type:'string'}, bilingual: {type:'boolean'}, live: {type:'boolean'}, 'archive-only': {type:'boolean'},
 } });
 if (!values.site) throw Error('Pass --site http://localhost:<port>/GameDevXLib/');
 const base = new URL(values.site.endsWith('/') ? values.site : values.site + '/');
@@ -780,11 +780,16 @@ async function checkInlineArchive() {
     if (request.resourceType()==='document' && request.frame()===page.mainFrame()) requests.push(request.url());
   });
   await page.addInitScript(()=>{
-    window.archiveProbe={prewarm:0, loopStarts:0};
+    window.archiveProbe={prewarm:0, loopStarts:0, loopStops:0};
     const start=AudioBufferSourceNode.prototype.start;
+    const stop=AudioBufferSourceNode.prototype.stop;
     AudioBufferSourceNode.prototype.start=function(...args) {
       if (this.loop) window.archiveProbe.loopStarts++;
       return start.apply(this,args);
+    };
+    AudioBufferSourceNode.prototype.stop=function(...args) {
+      if (this.loop) window.archiveProbe.loopStops++;
+      return stop.apply(this,args);
     };
     addEventListener('gdx-rhine-prewarmed',()=>{ window.archiveProbe.prewarm=performance.now(); });
   });
@@ -815,7 +820,44 @@ async function checkInlineArchive() {
     await page.waitForFunction(()=>window.rhine.stats().mode==='archive');
     assert.equal(await page.evaluate(()=>window.archiveProbe.loopStarts),3);
 
-    await launcher.locator('[data-act=library]').click();
+    const full=page.locator('#record-full');
+    const firstArticle=new URL(await full.getAttribute('href'),base).href;
+    let finishArticle;
+    const slowArticle=new Promise(resolve=>{finishArticle=resolve;});
+    await page.route(firstArticle,async route=>{
+      await slowArticle;
+      await route.continue();
+    });
+    try {
+      await full.click({noWaitAfter:true});
+      await page.locator('#reading.inline-reader').waitFor({timeout:7000});
+      await page.waitForURL(firstArticle,{waitUntil:'commit'});
+      assert.equal(requests.length,1,'First article should preserve the top-level document');
+      assert.equal(await page.evaluate(()=>window.archiveProbe.loopStops),0,'The default stems stopped before the article loaded');
+    } finally {finishArticle();}
+    const articleFrame=page.frameLocator('#reading');
+    await articleFrame.locator('article.reader').waitFor();
+    await articleFrame.locator('.annotations-toggle').waitFor();
+    assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),3);
+    assert.deepEqual(await page.evaluate(()=>[window.archiveProbe.loopStarts,window.archiveProbe.loopStops]),[3,0]);
+    assert.equal(await page.locator('#now').textContent(),'默认背景音乐');
+    await page.locator('#dock[data-playing]').waitFor();
+
+    // Video launch must pause even the inherited default track. Resume on the same engine.
+    const video=articleFrame.locator('.screening summary');
+    if (await video.count()) {
+      await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({body:'<title>QA screening</title>',contentType:'text/html'}));
+      await video.click();
+      await articleFrame.locator('button[data-video]').click();
+      await page.locator('#dock[data-playing]').waitFor({state:'hidden'});
+      assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),0);
+      await page.locator('#dock [data-act=start]').click();
+      await page.locator('#dock[data-playing]').waitFor();
+      assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),3);
+    }
+    await page.goBack({waitUntil:'commit'});
+    await page.waitForFunction(()=>document.querySelector('#reading').hidden);
+    await page.locator('#dock [data-act=library]').click();
     await page.locator('#dock.inline-music').waitFor();
     assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),3);
     await page.mouse.click(480,24);
@@ -852,19 +894,21 @@ async function checkInlineArchive() {
     await page.waitForFunction(()=>document.querySelector('#reading').hidden);
     assert.equal(await page.evaluate(()=>window.rhine.stats().selected),record);
     assert(await page.locator('#dock[data-playing]').count());
-    report.inlineArchive={earlyPreload:true, renderedBeforeCut:true, sameCanvas:true, restoredDefault:true, persistentAcrossReading:true};
+    report.inlineArchive={earlyPreload:true, renderedBeforeCut:true, sameCanvas:true, firstArticleKeepsStems:true, restoredDefault:true, persistentAcrossReading:true};
   } finally {await page.close();}
 }
 
 try {
-  await checkReadingPosition();
-  await checkControls();
-  await checkOpenTracks();
-  await checkVolumeFallback();
-  await checkSpotifyDiscovery();
-  await checkRecovery();
-  await checkSpotifyQueue();
-  await checkFavorites();
+  if (!values['archive-only']) {
+    await checkReadingPosition();
+    await checkControls();
+    await checkOpenTracks();
+    await checkVolumeFallback();
+    await checkSpotifyDiscovery();
+    await checkRecovery();
+    await checkSpotifyQueue();
+    await checkFavorites();
+  }
   await checkInlineArchive();
   if(values.live) await checkLive();
   console.log(JSON.stringify(report,null,2));

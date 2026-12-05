@@ -273,6 +273,8 @@ export class TerminalAudio {
     soundVolume: 0.55,
     musicVolume: 0.5,
   };
+  private terminalPrefs = this.prefs;
+  private playbackMusic?: Pick<AudioPreferences, "music" | "musicVolume">;
   private context?: AudioContext;
   private effects?: GainNode;
   private musicBus?: GainNode;
@@ -356,12 +358,23 @@ export class TerminalAudio {
     else if (this.unlocked && !this.entryPending) void this.activate();
   };
   configure(prefs: AudioPreferences) {
-    this.prefs = {
+    this.terminalPrefs = {
       sound: !!prefs.sound,
       music: !!prefs.music,
       soundVolume: clamp(prefs.soundVolume),
       musicVolume: clamp(prefs.musicVolume),
     };
+    this.applyPreferences();
+  }
+  setPlaybackMusic(play: boolean, volume: number) {
+    this.playbackMusic = { music: play, musicVolume: clamp(volume) };
+    this.applyPreferences();
+  }
+  wantsMusic() {
+    return this.unlocked && this.prefs.music && !this.musicMuted && !this.entryPending;
+  }
+  private applyPreferences() {
+    this.prefs = { ...this.terminalPrefs, ...this.playbackMusic };
     if (this.context) {
       rampLevel(
         this.effects!.gain,
