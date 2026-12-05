@@ -64,8 +64,8 @@
   box-sizing: border-box;
   position: relative;
   padding: 22px 30px 22px 34px;
-  background: linear-gradient(100deg, rgb(15 26 33 / 97%) 0%, rgb(20 31 38 / 92%) 62%, rgb(20 31 38 / 74%) 100%);
-  color: #eff4f2;
+  background: var(--light-archive-overlay, linear-gradient(100deg, rgb(15 26 33 / 97%) 0%, rgb(20 31 38 / 92%) 62%, rgb(20 31 38 / 74%) 100%));
+  color: var(--light-ink, #eff4f2);
   text-align: left;
 }
 .selected-record::before {
@@ -85,14 +85,14 @@
   letter-spacing: .09em;
 }
 #record-accession {
-  color: #b1c1c5;
+  color: var(--light-muted, #b1c1c5);
   font: max(12px, var(--terminal-min-text, 0px))/1.5 ui-monospace, monospace;
   letter-spacing: .14em;
   white-space: nowrap;
 }
 #record-heading {
   margin: 13px 0 10px;
-  color: #f2f5f2;
+  color: var(--light-ink, #f2f5f2);
   font: 650 40px/1.3 MiSans, system-ui, sans-serif;
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
@@ -107,17 +107,17 @@
   align-items: baseline;
   min-width: 0;
   margin: 0;
-  color: #c3d0d2;
+  color: var(--light-muted, #c3d0d2);
   font: max(15px, var(--terminal-min-text, 0px))/1.55 MiSans, system-ui, sans-serif;
 }
-.record-credit > span { flex: none; color: #aabac0; }
+.record-credit > span { flex: none; color: var(--light-muted, #aabac0); }
 .record-credit a {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #6a7f87;
+  text-decoration-color: var(--light-line, #6a7f87);
   text-underline-offset: .21em;
 }
 .record-actions {
@@ -145,13 +145,13 @@
   color: var(--archive-accent);
 }
 #stage[data-mode="archive"] .record-actions .read-file:hover { text-decoration: underline; text-underline-offset: .24em; }
-#stage[data-mode="archive"] #record-full { color: #e4ecec; }
+#stage[data-mode="archive"] #record-full { color: var(--light-ink, #e4ecec); }
 #stage[data-mode="archive"] #record-full[hidden] { display: none; }
 .record-actions .read-file > span { color: inherit; font-size: max(19px, var(--terminal-min-text, 0px)); }
 .record-actions a:hover, .record-credit a:hover { text-decoration: underline; }
 .record-actions a, .record-credit a { pointer-events: auto; }
 #stage[data-mode="archive"] .selected-record :focus-visible {
-  outline: 2px solid #f4dab3;
+  outline: 2px solid var(--light-accent, #f4dab3);
   outline-offset: 3px;
 }
 #stage[data-mode="archive"][data-layout="compact"] .archive-callout {

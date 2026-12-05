@@ -92,8 +92,8 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     position:absolute;
     inset:0 -1rem;
     z-index:-1;
-    background:#141d22;
-    border-bottom:1px solid #263941;
+    background:var(--light-surface, #141d22);
+    border-bottom:1px solid var(--light-line, #263941);
   }
   :global(.reader :is(#reader-start,#reader-sources,.prose h2,.prose h3)) {scroll-margin-top:3.5rem}
   .article-outline summary {
@@ -113,8 +113,8 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     inset:0 2px auto;
     height:4px;
     z-index:1;
-    background:#141d22;
-    border-bottom:1px solid #818775;
+    background:var(--light-surface, #141d22);
+    border-bottom:1px solid var(--light-line, #818775);
     box-shadow:0 2px 3px #0b1015b3;
   }
   .bookmark-paper {
@@ -137,7 +137,7 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
   }
   .article-outline:not([open]) summary:is(:hover,:focus-visible) .bookmark-paper {transform:translateY(3px)}
   .article-outline[open] .bookmark-paper {transform:translateY(10px)}
-  .article-outline :is(summary,a):focus-visible {outline: 2px solid #f1d7a4; outline-offset: -3px}
+  .article-outline :is(summary,a):focus-visible {outline: 2px solid var(--light-accent, #f1d7a4); outline-offset: -3px}
   .outline-panel {
     position:absolute;
     inset-inline-start:0;
@@ -146,12 +146,12 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     max-block-size:min(var(--outline-limit, 50dvh), 34rem);
     overflow:auto;
     overscroll-behavior:contain;
-    background:linear-gradient(150deg, #1b2930, #131f27 75%);
-    color:#e7eeec;
-    border:1px solid #58615a;
-    border-top:2px solid #ddc69c;
+    background:linear-gradient(150deg, var(--light-panel, #1b2930), var(--light-surface, #131f27) 75%);
+    color:var(--light-ink, #e7eeec);
+    border:1px solid var(--light-line, #58615a);
+    border-top:2px solid var(--light-accent, #ddc69c);
     border-radius:0 0 .45rem .45rem;
-    box-shadow:0 16px 34px #080e14bf;
+    box-shadow:0 16px 34px var(--light-shadow, #080e14bf);
     z-index:2;
   }
   .article-outline[open] .outline-panel {animation:outline-enter 280ms 65ms cubic-bezier(.2,.72,.2,1) both}
@@ -160,18 +160,18 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     65% {opacity:1}
     to {clip-path:inset(0 -34px -44px); opacity:1}
   }
-  .outline-title {display:block; margin:0 1rem; padding:.75rem .45rem .55rem; color:#e8cf9e; border-bottom:1px solid #50616a; font-size:1rem}
+  .outline-title {display:block; margin:0 1rem; padding:.75rem .45rem .55rem; color:var(--light-accent, #e8cf9e); border-bottom:1px solid var(--light-line, #50616a); font-size:1rem}
   .outline-panel ol {margin:0;padding:.25rem 1rem .65rem;list-style:none}
   .outline-panel a {
     display: flex;
     align-items: center;
     min-block-size: 40px;
     padding: .35rem .5rem;
-    border-bottom: 1px solid #30434d;
+    border-bottom: 1px solid var(--light-line, #30434d);
     font-size: .95rem;
     overflow-wrap: anywhere;
   }
-  .outline-panel a:hover {background: #24353e; color: #f1d7a4}
+  .outline-panel a:hover {background: var(--light-raised, #24353e); color: var(--light-accent, #f1d7a4)}
   .outline-subheading {padding-inline-start: .9rem}
   @media (prefers-reduced-motion: reduce) {
     .article-outline[open] .outline-panel {animation:none}

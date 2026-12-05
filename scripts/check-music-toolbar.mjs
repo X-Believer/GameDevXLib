@@ -842,6 +842,15 @@ async function checkInlineArchive() {
     assert.deepEqual(await page.evaluate(()=>[window.archiveProbe.loopStarts,window.archiveProbe.loopStops]),[3,0]);
     assert.equal(await page.locator('#now').textContent(),'默认背景音乐');
     await page.locator('#dock[data-playing]').waitFor();
+    await articleFrame.locator('.settings-open').click();
+    const theme=articleFrame.locator('#page-settings');
+    await theme.getByRole('button',{name:'浅色',exact:true}).click();
+    await page.waitForFunction(()=>document.documentElement.dataset.siteTheme==='light');
+    assert.equal(await page.locator('#dock').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(255, 253, 248)');
+    await theme.getByRole('button',{name:'深色',exact:true}).click();
+    await page.waitForFunction(()=>document.documentElement.dataset.siteTheme==='dark');
+    await theme.getByRole('button',{name:'关闭设置',exact:true}).click();
+    assert.deepEqual(await page.evaluate(()=>[window.archiveProbe.loopStarts,window.archiveProbe.loopStops]),[3,0]);
 
     // Video launch must pause even the inherited default track. Resume on the same engine.
     const video=articleFrame.locator('.screening summary');

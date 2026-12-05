@@ -80,30 +80,30 @@ const projects = [
 </Layout>
 
 <style>
-  .workbench { max-width: 70rem; margin: clamp(1rem, 3vw, 2.8rem) auto clamp(3rem, 6vw, 6rem); color: #e7eff0; }
+  .workbench { max-width: 70rem; margin: clamp(1rem, 3vw, 2.8rem) auto clamp(3rem, 6vw, 6rem); color: var(--light-ink, #e7eff0); }
   .bench-head { margin-bottom: clamp(1.2rem, 2.6vw, 2.1rem); }
   .back { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; color: #c2ced3; }
   .headline { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .15rem 1rem; }
-  .headline a { display: inline-flex; align-items: center; min-height: 44px; color: #d7bd93; font-size: .9rem; }
+  .headline a { display: inline-flex; align-items: center; min-height: 44px; color: var(--light-accent, #d7bd93); font-size: .9rem; }
   h1, h2, h3, p { margin: 0; }
   h1 { font-size: clamp(2.35rem, 5vw, 4.2rem); line-height: 1.13; letter-spacing: -.055em; }
   h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.4; letter-spacing: -.025em; }
   h3 { font-size: clamp(1.03rem, 1.5vw, 1.25rem); line-height: 1.45; }
   .browser-labs > h2 { margin-bottom: .65rem; }
-  .web-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border: 1px solid #425b6b; background: #111e29; }
-  .station { min-width: 0; padding: clamp(.9rem, 2.5vw, 1.7rem); background-color: #152632; background-image: linear-gradient(#91b4c30e 1px, transparent 1px), linear-gradient(90deg, #91b4c30e 1px, transparent 1px); background-size: 24px 24px; }
+  .web-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border: 1px solid var(--light-line, #425b6b); background: var(--light-surface, #111e29); }
+  .station { min-width: 0; padding: clamp(.9rem, 2.5vw, 1.7rem); background-color: var(--light-panel, #152632); background-image: linear-gradient(var(--light-grid, #91b4c30e) 1px, transparent 1px), linear-gradient(90deg, var(--light-grid, #91b4c30e) 1px, transparent 1px); background-size: 24px 24px; }
   .station :global(.entry-study) { position: static; width: 100%; margin: 0; padding: 0; transform: none; border: 0; }
   .station :global(.entry-study header) { flex-direction: column; align-items: flex-start; }
   .station :global(.entry-study h3) { font-size: clamp(1.4rem, 2.25vw, 2rem); }
   .station :global(.study-diagram) { max-width: 29rem; margin-inline: auto; }
   .station :global(.study-readout) { min-height: 1.55em; }
-  .web-list { display: grid; grid-auto-rows: 1fr; border-inline-start: 1px solid #425b6b; }
+  .web-list { display: grid; grid-auto-rows: 1fr; border-inline-start: 1px solid var(--light-line, #425b6b); }
   .web-list a { display: grid; align-content: center; gap: .55rem; padding: clamp(1rem, 2.6vw, 2.1rem); }
-  .web-list a + a { border-top: 1px solid #425b6b; }
+  .web-list a + a { border-top: 1px solid var(--light-line, #425b6b); }
   .web-list h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
-  .web-list h3 span { font-size: 1.1rem; color: #dfbe86; }
+  .web-list h3 span { font-size: 1.1rem; color: var(--light-accent, #dfbe86); }
   .workbench p { color: #b4c5ce; line-height: 1.65; }
-  .web-list a:hover, .web-list a:focus-visible { background-color: #1c303e; }
+  .web-list a:hover, .web-list a:focus-visible { background-color: var(--light-raised, #1c303e); }
   .engine-labs { margin-top: clamp(1.8rem,4vw,3.4rem); }
   .engine-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: .8rem; }
   .engine-head p, .project-copy p { font-size: .93rem; }
@@ -113,11 +113,11 @@ const projects = [
   .project-copy p { margin-top: .14rem; }
   .project-actions { display: flex; align-items: center; gap: 1.15rem; }
   .project-actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .9rem; color: #c6d7e0; }
-  .project-actions .zip { color: #e6c994; }
+  .project-actions .zip { color: var(--light-accent, #e6c994); }
   .project-actions a:hover, .back:hover { text-decoration: underline; text-underline-offset: .25em; }
   @media(max-width: 690px) {
     .web-grid { grid-template-columns: 1fr; }
-    .web-list { grid-template-rows: auto auto; border-inline-start: 0; border-top: 1px solid #425b6b; }
+    .web-list { grid-template-rows: auto auto; border-inline-start: 0; border-top: 1px solid var(--light-line, #425b6b); }
     .web-list a { gap: .25rem; }
     .engine-labs li { align-items: flex-start; }
   }

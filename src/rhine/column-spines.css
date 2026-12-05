@@ -8,7 +8,7 @@
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: stretch;
   gap: 3px;
-  background: #14212aec;
+  background: var(--light-panel, #14212aec);
 }
 #stage .spine-pages {
   display: grid;
@@ -24,7 +24,7 @@
   color: var(--archive-accent);
   font-size: 26px;
 }
-#stage .spine-step:hover { color: #fff1d7; }
+#stage .spine-step:hover { color: var(--light-ink, #fff1d7); }
 #stage .spine-index .spine-tab {
   position: relative;
   display: grid;
@@ -45,17 +45,17 @@
 }
 #stage .spine-tab span { overflow-wrap: anywhere; }
 #stage .spine-index small {
-  color: #adbec1;
+  color: var(--light-muted, #adbec1);
   font: max(13px, var(--terminal-min-text, 0px))/1.2 MiSans, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 #stage .spine-tab:hover span { text-decoration: underline; text-underline-offset: .25em; }
 #stage .spine-tab[aria-pressed="true"] {
   border-block-start-color: var(--archive-accent);
-  color: #fff1d7;
+  color: var(--light-ink, #fff1d7);
 }
 #stage .spine-tab[aria-pressed="true"] small { color: var(--archive-accent); }
-#stage .spine-index :is(.spine-tab,.spine-step):focus-visible { outline: 2px solid #fff1d7; outline-offset: 2px; z-index: 1; }
+#stage .spine-index :is(.spine-tab,.spine-step):focus-visible { outline: 2px solid var(--light-ink, #fff1d7); outline-offset: 2px; z-index: 1; }
 #stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-index .spine-tab {
   min-height: 44px; padding: 3px 5px; gap: 2px; font-size: max(12px, var(--terminal-min-text, 0px));
 }

@@ -27,17 +27,17 @@ const label = isEnglish ? 'Enter fullscreen' : '进入全屏';
   button {
     display:grid; place-items:center; min-inline-size:44px; min-block-size:44px;
     padding:0; border:0; border-radius:3px; background:transparent;
-    color:#dfc396; cursor:pointer; touch-action:manipulation;
+    color:var(--light-accent, #dfc396); cursor:pointer; touch-action:manipulation;
   }
-  button:hover { color:#f1dfb8; }
-  button:focus-visible { outline:2px solid #dfc396; outline-offset:2px; }
+  button:hover { color:var(--light-accent, #f1dfb8); }
+  button:focus-visible { outline:2px solid var(--light-accent, #dfc396); outline-offset:2px; }
   svg { inline-size:20px; block-size:20px; pointer-events:none; }
   .exit, [data-active] .enter { display:none; }
   [data-active] .exit { display:inline; }
   .fullscreen-status {
     position:absolute; z-index:96; inset-block-start:100%; inset-inline-end:0;
     width:min(17rem, calc(100vw - 2rem)); margin:.4rem 0 0; padding:.6rem .75rem;
-    background:#18242b; color:#f1e7d2; border:1px solid #62737a; border-radius:3px;
+    background:var(--light-surface, #18242b); color:var(--light-ink, #f1e7d2); border:1px solid var(--light-line, #62737a); border-radius:3px;
     font:13px/1.45 system-ui,sans-serif;
   }
   .page-fullscreen[data-active]:not(.home-fullscreen) :is(button,.fullscreen-status) {

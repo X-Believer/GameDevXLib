@@ -74,6 +74,7 @@ let workbench: Workbench | undefined;
 import { ArchivePlayground } from "./archive-playground";
 import { ARRAY_OPENING_END, openingShowsDetail } from "./wallpaper-opening";
 import { paintTheme, themeSettingsMarkup } from "./theme-ui";
+import { applySiteTheme, terminalSettingsKey } from "../lib/site-theme.js";
 let playground: ArchivePlayground | undefined;
 import { WallpaperEffects } from "./wallpaper-effects";
 import { WallpaperBackground } from "./wallpaper-background";
@@ -298,7 +299,7 @@ const storedPrefs = readLocal<
     motion: StoredMotion;
     motionPreset: MotionPreset;
   }>
->("GameDevXLib:rhine-settings:v1", {});
+>(terminalSettingsKey, {});
 const initialMotion = createMotionPreferences(
   storedPrefs.motion,
   storedPrefs.reduced ??
@@ -430,7 +431,7 @@ function recordAccess() {
 }
 function saveAudioPrefs() {
   try {
-    localStorage.setItem("GameDevXLib:rhine-settings:v1", JSON.stringify(prefs));
+    localStorage.setItem(terminalSettingsKey, JSON.stringify(prefs));
   } catch {}
   configureAudio();
 }
@@ -458,18 +459,7 @@ function savePrefs() {
     bookmarkFeedback?.cancel();
   }
   scene?.setMotion(prefs.motion);
-  scene?.setTheme(
-    prefs.colorTheme === "dark",
-    !motionActive("surfaceTransitions") || !started,
-  );
-  document
-    .querySelectorAll<HTMLElement>("[data-color-theme]")
-    .forEach((button) =>
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.colorTheme === prefs.colorTheme),
-      ),
-    );
+  syncTheme();
   scene?.setSuperPerformance(superPerformanceEnabled());
   viewer?.setSuperPerformance(superPerformanceEnabled());
   scene?.setQuality(effectiveRenderQuality());
@@ -1185,6 +1175,18 @@ document.addEventListener("change", (e) => {
     audio.play("confirm");
   }
 });
+function syncTheme() {
+  scene?.setTheme(prefs.colorTheme === "dark", !motionActive("surfaceTransitions") || !started);
+  for (const button of document.querySelectorAll<HTMLElement>("[data-color-theme]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.colorTheme === prefs.colorTheme));
+  }
+}
+document.addEventListener("gdx:site-theme", (event) => {
+  const theme = (event as CustomEvent<"light" | "dark">).detail;
+  if (isWallpaper || prefs.colorTheme === theme) return;
+  prefs.colorTheme = theme;
+  syncTheme();
+});
 document.addEventListener("click", (e) => {
   const themeButton = (e.target as Element).closest<HTMLElement>(
     "[data-color-theme]",
@@ -1193,6 +1195,7 @@ document.addEventListener("click", (e) => {
     prefs.colorTheme =
       themeButton.dataset.colorTheme === "dark" ? "dark" : "light";
     savePrefs();
+    if (!isWallpaper) applySiteTheme(prefs.colorTheme);
     return;
   }
   if (!started) return;

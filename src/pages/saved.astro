@@ -1,20 +1,40 @@
 ---
 import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
 import {notes} from '../lib/catalog.js';
-import {sitePath,notePath} from '../lib/paths.js';
+import {isEnglish,sitePath,notePath} from '../lib/paths.js';
 const entries=notes.map(n=>({id:n.id,title:n.title,kind:n.kind,href:notePath(n.id)}));
 ---
 <Layout title="我的阅读清单" active="阅读清单">
   <section class="library"><h1>我的阅读清单</h1><p>收藏保存在当前浏览器。最近加入的资料排在最前。</p>
     <p role="status" id="saved-summary"></p><ol id="saved-results"></ol><a id="saved-browse" href={sitePath('library/')}>浏览资料库</a><noscript>启用 JavaScript 后可以管理阅读清单。</noscript>
+    <template id="saved-remove-icon"><Icon name="trash" size={20} /></template>
+    <dialog id="saved-confirm" aria-labelledby="saved-confirm-label">
+      <p id="saved-confirm-label">{isEnglish ? 'Remove this article from your reading list?' : '要从阅读清单移出这篇档案吗？'}</p>
+      <form method="dialog">
+        <button type="submit" value="cancel" autofocus>{isEnglish ? 'Cancel' : '取消'}</button>
+        <button type="button" data-confirm-removal>{isEnglish ? 'Remove' : '确认移出'}</button>
+      </form>
+    </dialog>
   </section>
 </Layout>
 <script type="application/json" id="saved-catalog" set:html={JSON.stringify(entries).replace(/</g,'\\u003c')}></script>
 <style>
-ol{padding:0;list-style:none}li:global(.saved-row){border-bottom:1px solid #536166;display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.8rem 0}ol :global(a){text-decoration:underline}ol :global(button){border:1px solid #536166;color:#E0E3DC;background:#202A2F;cursor:pointer;white-space:nowrap;padding:.4rem .75rem}
+ol{padding:0;list-style:none}
+li:global(.saved-row){border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.8rem 0}
+ol :global(a){text-decoration:underline}
+ol :global(button){display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;color:var(--accent);background:none;cursor:pointer}
+ol :global(button:hover){color:var(--light-danger,#ffbfab)}
+dialog{width:min(22rem,calc(100% - 2rem));padding:1rem;background:var(--input);color:var(--text);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:.3rem}
+dialog::backdrop{background:#11181b80}
+dialog p{margin:0 0 .4rem}
+dialog form{display:flex;justify-content:flex-end;gap:.8rem}
+dialog button{min-height:44px;background:none;border:0;color:var(--accent);cursor:pointer}
+dialog button:hover{text-decoration:underline}
 </style>
 <script>
 import {savedEntries,toggleSaved,watchList} from '../lib/reading-list.js';
+import {isEnglish} from '../lib/paths.js';
 type Note={id:string;title:string;kind:string;href:string};
 const all:Note[]=JSON.parse(document.getElementById('saved-catalog')!.textContent!);
 const catalog=new Map(all.map(n=>[n.id,n]));
@@ -22,6 +42,21 @@ const list=document.getElementById('saved-results')!, status=document.getElement
 type FocusTarget = { id: string; index: number; control: 'a' | 'button' };
 const browse = document.getElementById('saved-browse')!;
 let lastOrder: string | undefined;
+const confirm = document.querySelector<HTMLDialogElement>('#saved-confirm')!;
+const trash = document.querySelector<HTMLTemplateElement>('#saved-remove-icon')!;
+let pendingRemoval: FocusTarget | undefined;
+confirm.querySelector('[data-confirm-removal]')!.addEventListener('click', () => {
+  const target = pendingRemoval;
+  pendingRemoval = undefined;
+  confirm.close();
+  if (!target || !savedEntries().includes(target.id)) return;
+  try {
+    toggleSaved(target.id);
+    draw(target);
+  } catch {
+    status.textContent = isEnglish ? 'This browser did not allow local saving.' : '浏览器未允许本地保存。';
+  }
+});
 
 function activeRow(): FocusTarget | undefined {
   const active = document.activeElement;
@@ -65,15 +100,13 @@ function draw(target?: FocusTarget) {
 
     const remove = document.createElement('button');
     remove.type = 'button';
-    remove.textContent = '移出';
-    remove.setAttribute('aria-label', '移出 ' + note.title);
+    remove.append(trash.content.cloneNode(true));
+    const label = (isEnglish ? 'Remove ' : '移出 ') + note.title;
+    remove.setAttribute('aria-label', label);
+    remove.title = label;
     remove.addEventListener('click', () => {
-      try {
-        toggleSaved(note.id);
-        draw({ id: note.id, index, control: 'button' });
-      } catch {
-        status.textContent = '浏览器未允许本地保存。';
-      }
+      pendingRemoval = { id: note.id, index, control: 'button' };
+      confirm.showModal();
     });
     row.append(link, remove);
     return row;

@@ -1,0 +1,21 @@
+:root[data-site-theme="light"] {
+  --site-scheme: light;
+  --light-page: #f4f1ea;
+  --light-surface: #fffdf8;
+  --light-panel: #ebe7dc;
+  --light-blue-panel: #e4ebeb;
+  --light-input: #fbfaf6;
+  --light-raised: #dce7e7;
+  --light-ink: #191f20;
+  --light-muted: #46585d;
+  --light-line: #9daaa7;
+  --light-rule: #c4cdca;
+  --light-accent: #74501f;
+  --light-accent-fill: #ecdbb5;
+  --light-accent-ink: #3a2c15;
+  --light-danger: #983e2c;
+  --light-grid: #6d8b8e22;
+  --light-shadow: #2535352e;
+  --light-archive-overlay: linear-gradient(100deg, rgb(255 253 248 / 98%), rgb(244 241 234 / 91%));
+  color-scheme: light;
+}

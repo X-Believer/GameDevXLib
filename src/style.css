@@ -1,12 +1,12 @@
 :root {
-  color-scheme: dark;
-  --bg: #11181b;
-  --panel: #202a2f;
-  --input: #2a363b;
-  --text: #e0e3dc;
-  --muted: #a6b0b1;
-  --line: #536166;
-  --accent: #c5a16b;
+  color-scheme: var(--site-scheme, dark);
+  --bg: var(--light-page, #11181b);
+  --panel: var(--light-panel, #202a2f);
+  --input: var(--light-input, #2a363b);
+  --text: var(--light-ink, #e0e3dc);
+  --muted: var(--light-muted, #a6b0b1);
+  --line: var(--light-line, #536166);
+  --accent: var(--light-accent, #c5a16b);
   font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -86,6 +86,9 @@ summary {
   stroke: #fff;
   stroke-width: 20;
   stroke-linejoin: bevel;
+}
+[data-site-theme="light"] .brand-mark {
+  filter: drop-shadow(0 0 1px #24363a) drop-shadow(0 1px 1px #24363a);
 }
 .bar nav {
   gap: clamp(14px, 2.4vw, 36px);
@@ -283,8 +286,8 @@ footer.shell {
   overflow-wrap: anywhere;
 }
 .result p mark {
-  color: #f5e1b9;
-  background-color: #493d2d;
+  color: var(--light-accent-ink, #f5e1b9);
+  background-color: var(--light-accent-fill, #493d2d);
   font-weight: 650;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;

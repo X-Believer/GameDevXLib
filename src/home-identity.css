@@ -3,49 +3,49 @@
 /* The entry and reading tab belong to the library. The unfolding camera and
    archive layout keep the source scene's own 1920 × 1080 coordinate system. */
 #gdx-connect, #viewport > #loading {
-  color: #e6edea;
-  background-color: #111a20;
+  color: var(--light-ink, #e6edea);
+  background-color: var(--light-page, #111a20);
   background-image:
-    radial-gradient(ellipse at 50% 44%, #20333c88, transparent 46%),
-    repeating-linear-gradient(0deg, transparent 0 47px, #a9c8d206 47px 48px),
-    repeating-linear-gradient(90deg, transparent 0 47px, #a9c8d206 47px 48px);
+    radial-gradient(ellipse at 50% 44%, var(--light-raised, #20333c88), transparent 46%),
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--light-grid, #a9c8d206) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--light-grid, #a9c8d206) 47px 48px);
 }
 #gdx-connect::before, #viewport > #loading::before {
   content: ""; position: absolute; inset: clamp(16px, 3.4vw, 54px);
   pointer-events: none;
   background:
-    linear-gradient(90deg,#ba9e72 20px,transparent 20px) left top,
-    linear-gradient(#ba9e72 20px,transparent 20px) left top,
-    linear-gradient(270deg,#ba9e72 20px,transparent 20px) right bottom,
-    linear-gradient(0deg,#ba9e72 20px,transparent 20px) right bottom;
+    linear-gradient(90deg,var(--light-accent, #ba9e72) 20px,transparent 20px) left top,
+    linear-gradient(var(--light-accent, #ba9e72) 20px,transparent 20px) left top,
+    linear-gradient(270deg,var(--light-accent, #ba9e72) 20px,transparent 20px) right bottom,
+    linear-gradient(0deg,var(--light-accent, #ba9e72) 20px,transparent 20px) right bottom;
   background-size: 60px 1px, 1px 60px, 60px 1px, 1px 60px;
   background-repeat: no-repeat;
 }
 #gdx-connect .loading-mark text, #viewport > #loading .loading-mark text { fill: currentColor; }
-#gdx-connect p, #viewport > #loading > span { color: #b3c3c9; }
-#viewport > #loading > i { background: #53636b; }
-#viewport > #loading > i::after { background: #d4ac75; }
+#gdx-connect p, #viewport > #loading > span { color: var(--light-muted, #b3c3c9); }
+#viewport > #loading > i { background: var(--light-line, #53636b); }
+#viewport > #loading > i::after { background: var(--light-accent, #d4ac75); }
 #viewport > #loading .entry-choices { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; max-width: 100%; }
 #viewport > #loading .entry-choices button { box-sizing: border-box; min-width: 88px; min-height: 48px; padding: 8px clamp(10px, 3.5vw, 22px); margin: 0; font: 560 15px/1.35 system-ui,sans-serif; font-family: inherit; letter-spacing: .04em; }
 #viewport > #loading .entry-silent { text-decoration: none; }
-#viewport > #loading .entry-start { color: #e3c391; border: 0; }
+#viewport > #loading .entry-start { color: var(--light-accent, #e3c391); border: 0; }
 #viewport > #loading .entry-choices button:hover { text-decoration: underline; text-underline-offset: .3em; }
 #viewport > #loading .entry-title h1, #viewport > #loading .loading-mark text { font-family: GDXEntryBrand,system-ui,sans-serif; }
-#viewport > #loading .entry-status, #viewport > #loading .entry-silent { color: #b3c3c9; }
-#viewport > #loading :focus-visible { outline: 2px solid #e3c391; outline-offset: 5px; }
+#viewport > #loading .entry-status, #viewport > #loading .entry-silent { color: var(--light-muted, #b3c3c9); }
+#viewport > #loading :focus-visible { outline: 2px solid var(--light-accent, #e3c391); outline-offset: 5px; }
 :is(#loading,#gdx-connect) .entry-shortcuts { position: absolute; inset: auto 0 max(6vh,24px); display: flex; gap: 24px; justify-content: center; }
-:is(#loading,#gdx-connect) .entry-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; color: #c7d4d7; text-decoration: underline; text-underline-offset: .4em; font: 14px/1.4 system-ui,sans-serif; }
+:is(#loading,#gdx-connect) .entry-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--light-muted, #c7d4d7); text-decoration: underline; text-underline-offset: .4em; font: 14px/1.4 system-ui,sans-serif; }
 .gdx-trail { display: none; }
 body:has(#stage[data-mode="archive"]:not([inert])):not(:has(.modal-backdrop, .model-viewer:not([hidden]), #loading:not(.loaded))) .gdx-trail {
   display: grid; position: fixed; z-index: 3; left: 3.2vw; top: 31%; gap: 5px; width: max-content;
   padding: 10px 15px 11px 12px; border-left: 2px solid #ceaa74;
-  background: linear-gradient(90deg,#101b24ed,#17252ca6); color: #e2e9e8;
+  background: var(--light-archive-overlay, linear-gradient(90deg,#101b24ed,#17252ca6)); color: var(--light-ink,#e2e9e8);
   text-align: left; text-decoration: none; font: 13px/1.4 system-ui,sans-serif;
 }
-.gdx-trail-tag { color: #d3b687; font: 11px/1.4 ui-monospace,monospace; letter-spacing: .16em; }
+.gdx-trail-tag { color: var(--light-accent,#d3b687); font: 11px/1.4 ui-monospace,monospace; letter-spacing: .16em; }
 .gdx-trail strong { font-size: 17px; font-weight: 600; }
-.gdx-trail strong span { color: #ddbd88; margin-left: 10px; }
-.gdx-trail-topics { color: #bdcacf; }
+.gdx-trail strong span { color: var(--light-accent,#ddbd88); margin-left: 10px; }
+.gdx-trail-topics { color: var(--light-muted,#bdcacf); }
 .gdx-trail:hover, .gdx-trail:focus-visible { outline: 1px solid #ceaa74; outline-offset: 3px; }
 @media (max-width: 700px), (max-height: 540px) {
   body:has(#stage[data-mode="archive"]:not([inert])):not(:has(.modal-backdrop, .model-viewer:not([hidden]), #loading:not(.loaded))) .gdx-trail { display: none; }
@@ -62,15 +62,15 @@ body:has(#stage[data-mode="archive"]:not([inert])):not(:has(.modal-backdrop, .mo
 #loading .entry-title, #gdx-connect .entry-title { order: 1; z-index: 1; margin: 0 0 1.4rem; }
 #loading .entry-title h1, #gdx-connect .entry-title h1 {
   font: 640 clamp(2.6rem, 5.4vw, 6.8rem)/.96 "MiSans",system-ui,sans-serif;
-  letter-spacing: -.07em; margin: 0 0 .27em; color: #e4e9e6;
+  letter-spacing: -.07em; margin: 0 0 .27em; color: var(--light-ink,#e4e9e6);
 }
 #loading .entry-title p, #gdx-connect .entry-title p {
   margin: 0; font: 420 clamp(.95rem,1.3vw,1.25rem)/1.5 system-ui,sans-serif; font-family: inherit;
-  letter-spacing: .04em; color: #b7c6c9;
+  letter-spacing: .04em; color: var(--light-muted,#b7c6c9);
 }
 #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { order: 0; z-index: 1; width: clamp(144px, 13vw, 222px); height: auto; margin: 0 0 clamp(.6rem, 2vh, 1.35rem); }
 body #gdx-connect .loading-mark svg { width: 100%; height: auto; }
-#viewport > #loading > span, #gdx-connect > span { order: 2; z-index: 1; font: 11px/1.5 ui-monospace,monospace; letter-spacing: .13em; color: #d1b78f; }
+#viewport > #loading > span, #gdx-connect > span { order: 2; z-index: 1; font: 11px/1.5 ui-monospace,monospace; letter-spacing: .13em; color: var(--light-accent, #d1b78f); }
 #viewport > #loading > i, #gdx-connect hr { order: 3; }
 #viewport > #loading .entry-controls, #gdx-connect > a { order: 4; z-index: 1; }
 :is(#loading,#gdx-connect) .entry-shortcuts { z-index: 2; }

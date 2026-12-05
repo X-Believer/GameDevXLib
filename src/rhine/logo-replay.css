@@ -20,8 +20,9 @@
   pointer-events: none;
 }
 .boot-logo svg { color: #fff; }
+[data-site-theme="light"] :is(.logo-replay, .boot-logo) svg,
 [data-dark-surface="false"] :is(.archive-shelf-logo, .boot-logo) svg {
-  filter: drop-shadow(0 1px 2px #162026db);
+  filter: drop-shadow(0 0 1px #26373c) drop-shadow(0 1px 2px #162026db);
 }
 .logo-replay svg text, .boot-logo svg text {
   font-family: GDXEntryBrand, MiSans, system-ui, sans-serif;

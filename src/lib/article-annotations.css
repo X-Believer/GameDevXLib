@@ -1,7 +1,9 @@
 .annotations {
-  --note-gold: #ddc69c;
-  --note-text: #e6edf0;
-  --note-muted: #b7c5cc;
+  --note-gold: var(--light-accent, #ddc69c);
+  --note-action-fill: var(--light-accent-fill, var(--note-gold));
+  --note-action-ink: var(--light-accent-ink, #172229);
+  --note-text: var(--light-ink, #e6edf0);
+  --note-muted: var(--light-muted, #b7c5cc);
 }
 .annotations button {
   color: inherit;
@@ -34,9 +36,9 @@
   z-index: 4;
   padding: .38rem .85rem;
   min-height: 38px;
-  color: #172229;
-  background: var(--note-gold);
-  border: 1px solid #f6dfb5;
+  color: var(--note-action-ink);
+  background: var(--note-action-fill);
+  border: 1px solid var(--light-line, #f6dfb5);
   border-radius: .3rem;
   box-shadow: 0 3px 14px #02060b9c;
   font-size: .875rem;
@@ -63,11 +65,11 @@
   height: 8px;
   border: 1px solid currentColor;
   border-radius: 2px 2px 2px 0;
-  box-shadow: -2px 2px #141d22;
-  background: #28363a;
+  box-shadow: -2px 2px var(--light-surface, #141d22);
+  background: var(--light-raised, #28363a);
 }
 .annotations .annotation-mark:hover,
-.annotations .annotation-mark[aria-expanded="true"] { color: #fff1d5; }
+.annotations .annotation-mark[aria-expanded="true"] { color: var(--light-accent, #fff1d5); }
 .annotation-mark[aria-expanded="true"]:empty::before { background: var(--note-gold); }
 
 .annotations-panel {
@@ -79,11 +81,11 @@
   max-height: min(620px, calc(100dvh - var(--notes-top, 112px) - var(--notes-bottom, 8px)));
   z-index: 3;
   color: var(--note-text);
-  background: linear-gradient(145deg, #1c2a31, #151f27 67%);
-  border: 1px solid #51616a;
+  background: linear-gradient(145deg, var(--light-panel, #1c2a31), var(--light-surface, #151f27) 67%);
+  border: 1px solid var(--light-line, #51616a);
   border-top: 2px solid var(--note-gold);
   border-radius: .25rem;
-  box-shadow: 0 10px 30px #070d13b8;
+  box-shadow: 0 10px 30px var(--light-shadow, #070d13b8);
   animation: annotations-enter 190ms ease-out both;
 }
 .annotations-panel[hidden] { display: none; }
@@ -109,7 +111,7 @@
   padding: 0 .9rem .6rem;
   color: var(--note-muted);
   font-size: .82rem;
-  border-bottom: 1px solid #3b4c54;
+  border-bottom: 1px solid var(--light-line, #3b4c54);
 }
 .annotations-content {
   min-height: 0;
@@ -123,16 +125,16 @@
 .annotation-card {
   padding: .65rem;
   margin-block-end: .55rem;
-  border-inline-start: 2px solid #56646a;
-  background: #121d24;
+  border-inline-start: 2px solid var(--light-line, #56646a);
+  background: var(--light-surface, #121d24);
 }
-.annotation-card[data-active] { border-inline-start-color: var(--note-gold); background: #1d2b31; }
+.annotation-card[data-active] { border-inline-start-color: var(--note-gold); background: var(--light-raised, #1d2b31); }
 .annotations :is(form, article, div)[hidden] { display: none; }
 .annotations blockquote {
   margin: 0;
   padding: .35rem .55rem;
   color: var(--note-muted);
-  background: #2a3a4177;
+  background: var(--light-raised, #2a3a4177);
   border-inline-start: 1px solid #9b917a;
   font-size: .86rem;
   overflow-wrap: anywhere;
@@ -156,8 +158,8 @@
   resize: vertical;
   padding: .45rem .55rem;
   color: var(--note-text);
-  background: #121d24;
-  border: 1px solid #69777c;
+  background: var(--light-surface, #121d24);
+  border: 1px solid var(--light-line, #69777c);
   border-radius: .2rem;
   font: inherit;
 }
@@ -166,18 +168,21 @@
 .annotations .annotation-actions button:hover { text-decoration: underline; text-underline-offset: .2em; }
 .annotations .annotation-actions .annotation-primary {
   padding-inline: .8rem;
-  color: #172229;
-  background: var(--note-gold);
+  color: var(--note-action-ink);
+  background: var(--note-action-fill);
   border-radius: .2rem;
   font-weight: 700;
 }
-.annotation-confirm { border-top: 1px solid #54616a; }
-.annotations .annotation-confirm [data-note-command="confirm"] { color: #ffbfab; }
+.annotation-confirm { border-top: 1px solid var(--light-rule, #54616a); }
+.annotation-confirm p { flex-basis:100%; margin:.45rem 0 0; font-size:.88rem; }
+.annotations .annotation-actions [data-note-command="delete"] { display:grid; place-items:center; margin-inline-start:auto; padding:0; width:44px; min-height:44px; }
+.annotations [data-note-command="delete"]:hover { color:var(--light-danger,#ffbfab); }
+.annotations .annotation-confirm [data-note-command="confirm"] { color: var(--light-danger, #ffbfab); }
 .annotation-fallback { position: fixed; inset: 0; pointer-events: none; }
 .annotation-fallback span { position: absolute; box-shadow: inset 0 -2px #ddc69c9c; }
 .annotation-fallback span[data-active] { box-shadow: inset 0 -2px #f3d6a4; }
-::highlight(gdx-annotation) { background: #a8894b52; }
-::highlight(gdx-annotation-active) { background: #d5ad6280; }
+::highlight(gdx-annotation) { background: var(--light-panel, #a8894b52); }
+::highlight(gdx-annotation-active) { background: var(--light-accent-fill, #d5ad6280); }
 @media (pointer: coarse) {
   .annotations .annotation-mark { height: 27px; }
   .annotations .annotations-add,

@@ -1,12 +1,12 @@
 /* The article is a reading surface. Its frame moves with the glass extraction,
    while the action bar stays accessible independently of the article length. */
 #stage #detail-content {
-  --preview-paper: #132631;
-  --preview-heading: #f4f1e9;
-  --preview-text: #d4dfe1;
-  --preview-muted: #afc0c6;
-  --preview-rule: #405762;
-  --preview-gold: #e5c28c;
+  --preview-paper: var(--light-surface, #132631);
+  --preview-heading: var(--light-ink, #f4f1e9);
+  --preview-text: var(--light-ink, #d4dfe1);
+  --preview-muted: var(--light-muted, #afc0c6);
+  --preview-rule: var(--light-line, #405762);
+  --preview-gold: var(--light-accent, #e5c28c);
   --preview-gutter: 34px;
   display: flex;
   flex-direction: column;
@@ -37,7 +37,7 @@
 .preview-header {
   margin-inline: calc(-1 * var(--preview-gutter));
   padding: 22px var(--preview-gutter) 7px;
-  background: #10202c;
+  background: var(--light-panel, #10202c);
 }
 .preview-section, .preview-byline > div, .preview-actions {
   display: flex;
@@ -95,8 +95,8 @@
 .preview-extract {
   padding: 5px 22px 0;
   border-top: 4px solid var(--archive-accent);
-  background: #0c1217;
-  color: #f3f5f6;
+  background: var(--light-input, #0c1217);
+  color: var(--light-ink, #f3f5f6);
 }
 #stage #detail-content .preview-passage {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -139,7 +139,7 @@
   flex-wrap: wrap;
   gap: 10px;
   padding: 14px var(--preview-gutter);
-  background: #0d1c25;
+  background: var(--light-panel, #0d1c25);
   border-top: 1px solid var(--preview-rule);
 }
 .preview-full, .preview-save {

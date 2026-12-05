@@ -87,6 +87,10 @@ try {
   await desktop.locator('.annotation-primary').click();
   await desktop.getByRole('button',{name:'定位原文',exact:true}).click();
   await desktop.getByRole('button',{name:'删除',exact:true}).click();
+  assert.equal(await desktop.locator('[data-note-command=delete] svg').count(),1);
+  assert.equal(await desktop.locator('[data-note-command=delete]').evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.match(await desktop.locator('.annotation-confirm').innerText(), /要删除这条批注吗/);
+  assert.equal(await desktop.locator('.annotation-card').count(),1);
   await desktop.locator('.annotation-confirm').getByRole('button',{name:'取消'}).click();
   assert.equal(await desktop.locator('.annotation-card').count(),1);
   await desktop.getByRole('button',{name:'删除',exact:true}).click();
@@ -94,6 +98,23 @@ try {
   assert.equal(await desktop.locator('.annotation-card').count(),0);
   await desktop.reload();
   assert.equal(await desktop.locator('.annotation-mark').count(),0);
+  const settings = desktop.locator('.header-tools .settings-open');
+  const full = desktop.locator('.header-tools [data-fullscreen-toggle]');
+  assert((await settings.boundingBox()).x < (await full.boundingBox()).x);
+  await settings.click();
+  const appearance = desktop.locator('#page-settings');
+  await appearance.getByRole('button',{name:'浅色',exact:true}).click();
+  assert.equal(await appearance.getByRole('button',{name:'浅色',exact:true}).getAttribute('aria-pressed'),'true');
+  await desktop.keyboard.press('Escape');
+  assert(await appearance.isHidden());
+  await desktop.reload();
+  assert.equal(await desktop.locator('html').getAttribute('data-site-theme'),'light');
+  if (values.screenshots) await desktop.screenshot({path:values.screenshots + '/reader-light.png'});
+  for (const destination of ['browse/','library/','gdc/','interview/','saved/','portfolio/','labs/','labs/grid-circle/','categories/game-appreciation/','en/library/']) {
+    await desktop.goto(new URL(destination,base).href);
+    assert.equal(await desktop.locator('html').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(244, 241, 234)',destination);
+    assert(await desktop.locator('.header-tools .settings-open').isVisible(),destination);
+  }
 
   const mobile = await browser.newContext({viewport:{width:390,height:760},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   const phone = await mobile.newPage();
@@ -108,6 +129,11 @@ try {
   assert(mobilePanel.y > 100 && mobilePanel.y + mobilePanel.height <= 760);
   if (values.screenshots) await phone.screenshot({path:values.screenshots + '/reader-mobile.png'});
   await phone.goto(new URL('en/' + article, base).href);
+  await phone.getByRole('button',{name:'Settings',exact:true}).tap();
+  await phone.getByRole('button',{name:'Light',exact:true}).tap();
+  await phone.getByRole('button',{name:'Close settings',exact:true}).tap();
+  assert.equal(await phone.locator('html').getAttribute('data-site-theme'),'light');
+  assert(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await phone.getByRole('button',{name:'Annotations',exact:true}).click();
   assert.equal(await phone.locator('.annotation-card').count(),0);
   assert.match(await phone.locator('.annotations-empty').innerText(),/No annotations/);

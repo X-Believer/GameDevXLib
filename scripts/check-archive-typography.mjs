@@ -68,11 +68,13 @@ try {
           inside:box.left>=0 && box.right<=innerWidth+1,
           tabHeight:box.height,
           hoverColor:getComputedStyle(document.querySelector('#hover-label')).color,
+          hoverBackground:getComputedStyle(document.querySelector('#hover-label')).backgroundColor,
         };
       });
       assert(layout.attached && layout.aligned && layout.inside && layout.clear
         && layout.gap>=7 && layout.gap<=24, JSON.stringify({width,height,...layout}));
       assert.equal(layout.hoverColor,'rgb(255, 255, 255)');
+      assert.equal(layout.hoverBackground,'rgba(0, 0, 0, 0)');
       if (width===1920) {
         assert(layout.tabHeight<60,'Desktop category tabs should be shorter than the previous row');
         for (let lane=0; lane<5; lane++) {
@@ -85,6 +87,12 @@ try {
         await page.locator('.selected-record [data-action=open]').click();
         await page.waitForFunction(()=>window.rhine.stats().mode==='detail');
         assert.equal(await page.locator('.preview-section > :first-child').evaluate(el=>getComputedStyle(el).color),'rgb(216, 187, 137)');
+        await page.locator('.system-nav .settings-button').click();
+        await page.locator('[data-color-theme=light]').click();
+        await page.waitForFunction(()=>document.documentElement.dataset.darkSurface==='false');
+        assert.equal(await page.locator('html').getAttribute('data-site-theme'),'light');
+        assert.equal(await page.locator('#hover-label').evaluate(el=>getComputedStyle(el).color),'rgb(8, 10, 8)');
+        assert.equal(await page.locator('#detail-content').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 253, 248)');
       }
       if (width===568) {
         const recovery = await page.locator('.selected-record').evaluate(element => {

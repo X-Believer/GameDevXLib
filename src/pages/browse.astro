@@ -62,7 +62,7 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
     line-height: 1.12;
     font-size: clamp(2.2rem, 4.5vw, 4.35rem);
     letter-spacing: -.055em;
-    color: #eff1eb;
+    color: var(--light-ink, #eff1eb);
   }
   .directory-links, .directory-search .hints {
     display: flex;
@@ -73,9 +73,9 @@ const readings = ['gdc-2019-spire', 'gdc-2017-overwatch', 'gdc-2014-camera-mista
     font-size: .9rem;
   }
   .directory-links { margin-top: .65rem; }
-  .directory-links a { display: inline-flex; align-items: center; min-height: 44px; color: #bccbd1; text-underline-offset: .25em; }
-  .directory-links a:hover { text-decoration: underline; color: #ead09f; }
-  .directory-search .searchbar { background: #192733; border-color: #587181; }
+  .directory-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--light-muted, #bccbd1); text-underline-offset: .25em; }
+  .directory-links a:hover { text-decoration: underline; color: var(--light-accent, #ead09f); }
+  .directory-search .searchbar { background: var(--light-input, #192733); border-color: var(--light-line, #587181); }
   .directory-search .searchbar:focus-within { border-color: var(--accent); }
   .directory-search button { min-height: 2.75rem; }
   @media (max-width: 760px) {

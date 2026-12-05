@@ -45,31 +45,31 @@ const scenarioCount = questions.filter(question => question.interviewScenario).l
   .practice-index { max-width: 66rem; margin: clamp(1.5rem,4vw,4rem) auto 5rem; }
   .practice-cover {
     display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(15rem, .7fr);
-    align-items: stretch; border-block: 1px solid #43545d; background: #15212a;
+    align-items: stretch; border-block: 1px solid var(--light-line, #43545d); background: var(--light-panel, #15212a);
   }
   .practice-intro { align-self: center; padding: clamp(1rem, 4vw, 3.5rem); }
   .practice-chain {
     padding: 1.3rem clamp(1rem, 2.5vw, 2.1rem);
-    background: linear-gradient(90deg, #263b4540 1px, transparent 1px), linear-gradient(#263b4540 1px, transparent 1px), #111b22;
-    background-size: 20px 20px; border-inline-start: 1px solid #43545d;
+    background: linear-gradient(90deg, var(--light-grid, #263b4540) 1px, transparent 1px), linear-gradient(var(--light-grid, #263b4540) 1px, transparent 1px), var(--light-surface, #111b22);
+    background-size: 20px 20px; border-inline-start: 1px solid var(--light-line, #43545d);
   }
   .practice-chain h2 { font-size: 1rem; margin: 0 0 .5rem; font-weight: 550; }
   .practice-chain ol { margin-inline-start: .35rem; padding-inline-start: 1rem; }
   .practice-chain li { position: relative; }
   .practice-chain li:not(:last-child)::before {
-    content: ''; position: absolute; left: -1rem; top: .98rem; height: 100%; width: 1px; background: #607782;
+    content: ''; position: absolute; left: -1rem; top: .98rem; height: 100%; width: 1px; background: var(--light-line, #607782);
   }
   .practice-chain li::after {
     content: ''; position: absolute; top: .8rem; left: -1.16rem; width: .34rem; height: .34rem;
-    background: #e3ba7d; outline: 3px solid #142029; transform: rotate(45deg);
+    background: var(--light-accent, #e3ba7d); outline: 3px solid var(--light-surface, #142029); transform: rotate(45deg);
   }
   .practice-chain a { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 0; border: 0; min-height: 48px; padding: .22rem 0; text-decoration: none; }
   .practice-chain a:hover span, .practice-chain a:focus-visible span { text-decoration: underline; }
-  .practice-chain code { color: #aebec8; font-size: .78rem; overflow-wrap: anywhere; }
+  .practice-chain code { color: var(--light-muted, #aebec8); font-size: .78rem; overflow-wrap: anywhere; }
   h1 { margin: 0; font-size: clamp(2.25rem,5vw,4.25rem); line-height: 1.15; }
   header p { margin-block: .85rem .5rem; color: var(--muted); }
   header a, #practice-next { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-  .practice-progress { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; padding: 1rem 1.2rem; background: #162530; border-inline-start: 2px solid var(--accent); }
+  .practice-progress { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; padding: 1rem 1.2rem; background: var(--light-panel, #162530); border-inline-start: 2px solid var(--accent); }
   .practice-progress div { flex: 1 1 18rem; }
   .practice-progress p { margin: 0; }
   progress { width: min(100%,17rem); height: .45rem; accent-color: var(--accent); }
@@ -81,12 +81,12 @@ const scenarioCount = questions.filter(question => question.interviewScenario).l
   .practice-group { scroll-margin-top: 5rem; display: grid; grid-template-columns: minmax(6.5rem,22%) 1fr; border-top: 1px solid var(--line); margin-top: 1.9rem; padding-top: .5rem; }
   .practice-group h2 { font-size: 1.25rem; margin: .65rem 0; }
   ol { padding: 0; list-style: none; margin: 0; }
-  li a { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; padding-block: .45rem; border-bottom: 1px solid #35464e; }
+  li a { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 48px; padding-block: .45rem; border-bottom: 1px solid var(--light-line, #35464e); }
   li a:hover strong, li a:focus-visible strong { text-decoration: underline; text-underline-offset: .25em; }
   .mark { color: var(--accent); font-size: .85rem; white-space: nowrap; }
   @media(max-width:680px) {
     .practice-cover, .practice-group { grid-template-columns: 1fr; }
-    .practice-chain { border-inline-start: 0; border-top: 1px solid #43545d; padding-block: .85rem; }
+    .practice-chain { border-inline-start: 0; border-top: 1px solid var(--light-line, #43545d); padding-block: .85rem; }
   }
 </style>
 <script>

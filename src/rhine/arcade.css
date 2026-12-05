@@ -1,7 +1,7 @@
 #archive-arcade {
-  --arcade-accent: #d8bb89;
-  --arcade-line: #485c67;
-  color: #e6ece7;
+  --arcade-accent: var(--light-accent, #d8bb89);
+  --arcade-line: var(--light-line, #485c67);
+  color: var(--light-ink, #e6ece7);
   font: 15px/1.45 system-ui,sans-serif;
 }
 #archive-arcade [hidden] { display: none !important; }
@@ -26,7 +26,7 @@
 #archive-arcade .arcade-score:not(:has([data-score]:not([hidden]), .arcade-result:not(:empty))) { display:none; }
 #archive-arcade .arcade-guide {
   grid-area:guide; display:grid; gap:8px; padding:12px; border:1px solid var(--arcade-line);
-  background:#0f1c25; color:#d4dfe1; overflow-wrap:anywhere;
+  background:var(--light-panel, #0f1c25); color:var(--light-ink, #d4dfe1); overflow-wrap:anywhere;
 }
 #archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide {
   contain:size; align-self:stretch; grid-template-rows:auto minmax(0,1fr);
@@ -44,7 +44,7 @@
   color:var(--arcade-accent); text-decoration:underline; text-underline-offset:.2em;
 }
 #stage #detail-content .arcade-guide p { color:inherit; }
-#stage #detail-content .arcade-guide [data-instructions] { font-size:.92em; color:#afc0c6; }
+#stage #detail-content .arcade-guide [data-instructions] { font-size:.92em; color:var(--light-muted, #afc0c6); }
 #archive-arcade [data-score] { color:var(--arcade-accent); font:13px/1.5 ui-monospace,monospace; }
 #archive-arcade canvas {
   display:block; width:100%; height:auto; border:1px solid var(--arcade-line);
@@ -56,12 +56,12 @@
 #archive-arcade .arcade-controls {
   flex:none; display:flex; flex-wrap:wrap; justify-content:center; align-self:flex-end;
   width:100%; gap:6px; padding:6px 8px;
-  background:linear-gradient(90deg,transparent,#0b161eea 12%,#0b161eea 88%,transparent);
+  background:linear-gradient(90deg,transparent,var(--light-surface, #0b161eea) 12%,var(--light-surface, #0b161eea) 88%,transparent);
 }
 #archive-arcade .arcade-controls button {
   display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap;
   font-weight:600;
-  text-shadow:0 1px 3px #000;
+  text-shadow:0 1px 3px var(--light-surface,#000);
 }
 #archive-arcade .arcade-controls .arcade-hold { touch-action:none; user-select:none; }
 #archive-arcade [data-arcade-card-mode][aria-pressed="true"] { color:var(--arcade-accent); text-decoration:underline; }
@@ -71,49 +71,49 @@
 #archive-arcade .arcade-cards { display:grid; gap:7px; grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,26rem); margin-inline:auto; }
 #archive-arcade .arcade-cards button {
   min-width:0; aspect-ratio:1.35; border:1px solid var(--arcade-line); border-radius:2px;
-  background:#192d38; color:#a3b8be; font-size:clamp(18px,5vw,30px);
+  background:var(--light-panel, #192d38); color:var(--light-muted, #a3b8be); font-size:clamp(18px,5vw,30px);
 }
 #archive-arcade .arcade-cards [data-face] { color:var(--arcade-accent); border-color:var(--arcade-accent); }
-#archive-arcade .arcade-cards [data-face="matched"] { background:#36413f; color:#f1dfae; }
+#archive-arcade .arcade-cards [data-face="matched"] { background:var(--light-raised, #36413f); color:var(--light-accent-ink, #f1dfae); }
 #archive-arcade .arcade-result { color:var(--arcade-accent); }
 #archive-arcade .arcade-result:empty { display:none; }
 #archive-arcade .arcade-bridge { min-width:0; display:grid; gap:8px; }
 #archive-arcade .arcade-bridge:focus-visible { outline:2px solid var(--arcade-accent); outline-offset:2px; }
-#archive-arcade .bridge-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:#c9d7dc; font-size:.81rem; }
+#archive-arcade .bridge-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:var(--light-muted, #c9d7dc); font-size:.81rem; }
 #archive-arcade :is(.bridge-contract,.bridge-status) { color:var(--arcade-accent); }
 #archive-arcade .bridge-table {
-  display:grid; gap:7px; padding:9px; text-align:center; border:1px solid #4a626a; border-radius:2px;
-  background:radial-gradient(ellipse at center,#213940,#14282f 77%);
+  display:grid; gap:7px; padding:9px; text-align:center; border:1px solid var(--light-line, #4a626a); border-radius:2px;
+  background:radial-gradient(ellipse at center,var(--light-raised, #213940),var(--light-panel, #14282f) 77%);
 }
 #archive-arcade .bridge-seat { min-width:0; border:1px solid transparent; padding:2px; }
-#archive-arcade .bridge-seat[data-bridge-turn] { border-color:#927951; }
-#archive-arcade .bridge-seat h4 { color:#c5d4da; font-size:.78rem; margin:0 0 3px; }
+#archive-arcade .bridge-seat[data-bridge-turn] { border-color:var(--light-accent, #927951); }
+#archive-arcade .bridge-seat h4 { color:var(--light-muted, #c5d4da); font-size:.78rem; margin:0 0 3px; }
 #archive-arcade .bridge-middle { display:grid; grid-template-columns:minmax(32px,1fr) minmax(112px,2.2fr) minmax(32px,1fr); align-items:center; gap:3px; }
 #archive-arcade .bridge-trick {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); min-height:53px; align-items:center;
-  border:1px solid #485d66; background:#10212a; font-variant-numeric:tabular-nums;
+  border:1px solid var(--light-line, #485d66); background:var(--light-surface, #10212a); font-variant-numeric:tabular-nums;
 }
-#archive-arcade .bridge-trick small { display:block; color:#aebfc6; font-size:.68rem; }
+#archive-arcade .bridge-trick small { display:block; color:var(--light-muted, #aebfc6); font-size:.68rem; }
 #archive-arcade .bridge-card-back {
-  display:inline-block; vertical-align:middle; width:12px; height:16px; border:1px solid #82989d;
-  background:repeating-linear-gradient(45deg,#233c47 0 2px,#4a6068 2px 3px); border-radius:2px;
+  display:inline-block; vertical-align:middle; width:12px; height:16px; border:1px solid var(--light-line, #82989d);
+  background:repeating-linear-gradient(45deg,var(--light-raised, #233c47) 0 2px,var(--light-line, #4a6068) 2px 3px); border-radius:2px;
 }
 #archive-arcade .bridge-hand { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; }
 #archive-arcade .bridge-card {
-  display:inline-grid; min-width:37px; min-height:44px; padding:0 2px; place-items:center; border:1px solid #526b78;
-  background:#203947; color:#e9eee9; border-radius:2px; font-size:.85rem; font-variant-numeric:tabular-nums;
+  display:inline-grid; min-width:37px; min-height:44px; padding:0 2px; place-items:center; border:1px solid var(--light-line, #526b78);
+  background:var(--light-surface, #203947); color:var(--light-ink, #e9eee9); border-radius:2px; font-size:.85rem; font-variant-numeric:tabular-nums;
 }
-#archive-arcade button.bridge-card:not(:disabled) { border-color:#aa9164; background:#2b424d; }
-#archive-arcade .bridge-red { color:#f4ada4; }
+#archive-arcade button.bridge-card:not(:disabled) { border-color:var(--light-accent, #aa9164); background:var(--light-raised, #2b424d); }
+#archive-arcade .bridge-red { color:var(--light-danger, #f4ada4); }
 #archive-arcade .bridge-auction {
-  max-height:6.25rem; overflow:auto; overscroll-behavior:contain; padding:0 5px; border:1px solid #485c67;
+  max-height:6.25rem; overflow:auto; overscroll-behavior:contain; padding:0 5px; border:1px solid var(--light-line, #485c67);
 }
 #archive-arcade .bridge-auction-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; font-size:.83rem; }
-#archive-arcade .bridge-auction-grid > * { padding:.2rem .12rem; border-bottom:1px solid #344853; }
-#archive-arcade .bridge-auction-grid strong { position:sticky; top:0; background:#203640; color:#d9c296; }
+#archive-arcade .bridge-auction-grid > * { padding:.2rem .12rem; border-bottom:1px solid var(--light-line, #344853); }
+#archive-arcade .bridge-auction-grid strong { position:sticky; top:0; background:var(--light-panel, #203640); color:var(--light-accent, #d9c296); }
 #archive-arcade .bridge-calls { display:flex; align-items:end; flex-wrap:wrap; gap:6px; }
-#archive-arcade .bridge-calls label { display:grid; min-width:min(8rem,100%); gap:3px; font-size:.79rem; color:#d0dee0; }
-#archive-arcade .bridge-calls select { color:inherit; background:#192d38; border:1px solid #485c67; font:inherit; min-height:44px; padding:4px; }
+#archive-arcade .bridge-calls label { display:grid; min-width:min(8rem,100%); gap:3px; font-size:.79rem; color:var(--light-muted, #d0dee0); }
+#archive-arcade .bridge-calls select { color:inherit; background:var(--light-panel, #192d38); border:1px solid var(--light-line, #485c67); font:inherit; min-height:44px; padding:4px; }
 #archive-arcade .bridge-auction-detail summary { color:var(--arcade-accent); cursor:pointer; }
 @media (max-height: 480px) and (orientation: landscape) {
   #archive-arcade .arcade-play {

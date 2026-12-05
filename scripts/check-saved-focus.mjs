@@ -121,6 +121,17 @@ try {
   for(const id of ["gas-5","gas-4","gas-3","gas-1"]){
     await tabTo(page,row(id).getByRole("button"));
     await page.keyboard.press("Space");
+    const confirm=page.locator('#saved-confirm');
+    await confirm.waitFor();
+    assert.equal(await row(id).count(),1);
+    if (id==="gas-5") {
+      await page.keyboard.press("Escape");
+      await confirm.waitFor({state:"hidden"});
+      assert.equal(await row(id).count(),1);
+      await page.keyboard.press("Space");
+      await confirm.waitFor();
+    }
+    await confirm.getByRole('button',{name:'确认移出',exact:true}).click();
     await row(id).waitFor({state:"detached"});
   }
   report.afterLastRemoval=await focused();

@@ -3,6 +3,8 @@ import MusicReader from '../components/MusicReader.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import MusicLauncher from '../components/MusicLauncher.astro';
 import FullscreenToggle from '../components/FullscreenToggle.astro';
+import ThemeSettings from '../components/ThemeSettings.astro';
+import SiteTheme from '../components/SiteTheme.astro';
 import MusicPanel from '../components/MusicPanel.astro';
 import EntryExperiments from '../components/EntryExperiments.astro';
 import ShareMeta from '../components/ShareMeta.astro';
@@ -44,12 +46,13 @@ import '../home-identity.css';
     <!-- Only links opened from a shelf record send its location to the reader. -->
     <meta name="referrer" content="strict-origin" />
     <meta name="theme-color" content="#11181b" />
+    <SiteTheme />
     <ShareMeta title="GameDevXLib · 档案终端" />
     <title>GameDevXLib · 档案终端</title>
     <style is:inline set:html={entryFontFaces()}></style>
     <style is:inline>
-      html, body { margin: 0; min-height: 100%; background: #11181b; }
-      .gdx-access { position: fixed; left: 1rem; top: 1rem; z-index: 200; padding: .75rem 1rem; color: #e0e3dc; background: #11181b; transform: translateY(-180%); }
+      html, body { margin: 0; min-height: 100%; background: var(--light-page, #11181b); }
+      .gdx-access { position: fixed; left: 1rem; top: 1rem; z-index: 200; padding: .75rem 1rem; color: var(--light-ink,#e0e3dc); background: var(--light-page,#11181b); transform: translateY(-180%); }
       .gdx-access:focus { transform: none; }
       #gdx-connect { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; font-family: system-ui, sans-serif; }
       #gdx-connect .entry-title p { margin: 3rem 0 1rem; font-size: 11px; letter-spacing: 2px; }
@@ -90,7 +93,7 @@ import '../home-identity.css';
         mountEntry(document.getElementById('gdx-connect')!);
       }
     </script>
-    {import.meta.env.MODE !== 'wallpaper' && <FullscreenToggle home />}
+    {import.meta.env.MODE !== 'wallpaper' && <><ThemeSettings home /><FullscreenToggle home /></>}
     <MusicLauncher />
   </body>
 </html>

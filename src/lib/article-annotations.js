@@ -88,6 +88,7 @@ export function mountAnnotations(root) {
   }
 
   function refresh() {
+    if (confirmId && !notes.some(note => note.id === confirmId)) confirmId = '';
     const indexes = new Map(regions.map(region => [region.dataset.annotationRegion, indexRegion(region)]));
     anchored = notes.map(note => ({ note, range: restoreAnchor(indexes.get(note.anchor.region), note.anchor) }));
     anchored.sort((a, b) => {
@@ -368,9 +369,10 @@ export function mountAnnotations(root) {
         list.querySelectorAll('.annotation-confirm').forEach(row => { row.hidden = true; });
         confirmId = action.dataset.noteCommand === 'delete' ? note.id : '';
         card.querySelector('.annotation-confirm').hidden = !confirmId;
-        card.querySelector(confirmId ? '[data-note-command="confirm"]' : '[data-note-command="delete"]').focus();
+        card.querySelector(confirmId ? '[data-note-command="cancel"]' : '[data-note-command="delete"]').focus();
         break;
       case 'confirm':
+        if (confirmId !== note.id) return;
         if (!update(current => current.filter(item => item.id !== note.id))) return;
         showPanel();
         status.textContent = words.deleted;
@@ -405,7 +407,8 @@ export function mountAnnotations(root) {
       startNote();
     }
     if (event.key !== 'Escape') return;
-    if (draft) cancelDraft();
+    if (confirmId) cardElements.get(confirmId)?.querySelector('[data-note-command="cancel"]').click();
+    else if (draft) cancelDraft();
     else if (!panel.hidden) closePanel();
     else if (pending) {
       pending = null;

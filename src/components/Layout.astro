@@ -3,6 +3,8 @@ import MusicReader from './MusicReader.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import MusicLauncher from '../components/MusicLauncher.astro';
 import FullscreenToggle from './FullscreenToggle.astro';
+import ThemeSettings from './ThemeSettings.astro';
+import SiteTheme from './SiteTheme.astro';
 import MusicPanel from './MusicPanel.astro';
 import Icon from './Icon.astro';
 import ShareMeta from './ShareMeta.astro';
@@ -24,6 +26,7 @@ const links = [
     <MusicReader />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#11181B" />
+    <SiteTheme />
     <title>{title} · GameDevXLib</title>
     <ShareMeta title={title} description={description} article={article} />
   </head>
@@ -48,6 +51,7 @@ const links = [
             <a class="git" href="https://github.com/X-Believer/GameDevXLib" aria-label="GameDevXLib GitHub 仓库">
               <Icon name="github" size={19}/><span>GitHub</span>
             </a>
+            <ThemeSettings />
             <FullscreenToggle />
           </div>
         </div>

@@ -8,10 +8,10 @@ const {id}=Astro.props;
   <span role="status"></span>
 </div>
 <style>
-.save-note{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:#A6B0B1;font-size:.9rem;margin-block:1rem}
+.save-note{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-block:1rem}
 button{min-height:44px;border:0;background:transparent;color:var(--text);padding:.4rem .8rem;cursor:pointer}
 button:hover,.save-note a{text-decoration:underline;text-underline-offset:.24em}
-button[aria-pressed=true]{color:#e3c698}
+button[aria-pressed=true]{color:var(--light-accent, #e3c698)}
 </style>
 <script>
 import {savedEntries,toggleSaved,watchList} from '../lib/reading-list.js';

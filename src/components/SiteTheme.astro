@@ -1,0 +1,20 @@
+---
+import '../lib/site-theme.css';
+import { terminalSettingsKey } from '../lib/site-theme.js';
+---
+<script define:vars={{ settingsKey: terminalSettingsKey }}>
+  (() => {
+    try {
+      if (JSON.parse(localStorage.getItem(settingsKey))?.colorTheme === 'light') {
+        document.documentElement.dataset.siteTheme = 'light';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f4f1ea');
+      }
+    } catch { /* The default theme also works when storage is blocked. */ }
+  })();
+</script>
+<script>
+  import { applySiteTheme, readSiteTheme, terminalSettingsKey } from '../lib/site-theme.js';
+  window.addEventListener('storage', event => {
+    if (event.key === terminalSettingsKey || event.key === null) applySiteTheme(readSiteTheme());
+  });
+</script>

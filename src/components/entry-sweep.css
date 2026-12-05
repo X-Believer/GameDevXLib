@@ -1,36 +1,36 @@
 .entry-study {
-  color: #e8ebe9; text-align: left; box-sizing: border-box; z-index: 1;
+  color: var(--light-ink, #e8ebe9); text-align: left; box-sizing: border-box; z-index: 1;
   font-family: system-ui, "Microsoft YaHei UI", sans-serif;
-  border-block: 1px solid #58707c; padding-block: clamp(14px, 2vh, 26px) 4px;
+  border-block: 1px solid var(--light-line, #58707c); padding-block: clamp(14px, 2vh, 26px) 4px;
 }
 .entry-study header { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
-:where(.entry-study) .study-source { color: #b2c7d1; font: 500 12px/1.35 ui-monospace, monospace; letter-spacing: .08em; }
-:where(.entry-study) .study-source span { color: #d6b67d; padding-inline: .35em; }
-.entry-study :is(h2,h3) { margin: 0; color: #edf0ec; font: 650 clamp(24px, 2.6vw, 42px)/1.22 system-ui,sans-serif; letter-spacing: -.035em; }
+:where(.entry-study) .study-source { color: var(--light-muted, #b2c7d1); font: 500 12px/1.35 ui-monospace, monospace; letter-spacing: .08em; }
+:where(.entry-study) .study-source span { color: var(--light-accent, #d6b67d); padding-inline: .35em; }
+.entry-study :is(h2,h3) { margin: 0; color: var(--light-ink, #edf0ec); font: 650 clamp(24px, 2.6vw, 42px)/1.22 system-ui,sans-serif; letter-spacing: -.035em; }
 :where(.entry-study) fieldset { position: relative; min-width: 0; margin: 0; border: 0; padding: 0; }
 :where(.entry-study) legend, :where(.entry-study) input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 :where(.entry-study) .study-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
 :where(.entry-study) .study-diagram text { font: 500 16px ui-monospace, system-ui, sans-serif; }
 :where(.entry-study) .rail-labels text { font-size: 14px; }
 :where(.entry-study) fieldset:has([value="mid"]:checked) .wall-skin { fill-opacity: .17; stroke-opacity: .7; }
-:where(.entry-study) .study-modes { display: flex; flex-wrap: wrap; border-block: 1px solid #546b77; }
+:where(.entry-study) .study-modes { display: flex; flex-wrap: wrap; border-block: 1px solid var(--light-line, #546b77); }
 :where(.entry-study) label { display: flex; flex: 1; min-width: 0; }
-:where(.entry-study) label + label { border-left: 1px solid #465b68; }
+:where(.entry-study) label + label { border-left: 1px solid var(--light-line, #465b68); }
 :where(.entry-study) label span {
   display: grid; place-content: center; width: 100%; min-height: 44px; box-sizing: border-box;
-  color: #c7d4d8; cursor: pointer; font: 550 14px/1.3 system-ui,sans-serif;
+  color: var(--light-muted, #c7d4d8); cursor: pointer; font: 550 14px/1.3 system-ui,sans-serif;
 }
-:where(.entry-study) input:checked + span { color: #17232b; background: #dfc394; }
-:where(.entry-study) label:hover span { box-shadow: inset 0 -2px #c7a875; }
-:where(.entry-study) input:focus-visible + span { outline: 2px solid #fff0c9; outline-offset: -4px; }
-:where(.entry-study) .study-readout { min-height: 2.7em; margin-top: 12px; color: #dfebed; font: 450 15px/1.5 system-ui,sans-serif; }
+:where(.entry-study) input:checked + span { color: #17232b; background: var(--light-accent-fill, #dfc394); }
+:where(.entry-study) label:hover span { box-shadow: inset 0 -2px var(--light-accent, #c7a875); }
+:where(.entry-study) input:focus-visible + span { outline: 2px solid var(--light-accent, #fff0c9); outline-offset: -4px; }
+:where(.entry-study) .study-readout { min-height: 2.7em; margin-top: 12px; color: var(--light-ink, #dfebed); font: 450 15px/1.5 system-ui,sans-serif; }
 :where(.entry-study) .sample-ends { opacity: .32; }
 :where(.entry-study) .sample-mid, :where(.entry-study) .sample-sweep, :where(.entry-study) .study-readout span { display: none; }
 :where(.entry-study) fieldset:has([value="ends"]:checked) .sample-ends { opacity: 1; }
 :where(.entry-study) fieldset:not([data-frame]):has([value="ends"]:checked) #query-result-ends,
 :where(.entry-study) fieldset:not([data-frame]):has([value="mid"]:checked) :is(.sample-mid,#query-result-mid),
 :where(.entry-study) fieldset:not([data-frame]):has([value="sweep"]:checked) :is(.sample-sweep,#query-result-sweep) { display: inline; }
-:where(.entry-study) .study-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: #dfc394; text-underline-offset: .3em; font: 550 14px/1.35 system-ui,sans-serif; }
+:where(.entry-study) .study-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: var(--light-accent-fill, #dfc394); text-underline-offset: .3em; font: 550 14px/1.35 system-ui,sans-serif; }
 :where(.entry-study) .study-link span { font-size: 17px; }
 .entry-study :is(.live-ball, .live-trace, .query-transport[hidden]) { display: none; }
 .entry-study fieldset[data-frame] .sample-ends { display: none; }
@@ -42,16 +42,20 @@
 .entry-study .query-transport { display: flex; align-items: center; gap: 8px; margin-block: 5px 0; }
 .entry-study .query-transport button {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
-  border: 0; background: transparent; color: #e4edf0;
+  border: 0; background: transparent; color: var(--light-ink, #e4edf0);
   cursor: pointer; min-width: 0; min-height: 44px; padding: .45em .85em; margin: 0;
   font: 600 14px/1.25 system-ui,sans-serif; letter-spacing: 0;
 }
-.entry-study .query-transport button:focus-visible { outline: 2px solid #ffe4ac; outline-offset: 2px; }
-.entry-study .query-transport button:hover { color: #e0c397; text-decoration: underline; text-underline-offset: .24em; }
-.entry-study .frame-count { margin-left: auto; font: 13px/1 ui-monospace,monospace; color: #c5d4dc; }
+.entry-study .query-transport button:focus-visible { outline: 2px solid var(--light-accent, #ffe4ac); outline-offset: 2px; }
+.entry-study .query-transport button:hover { color: var(--light-accent, #e0c397); text-decoration: underline; text-underline-offset: .24em; }
+.entry-study .frame-count { margin-left: auto; font: 13px/1 ui-monospace,monospace; color: var(--light-muted, #c5d4dc); }
 @media (forced-colors: active) {
   .entry-study .study-diagram svg { forced-color-adjust: none; background: #132029; }
   .entry-study input:checked + span { outline: 3px solid Highlight; outline-offset: -4px; }
+}
+[data-site-theme="light"] .entry-study .study-diagram svg {
+  background:#1a2a33;
+  border-radius:.3rem;
 }
 @media (min-width: 881px) {
   .entry-study { position: absolute; top: 50%; right: 7vw; width: min(40vw, 650px); transform: translateY(-50%); }

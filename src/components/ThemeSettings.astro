@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import { isEnglish } from '../lib/paths.js';
+const { home = false } = Astro.props;
+const label = isEnglish ? 'Settings' : '设置';
+const appearance = isEnglish ? 'Appearance' : '界面配色';
+---
+<div class:list={['page-settings', {'home-settings':home}]} data-pagefind-ignore>
+  <button class="settings-open" type="button" aria-label={label} aria-haspopup="dialog" aria-controls="page-settings" title={label}>
+    <span>SETTINGS</span><Icon name="settings" size={19} />
+  </button>
+  <dialog id="page-settings" class="settings-popover" aria-labelledby="page-settings-title">
+    <header>
+      <h2 id="page-settings-title">{label}</h2>
+      <form method="dialog"><button type="submit" aria-label={isEnglish ? 'Close settings' : '关闭设置'}><Icon name="close" size={20} /></button></form>
+    </header>
+    <fieldset>
+      <legend>{appearance}</legend>
+      <button type="button" autofocus data-theme-choice="light" aria-pressed="false">{isEnglish ? 'Light' : '浅色'}</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="true">{isEnglish ? 'Dark' : '深色'}</button>
+    </fieldset>
+  </dialog>
+</div>
+<script>
+  import { selectSiteTheme } from '../lib/site-theme.js';
+  const open = document.querySelector<HTMLButtonElement>('.page-settings .settings-open');
+  const dialog = document.querySelector<HTMLDialogElement>('#page-settings');
+  if (open && dialog) {
+    const choices = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
+    function sync() {
+      const theme = document.documentElement.dataset.siteTheme ?? 'dark';
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === theme));
+    }
+    open.addEventListener('click', () => {
+      sync();
+      dialog.showModal();
+      choices.find(choice => choice.getAttribute('aria-pressed') === 'true')?.focus();
+    });
+    for (const choice of choices) choice.addEventListener('click', () => selectSiteTheme(choice.dataset.themeChoice));
+    document.addEventListener('gdx:site-theme', sync);
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') event.stopPropagation();
+    });
+  }
+</script>
+<style>
+  .page-settings { flex:none; }
+  button { min-height:44px; color:inherit; background:none; border:0; cursor:pointer; font:inherit; }
+  .settings-open { padding:0 .3rem; color:var(--light-accent, #dfc396); font:.82rem/1 system-ui,sans-serif; }
+  .settings-open :global(svg) { display:none; }
+  .settings-open:hover, fieldset button:hover { text-decoration:underline; text-underline-offset:.28em; }
+  .home-settings { position:fixed; inset-block-start:max(14px, env(safe-area-inset-top)); inset-inline-end:max(66px, calc(env(safe-area-inset-right) + 48px)); z-index:91; }
+  :global(body:has(#stage:not([inert])[data-mode]:not([data-mode="boot"])) > .home-settings) { display:none; }
+  .settings-popover {
+    box-sizing:border-box;
+    position:fixed;
+    inset:max(62px, calc(env(safe-area-inset-top) + 62px)) max(16px, env(safe-area-inset-right)) auto auto;
+    width:min(21rem, calc(100vw - 32px));
+    max-height:calc(100dvh - 80px);
+    margin:0;
+    padding:.65rem 1rem 1rem;
+    color:var(--light-ink, #e6edf0);
+    background:var(--light-surface, #19272e);
+    border:1px solid var(--light-line, #586a73);
+    border-top:2px solid var(--light-accent, #ddc69c);
+    box-shadow:0 .5rem 2rem var(--light-shadow, #070d13b8);
+    border-radius:.35rem;
+    font:.95rem/1.5 system-ui,sans-serif;
+  }
+  .settings-popover::backdrop { background:#10191f42; }
+  header { display:flex; align-items:center; justify-content:space-between; }
+  header h2 { margin:0; color:var(--light-accent, #ddc69c); font-size:1.16rem; }
+  header button { display:grid; place-items:center; width:44px; }
+  fieldset { display:flex; gap:.45rem; margin:0; padding:.35rem 0 0; border:0; }
+  legend { padding:0; color:var(--light-muted, #b7c5cc); font-size:.85rem; }
+  fieldset button { min-width:5.5rem; border-bottom:2px solid transparent; }
+  fieldset button[aria-pressed="true"] { color:var(--light-accent, #ddc69c); border-color:currentColor; font-weight:650; }
+  button:focus-visible { outline:2px solid var(--light-accent, #ddc69c); outline-offset:2px; }
+  @media (max-width:520px) {
+    .settings-open { display:grid; place-items:center; min-width:38px; }
+    .settings-open span { display:none; }
+    .settings-open :global(svg) { display:block; }
+  }
+  @media print { .page-settings { display:none; } }
+</style>
