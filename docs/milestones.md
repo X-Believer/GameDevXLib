@@ -228,3 +228,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.10.5](https://github.com/X-Believer/GameDevXLib/tree/v5.10.5)**　降低磁带分类栏高度，将分类栏排在档案概览下方。磁带悬停提示改为白字。
 
 **[v5.11.0](https://github.com/X-Believer/GameDevXLib/tree/v5.11.0)**　游戏鉴赏、作品集和小游戏纳入实体磁带导航。每款小游戏有独立磁带，在速览右侧启动。空作品集保留目录磁带，已有档案编号沿用原顺序。
+
+**[v5.11.1](https://github.com/X-Believer/GameDevXLib/tree/v5.11.1)**　修正重播片头时的全屏按钮位置和左侧 Logo 显隐，返回档案时恢复两者。

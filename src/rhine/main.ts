@@ -613,7 +613,7 @@ function setMode(next: Mode) {
   $("#stage").dataset.mode = next;
   const fullscreenHost = next === "boot" ? document.body : $(".system-footer-actions");
   if (homeFullscreen && homeFullscreen.parentElement !== fullscreenHost)
-    fullscreenHost.insertBefore(homeFullscreen, fullscreenHost.querySelector(".archive-home"));
+    fullscreenHost.insertBefore(homeFullscreen, fullscreenHost.querySelector(":scope > .archive-home"));
   workbench?.syncVisibility();
   if (previousMode !== next) fit();
   $("#boot").inert = next !== "boot";

@@ -133,6 +133,22 @@ try {
       assert(box.y+box.height<=counter.y,'The shelf logo overlaps the archive counter');
       await page.screenshot({path:join(work,'shelf-'+width+'.png')});
       await checkQuickViewFade(page, reduced);
+      const restart=page.locator('.system-footer [data-action=replay]');
+      if(touch) await restart.tap();
+      else await restart.click();
+      if(reduced) {
+        assert(await shelf.isVisible(),'The reduced-motion reset should remain in the archive');
+        assert.equal(await page.evaluate(()=>window.rhine.stats().mode),'archive');
+      } else {
+        await page.waitForFunction(()=>window.rhine.stats().mode==='boot');
+        await shelf.waitFor({state:'hidden'});
+        assert(await page.locator('.home-fullscreen').evaluate(el=>el.parentElement===document.body));
+        const skip=page.locator(touch || width<1100 ? '.mobile-entry' : '#skip');
+        if(touch) await skip.tap();
+        else await skip.click();
+        await shelf.waitFor();
+        assert(await page.locator('.home-fullscreen').evaluate(el=>el.parentElement.matches('.system-footer-actions')));
+      }
       await page.goto(new URL(reduced?'en/browse/':'browse/',values.site).href);
       const directory=page.locator('.directory-logo');
       await replay(page,directory,{touch,reduced});
@@ -144,5 +160,5 @@ try {
       assert.deepEqual(errors,[]);
     } finally {await context.close();}
   }
-  console.log('Verified the shorter live opening logo replay, quick-view crossfade and reduced motion at 1600, 1024, 390 and 320 px.');
+  console.log('Verified the shorter live opening logo replay, quick-view crossfade, boot restart and reduced motion at 1600, 1024, 390 and 320 px.');
 } finally {await browser.close();}
