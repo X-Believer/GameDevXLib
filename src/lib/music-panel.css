@@ -1,4 +1,8 @@
 #panel{max-height:46dvh;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:clamp(15px,3vw,46px);max-width:1250px;margin:auto;padding:15px 0;border-bottom:1px solid var(--border)}
+#dock{position:relative}
+/* A collapsed panel leaves the embedded player rendered at its normal size. */
+#panel[data-collapsed]{position:absolute;inset-inline:0;inset-block-end:0;max-height:none;overflow:visible;opacity:0;pointer-events:none}
+.music-dock #expand[data-spotify-attention]{color:var(--brass)}
 #panel header,.provider-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #panel h2{font-size:17px;letter-spacing:.03em;margin:0}
 .queue-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:6px}

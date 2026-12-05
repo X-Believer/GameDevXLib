@@ -13,6 +13,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   const lang = (zh,en) => english ? en : zh;
   let hintState = 'idle';
   let panelDismissed = false;
+  let panelOpen = false;
   const messages = {
     idle:['选一首曲目，或按播放键开始。','Choose a track or press play to begin.'],
     loadingAudio:['正在加载录音…','Loading audio…'],
@@ -30,6 +31,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     hintState=key;
     hint.textContent=lang(...messages[key]);
     hint.hidden=!hint.textContent;
+    syncPanelControl();
     if (!panelDismissed && (key==='ready' || key==='failed')) {
       openPanel(true);
       if (matchMedia('(max-width:650px)').matches) {
@@ -76,7 +78,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     const restore=dock.querySelector('[data-act=restore]');
     restore.lastChild.textContent=lang('音乐','Music');
     expand.querySelector('span').textContent=lang('曲库','Library');
-    openPanel(!panel.hidden);
+    openPanel(panelOpen);
     label(seek,lang('播放进度','Playback position'));
     elapsed.setAttribute('aria-label',lang('播放时间','Elapsed time'));
     total.setAttribute('aria-label',lang('曲目时长','Track duration'));
@@ -171,10 +173,19 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
   function openPanel(open) {
     if (open) panelDismissed = false;
     if (open && dock.classList.contains('is-hidden')) showDock(true);
-    panel.hidden = !open;
-    expand.setAttribute('aria-expanded', String(open));
+    panelOpen = open;
+    panel.inert = !open;
+    panel.toggleAttribute('data-collapsed', !open);
+    panel.hidden = false;
+    syncPanelControl();
+  }
+  function syncPanelControl() {
+    const needsSpotify = !panelOpen && (hintState==='ready' || hintState==='failed');
+    expand.toggleAttribute('data-spotify-attention', needsSpotify);
+    expand.setAttribute('aria-expanded', String(panelOpen));
     expand.setAttribute('aria-controls','panel');
-    expand.setAttribute('aria-label', open ? lang('收起曲库','Close track library') : lang('展开曲库','Open track library'));
+    expand.setAttribute('aria-label', panelOpen ? lang('收起曲库','Close track library') :
+      needsSpotify ? lang('打开 Spotify 卡片继续播放','Open the Spotify card to continue') : lang('展开曲库','Open track library'));
     expand.title = expand.getAttribute('aria-label');
   }
   function setReaderVisible(show) {
@@ -237,11 +248,11 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     navigate(target,true);
   }
   reader.addEventListener('gdx:reader-surface-click', () => {
-    if (!panel.hidden) dismissPanel();
+    if (panelOpen) dismissPanel();
   });
   reader.addEventListener('gdx:reader-click', ({detail:event}) => handleReaderClick(event, reader.contentDocument));
   document.addEventListener('click', event => {
-    if (!panel.hidden && !dock.contains(event.target)) dismissPanel();
+    if (panelOpen && !dock.contains(event.target)) dismissPanel();
   }, true);
   if (inline) document.addEventListener('click', event => {
     if (reader.hidden && !dock.contains(event.target)) handleReaderClick(event, document);
@@ -582,6 +593,8 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
 
   function loadTrack(nextIndex) {
     if (nextIndex<0) return;
+    const track=tracks[nextIndex].dataset;
+    if (nextIndex===index && track.kind==='sp' && spotify.start(track)) return;
     revision++;
     window.dispatchEvent(new Event('gdx:music-override'));
     reader.setAttribute('data-dock-owns-audio','');
@@ -595,20 +608,19 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
       previous.load();
     }
     if (ambient) configureAmbient(false);
-    spotify.dispose();
+    if (track.kind!=='sp') spotify.dispose();
     wantPlayback=true;
     index=nextIndex;
     displayTrack();
     setPlaying(false);
-    panelDismissed=false;
     seeking=false;
     seek.disabled=true;
     seek.max='1';
     seek.value='0';
     elapsed.textContent='0:00';
     total.textContent='—';
-    medium.replaceChildren();
-    const track=tracks[index].dataset;
+    // Remove the old native audio without detaching a running Spotify iframe.
+    for (const audio of medium.querySelectorAll('audio')) audio.remove();
     if (track.kind==='local') loadAudio(track.audio);
     else if (track.kind==='ambient') void playAmbient();
     else void spotify.load({id:track.id, entity:track.entity, managed:tracks[index]!==linkedRow});
@@ -687,21 +699,17 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     const command=event.target.closest('[data-act]')?.dataset.act;
     switch(command) {
       case 'start':
-        if(startFavoriteQueue()) break;
-        if(localAudio && !localAudio.error){
-          if(wantPlayback)pauseMusic();
-          else void playAudio(localAudio);
-        } else if(tracks[index]===defaultMusic && ambient) {
-          if (wantPlayback) pauseMusic();
-          else void playAmbient();
-        } else if(dock.hasAttribute('data-playing')) {
-          pauseMusic();
-        } else if(!spotify.start()) loadTrack(index);
+        if (dock.hasAttribute('data-playing') || (localAudio && wantPlayback)) pauseMusic();
+        else if (localAudio && !localAudio.error) void playAudio(localAudio);
+        else if (tracks[index].dataset.kind==='sp' && spotify.start(tracks[index].dataset)) break;
+        else if (startFavoriteQueue()) break;
+        else if (tracks[index]===defaultMusic && ambient) void playAmbient();
+        else loadTrack(index);
         break;
       case 'previous': if(tracks[index]!==linkedRow) loadTrack(adjacentTrack(-1));break;
       case 'next': if(tracks[index]!==linkedRow) loadTrack(adjacentTrack(1));break;
       case 'library':
-        if (panel.hidden) openPanel(true);
+        if (!panelOpen) openPanel(true);
         else dismissPanel();
         break;
       case 'hide': showDock(false);dock.querySelector('[data-act=restore]').focus();break;
@@ -718,7 +726,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction}) 
     }
   });
   document.addEventListener('keydown',event=>{
-    if (event.key==='Escape'&&!panel.hidden){dismissPanel();expand.focus();}
+    if (event.key==='Escape'&&panelOpen){dismissPanel();expand.focus();}
   });
   applyLocale(english);
   openPanel(action==='library');

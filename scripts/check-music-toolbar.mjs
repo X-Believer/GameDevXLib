@@ -20,7 +20,7 @@ const article = 'notes/gdc-2015-foddy-physics/';
 // assertions exercise precise positions, pause requests and delayed readiness.
 function installTestProvider() {
   const sessions = [];
-  const state = {sessions, holdReady:false, blockPlay:false};
+  const state = {sessions, holdReady:false, blockPlay:false, resetOnResume:false};
   window.spotifyProbe = state;
   window.onSpotifyIframeApiReady({
     createController(node, options, done) {
@@ -29,18 +29,36 @@ function installTestProvider() {
       frame.src = 'about:blank';
       node.replaceWith(frame);
       const handlers = new Map();
-      const session = {uri:options.uri, frame, commands:[], paused:true, destroyed:false};
+      const session = {uri:options.uri, frame, commands:[], position:0, paused:true, destroyed:false};
       sessions.push(session);
       session.emit = (name, data={}) => handlers.get(name)?.({data});
-      session.update = (isPaused, position=17000, isBuffering=false) => {
+      session.update = (isPaused, position=session.position, isBuffering=false, playingURI=session.uri) => {
         session.paused = isPaused;
-        session.emit('playback_update', {isPaused, position, duration:142000, isBuffering});
+        session.position = position;
+        session.emit('playback_update', {playingURI, isPaused, position, duration:142000, isBuffering});
       };
+      const playable=()=>!state.blockPlay && frame.getBoundingClientRect().width>0;
       const controller = {
         addListener: (name, fn) => handlers.set(name, fn),
+        loadEntity(uri) {
+          if (uri===session.uri) return;
+          session.commands.push('load:'+uri);
+          session.uri=uri;
+          session.position=0;
+          session.paused=true;
+          if (!state.holdReady) session.emit('ready');
+        },
         play() {
           session.commands.push('play');
-          if (!state.blockPlay) session.update(false);
+          if (playable()) session.update(false,17000);
+        },
+        resume() {
+          session.commands.push('resume');
+          if (playable()) session.update(false,state.resetOnResume?0:session.position);
+        },
+        restart() {
+          session.commands.push('restart');
+          if (playable()) session.update(false,0);
         },
         pause() {session.commands.push('pause'); session.update(true);},
         togglePlay() {session.commands.push('toggle'); session.update(!session.paused);},
@@ -191,7 +209,7 @@ async function checkControls() {
   await page.route('https://www.youtube-nocookie.com/embed/**',route=>route.fulfill({contentType:'text/html',body:''}));
   await page.route('https://www.youtube.com/iframe_api',route=>route.fulfill({contentType:'text/javascript',body:''}));
   const command=name=>page.locator('#dock [data-act="'+name+'"]');
-  const panel=page.locator('#panel');
+  const panel=page.locator('#panel:not([data-collapsed])');
   const rows=page.locator('.queue-track[data-kind=sp]');
   const filter=page.locator('#filter');
   try {
@@ -257,24 +275,36 @@ async function checkControls() {
     await page.locator('#seek').focus();
     await page.keyboard.press('End');
     assert(await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).commands.includes('seek:142')),'visible progress control must support keyboard seeking');
+    await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).update(false,43000));
+    const spotifyFrame=page.locator('#medium iframe');
+    await spotifyFrame.evaluate(frame=>{frame.dataset.identity='original';});
     await command('start').click();
     assert.equal(await page.locator('#dock[data-playing]').count(),0);
     await command('start').click();
     assert.equal(await page.locator('#dock[data-playing]').count(),1);
+    assert.equal(await page.locator('#time').innerText(),'0:43','resume must keep the position');
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions[0].commands.at(-1)),'resume');
+    await command('start').click();
+    await page.evaluate(()=>{window.spotifyProbe.resetOnResume=true;});
+    await command('start').click();
+    assert.equal(await page.locator('#time').innerText(),'0:43','a provider reset should restore the last position');
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions[0].commands.at(-1)),'seek:43');
+    await page.evaluate(()=>{window.spotifyProbe.resetOnResume=false;});
     await command('next').click();
+    const otherUri=await page.evaluate(()=>window.spotifyProbe.sessions[0].uri);
     await command('previous').click();
     assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
-    await page.waitForFunction(()=>window.spotifyProbe.sessions.length===3);
-    assert(await page.evaluate(()=>window.spotifyProbe.sessions.slice(0,-1).every(s=>s.destroyed)));
-    await page.evaluate(()=>window.spotifyProbe.sessions[0].update(true,40000));
-    assert.equal(await page.locator('#time').innerText(),'0:17','stale controller changed current time');
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),1);
+    assert.equal(await spotifyFrame.getAttribute('data-identity'),'original');
+    await page.evaluate(uri=>window.spotifyProbe.sessions[0].update(true,40000,false,uri),otherUri);
+    assert.equal(await page.locator('#time').innerText(),'0:17','stale track changed current time');
     assert.equal(await panel.isVisible(),false);
+    assert(await page.locator('#panel').evaluate(el=>el.inert&&getComputedStyle(el).display!=='none'));
     await command('hide').click();
     assert(await command('restore').isVisible());
     assert.equal(await page.locator('#dock[data-playing]').count(),1);
     await command('restore').click();
     assert(await command('start').isVisible());
-    await page.locator('#medium iframe').evaluate(el=>{el.dataset.identity='original';});
     await reader.locator('.global-header nav a[href$="/library/"]').click();
     const libraryUrl=new URL('library/',base).href;
     await page.waitForURL(libraryUrl);
@@ -344,21 +374,23 @@ async function checkControls() {
     await reader.locator('.screening button[data-video]').click();
     await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('pause'));
     assert.equal(await page.locator('#dock[data-playing]').count(),0);
-    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),3);
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),1);
     // Release a late ready event after a lecture takes focus.
     await reader.locator('.screening summary').click();
     await page.evaluate(()=>{window.spotifyProbe.holdReady=true;});
+    const priorPlays=await page.evaluate(()=>window.spotifyProbe.sessions[0].commands.filter(value=>value==='play').length);
     await command('next').click();
-    await page.waitForFunction(()=>window.spotifyProbe.sessions.length===4);
+    assert.equal(await spotifyFrame.getAttribute('data-identity'),'original');
     assert(await seek.isVisible() && await seek.isDisabled());
     assert.equal(await seek.inputValue(),'0');
     assert.equal(await page.locator('#time').textContent(),'0:00');
     assert.equal(await page.locator('#duration').textContent(),'—');
     await reader.locator('.screening summary').click();
     await reader.locator('.screening button[data-video]').click();
-    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('pause'));
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.at(-1)==='pause');
     await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).emit('ready'));
-    assert(!await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).commands.includes('play')),'late ready resumed music after lecture launch');
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions[0].commands.filter(value=>value==='play').length),
+      priorPlays,'late ready resumed music after lecture launch');
     assert.equal(connections,1);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     report.controls={count,search:true,seek:true,previousNext:true,hideRestore:true,samePlayerAcrossPages:true,rapidHistory:true,lecturePaused:true};
@@ -625,16 +657,25 @@ async function checkSpotifyQueue() {
 
     await start(rows.first());
     await select.selectOption('sequence');
-    await finish(false);
+    await command('library').click();
+    assert.equal(await command('library').getAttribute('aria-expanded'),'false');
+    await page.locator('#medium iframe').evaluate(frame=>{frame.dataset.identity='queue';});
+    const endUpdate=()=>page.evaluate(()=>window.spotifyProbe.sessions.at(-1).update(false,142000));
+    await endUpdate();
+    assert.equal(await page.locator('#now').textContent(),await rows.first().getAttribute('data-title'));
+    await endUpdate();
     await expectTitle(await rows.nth(1).getAttribute('data-title'));
+    assert.equal(await command('library').getAttribute('aria-expanded'),'false');
+    assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'queue');
 
     const before=await page.evaluate(()=>window.spotifyProbe.sessions.length);
     await select.selectOption('one');
     await finish(true);
-    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('seek:0') &&
+    await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('restart') &&
       document.querySelector('#dock').hasAttribute('data-playing'));
     assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),before);
 
+    await command('library').click();
     await select.selectOption('all');
     await start(rows.last());
     await finish(true);
@@ -647,10 +688,11 @@ async function checkSpotifyQueue() {
     assert.equal(await page.locator('#now').textContent(),await rows.last().getAttribute('data-title'));
 
     await start(rows.first());
-    const count=await page.evaluate(()=>window.spotifyProbe.sessions.length);
+    const count=await page.evaluate(()=>window.spotifyProbe.sessions[0].commands.filter(value=>value.startsWith('load:')).length);
     await command('start').click();
     await finish(false);
-    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),count,'manual pause advanced the queue');
+    assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions[0].commands.filter(value=>value.startsWith('load:')).length),
+      count,'manual pause advanced the queue');
     await page.evaluate(()=>{window.spotifyProbe.blockPlay=true;});
     await page.locator('#filter').fill('Liyue');
     const liyue=page.locator('.queue-tracks [data-id="0JobBuLW1W123TWkwl6nwu"]');
@@ -662,7 +704,7 @@ async function checkSpotifyQueue() {
     await page.evaluate(()=>{window.spotifyProbe.blockPlay=false;});
     await command('start').click();
     await expectTitle('Liyue');
-    report.spotifyQueue={inOrder:true, endOfList:true, wrap:true, repeatOne:true, manualPause:true, liyueRetry:true};
+    report.spotifyQueue={inOrder:true, collapsedAutoplay:true, sameCard:true, endOfList:true, wrap:true, repeatOne:true, manualPause:true, liyueRetry:true};
   } finally {await page.close();}
 }
 
@@ -774,7 +816,7 @@ async function checkInlineArchive() {
     await page.locator('#dock.inline-music').waitFor();
     assert.equal(await page.evaluate(()=>window.rhine.stats().audio.tracks),3);
     await page.mouse.click(480,24);
-    await page.locator('#panel').waitFor({state:'hidden'});
+    await page.locator('#panel:not([data-collapsed])').waitFor({state:'hidden'});
     const record=await page.evaluate(()=>window.rhine.stats().selected);
     await page.locator('#dock [data-act=library]').click();
     await page.locator('[data-collection=sp]').click();

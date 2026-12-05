@@ -41,29 +41,36 @@ export function createSpotifyPlayer({ host, progress, playing, hint, ended }) {
 
   function fallback(state, status) {
     clearTimeout(state.timer);
+    state.failed = status === 'failed';
     state.wanted = false;
     playing(false);
     hint(status);
   }
 
-  function play(state) {
+  function beginPlayback(state, method) {
     if (!state.ready || !state.wanted) return;
     clearTimeout(state.timer);
     state.timer = setTimeout(() => {
       if (state === current && !state.active) fallback(state, 'ready');
     }, 4200);
-    state.controller.play();
+    state.controller[method]();
   }
 
-  function readPlayback(state, { isPaused, isBuffering, position, duration }) {
-    if (state !== current || typeof isPaused !== 'boolean') return;
-    const finished = state.wanted && state.started && isPaused && !isBuffering &&
-      duration > 0 && (position >= duration - 350 ||
+  function readPlayback(state, { playingURI, isPaused, isBuffering, position, duration }) {
+    if (state !== current || !state.ready || typeof isPaused !== 'boolean' ||
+      (state.entity === 'track' && playingURI && playingURI !== state.uri)) return;
+    const atEnd = !isPaused && !isBuffering && duration > 0 && position >= duration;
+    const pausedAtEnd = isPaused && !isBuffering && duration > 0 &&
+      (position >= duration - 350 ||
         (position <= 750 && state.position > 0 && state.position >= duration - 1750));
-    if (Number.isFinite(position)) state.position = position;
-    progress(position / 1000, duration / 1000);
+    // Spotify previews can keep reporting "playing" at a fixed end position.
+    const finished = state.wanted && state.active &&
+      (pausedAtEnd || (state.managed && atEnd && state.observedEnd));
+    state.observedEnd = !finished && atEnd;
     if (finished) {
       state.started = state.active = state.wanted = false;
+      state.position = 0;
+      progress(duration / 1000, duration / 1000);
       clearTimeout(state.timer);
       playing(false);
       if (state.managed) ended();
@@ -79,35 +86,69 @@ export function createSpotifyPlayer({ host, progress, playing, hint, ended }) {
       clearTimeout(state.timer);
       playing(true);
       hint('audioReady');
+      const checkpoint = state.resumePosition;
+      state.resumePosition = undefined;
+      // Some playback sessions report a reset even after a resume command.
+      if (checkpoint >= 2000 && position <= 500) {
+        state.controller.seek(Math.floor(checkpoint / 1000));
+        return;
+      }
     } else if (isPaused && !isBuffering && state.active) {
       state.active = state.wanted = false;
       playing(false);
     }
+    if (Number.isFinite(position) && (position > 0 || !isPaused || !state.started)) {
+      state.position = position;
+      progress(position / 1000, duration / 1000);
+    }
+  }
+
+  function waitForReady(state) {
+    clearTimeout(state.timer);
+    state.ready = false;
+    state.timer = setTimeout(() => {
+      if (state === current && !state.ready) fallback(state, 'failed');
+    }, 12000);
   }
 
   async function load({ id, entity = 'track', managed }) {
+    const uri = 'spotify:' + entity + ':' + id;
+    if (current?.uri === uri && !current.failed) {
+      current.managed = managed;
+      start({ id, entity });
+      return;
+    }
+    if (current?.ready && !current.failed && current.entity === entity && current.controller.loadEntity) {
+      Object.assign(current, {
+        uri, managed, wanted: true, active: false, started: false, position: 0, suppressUntil: 0,
+        resumePosition: undefined, observedEnd: false,
+      });
+      waitForReady(current);
+      hint('connecting');
+      current.controller.loadEntity(uri);
+      return;
+    }
     dispose();
     const node = document.createElement('div');
     host.append(node);
-    const state = current = { node, managed, wanted: true, ready: false, position: 0 };
+    const state = current = { node, uri, entity, managed, wanted: true, ready: false, position: 0 };
     hint('connecting');
     try {
       const api = await getSdk();
       if (state !== current) return;
-      state.timer = setTimeout(() => {
-        if (state === current && !state.ready) fallback(state, 'failed');
-      }, 12000);
-      api.createController(node, { uri: 'spotify:' + entity + ':' + id, height: entity === 'track' ? 152 : 352, width: '100%' }, controller => {
+      waitForReady(state);
+      api.createController(node, { uri, height: entity === 'track' ? 152 : 352, width: '100%' }, controller => {
         if (state !== current) {
           controller.destroy();
           return;
         }
         state.controller = controller;
         controller.addListener('ready', () => {
-          if (state !== current) return;
+          if (state !== current || state.ready) return;
           state.ready = true;
+          state.failed = false;
           clearTimeout(state.timer);
-          if (state.wanted) play(state);
+          if (state.wanted) beginPlayback(state, 'play');
         });
         controller.addListener('playback_update', ({ data }) => readPlayback(state, data));
       });
@@ -116,31 +157,43 @@ export function createSpotifyPlayer({ host, progress, playing, hint, ended }) {
     }
   }
 
+  function start({ id, entity = 'track' } = {}) {
+    if (!current || current.failed || (id && current.uri !== 'spotify:' + entity + ':' + id)) return false;
+    if (current.active) return true;
+    current.suppressUntil = 0;
+    current.wanted = true;
+    current.resumePosition = current.started ? current.position : undefined;
+    beginPlayback(current, current.started ? 'resume' : 'play');
+    return true;
+  }
+
   return {
     load,
     dispose,
-    start() {
-      if (!current?.ready) return false;
-      current.suppressUntil = 0;
-      current.wanted = true;
-      play(current);
-      return true;
-    },
+    start,
     pause() {
       if (!current) return;
-      clearTimeout(current.timer);
+      if (current.ready) clearTimeout(current.timer);
       current.active = current.wanted = false;
+      current.resumePosition = undefined;
+      current.observedEnd = false;
       current.suppressUntil = performance.now() + 900;
       current.controller?.pause();
     },
-    seek(seconds) { current?.controller?.seek(seconds); },
+    seek(seconds) {
+      if (!current?.ready) return;
+      current.position = seconds * 1000;
+      current.resumePosition = undefined;
+      current.observedEnd = false;
+      current.controller.seek(seconds);
+    },
     repeat() {
       if (!current?.ready) return;
       current.position = 0;
       current.suppressUntil = 0;
-      current.controller.seek(0);
+      current.observedEnd = false;
       current.wanted = true;
-      play(current);
+      beginPlayback(current, 'restart');
     },
   };
 }

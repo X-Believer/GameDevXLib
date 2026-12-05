@@ -244,3 +244,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.11.7](https://github.com/X-Believer/GameDevXLib/tree/v5.11.7)**　加大可用空间充足时的棋盘。并排布局共用棋盘和介绍的上下边界，实时记分排在棋盘下方。
 
 **[v5.12.0](https://github.com/X-Believer/GameDevXLib/tree/v5.12.0)**　阅读预设扩至 67 首完整录音，Spotify 原声扩至 84 款游戏，每款三首。读者可以在同一收藏列表里标记两种来源的曲目，并使用收藏循环。
+
+**[v5.12.1](https://github.com/X-Believer/GameDevXLib/tree/v5.12.1)**　Spotify 卡片在曲库收起时继续运行。站内连续换曲复用嵌入播放器，暂停和继续保留播放位置。
