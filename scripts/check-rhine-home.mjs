@@ -306,7 +306,7 @@ async function smoke() {
     await ready(page);
     const catalog = await page.locator('#viewport').evaluate(async e => (await fetch(e.dataset.catalogUrl)).json());
     assert.equal(new Set(catalog.records.map(r => r.id)).size, catalog.records.length);
-    assert.equal(catalog.columns.length, 8);
+    assert.equal(catalog.columns.length, 9);
     await page.locator('[data-action="search"]').first().click();
     await page.locator('#archive-search').fill('120 ms 开火');
     assert.equal(new URL(await page.locator('#full-search').getAttribute('href'),site).searchParams.get('q'), '120 ms 开火');

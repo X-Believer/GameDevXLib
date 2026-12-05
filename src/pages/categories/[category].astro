@@ -5,7 +5,8 @@ import { categories, notes, totalIn } from '../../lib/catalog.js';
 import { isEnglish, notePath, sitePath } from '../../lib/paths.js';
 
 export function getStaticPaths() {
-  return categories.map(category => ({ params: { category: category.id }, props: { category } }));
+  return categories.filter(category => category.id !== 'algorithms')
+    .map(category => ({ params: { category: category.id }, props: { category } }));
 }
 const { category } = Astro.props;
 const articles = notes.filter(note => note.categories.includes(category.id));

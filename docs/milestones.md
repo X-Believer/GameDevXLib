@@ -1,5 +1,9 @@
 # 开发里程碑
 
+**[v5.17.0](https://github.com/X-Believer/GameDevXLib/tree/v5.17.0)**　算法回顾作为第九个磁带分类发布。按力扣两份官方题单索引 183 道独立题，收录 31 篇开发算法，每篇均有中英文版。档案正文使用自托管 JetBrains Mono。
+
+**[v5.16.1](https://github.com/X-Believer/GameDevXLib/tree/v5.16.1)**　详情导航、目录书签和批注入口固定在阅读区上方。检查了键盘与触控目录、标题定位和横屏下与曲栏的间距。
+
 | 节点 | 可以复查的决定和交付 |
 | --- | --- |
 | [baseline-2026-12-02](https://github.com/X-Believer/GameDevXLib/tree/baseline-2026-12-02) | 建立独立仓库与编辑标准，固定参考提交 12cc5e4，保留原代码节选许可，登记旧站的 10 道面试题、19 个年度笔记、1 条学习路线和 2 篇作者导读。 |

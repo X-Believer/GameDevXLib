@@ -12,7 +12,7 @@
   line-height: 1.45;
 }
 .prose .code-tools + pre { margin-top: 0; }
-.prose .code-language { font-family: ui-monospace, monospace; }
+.prose .code-language { font-family: var(--archive-code-face, monospace); }
 .prose .code-tools button {
   min-height: 44px;
   padding: .4rem .55rem;
@@ -31,7 +31,7 @@
   box-sizing: border-box;
   width: 100%;
   padding: .75rem;
-  font: 1rem / 1.65 ui-monospace, monospace;
+  font: 1rem / 1.65 var(--archive-code-face, monospace);
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--line);

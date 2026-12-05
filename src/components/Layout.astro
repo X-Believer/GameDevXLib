@@ -14,10 +14,10 @@ import '../style.css';
 
 const { title, description, article = false, archiveRecord, listeningPage = false, active = '' } = Astro.props;
 const hasReaderTools = Astro.slots.has('reader-tools');
-const navLabels = {'首页':'Home','资料库':'Library','面试题':'GAS practice','GDC 年鉴':'GDC','游戏鉴赏':'Game Appreciation','阅读清单':'Reading list'};
+const navLabels = {'首页':'Home','资料库':'Library','面试题':'GAS practice','GDC 年鉴':'GDC','游戏鉴赏':'Game Appreciation','算法回顾':'Algorithm Review','阅读清单':'Reading list'};
 const links = [
   ['首页', ''], ['资料库', 'library/'], ['面试题', 'interview/'],
-  ['GDC 年鉴', 'gdc/'], ['游戏鉴赏','categories/game-appreciation/'], ['阅读清单', 'saved/']
+  ['GDC 年鉴', 'gdc/'], ['游戏鉴赏','categories/game-appreciation/'], ['算法回顾','categories/algorithms/'], ['阅读清单', 'saved/']
 ];
 ---
 <!doctype html>

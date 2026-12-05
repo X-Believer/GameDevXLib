@@ -338,7 +338,7 @@ const categoryItems = archiveColumns.map((name, lane) => {
   button.type = "button";
   button.className = "spine-tab";
   button.dataset.lane = String(lane);
-  if (shelf === "game-appreciation" || shelf === "portfolio" || shelf === "arcade") button.dataset.shelf = shelf;
+  if (["game-appreciation", "portfolio", "arcade", "algorithms"].includes(shelf)) button.dataset.shelf = shelf;
   if (shelf === "arcade") button.dataset.arcadeShelf = "";
   button.setAttribute("aria-label", isEnglish ? name + ", " + quantityText : name + "，" + count + unit);
   // Keep the two parts of the category readable even on a 320px screen.

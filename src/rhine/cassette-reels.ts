@@ -27,6 +27,8 @@ const profiles: ReelProfile[] = [
   [0, 0, 6, .054, 12, .048, .19], // game appreciation
   [8, .72, 0, 0, 16, .046, .25], // portfolio
   [0, 0, 8, .07, 4, .065, .21],  // mini games
+  [6, .72, 0, 0, 12, .048, .26], // algorithm walkthrough
+  [0, 0, 7, .05, 14, .054, .18], // game algorithm
 ];
 
 function setProfile(mesh: THREE.Mesh, profile: ReelProfile) {

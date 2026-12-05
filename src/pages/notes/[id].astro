@@ -21,7 +21,8 @@ const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
 const appreciation = category === 'game-appreciation';
 const categoryPath = appreciation ? 'categories/game-appreciation/#group-'+n.year :
-  category === 'portfolio' ? 'portfolio/' : 'library/?category='+category;
+  category === 'portfolio' ? 'portfolio/' :
+  category === 'algorithms' ? 'categories/algorithms/' : 'library/?category='+category;
 const related = n.related.length ? n.related.map(id => byId.get(id)) :
   notes.filter(other => other.id !== n.id && other.categories.includes(category))
     .sort((a,b)=>appreciation ? Number(b.year===n.year)-Number(a.year===n.year) : 0).slice(0, 2);

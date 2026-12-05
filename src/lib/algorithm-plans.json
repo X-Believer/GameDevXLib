@@ -1,0 +1,1590 @@
+{
+  "hot100": {
+    "title": [
+      "力扣热题 100",
+      "LeetCode Hot 100"
+    ],
+    "url": "https://leetcode.cn/studyplan/top-100-liked/",
+    "groups": [
+      {
+        "title": [
+          "哈希",
+          "Hashing"
+        ],
+        "items": [
+          {
+            "id": "leetcode-1",
+            "order": 1,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-49",
+            "order": 2,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-128",
+            "order": 3,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "双指针",
+          "Two pointers"
+        ],
+        "items": [
+          {
+            "id": "leetcode-283",
+            "order": 4,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-11",
+            "order": 5,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-15",
+            "order": 6,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-42",
+            "order": 7,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "滑动窗口",
+          "Sliding window"
+        ],
+        "items": [
+          {
+            "id": "leetcode-3",
+            "order": 8,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-438",
+            "order": 9,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "子串",
+          "Substrings"
+        ],
+        "items": [
+          {
+            "id": "leetcode-560",
+            "order": 10,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-239",
+            "order": 11,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-76",
+            "order": 12,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "普通数组",
+          "Arrays"
+        ],
+        "items": [
+          {
+            "id": "leetcode-53",
+            "order": 13,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-56",
+            "order": 14,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-189",
+            "order": 15,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-238",
+            "order": 16,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-41",
+            "order": 17,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "矩阵",
+          "Matrices"
+        ],
+        "items": [
+          {
+            "id": "leetcode-73",
+            "order": 18,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-54",
+            "order": 19,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-48",
+            "order": 20,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-240",
+            "order": 21,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "链表",
+          "Linked lists"
+        ],
+        "items": [
+          {
+            "id": "leetcode-160",
+            "order": 22,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-206",
+            "order": 23,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-234",
+            "order": 24,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-141",
+            "order": 25,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-142",
+            "order": 26,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-21",
+            "order": 27,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-2",
+            "order": 28,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-19",
+            "order": 29,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-24",
+            "order": 30,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-25",
+            "order": 31,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-138",
+            "order": 32,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-148",
+            "order": 33,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-23",
+            "order": 34,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-146",
+            "order": 35,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "二叉树",
+          "Binary trees"
+        ],
+        "items": [
+          {
+            "id": "leetcode-94",
+            "order": 36,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-104",
+            "order": 37,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-226",
+            "order": 38,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-101",
+            "order": 39,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-543",
+            "order": 40,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-102",
+            "order": 41,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-108",
+            "order": 42,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-98",
+            "order": 43,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-230",
+            "order": 44,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-199",
+            "order": 45,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-114",
+            "order": 46,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-105",
+            "order": 47,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-437",
+            "order": 48,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-236",
+            "order": 49,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-124",
+            "order": 50,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "图论",
+          "Graph theory"
+        ],
+        "items": [
+          {
+            "id": "leetcode-200",
+            "order": 51,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-994",
+            "order": 52,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-207",
+            "order": 53,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-208",
+            "order": 54,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "回溯",
+          "Backtracking"
+        ],
+        "items": [
+          {
+            "id": "leetcode-46",
+            "order": 55,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-78",
+            "order": 56,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-17",
+            "order": 57,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-39",
+            "order": 58,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-22",
+            "order": 59,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-79",
+            "order": 60,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-131",
+            "order": 61,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-51",
+            "order": 62,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "二分查找",
+          "Binary search"
+        ],
+        "items": [
+          {
+            "id": "leetcode-35",
+            "order": 63,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-74",
+            "order": 64,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-34",
+            "order": 65,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-33",
+            "order": 66,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-153",
+            "order": 67,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-4",
+            "order": 68,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "栈",
+          "Stacks"
+        ],
+        "items": [
+          {
+            "id": "leetcode-20",
+            "order": 69,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-155",
+            "order": 70,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-394",
+            "order": 71,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-739",
+            "order": 72,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-84",
+            "order": 73,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "堆",
+          "Heaps"
+        ],
+        "items": [
+          {
+            "id": "leetcode-215",
+            "order": 74,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-347",
+            "order": 75,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-295",
+            "order": 76,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "贪心算法",
+          "Greedy"
+        ],
+        "items": [
+          {
+            "id": "leetcode-121",
+            "order": 77,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-55",
+            "order": 78,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-45",
+            "order": 79,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-763",
+            "order": 80,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "动态规划",
+          "Dynamic programming"
+        ],
+        "items": [
+          {
+            "id": "leetcode-70",
+            "order": 81,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-118",
+            "order": 82,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-198",
+            "order": 83,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-279",
+            "order": 84,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-322",
+            "order": 85,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-139",
+            "order": 86,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-300",
+            "order": 87,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-152",
+            "order": 88,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-416",
+            "order": 89,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-32",
+            "order": 90,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "多维动态规划",
+          "Multidimensional DP"
+        ],
+        "items": [
+          {
+            "id": "leetcode-62",
+            "order": 91,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-64",
+            "order": 92,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-5",
+            "order": 93,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-1143",
+            "order": 94,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-72",
+            "order": 95,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "技巧",
+          "Techniques"
+        ],
+        "items": [
+          {
+            "id": "leetcode-136",
+            "order": 96,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-169",
+            "order": 97,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-75",
+            "order": 98,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-31",
+            "order": 99,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-287",
+            "order": 100,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      }
+    ]
+  },
+  "interview150": {
+    "title": [
+      "面试经典 150",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.cn/studyplan/top-interview-150/",
+    "groups": [
+      {
+        "title": [
+          "数组 / 字符串",
+          "Arrays and strings"
+        ],
+        "items": [
+          {
+            "id": "leetcode-88",
+            "order": 1,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-27",
+            "order": 2,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-26",
+            "order": 3,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-80",
+            "order": 4,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-169",
+            "order": 5,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-189",
+            "order": 6,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-121",
+            "order": 7,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-122",
+            "order": 8,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-55",
+            "order": 9,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-45",
+            "order": 10,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-274",
+            "order": 11,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-380",
+            "order": 12,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-238",
+            "order": 13,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-134",
+            "order": 14,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-135",
+            "order": 15,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-42",
+            "order": 16,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-13",
+            "order": 17,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-12",
+            "order": 18,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-58",
+            "order": 19,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-14",
+            "order": 20,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-151",
+            "order": 21,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-6",
+            "order": 22,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-28",
+            "order": 23,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-68",
+            "order": 24,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "双指针",
+          "Two pointers"
+        ],
+        "items": [
+          {
+            "id": "leetcode-125",
+            "order": 25,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-392",
+            "order": 26,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-167",
+            "order": 27,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-11",
+            "order": 28,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-15",
+            "order": 29,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "滑动窗口",
+          "Sliding window"
+        ],
+        "items": [
+          {
+            "id": "leetcode-209",
+            "order": 30,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-3",
+            "order": 31,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-30",
+            "order": 32,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-76",
+            "order": 33,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "矩阵",
+          "Matrices"
+        ],
+        "items": [
+          {
+            "id": "leetcode-36",
+            "order": 34,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-54",
+            "order": 35,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-48",
+            "order": 36,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-73",
+            "order": 37,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-289",
+            "order": 38,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "哈希表",
+          "Hash maps"
+        ],
+        "items": [
+          {
+            "id": "leetcode-383",
+            "order": 39,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-205",
+            "order": 40,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-290",
+            "order": 41,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-242",
+            "order": 42,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-49",
+            "order": 43,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-1",
+            "order": 44,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-202",
+            "order": 45,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-219",
+            "order": 46,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-128",
+            "order": 47,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "区间",
+          "Intervals"
+        ],
+        "items": [
+          {
+            "id": "leetcode-228",
+            "order": 48,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-56",
+            "order": 49,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-57",
+            "order": 50,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-452",
+            "order": 51,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "栈",
+          "Stacks"
+        ],
+        "items": [
+          {
+            "id": "leetcode-20",
+            "order": 52,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-71",
+            "order": 53,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-155",
+            "order": 54,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-150",
+            "order": 55,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-224",
+            "order": 56,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "链表",
+          "Linked lists"
+        ],
+        "items": [
+          {
+            "id": "leetcode-141",
+            "order": 57,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-2",
+            "order": 58,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-21",
+            "order": 59,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-138",
+            "order": 60,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-92",
+            "order": 61,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-25",
+            "order": 62,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-19",
+            "order": 63,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-82",
+            "order": 64,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-61",
+            "order": 65,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-86",
+            "order": 66,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-146",
+            "order": 67,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "二叉树",
+          "Binary trees"
+        ],
+        "items": [
+          {
+            "id": "leetcode-104",
+            "order": 68,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-100",
+            "order": 69,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-226",
+            "order": 70,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-101",
+            "order": 71,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-105",
+            "order": 72,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-106",
+            "order": 73,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-117",
+            "order": 74,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-114",
+            "order": 75,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-112",
+            "order": 76,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-129",
+            "order": 77,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-124",
+            "order": 78,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-173",
+            "order": 79,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-222",
+            "order": 80,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-236",
+            "order": 81,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "二叉树层次遍历",
+          "Binary tree BFS"
+        ],
+        "items": [
+          {
+            "id": "leetcode-199",
+            "order": 82,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-637",
+            "order": 83,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-102",
+            "order": 84,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-103",
+            "order": 85,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "二叉搜索树",
+          "Binary search trees"
+        ],
+        "items": [
+          {
+            "id": "leetcode-530",
+            "order": 86,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-230",
+            "order": 87,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-98",
+            "order": 88,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "图",
+          "Graphs"
+        ],
+        "items": [
+          {
+            "id": "leetcode-200",
+            "order": 89,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-130",
+            "order": 90,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-133",
+            "order": 91,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-399",
+            "order": 92,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-207",
+            "order": 93,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-210",
+            "order": 94,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "图的广度优先搜索",
+          "Graph BFS"
+        ],
+        "items": [
+          {
+            "id": "leetcode-909",
+            "order": 95,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-433",
+            "order": 96,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-127",
+            "order": 97,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "字典树",
+          "Tries"
+        ],
+        "items": [
+          {
+            "id": "leetcode-208",
+            "order": 98,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-211",
+            "order": 99,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-212",
+            "order": 100,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "回溯",
+          "Backtracking"
+        ],
+        "items": [
+          {
+            "id": "leetcode-17",
+            "order": 101,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-77",
+            "order": 102,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-46",
+            "order": 103,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-39",
+            "order": 104,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-52",
+            "order": 105,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-22",
+            "order": 106,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-79",
+            "order": 107,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "分治",
+          "Divide and conquer"
+        ],
+        "items": [
+          {
+            "id": "leetcode-108",
+            "order": 108,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-148",
+            "order": 109,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-427",
+            "order": 110,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-23",
+            "order": 111,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "Kadane 算法",
+          "Kadane's algorithm"
+        ],
+        "items": [
+          {
+            "id": "leetcode-53",
+            "order": 112,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-918",
+            "order": 113,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "二分查找",
+          "Binary search"
+        ],
+        "items": [
+          {
+            "id": "leetcode-35",
+            "order": 114,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-74",
+            "order": 115,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-162",
+            "order": 116,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-33",
+            "order": 117,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-34",
+            "order": 118,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-153",
+            "order": 119,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-4",
+            "order": 120,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "堆",
+          "Heaps"
+        ],
+        "items": [
+          {
+            "id": "leetcode-215",
+            "order": 121,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-502",
+            "order": 122,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-373",
+            "order": 123,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-295",
+            "order": 124,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "位运算",
+          "Bit manipulation"
+        ],
+        "items": [
+          {
+            "id": "leetcode-67",
+            "order": 125,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-190",
+            "order": 126,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-191",
+            "order": 127,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-136",
+            "order": 128,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-137",
+            "order": 129,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-201",
+            "order": 130,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "数学",
+          "Math"
+        ],
+        "items": [
+          {
+            "id": "leetcode-9",
+            "order": 131,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-66",
+            "order": 132,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-172",
+            "order": 133,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-69",
+            "order": 134,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-50",
+            "order": 135,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-149",
+            "order": 136,
+            "difficulty": "HARD"
+          }
+        ]
+      },
+      {
+        "title": [
+          "一维动态规划",
+          "1D dynamic programming"
+        ],
+        "items": [
+          {
+            "id": "leetcode-70",
+            "order": 137,
+            "difficulty": "EASY"
+          },
+          {
+            "id": "leetcode-198",
+            "order": 138,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-139",
+            "order": 139,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-322",
+            "order": 140,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-300",
+            "order": 141,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "title": [
+          "多维动态规划",
+          "Multidimensional DP"
+        ],
+        "items": [
+          {
+            "id": "leetcode-120",
+            "order": 142,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-64",
+            "order": 143,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-63",
+            "order": 144,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-5",
+            "order": 145,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-97",
+            "order": 146,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-72",
+            "order": 147,
+            "difficulty": "MEDIUM"
+          },
+          {
+            "id": "leetcode-123",
+            "order": 148,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-188",
+            "order": 149,
+            "difficulty": "HARD"
+          },
+          {
+            "id": "leetcode-221",
+            "order": 150,
+            "difficulty": "MEDIUM"
+          }
+        ]
+      }
+    ]
+  }
+}

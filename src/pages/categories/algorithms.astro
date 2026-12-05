@@ -1,0 +1,102 @@
+---
+import Layout from '../../components/Layout.astro';
+import { byId, notes } from '../../lib/catalog.js';
+import { english } from '../../lib/locale-dom.js';
+import { isEnglish, sitePath, notePath } from '../../lib/paths.js';
+import plans from '../../lib/algorithm-plans.json';
+
+const t = (zh: string, en: string) => isEnglish ? en : zh;
+const title = t('算法回顾', 'Algorithm Review');
+const lengths = Object.values(plans).map(plan => plan.groups.flatMap(group => group.items).length);
+const unique = new Set(Object.values(plans).flatMap(plan => plan.groups.flatMap(group => group.items.map(item => item.id)))).size;
+const games = new Map<string, typeof notes>();
+for (const note of notes.filter(note => note.kind === '游戏算法')) {
+  const group = games.get(note.group) || [];
+  group.push(note);
+  games.set(note.group, group);
+}
+const gameOrder = ['寻路与导航', '碰撞与空间查询', '渲染与空间索引', '角色动画', 'AI 与决策', '程序化生成', '模拟与网络'];
+const gameCount = [...games.values()].reduce((sum, gameNotes) => sum + gameNotes.length, 0);
+const difficulty = {
+  EASY: t('简单', 'Easy'), MEDIUM: t('中等', 'Medium'), HARD: t('困难', 'Hard'),
+};
+---
+<Layout title={title} active="算法回顾">
+  <div class="algorithm-directory">
+    <header class="algorithm-intro">
+      <a href={sitePath('browse/')}>{t('← 学习资料目录', '← Learning directory')}</a>
+      <h1>{title}</h1>
+      <p>{t(
+        `沿官方题单按专题练习。两份题单共 ${unique} 道独立题，重合题共享题解。游戏算法从具体开发场景出发，给出复验方法。`,
+        `Practice by topic in the official order. The lists cover ${unique} distinct problems and share walkthroughs for overlaps. Game algorithms pair a development scenario with a way to test it.`,
+      )}</p>
+      <a href={sitePath('library/?category=algorithms')}>{t('在算法档案中全文检索 ↗', 'Search algorithm articles ↗')}</a>
+    </header>
+    <nav class="algorithm-index" aria-label={t('算法目录', 'Algorithm sections')}>
+      <a href="#hot100">{t('力扣热题 100', 'LeetCode Hot 100')} <small>{lengths[0]}</small></a>
+      <a href="#interview150">{t('面试经典 150', 'Top Interview 150')} <small>{lengths[1]}</small></a>
+      <a href="#game-algorithms">{t('游戏算法', 'Game Algorithms')} <small>{gameCount}</small></a>
+    </nav>
+    {Object.entries(plans).map(([key, plan]) => (
+      <section id={key} class="algorithm-section" aria-labelledby={key + '-heading'}>
+        <div class="algorithm-section-heading">
+          <h2 id={key + '-heading'}>{plan.title[isEnglish ? 1 : 0]}</h2>
+          <a href={plan.url}>{t('官方题单 ↗', 'Official study plan ↗')}</a>
+        </div>
+        <div class="algorithm-groups">
+          {plan.groups.map((group, index) => (
+            <details open={index === 0} data-plan-group={key}>
+              <summary><strong>{group.title[isEnglish ? 1 : 0]}</strong><small>{group.items.length}</small></summary>
+              <ol class="algorithm-rows" start={group.items[0].order}>
+                {group.items.map(item => {
+                  const note = byId.get(item.id);
+                  return <li><a href={notePath(item.id)}><span>{note.title}</span><small>{difficulty[item.difficulty]}</small></a></li>;
+                })}
+              </ol>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+    <section id="game-algorithms" class="algorithm-section" aria-labelledby="game-algorithms-heading">
+      <div class="algorithm-section-heading"><h2 id="game-algorithms-heading">{t('游戏算法', 'Game Algorithms')}</h2></div>
+      <div class="algorithm-groups">
+        {gameOrder.map((group, index) => (
+          <details open={index === 0} data-game-algorithm-group>
+            <summary><strong>{isEnglish ? english(group) : group}</strong><small>{games.get(group)?.length}</small></summary>
+            <ul class="algorithm-rows">{games.get(group)?.map(note =>
+              <li><a href={notePath(note.id)}><span>{note.title}</span></a></li>
+            )}</ul>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+<style>
+  .algorithm-directory { width:min(70rem,100%); margin:clamp(1rem,4vw,3rem) auto 5rem; }
+  .algorithm-intro { border:1px solid var(--line); border-inline-start:4px solid var(--accent); padding:clamp(1rem,3vw,2.5rem); background:linear-gradient(116deg,var(--panel),var(--bg)); }
+  .algorithm-intro h1 { margin:.2rem 0; font-size:clamp(2rem,5vw,4rem); line-height:1.15; }
+  .algorithm-intro p { max-width:62ch; margin:.6rem 0; color:var(--muted); }
+  .algorithm-intro a, .algorithm-section-heading a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); }
+  .algorithm-intro a:hover, .algorithm-section-heading a:hover { text-decoration:underline; }
+  .algorithm-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; margin:.5rem 0 1.75rem; }
+  .algorithm-index a { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .8rem; min-height:48px; padding:.5rem .8rem; background:var(--panel); border-block-end:2px solid var(--line); overflow-wrap:anywhere; }
+  .algorithm-index a:hover { border-color:var(--accent); }
+  .algorithm-index small, .algorithm-groups small { color:var(--accent); font-size:.85rem; font-variant-numeric:tabular-nums; }
+  .algorithm-section { scroll-margin-top:1rem; margin:1.5rem 0; }
+  .algorithm-section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:.65rem; border-bottom:1px solid var(--line); }
+  .algorithm-section h2 { margin:0; font-size:clamp(1.35rem,3vw,2rem); }
+  .algorithm-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:.45rem; margin-top:.45rem; }
+  .algorithm-groups details { background:var(--panel); border:1px solid var(--line); min-width:0; }
+  .algorithm-groups summary { min-height:44px; padding:.55rem .75rem; }
+  .algorithm-groups summary small { float:inline-end; }
+  .algorithm-rows { margin:0 .7rem .45rem; padding-inline-start:1.5rem; font-variant-numeric:tabular-nums; }
+  ul.algorithm-rows { list-style:none; padding:0; }
+  .algorithm-rows a { display:flex; justify-content:space-between; align-items:center; gap:.5rem; min-height:44px; padding:.28rem .15rem; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+  .algorithm-rows a:hover { color:var(--accent); }
+  @media (max-width:640px) {
+    .algorithm-groups { grid-template-columns:minmax(0,1fr); }
+    .algorithm-index a { font-size:.9rem; padding:.4rem; }
+  }
+</style>

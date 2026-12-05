@@ -4,9 +4,10 @@ import { arcadeCatalog } from './arcade-catalog.js';
 
 // Keep the opening's original five lanes in order. The interactive array
 // continues through the new shelves without changing existing article IDs.
-const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', '项目与路线', '游戏鉴赏', '作品集', '小游戏'];
-const columnIds = ['tutorials', 'gas', 'talks', 'gdc', 'projects', 'game-appreciation', 'portfolio', 'arcade'];
+const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', '项目与路线', '游戏鉴赏', '作品集', '小游戏', '算法回顾'];
+const columnIds = ['tutorials', 'gas', 'talks', 'gdc', 'projects', 'game-appreciation', 'portfolio', 'arcade', 'algorithms'];
 const lanes = new Map([
+  ['算法题解', '算法回顾'], ['游戏算法', '算法回顾'],
   ['游戏鉴赏', '游戏鉴赏'],
   ['行业报道', columns[0]],
   ['章节研读', columns[0]], ['Jam 作品分析',columns[2]], ['课程对读',columns[4]],
@@ -18,6 +19,7 @@ const lanes = new Map([
 ]);
 
 const englishKinds = {
+  '算法题解': 'ALGORITHM WALKTHROUGH', '游戏算法': 'GAME ALGORITHM',
   '游戏鉴赏': 'GAME APPRECIATION',
   '行业报道': 'INDUSTRY REPORT',
   '章节研读':'BOOK STUDY', 'Jam 作品分析':'JAM DESIGN', '课程对读':'COURSE STUDY',
@@ -97,7 +99,7 @@ export function createRhineCatalog(notes) {
   }
   const includeGames = import.meta.env.MODE !== 'wallpaper';
   if (includeGames) {
-    const category = visibleColumns.at(-1);
+    const category = visibleColumns[columnIds.indexOf('arcade')];
     for (const game of arcadeCatalog) records.push({
       id: 'arcade-' + game.id, game: game.id, title: game.title[locale],
       en: 'ARCADE / ' + game.title[1], kind: '小游戏', kindLabel: category,
@@ -107,6 +109,7 @@ export function createRhineCatalog(notes) {
       keywords: game.title.join(' '), headings: [], passages: [],
     });
   }
-  const shelfCount = includeGames ? columns.length : columns.length - 1;
-  return { records, columns: visibleColumns.slice(0, shelfCount), columnIds: columnIds.slice(0, shelfCount) };
+  const shelves = columnIds.map((id, index) => ({id, name:visibleColumns[index]}))
+    .filter(shelf => includeGames || shelf.id !== 'arcade');
+  return { records, columns: shelves.map(shelf => shelf.name), columnIds: shelves.map(shelf => shelf.id) };
 }

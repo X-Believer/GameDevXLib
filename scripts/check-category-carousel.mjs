@@ -22,12 +22,12 @@ try {
   assert.equal(initial.length,5);
   const selected=await savedSelection(desktop);
   const seen=new Set(initial);
-  for(let count=0;count<8;count++) {
+  for(let count=0;count<9;count++) {
     await next(desktop).click();
     for (const item of await order(desktop)) seen.add(item);
   }
   assert.deepEqual(await order(desktop),initial);
-  assert.deepEqual([...seen].sort(),['0','1','2','3','4','arcade','game-appreciation','portfolio']);
+  assert.deepEqual([...seen].sort(),['0','1','2','3','4','algorithms','arcade','game-appreciation','portfolio']);
   await previous(desktop).click();
   await next(desktop).click();
   assert.deepEqual(await order(desktop),initial);
@@ -35,11 +35,15 @@ try {
   const first=desktop.locator('.spine-tab').first();
   await first.focus();
   await desktop.keyboard.press('End');
+  const algorithmShelf=desktop.locator('.spine-tab[data-shelf="algorithms"]');
+  assert.equal(await algorithmShelf.evaluate(tile=>tile===document.activeElement),true);
+  await desktop.keyboard.press('ArrowLeft');
   assert.equal(await desktop.locator('[data-arcade-shelf]').evaluate(tile=>tile===document.activeElement),true);
   await desktop.keyboard.press('ArrowLeft');
   const portfolio=desktop.locator('.spine-tab[data-shelf="portfolio"]');
   assert(await portfolio.isVisible());
   assert.equal(await portfolio.evaluate(link=>link===document.activeElement),true);
+  await desktop.keyboard.press('ArrowRight');
   await desktop.keyboard.press('ArrowRight');
   await desktop.keyboard.press('ArrowRight');
   assert.equal(await desktop.locator('.spine-tab[data-lane="0"]').evaluate(tab=>tab===document.activeElement),true);
@@ -51,6 +55,14 @@ try {
   await shelf.click();
   await desktop.waitForFunction(()=>document.querySelector('.spine-tab[data-lane="4"]')?.getAttribute('aria-pressed')==='true');
   assert.notEqual(await savedSelection(desktop),selected);
+
+  for(let i=0;i<9&&!await algorithmShelf.isVisible();i++) await next(desktop).click();
+  await algorithmShelf.click();
+  assert.equal(await desktop.evaluate(()=>window.rhine.stats().selectedLane),8);
+  assert.equal(await algorithmShelf.locator('small').textContent(),'214 篇');
+  await desktop.locator('#archive-ui .read-file').click();
+  await desktop.locator('#preview-title').waitFor();
+  assert.match(await desktop.locator('#detail-content .preview-full').getAttribute('href'), /\/notes\/(?:leetcode-|game-algorithm-)/);
 
   const mobile = await browser.newPage({viewport:{width:320,height:720},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
   const en = new URL('en/',site);
@@ -66,7 +78,7 @@ try {
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await mobile.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.shelf ?? item?.dataset.lane)!==first; },beforeSwipe[0]);
   const tile=mobile.locator('.spine-tab[data-shelf="portfolio"]');
-  for(let i=0;i<8&&!await tile.isVisible();i++) await next(mobile).tap();
+  for(let i=0;i<9&&!await tile.isVisible();i++) await next(mobile).tap();
   const count=Number((await tile.locator('small').textContent()).split(' ')[0]);
   await tile.tap();
   assert.equal(await mobile.evaluate(()=>window.rhine.stats().mode),'archive');

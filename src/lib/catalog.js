@@ -1,6 +1,7 @@
 import { z } from "astro:content";
 
 export const categories = [
+  { id: "algorithms", name: "算法回顾", icon: "code", description: "力扣热题 100、面试经典 150 与游戏开发算法。" },
   { id: "game-appreciation", name: "游戏鉴赏", icon: "pad", description: "按 TGA 提名年份阅读游戏设计分析。每篇对照报道与评论，用原创图解解释一个关键机制。" },
   { id: "portfolio", name: "作品集", icon: "pad", description: "Shuyang Xing 的游戏开发作品。" },
   { id: "industry", name: "行业报道", icon: "book", description: "对照新闻与开发团队的一手材料，分析游戏制作中的实际决策。" },

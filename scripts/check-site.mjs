@@ -88,6 +88,15 @@ for (const locale of ["", "en"]) {
   }
 }
 const notes = (await readdir("content/notes")).filter((s) => s.endsWith(".md"));
+const plans = JSON.parse(await readFile("src/lib/algorithm-plans.json", "utf8"));
+const planItems = Object.values(plans).map(plan => plan.groups.flatMap(group => group.items));
+assert.deepEqual(planItems.map(items => items.length), [100, 150]);
+for (const items of planItems) {
+  assert.equal(new Set(items.map(item => item.id)).size, items.length);
+  assert.ok(items.every((item, index) => item.order === index + 1));
+}
+const problemIds = new Set(planItems.flat().map(item => item.id));
+assert.equal(problemIds.size, 183);
 for (const lang of ["zh", "en"]) {
   const localeDir = lang === "en" ? resolve(dist, "en") : dist;
   const localeBase = base + (lang === "en" ? "en/" : "");
@@ -100,14 +109,25 @@ for (const lang of ["zh", "en"]) {
   const fingerprint = createHash("sha256").update(raw).digest("hex");
   assert.equal(catalogFile, "catalog/" + fingerprint + ".json", "Archive catalog fingerprint mismatch");
   const { records, columns, columnIds } = JSON.parse(raw);
-  assert.equal(columns.length, 8);
-  assert.deepEqual(columnIds.slice(-3), ["game-appreciation", "portfolio", "arcade"]);
+  assert.equal(columns.length, 9);
+  assert.deepEqual(columnIds.slice(-4), ["game-appreciation", "portfolio", "arcade", "algorithms"]);
   assert.ok(columns.every(column => records.some(record => record.category === column)));
   const articles = records.filter(record => !record.game && !record.directory);
   const games = records.filter(record => record.game);
   assert.deepEqual(games.map(record => record.game), arcadeCatalog.map(game => game.id));
   assert.ok(games.every(record => record.category === columns[7] && !record.href));
   assert.ok(articles.filter(record => record.kind === "游戏鉴赏").every(record => record.category === columns[5]));
+  const algorithmArticles = articles.filter(record => record.category === columns[columnIds.indexOf("algorithms")]);
+  const gameAlgorithms = algorithmArticles.filter(record => record.kind === "游戏算法");
+  assert.deepEqual(new Set(algorithmArticles.filter(record => record.kind === "算法题解").map(record => record.id)), problemIds);
+  assert.ok(gameAlgorithms.length >= 30);
+  const algorithmDirectory = cache.get(resolve(localeDir, "categories", "algorithms", "index.html"));
+  for (const item of [...planItems.flat(), ...gameAlgorithms]) {
+    const href = localeBase + "notes/" + item.id + "/";
+    assert.ok(algorithmDirectory?.includes('href="' + href + '"'), "Missing algorithm directory link for " + href);
+    const page = cache.get(resolve(localeDir, "notes", item.id, "index.html"));
+    assert.ok(page?.includes('data-pagefind-filter="category:algorithms"') && /<pre\b/.test(page), href);
+  }
   for (const record of records.filter(record => record.directory)) {
     assert.equal(record.category, columns[6]);
     assert.equal(record.href, localeBase + "portfolio/");

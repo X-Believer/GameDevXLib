@@ -20,6 +20,8 @@ const editions = [
   ["游戏鉴赏", "M4 5H20V15H4ZM8 19H16M12 15V19M7 12L11 8L14 11L17 8"],
   ["作品集", "M3 6H10L12 8H21V19H3ZM8 12H16M8 15H14"],
   ["小游戏", "M8 7H16Q20 7 21 12L22 16Q22 20 18 18L15 15H9L6 18Q2 20 2 16L3 12Q4 7 8 7ZM6 11H10M8 9V13M15 10H16M17 13H18"],
+  ["算法题解", "M8 5L3 12L8 19M16 5L21 12L16 19M14 4L10 20"],
+  ["游戏算法", "M4 4H9V9H4ZM15 15H20V20H15ZM9 6.5H17.5V15M6.5 9V17.5H15"],
 ] as const;
 
 const indices = new Map<string, number>(editions.map(([name], i) => [name, i]));
