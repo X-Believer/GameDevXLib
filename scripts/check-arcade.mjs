@@ -30,9 +30,8 @@ async function chooseTape(page,id,touch=false) {
   assert.equal(await page.evaluate(()=>window.rhine.stats().selectedLane),7);
   const preview=page.locator('#archive-ui .read-file');
   if(touch) await preview.tap(); else await preview.click();
-  const start=opening(page).locator('[data-action=play-game]');
-  await start.waitFor();
-  return start;
+  await opening(page).locator('.arcade-play').waitFor();
+  assert.equal(await opening(page).locator('[data-action=play-game]').count(),0);
 }
 
 try {
@@ -54,26 +53,28 @@ try {
     maze:'吃豆人', runner:'小恐龙跑酷', defense:'外星侵略者', stack:'俄罗斯方块', cards:'记忆翻牌', bridge:'桥牌',
   };
   const pick=async id=>{
-    const start=await chooseTape(desktop,id);
-    if(id==='maze') assert(!requests.some(isArcadeChunk),'game code loaded before pressing Start');
-    await start.click();
+    if(id==='maze') assert(!requests.some(isArcadeChunk),'game code loaded before opening the tape preview');
+    await chooseTape(desktop,id);
     await desktop.getByRole('heading',{name:classics[id],exact:true}).waitFor();
     await dialog.locator('[data-instructions]').waitFor();
     assert(requests.some(isArcadeChunk),'no separate games chunk requested');
     assert.equal(await dialog.evaluate(node=>Boolean(node.closest('#detail-content'))),true);
     assert.equal(await desktop.locator('dialog#archive-arcade').count(),0);
     assert.match(await dialog.locator('[data-instructions]').textContent(),/^本站玩法/);
-    const intro=dialog.getByText('经典游戏介绍',{exact:true});
-    await intro.press('Space');
+    const intro=dialog.getByRole('heading',{name:'经典游戏介绍',exact:true});
+    await intro.waitFor();
     assert((await dialog.locator('[data-classic-intro]').textContent()).length>=35);
     const source=dialog.locator('[data-classic-source]');
     await source.waitFor();
     assert.match(await source.getAttribute('href'),/^https:\/\//);
-    const live=id!=='cards' && id!=='bridge';
-    if(live) await dialog.getByRole('button',{name:'继续',exact:true}).waitFor();
-    await intro.press('Space');
-    await source.waitFor({state:'hidden'});
-    if(live) await dialog.getByRole('button',{name:'继续',exact:true}).click();
+    assert(await dialog.getByRole('button',{name:'继续',exact:true}).isVisible());
+    const columns=await dialog.evaluate(host=>{
+      const field=host.querySelector('.arcade-field').getBoundingClientRect();
+      const guide=host.querySelector('.arcade-guide').getBoundingClientRect();
+      const session=host.querySelector('.arcade-guide .arcade-session').getBoundingClientRect();
+      return field.right<guide.left && field.width>guide.width && session.left>=guide.left && session.right<=guide.right;
+    });
+    assert(columns,'Gameplay must sit on the left and session controls inside the right guide');
   };
   const back=async ()=>{
     await close(desktop).click();
@@ -88,6 +89,9 @@ try {
   await back();
 
   await pick('runner');
+  await desktop.waitForTimeout(400);
+  assert.equal(await score(desktop).textContent(),'距离 0');
+  await dialog.getByRole('button',{name:'继续',exact:true}).click();
   await desktop.waitForFunction(()=>/距离 [1-9]/.test(document.querySelector('[data-score]').textContent));
   await dialog.locator('[data-arcade-action=action]').click();
   await dialog.locator('[data-arcade-action=down]').click();
@@ -174,25 +178,25 @@ try {
   await phone.goto(route('en/'));
   await reveal(phone);
   await shelf(phone).tap();
-  await (await chooseTape(phone,'maze',true)).tap();
+  await chooseTape(phone,'maze',true);
   await phone.getByRole('heading',{name:'PAC-MAN',exact:true}).waitFor();
-  const phoneIntro=opening(phone).getByText('About the classic',{exact:true});
-  await phoneIntro.tap();
+  await opening(phone).getByRole('heading',{name:'About the classic',exact:true}).waitFor();
   const phoneDescription=opening(phone).locator('[data-classic-intro]');
   await phoneDescription.waitFor();
   assert.match(await phoneDescription.textContent(),/Namco.*1980/);
-  await phoneIntro.tap();
-  await opening(phone).getByRole('button',{name:'Resume',exact:true}).tap();
+  assert(await opening(phone).evaluate(host=>
+    host.querySelector('.arcade-field').getBoundingClientRect().bottom <
+    host.querySelector('.arcade-guide').getBoundingClientRect().top));
   const controls=opening(phone).locator('.arcade-controls');
   await controls.locator('[data-arcade-action=left]').tap();
   await phone.waitForFunction(()=>/Score [2-9]\d/.test(document.querySelector('[data-score]').textContent));
   assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
   await close(phone).tap();
-  await (await chooseTape(phone,'runner',true)).tap();
+  await chooseTape(phone,'runner',true);
   await controls.getByRole('button',{name:'Jump'}).tap();
   await controls.getByRole('button',{name:'Duck'}).tap();
   await close(phone).tap();
-  await (await chooseTape(phone,'bridge',true)).tap();
+  await chooseTape(phone,'bridge',true);
   await phone.getByRole('heading',{name:'Contract Bridge',exact:true}).waitFor();
   await opening(phone).locator('.bridge-calls').waitFor();
   assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
@@ -203,5 +207,5 @@ try {
   await close(phone).tap();
   await opening(phone).waitFor({state:'hidden'});
   await phone.close();
-  console.log('Verified six playable games, bridge auction and play, lazy loading, games inside the cassette preview, keyboard, touch, bilingual UI and return to the same archive.');
+  console.log('Verified six playable games, bridge auction and play, one-click tape entry, the two-column preview, keyboard, touch, bilingual UI and return to the same archive.');
 } finally {await browser.close();}

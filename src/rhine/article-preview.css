@@ -188,12 +188,30 @@
   #stage[data-layout="portrait"] .object-caption { bottom: 70.5%; }
 }
 
-#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content[data-game-preview] {
-  bottom: calc(var(--bottom-edge) + 50px);
+#stage #detail-content[data-game-preview] {
+  left: max(3.2%, 38px);
+  right: max(3.2%, 38px);
+  width: auto;
+  top: 22.5%;
+  bottom: 12%;
 }
-#stage[data-layout="portrait"] #detail-content[data-game-preview] {
+#detail-ui:has(#detail-content[data-game-preview]) :is(.object-caption, .back-button) { display: none; }
+#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content[data-game-preview] {
+  left: var(--edge);
+  right: var(--edge);
+  top: calc(var(--top-edge) + 48px);
   bottom: calc(var(--bottom-edge) + 62px);
 }
-#detail-content [data-action="play-game"] { cursor: pointer; }
-#detail-content [data-action="play-game"]:disabled { cursor: progress; opacity: .7; }
-#detail-content :is(.arcade-summary, .arcade-load-error) { margin-block: 12px; }
+#detail-content .arcade-load-status { margin-block: 12px; }
+#detail-content .arcade-load-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#detail-content [data-action="retry-game"][hidden] { display: none; }
+
+@media (max-height: 480px) and (orientation: landscape) {
+  #stage[data-layout="compact"] #detail-content[data-game-preview] .preview-header {
+    display: flex; flex-direction: row-reverse; align-items: center;
+    justify-content: space-between; gap: 12px; padding-block: 5px;
+  }
+  #stage[data-layout="compact"] #detail-content[data-game-preview] h2 {
+    margin: 0; font-size: 20px;
+  }
+}

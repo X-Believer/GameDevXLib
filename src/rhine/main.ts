@@ -837,9 +837,11 @@ function renderSpecialDetail(panel: HTMLElement, record: ArchiveRecord) {
       </header>
       ${record.game
         ? `<div id="archive-arcade" aria-labelledby="preview-title">
-            <p class="arcade-summary">${escapeHtml(record.abstract)}</p>
-            <button type="button" class="preview-full" data-action="play-game">${isEnglish ? "Start game" : "开始游戏"}</button>
-            <p class="arcade-load-error" role="status" hidden></p>
+            <p class="arcade-load-status" role="status">${isEnglish ? "Loading game…" : "正在载入小游戏…"}</p>
+            <div class="arcade-load-actions">
+              <button type="button" class="preview-save" data-action="back">${isEnglish ? "Back to tapes" : "返回磁带"}</button>
+              <button type="button" class="preview-full" data-action="retry-game" hidden>${isEnglish ? "Retry" : "重试"}</button>
+            </div>
           </div>`
         : `<p class="preview-abstract">${escapeHtml(record.abstract)}</p>`}
     </div>
@@ -847,23 +849,23 @@ function renderSpecialDetail(panel: HTMLElement, record: ArchiveRecord) {
       ? `<div class="preview-actions"><a class="preview-full" href="${escapeHtml(record.href)}">${isEnglish ? "View portfolio" : "查看作品集"} <span aria-hidden="true">↗</span></a></div>`
       : ""}`;
   documentDecryption.reset(panel, true);
+  if (record.game) void loadGame($("#archive-arcade"), record.game);
 }
-async function startGame(button: HTMLButtonElement) {
-  const game = records[selected].game;
-  const host = button.closest<HTMLElement>("#archive-arcade");
-  if (!game || !host || arcadeSession || button.disabled) return;
-  button.disabled = true;
-  const error = $(".arcade-load-error");
-  error.hidden = true;
+async function loadGame(host: HTMLElement, game: string) {
+  const status = host.querySelector<HTMLElement>(".arcade-load-status")!;
+  const retry = host.querySelector<HTMLButtonElement>('[data-action="retry-game"]')!;
+  retry.hidden = true;
+  status.textContent = isEnglish ? "Loading game…" : "正在载入小游戏…";
   try {
     const { mountArcade } = await import("./arcade.js");
-    if (mode === "detail" && host.isConnected) arcadeSession = mountArcade(host, game);
+    if (mode !== "detail" || !host.isConnected) return;
+    arcadeSession = mountArcade(host, game);
+    if (document.activeElement === $("#detail-content") && !modal) arcadeSession.focus();
   } catch (cause) {
     if (mode !== "detail" || !host.isConnected) return;
     console.error(cause);
-    button.disabled = false;
-    error.textContent = isEnglish ? "The game could not load. Try again." : "小游戏未能载入，可以重试。";
-    error.hidden = false;
+    status.textContent = isEnglish ? "The game could not load." : "小游戏未能载入。";
+    retry.hidden = false;
   }
 }
 function renderDetail() {
@@ -1243,7 +1245,8 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (action === "sound-preview") audio.play("confirm");
-  if (action === "play-game" && mode === "detail") void startGame(el as HTMLButtonElement);
+  if (action === "retry-game" && mode === "detail" && records[selected].game)
+    void loadGame($("#archive-arcade"), records[selected].game!);
   if (action === "skip") {
     setMode("archive");
     audio.play("confirm");
@@ -1540,7 +1543,8 @@ function frame(ms: number) {
       !modal &&
       !viewer?.isOpen
     ) {
-      $("#detail-content").focus({ preventScroll: true });
+      if (arcadeSession) arcadeSession.focus();
+      else $("#detail-content").focus({ preventScroll: true });
       pendingDetailFocus = false;
     }
   }

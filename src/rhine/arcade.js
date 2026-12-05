@@ -28,23 +28,29 @@ export function mountArcade(host, gameId) {
   const lifetime=new AbortController();
   const options={signal:lifetime.signal};
   host.innerHTML =
-    '<section class="arcade-play" aria-labelledby="preview-title">' +
-      '<p data-score></p>' +
-      '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
-      '<div class="arcade-cards" hidden></div>' +
-      '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
-      '<p class="arcade-result" role="status"></p>' +
-      '<div class="arcade-controls" aria-label="'+text('游戏操作','Game controls')+'"></div>' +
-      '<div class="arcade-guide"><p data-instructions></p>' +
-        '<details class="arcade-classic"><summary>'+text('经典游戏介绍','About the classic')+'</summary>' +
-        '<p data-classic-intro></p><a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a></details></div>' +
-      '<div class="arcade-session">' +
-        '<button type="button" data-action="back">'+text('返回磁带','Back to tapes')+'</button>' +
-        '<button type="button" data-arcade-pause>'+text('暂停','Pause')+'</button>' +
-        '<button type="button" data-arcade-card-mode hidden></button>' +
-        '<button type="button" data-arcade-reset>'+text('重新开始','Restart')+'</button>' +
-      '</div>' +
-    '</section>';
+    '<div class="arcade-play">' +
+      '<section class="arcade-field" aria-labelledby="preview-title">' +
+        '<p data-score></p>' +
+        '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
+        '<div class="arcade-cards" hidden></div>' +
+        '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
+        '<p class="arcade-result" role="status"></p>' +
+        '<div class="arcade-controls" aria-label="'+text('游戏操作','Game controls')+'"></div>' +
+      '</section>' +
+      '<aside class="arcade-guide" aria-labelledby="arcade-classic-title">' +
+        '<div class="arcade-session">' +
+          '<button type="button" data-action="back">'+text('返回磁带','Back to tapes')+'</button>' +
+          '<button type="button" data-arcade-pause>'+text('继续','Resume')+'</button>' +
+          '<button type="button" data-arcade-reset>'+text('重新开始','Restart')+'</button>' +
+          '<button type="button" data-arcade-card-mode hidden></button>' +
+        '</div>' +
+        '<h3 id="arcade-classic-title">'+text('经典游戏介绍','About the classic')+'</h3>' +
+        '<p data-classic-intro></p>' +
+        '<a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a>' +
+        '<p data-instructions></p>' +
+
+      '</aside>' +
+    '</div>';
   const canvas=host.querySelector('canvas');
   const ctx=canvas.getContext('2d',{alpha:false});
   const cards=host.querySelector('.arcade-cards');
@@ -54,8 +60,7 @@ export function mountArcade(host, gameId) {
   const score=host.querySelector('[data-score]');
   const pause=host.querySelector('[data-arcade-pause]');
   const cardMode=host.querySelector('[data-arcade-card-mode]');
-  const classic=host.querySelector('.arcade-classic');
-  let current, model, frame=0, stamp=0, paused=false;
+  let current, model, frame=0, stamp=0, paused=false, waitingForInput=false;
   const inputs=new Map();
   let twoPlayers=false;
 
@@ -111,9 +116,10 @@ export function mountArcade(host, gameId) {
     model?.dispose?.();
     model=undefined;
     paused=false;
+    waitingForInput=false;
   }
 
-  function pick(item) {
+  function pick(item, waitForInput=false) {
     clear();
     current=item;
     result.textContent='';
@@ -121,7 +127,6 @@ export function mountArcade(host, gameId) {
       text('本站玩法','Site variant')+' · '+item.variant[language]+' — '+item.keys[language];
     host.querySelector('[data-classic-intro]').textContent=item.intro[language];
     host.querySelector('[data-classic-source]').href=item.source;
-    classic.open=false;
     controls.replaceChildren();
     canvas.setAttribute('aria-label',item.title[language]);
     const tabletop=item.id==='cards' || item.id==='bridge';
@@ -129,10 +134,9 @@ export function mountArcade(host, gameId) {
     cards.hidden=item.id!=='cards';
     bridge.hidden=item.id!=='bridge';
     score.hidden=item.id==='bridge';
-    pause.hidden=tabletop;
     cardMode.hidden=item.id!=='cards';
     pause.disabled=false;
-    pause.textContent=text('暂停','Pause');
+    pause.textContent=tabletop ? text('继续','Resume') : text('暂停','Pause');
     if(item.id==='cards') {
       cardMode.textContent=twoPlayers?text('双人模式','Two players'):text('单人模式','Solo');
       cardMode.setAttribute('aria-pressed',String(twoPlayers));
@@ -166,32 +170,44 @@ export function mountArcade(host, gameId) {
         controls.append(button);
       }
     }
+    if (model?.live && waitForInput) {
+      paused=waitingForInput=true;
+      pause.textContent=text('继续','Resume');
+    }
     if(model && item.id!=='bridge') { refresh();schedule(); }
-    const first=item.id==='bridge'?bridge:item.id==='cards'?cards.querySelector('button'):canvas;
-    first.focus({preventScroll:true});
+    if (!waitForInput) focusGame();
+  }
+
+  function focusGame(scroll=false) {
+    const first=current.id==='bridge'?bridge:current.id==='cards'?cards.querySelector('button'):canvas;
+    first?.focus({preventScroll:true});
+    if(scroll) first?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 
   function togglePause() {
-    if (!model || model.end || pause.hidden) return;
+    if (!model || model.end) return;
+    if (!model.live) { focusGame(true); return; }
+    waitingForInput=false;
     paused=!paused;
     stopFrame();
     releaseInputs();
     pause.textContent=paused?text('继续','Resume'):text('暂停','Pause');
     result.textContent=paused?text('已暂停。','Paused.'):'';
     if (!paused) {
-      canvas.focus({preventScroll:true});
-      canvas.scrollIntoView({block:'nearest',inline:'nearest'});
+      focusGame(true);
       schedule();
     }
   }
 
   function perform(action) {
+    if (waitingForInput) togglePause();
     if (!model?.action || paused || model.end) return;
     model.action(action);
     if (!model.live || model.end) refresh();
   }
 
   function beginInput(input,action) {
+    if (waitingForInput) togglePause();
     if(inputs.has(input) || !model?.action || paused || model.end) return;
     const active=[...inputs.values()].includes(action);
     inputs.set(input,action);
@@ -209,10 +225,6 @@ export function mountArcade(host, gameId) {
     for(const action of new Set(inputs.values())) model?.release?.(action);
     inputs.clear();
   }
-
-  classic.addEventListener('toggle',()=>{
-    if(classic.open && model?.live && !paused) togglePause();
-  });
 
   controls.addEventListener('pointerdown',event=>{
     const button=event.target.closest('[data-arcade-action]');
@@ -275,8 +287,9 @@ export function mountArcade(host, gameId) {
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) pauseGame();
   },options);
-  pick(game);
+  pick(game,true);
   return {
+    focus:focusGame,
     pause:pauseGame,
     dispose() {
       lifetime.abort();
