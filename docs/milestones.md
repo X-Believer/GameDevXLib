@@ -248,3 +248,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.12.1](https://github.com/X-Believer/GameDevXLib/tree/v5.12.1)**　Spotify 卡片在曲库收起时继续运行。站内连续换曲复用嵌入播放器，暂停和继续保留播放位置。
 
 **[v5.13.0](https://github.com/X-Believer/GameDevXLib/tree/v5.13.0)**　导航栏下的书签向下展开目录。选中文字即可添加本地批注，行旁标记和批注面板可以互相定位。文章更新后按原文和上下文恢复定位。两套阅读曲库分别编号。
+
+**[v5.14.0](https://github.com/X-Believer/GameDevXLib/tree/v5.14.0)**　作品集发布九个 UE 课程工程和资料馆自身的双语档案。每篇围绕一个能在仓库追到的实现问题整理技术要点，标注源码提交与学习项目的范围。

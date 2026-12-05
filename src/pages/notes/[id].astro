@@ -20,6 +20,8 @@ const lessons = lessonsForNote(n.id);
 const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
 const appreciation = category === 'game-appreciation';
+const categoryPath = appreciation ? 'categories/game-appreciation/#group-'+n.year :
+  category === 'portfolio' ? 'portfolio/' : 'library/?category='+category;
 const related = n.related.length ? n.related.map(id => byId.get(id)) :
   notes.filter(other => other.id !== n.id && other.categories.includes(category))
     .sort((a,b)=>appreciation ? Number(b.year===n.year)-Number(a.year===n.year) : 0).slice(0, 2);
@@ -32,7 +34,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
   <article class="reader" data-pagefind-body>
     <nav class="crumb" aria-label="面包屑" data-pagefind-ignore>
       <a id="back-to-search" data-result={'result-'+n.id} hidden>返回检索结果</a>
-      <a data-archive-home={n.id} href={sitePath('')}>首页</a><span>/</span><a href={sitePath(appreciation ? 'categories/game-appreciation/#group-'+n.year : 'library/?category='+category)}>{categories.find(c=>c.id===category)?.name}</a>
+      <a data-archive-home={n.id} href={sitePath('')}>首页</a><span>/</span><a href={sitePath(categoryPath)}>{categories.find(c=>c.id===category)?.name}</a>
       {lessons.map(({ trail, position }) => <a data-trail={trail.id} hidden href={trail.href}>{trail.name}路线 · 第 {position} 课 / 共 {trail.steps.length} 课</a>)}
     </nav>
     <h1 id="reader-start" data-annotation-region="title" data-pagefind-meta="title" data-pagefind-weight="10">{n.title}</h1>

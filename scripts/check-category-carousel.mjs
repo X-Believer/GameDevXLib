@@ -73,12 +73,26 @@ try {
   assert.equal(await mobile.evaluate(()=>window.rhine.stats().selectedLane),6);
   await mobile.locator('#archive-ui .read-file').tap();
   await mobile.locator('#preview-title').waitFor();
-  if (count) await mobile.goto(new URL('portfolio/',en).href);
-  else await mobile.locator('#detail-content .preview-full').tap();
+  if (count) {
+    const previewArticle = await mobile.locator('#detail-content .preview-full').getAttribute('href');
+    assert(new URL(previewArticle, en).pathname.startsWith(new URL('notes/portfolio-', en).pathname));
+    await mobile.goto(new URL('portfolio/',en).href);
+  } else await mobile.locator('#detail-content .preview-full').tap();
   await mobile.waitForURL(new URL('portfolio/',en).href);
   await mobile.getByRole('heading',{name:'Portfolio',exact:true}).waitFor();
   assert.equal(await mobile.locator('.portfolio .card').count(),count);
-  if (!count) await mobile.getByText('Projects will appear here as they are published.',{exact:true}).waitFor();
+  if (count) {
+    await mobile.locator('.portfolio .card').first().tap();
+    await mobile.locator('.prose h2').filter({hasText:/^Résumé highlights/}).waitFor();
+    await mobile.locator(`.crumb a[href="${new URL('portfolio/',en).pathname}"]`).tap();
+    await mobile.waitForURL(new URL('portfolio/',en).href);
+    const hits = await mobile.evaluate(async () => {
+      const pagefind = await import(new URL('../pagefind/pagefind.js', location.href).href);
+      const { results } = await pagefind.search('GameDevXLib',{filters:{category:'portfolio'}});
+      return (await Promise.all(results.map(result => result.data()))).map(result => result.url);
+    });
+    assert(hits.some(url => url.endsWith('/notes/portfolio-gamedevxlib/')));
+  } else await mobile.getByText('Projects will appear here as they are published.',{exact:true}).waitFor();
 
   const noJS = await browser.newPage({javaScriptEnabled:false});
   await noJS.goto(new URL('browse/',site).href);

@@ -32,3 +32,5 @@ related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8","picc
 Dedicated Server 的六篇对读覆盖个人提交中的构建与 GameLift 集成。[从进程就绪和会话激活读起](../dedicated-process-and-session/)。Piccolo 篇目对照 GAMES104 的公开讲义与学习仓库源码，其他课程的字幕范围标在各篇正文。
 
 这些链接用于导航公开学习工程。站内 GAS 面试题引用的是 Dan Kestranek 的 GASDocumentation 示例，各题都注明源码版本。
+
+[查看作品集](../../portfolio/)。每份项目档案都有对应的简历要点和固定版本的源码入口。

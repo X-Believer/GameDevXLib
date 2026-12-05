@@ -32,3 +32,5 @@ I'm Shuyang Xing, an Unreal Engine game developer. Give me a multiplayer gamepla
 Six Dedicated Server studies follow the build and GameLift integration through my commits. [Start with process readiness and session activation](../dedicated-process-and-session/). The Piccolo studies match public GAMES104 lecture notes to the learning repository. Other course articles identify which subtitles were available.
 
 The links above lead to public learning projects. The GAS interview questions use Dan Kestranek’s GASDocumentation sample and identify the source revision for each question.
+
+[Browse the portfolio](../../portfolio/) for résumé highlights and links to the reviewed source revisions.
