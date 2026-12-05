@@ -52,6 +52,7 @@ const links = [
           </div>
         </div>
       </header>
+      {Astro.slots.has('reader-tools') && <div class="reader-tools" data-pagefind-ignore><slot name="reader-tools" /></div>}
       <main class="shell" id="main"><slot /></main>
       <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href={sitePath('notes/shuyang-projects/')}>关于我与项目</a><a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md">来源与许可</a><a href="https://github.com/X-Believer">GitHub</a></footer>
     </div>

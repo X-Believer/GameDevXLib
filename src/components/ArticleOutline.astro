@@ -12,6 +12,8 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     <svg width="20" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 4h12v17l-6-4-6 4zM9 8h6m-6 3h6"/>
     </svg>
+    <span>{title}</span>
+    <svg class="pull" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
   </summary>
   <nav class="outline-panel" id="reader-outline" aria-label={title}>
     <strong class="outline-title">{title}</strong>
@@ -31,6 +33,22 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
   if (outline && bookmark) {
     const control = outline;
     const handle = bookmark;
+    const shelf = control.closest<HTMLElement>('.reader-tools')!;
+    const reader = document.querySelector<HTMLElement>('.reader')!;
+    const scroller = control.closest<HTMLElement>('.folio-scroll')!;
+    const sizePanel = () => {
+      if (!control.open) return;
+      const viewportEnd = Math.min(window.innerHeight, scroller.getBoundingClientRect().bottom);
+      const available = Math.min(viewportEnd, reader.getBoundingClientRect().bottom) - shelf.getBoundingClientRect().bottom - 12;
+      control.style.setProperty('--outline-limit', `${Math.max(0, available)}px`);
+    };
+    control.addEventListener('toggle', sizePanel);
+    shelf.addEventListener('click', sizePanel);
+    document.addEventListener('scroll', sizePanel, {capture:true, passive:true});
+    window.addEventListener('resize', sizePanel);
+    const observer = new ResizeObserver(sizePanel);
+    observer.observe(reader);
+    observer.observe(scroller);
     function close(restoreFocus = false) {
       control.open = false;
       if (restoreFocus) handle.focus({preventScroll:true});
@@ -63,59 +81,73 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
 </script>
 
 <style>
-  .article-outline {
-    --outline-offset: max(0px, env(safe-area-inset-left));
-    --outline-bottom: calc(var(--dock-height, 0px) + max(12px, env(safe-area-inset-bottom)));
-    position: fixed;
-    inset-inline-start: var(--outline-offset);
-    inset-block-start: clamp(104px, 38dvh, 310px);
-    z-index: 75;
+  :global(.reader-tools) {
+    position:sticky;
+    inset-block-start:0;
+    z-index:74;
+    display:flex;
+    justify-content:space-between;
+    width:min(860px, calc(100% - 2rem));
+    margin-inline:auto;
+    isolation:isolate;
   }
+  :global(.reader-tools::before) {
+    content:'';
+    position:absolute;
+    inset:0 -1rem;
+    z-index:-1;
+    background:#141d22;
+    border-bottom:1px solid #263941;
+  }
+  :global(.reader :is(#reader-start,#reader-sources,.prose h2,.prose h3)) {scroll-margin-top:3.5rem}
   .article-outline summary {
-    box-sizing: border-box;
-    display: grid;
-    place-items: center;
-    inline-size: 44px;
-    min-block-size: 48px;
-    padding: 0;
-    list-style: none;
-    border: 0;
-    color: #f1d7a4;
-    opacity: .72;
-    cursor: pointer;
+    display:flex;
+    align-items:center;
+    gap:.4rem;
+    min-block-size:44px;
+    padding-inline:.55rem .7rem;
+    list-style:none;
+    border-inline:1px solid #c6ac792e;
+    background:linear-gradient(#273438, #1b272c);
+    color:#dec99f;
+    font-size:.875rem;
+    cursor:pointer;
   }
-  .article-outline summary svg {filter:drop-shadow(0 1px 2px #080f17)}
   .article-outline summary::-webkit-details-marker {display:none}
+  .article-outline summary .pull {transition:transform .27s cubic-bezier(.2,.72,.2,1)}
+  .article-outline[open] .pull {transform:rotate(180deg)}
   .article-outline[open] summary,
   .article-outline summary:hover,
-  .article-outline summary:focus-visible {opacity:1}
+  .article-outline summary:focus-visible {color:#f7e3bf; background:#303c3e}
   .article-outline :is(summary,a):focus-visible {outline: 2px solid #f1d7a4; outline-offset: -3px}
   .outline-panel {
-    position: fixed;
-    inset-inline-start: calc(var(--outline-offset) + 44px);
-    inset-block-start: max(12px, env(safe-area-inset-top));
-    inset-block-end: var(--outline-bottom);
-    inline-size: min(25rem, calc(100vw - var(--outline-offset) - 54px));
-    box-sizing: border-box;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: clamp(.75rem, 3vw, 1.4rem);
-    background: #141f26;
-    color: #e7eeec;
-    border: 1px solid #55656d;
-    box-shadow: 6px 8px 27px #080f17ba;
+    position:absolute;
+    inset-inline-start:0;
+    inset-block-start:100%;
+    inline-size:min(25rem, 100%);
+    max-block-size:min(var(--outline-limit, 50dvh), 34rem);
+    overflow:auto;
+    overscroll-behavior:contain;
+    background:linear-gradient(150deg, #1b2930, #131f27 75%);
+    color:#e7eeec;
+    border:1px solid #58615a;
+    border-top:2px solid #ddc69c;
+    border-radius:0 0 .45rem .45rem;
+    box-shadow:0 16px 34px #080e14bf;
+    z-index:2;
   }
-  .article-outline[open] .outline-panel {animation: outline-enter 185ms ease-out both}
+  .article-outline[open] .outline-panel {animation:outline-enter 310ms cubic-bezier(.2,.72,.2,1) both}
   @keyframes outline-enter {
-    from {transform: translateX(calc(-1 * min(25rem, 100vw)));opacity:0}
-    to {transform: translateX(0);opacity:1}
+    from {clip-path:inset(0 0 100%); opacity:.5; transform:translateY(-5px)}
+    65% {opacity:1}
+    to {clip-path:inset(0 -34px -44px); opacity:1; transform:translateY(0)}
   }
-  .outline-title {display:block; padding: .25rem 0 .8rem; color:#f1d7a4; border-bottom:1px solid #50616a; font-size:1.15rem}
-  .outline-panel ol {margin:.25rem 0 0;padding:0;list-style:none}
+  .outline-title {display:block; margin:0 1rem; padding:.75rem .45rem .55rem; color:#e8cf9e; border-bottom:1px solid #50616a; font-size:1rem}
+  .outline-panel ol {margin:0;padding:.25rem 1rem .65rem;list-style:none}
   .outline-panel a {
     display: flex;
     align-items: center;
-    min-block-size: 44px;
+    min-block-size: 40px;
     padding: .35rem .5rem;
     border-bottom: 1px solid #30434d;
     font-size: .95rem;
@@ -123,14 +155,9 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
   }
   .outline-panel a:hover {background: #24353e; color: #f1d7a4}
   .outline-subheading {padding-inline-start: .9rem}
-  @media (max-width: 500px) {
-    .article-outline summary {
-      justify-items: start;
-      padding-inline-start: 4px;
-      background: linear-gradient(to right, #17252de8 60%, #17252d00);
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .article-outline[open] .outline-panel {animation:none}
+    .article-outline summary .pull {transition:none}
   }
-  @media (max-height: 320px) { .article-outline {inset-block-start:72px} }
-  @media (prefers-reduced-motion: reduce) { .article-outline[open] .outline-panel {animation:none} }
-  @media print { .article-outline {display:none} }
+  @media print { :global(.reader-tools) {display:none} }
 </style>

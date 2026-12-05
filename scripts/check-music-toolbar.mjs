@@ -247,6 +247,8 @@ async function checkControls() {
     assert.equal(connections,0,'opening Spotify login started the embedded player');
     const count=await rows.count();
     if (values.tracks) assert.equal(count,Number(values.tracks),'unexpected track count');
+    assert.equal(await rows.first().locator('small').innerText(),'01','Spotify should have its own numbering');
+    assert.equal(Number(await rows.last().locator('small').innerText()),count);
     const selected=rows.filter({hasText:'Dirtmouth'});
     await filter.fill('Dirtmouth');
     assert.equal(await page.locator('.queue-track:visible').count(),1);
@@ -412,6 +414,7 @@ async function checkOpenTracks() {
     const reader=await openToolbar(page,'local');
     const rows=page.locator('.queue-track[data-kind=local]');
     assert(await rows.count()>=60,'The preset library should have at least 60 full recordings');
+    assert.equal(await rows.first().locator('small').innerText(),'01');
     assert.equal(await page.locator('[data-collection=local]').innerText(),'预设音乐');
     assert(!await page.locator('#spotify-signin').isVisible());
     assert.equal(mediaRequests.length,0,'media must wait for a track selection');

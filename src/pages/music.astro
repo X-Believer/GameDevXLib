@@ -11,8 +11,8 @@ const defaultMusic = {
   source: 'https://github.com/LBEILC/RhineLabUI/tree/12cc5e4013acb9408f753ff71de6b8492299b7c8',
 };
 const tracks = [
-  ...openSoundtrack.map(track => ({...track, kind:'local', audio:rootBase+'soundtracks/'+track.id+'.mp3'})),
-  ...soundtrackGroups.flatMap(group => group.tracks).map(track => ({...track, kind:'sp', audio:undefined, license:undefined})),
+  ...openSoundtrack.map((track, index) => ({...track, number:index+1, kind:'local', audio:rootBase+'soundtracks/'+track.id+'.mp3'})),
+  ...soundtrackGroups.flatMap(group => group.tracks).map((track, index) => ({...track, number:index+1, kind:'sp', audio:undefined, license:undefined})),
 ];
 ---
 <!doctype html><html lang="zh-CN">
@@ -58,9 +58,9 @@ const tracks = [
       </div>
       <p id="spotify-signin-help" hidden>登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。</p>
       <div class="queue-tracks" aria-label="配乐曲目">
-        {tracks.map((track,index) => <div class="queue-entry" hidden={track.kind === "sp"}>
+        {tracks.map(track => <div class="queue-entry" hidden={track.kind === "sp"}>
           <button type="button" class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source} data-kind={track.kind} data-audio={track.audio} data-license={track.license?.name} data-license-url={track.license?.href}>
-            <small>{String(index+1).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
+            <small>{String(track.number).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
           </button>
           <button type="button" class="track-favorite" aria-pressed="false" aria-label={`收藏 ${track.title}`} title="收藏">
             <Icon name="heart" />

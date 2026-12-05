@@ -1,0 +1,61 @@
+---
+import { isEnglish } from '../lib/paths.js';
+import '../lib/article-annotations.css';
+
+const { id } = Astro.props;
+const title = isEnglish ? 'Annotations' : '批注';
+const add = isEnglish ? 'Add note' : '添加批注';
+const close = isEnglish ? 'Close annotations' : '关闭批注';
+---
+<div class="annotations" data-annotations={id} data-language={isEnglish ? 'en' : 'zh'} data-pagefind-ignore>
+  <button class="annotations-toggle" type="button" aria-expanded="false" aria-controls="reader-annotations" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h6" /></svg>
+    {title}<span class="annotations-count" hidden></span>
+  </button>
+  <button class="annotations-add" type="button" aria-keyshortcuts="Alt+Shift+A" hidden>{add}</button>
+  <div class="annotation-markers"></div>
+  <aside class="annotations-panel" id="reader-annotations" aria-labelledby="annotations-title" hidden>
+    <header class="annotations-heading">
+      <h2 id="annotations-title" tabindex="-1">{title}</h2>
+      <button type="button" class="annotations-close" aria-label={close} title={close}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </header>
+    <p class="annotations-hint">{isEnglish ? 'Saved in this browser. Select article text to add a note.' : '批注保存在当前浏览器。选中文章文字即可添加。'}</p>
+    <div class="annotations-content">
+      <form class="annotation-editor" hidden>
+        <blockquote></blockquote>
+        <label for="annotation-text">{isEnglish ? 'Your note' : '批注内容'}</label>
+        <textarea id="annotation-text" rows="4" maxlength="2000" required></textarea>
+        <div class="annotation-actions">
+          <button type="submit" class="annotation-primary">{isEnglish ? 'Save' : '保存'}</button>
+          <button type="button" class="annotation-cancel">{isEnglish ? 'Cancel' : '取消'}</button>
+        </div>
+      </form>
+      <p class="annotations-status" role="status"></p>
+      <div class="annotation-list"></div>
+    </div>
+  </aside>
+  <template class="annotation-template">
+    <article class="annotation-card" tabindex="-1">
+      <blockquote></blockquote>
+      <p class="annotation-text"></p>
+      <time></time>
+      <p class="annotation-unlinked" hidden>{isEnglish ? 'The source passage has changed.' : '原文段落已改动，暂时无法定位。'}</p>
+      <div class="annotation-actions">
+        <button type="button" data-note-command="jump">{isEnglish ? 'Go to text' : '定位原文'}</button>
+        <button type="button" data-note-command="edit">{isEnglish ? 'Edit' : '编辑'}</button>
+        <button type="button" data-note-command="delete">{isEnglish ? 'Delete' : '删除'}</button>
+      </div>
+      <div class="annotation-actions annotation-confirm" hidden>
+        <button type="button" data-note-command="confirm">{isEnglish ? 'Delete note' : '确认删除'}</button>
+        <button type="button" data-note-command="cancel">{isEnglish ? 'Cancel' : '取消'}</button>
+      </div>
+    </article>
+  </template>
+</div>
+<script>
+  import { mountAnnotations } from '../lib/article-annotations.js';
+  const annotations = document.querySelector('[data-annotations]');
+  if (annotations) mountAnnotations(annotations);
+</script>

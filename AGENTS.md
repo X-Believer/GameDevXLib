@@ -69,5 +69,6 @@ node scripts/check-site.mjs
 - 使用 Node.js 20.19+ 或与仓库依赖兼容的更新版本，安装前看 `package-lock.json`。需要单独放置下载缓存时，可以给 `npm ci` 传入 E 盘上的 `--cache` 路径。
 - `npm run build` 依次构建中文、英文、三维档案 JSON 和 Pagefind。用 `check-site.mjs` 核对双语数量、锚点、公共资源及索引。用 `npm run preview` 启动本地静态站点，按终端显示的地址打开 `/GameDevXLib/`。修改档案后用中文和英文各搜索一次具体标题或源码符号，确认结果能打开对应正文。
 - 修改音乐时，在可访问的本地静态构建上运行 `node scripts/check-music-toolbar.mjs --site <网址> --playwright <playwright-core 路径> --width 320 --bilingual`。当前曲库的预期 Spotify 数量可用 `--tracks` 传入。需要额外检查真实 Spotify 卡片时加 `--live`。
+- 修改阅读页时，在同一预览上运行 `node scripts/check-reader-annotations.mjs --site <网址> --playwright <playwright-core 路径>`。批注按语言和档案 slug 保存于浏览器。正文修改后，仍能找到原文及其上下文时会恢复定位。
 - 修改磁带界面时，在同一预览上运行 `node scripts/check-category-carousel.mjs --site <网址> --playwright <playwright-core 路径>` 和 `node scripts/check-archive-typography.mjs --site <网址> --playwright <playwright-core 路径>`，并检查手机和桌面视口、栏目滚动、键盘焦点、阅读入口及主题对比度。
 - 源码和双语正文保存在 `main`，已构建的网站保存在 `gh-pages`。确认本次变更通过回归后，再按本次任务的发布范围同步到远端。正式发布脚本 `node scripts/publish-pages.mjs` 读取干净、与远端同步的 `main` 和本地 `dist`。带版本节点的改动更新 `CHANGELOG.md` 和 `docs/milestones.md`，公开站可访问后复核一次。

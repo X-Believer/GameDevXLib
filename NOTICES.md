@@ -64,4 +64,6 @@ Spotify 选辑收录 84 款游戏的 252 首原声，每款三首。选曲优先
 
 曲目收藏和循环模式由当前浏览器的本地存储保存。本站的「我的收藏」可混合预设与 Spotify 站内曲目，分享链接仍由 Spotify 自身播放器处理。
 
+文章批注的内容、选中的原文以及定位所需的相邻文字保存在当前浏览器的站点存储中。网站不会上传批注。中英文版本各自保存，清除该站点的数据也会清除批注。
+
 音乐底栏的布局参考了 Rhine Music Database 的播放控件。本站的 HTML、CSS、SVG 图标和 Spotify 集成独立实现。[参考项目的播放栏源码](https://github.com/Rhine-Music-Database/Rhine-Music-Database/blob/b9c3eab39dc4c2dec2ddccd37dc7b497d1d7a127/Qt/src/PlayerBar.cpp)
