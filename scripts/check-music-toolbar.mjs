@@ -269,7 +269,7 @@ async function checkControls() {
     await page.locator('#dock #music-volume').fill('28');
     await page.locator('#dock #music-repeat').selectOption('one');
     assert(await panel.isVisible(),'Controls within the music bar closed the track library');
-    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('gdx-preset-playback')).volume),28);
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('GameDevXLib:rhine-settings:v1')).musicVolume),.28);
     assert.match(await page.locator('#spotify-availability').textContent(),/可顺序播放或循环/);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#time').innerText(),'0:17');
@@ -457,6 +457,13 @@ async function checkOpenTracks() {
     await page.locator('#music-volume').fill('24');
     assert.equal(await page.locator('#music-level').textContent(),'24%');
     assert.equal(await page.locator('#medium audio').evaluate(audio=>audio.volume),.24);
+    await page.locator('#dock [data-act=library]').click();
+    await reader.locator('.settings-open').click();
+    const readerSettings=reader.locator('#page-settings');
+    await readerSettings.locator('[data-volume=musicVolume]').fill('26');
+    await page.waitForFunction(()=>document.querySelector('#music-volume').value==='26' &&
+      document.querySelector('#medium audio').volume===.26 && !document.querySelector('#medium audio').paused);
+    await readerSettings.getByRole('button',{name:'关闭设置',exact:true}).click();
     await page.locator('#music-volume').fill('0');
     assert(await page.locator('#medium audio').evaluate(audio=>audio.muted));
     await page.locator('#music-volume').fill('24');
@@ -847,6 +854,16 @@ async function checkInlineArchive() {
     await theme.getByRole('button',{name:'浅色',exact:true}).click();
     await page.waitForFunction(()=>document.documentElement.dataset.siteTheme==='light');
     assert.equal(await page.locator('#dock').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(255, 253, 248)');
+    await theme.locator('[data-volume=musicVolume]').fill('27');
+    await page.waitForFunction(()=>document.querySelector('#music-volume').value === '27' &&
+      window.rhine.stats().audio.preferences.musicVolume === .27);
+    await theme.locator('[data-volume=soundVolume]').fill('19');
+    await page.waitForFunction(()=>window.rhine.stats().audio.preferences.soundVolume === .19);
+    await theme.locator('[data-preset=reduced]').click();
+    await page.waitForFunction(()=>window.rhine.stats().motion.preset === 'reduced');
+    assert.equal(await page.locator('#dock .groove').evaluate(node=>getComputedStyle(node).animationName),'none');
+    await theme.locator('[data-preset=full]').click();
+    await page.waitForFunction(()=>window.rhine.stats().motion.preset === 'full');
     await theme.getByRole('button',{name:'深色',exact:true}).click();
     await page.waitForFunction(()=>document.documentElement.dataset.siteTheme==='dark');
     await theme.getByRole('button',{name:'关闭设置',exact:true}).click();

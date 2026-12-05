@@ -188,6 +188,7 @@
   .annotations .annotations-add,
   .annotations .annotation-actions button { min-height: 44px; }
 }
+[data-surface-motion="off"] .annotations-panel { animation:none; }
 @media (prefers-reduced-motion: reduce) {
-  .annotations-panel { animation: none; }
+  :root:not([data-surface-motion="on"]) .annotations-panel { animation:none; }
 }

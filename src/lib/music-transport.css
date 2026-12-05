@@ -92,5 +92,6 @@
   .music-dock .volume-option svg {display:none}
   .music-dock .transport:has(.transport-preferences:not([hidden])) .groove {display:none}
 }
-@media (prefers-reduced-motion:reduce) {.music-dock[data-playing] .groove {animation:none}}
+[data-surface-motion="off"] .music-dock[data-playing] .groove {animation:none}
+@media (prefers-reduced-motion:reduce) {:root:not([data-surface-motion="on"]) .music-dock[data-playing] .groove {animation:none}}
 

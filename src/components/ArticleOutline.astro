@@ -173,9 +173,11 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
   }
   .outline-panel a:hover {background: var(--light-raised, #24353e); color: var(--light-accent, #f1d7a4)}
   .outline-subheading {padding-inline-start: .9rem}
+  :global([data-surface-motion="off"]) .article-outline[open] .outline-panel {animation:none}
+  :global([data-surface-motion="off"]) .bookmark-paper {transition:none}
   @media (prefers-reduced-motion: reduce) {
-    .article-outline[open] .outline-panel {animation:none}
-    .bookmark-paper {transition:none}
+    :global(:root:not([data-surface-motion="on"])) .article-outline[open] .outline-panel {animation:none}
+    :global(:root:not([data-surface-motion="on"])) .bookmark-paper {transition:none}
   }
   @media (forced-colors: active) {
     .bookmark-paper {forced-color-adjust:none; background:CanvasText}

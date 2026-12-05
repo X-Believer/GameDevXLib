@@ -1,9 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import { isEnglish } from '../lib/paths.js';
+import { readSiteSettings } from '../lib/site-settings';
+import { audioSettingsMarkup } from '../rhine/audio-settings';
+import { motionSettingsMarkup } from '../rhine/motion-preferences';
 const { home = false } = Astro.props;
 const label = isEnglish ? 'Settings' : '设置';
 const appearance = isEnglish ? 'Appearance' : '界面配色';
+const defaults = readSiteSettings();
 ---
 <div class:list={['page-settings', {'home-settings':home}]} data-pagefind-ignore>
   <button class="settings-open" type="button" aria-label={label} aria-haspopup="dialog" aria-controls="page-settings" title={label}>
@@ -19,26 +23,55 @@ const appearance = isEnglish ? 'Appearance' : '界面配色';
       <button type="button" autofocus data-theme-choice="light" aria-pressed="false">{isEnglish ? 'Light' : '浅色'}</button>
       <button type="button" data-theme-choice="dark" aria-pressed="true">{isEnglish ? 'Dark' : '深色'}</button>
     </fieldset>
+    <section class="site-audio" aria-label={isEnglish ? 'Audio settings' : '音频设置'}>
+      <h3>{isEnglish ? 'Audio' : '音频'}</h3>
+      <Fragment set:html={audioSettingsMarkup(defaults, isEnglish)} />
+      <p>{isEnglish ? 'Music volume also applies to preset tracks. Spotify controls its own volume.' : '音乐音量同时适用于预设音乐。Spotify 音量由平台控制。'}</p>
+    </section>
+    <Fragment set:html={motionSettingsMarkup(defaults.motion, undefined, 'site-motion-settings')} />
   </dialog>
 </div>
 <script>
-  import { selectSiteTheme } from '../lib/site-theme.js';
+  import { readSiteSettings, watchSiteSettings, writeSiteSettings, type SiteSettings } from '../lib/site-settings';
+  import { fullMotion, reducedMotion, motionPresetFor, type MotionKey } from '../rhine/motion-preferences';
   const open = document.querySelector<HTMLButtonElement>('.page-settings .settings-open');
   const dialog = document.querySelector<HTMLDialogElement>('#page-settings');
   if (open && dialog) {
     const choices = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
-    function sync() {
-      const theme = document.documentElement.dataset.siteTheme ?? 'dark';
-      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === theme));
+    function sync(settings: SiteSettings) {
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === settings.colorTheme));
+      for (const input of dialog!.querySelectorAll<HTMLInputElement>('input[data-pref],input[data-volume],input[data-motion]')) {
+        const {pref,volume,motion} = input.dataset;
+        if (pref === 'sound' || pref === 'music') input.checked = settings[pref];
+        else if (volume === 'soundVolume' || volume === 'musicVolume') {
+          input.value = String(Math.round(settings[volume] * 100));
+          input.closest('label')?.querySelector('output')?.replaceChildren(input.value + '%');
+        } else if (motion) input.checked = settings.motion[motion as MotionKey];
+      }
+      const preset = motionPresetFor(settings.motion);
+      for (const button of dialog!.querySelectorAll('[data-preset]')) button.setAttribute('aria-pressed',String(button.getAttribute('data-preset') === preset));
     }
     open.addEventListener('click', () => {
-      sync();
+      sync(readSiteSettings());
       dialog.showModal();
       choices.find(choice => choice.getAttribute('aria-pressed') === 'true')?.focus();
     });
-    for (const choice of choices) choice.addEventListener('click', () => selectSiteTheme(choice.dataset.themeChoice));
-    document.addEventListener('gdx:site-theme', sync);
+    for (const choice of choices) choice.addEventListener('click', () => writeSiteSettings({colorTheme:choice.dataset.themeChoice === 'light' ? 'light' : 'dark'}));
+    watchSiteSettings(sync);
+    dialog.addEventListener('input', event => {
+      const input = event.target as HTMLInputElement;
+      const volume = input.dataset.volume;
+      if (volume === 'soundVolume' || volume === 'musicVolume') writeSiteSettings({[volume]: Number(input.value) / 100});
+    });
+    dialog.addEventListener('change', event => {
+      const input = event.target as HTMLInputElement;
+      const {pref,motion} = input.dataset;
+      if (pref === 'sound' || pref === 'music') writeSiteSettings({[pref]:input.checked});
+      if (motion) writeSiteSettings({motion:{...readSiteSettings().motion,[motion]:input.checked}});
+    });
     dialog.addEventListener('click', event => {
+      const preset = (event.target as HTMLElement).closest<HTMLElement>('[data-preset]')?.dataset.preset;
+      if (preset === 'full' || preset === 'reduced') writeSiteSettings({motion:preset === 'full' ? fullMotion() : reducedMotion()});
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
@@ -50,7 +83,7 @@ const appearance = isEnglish ? 'Appearance' : '界面配色';
 </script>
 <style>
   .page-settings { flex:none; }
-  button { min-height:44px; color:inherit; background:none; border:0; cursor:pointer; font:inherit; }
+  button, .settings-popover :global(button) { min-height:44px; color:inherit; background:none; border:0; cursor:pointer; font:inherit; }
   .settings-open { padding:0 .3rem; color:var(--light-accent, #dfc396); font:.82rem/1 system-ui,sans-serif; }
   .settings-open :global(svg) { display:none; }
   .settings-open:hover, fieldset button:hover { text-decoration:underline; text-underline-offset:.28em; }
@@ -60,9 +93,11 @@ const appearance = isEnglish ? 'Appearance' : '界面配色';
     box-sizing:border-box;
     position:fixed;
     inset:max(62px, calc(env(safe-area-inset-top) + 62px)) max(16px, env(safe-area-inset-right)) auto auto;
-    width:min(21rem, calc(100vw - 32px));
+    width:min(26rem, calc(100vw - 32px));
     max-height:calc(100dvh - 80px);
     margin:0;
+    overflow:auto;
+    overscroll-behavior:contain;
     padding:.65rem 1rem 1rem;
     color:var(--light-ink, #e6edf0);
     background:var(--light-surface, #19272e);
@@ -80,7 +115,31 @@ const appearance = isEnglish ? 'Appearance' : '界面配色';
   legend { padding:0; color:var(--light-muted, #b7c5cc); font-size:.85rem; }
   fieldset button { min-width:5.5rem; border-bottom:2px solid transparent; }
   fieldset button[aria-pressed="true"] { color:var(--light-accent, #ddc69c); border-color:currentColor; font-weight:650; }
-  button:focus-visible { outline:2px solid var(--light-accent, #ddc69c); outline-offset:2px; }
+  .site-audio {
+    margin-block:.6rem .75rem; padding-block:.65rem;
+    border-block:1px solid var(--light-rule,#455960);
+  }
+  .site-audio h3, .site-audio p { margin:0 0 .35rem; }
+  .site-audio p, .settings-popover :global(.audio-toggle span),
+  .settings-popover :global(.motion-setting span), .settings-popover :global(.motion-settings-head span),
+  .settings-popover :global(.motion-advanced summary span) { color:var(--light-muted,#b7c5cc); font-size:.79rem; }
+  .settings-popover :global(.audio-setting) { display:grid; gap:.1rem; margin-bottom:.4rem; }
+  .settings-popover :global(.audio-toggle), .settings-popover :global(.motion-setting) {
+    display:flex; justify-content:space-between; align-items:center; min-height:42px; gap:.75rem;
+  }
+  .settings-popover :global(.audio-toggle span), .settings-popover :global(.motion-setting span),
+  .settings-popover :global(.motion-settings-head span) { display:block; }
+  .settings-popover :global(.audio-volume) { display:grid; grid-template-columns:auto minmax(0,1fr) 4ch; align-items:center; gap:.5rem; font-size:.87rem; }
+  .settings-popover :global(input) { accent-color:var(--light-accent,#ddc69c); min-height:32px; }
+  .settings-popover :global(.motion-settings-head) { display:flex; flex-wrap:wrap; gap:0 .4rem; }
+  .settings-popover :global(.motion-settings-head > div) { flex-basis:100%; }
+  .settings-popover :global(.motion-settings-head button) { padding-inline:.55rem; }
+  .settings-popover :global(.motion-settings-head button[aria-pressed="true"]) { color:var(--light-accent,#ddc69c); text-decoration:underline; text-underline-offset:.28em; }
+  .settings-popover :global(.motion-advanced summary) { align-content:center; min-height:44px; cursor:pointer; }
+  .settings-popover :global(.motion-groups fieldset) { display:block; min-width:0; margin:.45rem 0; }
+  .settings-popover :global(.motion-groups legend) { color:var(--light-accent,#ddc69c); }
+  .settings-popover :global(.toggle) { display:none; }
+  .settings-popover :global(:focus-visible), .settings-open:focus-visible { outline:2px solid var(--light-accent, #ddc69c); outline-offset:2px; }
   @media (max-width:520px) {
     .settings-open { display:grid; place-items:center; min-width:38px; }
     .settings-open span { display:none; }

@@ -1,17 +1,19 @@
 import { TerminalAudio, type AudioPreferences } from './audio';
+import { readSiteSettings, watchSiteSettings } from '../lib/site-settings';
 
 // Both the lightweight entry and the terminal use the same context. Resuming
 // it here preserves the real user's activation even on a slow model download.
-let saved: Partial<AudioPreferences> = {};
-try { saved = JSON.parse(localStorage.getItem('GameDevXLib:rhine-settings:v1') || '{}') || {}; }
-catch { /* Private storage may be disabled. */ }
+const saved = readSiteSettings();
 export const entryAudioPreferences: AudioPreferences = {
-  sound: saved.sound ?? true,
-  music: saved.music ?? saved.sound ?? true,
-  soundVolume: saved.soundVolume ?? .55,
-  musicVolume: saved.musicVolume ?? .5,
+  sound: saved.sound,
+  music: saved.music,
+  soundVolume: saved.soundVolume,
+  musicVolume: saved.musicVolume,
 };
 export const audio = new TerminalAudio();
+watchSiteSettings(({sound, music, soundVolume, musicVolume}) => {
+  Object.assign(entryAudioPreferences,{sound,music,soundVolume,musicVolume});
+});
 
 const frame = window.frameElement;
 audio.setMusicMuted(frame?.id === 'reading' && frame.hasAttribute('data-dock-owns-audio'));

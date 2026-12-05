@@ -105,16 +105,27 @@ try {
   const appearance = desktop.locator('#page-settings');
   await appearance.getByRole('button',{name:'浅色',exact:true}).click();
   assert.equal(await appearance.getByRole('button',{name:'浅色',exact:true}).getAttribute('aria-pressed'),'true');
+  await appearance.locator('[data-volume=musicVolume]').fill('37');
+  assert.equal(await desktop.locator('#music-volume').inputValue(),'37');
+  await appearance.locator('[data-preset=reduced]').click();
   await desktop.keyboard.press('Escape');
   assert(await appearance.isHidden());
   await desktop.reload();
   assert.equal(await desktop.locator('html').getAttribute('data-site-theme'),'light');
+  assert.equal(await desktop.locator('html').getAttribute('data-surface-motion'),'off');
+  assert.equal(await desktop.locator('#music-volume').inputValue(),'37');
+  await desktop.locator('.article-outline summary').click();
+  assert.equal(await desktop.locator('#reader-outline').evaluate(node=>getComputedStyle(node).animationName),'none');
+  await desktop.keyboard.press('Escape');
   if (values.screenshots) await desktop.screenshot({path:values.screenshots + '/reader-light.png'});
   for (const destination of ['browse/','library/','gdc/','interview/','saved/','portfolio/','labs/','labs/grid-circle/','categories/game-appreciation/','en/library/']) {
     await desktop.goto(new URL(destination,base).href);
     assert.equal(await desktop.locator('html').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(244, 241, 234)',destination);
     assert(await desktop.locator('.header-tools .settings-open').isVisible(),destination);
   }
+  await desktop.locator('.header-tools .settings-open').click();
+  assert.equal(await desktop.locator('#page-settings [data-volume=musicVolume]').inputValue(),'37');
+  assert.equal(await desktop.locator('#page-settings [data-preset=reduced]').getAttribute('aria-pressed'),'true');
 
   const mobile = await browser.newContext({viewport:{width:390,height:760},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   const phone = await mobile.newPage();

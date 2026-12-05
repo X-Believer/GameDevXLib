@@ -1,6 +1,7 @@
 import { musicAlbum, musicGame } from './music-labels.js';
 import { createPresetVolume } from './music-volume.js';
 import { bindMusicPreferences } from './music-preferences.js';
+import { writeSiteSettings } from './site-settings';
 import { readSpotifyLink, spotifySearchUrl } from './spotify-links.js';
 import { clickedLink, isMusicPage, readableUrl } from './music-navigation.js';
 
@@ -109,6 +110,14 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     if (changed==='volume') {
       presetVolume.apply(localAudio,preferences.volume,true);
       if (ambient && tracks[index]===defaultMusic) configureAmbient(wantPlayback);
+    }
+    if (changed==='ambient' && ambient && tracks[index]===defaultMusic && wantPlayback) {
+      configureAmbient(true);
+      if (preferences.ambientEnabled) {
+        void ambient.unlock().then(ready=>{
+          if (tracks[index]===defaultMusic && wantPlayback && preferences.ambientEnabled) setPlaying(ready);
+        });
+      } else setPlaying(false);
     }
   });
   const medium = document.querySelector('#medium');
@@ -578,7 +587,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   }
 
   function configureAmbient(play) {
-    ambient.setPlaybackMusic(play, preferences.volume/100);
+    ambient.setPlaybackMusic(play && preferences.ambientEnabled, preferences.volume/100);
   }
   async function playAmbient() {
     const run=++revision;
@@ -586,6 +595,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
       ambient = new TerminalAudio({gesture:false});
       ambient.setScene('archive');
     }
+    if (!preferences.ambientEnabled) writeSiteSettings({music:true});
     wantPlayback=true;
     configureAmbient(true);
     message('loadingAmbient');
@@ -599,7 +609,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     if (nextIndex<0) return;
     const track=tracks[nextIndex].dataset;
     if (nextIndex===index && track.kind==='sp' && spotify.start(track)) return;
-    if (nextIndex===index && track.kind==='ambient' && wantPlayback) return;
+    if (nextIndex===index && track.kind==='ambient' && wantPlayback && preferences.ambientEnabled) return;
     revision++;
     if (!archiveAudio) window.dispatchEvent(new Event('gdx:music-override'));
     reader.setAttribute('data-dock-owns-audio','');

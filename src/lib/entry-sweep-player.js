@@ -12,7 +12,10 @@
   const [endX, endY] = panel.dataset.end.split(' ').map(Number);
   const distance = Number(panel.dataset.distance);
   const hit = Number(panel.dataset.hit);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = () => {
+    const motion = document.documentElement.dataset.surfaceMotion;
+    return motion ? motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
   const position = (x) => {
     const t = x / distance;
     const dx = (endX - startX) * t;
@@ -83,13 +86,13 @@
       if (next === frames.length - 1) stop();
       else timer = window.setTimeout(advance, 900);
     };
-    if (selection() !== 'sweep' || reduce.matches) { finish(); return; }
+    if (selection() !== 'sweep' || reduce()) { finish(); return; }
     const start = performance.now();
     const from = frames[index][0], to = frames[next][0];
     const move = (now) => {
       const t = Math.min(1, (now - start) / 520);
       position(from + (to - from) * t);
-      if (t === 1 || reduce.matches) finish();
+      if (t === 1 || reduce()) finish();
       else animation = requestAnimationFrame(move);
     };
     animation = requestAnimationFrame(move);

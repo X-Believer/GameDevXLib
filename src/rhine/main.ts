@@ -49,7 +49,6 @@ import {
 import { audio, entryAudioPreferences } from "./entry-audio";
 import { audioSettingsMarkup } from "./audio-settings";
 import {
-  createMotionPreferences,
   fullMotion,
   motionEnabled,
   motionPresetFor,
@@ -57,8 +56,6 @@ import {
   motionSummary,
   reducedMotion,
   type MotionKey,
-  type MotionPreset,
-  type StoredMotion,
 } from "./motion-preferences";
 import {
   isWallpaper,
@@ -74,7 +71,7 @@ let workbench: Workbench | undefined;
 import { ArchivePlayground } from "./archive-playground";
 import { ARRAY_OPENING_END, openingShowsDetail } from "./wallpaper-opening";
 import { paintTheme, themeSettingsMarkup } from "./theme-ui";
-import { applySiteTheme, terminalSettingsKey } from "../lib/site-theme.js";
+import { readSiteSettings, terminalSettingsKey, watchSiteSettings, writeSiteSettings, type SiteSettings } from "../lib/site-settings";
 let playground: ArchivePlayground | undefined;
 import { WallpaperEffects } from "./wallpaper-effects";
 import { WallpaperBackground } from "./wallpaper-background";
@@ -287,26 +284,13 @@ function readLocal<T>(key: string, fallback: T): T {
 const saved = new Set<string>(savedEntries());
 const storedPrefs = readLocal<
   Partial<{
-    sound: boolean;
-    music: boolean;
-    soundVolume: number;
-    musicVolume: number;
-    reduced: boolean;
     quality: boolean;
     rendering: RenderQuality;
     superPerformance: boolean;
-    colorTheme: "light" | "dark";
-    motion: StoredMotion;
-    motionPreset: MotionPreset;
   }>
 >(terminalSettingsKey, {});
-const initialMotion = createMotionPreferences(
-  storedPrefs.motion,
-  storedPrefs.reduced ??
-    (storedPrefs.motion === undefined
-      ? matchMedia("(prefers-reduced-motion: reduce)").matches
-      : undefined),
-);
+const siteSettings = readSiteSettings();
+const initialMotion = siteSettings.motion;
 const initialMotionPreset = motionPresetFor(initialMotion);
 const prefs = {
   ...entryAudioPreferences,
@@ -318,7 +302,7 @@ const prefs = {
     storedPrefs.rendering,
     storedPrefs.quality !== false,
   ),
-  colorTheme: storedPrefs.colorTheme === "light" ? "light" : "dark",
+  colorTheme: siteSettings.colorTheme,
 };
 const motionActive = (key: MotionKey) => motionEnabled(prefs.motion, key);
 const motionIsReduced = () =>
@@ -430,9 +414,10 @@ function recordAccess() {
   });
 }
 function saveAudioPrefs() {
-  try {
-    localStorage.setItem(terminalSettingsKey, JSON.stringify(prefs));
-  } catch {}
+  if (!isWallpaper) {
+    const {sound, music, soundVolume, musicVolume} = prefs;
+    writeSiteSettings({sound, music, soundVolume, musicVolume});
+  }
   configureAudio();
 }
 function superPerformanceEnabled() {
@@ -444,7 +429,14 @@ function effectiveRenderQuality() {
   return superPerformanceEnabled() ? superPerformanceQuality : prefs.rendering;
 }
 function savePrefs() {
-  saveAudioPrefs();
+  if (!isWallpaper) {
+    const {colorTheme, motion, quality, rendering, superPerformance} = prefs;
+    writeSiteSettings({colorTheme, motion, quality, rendering, superPerformance});
+  }
+  configureAudio();
+  applyTerminalPrefs();
+}
+function applyTerminalPrefs() {
   if (!motionActive("rollingText"))
     rollingTitles.forEach((title) => title.finish());
   if (!motionActive("rollingNumbers"))
@@ -1099,8 +1091,8 @@ document.addEventListener("input", (e) => {
   }
   const volume = e.target as HTMLInputElement;
   if (
-    volume.dataset.volume === "musicVolume" ||
-    volume.dataset.volume === "soundVolume"
+    volume.closest(".settings-modal") &&
+    (volume.dataset.volume === "musicVolume" || volume.dataset.volume === "soundVolume")
   ) {
     prefs[volume.dataset.volume] = Number(volume.value) / 100;
     volume
@@ -1127,7 +1119,7 @@ document.addEventListener("change", (e) => {
     });
     savePrefs();
   }
-  if (el.dataset.pref) {
+  if (el.dataset.pref && el.closest(".settings-modal")) {
     const key = el.dataset.pref;
     if (
       key === "sound" ||
@@ -1140,7 +1132,7 @@ document.addEventListener("change", (e) => {
     else savePrefs();
     audio.play("confirm");
   }
-  if (el.dataset.motion) {
+  if (el.dataset.motion && el.closest(".settings-modal")) {
     const key = el.dataset.motion as MotionKey;
     prefs.motion[key] = el.checked;
     prefs.motionPreset = motionPresetFor(prefs.motion);
@@ -1181,28 +1173,47 @@ function syncTheme() {
     button.setAttribute("aria-pressed", String(button.dataset.colorTheme === prefs.colorTheme));
   }
 }
-document.addEventListener("gdx:site-theme", (event) => {
-  const theme = (event as CustomEvent<"light" | "dark">).detail;
-  if (isWallpaper || prefs.colorTheme === theme) return;
-  prefs.colorTheme = theme;
-  syncTheme();
+watchSiteSettings((next: SiteSettings) => {
+  if (isWallpaper) return;
+  const motionChanged = (Object.keys(next.motion) as MotionKey[]).some(key => next.motion[key] !== prefs.motion[key]);
+  const themeChanged = prefs.colorTheme !== next.colorTheme;
+  const audioChanged = prefs.sound !== next.sound || prefs.music !== next.music ||
+    prefs.soundVolume !== next.soundVolume || prefs.musicVolume !== next.musicVolume;
+  if (!audioChanged && !themeChanged && !motionChanged) return;
+  Object.assign(prefs,next,{motionPreset:motionPresetFor(next.motion)});
+  if (audioChanged) configureAudio();
+  if (motionChanged) applyTerminalPrefs();
+  else if (themeChanged) syncTheme();
+  const settings = document.querySelector(".settings-modal");
+  if (!settings) return;
+  for (const input of settings.querySelectorAll<HTMLInputElement>("input[data-volume],input[data-pref],input[data-motion]")) {
+    const volume = input.dataset.volume as "soundVolume" | "musicVolume";
+    const option = input.dataset.pref;
+    if (volume) {
+      input.value = String(Math.round(next[volume] * 100));
+      input.closest("label")?.querySelector("output")?.replaceChildren(input.value + "%");
+    } else if (option === "music" || option === "sound") input.checked = next[option];
+    else if (input.dataset.motion) input.checked = next.motion[input.dataset.motion as MotionKey];
+  }
+  for (const preset of settings.querySelectorAll<HTMLElement>("[data-preset]"))
+    preset.setAttribute("aria-pressed",String(preset.dataset.preset === prefs.motionPreset));
+  if (motionChanged) settings.querySelector("#motion-preference-note")!.outerHTML = motionPreferenceNoteMarkup();
 });
 document.addEventListener("click", (e) => {
   const themeButton = (e.target as Element).closest<HTMLElement>(
-    "[data-color-theme]",
+    ".settings-modal [data-color-theme]",
   );
   if (themeButton) {
     prefs.colorTheme =
       themeButton.dataset.colorTheme === "dark" ? "dark" : "light";
     savePrefs();
-    if (!isWallpaper) applySiteTheme(prefs.colorTheme);
     return;
   }
   if (!started) return;
   if (modalClosing) return;
   const el = (e.target as Element).closest<HTMLElement>("button");
   if (!el) return;
-  if (el.dataset.action === "motion-preset") {
+  if (el.dataset.action === "motion-preset" && el.closest(".settings-modal")) {
     const preset = el.dataset.preset;
     if (preset !== "full" && preset !== "reduced") return;
     prefs.motionPreset = preset;

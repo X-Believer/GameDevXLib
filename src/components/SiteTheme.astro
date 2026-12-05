@@ -1,20 +1,26 @@
 ---
 import '../lib/site-theme.css';
-import { terminalSettingsKey } from '../lib/site-theme.js';
+import { terminalSettingsKey } from '../lib/site-settings';
 ---
 <script define:vars={{ settingsKey: terminalSettingsKey }}>
   (() => {
     try {
-      if (JSON.parse(localStorage.getItem(settingsKey))?.colorTheme === 'light') {
+      const saved = JSON.parse(localStorage.getItem(settingsKey));
+      if (saved?.colorTheme === 'light') {
         document.documentElement.dataset.siteTheme = 'light';
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f4f1ea');
       }
+      const motion = saved?.motion?.surfaceTransitions ?? (saved?.motion?.preset ? saved.motion.preset !== 'reduced' : undefined);
+      document.documentElement.dataset.surfaceMotion = (motion ?? !(saved?.reduced ?? matchMedia('(prefers-reduced-motion: reduce)').matches)) ? 'on' : 'off';
     } catch { /* The default theme also works when storage is blocked. */ }
   })();
 </script>
 <script>
-  import { applySiteTheme, readSiteTheme, terminalSettingsKey } from '../lib/site-theme.js';
+  import { refreshSiteSettings, terminalSettingsKey } from '../lib/site-settings';
+  refreshSiteSettings();
   window.addEventListener('storage', event => {
-    if (event.key === terminalSettingsKey || event.key === null) applySiteTheme(readSiteTheme());
+    if (event.key === terminalSettingsKey || event.key === null) refreshSiteSettings();
   });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', refreshSiteSettings);
+  window.addEventListener('pageshow', refreshSiteSettings);
 </script>

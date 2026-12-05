@@ -1,3 +1,5 @@
+import { readSiteSettings, watchSiteSettings, writeSiteSettings } from './site-settings';
+
 const storageKey = 'gdx-preset-playback';
 
 export function bindMusicPreferences(dock, onChange) {
@@ -7,11 +9,17 @@ export function bindMusicPreferences(dock, onChange) {
   const level = controls.querySelector('#music-level');
   const scope = controls.querySelector('#music-preferences-scope');
 
-  try {
-    const settings = JSON.parse(localStorage.getItem(storageKey));
+  function storedPlayback() {
+    try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
+  }
+  const loadRepeat = () => {
+    const settings = storedPlayback();
     if ([...repeat.options].some(option=>option.value===settings?.repeat)) repeat.value=settings.repeat;
-    if (Number.isInteger(settings?.volume) && settings.volume>=0 && settings.volume<=100) volume.value=String(settings.volume);
-  } catch {}
+  };
+  loadRepeat();
+  const initial = readSiteSettings();
+  volume.value = String(Math.round(initial.musicVolume * 100));
+  let ambientEnabled = initial.music;
 
   let provider = 'preset';
   let english = false;
@@ -37,19 +45,31 @@ export function bindMusicPreferences(dock, onChange) {
     volume.setAttribute('aria-valuetext',level.value);
   }
 
-  function save(changed) {
+  repeat.addEventListener('change',()=>{
     update();
-    try { localStorage.setItem(storageKey,JSON.stringify({repeat:repeat.value,volume:Number(volume.value)})); } catch {}
-    onChange?.(changed);
-  }
-
-  repeat.addEventListener('change',()=>save('repeat'));
-  volume.addEventListener('input',()=>save('volume'));
+    try { localStorage.setItem(storageKey,JSON.stringify({...storedPlayback(),repeat:repeat.value})); } catch {}
+    onChange?.('repeat');
+  });
+  let currentVolume = Number(volume.value);
+  volume.addEventListener('input',()=>writeSiteSettings({musicVolume:Number(volume.value)/100}));
+  watchSiteSettings(settings=>{
+    if (!dock.isConnected) return;
+    const next = Math.round(settings.musicVolume * 100);
+    const volumeChanged = next !== currentVolume;
+    const enabledChanged = settings.music !== ambientEnabled;
+    currentVolume = next;
+    ambientEnabled = settings.music;
+    volume.value = String(next);
+    update();
+    if (volumeChanged) onChange?.('volume');
+    if (enabledChanged) onChange?.('ambient');
+  });
   update();
 
   return {
     get repeat() { return repeat.value; },
     get volume() { return Number(volume.value); },
+    get ambientEnabled() { return ambientEnabled; },
     setProvider(value) { provider=value; labelScope(); },
     focus() { repeat.focus({preventScroll:true}); },
     localize(isEnglish) {
