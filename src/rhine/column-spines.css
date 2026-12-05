@@ -1,13 +1,9 @@
-/* Keep the compact category buttons clear of the footer's 44 px fullscreen control. */
-#stage:has(.system-footer-actions .home-fullscreen) { --fullscreen-footer-offset: 16px; }
-/* The raised paper tab marks the active physical shelf. */
+/* The category rail follows the selected record inside the callout. */
 #stage .spine-index { display: none; }
 #stage[data-mode="archive"] .spine-index {
+  position: relative;
   display: grid;
-  left: 52.35%;
-  right: auto;
-  bottom: 158px;
-  width: min(39%, 720px);
+  margin-block-start: clamp(10px, 1.5vw, 22px);
   pointer-events: auto;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: stretch;
@@ -21,7 +17,7 @@
   touch-action: pan-y;
 }
 #stage .spine-step {
-  align-self: stretch;
+  align-self: center;
   width: 44px;
   min-height: 44px;
   color: var(--archive-accent);
@@ -33,20 +29,20 @@
 #stage .spine-index .spine-tab {
   position: relative;
   display: grid;
-  align-content: space-between;
+  align-content: center;
   justify-items: start;
-  gap: 10px;
+  gap: 3px;
   width: auto;
   min-width: 0;
   height: auto;
-  min-height: 72px;
-  padding: 10px 10px 9px 13px;
+  min-height: 56px;
+  padding: 5px 9px;
   border: 1px solid #3c4a52;
   border-block-start: 3px solid var(--archive-accent);
   background: #182731;
   color: var(--archive-accent);
   text-align: left;
-  font: 550 max(17px, var(--terminal-min-text, 0px))/1.25 MiSans, system-ui, sans-serif;
+  font: 550 max(17px, var(--terminal-min-text, 0px))/1.2 MiSans, system-ui, sans-serif;
   touch-action: pan-y;
   text-decoration: none;
 }
@@ -63,29 +59,23 @@
   background: #e0c69b;
   color: #192832;
   box-shadow: inset 3px 0 #ae9062;
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 #stage .spine-tab[aria-pressed="true"] small { color: #35444a; }
 #stage .spine-index :is(.spine-tab,.spine-step):focus-visible { outline: 2px solid #fff1d7; outline-offset: 2px; z-index: 1; }
-#stage[data-mode="archive"][data-layout="compact"] .spine-index {
-  left: 50%; right: var(--edge); bottom: calc(47px + var(--fullscreen-footer-offset, 0px)); width: auto;
-}
-#stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-tab {
-  min-height: 55px; padding: 5px; gap: 3px; font-size: max(12px, var(--terminal-min-text, 0px));
+#stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-index .spine-tab {
+  min-height: 44px; padding: 3px 5px; gap: 2px; font-size: max(12px, var(--terminal-min-text, 0px));
 }
 #stage:is([data-layout="compact"],[data-layout="portrait"]) .spine-index small { font-size: max(11px, var(--terminal-min-text, 0px)); }
-#stage[data-mode="archive"][data-layout="portrait"] .spine-index {
-  left: var(--edge); right: var(--edge); bottom: calc(var(--bottom-edge) + 36px + var(--fullscreen-footer-offset, 0px)); width: auto;
-}
-#stage[data-layout="portrait"] .spine-tab > span > span { display: block; }
+#stage[data-layout="portrait"] { --archive-record-controls-offset: 62px; }
 #stage[data-layout="portrait"] .archive-counter {
-  bottom: calc(var(--bottom-edge) + 108px + var(--fullscreen-footer-offset, 0px)); left: var(--edge);
+  bottom: calc(var(--bottom-edge) + var(--archive-record-controls-offset) + 11px); left: var(--edge);
 }
 #stage[data-layout="portrait"] .archive-counter .tiny-label { display: none; }
 #stage[data-layout="portrait"] .archive-counter > div { align-items: baseline; font-size: max(21px, var(--terminal-min-text, 0px)); gap: 3px; margin: 0; }
 #stage[data-layout="portrait"] .archive-counter :is(i, .count-total) { font-size: max(13px, var(--terminal-min-text, 0px)); }
 #stage[data-layout="portrait"] .archive-navigation {
-  left: max(79px, 22%); right: var(--edge); bottom: calc(var(--bottom-edge) + 97px + var(--fullscreen-footer-offset, 0px));
+  left: max(79px, 22%); right: var(--edge); bottom: calc(var(--bottom-edge) + var(--archive-record-controls-offset));
   transform: none; justify-content: space-between; gap: 0;
 }
 #stage[data-layout="portrait"] .archive-navigation > button { flex: none; width: 44px; }

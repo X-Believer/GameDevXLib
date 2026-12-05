@@ -10,15 +10,20 @@ const { values } = parseArgs({options:{
 const site = new URL(values.site);
 const {chromium} = createRequire(import.meta.url)(values.playwright || 'playwright-core');
 const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
-const sizes = [[1920,1080],[1280,720],[1280,440],[844,390],[390,844],[320,640]];
+const sizes = [[1920,1080],[1280,720],[1280,440],[844,390],[667,375],[568,320],[390,844],[320,640],[320,568]];
 try {
   for (const [width,height] of sizes) {
-    const locale = width===390 ? new URL('en/',site) : site;
+    const locale = [390,568].includes(width) ? new URL('en/',site) : site;
     const page = await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
     try {
       await page.goto(new URL('?scene=archive&mode=3d',locale).href,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>window.rhine?.stats().startup==='started',null,{timeout:45000});
       await page.evaluate(()=>document.fonts.ready);
+      await page.waitForFunction(() => {
+        const counter = document.querySelector('.archive-counter');
+        return !document.querySelector('#loading') &&
+          counter?.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
+      });
       const visible = await page.evaluate(() => {
         const selectors = ['.tiny-label','.archive-counter .count-total','.brand > div','.record-index','#record-accession',
           '.record-credit','.record-actions a','.settings-label','.system-footer button','.spine-index small'];
@@ -41,10 +46,35 @@ try {
           return left>=-1 && right<=innerWidth+1;
         })};
       });
-      assert(visible.found[width >= height ? '.tiny-label' : '.archive-counter .count-total'] >= 10.98);
+      assert(visible.found[width >= height ? '.tiny-label' : '.archive-counter .count-total'] >= 10.98,
+        JSON.stringify({width,height,...visible}));
       assert(Object.values(visible.found).every(size=>size>=10.98),JSON.stringify({width,height,...visible}));
       assert(visible.scrollWidth<=width && visible.footerContained,JSON.stringify({width,height,...visible}));
+      const layout = await page.evaluate(() => {
+        const card = document.querySelector('.selected-record');
+        const tabs = document.querySelector('.spine-index');
+        const box = tabs.getBoundingClientRect();
+        const overview = card.getBoundingClientRect();
+        const footer = document.querySelector('.system-footer').getBoundingClientRect();
+        const overlaps = element => {
+          const item = element.getBoundingClientRect();
+          return item.left < box.right && item.right > box.left && item.top < box.bottom && item.bottom > box.top;
+        };
+        return {
+          attached:card.nextElementSibling === tabs,
+          gap:box.top-overview.bottom,
+          aligned:Math.abs(box.left-overview.left)<1 && Math.abs(box.right-overview.right)<1,
+          clear:box.bottom<=footer.top+1 && !['.archive-navigation','.archive-counter'].some(selector=>overlaps(document.querySelector(selector))),
+          inside:box.left>=0 && box.right<=innerWidth+1,
+          tabHeight:box.height,
+          hoverColor:getComputedStyle(document.querySelector('#hover-label')).color,
+        };
+      });
+      assert(layout.attached && layout.aligned && layout.inside && layout.clear
+        && layout.gap>=7 && layout.gap<=24, JSON.stringify({width,height,...layout}));
+      assert.equal(layout.hoverColor,'rgb(255, 255, 255)');
       if (width===1920) {
+        assert(layout.tabHeight<60,'Desktop category tabs should be shorter than the previous row');
         for (let lane=0; lane<5; lane++) {
           const shelf=await locateArchiveShelf(page,lane);
           await shelf.click();
@@ -56,7 +86,16 @@ try {
         await page.waitForFunction(()=>window.rhine.stats().mode==='detail');
         assert.equal(await page.locator('.preview-section > :first-child').evaluate(el=>getComputedStyle(el).color),'rgb(216, 187, 137)');
       }
-      if (values.screenshots && [320,390,1280].includes(width))
+      if (width===568) {
+        const recovery = await page.locator('.selected-record').evaluate(element => {
+          const card = element.getBoundingClientRect();
+          const heading = element.querySelector('h2').getBoundingClientRect();
+          const actions = [...element.querySelectorAll('.record-actions > *')].map(node=>node.getBoundingClientRect());
+          return heading.height > 0 && actions.every(box=>box.top>=heading.bottom && box.bottom<=card.bottom+1);
+        });
+        assert(recovery,'Short landscape must show the title and both reading actions');
+      }
+      if (values.screenshots && [320,390,568,1280].includes(width))
         await page.screenshot({path:join(values.screenshots,'archive-'+width+'x'+height+'.png')});
       console.log(JSON.stringify({width,height,minimum:Math.min(...Object.values(visible.found)),labels:Object.keys(visible.found).length}));
     } finally {await page.close();}

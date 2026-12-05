@@ -178,11 +178,44 @@
 #stage[data-mode="archive"][data-layout="portrait"] .archive-callout {
   left: var(--edge);
   top: auto;
-  bottom: calc(var(--bottom-edge) + 180px);
+  bottom: calc(var(--bottom-edge) + var(--archive-record-controls-offset) + 56px);
   width: calc(100% - 2 * var(--edge));
 }
 @media (max-height: 440px) and (orientation: landscape) {
-  #stage[data-mode="archive"][data-layout="compact"] .archive-callout { top: 16%; }
+  #stage[data-mode="archive"][data-layout="compact"] .archive-callout {
+    top: calc(var(--top-edge) + 46px);
+    bottom: calc(var(--bottom-edge) + 52px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  #stage[data-mode="archive"][data-layout="compact"] .selected-record {
+    min-height: 0;
+    grid-auto-rows: max-content;
+    padding-block: 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    pointer-events: auto;
+  }
+  #stage[data-layout="compact"] #record-heading { margin-block: 3px; font-size: clamp(17px, 2.45vw, 21px); }
+  #stage[data-layout="compact"] .record-actions { margin-top: 0; }
+  #stage[data-mode="archive"][data-layout="compact"] .spine-index { flex: none; margin-block-start: 9px; }
+}
+
+@media (max-height: 360px) and (orientation: landscape) {
+  #stage[data-mode="archive"][data-layout="compact"] .selected-record { padding: 4px 10px 2px 12px; }
+  #stage[data-layout="compact"] .selected-record :is(.record-index, .record-credit) { display: none; }
+  #stage[data-layout="compact"] #record-heading { margin-block: 0 2px; -webkit-line-clamp: 1; }
+  #stage[data-layout="compact"] .spine-tab > span {
+    display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  #stage[data-layout="compact"] .record-actions {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  #stage[data-mode="archive"][data-layout="compact"] .record-actions > :is(.read-file, #record-full) {
+    min-width: 0; padding-inline: 4px; text-align: center;
+  }
 }
 
 #record-category { display: inline-flex; align-items: center; gap: .45em; }

@@ -224,3 +224,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.10.3](https://github.com/X-Believer/GameDevXLib/tree/v5.10.3)**　连通阅读全文、磁带页与初始界面，档案速览继续使用磁带页默认配乐。曲库支持外部点击收起，进度条在切歌和媒体加载期间保持原位，站内曲目搜索统一放在曲库第二行。
 
 **[v5.10.4](https://github.com/X-Believer/GameDevXLib/tree/v5.10.4)**　调整档案速览的 160 毫秒交叉淡化，左侧档案编号和模型入口接替磁带页 Logo。减少动态效果模式直接切换。
+
+**[v5.10.5](https://github.com/X-Believer/GameDevXLib/tree/v5.10.5)**　降低磁带分类栏高度，将分类栏排在档案概览下方。磁带悬停提示改为白字。

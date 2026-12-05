@@ -135,15 +135,15 @@ $("#stage").innerHTML = `
         <p class="record-credit"><span>来源</span><a id="record-source"></a></p>
         <div class="record-actions"><button class="read-file" data-action="open">档案速览 <span aria-hidden="true">→</span></button><a id="record-full" referrerpolicy="same-origin">阅读全文 <span aria-hidden="true">↗</span></a></div>
       </article>
+      <nav class="column-navigation spine-index" aria-label="${isEnglish ? "Archive categories" : "档案栏目"}">
+        <button type="button" class="spine-step" data-spine-step="-1" aria-label="${isEnglish ? "Scroll categories left" : "向左滚动栏目"}">‹</button>
+        <div class="spine-pages"></div>
+        <button type="button" class="spine-step" data-spine-step="1" aria-label="${isEnglish ? "Scroll categories right" : "向右滚动栏目"}">›</button>
+      </nav>
     </div>
     <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
     <div class="archive-counter"><span class="tiny-label">ARCHIVE / SELECT</span><div><span id="selected-number">01</span><i>/</i><span class="count-total">12</span></div></div>
     <div class="archive-navigation"><button data-action="prev" aria-label="上一个档案">↑</button><div id="file-ticks" class="file-ticks"></div><button data-action="next" aria-label="下一个档案">↓</button></div>
-    <nav class="column-navigation spine-index" aria-label="${isEnglish ? "Archive categories" : "档案栏目"}">
-      <button type="button" class="spine-step" data-spine-step="-1" aria-label="${isEnglish ? "Scroll categories left" : "向左滚动栏目"}">‹</button>
-      <div class="spine-pages"></div>
-      <button type="button" class="spine-step" data-spine-step="1" aria-label="${isEnglish ? "Scroll categories right" : "向右滚动栏目"}">›</button>
-    </nav>
     <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取</div>
   </section>
   <section id="detail-ui" class="detail-ui" aria-label="档案内容" hidden>

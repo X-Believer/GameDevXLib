@@ -505,43 +505,6 @@ button {
 .archive-navigation > button:hover {
   background: #e4d5c1;
 }
-.column-navigation {
-  position: absolute;
-  left: 1005px;
-  bottom: 131px;
-  display: none;
-  align-items: center;
-  gap: 24px;
-}
-[data-mode="archive"] .column-navigation {
-  display: flex;
-}
-.column-navigation button {
-  width: 46px;
-  height: 46px;
-  font-size: 24px;
-}
-.column-navigation button:hover {
-  background: #e4d5c1;
-}
-.column-navigation button:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-.column-navigation > div {
-  display: grid;
-  gap: 7px;
-  min-width: 140px;
-}
-.column-navigation > div > span {
-  font-size: max(10px, var(--terminal-min-text, 0px));
-  letter-spacing: 1.2px;
-  color: #726f67;
-}
-.column-navigation strong {
-  font-size: max(15px, var(--terminal-min-text, 0px));
-  font-weight: 400;
-}
 #selected-number,
 #column-index {
   min-width: 2ch;
@@ -601,7 +564,8 @@ button {
   left: 60px;
   bottom: 264px;
   font-size: max(13px, var(--terminal-min-text, 0px));
-  color: #6f675b;
+  color: #fff;
+  text-shadow: 0 1px 4px #0b1117;
   letter-spacing: 1px;
 }
 .system-footer {
