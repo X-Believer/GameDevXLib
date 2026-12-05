@@ -72,9 +72,14 @@ try {
       const field=host.querySelector('.arcade-field').getBoundingClientRect();
       const guide=host.querySelector('.arcade-guide').getBoundingClientRect();
       const session=host.querySelector('.arcade-guide .arcade-session').getBoundingClientRect();
-      return field.right<guide.left && field.width>guide.width && session.left>=guide.left && session.right<=guide.right;
+      const preview=host.closest('#detail-content').getBoundingClientRect();
+      const cassette=document.querySelector('.object-caption');
+      const label=cassette.getBoundingClientRect();
+      return {cassette: cassette.checkVisibility() && label.right<=preview.left && preview.left>=innerWidth/2,
+        divided: field.left>=preview.left && field.right<guide.left && guide.right<=preview.right,
+        actions: session.left>=guide.left && session.right<=guide.right };
     });
-    assert(columns,'Gameplay must sit on the left and session controls inside the right guide');
+    assert(Object.values(columns).every(Boolean),JSON.stringify(columns));
   };
   const back=async ()=>{
     await close(desktop).click();

@@ -14,8 +14,8 @@
 #archive-arcade button:disabled { opacity:.45;cursor:default; }
 #archive-arcade :is(button,canvas):focus-visible { outline:2px solid var(--arcade-accent);outline-offset:2px; }
 #archive-arcade .arcade-play {
-  display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(230px, 1fr);
-  gap:clamp(12px, 2vw, 28px); align-items:start; margin-top:12px;
+  display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr);
+  gap:clamp(10px, 1.3vw, 20px); align-items:start; margin-top:12px;
 }
 #archive-arcade .arcade-field { min-width:0; display:grid; gap:8px; }
 #archive-arcade .arcade-guide {
@@ -34,11 +34,14 @@
 #stage[data-layout="portrait"] #archive-arcade .arcade-play { grid-template-columns:minmax(0, 1fr); }
 @media (max-height: 480px) and (orientation: landscape) {
   #archive-arcade .arcade-play {
-    grid-template-columns:minmax(0, 1.25fr) minmax(160px, 1fr); margin-top:6px;
+    grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); margin-top:6px;
   }
   #archive-arcade .arcade-field { gap:4px; }
+  #archive-arcade .arcade-controls button, #archive-arcade .arcade-session button { padding-inline:6px; }
+  #archive-arcade .arcade-direction-label { display:none; }
   #archive-arcade .arcade-guide { padding:10px; gap:6px; }
   #archive-arcade canvas { max-width:min(28rem, max(9rem, calc((100dvh - 286px) * 1.6667))); }
+  #archive-arcade :is(.bridge-table,.bridge-trick) { overflow-wrap:anywhere; }
 }
 #archive-arcade [data-score] { color:var(--arcade-accent); font:13px/1.5 ui-monospace,monospace; }
 #archive-arcade canvas { display:block; width:min(100%,42rem); height:auto; margin-inline:auto; border:1px solid var(--arcade-line); }
@@ -92,6 +95,9 @@
 #archive-arcade .bridge-calls label { display:grid; min-width:min(8rem,100%); gap:3px; font-size:.79rem; color:#d0dee0; }
 #archive-arcade .bridge-calls select { color:inherit; background:#192d38; border:1px solid #485c67; font:inherit; min-height:44px; padding:4px; }
 #archive-arcade .bridge-auction-detail summary { color:var(--arcade-accent); cursor:pointer; }
+@media (max-height: 480px) and (orientation: landscape) {
+  #archive-arcade .bridge-middle { grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr); }
+}
 @media(max-width:430px) {
   #archive-arcade .arcade-session { justify-content:center; }
   #archive-arcade .arcade-direction-label { display:none; }

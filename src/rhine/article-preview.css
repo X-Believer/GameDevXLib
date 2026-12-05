@@ -188,18 +188,7 @@
   #stage[data-layout="portrait"] .object-caption { bottom: 70.5%; }
 }
 
-#stage #detail-content[data-game-preview] {
-  left: max(3.2%, 38px);
-  right: max(3.2%, 38px);
-  width: auto;
-  top: 22.5%;
-  bottom: 12%;
-}
-#detail-ui:has(#detail-content[data-game-preview]) :is(.object-caption, .back-button) { display: none; }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content[data-game-preview] {
-  left: var(--edge);
-  right: var(--edge);
-  top: calc(var(--top-edge) + 48px);
   bottom: calc(var(--bottom-edge) + 62px);
 }
 #detail-content .arcade-load-status { margin-block: 12px; }

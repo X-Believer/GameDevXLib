@@ -234,3 +234,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.11.2](https://github.com/X-Believer/GameDevXLib/tree/v5.11.2)**　手机横屏的底部功能栏下移 6 像素，速览卡片避开按钮，保留音乐栏与屏幕安全区的间距。速览选读卡片改为深色底和高对比白字。
 
 **[v5.11.3](https://github.com/X-Believer/GameDevXLib/tree/v5.11.3)**　打开游戏磁带即显示可操作界面。宽屏左侧游玩，右侧显示经典介绍和会话按钮；竖屏上下排列。
+
+**[v5.11.4](https://github.com/X-Believer/GameDevXLib/tree/v5.11.4)**　恢复小游戏速览左侧的三维磁带，只在右侧内容框内分栏。保留游戏直接载入和继续、重开操作。

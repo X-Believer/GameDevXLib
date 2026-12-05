@@ -54,7 +54,7 @@ Spotify 曲目保留平台原页。曲目及分享歌单的实际可播范围要
 
 ## 小游戏
 
-小游戏各占一个磁带槽位。打开游戏磁带的速览即加载玩法模块。宽屏左侧为玩法区，右侧为经典介绍和会话按钮；竖屏按上下顺序排布。退出速览应释放游戏会话。栏目中的经典游戏名称、本站玩法名、双语介绍、来源链接、按钮和数量来自 `src/lib/arcade-catalog.js`。画布玩法位于 `src/rhine/arcade-games.js`，卡牌与面板位于 `src/rhine/arcade.js`。先对照原作一手资料确认核心规则，采用原创关卡与图形，沿用深蓝和金色。长按动作在目录登记为 `holdActions`，画布模型通过 `release` 结束持有状态。检查键盘、触屏、暂停、退出以及窗口失焦，确认帧循环和计时器正确释放。运行 `scripts/check-arcade-rules.mjs` 和 `scripts/check-arcade.mjs` 验证核心规则、入口、关闭恢复和语言。
+小游戏各占一个磁带槽位。打开游戏磁带的速览即加载玩法模块。宽屏保留左侧三维磁带，在右侧速览内容框中并排显示玩法、经典介绍和会话按钮；竖屏按上下顺序排布。退出速览应释放游戏会话。栏目中的经典游戏名称、本站玩法名、双语介绍、来源链接、按钮和数量来自 `src/lib/arcade-catalog.js`。画布玩法位于 `src/rhine/arcade-games.js`，卡牌与面板位于 `src/rhine/arcade.js`。先对照原作一手资料确认核心规则，采用原创关卡与图形，沿用深蓝和金色。长按动作在目录登记为 `holdActions`，画布模型通过 `release` 结束持有状态。检查键盘、触屏、暂停、退出以及窗口失焦，确认帧循环和计时器正确释放。运行 `scripts/check-arcade-rules.mjs` 和 `scripts/check-arcade.mjs` 验证核心规则、入口、关闭恢复和语言。
 
 单人桥牌的牌局逻辑位于 `src/rhine/bridge-rules.js`，界面和电脑节奏位于 `src/rhine/arcade-bridge.js`。叫牌策略使用电脑自己的手牌和公开叫牌历史。检查四家不叫、首叫定约花色、明手亮牌、必须跟牌、加倍和局况计分，运行 `node scripts/check-bridge-rules.mjs`。
 
