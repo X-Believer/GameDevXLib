@@ -78,9 +78,7 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
 
 <style>
   :global(.reader-tools) {
-    position:sticky;
-    inset-block-start:0;
-    z-index:74;
+    position:relative;
     display:flex;
     justify-content:space-between;
     width:min(860px, calc(100% - 2rem));
@@ -95,7 +93,6 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     background:var(--light-surface, #141d22);
     border-bottom:1px solid var(--light-line, #263941);
   }
-  :global(.reader :is(#reader-start,#reader-sources,.prose h2,.prose h3)) {scroll-margin-top:3.5rem}
   .article-outline summary {
     position:relative;
     display:block;

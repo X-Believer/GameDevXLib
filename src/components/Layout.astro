@@ -13,6 +13,7 @@ import { sitePath, isEnglish, tapeArchivePath } from '../lib/paths.js';
 import '../style.css';
 
 const { title, description, article = false, archiveRecord, listeningPage = false, active = '' } = Astro.props;
+const hasReaderTools = Astro.slots.has('reader-tools');
 const navLabels = {'首页':'Home','资料库':'Library','面试题':'GAS practice','GDC 年鉴':'GDC','游戏鉴赏':'Game Appreciation','阅读清单':'Reading list'};
 const links = [
   ['首页', ''], ['资料库', 'library/'], ['面试题', 'interview/'],
@@ -32,7 +33,8 @@ const links = [
   </head>
   <body class:list={['archive-folio',{'article-folio':article}]}>
     <div class="folio-scroll">
-      <a class="skip" href="#main">跳至正文</a>
+      <div class:list={['folio-masthead', { 'reader-masthead': hasReaderTools }]}>
+      <a class="skip" href="#main">{isEnglish ? 'Skip to content' : '跳至正文'}</a>
       <header class="global-header">
         <div class="shell bar">
           <a class="brand" href={archiveRecord ? tapeArchivePath(archiveRecord) : sitePath('')}
@@ -56,12 +58,21 @@ const links = [
           </div>
         </div>
       </header>
-      {Astro.slots.has('reader-tools') && <div class="reader-tools" data-pagefind-ignore><slot name="reader-tools" /></div>}
+      {hasReaderTools && <div class="reader-tools" data-pagefind-ignore><slot name="reader-tools" /></div>}
+      </div>
       <main class="shell" id="main"><slot /></main>
       <footer class="shell"><span>Shuyang Xing · GameDevXLib</span><a href={sitePath('notes/shuyang-projects/')}>关于我与项目</a><a href="https://github.com/X-Believer/GameDevXLib/blob/main/NOTICES.md">来源与许可</a><a href="https://github.com/X-Believer">GitHub</a></footer>
     </div>
     <script>
       import { sitePath, isEnglish } from '../lib/paths.js';
+      const masthead = document.querySelector<HTMLElement>('.reader-masthead');
+      if (masthead) {
+        const measure = () => {
+          document.documentElement.style.setProperty('--reader-masthead-height', `${masthead.offsetHeight}px`);
+        };
+        measure();
+        new ResizeObserver(measure).observe(masthead);
+      }
       document.addEventListener('keydown', event => {
         if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey ||
           (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input,textarea,select')))) return;

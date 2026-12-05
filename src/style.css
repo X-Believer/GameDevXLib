@@ -58,6 +58,26 @@ summary {
 .global-header {
   border-bottom: 1px solid var(--line);
 }
+.reader-masthead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 74;
+  display: flow-root;
+  background: var(--bg);
+}
+:root:has(.reader-masthead),
+:root[data-dock-foot] .article-folio .folio-scroll {
+  scroll-padding-block-start: var(--reader-masthead-height, 8.5rem);
+}
+@media (min-width: 1200px) {
+  :root:has(.reader-masthead),
+  :root[data-dock-foot] .article-folio .folio-scroll {
+    scroll-padding-block-start: var(--reader-masthead-height, 109px);
+  }
+}
+@media print {
+  .reader-masthead { position: static; }
+}
 .bar,
 .brand,
 .bar nav,
