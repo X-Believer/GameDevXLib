@@ -98,6 +98,31 @@ try {
   await mobile.locator('#loading[data-entry=waiting] .entry-start').waitFor();
   await mobile.close();
 
+  for (const [width,height] of [[844,390],[667,375]]) {
+    const landscape = await browser.newPage({
+      viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce',
+    });
+    try {
+      await landscape.goto(new URL('?mode=3d&scene=detail&record=gdc-2015-foddy-physics',site).href);
+      await landscape.locator('#detail-content .preview-full').waitFor();
+      await landscape.waitForFunction(()=>Number(document.querySelector('#detail-content').style.opacity)>.99);
+      await verifyFooter(landscape);
+      for (const dockState of ['open','hidden']) {
+        await landscape.waitForFunction(expected => document.documentElement.dataset.dockFoot===expected, dockState);
+        const layout = await landscape.evaluate(() => {
+          const stage=document.querySelector('#stage').getBoundingClientRect();
+          const footer=document.querySelector('.system-footer').getBoundingClientRect();
+          const preview=document.querySelector('#detail-content').getBoundingClientRect();
+          const dock=document.querySelector('.music-launcher').getBoundingClientRect();
+          return {inset:stage.bottom-footer.bottom, previewGap:footer.top-preview.bottom, dockGap:dock.top-footer.bottom};
+        });
+        assert(Math.abs(layout.inset-6)<1 && layout.previewGap>=3 && layout.dockGap>=0,
+          JSON.stringify({width,height,dockState,...layout}));
+        if(dockState==='open') await landscape.locator('.music-launcher [data-act=hide]').tap();
+      }
+    } finally { await landscape.close(); }
+  }
+
   const reader = await browser.newPage({viewport:{width:900,height:740}});
   const shell = new URL('music/',site);
   shell.searchParams.set('read',new URL(chapter,site).pathname);

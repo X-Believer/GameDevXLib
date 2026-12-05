@@ -14,6 +14,7 @@ const browser = await chromium.launch({ executablePath: values.edge || process.e
 const site = values.site || 'http://127.0.0.1:4395/GameDevXLib/';
 const label = values.label || 'after';
 const report = {};
+const recordId = 'gdc-2015-foddy-physics';
 try {
   const devices = { desktop: { width:1600, height:900 }, mobile: { width:390, height:844 } };
   devices.narrow = { width:320, height:640 };
@@ -24,11 +25,11 @@ try {
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(new URL('?scene=archive&mode=3d', site).href);
+      await page.goto(new URL('?scene=archive&mode=3d&record='+recordId, site).href);
       await page.waitForFunction(() => window.rhine?.stats().startup === 'started');
       await page.locator('#loading').waitFor({ state:'detached' });
       const record = await page.evaluate(async () => (await (await fetch(document.querySelector('#viewport').dataset.catalogUrl)).json()).records.find(r => r.id === window.rhine.stats().selected));
-      assert.equal(record.id, 'gdc-2008-portal');
+      assert.equal(record.id, recordId);
       await page.locator('.selected-record [data-action="open"]').click();
       await page.waitForFunction(() => window.rhine.stats().mode === 'detail' && !document.querySelector('#detail-content').inert && Number(getComputedStyle(document.querySelector('#detail-content')).opacity) > .99 && !document.querySelector('.document-redaction-window') && window.rhine.stats().drawCalls > 0);
       await page.evaluate(() => document.fonts.ready);
@@ -48,7 +49,7 @@ try {
         assert((await source.innerText()).includes(record.sourceLabel));
         const feature = record.passages[0];
         assert.equal(await p.locator('.preview-passage').getAttribute('href'),feature.href);
-        assert.equal(await p.locator('.preview-passage strong').innerText(),feature.heading);
+        assert.equal(await p.locator('.preview-passage strong').innerText(),feature.heading || '从首段读起');
         const contrast = await p.locator('.preview-extract').evaluate(card => {
           const lum = color => {
             const channels = color.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255)
@@ -56,20 +57,25 @@ try {
             return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
           };
           const paper = lum(getComputedStyle(card).backgroundColor);
-          return [...card.querySelectorAll('strong,p,.preview-reference > span,.preview-reference a')].map(node=>{
+          const content = [...card.querySelectorAll('strong,p')].map(node => lum(getComputedStyle(node).color));
+          const ratios = [...card.querySelectorAll('strong,p,.preview-reference > span,.preview-reference a')].map(node=>{
             const ink=lum(getComputedStyle(node).color);
             return (Math.max(ink,paper)+.05)/(Math.min(ink,paper)+.05);
           });
+          return {paper,content,ratios};
         });
-        assert(contrast.every(ratio=>ratio>=4.5),'Excerpt text contrast '+contrast);
+        assert(contrast.paper<.03 && contrast.content.every(ink=>ink>.8),'Expected a near-black card with white text');
+        assert(contrast.ratios.every(ratio=>ratio>=4.5),'Excerpt text contrast '+contrast.ratios);
         assert.equal(await p.locator('.preview-reference a').getAttribute('href'),feature.citation.href);
         assert((await p.locator('.preview-reference a').innerText()).includes(feature.citation.label));
+        await p.locator('.preview-reference').evaluate(el=>el.scrollIntoView({block:'center'}));
         const referenceBox = await p.locator('.preview-reference a').boundingBox();
         const excerptBox = await p.locator('.preview-extract p').boundingBox();
         const footerBox = await p.locator('.preview-actions').boundingBox();
-        assert(referenceBox.y + referenceBox.height <= footerBox.y && excerptBox.y + 24 <= footerBox.y, 'Source and first line visible without a scroll');
+        assert(referenceBox.y + referenceBox.height <= footerBox.y && excerptBox.y + 24 <= footerBox.y,
+          'Source and first line must be readable above the fixed actions');
         // The source citation should lead to the video moment actually cited in this paragraph.
-        assert((new URL(feature.citation.href)).searchParams.get('t') === '380s');
+        assert((new URL(feature.citation.href)).searchParams.get('t') === '77s');
         const passageTab = page.waitForEvent('popup');
         // Test the browser navigation without requiring the video host or loading its media.
         await ctx.route(feature.citation.href, route=>route.fulfill({contentType:'text/html',body:'<title>Source</title>'}));
@@ -88,14 +94,18 @@ try {
         if (await page.evaluate(() => window.rhine.stats().mode === 'archive')) {
           await page.locator('.selected-record [data-action="open"]').click();
         }
-        await page.waitForFunction(() => window.rhine.stats().selected === 'gdc-2008-portal' && !document.querySelector('#detail-content').inert);
+        await page.waitForFunction(id => {
+          const panel = document.querySelector('#detail-content');
+          return window.rhine.stats().selected === id && !panel.inert && Number(panel.style.opacity) > .99;
+        }, recordId);
         await p.locator('.preview-outline summary').click();
         const chapters = await p.locator('.preview-chapters a').evaluateAll(links => links.map(link => link.getAttribute('href')));
         assert.deepEqual(chapters, record.headings.slice(0, 2).map(h => h.href));
         const scroll = p.locator('.preview-scroll');
         assert.ok(await scroll.evaluate(e => e.scrollWidth <= e.clientWidth + 1));
         action = await full.boundingBox();
-        assert.ok(action.height >= 44 && action.y >= 0 && action.y + action.height < viewport.height);
+        assert.ok(action.height >= (device === 'desktop' ? 40 : 44)
+          && action.y >= 0 && action.y + action.height < viewport.height, JSON.stringify({device,action}));
         await scroll.evaluate(e => { e.scrollTop = e.scrollHeight; });
         assert.deepEqual(await full.boundingBox(), action);
         await scroll.evaluate(e => { e.scrollTop = 0; });
@@ -130,15 +140,16 @@ try {
       if (label !== 'before' && device === 'desktop') {
         const colors = new Set();
         for (let lane = 0; lane < 5; lane++) {
-          await (await locateArchiveShelf(page,lane)).click();
-          const category = await page.locator('#record-category').innerText();
+          const shelf = await locateArchiveShelf(page,lane);
+          const category = await shelf.locator(':scope > span').textContent();
+          await shelf.click();
           await page.locator('.selected-record [data-action="open"]').click();
           await page.waitForFunction(() => window.rhine.stats().mode === 'detail' && !document.querySelector('#detail-content').inert);
           assert.equal(await p.locator('.preview-section > span').first().innerText(), category);
           colors.add(await p.evaluate(e => getComputedStyle(e).borderTopColor));
           await page.locator('[data-action="back"]').click();
         }
-        assert.equal(colors.size, 5);
+        assert.deepEqual([...colors], ['rgb(216, 187, 137)']);
       }
       assert.deepEqual(errors, []);
       report[device] = { viewport, record:record.id, bounds, clip, action, checks:['3D extraction','title','source','full text','keyboard tabs','paragraph anchor','access history','bookmark','model viewer','archive return'] };

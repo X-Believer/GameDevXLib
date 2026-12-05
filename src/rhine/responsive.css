@@ -198,6 +198,21 @@
   [data-layout="portrait"] :is(.result-header, .result-row) { grid-template-columns: minmax(0, 1fr) 68px; }
   [data-layout="portrait"] .viewer-actions button { min-width: 90px; padding-inline: 8px; }
 }
+@media (max-height: 540px) and (orientation: landscape) {
+  #stage[data-layout="compact"][data-touch="true"] {
+    --landscape-footer-inset: max(6px, env(safe-area-inset-bottom));
+  }
+  /* The music dock already reserves the bottom safe area when mounted. */
+  [data-dock-foot] #stage[data-layout="compact"][data-touch="true"] {
+    --landscape-footer-inset: calc(var(--bottom-edge) - 6px);
+  }
+  #stage[data-layout="compact"][data-touch="true"] .system-footer {
+    bottom: var(--landscape-footer-inset);
+  }
+  #stage[data-layout="compact"][data-touch="true"] #detail-content:not([data-game-preview]) {
+    bottom: calc(var(--landscape-footer-inset) + 60px);
+  }
+}
 @media (max-height: 440px) and (orientation: landscape) {
   [data-layout="compact"] .brand { transform: scale(.36) !important; }
   #stage[data-layout="compact"] .brand > div { font-size: 31px; }

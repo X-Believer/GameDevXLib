@@ -230,3 +230,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.11.0](https://github.com/X-Believer/GameDevXLib/tree/v5.11.0)**　游戏鉴赏、作品集和小游戏纳入实体磁带导航。每款小游戏有独立磁带，在速览右侧启动。空作品集保留目录磁带，已有档案编号沿用原顺序。
 
 **[v5.11.1](https://github.com/X-Believer/GameDevXLib/tree/v5.11.1)**　修正重播片头时的全屏按钮位置和左侧 Logo 显隐，返回档案时恢复两者。
+
+**[v5.11.2](https://github.com/X-Believer/GameDevXLib/tree/v5.11.2)**　手机横屏的底部功能栏下移 6 像素，速览卡片避开按钮，保留音乐栏与屏幕安全区的间距。速览选读卡片改为深色底和高对比白字。
