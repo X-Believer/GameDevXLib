@@ -9,8 +9,9 @@ const {id}=Astro.props;
 </div>
 <style>
 .save-note{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;color:#A6B0B1;font-size:.9rem;margin-block:1rem}
-button{border:1px solid #536166;border-radius:3px;background:#202A2F;color:#E0E3DC;padding:.4rem .8rem;cursor:pointer}
-button[aria-pressed=true]{border-color:#C5A16B;color:#E3C698}.save-note a{text-decoration:underline}
+button{min-height:44px;border:0;background:transparent;color:var(--text);padding:.4rem .8rem;cursor:pointer}
+button:hover,.save-note a{text-decoration:underline;text-underline-offset:.24em}
+button[aria-pressed=true]{color:#e3c698}
 </style>
 <script>
 import {savedEntries,toggleSaved,watchList} from '../lib/reading-list.js';

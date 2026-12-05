@@ -822,32 +822,38 @@ function toggleSaved() {
   bookmarkFeedback?.cancel();
   if (motionActive("surfaceTransitions"))
     bookmarkFeedback = button.animate(
-      [{ backgroundColor: "#67634c" }, { backgroundColor: "#252820" }],
+      [{ color: "#fff2cf" }, { color: "inherit" }],
       { duration: 220, easing: "ease-out" },
     );
   audio.play("confirm");
   notify(saved.has(id) ? "档案已加入收藏" : "已取消收藏");
 }
 function renderSpecialDetail(panel: HTMLElement, record: ArchiveRecord) {
-  panel.innerHTML = `
-    <div class="preview-scroll">
+  const header = `
       <header class="preview-header">
         <div class="preview-section"><span>${escapeHtml(record.category)}</span><span>${escapeHtml(record.department)}</span></div>
         <h2 id="preview-title">${escapeHtml(record.title)}</h2>
-      </header>
-      ${record.game
-        ? `<div id="archive-arcade" aria-labelledby="preview-title">
+      </header>`;
+  panel.innerHTML = record.game
+    ? `<div id="archive-arcade" aria-labelledby="preview-title">
+        <div class="preview-scroll">
+          ${header}
+          <div class="arcade-placeholder">
             <p class="arcade-load-status" role="status">${isEnglish ? "Loading game…" : "正在载入小游戏…"}</p>
             <div class="arcade-load-actions">
               <button type="button" class="preview-save" data-action="back">${isEnglish ? "Back to tapes" : "返回磁带"}</button>
               <button type="button" class="preview-full" data-action="retry-game" hidden>${isEnglish ? "Retry" : "重试"}</button>
             </div>
-          </div>`
-        : `<p class="preview-abstract">${escapeHtml(record.abstract)}</p>`}
-    </div>
-    ${record.directory && record.href
-      ? `<div class="preview-actions"><a class="preview-full" href="${escapeHtml(record.href)}">${isEnglish ? "View portfolio" : "查看作品集"} <span aria-hidden="true">↗</span></a></div>`
-      : ""}`;
+          </div>
+        </div>
+      </div>`
+    : `<div class="preview-scroll">
+        ${header}
+        <p class="preview-abstract">${escapeHtml(record.abstract)}</p>
+      </div>
+      ${record.directory && record.href
+        ? `<div class="preview-actions"><a class="preview-full" href="${escapeHtml(record.href)}">${isEnglish ? "View portfolio" : "查看作品集"} <span aria-hidden="true">↗</span></a></div>`
+        : ""}`;
   documentDecryption.reset(panel, true);
   if (record.game) void loadGame($("#archive-arcade"), record.game);
 }

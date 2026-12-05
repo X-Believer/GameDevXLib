@@ -151,14 +151,28 @@ footer.shell {
 .facets button,
 .paging button,
 .facets select {
-  background: var(--input);
-  border: 1px solid var(--line);
   padding: 7px 13px;
 }
+.facets select {
+  background: var(--input);
+  border: 1px solid var(--line);
+}
+.searchbar button,
+.facets button,
+.paging button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.searchbar button:hover,
+.facets button:hover,
+.paging button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
 .searchbar button {
-  color: var(--bg);
-  border-color: var(--accent);
-  background: var(--accent);
+  color: var(--accent);
   font-weight: 700;
 }
 .searchbar kbd,

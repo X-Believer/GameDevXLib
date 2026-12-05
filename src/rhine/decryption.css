@@ -20,12 +20,10 @@
   color: #626158;
   background: transparent;
 }
-.viewer-surface button + button {
-  border-left: 1px solid #bcb6ac;
-}
-.viewer-surface button[aria-pressed="true"] {
-  color: #f5f1e9;
-  background: #353b30;
+.viewer-surface button:is([aria-pressed="true"], :hover:not(:disabled)) {
+  color: #30382c;
+  text-decoration: underline;
+  text-underline-offset: .28em;
 }
 .viewer-surface button:disabled {
   opacity: 0.45;

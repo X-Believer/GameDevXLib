@@ -42,12 +42,12 @@
 .entry-study .query-transport { display: flex; align-items: center; gap: 8px; margin-block: 5px 0; }
 .entry-study .query-transport button {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
-  border: 1px solid #718391; border-radius: 2px; background: #162731; color: #e4edf0;
+  border: 0; background: transparent; color: #e4edf0;
   cursor: pointer; min-width: 0; min-height: 44px; padding: .45em .85em; margin: 0;
   font: 600 14px/1.25 system-ui,sans-serif; letter-spacing: 0;
 }
 .entry-study .query-transport button:focus-visible { outline: 2px solid #ffe4ac; outline-offset: 2px; }
-.entry-study .query-transport button:hover { border-color: #e0c397; }
+.entry-study .query-transport button:hover { color: #e0c397; text-decoration: underline; text-underline-offset: .24em; }
 .entry-study .frame-count { margin-left: auto; font: 13px/1 ui-monospace,monospace; color: #c5d4dc; }
 @media (forced-colors: active) {
   .entry-study .study-diagram svg { forced-color-adjust: none; background: #132029; }

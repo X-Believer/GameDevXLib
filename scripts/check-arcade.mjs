@@ -117,7 +117,7 @@ try {
 
   await pick('stack');
   const panelGap=await dialog.evaluate(host=>{
-    const pane=host.closest('#detail-content').getBoundingClientRect();
+    const pane=host.querySelector('.preview-scroll').getBoundingClientRect();
     const game=host.querySelector('.arcade-play').getBoundingClientRect();
     return pane.bottom-game.bottom;
   });
@@ -219,7 +219,7 @@ try {
   await opening(phone).waitFor({state:'hidden'});
   await phone.close();
 
-  for(const [width,height,locale] of [[844,390,''],[667,375,'en/'],[568,320,''],[320,640,'']]) {
+  for(const [width,height,locale] of [[900,405,''],[844,390,''],[667,375,'en/'],[568,320,''],[320,640,'']]) {
     const compact=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
     await compact.goto(route(locale)+'&record=arcade-stack');
     await compact.locator('#archive-ui .read-file').tap();
@@ -228,23 +228,44 @@ try {
     const layout=await opening(compact).evaluate(host=>{
       const pane=host.closest('#detail-content').getBoundingClientRect();
       const footer=document.querySelector('.system-footer').getBoundingClientRect();
-      const controls=[...host.querySelectorAll('.arcade-controls button')];
+      const tray=host.querySelector('.arcade-controls');
+      const controls=[...tray.querySelectorAll('button')];
+      const unboxed=[...controls,host.querySelector('.arcade-guide-jump')].every(button=>{
+        const style=getComputedStyle(button);
+        return style.backgroundColor==='rgba(0, 0, 0, 0)' && style.borderTopWidth==='0px';
+      });
       const inFront=element=>{
         const {x,y,width,height,bottom}=element.getBoundingClientRect();
         const target=document.elementFromPoint(x+width/2,y+height/2);
         return bottom<=pane.bottom && element.contains(target);
       };
+      const viewport=host.querySelector('.preview-scroll').getBoundingClientRect();
+      const dock=tray.getBoundingClientRect();
       const canvas=host.querySelector('canvas').getBoundingClientRect();
-      return {controls:controls.length,reachable:controls.every(inFront),
-        guide:[...host.querySelectorAll('.arcade-session button:not([hidden]), #arcade-classic-title')].every(inFront),
+      const guide=host.querySelector('.arcade-guide').getBoundingClientRect();
+      return {controls:controls.length,reachable:controls.every(inFront),unboxed,
+        dockBelow:dock.top>=viewport.bottom+4, hits:controls.every(button=>button.getBoundingClientRect().height>=43),
+        singleRow:new Set(controls.map(button=>button.getBoundingClientRect().top)).size===1,
+        stacked:guide.top>=canvas.bottom,
         footerGap:footer.top-pane.bottom,boardHeight:canvas.height};
     });
-    assert(layout.controls===7 && layout.reachable && layout.footerGap>=-1 && layout.boardHeight>=42,
+    assert(layout.controls===7 && layout.reachable && layout.dockBelow && layout.hits && layout.unboxed &&
+      layout.footerGap>=-1 && layout.boardHeight>=65,
       `${width}×${height}: ${JSON.stringify(layout)}`);
-    if(width>height) assert(layout.guide,`${width}×${height}: the guide or its actions are obstructed`);
+    if(width>height) assert(layout.singleRow,`${width}×${height}: play controls wrap`);
+    assert.equal(layout.stacked,width<900);
     await opening(compact).locator('[data-arcade-action=action]').tap();
     await compact.waitForFunction(()=>/(?:分数|Score) [1-9]/.test(document.querySelector('[data-score]').textContent));
-    assert.equal(await compact.locator('#detail-content .preview-scroll').evaluate(node=>node.scrollTop),0);
+    const scroll=opening(compact).locator('.preview-scroll');
+    assert.equal(await scroll.evaluate(node=>node.scrollTop),0);
+    if(layout.stacked) {
+      const dock=opening(compact).locator('.arcade-controls');
+      const before=await dock.boundingBox();
+      if(width>height) await opening(compact).locator('.arcade-guide-jump').tap();
+      else await scroll.evaluate(node=>{ node.scrollTop=node.scrollHeight; });
+      assert(await scroll.evaluate(node=>node.scrollTop>0));
+      assert.deepEqual(await dock.boundingBox(),before,'The control dock moved with the guide');
+    }
     await compact.keyboard.press('Escape');
     await compact.waitForFunction(()=>window.rhine.stats().mode==='archive');
     await compact.locator('.system-nav').waitFor({state:'visible'});

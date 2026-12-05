@@ -73,8 +73,8 @@ const scenarioCount = questions.filter(question => question.interviewScenario).l
   .practice-progress div { flex: 1 1 18rem; }
   .practice-progress p { margin: 0; }
   progress { width: min(100%,17rem); height: .45rem; accent-color: var(--accent); }
-  .practice-progress button { min-height: 44px; background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 0 .7rem; }
-  .practice-progress button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .practice-progress button { min-height: 44px; background: transparent; border: 0; padding: 0 .7rem; }
+  .practice-progress button:is(:hover,[aria-pressed="true"]) { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; }
   #review-empty { padding-block: 1rem; }
   .practice-sections { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; margin-block: 1.15rem; }
   .practice-sections a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }

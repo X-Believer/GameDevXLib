@@ -142,9 +142,9 @@
 }
 #stage[data-mode="archive"] .record-actions .read-file {
   padding: 0 17px;
-  border: 1px solid var(--archive-accent);
   color: var(--archive-accent);
 }
+#stage[data-mode="archive"] .record-actions .read-file:hover { text-decoration: underline; text-underline-offset: .24em; }
 #stage[data-mode="archive"] #record-full { color: #e4ecec; }
 #stage[data-mode="archive"] #record-full[hidden] { display: none; }
 .record-actions .read-file > span { color: inherit; font-size: max(19px, var(--terminal-min-text, 0px)); }

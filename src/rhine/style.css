@@ -1337,15 +1337,18 @@ button {
 .motion-settings-head button {
   min-height: 32px;
   padding: 0 9px;
-  border: 1px solid #c9c1b2;
   color: #6f695b;
   font-size: max(10px, var(--terminal-min-text, 0px));
   white-space: nowrap;
 }
 .motion-settings-head button[aria-pressed="true"] {
-  background: #565c46;
-  border-color: #565c46;
-  color: #f5f2e9;
+  color: #333b25;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+.motion-settings-head button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: .28em;
 }
 .motion-settings-head button:disabled {
   cursor: default;
@@ -2026,12 +2029,12 @@ button {
   margin-right: 10px;
 }
 .viewer-actions button[aria-pressed="true"] {
-  background: #292d24;
-  color: #eeeade;
+  text-decoration: underline;
+  text-underline-offset: .28em;
 }
 .viewer-actions button:hover {
-  background: #c9c8b6;
-  color: #20221c;
+  text-decoration: underline;
+  text-underline-offset: .28em;
 }
 .viewer-reset {
   width: 400px;

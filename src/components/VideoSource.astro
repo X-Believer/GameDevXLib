@@ -45,6 +45,7 @@ for(const box of document.querySelectorAll<HTMLDetailsElement>('.screening')){
 <style>
 .screening{margin:1rem 0;border:1px solid var(--line);border-left:3px solid var(--accent);padding:.2rem 1rem;background:var(--panel)}
 summary{cursor:pointer;padding:.55rem 0;font-weight:650}small{display:inline-block;margin-inline-start:1rem;color:var(--muted);font-weight:400}
-button,a{display:inline-flex;align-items:center;min-height:44px;margin:0 .8rem .6rem 0;color:var(--accent)}button{background:var(--bg);border:1px solid var(--line);padding:.4rem .8rem}button[hidden]{display:none}
+button,a{display:inline-flex;align-items:center;min-height:44px;margin:0 .8rem .6rem 0;color:var(--accent)}
+button{background:transparent;border:0;padding:.4rem .8rem;text-decoration:underline;text-underline-offset:.24em}button[hidden]{display:none}
 .privacy{display:block;margin:0;color:var(--muted)}.privacy a{margin:0}.screen :global(iframe){display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-bottom:1rem}
 </style>

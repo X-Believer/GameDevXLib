@@ -79,14 +79,12 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
     min-block-size: 48px;
     padding: 0;
     list-style: none;
-    border: 1px solid #9f8b68;
-    border-inline-start: 0;
-    border-radius: 0 5px 5px 0;
-    background: #17252de3;
+    border: 0;
     color: #f1d7a4;
     opacity: .72;
     cursor: pointer;
   }
+  .article-outline summary svg {filter:drop-shadow(0 1px 2px #080f17)}
   .article-outline summary::-webkit-details-marker {display:none}
   .article-outline[open] summary,
   .article-outline summary:hover,
@@ -130,7 +128,6 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
       justify-items: start;
       padding-inline-start: 4px;
       background: linear-gradient(to right, #17252de8 60%, #17252d00);
-      border-inline-end: 0;
     }
   }
   @media (max-height: 320px) { .article-outline {inset-block-start:72px} }

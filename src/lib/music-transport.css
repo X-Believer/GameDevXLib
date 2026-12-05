@@ -19,14 +19,14 @@
 .music-dock[data-playing] .groove {animation:music-turn 6s linear infinite}
 @keyframes music-turn {to{transform:rotate(1turn)}}
 .music-dock button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:44px;padding:4px 8px;border:0;background:transparent;color:var(--paper);cursor:pointer;font:inherit;white-space:nowrap;box-shadow:none}
-.music-dock button:hover {color:var(--brass);background:#242e30}
+.music-dock button:not(:disabled):hover {color:var(--brass)}
 .music-dock button:disabled {opacity:.5;cursor:default}
 .music-dock .repeat-option:has(select:disabled) {opacity:.55}
 .music-dock svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .music-dock :focus-visible {outline:2px solid var(--brass);outline-offset:-2px}
 .music-dock .transport-keys,.music-dock .transport-menu,.music-dock .transport-seek {display:flex;align-items:center}
 .music-dock .transport-keys {gap:3px}
-.music-dock .main-key {border:1px solid var(--paper);border-radius:50%;width:42px;height:42px;min-height:42px;padding:8px}
+.music-dock .main-key {color:var(--brass);width:42px;height:42px;min-height:42px;padding:8px}
 .music-dock .main-key svg {width:19px;height:19px}
 .music-dock .play-glyph {fill:currentColor;stroke-width:1}
 .music-dock .pause-glyph {display:none;stroke-width:3}

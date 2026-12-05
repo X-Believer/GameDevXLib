@@ -28,7 +28,7 @@ export function mountArcade(host, gameId) {
   if (!game) throw new Error('Unknown arcade game: '+gameId);
   const lifetime=new AbortController();
   const options={signal:lifetime.signal};
-  host.innerHTML =
+  host.querySelector('.arcade-placeholder').outerHTML =
     '<div class="arcade-play">' +
       '<section class="arcade-field" aria-labelledby="preview-title">' +
         '<p data-score></p>' +
@@ -37,10 +37,9 @@ export function mountArcade(host, gameId) {
           '<div class="arcade-cards" hidden></div>' +
           '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
         '</div>' +
-        '<div class="arcade-controls" aria-label="'+text('游戏操作','Game controls')+'"></div>' +
         '<p class="arcade-result" role="status"></p>' +
       '</section>' +
-      '<aside class="arcade-guide" aria-labelledby="arcade-classic-title">' +
+      '<aside class="arcade-guide" aria-labelledby="arcade-classic-title" tabindex="-1">' +
         '<div class="arcade-session">' +
           '<button type="button" data-action="back">'+sessionGlyph('←')+'<span class="arcade-session-label">'+text('返回磁带','Back to tapes')+'</span></button>' +
           '<button type="button" data-arcade-pause>'+sessionGlyph('▶')+'<span class="arcade-session-label"></span></button>' +
@@ -54,21 +53,34 @@ export function mountArcade(host, gameId) {
           '<p data-instructions></p>' +
         '</div>' +
       '</aside>' +
+      '<button type="button" class="arcade-guide-jump" title="'+text('经典游戏介绍','About the classic')+'"' +
+        ' aria-label="'+text('经典游戏介绍','About the classic')+'">ⓘ</button>' +
     '</div>';
   const canvas=host.querySelector('canvas');
   const ctx=canvas.getContext('2d',{alpha:false});
   const cards=host.querySelector('.arcade-cards');
   const bridge=host.querySelector('.arcade-bridge');
-  const controls=host.querySelector('.arcade-controls');
+  const controls=document.createElement('div');
+  controls.className='arcade-controls';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label',text('游戏操作','Game controls'));
+  host.append(controls);
   const result=host.querySelector('.arcade-result');
   const score=host.querySelector('[data-score]');
   const pause=host.querySelector('[data-arcade-pause]');
   const pauseLabel=pause.querySelector('.arcade-session-label');
   const pauseGlyph=pause.querySelector('.arcade-session-glyph');
+  const guide=host.querySelector('.arcade-guide');
+  const preview=host.querySelector('.preview-scroll');
   const cardMode=host.querySelector('[data-arcade-card-mode]');
   let current, model, frame=0, stamp=0, paused=false, waitingForInput=false;
   const inputs=new Map();
   let twoPlayers=false;
+
+  host.querySelector('.arcade-guide-jump').addEventListener('click',()=>{
+    preview.scrollTop=guide.offsetTop;
+    guide.focus({preventScroll:true});
+  },options);
 
   function showPauseAction(resume) {
     pauseLabel.textContent=resume?text('继续','Resume'):text('暂停','Pause');
