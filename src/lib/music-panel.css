@@ -26,7 +26,12 @@
 #license-details{color:#b7c2c1;font-size:13px;margin:5px 0}
 #track-license{color:var(--brass)}
 .queue-tracks{max-height:175px;overflow:auto;overscroll-behavior:contain;margin-top:8px;scrollbar-color:#546164 transparent}
+.queue-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #2b3638}
 .music-dock .queue-track{width:100%;text-align:left;display:flex;gap:12px;justify-content:flex-start;padding:6px 8px;border-bottom:1px solid #2b3638}
+.music-dock .queue-entry .queue-track{min-width:0;border-bottom:0}
+.music-dock .track-favorite{width:44px;min-width:44px;color:var(--brass)}
+.music-dock .track-favorite[aria-pressed=true] svg{fill:currentColor}
+.music-dock .track-favorite:hover{color:#f8e0b4}
 .queue-track small{color:#a5b3b2;font:11px ui-monospace,monospace}
 .queue-track span{min-width:0}
 .queue-track strong,.queue-track em{display:block;font-style:normal;white-space:normal;overflow-wrap:anywhere}

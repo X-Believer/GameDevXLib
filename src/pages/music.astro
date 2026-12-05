@@ -4,6 +4,7 @@ import { rootBase, sitePath } from '../lib/paths.js';
 import { openSoundtrack } from '../lib/open-soundtrack';
 import ShareMeta from '../components/ShareMeta.astro';
 import MusicTransport from '../components/MusicTransport.astro';
+import Icon from '../components/Icon.astro';
 import '../lib/music-transport.css';
 const defaultMusic = {
   id: 'archive-default', title: '默认背景音乐', game: '档案馆原声', credit: 'LBEILC · RhineLabUI',
@@ -26,6 +27,7 @@ const tracks = [
         <div class="collections" aria-label="配乐来源">
           <button type="button" data-collection="local" aria-pressed="true">预设音乐</button>
           <button type="button" data-collection="sp" aria-pressed="false">Spotify</button>
+          <button type="button" data-collection="favorites" aria-pressed="false">我的收藏</button>
           <button type="button" id="default-music" data-kind="ambient"
             data-id={defaultMusic.id} data-game={defaultMusic.game} data-title={defaultMusic.title}
             data-source={defaultMusic.source} data-credit={defaultMusic.credit}
@@ -56,10 +58,15 @@ const tracks = [
       </div>
       <p id="spotify-signin-help" hidden>登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。</p>
       <div class="queue-tracks" aria-label="配乐曲目">
-        {tracks.map((track,index) => <button class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source} data-kind={track.kind} data-audio={track.audio} data-license={track.license?.name} data-license-url={track.license?.href} hidden={track.kind === "sp"}>
-          <small>{String(index+1).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
-        </button>)}
-        <p id="empty" hidden>没有匹配的曲目。</p>
+        {tracks.map((track,index) => <div class="queue-entry" hidden={track.kind === "sp"}>
+          <button type="button" class="queue-track" data-id={track.id} data-game={track.game} data-credit={track.credit} data-title={track.title} data-source={track.source} data-kind={track.kind} data-audio={track.audio} data-license={track.license?.name} data-license-url={track.license?.href}>
+            <small>{String(index+1).padStart(2,'0')}</small><span><strong>{track.title}</strong><em>{track.game} · {track.credit}</em></span><b aria-hidden="true">▷</b>
+          </button>
+          <button type="button" class="track-favorite" aria-pressed="false" aria-label={`收藏 ${track.title}`} title="收藏">
+            <Icon name="heart" />
+          </button>
+        </div>)}
+        <p id="empty" role="status" hidden>没有匹配的曲目。</p>
       </div>
     </div>
     <div class="provider">

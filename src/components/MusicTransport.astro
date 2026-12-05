@@ -1,5 +1,6 @@
 ---
 import { isEnglish } from '../lib/paths.js';
+import Icon from './Icon.astro';
 const repeatLabel = isEnglish ? 'Repeat mode' : '循环模式';
 const volumeLabel = isEnglish ? 'Volume' : '音量';
 const marks = {
@@ -30,11 +31,13 @@ const { now, game } = Astro.props;
     <div class="repeat-option">
       <svg class="repeat-mark" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.repeat}/></svg>
       <svg class="sequence-mark" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.sequence}/></svg>
+      <Icon name="heart" class="favorites-mark" />
       <span class="repeat-one" aria-hidden="true">1</span>
       <select id="music-repeat" aria-label={repeatLabel} aria-describedby="music-preferences-scope">
         <option value="sequence">{isEnglish ? 'Play in order' : '顺序播放'}</option>
         <option value="all" selected>{isEnglish ? 'Repeat list' : '列表循环'}</option>
         <option value="one">{isEnglish ? 'Repeat track' : '单曲循环'}</option>
+        <option value="favorites">{isEnglish ? 'Repeat favorites' : '收藏循环'}</option>
       </select>
     </div>
     <label class="volume-option">

@@ -45,10 +45,10 @@ sources:
 
 | 内容 | 修改位置与验证方式 |
 | --- | --- |
-| Spotify 选曲 | 在 `src/lib/soundtrack.ts` 的游戏分组中填写 Spotify 的 22 位 ID、曲名、游戏和艺人。打开官方曲目页并检查嵌入元数据。抽测浏览器中的卡片和播放状态。Spotify 提供播放和账号权限。 |
-| 预设音乐 | 在 `src/lib/open-soundtrack.ts` 添加稳定 ID、曲名、艺人、原始来源及许可。对应完整录音放入 `public/soundtracks/<id>.mp3`。核对公开托管、再分发以及转码所需权利，在 `NOTICES.md` 补齐署名、许可和改动。 |
+| Spotify 选曲 | 在 `src/lib/soundtrack-catalog.json` 的游戏分组中登记三首原版曲目、Spotify 22 位 ID、正式曲名、艺人和核对来源。打开官方专辑或曲目页检查嵌入元数据，抽测卡片和播放状态。 |
+| 预设音乐 | 在 `src/lib/open-soundtrack.ts` 登记稳定 ID、曲名、艺人、原始来源及许可。Kevin MacLeod 的曲目同时使用 `src/lib/reading-soundtrack.json` 管理 ISRC。将完整录音放入 `public/soundtracks/<id>.mp3`，在 `public/soundtracks/CREDITS.md` 列逐曲来源、许可和转码改动，并同步 `NOTICES.md`。阅读选曲优先轻钢琴、拨弦、细节较少的器乐和低动态氛围音乐。 |
 | 默认背景音乐 | 现有三轨在 `public/rhine/audio/`，混音和循环由 `src/rhine/audio.ts` 管理。核对三轨同步、循环边界、总线音量和页面切换。上游署名见 `NOTICES.md` 与 `public/rhine/licenses/`。 |
-| 播放器界面与循环 | `src/pages/music.astro` 定义曲库，`src/lib/music-shell.js` 负责站内切换，`src/lib/spotify-player.js` 处理 Spotify 嵌入事件。回归覆盖首播失败提示、切歌、循环、静音、页面续播和 GDC 录像暂停。 |
+| 播放器界面与循环 | `src/pages/music.astro` 定义曲库，`src/lib/music-shell.js` 负责站内切换和本地收藏，`src/lib/spotify-player.js` 处理 Spotify 嵌入事件。收藏键使用来源和曲目 ID，避免曲名变化影响收藏。回归覆盖两种来源的收藏、循环、切歌、静音、页面续播和 GDC 录像暂停。 |
 
 Spotify 曲目保留平台原页。曲目及分享歌单的实际可播范围要在浏览器核对；测试替身可以验证站内逻辑，真实嵌入用于核对平台卡片。使用外链时记录来源及发行方。私人网盘材料、凭据和原始音视频与发布文件分别管理。
 

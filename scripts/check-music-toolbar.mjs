@@ -379,31 +379,31 @@ async function checkOpenTracks() {
   try {
     const reader=await openToolbar(page,'local');
     const rows=page.locator('.queue-track[data-kind=local]');
-    assert.equal(await rows.count(),13);
+    assert(await rows.count()>=60,'The preset library should have at least 60 full recordings');
     assert.equal(await page.locator('[data-collection=local]').innerText(),'预设音乐');
     assert(!await page.locator('#spotify-signin').isVisible());
     assert.equal(mediaRequests.length,0,'media must wait for a track selection');
     const library=await rows.evaluateAll(items=>items.map(row=>({
       url:row.dataset.audio,license:row.dataset.license,source:row.dataset.source,
     })));
-    for (const track of library) {
-      assert.match(track.license,/^CC(?:0 1\.0| BY-SA [34]\.0)$/);
+    await Promise.all(library.map(async track=>{
+      assert.match(track.license,/^CC(?:0 1\.0| BY 4\.0| BY-SA [34]\.0)$/);
       assert.match(track.source,/^https:\/\//);
       assert(new URL(track.url,base).pathname.startsWith(base.pathname+'soundtracks/'));
       const response=await page.request.head(new URL(track.url,base).href);
       assert.equal(response.status(),200,track.url);
       assert.match(response.headers()['content-type'],/^audio\/(?:mpeg|mp3)\b/);
-    }
-    await page.locator('#filter').fill('Wesnoth');
+    }));
+    await page.locator('#filter').fill('Highland Mist');
     const selected=page.locator('.queue-track:visible');
     assert.equal(await selected.count(),1);
     await selected.click();
     await page.waitForFunction(()=>{
       const audio=document.querySelector('#medium audio');
-      return audio?.duration>230 && !audio.paused && audio.currentTime>0;
+      return audio?.duration>45 && !audio.paused && audio.currentTime>0;
     });
-    assert.equal(await page.locator('#track-license').innerText(),'CC BY-SA 4.0');
-    assert.equal(await page.locator('#credit').innerText(),'Mattias Westlund');
+    assert.equal(await page.locator('#track-license').innerText(),'CC BY-SA 3.0');
+    assert.equal(await page.locator('#credit').innerText(),'Omri Lahav, Shir-Ran Yinon / Wildfire Games');
     const prefs=page.locator('#dock .transport-preferences');
     assert(await prefs.isVisible());
     const controls=await prefs.evaluate(el=>{
@@ -432,7 +432,7 @@ async function checkOpenTracks() {
     await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.2;});
     await page.waitForFunction(()=>{
       const audio=document.querySelector('#medium audio');
-      return audio.src.endsWith('/wesnoth-return.mp3') && audio.currentTime>0 && audio.currentTime<3 && !audio.paused;
+      return audio.src.endsWith('/0ad-highland-mist.mp3') && audio.currentTime>0 && audio.currentTime<3 && !audio.paused;
     });
     await repeat.selectOption('all');
     await page.locator('#seek').evaluate(slider=>{
@@ -603,6 +603,10 @@ async function checkSpotifyQueue() {
   try {
     await openToolbar(page);
     const rows=page.locator('.queue-tracks .queue-track[data-kind=sp]');
+    const games=await rows.evaluateAll(items=>items.map(row=>row.dataset.game));
+    const counts=new Map();
+    for (const game of games) counts.set(game,(counts.get(game) || 0)+1);
+    assert(games.length>=200 && [...counts.values()].every(count=>count===3));
     const select=page.locator('#music-repeat');
     const command=name=>page.locator('#dock [data-act="'+name+'"]');
     const start=async row=>{
@@ -659,6 +663,65 @@ async function checkSpotifyQueue() {
     await command('start').click();
     await expectTitle('Liyue');
     report.spotifyQueue={inOrder:true, endOfList:true, wrap:true, repeatOne:true, manualPause:true, liyueRetry:true};
+  } finally {await page.close();}
+}
+
+async function checkFavorites() {
+  const page=await browser.newPage({viewport:{width:Number(values.width||390),height:800}});
+  await page.route('https://open.spotify.com/embed/iframe-api/v1',route=>route.fulfill({
+    contentType:'text/javascript',body:'('+installTestProvider.toString()+')()',
+  }));
+  try {
+    await openToolbar(page,'local');
+    const repeat=page.locator('#music-repeat');
+    const play=page.locator('#dock [data-act=start]');
+    const collection=name=>page.locator('[data-collection="'+name+'"]');
+    const favorite=id=>page.locator('.queue-entry:has([data-id="'+id+'"]) .track-favorite');
+    const preset='tsmn-somber-piano', spotify='3p19U1rci1sp5NfjReoN7W';
+    const expectPlaying=title=>page.waitForFunction(value=>
+      document.querySelector('#now').textContent===value && document.querySelector('#dock').hasAttribute('data-playing'),title);
+    await repeat.selectOption('favorites');
+    await play.click();
+    assert.match(await page.locator('#empty').innerText(),/还没有收藏曲目/);
+    await collection('local').click();
+    await favorite(preset).click();
+    assert.equal(await favorite(preset).getAttribute('aria-pressed'),'true');
+    assert.notEqual(await favorite(preset).locator('svg').evaluate(icon=>getComputedStyle(icon).fill),'none');
+    assert.equal(await page.locator('#medium audio').count(),0,'Starring a track must not start it');
+    await collection('sp').click();
+    await favorite(spotify).press('Space');
+    assert.equal(await favorite(spotify).getAttribute('aria-pressed'),'true');
+    await collection('favorites').click();
+    assert.equal(await page.locator('.queue-track:visible').count(),2);
+    await page.locator('.queue-track[data-id="'+preset+'"]').click();
+    await expectPlaying('Somber Piano Composition 2');
+    await page.waitForFunction(()=>Number.isFinite(document.querySelector('#medium audio')?.duration));
+    await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.15;});
+    await expectPlaying('Dawn Winery Theme');
+    await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).update(true,142000));
+    await expectPlaying('Somber Piano Composition 2');
+    await page.locator('#dock [data-act=previous]').click();
+    await expectPlaying('Dawn Winery Theme');
+    await favorite(spotify).click();
+    assert.equal(await page.locator('.queue-track:visible').count(),1);
+    await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).update(true,142000));
+    await expectPlaying('Somber Piano Composition 2');
+    await page.waitForFunction(()=>Number.isFinite(document.querySelector('#medium audio')?.duration));
+    await page.locator('#medium audio').evaluate(audio=>{
+      audio.dataset.singleFavorite='yes';
+      audio.currentTime=audio.duration-.15;
+    });
+    await page.waitForFunction(()=>{
+      const audio=document.querySelector('#medium audio');
+      return !audio.paused && audio.currentTime>0 && audio.currentTime<3;
+    });
+    assert.equal(await page.locator('#medium audio').getAttribute('data-single-favorite'),'yes');
+    await openToolbar(page,'local');
+    assert.equal(await repeat.inputValue(),'favorites');
+    assert.equal(await favorite(preset).getAttribute('aria-pressed'),'true');
+    await collection('favorites').click();
+    assert.equal(await page.locator('.queue-track:visible').count(),1);
+    report.favorites={stored:true,keyboard:true,presetToSpotify:true,spotifyToPreset:true,removedTrackSkipped:true,singleTrackLoops:true};
   } finally {await page.close();}
 }
 
@@ -725,7 +788,7 @@ async function checkInlineArchive() {
     await page.locator('#default-music').click();
     await page.locator('#dock[data-playing]').waitFor();
     assert.equal(await page.locator('#now').textContent(),'默认背景音乐');
-    assert(await page.locator('#music-repeat').isDisabled());
+    assert(await page.locator('#music-repeat').isEnabled());
     assert.equal(await page.locator('#track-license').textContent(),'MIT');
     assert(await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).destroyed));
     await page.locator('#dock [data-act=start]').click();
@@ -756,6 +819,7 @@ try {
   await checkSpotifyDiscovery();
   await checkRecovery();
   await checkSpotifyQueue();
+  await checkFavorites();
   await checkInlineArchive();
   if(values.live) await checkLive();
   console.log(JSON.stringify(report,null,2));

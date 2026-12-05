@@ -55,25 +55,13 @@ Spotify 曲目使用平台提供的官方播放器和封面。曲名、游戏名
 
 ### 阅读配乐
 
-站内提供 13 首免登录录音。录音按曲目分别使用 CC0 1.0、CC BY-SA 3.0 或 CC BY-SA 4.0，托管于 `public/soundtracks/`。[逐曲来源、作者与许可](public/soundtracks/CREDITS.md)
+站内提供 67 首免登录完整录音。每首作品的作者、出处、授权和编辑信息见 [逐曲署名表](public/soundtracks/CREDITS.md)。音乐文件沿用表中列出的 CC BY 4.0、CC BY-SA 3.0 或 CC0 1.0，不受站点代码的许可证覆盖。
 
-- 《0 A.D.》《韦诺之战》和《The Mana World》使用固定版本的游戏内录音。九首游戏音乐由 Ogg Vorbis 转为 MP3，发行成品沿用逐曲许可。
-- 四首阅读配乐在 Pixabay 上找到。录音文件使用 Thomas McGrath 自己发布并明确标为 CC0 的备份。Pixabay 的通用内容许可限制单独分发原始内容。[Pixabay 内容条款](https://pixabay.com/service/terms/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- 新增的轻音乐由 Kevin MacLeod 在 Incompetech 以 CC BY 4.0 发布。本站转码并做了响度归一化。保留的作品以轻钢琴、拨弦、器乐小品和氛围音乐为主。[创作者曲库](https://incompetech.com/music/royalty-free/music.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 《0 A.D.》和《The Mana World》的八首游戏内录音使用固定版本，从 Ogg Vorbis 转为 MP3。《Somber Piano Composition 2》使用 Thomas McGrath 自行发布并标为 CC0 的备份文件。[录音备份](https://archive.org/details/topsecretroyaltyfreemusic) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-Spotify 选辑使用 Spotify 官方嵌入播放器。曲库中的每首歌都链接到对应录音，播放器保留 Spotify 的控件、封面和原站入口。读者点击加载后，Spotify 会依据所在地区、设备、浏览器与账号提供可用片段或完整录音。曲库提供原曲入口，读者可以在 Spotify 播放。录音及封面由平台与相应权利人提供。[Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds) · [Spotify Embeds 条款](https://developer.spotify.com/documentation/embeds/terms)
+Spotify 选辑收录 84 款游戏的 252 首原声，每款三首。选曲优先覆盖 The Game Awards 的年度游戏和音乐类别入围作品，兼顾主题、地点、角色或标志性的战斗段落。每首曲目连接官方 Spotify 录音页，带来源字段的游戏同时登记了核对专辑或列表。录音及封面由 Spotify 与相应权利人提供，完整播放取决于地区、设备、浏览器和账号。[Spotify 原声目录](src/lib/soundtrack-catalog.json) · [The Game Awards 历年回顾](https://thegameawards.com/rewind) · [Spotify 嵌入说明](https://developer.spotify.com/documentation/embeds)
 
-| 游戏 | 录音来源与署名 |
-| --- | --- |
-| 原神 | Yu-Peng Chen、HOYO-MiX。蒙德与璃月选曲取自 [The Wind and the Star Traveler](https://open.spotify.com/album/4jodtP1gXnHd8aU4hQiXHL) 和 [Jade Moon Upon a Sea of Clouds](https://open.spotify.com/album/22jmHd52fUk6hDe8S3Et0T)。[《Liyue》官方授权发行音频](https://www.youtube.com/watch?v=d5MrlIKlDno)由 Believe SAS 提供给 YouTube。 |
-| 绝区零 | Sān-Z、HOYO-MiX。《Stars Align》另列 Astra Yao，《Come Alive》收录开场主题。各曲显示 Spotify 录音页的艺人署名。[60%的日常](https://open.spotify.com/track/2SkaRqbFC2Awm7Ft42aKP1) · [Stars Align](https://open.spotify.com/track/62OmUhX3LOCp1mpyDCgnbb) · [Come Alive](https://open.spotify.com/album/4UOL48u2DFi6FQe8Wnonac) · [极限委托 2.0](https://open.spotify.com/album/7chEqhWBoWrS6Wo0Wf1Ofi) |
-| 崩坏：星穹铁道 | HOYO-MiX。不同曲目录有王可鑫、文驰、Robin、Chevy 或 Jake Miller。曲库区分声乐与器乐版本。[Out of Control](https://open.spotify.com/album/6sIFNh8l8p7cAYvW2RJrTM) · [The Flapper Sinthome (Part 1)](https://open.spotify.com/album/1kh5E8u7JurLf7RnuyAIFg) · [INSIDE](https://open.spotify.com/album/0max2UoPzegnhjwv1yhyEC) · [WHITE NIGHT](https://open.spotify.com/album/4qJdhQLcSfAAm3yxf66ylq) |
-| Minecraft | C418。两首均选自 [Minecraft - Volume Alpha](https://open.spotify.com/album/3Gt7rOjcZQoHCfnKl5AkK7)。 |
-| Chrono Trigger | 光田康典（Yasunori Mitsuda）。日文曲名采用 [DS 版原声专辑](https://open.spotify.com/album/43WD2x17uM3LAAgKIxExlZ) 的发行名称。 |
-| Final Fantasy X | 植松伸夫（Nobuo Uematsu）。《Zanarkand》可分别选择 [2001 游戏原声](https://open.spotify.com/track/5NP9bhvIp2XGY3Xl0ICAub) 和 [A New World 室内乐录音](https://open.spotify.com/track/161vwLUL78ouzRdfo6MR6k)。 |
-| Journey | Austin Wintory。[Journey 原声专辑](https://open.spotify.com/album/0ndOKj9ShVUgDc2UiR8b2M) |
-| Hollow Knight | Christopher Larkin。[Hollow Knight 原声专辑](https://open.spotify.com/album/2eWzQP7WEiAEhbg7HHIHR9) |
-| Celeste | Lena Raine。[Celeste 原声专辑](https://open.spotify.com/album/5OZHQ7KG8k04IOkF50fACO) |
-
-本轮新增原声由相应艺人的 Spotify 发行页提供。[Outer Wilds](https://open.spotify.com/album/1U0A6RPNJB05PtuBcaTM7o) · [Stardew Valley](https://open.spotify.com/album/0swXkrnGm7RP1BIHiqV8Jk) · [NieR:Automata](https://open.spotify.com/album/5a6tlQaMaK6DPo1iXsFmjf) · [UNDERTALE](https://open.spotify.com/album/5igTFdgbS1jxBpBufbcQA6) · [Portal 2](https://open.spotify.com/album/5l1BFWphq5XiWlpbYUjrhr) · [Hades 曲目署名示例](https://open.spotify.com/track/6NzMKNFYwmLGxQZvZRbPIy)
+曲目收藏和循环模式由当前浏览器的本地存储保存。本站的「我的收藏」可混合预设与 Spotify 站内曲目，分享链接仍由 Spotify 自身播放器处理。
 
 音乐底栏的布局参考了 Rhine Music Database 的播放控件。本站的 HTML、CSS、SVG 图标和 Spotify 集成独立实现。[参考项目的播放栏源码](https://github.com/Rhine-Music-Database/Rhine-Music-Database/blob/b9c3eab39dc4c2dec2ddccd37dc7b497d1d7a127/Qt/src/PlayerBar.cpp)

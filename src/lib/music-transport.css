@@ -74,8 +74,10 @@
   .music-dock .repeat-option {display:grid;place-items:center;width:36px;height:44px;color:var(--brass)}
   .music-dock .repeat-option:focus-within {outline:1px solid var(--brass);border-radius:3px}
   .music-dock .repeat-option .repeat-mark,
-  .music-dock [data-repeat=sequence] .sequence-mark {display:block}
-  .music-dock [data-repeat=sequence] .repeat-mark {display:none}
+  .music-dock [data-repeat=sequence] .sequence-mark,
+  .music-dock [data-repeat=favorites] .favorites-mark {display:block}
+  .music-dock [data-repeat=favorites] .favorites-mark {fill:currentColor}
+  .music-dock :is([data-repeat=sequence],[data-repeat=favorites]) .repeat-mark {display:none}
   .music-dock [data-repeat=one] .repeat-one {display:block;position:absolute;top:6px;right:3px;padding:0 1px;background:#141b1e;font-size:11px;pointer-events:none}
   .music-dock #music-repeat {opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
   .music-dock #music-volume {width:62px}

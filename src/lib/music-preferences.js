@@ -20,7 +20,7 @@ export function bindMusicPreferences(dock, onChange) {
     const spotify = provider.startsWith('spotify');
     const managed = provider === 'spotify';
     controls.toggleAttribute('data-spotify', spotify);
-    repeat.disabled = provider === 'spotify-link' || provider === 'ambient';
+    repeat.disabled = provider === 'spotify-link';
     if (spotify) volume.setAttribute('aria-describedby', scope.id);
     else volume.removeAttribute('aria-describedby');
     repeat.removeAttribute('aria-describedby');
@@ -28,7 +28,7 @@ export function bindMusicPreferences(dock, onChange) {
     scope.title = english ? 'Spotify controls its own volume' : 'Spotify 音量由平台控制';
     repeat.title = managed ? (english ? 'Repeat mode for site Spotify tracks' : '适用于本站 Spotify 选曲') :
       provider === 'spotify-link' ? (english ? 'Use repeat in the Spotify player' : '请在 Spotify 播放器中设置循环') :
-      provider === 'ambient' ? (english ? 'The background soundtrack loops' : '默认背景音乐会循环') : '';
+      provider === 'ambient' ? (english ? 'Default music loops. Select a favorite to switch queues.' : '默认背景音乐会循环，可选择收藏曲目切换队列') : '';
   }
 
   function update() {
@@ -57,7 +57,7 @@ export function bindMusicPreferences(dock, onChange) {
       labelScope();
       repeat.setAttribute('aria-label',english?'Repeat mode':'循环模式');
       volume.setAttribute('aria-label',english?'Volume':'音量');
-      for (const [value,zh,en] of [['sequence','顺序播放','Play in order'],['all','列表循环','Repeat list'],['one','单曲循环','Repeat track']]) {
+      for (const [value,zh,en] of [['sequence','顺序播放','Play in order'],['all','列表循环','Repeat list'],['one','单曲循环','Repeat track'],['favorites','收藏循环','Repeat favorites']]) {
         repeat.querySelector('option[value="'+value+'"]').textContent=english?en:zh;
       }
     },

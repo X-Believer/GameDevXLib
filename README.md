@@ -35,7 +35,7 @@ GAS 面试自测共 112 题。新增的 100 道情景题覆盖能力与效果、
 | 游戏设计和制作 | [《绝区零》的六分街](https://x-believer.github.io/GameDevXLib/notes/postmortem-zenless-sixth-street/) · [GMTK 作品 Caw Across Time](https://x-believer.github.io/GameDevXLib/notes/jam-caw-across-time/) |
 | 引擎架构与书籍 | [手机 QQ 怎样在聊天和 UE 间切换？](https://x-believer.github.io/GameDevXLib/notes/book-tencent-iii-ue-mobile-host/) · [从邻居查询理解空间分区](https://x-believer.github.io/GameDevXLib/notes/pattern-spatial-partition/) |
 
-页底的可收起音乐栏提供 13 首免登录完整版（约 36 分钟）和十五款游戏的 52 首 Spotify 曲目。可以筛选本站选曲，或把输入的关键词送到 Spotify 网页搜索全库。Spotify 歌单、专辑与曲目也可通过分享链接在站内打开。曲库支持前后切歌和随机选曲，随时可以切回默认背景音乐。预设音乐和本站 Spotify 选曲可选择顺序播放、列表循环或单曲循环。音量滑杆用于预设音乐和默认背景音乐。在文章和语言版本之间切换时，共用同一个播放器。打开 GDC 录像会暂停配乐。Spotify 的实际播放时长由平台按曲目、地区和会话决定。[曲目来源与署名](NOTICES.md#阅读配乐)
+页底可收起的音乐栏提供 67 首免登录完整预设，以及 84 款游戏的 252 首 Spotify 原声，每款三首。可以筛选本站选曲，也可以通过分享链接打开 Spotify 歌单、专辑或曲目。点曲目右侧的心形即可加入「我的收藏」。「收藏循环」会在预设和本站 Spotify 收藏曲目之间接播，收藏保存在当前浏览器。播放器也支持顺序播放、列表循环和单曲循环。音量滑杆用于预设和默认背景音乐。阅读和切换语言时共用同一个播放器，播放 GDC 录像会暂停配乐。Spotify 的实际播放时长由平台按曲目、地区和会话决定。[曲目来源与署名](NOTICES.md#阅读配乐)
 
 ## 本地开发
 

@@ -1,0 +1,750 @@
+[
+  {
+    "game": "原神",
+    "recordings": [
+      ["3p19U1rci1sp5NfjReoN7W", "Dawn Winery Theme", "Yu-Peng Chen, HOYO-MiX"],
+      ["6MZoXnbjDE2VgUWeMJgrrn", "Genshin Impact Main Theme", "Yu-Peng Chen, HOYO-MiX"],
+      ["0JobBuLW1W123TWkwl6nwu", "Liyue", "Yu-Peng Chen, HOYO-MiX"]
+    ]
+  },
+  {
+    "game": "绝区零",
+    "recordings": [
+      ["2SkaRqbFC2Awm7Ft42aKP1", "60%的日常", "Sān-Z, HOYO-MiX"],
+      ["62OmUhX3LOCp1mpyDCgnbb", "Stars Align", "Sān-Z, HOYO-MiX, Astra Yao"],
+      ["0RtYfzwkgj0sOBuZc3NmSK", "Come Alive", "Sān-Z, HOYO-MiX"]
+    ]
+  },
+  {
+    "game": "崩坏：星穹铁道",
+    "recordings": [
+      ["4qlqXrta1x3979XvcujWj7", "Space Walk", "HOYO-MiX, 王可鑫"],
+      ["0DUjvyUU6afa9splXojxjz", "Star Rail", "HOYO-MiX, 文驰"],
+      ["3FUaNR2HD1XaeOmw4puhkz", "Hope Is the Thing With Feathers", "Robin, HOYO-MiX, Chevy"]
+    ]
+  },
+  {
+    "game": "星际拓荒",
+    "recordings": [
+      ["3BIf974vl0lIEo3EY1XvD1", "Timber Hearth", "Andrew Prahlow"],
+      ["607Rub0edH75AmHEIsuw8N", "Travelers", "Andrew Prahlow"],
+      ["6Pk74EH6WUornCtIoP12jE", "14.3 Billion Years", "Andrew Prahlow"]
+    ]
+  },
+  {
+    "game": "星露谷物语",
+    "recordings": [
+      ["335Blw6tg6mJzQxK9dRbrt", "Spring (It's a Big World Outside)", "ConcernedApe"],
+      ["5WgxfuPPB3JFR2t7kcpFZG", "Fall (The Smell of Mushroom)", "ConcernedApe"],
+      ["1MlK3Z02sxt3yfa2TGONPz", "Winter (The Wind Can Be Still)", "ConcernedApe"]
+    ]
+  },
+  {
+    "game": "尼尔：自动人形",
+    "recordings": [
+      ["6yXoNWyJ3HK0QhDfHyQsvS", "遺サレタ場所/斜光", "岡部啓一"],
+      ["0EU4c6H3sSG6Rne1zt1hyE", "穏ヤカナ眠リ", "岡部啓一"],
+      ["5oXa1CMFWQJxAYvOMd6sT4", "遊園施設", "帆足圭吾"]
+    ]
+  },
+  {
+    "game": "UNDERTALE",
+    "recordings": [
+      ["6eQ3H5tlCt8EkAXH6Tk0Ez", "Home", "Toby Fox"],
+      ["6prW94U99Zv62ZZEEhXqls", "Waterfall", "Toby Fox"],
+      ["02lsfhthNFGv3zt9XpfKEd", "Undertale", "Toby Fox"]
+    ]
+  },
+  {
+    "game": "哈迪斯",
+    "recordings": [
+      ["5iCtC7i8OEakr9Z1JGyCAk", "The House of Hades", "Darren Korb"],
+      ["2hPs1cdtXJUIsSLimpLqra", "Out of Tartarus", "Darren Korb"],
+      ["6NzMKNFYwmLGxQZvZRbPIy", "Good Riddance (feat. Ashley Barrett)", "Darren Korb, Ashley Barrett"]
+    ]
+  },
+  {
+    "game": "Clair Obscur: Expedition 33",
+    "source": "https://open.spotify.com/playlist/7KRaPtIsikmH3e1sfZvYyK",
+    "recordings": [
+      ["3j1lvwbdfj3xflDnQazc8n", "Alicia", "Lorien Testard, Alice Duport-Percier"],
+      ["1A1XuDIYZxSKrQ6mzkWwAT", "Lumière", "Lorien Testard, Alice Duport-Percier"],
+      ["3S4QedtP0f3HxMVRXHEqxv", "Spring Meadows - Get Up! For Lumière!", "Lorien Testard"]
+    ]
+  },
+  {
+    "game": "Hollow Knight: Silksong",
+    "source": "https://open.spotify.com/album/2IsamtSh2nFGio5SnXmwWq",
+    "recordings": [
+      ["52OQTOK0x0yLY4WQ8j7iwY", "Enter Pharloom", "Christopher Larkin"],
+      ["09W2SsN4qft3rTF0CcdruK", "Lace", "Christopher Larkin"],
+      ["5rHz5Cq8Geipka6Q1bqQk4", "Silksong", "Christopher Larkin"]
+    ]
+  },
+  {
+    "game": "Ghost of Yōtei",
+    "source": "https://open.spotify.com/album/7fvFqlSScHtQ6RVpV7XN3Y",
+    "recordings": [
+      ["2Tqhyz3zxCb8qJYppxxxA6", "Ghost of Yōtei", "Toma Otowa"],
+      ["33THqWRmDvTxvEKAvZJ1YR", "Atsu's Theme (feat. Clare Uchima) - from \"Ghost of Yōtei\"", "Toma Otowa, Clare Uchima"],
+      ["7cewpc7xXteGjqOrTRzML4", "The Way of the Shamisen", "Toma Otowa"]
+    ]
+  },
+  {
+    "game": "Hades II",
+    "source": "https://open.spotify.com/playlist/61g15yyRstypOgZvBBLPgm",
+    "recordings": [
+      ["4X6PkRWq27nnWJQQnKXz47", "Death to Chronos", "Darren Korb"],
+      ["6e68T63Q6e27EgnzlTvIXv", "The Crossroads", "Darren Korb"],
+      ["7Cn3qVIokJ9ljscjexzAWr", "Coral Crown", "Darren Korb, Erin Yvette, Ashley Barrett, Judy Alice Lee"]
+    ]
+  },
+  {
+    "game": "Death Stranding 2: On the Beach",
+    "source": "https://open.spotify.com/album/11Bzc0HtyaDwu6bT07poOx",
+    "recordings": [
+      ["5xjkxF6sKG9ANZuicTXWVm", "To the Wilder", "Woodkid"],
+      ["2W3G0fWI8XS9uj4FcSb4hT", "Any Love of Any Kind feat. Bryce Dessner", "Woodkid, Bryce Dessner"],
+      ["3fFF8FBgSfnTGxYKAMqLxj", "Story of Rainy", "Woodkid"]
+    ]
+  },
+  {
+    "game": "South of Midnight",
+    "source": "https://open.spotify.com/album/4qYOy49shZKUGUtjRhy1Lo",
+    "recordings": [
+      ["1FC0DbQP9gPLxcbTorVa4L", "Hazel's Story", "Olivier Deriviere"],
+      ["3iPvwoSSrq8q1FYSkpjLmk", "The Tale of Two-Toed Tom", "Olivier Deriviere"],
+      ["0CowG8jwNh2WBJt0MjxiXW", "Thoughts of Lacey", "Olivier Deriviere"]
+    ]
+  },
+  {
+    "game": "Kingdom Come: Deliverance II",
+    "source": "https://open.spotify.com/album/6yQJ9PlkrZLaL3jPi02nq9",
+    "recordings": [
+      ["4IMf70E0V2lCLEOlFpNR1E", "The Hole in the Wall 2", "Jan Valta, Adam Sporka"],
+      ["2rnZ7OZ3mNTtf9dJWVF33o", "Seventeen Hops", "Jan Valta, Adam Sporka"],
+      ["1wAFNzAiqcBGNMC2h5w44G", "Sheep Astray, Heart Betrayed (Shepherd's Pipe)", "Jan Valta, Adam Sporka"]
+    ]
+  },
+  {
+    "game": "Blue Prince",
+    "source": "https://open.spotify.com/album/4BFnDRHgKikc9HZbGNZPNn",
+    "recordings": [
+      ["2bR5xn0y6dfZ7kWAT528EI", "Stories of All Manor", "Trigg & Gusset"],
+      ["48PFl6NCfDGSmMF2RSOdfY", "Doorways and Dreams", "Trigg & Gusset"],
+      ["0k0HeVAf6KultF8DvOcxD3", "Simon’s Theme", "Trigg & Gusset"]
+    ]
+  },
+  {
+    "game": "Citizen Sleeper 2: Starward Vector",
+    "source": "https://open.spotify.com/album/22rnNiwHtMRbH0qfyQjnI0",
+    "recordings": [
+      ["4YjnvnQxbDcjWwUc3YaRB3", "Starward Vector", "Amos Roddy"],
+      ["6hJvCUtEInarzxpIKVJiXY", "Little Sister", "Amos Roddy"],
+      ["2Qzz1haDeHvWpQpAIrqzBB", "Imagined Futures", "Amos Roddy"]
+    ]
+  },
+  {
+    "game": "DOOM: The Dark Ages",
+    "source": "https://open.spotify.com/album/1mL4QfAwy3gFEjtGPHMG3F",
+    "recordings": [
+      ["5UPJAMiwDm2u2z9s8pWPQm", "Unchained Predator", "Finishing Move Inc."],
+      ["6nEj10o2oiOR0W64BkTNmd", "Holy City", "Finishing Move Inc."],
+      ["6gQP1wzB1r9iW5aBoZVkYs", "He Is out There", "Finishing Move Inc."]
+    ]
+  },
+  {
+    "game": "Indiana Jones and the Great Circle",
+    "source": "https://open.spotify.com/album/4JtrVfBk94Sc7fhuafVNQT",
+    "recordings": [
+      ["4HhoYdEsI9r7eqTjOTkL08", "The Great Circle", "Gordy Haab"],
+      ["5ohdrm4HEl0Yd98TaBZUUo", "Gina's Theme", "Gordy Haab"],
+      ["33BxVhQLj2sEzLhSDMB5aS", "A New Adventure Awaits", "Gordy Haab"]
+    ]
+  },
+  {
+    "game": "Final Fantasy VII Rebirth",
+    "source": "https://open.spotify.com/album/3D7VAlQ2iHnB54ZY8KzkDs",
+    "recordings": [
+      ["27iLnq414ahCfQtyix8r0G", "The Unknown Journey Continues - FF7 Rebirth OST Ver.", "植松 伸夫, 島 翔太朗"],
+      ["6InXnJifgugWJWUnzmSWBp", "Queen's Blood - FF7 Rebirth OST Ver.", "鈴木 光人, 碓井 淳之介"],
+      ["08YiCmFbzzZHEKu47RT4GC", "The Gold Saucer - Night Out with Aerith - FF7 Rebirth OST Ver.", "植松 伸夫"]
+    ]
+  },
+  {
+    "game": "Metaphor: ReFantazio",
+    "source": "https://open.spotify.com/album/2xtfVwo1C8S6pwAoOoU559",
+    "recordings": [
+      ["5EpMfiw7QrgtoxMVJ08fPm", "Prelude to a Heroic Tale", "本良敬典（長現山妙常寺）, グローリー・コーラス・トウキョウ, ATLUS Sound Team, ATLUS GAME MUSIC"],
+      ["2cmL9bx5goqVL3xppgokzU", "A Hero's Journey Begins", "ATLUS Sound Team, ATLUS GAME MUSIC"],
+      ["2kN3URAt7rccBILRaEyETT", "Warriors in Valour", "本良敬典（長現山妙常寺）, グローリー・コーラス・トウキョウ, ATLUS Sound Team, ATLUS GAME MUSIC"]
+    ]
+  },
+  {
+    "game": "Stellar Blade",
+    "source": "https://open.spotify.com/album/0ImRpX3Ce1Gr7MWH4vehzw",
+    "recordings": [
+      ["1JnRktL31EtUoh4I3rUypU", "The Song of Destiny", "Mothervibes"],
+      ["6SVIcd5eHm9JNAVtFfsAZP", "Shelter (Title)", "Oliver Good"],
+      ["6AlRhDU7jk5q4lEvJiGIQN", "Silent Street (Type A)", "Hyunmin Cho, Seibin, Youngkyoung Choi, SHIFT UP"]
+    ]
+  },
+  {
+    "game": "Silent Hill 2 (2024)",
+    "source": "https://open.spotify.com/album/41VcU0C6ZqUmPEgL9amcqw",
+    "recordings": [
+      ["4iWHHzondqddiRhaUCZNgi", "Theme Of Laura II", "Akira Yamaoka"],
+      ["2nNoJYPJqv2qhefycTX9Ib", "Lament of Heavens Night", "Akira Yamaoka"],
+      ["08H9bbG4JP0skbz5ZwzQM0", "Promise (Pragma Version)", "Akira Yamaoka"]
+    ]
+  },
+  {
+    "game": "Neva",
+    "source": "https://open.spotify.com/album/6NLJwYiAKI6I16CBQy5pqP",
+    "recordings": [
+      ["4cZEsvkxTSIw3QQEAdzlIB", "Altrove", "Berlinist"],
+      ["7niNQvWKR74JCvATJMHWAz", "Glowing days", "Berlinist"],
+      ["5agxu276n5nRKrts2YgQit", "We shall always be together", "Berlinist"]
+    ]
+  },
+  {
+    "game": "Balatro",
+    "source": "https://open.spotify.com/album/3tH2uMqhU1hP9BBOkDkXIZ",
+    "recordings": [
+      ["010Aw9Ndss0NOeryzNKYOu", "Main Theme", "LouisF"],
+      ["0GJuR5yVFM7vQlZuA292Ax", "Shop Theme", "LouisF"],
+      ["5X5ffieFVaTnCTovU5fDUb", "Boss Theme", "LouisF"]
+    ]
+  },
+  {
+    "game": "Alan Wake 2",
+    "source": "https://open.spotify.com/album/13dDqkSsfQI6OvCn0npEqD",
+    "recordings": [
+      ["07gojyqv8r2yHWaSvuaO0J", "Follow You Into The Dark", "Alan Wake, RAKEL"],
+      ["2RBUHj2FD6SKVBi9ETEQDw", "Wide Awake", "Alan Wake, Jaimes"],
+      ["7vkJIqIqjl0syR5Lq4h5eK", "Dark, Twisted and Cruel", "Alan Wake, Paleface"]
+    ]
+  },
+  {
+    "game": "Baldur's Gate 3",
+    "source": "https://open.spotify.com/album/6JR4qLOXu96krMWxBTpXSR",
+    "recordings": [
+      ["4H1FlITv3PMErUOyQYgUDK", "Down by the River", "Borislav Slavov"],
+      ["3KBQN4dBHxyLEdCNCfSKMV", "Raphael's Final Act", "Borislav Slavov"],
+      ["5Y94QNZmNoHid18Y7c5Al9", "I Want to Live", "Borislav Slavov"]
+    ]
+  },
+  {
+    "game": "Final Fantasy XVI",
+    "source": "https://open.spotify.com/album/18XUpKyB2Ptj73BZzA6scS",
+    "recordings": [
+      ["4YN2irtFJMWtdCktk0ngVB", "Land of Eikons", "Masayoshi Soken, 植松 伸夫"],
+      ["0ySqlHCv823a4Zn6rZZF2d", "Away - Overture", "Masayoshi Soken, 植松 伸夫"],
+      ["6zEfIAeU28a0B2cZTM4KY3", "Find the Flame", "Masayoshi Soken"]
+    ]
+  },
+  {
+    "game": "Armored Core VI: Fires of Rubicon",
+    "source": "https://open.spotify.com/album/1viVRz43xKEm6ZyXZtKsrJ",
+    "recordings": [
+      ["34zP3SmRrfy9zwhufxj0bi", "Fires of Rubicon", "Kota Hoshino, Takashi Onodera"],
+      ["4bb7pU07lErUr3qTrjOY9u", "Steel Haze", "Shoi Miyazawa, Kota Hoshino"],
+      ["6Qu8466w3J2evhgsBlRCWc", "Echoes of Coral", "Shoi Miyazawa, Kota Hoshino"]
+    ]
+  },
+  {
+    "game": "Jusant",
+    "source": "https://open.spotify.com/album/65gX1rOrAQvcxGEbUGAfvz",
+    "recordings": [
+      ["0ufXegbaLmHmwulonyUWqf", "Jusant", "Guillaume Ferran"],
+      ["4nJaimLm3627pwLf6weAeM", "Finisterre", "Guillaume Ferran"],
+      ["3eiL1yyVN08eRDEpefzQz1", "Vives-Eaux", "Guillaume Ferran"]
+    ]
+  },
+  {
+    "game": "Cyberpunk 2077",
+    "source": "https://open.spotify.com/album/1B2QrHbMox8vPXUY7rXAFp",
+    "recordings": [
+      ["2u1FWVxAb16qbgwPgygAdj", "V", "Marcin Przybyłowicz"],
+      ["3m8UfZwPMMbiWfGR8Lg2cR", "The Rebel Path", "P.T. Adamczyk"],
+      ["6pV1lc8lIc8ARNB6KsZukt", "Never Fade Away (SAMURAI Cover)", "P.T. Adamczyk, Olga Jankowska"]
+    ]
+  },
+  {
+    "game": "God of War Ragnarök",
+    "source": "https://open.spotify.com/album/7LmeRZOi905AochW9J9FAA",
+    "recordings": [
+      ["4mowfIHVIYRoepbExd1cwu", "God of War Ragnarök (From \"God of War Ragnarök\" Soundtrack) (feat. Eivør)", "Bear McCreary, Eivør"],
+      ["0bLjwGh7rtnDZrwbmF31ge", "A Son's Path (From \"God of War Ragnarök\" Soundtrack)", "Bear McCreary"],
+      ["5cgacDGTfR9sm4W03syTyX", "Blood Upon the Snow (From \"God of War Ragnarök\" Soundtrack)", "Hozier, Bear McCreary"]
+    ]
+  },
+  {
+    "game": "Elden Ring",
+    "source": "https://open.spotify.com/album/2gCFzRRO5acruR4y4QhIuI",
+    "recordings": [
+      ["7fKMi8jLXaau8Yne8x1pGd", "Elden Ring", "Tsukasa Saitoh"],
+      ["2BlkxTfEnnUfKIiMRFdVlj", "Limgrave", "Tsukasa Saitoh"],
+      ["6UHFebL0AkfsIf24mqIcNk", "Malenia, Blade of Miquella", "Yuka Kitamura"]
+    ]
+  },
+  {
+    "game": "A Plague Tale: Requiem",
+    "source": "https://open.spotify.com/album/67zAJ4ABdMrNsa6zpxEF8s",
+    "recordings": [
+      ["0xhcTFHg3CIxbpEUdUGh5x", "Father Taught Me", "Olivier Deriviere"],
+      ["28P3tmKSOKBDLHDrDstokP", "The Trigger", "Olivier Deriviere"],
+      ["3QazXDytecVJuNaN8gkIeX", "The Red Sea", "Olivier Deriviere"]
+    ]
+  },
+  {
+    "game": "Stray",
+    "source": "https://open.spotify.com/album/5F0wtZDesD8FWgFiggrMir",
+    "recordings": [
+      ["68alSxcK8cSx8NRavNKPTE", "Inside the Wall", "Yann Van Der Cruyssen"],
+      ["2oJvUmhrBUUE3FmXCddKyU", "Slums", "Yann Van Der Cruyssen"],
+      ["1ozspE3iXvQvC4VwTL42XA", "Daybreak", "Yann Van Der Cruyssen"]
+    ]
+  },
+  {
+    "game": "Tunic",
+    "source": "https://open.spotify.com/album/5qE0lnZoGs7fOnof3dNb05",
+    "recordings": [
+      ["55y28Em4LzFIJ6DeGSUThr", "To Far Shores", "Lifeformed, Janice Kwan"],
+      ["2FThDfUCWX7NxztEp3byMV", "Redwood Colonnade", "Lifeformed, Janice Kwan"],
+      ["3ghO3WjjPCr4c8D3mjLfAD", "Transcendence", "Lifeformed, Janice Kwan"]
+    ]
+  },
+  {
+    "game": "Vampire Survivors",
+    "source": "https://open.spotify.com/album/0zKaxTtMKbf7SH4zEqcthe",
+    "recordings": [
+      ["72DFAaDLMzHbdAaHNs62up", "Reincarnated Echoes", "Daniele Zandara"],
+      ["6b5oa9JUoDF6Guvu4sPm6F", "Gaze Up at the Stars", "Daniele Zandara"],
+      ["3SKvPQjoDzY2t6XKv6iG8I", "Vempair Survaivors", "Daniele Zandara"]
+    ]
+  },
+  {
+    "game": "The Last of Us Part II",
+    "source": "https://open.spotify.com/album/0tNUmClLcWptIcnoCXpPUC",
+    "recordings": [
+      ["0NsG1b9koK74vTJ2VJUJQU", "The Last of Us Part II", "Gustavo Santaolalla"],
+      ["5DgYdvipuyu3YWmo2MDWDu", "Unbound", "Gustavo Santaolalla"],
+      ["7FJl0uqxLDfH9bhQ1Gte0x", "Beyond Desolation", "Gustavo Santaolalla"]
+    ]
+  },
+  {
+    "game": "Ghost of Tsushima",
+    "source": "https://open.spotify.com/album/6N9upMTvxPR79tutqclKtq",
+    "recordings": [
+      ["0AnsIh2o4sa9p8pHJOi9oI", "The Way of the Ghost - from \"Ghost of Tsushima\" Music from the Video Game", "Ilan Eshkeri"],
+      ["3rnA3gPOJsLGdXZW8lSisb", "Jin Sakai - from \"Ghost of Tsushima\" Music from the Video Game", "Ilan Eshkeri"],
+      ["1HOBEPi9BZEQjwolMVCEgo", "Tsushima Suite: V. Seiiki - from \"Ghost of Tsushima\" Music from the Video Game", "Shigeru Umebayashi"]
+    ]
+  },
+  {
+    "game": "Final Fantasy VII Remake",
+    "source": "https://open.spotify.com/album/2ufkFJsK2Hh2ZdmgrRmCv3",
+    "recordings": [
+      ["3dfsqqkyfjDmRzoNgLuT1r", "FFVII REMAKE: プレリュード -再会- (The Prelude - Reunion)", "Nobuo Uematsu"],
+      ["4uhuaxcZjRMFdiQxMKpz3W", "FFVII REMAKE: 爆破ミッション (Bombing Mission)", "Nobuo Uematsu"],
+      ["4I4FvUjIimxJOUS7mJHQ4b", "FFVII REMAKE: エアリスのテーマ -ただいま- (Aerith's Theme - Home Again)", "Nobuo Uematsu"]
+    ]
+  },
+  {
+    "game": "Ori and the Will of the Wisps",
+    "source": "https://open.spotify.com/album/0BRICN5TGMT1WqFcZkYOaF",
+    "recordings": [
+      ["0BqVTj3PfExdgXUu4vq7tb", "Main Theme", "Gareth Coker"],
+      ["0Lw2KPwXMK2zP96WVpcFYu", "We Named Her Ku", "Gareth Coker"],
+      ["3Ku8K9VB9zofNlrAqI3fgX", "Ori, Embracing the Light", "Gareth Coker"]
+    ]
+  },
+  {
+    "game": "Spiritfarer",
+    "source": "https://open.spotify.com/album/4F0pkUhnyUTPDw3Xqor0Pa",
+    "recordings": [
+      ["4Kq3QGcyQ5KzUxMptJxJhM", "Spiritfarer", "Max LL"],
+      ["6KUP7vGnoieM8J2SdJAFdb", "Stella's Lullaby", "Max LL"],
+      ["0tHCfVKLC8Zzz0wjVxh3Jj", "What Will You Leave Behind (End Titles)", "Max LL, Maude Plante-Husaruk"]
+    ]
+  },
+  {
+    "game": "Death Stranding",
+    "source": "https://open.spotify.com/album/31IhCTqab094HwqAjqGENb",
+    "recordings": [
+      ["4u9Sl80EHNu9x8XKYpgUpi", "Highways", "Ludvig Forssell"],
+      ["1GX9lYxavaX5MyfkTQiQyP", "Over the Threshold", "Ludvig Forssell"],
+      ["7cjEgVlmWzLfBHJpWi6zBI", "BB's Theme (From \"Death Stranding\" Score) - Instrumental", "Ludvig Forssell"]
+    ]
+  },
+  {
+    "game": "Control",
+    "source": "https://open.spotify.com/album/0cS6rif4qDxklIaFKME68N",
+    "recordings": [
+      ["2PXXT0GgdDqJR0zCLJec4T", "Intro - Portam Ad Inferno", "Petri Alanko"],
+      ["7zmw9nqeIluAw9LhMWuqRt", "Take Control", "Old Gods of Asgard"],
+      ["3C2Ot6EiZOyDdzPF2uCjTO", "Sankarin Tango", "Petri Alanko, Martti Suosalo"]
+    ]
+  },
+  {
+    "game": "Devil May Cry 5",
+    "source": "https://open.spotify.com/album/57bqKQ5YarXCm4BB9dwBOW",
+    "recordings": [
+      ["0eWFlYBxN2MsLpLjvJfjh5", "Devil Trigger - Opening Remix", "Yoshiya Terayama, Casey Edwards"],
+      ["5Fly9aKTLhBjSMS6rRpbJc", "A Sword Shatters To Pieces", "Kota Suzuki"],
+      ["0qD6amGLVwq3Hghz5RYOCM", "Devil May Cry 5 Titlescreen", "Kota Suzuki"]
+    ]
+  },
+  {
+    "game": "A Plague Tale: Innocence",
+    "source": "https://open.spotify.com/album/2wD6ibumlAybToO5Mpy9pK",
+    "recordings": [
+      ["6M8tbJM72TgAKXcxXTgtxQ", "Plague Tale", "Olivier Deriviere"],
+      ["0dOxCZPFfU8Xo0PyR6yibz", "Big Sister", "Olivier Deriviere"],
+      ["0h9fgdX9PHjB4ucp6ySGsQ", "Reunited", "Olivier Deriviere"]
+    ]
+  },
+  {
+    "game": "God of War (2018)",
+    "source": "https://open.spotify.com/album/3AieuV7WztobSMYG86Hdez",
+    "recordings": [
+      ["6ZMwwuUOx8kefl32gWOjtY", "God of War (From \"God of War\" Soundtrack)", "Bear McCreary"],
+      ["7nEZnpwjdAw2vCRJg2Q2xG", "Memories of Mother (From \"God of War\" Soundtrack) (feat. Eivør)", "Bear McCreary, Eivør"],
+      ["2FSWaVneLMnzMbyfaBXWvV", "The Summit (From \"God of War\" Soundtrack)", "Bear McCreary"]
+    ]
+  },
+  {
+    "game": "Marvel's Spider-Man (2018)",
+    "source": "https://open.spotify.com/album/1Kx85IhG2J5vVOsNgDD8fw",
+    "recordings": [
+      ["3kIdjWDaZ9gs4v2iirkJie", "Spider-Man", "John Paesano"],
+      ["0046mCB4ggeMXa0UAS8wG6", "City of Hope", "John Paesano"],
+      ["20hFt5ChX0WuPtrJQWkL4F", "Responsibility", "John Paesano"]
+    ]
+  },
+  {
+    "game": "Assassin's Creed Odyssey",
+    "source": "https://open.spotify.com/album/19WTqbdqDMWMthZfkmxSbx",
+    "recordings": [
+      ["5wNLSF0W0NZyu9eRpufdqn", "Legend of the Eagle Bearer (Main Theme)", "The Flight, Assassin's Creed, Mike Georgiades"],
+      ["45NoLEWcDzE2DKvZoTRgJQ", "Odyssey - Greek version", "The Flight, Assassin's Creed, Mike Georgiades, Fanny Perrier-Rochas"],
+      ["1oW1bLKBj5ELK1C8BJ3dYQ", "Kephallonia Island", "The Flight, Assassin's Creed, Mike Georgiades"]
+    ]
+  },
+  {
+    "game": "Gris",
+    "source": "https://open.spotify.com/album/2YMWspDGtbDgYULXvVQFM6",
+    "recordings": [
+      ["3m7ieZFPvfPARawHCs3Mjj", "Gris, Pt. 1", "Berlinist"],
+      ["4VjyBWppQzuQh2XNiYvwxb", "Meridian", "Berlinist"],
+      ["0nyVN9T1mXx00WMR6PFrNX", "In Your Hands", "Berlinist"]
+    ]
+  },
+  {
+    "game": "Monster Hunter: World",
+    "source": "https://open.spotify.com/album/1bk8xnCCB0qZ4LRzUaHJPi",
+    "recordings": [
+      ["3VomNp1WeieuPtn5GgvozR", "Main Theme - Stars At Our Backs", "TADAYOSHI MAKINO"],
+      ["4ZbCfnjcu579b24WmwewEw", "Cornerstone of the New World - Astera", "TADAYOSHI MAKINO"],
+      ["0Ng5tWCPMAUktMGkI2K6Dq", "Quest Complete! - Proof of a Hero version", "TADAYOSHI MAKINO"]
+    ]
+  },
+  {
+    "game": "Cuphead",
+    "source": "https://open.spotify.com/album/3jQ7eqotwovipeZ3j3rMqu",
+    "recordings": [
+      ["6BGH20po77dhCFUFezieIG", "Don't Deal with the Devil", "Kristofer Maddigan"],
+      ["6UehmCQPTPaZk5R0VXQ5eE", "Inkwell Isle One", "Kristofer Maddigan"],
+      ["3HpvQ7aZ5338LLRxPjUawN", "Die House", "Kristofer Maddigan"]
+    ]
+  },
+  {
+    "game": "Persona 5",
+    "source": "https://open.spotify.com/album/4pJT0WKggr4xk149X8A6KC",
+    "recordings": [
+      ["4AuZBIN4aeFL9egQldQfRn", "Wake Up, Get Up, Get Out There", "Lyn, ATLUS Sound Team, ATLUS GAME MUSIC"],
+      ["2Il4l22OHAP17Xvts61GHq", "Beneath the Mask - instrumental version", "ATLUS GAME MUSIC, Lyn"],
+      ["6rgIKCKKCnhyaNTgmY73tq", "Rivers In the Desert", "Lyn, ATLUS Sound Team, ATLUS GAME MUSIC"]
+    ]
+  },
+  {
+    "game": "Destiny 2: Beyond Light",
+    "source": "https://open.spotify.com/album/2mXaNgF3DyeenLz96ZFlRr",
+    "recordings": [
+      ["1Zo5ffMIJSbAYZgh55Zgz0", "Beyond Light", "Skye Lewin, Michael Salvatori"],
+      ["6TlkF7n92ITZ9k7NcyL0aF", "Deep Stone Lullaby", "Michael Sechrist, Skye Lewin, Michael Salvatori"],
+      ["3dfEbCTUKrM4r8yaP7bFvf", "Look Within", "Skye Lewin, Michael Salvatori"]
+    ]
+  },
+  {
+    "game": "NieR Replicant ver.1.22474487139...",
+    "source": "https://open.spotify.com/album/0YBxji5dY3YH3ACysU7epS",
+    "recordings": [
+      ["2GC9kXvpNnGiiaxhekDpdZ", "Hills of Radiant Winds - ver.1.22474487139...", "Oliver Good"],
+      ["6tUvaad9D3PLOmeo3bw3mn", "Song of the Ancients / Popola - ver.1.22474487139...", "瀬尾祥太郎"],
+      ["2unjnr5nNKNTohf2RY4rvT", "Kaine / Salvation - ver.1.22474487139...", "帆足圭吾"]
+    ]
+  },
+  {
+    "game": "Marvel's Guardians of the Galaxy",
+    "source": "https://open.spotify.com/album/0TaMkvR6vwkzhk2Ie6EeLN",
+    "recordings": [
+      ["2U5Hw3nFEyOFqm5r3TGJ0t", "Entering the Zone", "Richard Jacques"],
+      ["77raLU6spuixTORmG3ih6q", "Family Reunion", "Richard Jacques"],
+      ["0GLkwD5DI1T9rsEM1hONin", "Gardeners of the Galaxy", "Richard Jacques, Steve Ouimette"]
+    ]
+  },
+  {
+    "game": "DOOM (2016)",
+    "source": "https://open.spotify.com/album/2kYRPh6BbYzaeunZBWHE6Z",
+    "recordings": [
+      ["09VaRXynySDWbahfxioD14", "Rip & Tear", "Mick Gordon"],
+      ["0H5jtzEicVqSkQ9HnpSwot", "At Doom's Gate", "Mick Gordon"],
+      ["2WxUbLeMfRboGqFc1qiZBi", "Bfg Division", "Mick Gordon"]
+    ]
+  },
+  {
+    "game": "The Witcher 3: Wild Hunt",
+    "source": "https://open.spotify.com/album/5GAHLnlyZGLpOSdYI1tQ3R",
+    "recordings": [
+      ["4FEsafrAjZPDo9N0RiiH1I", "The Trail", "Marcin Przybyłowicz"],
+      ["0Pfdg72l2kQsh4sQHMRSbv", "Geralt Of Rivia", "Marcin Przybyłowicz"],
+      ["1nuKx5lJ1pK0ZEytsr3d2Q", "Silver For Monsters...", "Percival Schuttenbach, Marcin Przybyłowicz"]
+    ]
+  },
+  {
+    "game": "Battlefield 1",
+    "source": "https://open.spotify.com/album/0jcNyEDXKVFqUm7HuaxLLi",
+    "recordings": [
+      ["62CXKXtWk7gkKroY488d3k", "Battlefield One", "Johan Söderqvist, Patrik Andrén"],
+      ["3A7TgdAkGbgAwxJj3pFck8", "The War to End All Wars", "Johan Söderqvist, Patrik Andrén"],
+      ["07SQj5gXn54utyPWdthAis", "Dawn of a New Time", "Johan Söderqvist, Patrik Andrén"]
+    ]
+  },
+  {
+    "game": "Bloodborne",
+    "source": "https://open.spotify.com/album/47m35vB0lPkf5oFPjQozUz",
+    "recordings": [
+      ["6nCFbejqhsmXA0W3TjlEyF", "Hunter's Dream", "SIE Sound Team"],
+      ["0sQQf3HttpM864ld36CUqT", "The First Hunter", "SIE Sound Team"],
+      ["35ohqkxnMPdYysQMSQFUcp", "Bloodborne", "SIE Sound Team"]
+    ]
+  },
+  {
+    "game": "Prince of Persia: The Lost Crown",
+    "source": "https://open.spotify.com/album/7e5CYk2hVZLV56u1F2fBKp",
+    "recordings": [
+      ["3n39EZKcozpuGqinBbrmGF", "Main Theme", "Gareth Coker, Mentrix"],
+      ["27Jcz6K1rpPpcfzIZvQzfL", "The Seven Immortals", "Gareth Coker"],
+      ["3Abjk4piXQzJwhtiznAy5c", "Blessed by the Simurgh", "Mentrix"]
+    ]
+  },
+  {
+    "game": "Pentiment",
+    "source": "https://open.spotify.com/album/7mncDR5zDsBOWZ2VkGPRaF",
+    "recordings": [
+      ["7nMboW8XOiD2BTzx4ruhFN", "Title Sequence", "Alkemie"],
+      ["08znrEiMiYMeT0UIsMQMIT", "City of Reason", "Alkemie"],
+      ["1J9L22DLpAUukAp8wF7tuX", "Ein Traum", "Lingua Ignota"]
+    ]
+  },
+  {
+    "game": "Stray Gods: The Roleplaying Musical",
+    "source": "https://open.spotify.com/album/4A28QitHvprnn9zHz8UybQ",
+    "recordings": [
+      ["3CrjXziFRVpWbVxbrNSzLN", "Adrift", "Austin Wintory, Laura Bailey, Ashley Johnson"],
+      ["5w43PZVTlVzlrIr3OKlVmi", "I Can Teach You", "Austin Wintory, Tripod, Khary Payton, Laura Bailey, Janina Gavankar"],
+      ["0IIo5oiTQRYjYNA4XIlSeC", "The Trial", "Austin Wintory, Tripod, Laura Bailey, Felicia Day, Merle Dandridge, Rahul Kohli, Mary Elizabeth McGlynn"]
+    ]
+  },
+  {
+    "game": "Assassin's Creed Valhalla",
+    "source": "https://open.spotify.com/album/14p9JmhV36K6jzhyqrXmUl",
+    "recordings": [
+      ["7LxvItWpYBe8P4LKVANQoF", "Assassin's Creed Valhalla Main Theme (feat. Einar Selvik)", "Sarah Schachner, Jesper Kyd, Einar Selvik"],
+      ["4KGBWDwNIQPFzU9xXaRSuE", "Out of the North", "Jesper Kyd"],
+      ["1BOfqv8W4THJk9d5mvaLdV", "Ezio's Family - Ascending to Valhalla (feat. Einar Selvik)", "Jesper Kyd, Einar Selvik"]
+    ]
+  },
+  {
+    "game": "Mass Effect 2",
+    "source": "https://open.spotify.com/album/57kGwtJmh8L9k7GxYDyerR",
+    "recordings": [
+      ["7vaqp7l0F9rc6JjQ0TnPOT", "The Illusive Man", "Jack Wall"],
+      ["04l9iySl6if7F8ru7D63Ns", "The Normandy Reborn", "Jack Wall"],
+      ["5aZGe3PGEfGnKZOOty7Keg", "Suicide Mission", "Jack Wall"]
+    ]
+  },
+  {
+    "game": "Uncharted 4: A Thief's End",
+    "source": "https://open.spotify.com/album/2jPRHN04Gcaj6GBnW1jOUW",
+    "recordings": [
+      ["3uzQC9S17ShcnURJlQfR14", "A Thief's End", "Henry Jackman"],
+      ["3m8FHmWMmzGKJwkMVSBgXW", "A Normal Life", "Henry Jackman"],
+      ["3PXFXPVeBAroVQPRfh5yNx", "Epilogue", "Henry Jackman"]
+    ]
+  },
+  {
+    "game": "The Elder Scrolls V: Skyrim",
+    "source": "https://open.spotify.com/album/25r7pEf31viAbsoVHC6bQ4",
+    "recordings": [
+      ["2gaZJDgE71VL9PzzUUlpMg", "Dragonborn", "Jeremy Soule"],
+      ["2rtFUTZLSQ7cECBXfUOgJe", "Far Horizons", "Jeremy Soule"],
+      ["5fHgBb5r91Jmdr8Q7dwmad", "Secunda", "Jeremy Soule"]
+    ]
+  },
+  {
+    "game": "Titanfall 2",
+    "source": "https://open.spotify.com/album/5TydVczo6Iu2AkY91tvJZ7",
+    "recordings": [
+      ["5TVWA8vSuV1vLH9VuENyb1", "BT-7274", "Stephen Barton, EA Games Soundtrack"],
+      ["4nuOOnaK2dSG5ZnLzZBXbI", "Effect and Cause", "Stephen Barton, EA Games Soundtrack"],
+      ["5A6sYXduAJ4K1yI7FXKSmN", "Trust Me", "Stephen Barton, EA Games Soundtrack"]
+    ]
+  },
+  {
+    "game": "Hyper Light Drifter",
+    "source": "https://open.spotify.com/album/358HhLekPvkg13A1dDPfhT",
+    "recordings": [
+      ["4J8rl3iuh7Dw9F0JI3OJKt", "Vignette: Panacea", "Disasterpeace"],
+      ["2trHjktny14AoWY2XxdDQv", "The Midnight Wood", "Disasterpeace"],
+      ["6MZ1AKHEOGdi9b6IqErbJu", "Panacea", "Disasterpeace"]
+    ]
+  },
+  {
+    "game": "Pyre",
+    "source": "https://open.spotify.com/album/6Q55ods6yVhg1035RgH2kU",
+    "recordings": [
+      ["4IRpbTrTCHkP3aeRO48tZs", "In the Flame (feat. Ashley Barrett)", "Darren Korb, Ashley Barrett"],
+      ["2iEp3xkGgZuaHQLxIC8Zld", "Path to Glory", "Darren Korb"],
+      ["2wbXDROeNnzPmJ6zoDCQqB", "Bound Together (feat. Ashley Barrett)", "Darren Korb, Ashley Barrett"]
+    ]
+  },
+  {
+    "game": "Risk of Rain 2",
+    "source": "https://open.spotify.com/album/3eFWXLdogrCHW11f8ZQLoa",
+    "recordings": [
+      ["0Q4NqUpiuOnQxYOGjnbuCh", "Risk of Rain 2", "Chris Christodoulou"],
+      ["0ViueDwpuVR94Ny75ItU1P", "Terra Pluviam", "Chris Christodoulou"],
+      ["5KEoPtv1mCNpF9Ne75kozY", "The Rain Formerly Known as Purple", "Chris Christodoulou"]
+    ]
+  },
+  {
+    "game": "ABZÛ",
+    "source": "https://open.spotify.com/album/163rlW0yY6SUBETXD1tXFs",
+    "recordings": [
+      ["0vC5xuAoXxXFwTPTtn657e", "To Know, Water", "Austin Wintory"],
+      ["5XBijylkL6QWeJp8W5wb4Y", "Seriola Lalandi", "Austin Wintory"],
+      ["53nHqjRFd36TzQoqcqSotY", "Their Waters Were Mingled Together", "Austin Wintory"]
+    ]
+  },
+  {
+    "game": "Bastion",
+    "source": "https://open.spotify.com/album/2r4a3PREYIRF2QdbcPnrEO",
+    "recordings": [
+      ["4lkq5v8nVr5feDwYWCDjwr", "In Case of Trouble", "Darren Korb"],
+      ["5DutiJxznQmcV5a5a1zfRW", "Build That Wall (Zia's Theme)", "Darren Korb"],
+      ["4wsxtmLm89JBwWWAMKLxf2", "Setting Sail, Coming Home (End Theme)", "Darren Korb"]
+    ]
+  },
+  {
+    "game": "Transistor",
+    "source": "https://open.spotify.com/album/3B0PgLmgaW0gJth55ApWbw",
+    "recordings": [
+      ["4zmT3KiW5UVfzGSIkYbs0y", "Old Friends", "Darren Korb"],
+      ["4Tm7vJMSIcb8FcrLsLnirt", "The Spine (feat. Ashley Barrett)", "Darren Korb, Ashley Barrett"],
+      ["3deUFJzGwnWTsTel4EeEeV", "Paper Boats (feat. Ashley Barrett)", "Darren Korb, Ashley Barrett"]
+    ]
+  },
+  {
+    "game": "It Takes Two",
+    "source": "https://open.spotify.com/album/1RVUhqrZ6vEkghRDhe76qV",
+    "recordings": [
+      ["4qzz31heB1DdB1234e9jr4", "It Takes Two Theme", "Kristofer Eng"],
+      ["4q4gH5vv513BuwjbzPgVJn", "Audio Surf", "Gustaf Grefberg"],
+      ["1QE4NlqCrjVoR2EBfcLEn0", "Rose", "Kristofer Eng"]
+    ]
+  },
+  {
+    "game": "Returnal",
+    "source": "https://open.spotify.com/album/4HeEMmLYG3aP1tlOTih23m",
+    "recordings": [
+      ["1Ex17bB1XYY0bd7XGzTvdC", "The Crash", "Bobby Krlic"],
+      ["1TdbweqOvtgUWBj0WhQf7a", "Helios", "Bobby Krlic"],
+      ["4GqXJeiWYGRxGoxZmdlsPf", "Dream Already Seen", "Bobby Krlic"]
+    ]
+  },
+  {
+    "game": "DEATHLOOP",
+    "source": "https://open.spotify.com/album/2VNdSDOOqN9f1uFHrZt75y",
+    "recordings": [
+      ["551SuXC0Qw4Lzkcq6WIJ0I", "Welcome to Blackreef", "Tom Salta, Aeralie Brighton, Various Artists"],
+      ["7wpz3HiLnBIA2oLvPNcEFA", "Menu (Break the Loop)", "Tom Salta, Various Artists"],
+      ["3RRCCZAmzc9pXytGvYTWq8", "Déjà Vu", "Sencit, Various Artists, FJØRA"]
+    ]
+  },
+  {
+    "game": "Minecraft",
+    "source": "https://open.spotify.com/album/3Gt7rOjcZQoHCfnKl5AkK7",
+    "recordings": [
+      ["4NsPgRYUdHu2Q5JRNgXYU5", "Sweden", "C418"],
+      ["1tinoQpYXzpZDrb0BjK1e7", "Wet Hands", "C418"],
+      ["6xwhCiWXREsAIQVZqHswVw", "Minecraft", "C418"]
+    ]
+  },
+  {
+    "game": "Final Fantasy X",
+    "source": "https://open.spotify.com/album/5rsJCTSppss2cccM8a9V0u",
+    "recordings": [
+      ["5NP9bhvIp2XGY3Xl0ICAub", "Zanarkand", "Nobuo Uematsu"],
+      ["6Q4nNB7exf30TTt2SdhPAb", "Besaid", "Masashi Hamauzu"],
+      ["3Y9niDtvTxk0efj8IUQb9z", "SUTEKI DA NE (Isn't It Wonderful?) - Orchestra Version", "RIKKI"]
+    ]
+  },
+  {
+    "game": "Journey",
+    "source": "https://open.spotify.com/album/0ndOKj9ShVUgDc2UiR8b2M",
+    "recordings": [
+      ["6zcP5A5Xv6bvCUpwXrswKa", "Nascence", "Austin Wintory"],
+      ["5siZAu2vXYYK1kwD8HMBCq", "Apotheosis", "Austin Wintory"],
+      ["4aXOFlciX7kvfAenBGBs4W", "I Was Born for This", "Austin Wintory"]
+    ]
+  },
+  {
+    "game": "Hollow Knight",
+    "source": "https://open.spotify.com/album/2eWzQP7WEiAEhbg7HHIHR9",
+    "recordings": [
+      ["087Q4evD1zOxMsK5uO2Y3M", "Dirtmouth", "Christopher Larkin"],
+      ["3qVdUR2NQHvGVIZpJdBGaF", "City of Tears", "Christopher Larkin"],
+      ["5F39n4PsVWDiin1qWvDxjW", "Hollow Knight", "Christopher Larkin"]
+    ]
+  },
+  {
+    "game": "Celeste",
+    "source": "https://open.spotify.com/album/5OZHQ7KG8k04IOkF50fACO",
+    "recordings": [
+      ["03EyMyy76ZYLUh3lvGrNgE", "First Steps", "Lena Raine"],
+      ["1ugKYT4OfPyp4KFovrk4UL", "Resurrections", "Lena Raine"],
+      ["11x1BI4T2OBW0LMEUUyXNI", "Quiet and Falling", "Lena Raine"]
+    ]
+  },
+  {
+    "game": "传送门 2",
+    "source": "https://open.spotify.com/album/584Igcr5ixQUeE4rHIPN9c",
+    "recordings": [
+      ["5OdZJPQCR624D4yq7UVUNx", "Science Is Fun", "Aperture Science Psychoacoustic Laboratories"],
+      ["5hWsHWsEm32fLp1PJrlJCX", "The Future Starts With You", "Aperture Science Psychoacoustic Laboratories"],
+      ["41fKYXmhvP72hbhvFvjSNe", "Want You Gone", "Aperture Science Psychoacoustic Laboratories"]
+    ]
+  },
+  {
+    "game": "Chrono Trigger",
+    "source": "https://open.spotify.com/album/43WD2x17uM3LAAgKIxExlZ",
+    "recordings": [
+      ["1i7WCV3qVAg4QA0RdkYGLM", "やすらぎの日々", "Yasunori Mitsuda"],
+      ["5FRJEAMIv1bKEC6QFocGG0", "風の憧憬", "Yasunori Mitsuda"],
+      ["3XZtk9qIPLeATir3MdnsQp", "時の回廊", "Yasunori Mitsuda"]
+    ]
+  }
+]
