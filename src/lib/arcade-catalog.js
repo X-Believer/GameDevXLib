@@ -39,9 +39,9 @@ export const arcadeCatalog = [
     summary:['旋转四格拼块，填满并消除整条横行。','Rotate four-square pieces to fill and clear entire rows.'],
     keys:['← / → 平移，↑ / Z 顺转 / 逆转，↓ 软降，空格硬降，C 暂存。填满一整横行即可消除，每消 10 行会加速。','Use Left / Right to move, Up / Z to rotate clockwise / counterclockwise, Down to soft drop, Space to hard drop and C to hold. Every ten full rows cleared increases the speed.'],
     actions:['left','rotateLeft','up','right','down','action','hold'],
-    rotateLeft:['逆转','Rotate left'],
-    up:['顺转','Rotate right'],
-    action:['落到底','Drop'],
+    rotateLeft:['逆转','Rotate left','↶'],
+    up:['顺转','Rotate right','↷'],
+    action:['落到底','Drop','⇊'],
     hold:['暂存','Hold'],
   },
   {

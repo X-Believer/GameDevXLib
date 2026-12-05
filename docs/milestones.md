@@ -236,3 +236,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.11.3](https://github.com/X-Believer/GameDevXLib/tree/v5.11.3)**　打开游戏磁带即显示可操作界面。宽屏左侧游玩，右侧显示经典介绍和会话按钮；竖屏上下排列。
 
 **[v5.11.4](https://github.com/X-Believer/GameDevXLib/tree/v5.11.4)**　恢复小游戏速览左侧的三维磁带，只在右侧内容框内分栏。保留游戏直接载入和继续、重开操作。
+
+**[v5.11.5](https://github.com/X-Believer/GameDevXLib/tree/v5.11.5)**　收紧速览面板。手机横屏让棋盘与控制区各占自己的空间，介绍在右栏独立滚动。

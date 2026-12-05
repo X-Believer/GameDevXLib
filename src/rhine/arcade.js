@@ -6,6 +6,7 @@ import './arcade.css';
 
 const language = isEnglish ? 1 : 0;
 const text = (zh,en) => isEnglish ? en : zh;
+const sessionGlyph = symbol => '<span class="arcade-session-glyph" aria-hidden="true">'+symbol+'</span>';
 const movements = {
   left:['向左','Left','←'],right:['向右','Right','→'],
   up:['向上','Up','↑'],down:['向下','Down','↓'],
@@ -31,24 +32,27 @@ export function mountArcade(host, gameId) {
     '<div class="arcade-play">' +
       '<section class="arcade-field" aria-labelledby="preview-title">' +
         '<p data-score></p>' +
-        '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
-        '<div class="arcade-cards" hidden></div>' +
-        '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
-        '<p class="arcade-result" role="status"></p>' +
+        '<div class="arcade-board">' +
+          '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
+          '<div class="arcade-cards" hidden></div>' +
+          '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
+        '</div>' +
         '<div class="arcade-controls" aria-label="'+text('游戏操作','Game controls')+'"></div>' +
+        '<p class="arcade-result" role="status"></p>' +
       '</section>' +
       '<aside class="arcade-guide" aria-labelledby="arcade-classic-title">' +
         '<div class="arcade-session">' +
-          '<button type="button" data-action="back">'+text('返回磁带','Back to tapes')+'</button>' +
-          '<button type="button" data-arcade-pause>'+text('继续','Resume')+'</button>' +
-          '<button type="button" data-arcade-reset>'+text('重新开始','Restart')+'</button>' +
+          '<button type="button" data-action="back">'+sessionGlyph('←')+'<span class="arcade-session-label">'+text('返回磁带','Back to tapes')+'</span></button>' +
+          '<button type="button" data-arcade-pause>'+sessionGlyph('▶')+'<span class="arcade-session-label"></span></button>' +
+          '<button type="button" data-arcade-reset>'+sessionGlyph('↻')+'<span class="arcade-session-label">'+text('重新开始','Restart')+'</span></button>' +
           '<button type="button" data-arcade-card-mode hidden></button>' +
         '</div>' +
-        '<h3 id="arcade-classic-title">'+text('经典游戏介绍','About the classic')+'</h3>' +
-        '<p data-classic-intro></p>' +
-        '<a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a>' +
-        '<p data-instructions></p>' +
-
+        '<div class="arcade-guide-copy">' +
+          '<h3 id="arcade-classic-title">'+text('经典游戏介绍','About the classic')+'</h3>' +
+          '<p data-classic-intro></p>' +
+          '<a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a>' +
+          '<p data-instructions></p>' +
+        '</div>' +
       '</aside>' +
     '</div>';
   const canvas=host.querySelector('canvas');
@@ -59,10 +63,17 @@ export function mountArcade(host, gameId) {
   const result=host.querySelector('.arcade-result');
   const score=host.querySelector('[data-score]');
   const pause=host.querySelector('[data-arcade-pause]');
+  const pauseLabel=pause.querySelector('.arcade-session-label');
+  const pauseGlyph=pause.querySelector('.arcade-session-glyph');
   const cardMode=host.querySelector('[data-arcade-card-mode]');
   let current, model, frame=0, stamp=0, paused=false, waitingForInput=false;
   const inputs=new Map();
   let twoPlayers=false;
+
+  function showPauseAction(resume) {
+    pauseLabel.textContent=resume?text('继续','Resume'):text('暂停','Pause');
+    pauseGlyph.textContent=resume?'▶':'Ⅱ';
+  }
 
   function refresh() {
     const counts=stats[current.id].map(([field,zh,en])=>text(zh,en)+' '+model[field]+
@@ -136,7 +147,7 @@ export function mountArcade(host, gameId) {
     score.hidden=item.id==='bridge';
     cardMode.hidden=item.id!=='cards';
     pause.disabled=false;
-    pause.textContent=tabletop ? text('继续','Resume') : text('暂停','Pause');
+    showPauseAction(tabletop || waitForInput);
     if(item.id==='cards') {
       cardMode.textContent=twoPlayers?text('双人模式','Two players'):text('单人模式','Solo');
       cardMode.setAttribute('aria-pressed',String(twoPlayers));
@@ -172,7 +183,6 @@ export function mountArcade(host, gameId) {
     }
     if (model?.live && waitForInput) {
       paused=waitingForInput=true;
-      pause.textContent=text('继续','Resume');
     }
     if(model && item.id!=='bridge') { refresh();schedule(); }
     if (!waitForInput) focusGame();
@@ -191,7 +201,7 @@ export function mountArcade(host, gameId) {
     paused=!paused;
     stopFrame();
     releaseInputs();
-    pause.textContent=paused?text('继续','Resume'):text('暂停','Pause');
+    showPauseAction(paused);
     result.textContent=paused?text('已暂停。','Paused.'):'';
     if (!paused) {
       focusGame(true);

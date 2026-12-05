@@ -188,19 +188,68 @@
   #stage[data-layout="portrait"] .object-caption { bottom: 70.5%; }
 }
 
+#stage[data-layout="desktop"] #detail-content[data-game-preview] {
+  bottom: auto;
+  max-height: 62.5%;
+}
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content[data-game-preview] {
   bottom: calc(var(--bottom-edge) + 62px);
 }
+#stage[data-layout="portrait"] #detail-content[data-game-preview] {
+  container-type: size;
+}
+#stage #detail-content[data-game-preview] .preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding-block: 9px;
+}
+#stage #detail-content[data-game-preview] h2 {
+  margin: 0;
+  font-size: clamp(21px, 2vw, 32px);
+  order: -1;
+}
+#detail-content[data-game-preview] .preview-section { gap: 8px; }
 #detail-content .arcade-load-status { margin-block: 12px; }
 #detail-content .arcade-load-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #detail-content [data-action="retry-game"][hidden] { display: none; }
 
 @media (max-height: 480px) and (orientation: landscape) {
+  #stage[data-layout="compact"] #detail-content[data-game-preview] {
+    --preview-gutter: 10px;
+    left: 50%;
+    width: auto;
+    right: var(--edge);
+    top: 50px;
+    bottom: calc(var(--landscape-footer-inset, var(--bottom-edge)) + 52px);
+  }
   #stage[data-layout="compact"] #detail-content[data-game-preview] .preview-header {
-    display: flex; flex-direction: row-reverse; align-items: center;
-    justify-content: space-between; gap: 12px; padding-block: 5px;
+    flex: none;
+    padding-block: 4px;
   }
   #stage[data-layout="compact"] #detail-content[data-game-preview] h2 {
-    margin: 0; font-size: 20px;
+    font-size: 20px;
+  }
+  #detail-content[data-game-preview] .preview-scroll:has(.arcade-play) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 6px;
+  }
+  #detail-content[data-game-preview] .preview-scroll:has(.arcade-play) #archive-arcade {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+@media (max-height: 360px) and (orientation: landscape) {
+  #stage[data-layout="compact"][data-mode="detail"]:has(#detail-content[data-game-preview]) .system-nav {
+    visibility: hidden;
+  }
+  #stage[data-layout="compact"] #detail-content[data-game-preview] {
+    top: max(12px, env(safe-area-inset-top));
   }
 }

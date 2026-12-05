@@ -116,6 +116,12 @@ try {
   await back();
 
   await pick('stack');
+  const panelGap=await dialog.evaluate(host=>{
+    const pane=host.closest('#detail-content').getBoundingClientRect();
+    const game=host.querySelector('.arcade-play').getBoundingClientRect();
+    return pane.bottom-game.bottom;
+  });
+  assert(panelGap>=0 && panelGap<=22,'The desktop game panel has excess height');
   await desktop.keyboard.press('c');
   await desktop.keyboard.press('z');
   await desktop.keyboard.press('Space');
@@ -212,5 +218,37 @@ try {
   await close(phone).tap();
   await opening(phone).waitFor({state:'hidden'});
   await phone.close();
-  console.log('Verified six playable games, bridge auction and play, one-click tape entry, the two-column preview, keyboard, touch, bilingual UI and return to the same archive.');
+
+  for(const [width,height,locale] of [[844,390,''],[667,375,'en/'],[568,320,''],[320,640,'']]) {
+    const compact=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    await compact.goto(route(locale)+'&record=arcade-stack');
+    await compact.locator('#archive-ui .read-file').tap();
+    await board(compact).waitFor();
+    await compact.waitForFunction(()=>Number(document.querySelector('#detail-content').style.opacity)>.99);
+    const layout=await opening(compact).evaluate(host=>{
+      const pane=host.closest('#detail-content').getBoundingClientRect();
+      const footer=document.querySelector('.system-footer').getBoundingClientRect();
+      const controls=[...host.querySelectorAll('.arcade-controls button')];
+      const inFront=element=>{
+        const {x,y,width,height,bottom}=element.getBoundingClientRect();
+        const target=document.elementFromPoint(x+width/2,y+height/2);
+        return bottom<=pane.bottom && element.contains(target);
+      };
+      const canvas=host.querySelector('canvas').getBoundingClientRect();
+      return {controls:controls.length,reachable:controls.every(inFront),
+        guide:[...host.querySelectorAll('.arcade-session button:not([hidden]), #arcade-classic-title')].every(inFront),
+        footerGap:footer.top-pane.bottom,boardHeight:canvas.height};
+    });
+    assert(layout.controls===7 && layout.reachable && layout.footerGap>=-1 && layout.boardHeight>=42,
+      `${width}×${height}: ${JSON.stringify(layout)}`);
+    if(width>height) assert(layout.guide,`${width}×${height}: the guide or its actions are obstructed`);
+    await opening(compact).locator('[data-arcade-action=action]').tap();
+    await compact.waitForFunction(()=>/(?:分数|Score) [1-9]/.test(document.querySelector('[data-score]').textContent));
+    assert.equal(await compact.locator('#detail-content .preview-scroll').evaluate(node=>node.scrollTop),0);
+    await compact.keyboard.press('Escape');
+    await compact.waitForFunction(()=>window.rhine.stats().mode==='archive');
+    await compact.locator('.system-nav').waitFor({state:'visible'});
+    await compact.close();
+  }
+  console.log('Verified six playable games, bridge auction and play, one-click tape entry, compact and split previews, keyboard, touch, bilingual UI and return to the same archive.');
 } finally {await browser.close();}
