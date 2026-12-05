@@ -12,7 +12,9 @@ export interface ArchiveRecord {
   abstract: string;
   source: string;
   sourceLabel?: string;
-  href: string;
+  href?: string;
+  game?: string;
+  directory?: boolean;
   keywords: string;
   headings: { text: string; href: string }[];
   passages: { heading: string; text: string; href: string; citation?: { label: string; href: string } }[];
@@ -20,25 +22,22 @@ export interface ArchiveRecord {
 
 interface Catalog {
   records: ArchiveRecord[];
-  categories: string[];
   columns: string[];
-  portfolioCount: number;
-  appreciationCount: number;
+  columnIds: string[];
 }
 
 export let records: ArchiveRecord[] = [];
 export let categories: string[] = [];
 export let archiveColumns: string[] = [];
-export let portfolioCount = 0;
-export let appreciationCount = 0;
+export let archiveColumnIds: string[] = [];
 let lanes: number[][] = [];
 const locations = new Map<number, {lane: number; row: number; slot: number}>();
 let pending: Promise<void> | undefined;
 let retry = false;
 
 function install(content: Catalog) {
-  if (!Array.isArray(content?.records) || !Array.isArray(content.categories) ||
-      !Array.isArray(content.columns) || content.columns.length !== 5)
+  if (!Array.isArray(content?.records) || !Array.isArray(content.columns) ||
+      !Array.isArray(content.columnIds) || content.columns.length !== content.columnIds.length)
     throw new Error("Invalid archive catalog.");
   const byLane = content.columns.map(() => [] as number[]);
   content.records.forEach((record, index) => {
@@ -55,10 +54,9 @@ function install(content: Catalog) {
     locations.set(index, { lane, row, slot: lane * 32 + (row % 32) });
   }));
   records = content.records;
-  categories = ["全部档案", ...content.categories, ...(content.appreciationCount ? ["游戏鉴赏"] : [])];
+  categories = ["全部档案", ...content.columns];
   archiveColumns = content.columns;
-  portfolioCount = content.portfolioCount ?? 0;
-  appreciationCount = content.appreciationCount ?? 0;
+  archiveColumnIds = content.columnIds;
   lanes = byLane;
 }
 

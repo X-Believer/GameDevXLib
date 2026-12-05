@@ -564,9 +564,15 @@ button {
   left: 60px;
   bottom: 264px;
   font-size: max(13px, var(--terminal-min-text, 0px));
+  max-width: 43%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 8px;
+  background: #11191f;
   color: #fff;
-  text-shadow: 0 1px 4px #0b1117;
-  letter-spacing: 1px;
+  font-weight: 600;
+  letter-spacing: .04em;
 }
 .system-footer {
   position: absolute;

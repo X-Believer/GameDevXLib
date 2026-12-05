@@ -2,6 +2,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve, relative, sep } from "node:path";
 import assert from "node:assert/strict";
+import { arcadeCatalog } from "../src/lib/arcade-catalog.js";
 const dist = resolve("dist");
 const base = "/GameDevXLib/";
 const host = "https://x-believer.github.io";
@@ -98,9 +99,22 @@ for (const lang of ["zh", "en"]) {
   const raw = await readFile(resolve(localeDir, catalogFile));
   const fingerprint = createHash("sha256").update(raw).digest("hex");
   assert.equal(catalogFile, "catalog/" + fingerprint + ".json", "Archive catalog fingerprint mismatch");
-  const { records } = JSON.parse(raw);
-  assert.deepEqual(records.map(record => record.id + ".md").sort(), [...notes].sort(), "Archive and article IDs differ");
-  for (const record of records) {
+  const { records, columns, columnIds } = JSON.parse(raw);
+  assert.equal(columns.length, 8);
+  assert.deepEqual(columnIds.slice(-3), ["game-appreciation", "portfolio", "arcade"]);
+  assert.ok(columns.every(column => records.some(record => record.category === column)));
+  const articles = records.filter(record => !record.game && !record.directory);
+  const games = records.filter(record => record.game);
+  assert.deepEqual(games.map(record => record.game), arcadeCatalog.map(game => game.id));
+  assert.ok(games.every(record => record.category === columns[7] && !record.href));
+  assert.ok(articles.filter(record => record.kind === "游戏鉴赏").every(record => record.category === columns[5]));
+  for (const record of records.filter(record => record.directory)) {
+    assert.equal(record.category, columns[6]);
+    assert.equal(record.href, localeBase + "portfolio/");
+    assert.ok(cache.has(resolve(localeDir,"portfolio","index.html")));
+  }
+  assert.deepEqual(articles.map(record => record.id + ".md").sort(), [...notes].sort(), "Archive and article IDs differ");
+  for (const record of articles) {
     const article = cache.get(resolve(localeDir, "notes", record.id, "index.html"));
     assert.ok(article, record.href);
     assert.ok(article.includes('lang="' + (lang === 'zh' ? 'zh-CN' : 'en') + '"'), record.href);

@@ -25,6 +25,8 @@ const profiles: ReelProfile[] = [
   [0, 0, 4, .080, 4, .043, .2],  // learning trail
   [0, 0, 0, 0, 18, .060, .3],    // industry reporting
   [0, 0, 6, .054, 12, .048, .19], // game appreciation
+  [8, .72, 0, 0, 16, .046, .25], // portfolio
+  [0, 0, 8, .07, 4, .065, .21],  // mini games
 ];
 
 function setProfile(mesh: THREE.Mesh, profile: ReelProfile) {

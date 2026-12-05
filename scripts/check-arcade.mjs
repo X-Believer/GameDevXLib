@@ -8,16 +8,31 @@ const { chromium } = createRequire(import.meta.url)(values.playwright || 'playwr
 const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
 const route = (locale='') => new URL(locale+'?mode=3d&scene=archive',site).href;
 const shelf = page => page.locator('[data-arcade-shelf]');
-const opening = page => page.locator('#archive-arcade[open]');
+const opening = page => page.locator('#detail-content #archive-arcade');
 const score = page => page.locator('#archive-arcade [data-score]');
 const board = page => page.locator('#archive-arcade canvas');
 const next = page => page.locator('[data-spine-step="1"]');
-const close = page => page.locator('[data-arcade-close]');
+const close = page => opening(page).locator('[data-action=back]');
 const isArcadeChunk = url => /\/_astro\/arcade\.[^/?]+\.js/.test(url);
 async function reveal(page) {
   await page.locator('.spine-tab').first().waitFor();
   for (let i=0;i<7 && !await shelf(page).isVisible();i++) await next(page).click();
   await shelf(page).waitFor();
+}
+
+async function chooseTape(page,id,touch=false) {
+  const record='arcade-'+id;
+  const advance=page.locator('.archive-navigation [data-action=next]');
+  for (let i=0;i<6 && await page.evaluate(()=>window.rhine.stats().selected)!==record;i++) {
+    if(touch) await advance.tap(); else await advance.click();
+  }
+  assert.equal(await page.evaluate(()=>window.rhine.stats().selected),record);
+  assert.equal(await page.evaluate(()=>window.rhine.stats().selectedLane),7);
+  const preview=page.locator('#archive-ui .read-file');
+  if(touch) await preview.tap(); else await preview.click();
+  const start=opening(page).locator('[data-action=play-game]');
+  await start.waitFor();
+  return start;
 }
 
 try {
@@ -28,24 +43,25 @@ try {
   await desktop.goto(route());
   await reveal(desktop);
   assert(!requests.some(isArcadeChunk),'game code loaded before opening the games');
-  const selected=await desktop.evaluate(()=>window.rhine.stats().selected);
   await shelf(desktop).click();
+  assert.equal(await desktop.evaluate(()=>window.rhine.stats().mode),'archive');
+  assert.equal(await desktop.evaluate(()=>window.rhine.stats().selected),'arcade-maze');
+  assert.equal(await desktop.locator('#record-full').isVisible(),false);
+  assert.match(await shelf(desktop).locator('small').textContent(),/^6/);
   const dialog=opening(desktop);
-  await dialog.waitFor();
-  assert(requests.some(isArcadeChunk),'no separate games chunk requested');
-  assert.equal(await dialog.locator('[data-game]').count(),6);
-  const shelfFrames=await desktop.evaluate(()=>window.rhine.stats().renderedFrames);
-  assert(Number.isInteger(shelfFrames));
-
   await desktop.evaluate(()=>{ window.originalGameRandom=Math.random; Math.random=()=>.5; });
   const classics = {
     maze:'吃豆人', runner:'小恐龙跑酷', defense:'外星侵略者', stack:'俄罗斯方块', cards:'记忆翻牌', bridge:'桥牌',
   };
   const pick=async id=>{
-    const tile=dialog.locator('[data-game="'+id+'"]');
-    assert.equal(await tile.locator('strong').textContent(),classics[id]);
-    await tile.click();
-    await dialog.getByRole('heading',{name:classics[id],exact:true}).waitFor();
+    const start=await chooseTape(desktop,id);
+    if(id==='maze') assert(!requests.some(isArcadeChunk),'game code loaded before pressing Start');
+    await start.click();
+    await desktop.getByRole('heading',{name:classics[id],exact:true}).waitFor();
+    await dialog.locator('[data-instructions]').waitFor();
+    assert(requests.some(isArcadeChunk),'no separate games chunk requested');
+    assert.equal(await dialog.evaluate(node=>Boolean(node.closest('#detail-content'))),true);
+    assert.equal(await desktop.locator('dialog#archive-arcade').count(),0);
     assert.match(await dialog.locator('[data-instructions]').textContent(),/^本站玩法/);
     const intro=dialog.getByText('经典游戏介绍',{exact:true});
     await intro.press('Space');
@@ -59,7 +75,11 @@ try {
     await source.waitFor({state:'hidden'});
     if(live) await dialog.getByRole('button',{name:'继续',exact:true}).click();
   };
-  const back=()=>dialog.locator('[data-arcade-back]').click();
+  const back=async ()=>{
+    await close(desktop).click();
+    await desktop.waitForFunction(()=>window.rhine.stats().mode==='archive');
+    assert.equal(await dialog.locator('.arcade-play').count(),0);
+  };
   await pick('maze');
   assert.match(await score(desktop).textContent(),/分数 0.*剩余豆子 \d+.*生命 3.*关卡 1/);
   assert.equal(await board(desktop).getAttribute('width'),'360');
@@ -77,7 +97,7 @@ try {
   assert.equal(await score(desktop).textContent(),paused);
   await dialog.locator('[data-arcade-pause]').click();
   await desktop.waitForFunction(previous=>document.querySelector('[data-score]').textContent!==previous,paused);
-  assert.equal(await desktop.evaluate(()=>window.rhine.stats().renderedFrames),shelfFrames,'WebGL continued drawing behind the game');
+  assert(await desktop.locator('#three-scene canvas').isVisible(),'The physical cassette vanished during play');
   await back();
 
   await pick('defense');
@@ -143,9 +163,9 @@ try {
   await desktop.evaluate(()=>{ Math.random=window.originalGameRandom; });
   await desktop.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});
-  assert.equal(await desktop.evaluate(()=>window.rhine.stats().selected),selected);
-  assert.equal(await shelf(desktop).evaluate(button=>document.activeElement===button),true);
-  assert.equal(await desktop.evaluate(()=>document.documentElement.hasAttribute('data-arcade-open')),false);
+  assert.equal(await desktop.evaluate(()=>window.rhine.stats().selected),'arcade-bridge');
+  assert.equal(await desktop.locator('#archive-ui .read-file').evaluate(button=>document.activeElement===button),true);
+  assert.equal(await dialog.locator('.arcade-play').count(),0);
   await desktop.close();
 
   const phone=await browser.newPage({
@@ -154,9 +174,8 @@ try {
   await phone.goto(route('en/'));
   await reveal(phone);
   await shelf(phone).tap();
-  await opening(phone).getByRole('heading',{name:'Mini games',exact:true}).waitFor();
-  await opening(phone).locator('[data-game=maze]').tap();
-  await opening(phone).getByRole('heading',{name:'PAC-MAN',exact:true}).waitFor();
+  await (await chooseTape(phone,'maze',true)).tap();
+  await phone.getByRole('heading',{name:'PAC-MAN',exact:true}).waitFor();
   const phoneIntro=opening(phone).getByText('About the classic',{exact:true});
   await phoneIntro.tap();
   const phoneDescription=opening(phone).locator('[data-classic-intro]');
@@ -168,17 +187,21 @@ try {
   await controls.locator('[data-arcade-action=left]').tap();
   await phone.waitForFunction(()=>/Score [2-9]\d/.test(document.querySelector('[data-score]').textContent));
   assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
-  await opening(phone).locator('[data-arcade-back]').tap();
-  await opening(phone).locator('[data-game=runner]').tap();
+  await close(phone).tap();
+  await (await chooseTape(phone,'runner',true)).tap();
   await controls.getByRole('button',{name:'Jump'}).tap();
   await controls.getByRole('button',{name:'Duck'}).tap();
-  await opening(phone).locator('[data-arcade-back]').tap();
-  await opening(phone).locator('[data-game=bridge]').tap();
-  await opening(phone).getByRole('heading',{name:'Contract Bridge',exact:true}).waitFor();
+  await close(phone).tap();
+  await (await chooseTape(phone,'bridge',true)).tap();
+  await phone.getByRole('heading',{name:'Contract Bridge',exact:true}).waitFor();
   await opening(phone).locator('.bridge-calls').waitFor();
   assert(await opening(phone).evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+  assert(await opening(phone).evaluate(node=>
+    node.closest('#detail-content').getBoundingClientRect().bottom <=
+    document.querySelector('.system-footer').getBoundingClientRect().top+1),
+    'The mobile game area overlaps the archive toolbar');
   await close(phone).tap();
   await opening(phone).waitFor({state:'hidden'});
   await phone.close();
-  console.log('Verified six playable games, bridge auction and play, lazy loading, paused 3D rendering, keyboard, touch, bilingual UI and return to the same archive.');
+  console.log('Verified six playable games, bridge auction and play, lazy loading, games inside the cassette preview, keyboard, touch, bilingual UI and return to the same archive.');
 } finally {await browser.close();}

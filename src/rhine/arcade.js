@@ -22,71 +22,42 @@ const stats = {
   cards:[['score','已配对','Matched'],['value','尝试次数','Attempts']],
 };
 
-let instance;
-export function openArcade(opener) {
-  instance ??= createArcade();
-  instance.open(opener);
-}
-
-function createArcade() {
-  const dialog=document.createElement('dialog');
-  dialog.id='archive-arcade';
-  dialog.setAttribute('aria-labelledby','arcade-title');
-  dialog.innerHTML =
-    '<header><h2 id="arcade-title">'+text('小游戏','Mini games')+'</h2>' +
-    '<button type="button" data-arcade-close aria-label="'+text('关闭小游戏','Close mini games')+'">×</button></header>' +
-    '<ul class="arcade-menu"></ul>' +
-    '<section class="arcade-play" hidden aria-labelledby="arcade-game">' +
-      '<div class="arcade-top"><h3 id="arcade-game"></h3><p data-score></p></div>' +
-      '<div class="arcade-guide"><p data-instructions></p>' +
-        '<details class="arcade-classic"><summary>'+text('经典游戏介绍','About the classic')+'</summary>' +
-        '<p data-classic-intro></p><a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a></details></div>' +
+export function mountArcade(host, gameId) {
+  const game=arcadeCatalog.find(item=>item.id===gameId);
+  if (!game) throw new Error('Unknown arcade game: '+gameId);
+  const lifetime=new AbortController();
+  const options={signal:lifetime.signal};
+  host.innerHTML =
+    '<section class="arcade-play" aria-labelledby="preview-title">' +
+      '<p data-score></p>' +
       '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
       '<div class="arcade-cards" hidden></div>' +
       '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
       '<p class="arcade-result" role="status"></p>' +
       '<div class="arcade-controls" aria-label="'+text('游戏操作','Game controls')+'"></div>' +
+      '<div class="arcade-guide"><p data-instructions></p>' +
+        '<details class="arcade-classic"><summary>'+text('经典游戏介绍','About the classic')+'</summary>' +
+        '<p data-classic-intro></p><a data-classic-source target="_blank" rel="noopener">'+text('原作或规则资料 ↗','Original game or rules ↗')+'</a></details></div>' +
       '<div class="arcade-session">' +
-        '<button type="button" data-arcade-back>'+text('返回选单','All games')+'</button>' +
+        '<button type="button" data-action="back">'+text('返回磁带','Back to tapes')+'</button>' +
         '<button type="button" data-arcade-pause>'+text('暂停','Pause')+'</button>' +
         '<button type="button" data-arcade-card-mode hidden></button>' +
         '<button type="button" data-arcade-reset>'+text('重新开始','Restart')+'</button>' +
       '</div>' +
     '</section>';
-  document.body.append(dialog);
-
-  const menu=dialog.querySelector('.arcade-menu');
-  const play=dialog.querySelector('.arcade-play');
-  const canvas=dialog.querySelector('canvas');
+  const canvas=host.querySelector('canvas');
   const ctx=canvas.getContext('2d',{alpha:false});
-  const cards=dialog.querySelector('.arcade-cards');
-  const bridge=dialog.querySelector('.arcade-bridge');
-  const controls=dialog.querySelector('.arcade-controls');
-  const result=dialog.querySelector('.arcade-result');
-  const score=dialog.querySelector('[data-score]');
-  const pause=dialog.querySelector('[data-arcade-pause]');
-  const cardMode=dialog.querySelector('[data-arcade-card-mode]');
-  const classic=dialog.querySelector('.arcade-classic');
-  let opener, current, model, frame=0, stamp=0, paused=false;
+  const cards=host.querySelector('.arcade-cards');
+  const bridge=host.querySelector('.arcade-bridge');
+  const controls=host.querySelector('.arcade-controls');
+  const result=host.querySelector('.arcade-result');
+  const score=host.querySelector('[data-score]');
+  const pause=host.querySelector('[data-arcade-pause]');
+  const cardMode=host.querySelector('[data-arcade-card-mode]');
+  const classic=host.querySelector('.arcade-classic');
+  let current, model, frame=0, stamp=0, paused=false;
   const inputs=new Map();
   let twoPlayers=false;
-
-  for (const item of arcadeCatalog) {
-    const li=document.createElement('li');
-    const button=document.createElement('button');
-    button.type='button';
-    button.dataset.game=item.id;
-    const mark=document.createElement('span');
-    mark.className='arcade-icon arcade-icon-'+item.mark;
-    mark.setAttribute('aria-hidden','true');
-    const title=document.createElement('strong');
-    title.textContent=item.title[language];
-    const summary=document.createElement('span');
-    summary.textContent=item.variant[language]+' · '+item.summary[language];
-    button.append(mark,title,summary);
-    li.append(button);
-    menu.append(li);
-  }
 
   function refresh() {
     const counts=stats[current.id].map(([field,zh,en])=>text(zh,en)+' '+model[field]+
@@ -114,7 +85,7 @@ function createArcade() {
 
   function tick(now) {
     frame=0;
-    if (!model?.live || model.end || paused || !dialog.open) return;
+    if (!model?.live || model.end || paused || lifetime.signal.aborted) return;
     if (now-stamp>=31) {
       model.update(Math.min(.065,(now-stamp)/1000));
       stamp=now;
@@ -146,11 +117,10 @@ function createArcade() {
     clear();
     current=item;
     result.textContent='';
-    dialog.querySelector('#arcade-game').textContent=item.title[language];
-    dialog.querySelector('[data-instructions]').textContent=
+    host.querySelector('[data-instructions]').textContent=
       text('本站玩法','Site variant')+' · '+item.variant[language]+' — '+item.keys[language];
-    dialog.querySelector('[data-classic-intro]').textContent=item.intro[language];
-    dialog.querySelector('[data-classic-source]').href=item.source;
+    host.querySelector('[data-classic-intro]').textContent=item.intro[language];
+    host.querySelector('[data-classic-source]').href=item.source;
     classic.open=false;
     controls.replaceChildren();
     canvas.setAttribute('aria-label',item.title[language]);
@@ -196,19 +166,9 @@ function createArcade() {
         controls.append(button);
       }
     }
-    menu.hidden=true;
-    play.hidden=false;
     if(model && item.id!=='bridge') { refresh();schedule(); }
     const first=item.id==='bridge'?bridge:item.id==='cards'?cards.querySelector('button'):canvas;
     first.focus({preventScroll:true});
-  }
-
-  function showMenu() {
-    clear();
-    current=undefined;
-    play.hidden=true;
-    menu.hidden=false;
-    menu.querySelector('button').focus({preventScroll:true});
   }
 
   function togglePause() {
@@ -220,6 +180,7 @@ function createArcade() {
     result.textContent=paused?text('已暂停。','Paused.'):'';
     if (!paused) {
       canvas.focus({preventScroll:true});
+      canvas.scrollIntoView({block:'nearest',inline:'nearest'});
       schedule();
     }
   }
@@ -264,11 +225,9 @@ function createArcade() {
     controls.addEventListener(eventName,event=>endInput(event.pointerId));
   }
 
-  dialog.addEventListener('click',event=>{
+  host.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if (!button) return;
-    if ('arcadeClose' in button.dataset) { dialog.close(); return; }
-    if ('arcadeBack' in button.dataset) { showMenu(); return; }
     if ('arcadePause' in button.dataset) { togglePause(); return; }
     if ('arcadeCardMode' in button.dataset && current?.id==='cards') {
       twoPlayers=!twoPlayers;
@@ -281,7 +240,6 @@ function createArcade() {
       else pick(current);
       return;
     }
-    if (button.dataset.game) { pick(arcadeCatalog.find(item=>item.id===button.dataset.game)); return; }
     const action=button.dataset.arcadeAction;
     if (action) {
       if(!current?.holdActions?.includes(action)) perform(action);
@@ -290,11 +248,13 @@ function createArcade() {
         if(![...inputs.values()].includes(action)) model?.release?.(action);
       }
     }
-  });
-  dialog.addEventListener('keydown',event=>{
+  },options);
+  host.addEventListener('keydown',event=>{
+    if (event.key==='Escape') return;
     event.stopPropagation();
+    if (event.target.closest?.('select, input, textarea')) return;
     if (!current || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key==='Escape' || (event.key===' ' && event.target.closest?.('button, a, summary'))) return;
+    if (event.key===' ' && event.target.closest?.('button, a, summary')) return;
     const action=keyActions[event.key] ?? keyActions[event.key.toLowerCase()];
     if (action && (current.actions?.includes(action) || (current.id==='runner' && action==='up'))) {
       event.preventDefault();
@@ -302,26 +262,26 @@ function createArcade() {
       else if(!event.repeat || (current.id==='stack' && ['left','right','down'].includes(action))) perform(action);
     }
     if (event.key.toLowerCase()==='p' && !event.repeat) togglePause();
-  });
-  dialog.addEventListener('keyup',event=>endInput(event.code||event.key));
-  window.addEventListener('blur',()=>{
-    if(dialog.open) releaseInputs();
-  });
-  dialog.addEventListener('close',()=>{
-    clear();
-    document.documentElement.removeAttribute('data-arcade-open');
-    opener?.focus({preventScroll:true});
-  });
+  },options);
+  host.addEventListener('keyup',event=>endInput(event.code||event.key),options);
+  function pauseGame() {
+    releaseInputs();
+    if (model?.live && !model.end && !paused) togglePause();
+  }
+  host.addEventListener('focusout',event=>{
+    if (event.relatedTarget && !host.contains(event.relatedTarget)) pauseGame();
+  },options);
+  window.addEventListener('blur',pauseGame,options);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden && dialog.open && model?.live && !model.end && !paused) togglePause();
-  });
+    if (document.hidden) pauseGame();
+  },options);
+  pick(game);
   return {
-    open(button) {
-      if(dialog.open) return;
-      opener=button;
-      dialog.showModal();
-      document.documentElement.setAttribute('data-arcade-open','');
-      showMenu();
+    pause:pauseGame,
+    dispose() {
+      lifetime.abort();
+      clear();
+      host.replaceChildren();
     },
   };
 }

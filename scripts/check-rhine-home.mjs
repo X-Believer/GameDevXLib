@@ -306,7 +306,7 @@ async function smoke() {
     await ready(page);
     const catalog = await page.locator('#viewport').evaluate(async e => (await fetch(e.dataset.catalogUrl)).json());
     assert.equal(new Set(catalog.records.map(r => r.id)).size, catalog.records.length);
-    assert.equal(catalog.columns.length, 5);
+    assert.equal(catalog.columns.length, 8);
     await page.locator('[data-action="search"]').first().click();
     await page.locator('#archive-search').fill('120 ms 开火');
     assert.equal(new URL(await page.locator('#full-search').getAttribute('href'),site).searchParams.get('q'), '120 ms 开火');
@@ -339,7 +339,8 @@ async function smoke() {
     await reader.locator('#results a[href*="gas-5"]').first().waitFor();
     assert.ok(!(await reader.locator('#summary').textContent()).includes('暂不可用'), 'Pagefind production index loaded');
     await checkTrails(reader);
-    for (const r of catalog.records) {
+    const linkedRecords = catalog.records.filter(record => record.href);
+    for (const r of linkedRecords) {
       const res = await ctx.request.get(new URL(r.href,site).href);
       assert.ok(res.ok(), r.href + ' ' + res.status());
       const html = await res.text();
@@ -347,7 +348,7 @@ async function smoke() {
         assert.ok(html.includes('id="'+decodeURIComponent(new URL(p.href,site).hash.slice(1))+'"'), p.href);
       }
     }
-    report.checks.push('Native multi-term search, full-search link, real passage link, shared saved list, frosted and exploded viewer, Pagefind result, '+catalog.records.length+' document routes and anchors.');
+    report.checks.push('Native multi-term search, full-search link, real passage link, shared saved list, frosted and exploded viewer, Pagefind result, '+linkedRecords.length+' document routes and anchors.');
   } finally { await ctx.close(); }
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor:1, colorScheme:'dark', serviceWorkers:'block' });

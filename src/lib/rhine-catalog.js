@@ -1,11 +1,13 @@
-import { notePath, isEnglish } from './paths.js';
+import { notePath, sitePath, isEnglish } from './paths.js';
 import { english } from './locale-dom.js';
+import { arcadeCatalog } from './arcade-catalog.js';
 
-// The native array displays five lanes. Each note owns one physical slot;
-// its other subjects remain available through the library's faceted index.
-const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', '项目与路线'];
+// Keep the opening's original five lanes in order. The interactive array
+// continues through the new shelves without changing existing article IDs.
+const columns = ['开发者教程', 'GAS 面试', '演讲精读', 'GDC 年鉴', '项目与路线', '游戏鉴赏', '作品集', '小游戏'];
+const columnIds = ['tutorials', 'gas', 'talks', 'gdc', 'projects', 'game-appreciation', 'portfolio', 'arcade'];
 const lanes = new Map([
-  ['游戏鉴赏', columns[2]],
+  ['游戏鉴赏', '游戏鉴赏'],
   ['行业报道', columns[0]],
   ['章节研读', columns[0]], ['Jam 作品分析',columns[2]], ['课程对读',columns[4]],
   ['教程导读', columns[0]], ['资料导读', columns[0]],
@@ -40,9 +42,12 @@ function excerpt(text) {
 
 export function createRhineCatalog(notes) {
   const display = isEnglish ? english : value => value;
-  const visibleColumns = columns.map(display);
+  const locale = isEnglish ? 1 : 0;
+  const visibleColumns = columns.map(name =>
+    name === '小游戏' && isEnglish ? 'Mini games' : display(name));
+  const hasPortfolio = notes.some(note => note.categories.includes('portfolio'));
   const records = notes.map(note => {
-    const category = lanes.get(note.kind);
+    const category = note.categories.includes('portfolio') ? '作品集' : lanes.get(note.kind);
     if (!category) throw new Error('Assign a terminal lane to note kind: ' + note.kind);
     const href = notePath(note.id);
     const passages = note.studyPassages.slice(0, 4).map((p, i) => ({
@@ -77,9 +82,31 @@ export function createRhineCatalog(notes) {
     records.find(record => record.category === visibleColumns[2]);
   const first = records.indexOf(opening);
   if (first > 0) records.unshift(...records.splice(first, 1));
-  return {
-    records, columns: visibleColumns, categories: visibleColumns,
-    portfolioCount: notes.filter(note => note.categories.includes('portfolio')).length,
-    appreciationCount: notes.filter(note => note.categories.includes('game-appreciation')).length,
-  };
+  if (!hasPortfolio) {
+    const href = sitePath('portfolio/');
+    records.push({
+      id: 'portfolio-overview', directory: true, href, title: display('作品集'),
+      en: 'PORTFOLIO', kind: '作品集', kindLabel: display('作品集'),
+      category: display('作品集'), department: 'Shuyang Xing', date: '', lead: 'Shuyang Xing',
+      clearance: isEnglish ? 'Portfolio directory' : '作品目录',
+      abstract: isEnglish ? 'Project studies and playable builds will appear on this shelf when they are published.' :
+        '个人项目发布后，会在这列磁带中展示玩法、实现过程和试玩入口。',
+      source: 'https://github.com/X-Believer', sourceLabel: 'GitHub',
+      keywords: 'Shuyang Xing GitHub', headings: [], passages: [],
+    });
+  }
+  const includeGames = import.meta.env.MODE !== 'wallpaper';
+  if (includeGames) {
+    const category = visibleColumns.at(-1);
+    for (const game of arcadeCatalog) records.push({
+      id: 'arcade-' + game.id, game: game.id, title: game.title[locale],
+      en: 'ARCADE / ' + game.title[1], kind: '小游戏', kindLabel: category,
+      category, department: game.variant[locale], date: '', lead: '',
+      clearance: isEnglish ? 'Playable' : '可游玩', abstract: game.summary[locale],
+      source: game.source, sourceLabel: isEnglish ? 'Original game or rules' : '原作或规则资料',
+      keywords: game.title.join(' '), headings: [], passages: [],
+    });
+  }
+  const shelfCount = includeGames ? columns.length : columns.length - 1;
+  return { records, columns: visibleColumns.slice(0, shelfCount), columnIds: columnIds.slice(0, shelfCount) };
 }

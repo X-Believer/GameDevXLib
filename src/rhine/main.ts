@@ -37,12 +37,12 @@ import "./logo-replay.css";
 import { loadBootWebfonts } from "./boot-lettering";
 import { wrap, type ArchiveNavigation } from "./archive-loop";
 import { mountCategoryCarousel } from "./category-carousel";
-import { arcadeCatalog } from "../lib/arcade-catalog.js";
 import {
   records,
   categories,
   archiveColumns,
-  portfolioCount, appreciationCount,
+  archiveColumnIds,
+  type ArchiveRecord,
   columnFiles,
   fileLocation,
 } from "./data";
@@ -141,7 +141,7 @@ $("#stage").innerHTML = `
         <button type="button" class="spine-step" data-spine-step="1" aria-label="${isEnglish ? "Scroll categories right" : "向右滚动栏目"}">›</button>
       </nav>
     </div>
-    <div id="hover-label" class="hover-label" hidden>X-<span id="hover-code">001</span> / <span id="hover-title"></span></div>
+    <div id="hover-label" class="hover-label" hidden></div>
     <div class="archive-counter"><span class="tiny-label">ARCHIVE / SELECT</span><div><span id="selected-number">01</span><i>/</i><span class="count-total">12</span></div></div>
     <div class="archive-navigation"><button data-action="prev" aria-label="上一个档案">↑</button><div id="file-ticks" class="file-ticks"></div><button data-action="next" aria-label="下一个档案">↓</button></div>
     <div class="archive-hint"><kbd>←</kbd> <kbd>→</kbd> 切换列 <span>／</span> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <span>／</span> <kbd>ENTER</kbd> 读取</div>
@@ -339,15 +339,23 @@ const fileCounter = createRollingNumber($("#selected-number"), {
   value: 1,
 });
 const spineIndex = $(".spine-index");
-const spineButtons = archiveColumns.map((name, lane) => {
+const categoryItems = archiveColumns.map((name, lane) => {
   const button = document.createElement("button");
   const title = document.createElement("span");
   const quantity = document.createElement("small");
-  const count = columnFiles(lane).length;
+  const files = columnFiles(lane);
+  const shelf = archiveColumnIds[lane];
+  const count = records[files[0]].directory ? 0 : files.length;
+  const unit = shelf === "arcade" ? (isEnglish ? "games" : "款") :
+    shelf === "portfolio" ? (isEnglish ? (count === 1 ? "project" : "projects") : "件作品") :
+    isEnglish ? "studies" : "篇";
+  const quantityText = count + " " + unit;
   button.type = "button";
   button.className = "spine-tab";
   button.dataset.lane = String(lane);
-  button.setAttribute("aria-label", `${name}，${count}篇`);
+  if (shelf === "game-appreciation" || shelf === "portfolio" || shelf === "arcade") button.dataset.shelf = shelf;
+  if (shelf === "arcade") button.dataset.arcadeShelf = "";
+  button.setAttribute("aria-label", isEnglish ? name + ", " + quantityText : name + "，" + count + unit);
   // Keep the two parts of the category readable even on a 320px screen.
   const split = name.match(/^(.*?)(教程|面试|精读|年鉴|路线)$/);
   if (split?.[1]) {
@@ -355,56 +363,13 @@ const spineButtons = archiveColumns.map((name, lane) => {
     suffix.textContent = split[2];
     title.append(split[1], document.createElement("wbr"), suffix);
   } else title.textContent = name;
-  quantity.textContent = `${count} 篇`;
+  quantity.textContent = quantityText;
   button.append(title, quantity);
   return button;
 });
-function linkedShelf(id: string, path: string, title: string, quantity: string) {
-  const link = document.createElement("a");
-  link.className = "spine-tab";
-  link.dataset.shelf = id;
-  link.href = sitePath(path);
-  const label = document.createElement("span");
-  label.textContent = title;
-  const count = document.createElement("small");
-  count.textContent = quantity;
-  link.append(label, count);
-  return link;
-}
-const portfolio = linkedShelf("portfolio", "portfolio/", isEnglish ? "Portfolio" : "作品集",
-  isEnglish ? `${portfolioCount} ${portfolioCount === 1 ? "project" : "projects"}` : `${portfolioCount} 件作品`);
-const appreciation = linkedShelf("game-appreciation", "categories/game-appreciation/",
-  isEnglish ? "Game Appreciation" : "游戏鉴赏", isEnglish ? `${appreciationCount} studies` : `${appreciationCount} 篇`);
-const categoryItems: HTMLElement[] = [...spineButtons, appreciation, portfolio];
-if (!isWallpaper) {
-  const games = document.createElement("button");
-  games.type = "button";
-  games.className = "spine-tab";
-  games.dataset.arcadeShelf = "";
-  games.dataset.shelf = "arcade";
-  games.setAttribute("aria-haspopup", "dialog");
-  const title = document.createElement("span");
-  title.textContent = isEnglish ? "Mini games" : "小游戏";
-  const count = document.createElement("small");
-  count.textContent = isEnglish ? arcadeCatalog.length + " games" : arcadeCatalog.length + " 款";
-  games.append(title, count);
-  games.addEventListener("click", async () => {
-    if (games.hasAttribute("aria-busy")) return;
-    games.setAttribute("aria-busy", "true");
-    try {
-      const { openArcade } = await import("./arcade.js");
-      openArcade(games);
-    } catch (error) {
-      console.error(error);
-      notify(isEnglish ? "Mini games could not load. Try opening them again." : "小游戏未能载入，可以重试。");
-    } finally {
-      games.removeAttribute("aria-busy");
-    }
-  });
-  categoryItems.push(games);
-}
 const categoryCarousel = mountCategoryCarousel(spineIndex, categoryItems,
   () => motionActive("surfaceTransitions"));
+let arcadeSession: ReturnType<typeof import("./arcade.js").mountArcade> | undefined;
 const codeOptions = {
   ...numberOptions,
   format: { minimumIntegerDigits: 3, useGrouping: false },
@@ -420,10 +385,6 @@ const selectionTitle = createRollingText($("#selected-title"), {
   ...textOptions,
   text: $("#selected-title").textContent ?? "",
 });
-const hoverTitle = createRollingText($("#hover-title"), {
-  ...textOptions,
-  text: "",
-});
 const categoryTitle = createRollingText($("#archive-category"), {
   ...textOptions,
   text: $("#archive-category").textContent ?? "",
@@ -434,12 +395,10 @@ const clearanceTitle = createRollingText($("#selected-clearance"), {
 });
 const rollingTitles = [
   selectionTitle,
-  hoverTitle,
   categoryTitle,
   clearanceTitle,
 ];
 const selectedCode = createRollingNumber($("#selected-code"), codeOptions);
-const hoverCode = createRollingNumber($("#hover-code"), codeOptions);
 let musicSuppressed = false;
 // The persistent Spotify toolbar owns background music inside its reading frame.
 const inReadingPlayer = window.frameElement?.id === "reading";
@@ -488,7 +447,7 @@ function savePrefs() {
   if (!motionActive("rollingText"))
     rollingTitles.forEach((title) => title.finish());
   if (!motionActive("rollingNumbers"))
-    [fileCounter, selectedCode, hoverCode].forEach((counter) =>
+    [fileCounter, selectedCode].forEach((counter) =>
       counter.finish(),
     );
   if (!motionActive("surfaceTransitions")) {
@@ -527,9 +486,6 @@ function savePrefs() {
     }),
   );
   selectedCode.update({
-    animated: motionActive("rollingNumbers") && mode === "archive",
-  });
-  hoverCode.update({
     animated: motionActive("rollingNumbers") && mode === "archive",
   });
   $("#stage").classList.toggle("reduce-motion", motionIsReduced());
@@ -643,7 +599,6 @@ function setMode(next: Mode) {
   );
   if (next !== "archive") {
     rollingTitles.forEach((title) => title.finish());
-    hoverCode.finish();
     $("#hover-label").hidden = true;
   }
   if (next === "detail" && mode !== "detail") recordAccess();
@@ -684,6 +639,8 @@ function setMode(next: Mode) {
     (next === "boot" && !$("#detail-ui").hidden)
   ) {
     pendingDetailFocus = false;
+    arcadeSession?.dispose();
+    arcadeSession = undefined;
     tabTransition.cancel();
     detailTransition.hide(reduced || next === "boot");
     if (!modal && next === "archive")
@@ -748,8 +705,13 @@ function updateSelection(navigation?: ArchiveNavigation) {
   const sourceHost = sourceLink.hostname.replace(/^www\./, "");
   sourceLink.textContent = !r.lead ? sourceHost : r.lead + " · " + sourceHost;
   const fullArticle = $<HTMLAnchorElement>("#record-full");
-  fullArticle.href = r.href;
-  fullArticle.setAttribute("aria-label", "阅读全文 · " + r.title);
+  fullArticle.hidden = !r.href;
+  if (r.href) fullArticle.href = r.href;
+  else fullArticle.removeAttribute("href");
+  const action = r.directory ? (isEnglish ? "View portfolio" : "查看作品集") :
+    isEnglish ? "Read full study" : "阅读全文";
+  fullArticle.firstChild!.textContent = action + " ";
+  fullArticle.setAttribute("aria-label", action + " · " + r.title);
   selectionTitle.update({
     text: r.title,
     animated: motionActive("rollingText") && mode === "archive",
@@ -782,7 +744,7 @@ function updateSelection(navigation?: ArchiveNavigation) {
         : "auto",
   });
   $(".count-total").textContent = String(files.length).padStart(2, "0");
-  spineButtons.forEach((button, index) => {
+  categoryItems.forEach((button, index) => {
     button.setAttribute("aria-pressed", String(index === lane));
   });
   categoryCarousel.select(lane);
@@ -866,12 +828,57 @@ function toggleSaved() {
   audio.play("confirm");
   notify(saved.has(id) ? "档案已加入收藏" : "已取消收藏");
 }
+function renderSpecialDetail(panel: HTMLElement, record: ArchiveRecord) {
+  panel.innerHTML = `
+    <div class="preview-scroll">
+      <header class="preview-header">
+        <div class="preview-section"><span>${escapeHtml(record.category)}</span><span>${escapeHtml(record.department)}</span></div>
+        <h2 id="preview-title">${escapeHtml(record.title)}</h2>
+      </header>
+      ${record.game
+        ? `<div id="archive-arcade" aria-labelledby="preview-title">
+            <p class="arcade-summary">${escapeHtml(record.abstract)}</p>
+            <button type="button" class="preview-full" data-action="play-game">${isEnglish ? "Start game" : "开始游戏"}</button>
+            <p class="arcade-load-error" role="status" hidden></p>
+          </div>`
+        : `<p class="preview-abstract">${escapeHtml(record.abstract)}</p>`}
+    </div>
+    ${record.directory && record.href
+      ? `<div class="preview-actions"><a class="preview-full" href="${escapeHtml(record.href)}">${isEnglish ? "View portfolio" : "查看作品集"} <span aria-hidden="true">↗</span></a></div>`
+      : ""}`;
+  documentDecryption.reset(panel, true);
+}
+async function startGame(button: HTMLButtonElement) {
+  const game = records[selected].game;
+  const host = button.closest<HTMLElement>("#archive-arcade");
+  if (!game || !host || arcadeSession || button.disabled) return;
+  button.disabled = true;
+  const error = $(".arcade-load-error");
+  error.hidden = true;
+  try {
+    const { mountArcade } = await import("./arcade.js");
+    if (mode === "detail" && host.isConnected) arcadeSession = mountArcade(host, game);
+  } catch (cause) {
+    if (mode !== "detail" || !host.isConnected) return;
+    console.error(cause);
+    button.disabled = false;
+    error.textContent = isEnglish ? "The game could not load. Try again." : "小游戏未能载入，可以重试。";
+    error.hidden = false;
+  }
+}
 function renderDetail() {
   tabTransition.cancel();
   const r = records[selected];
   $("#object-id").textContent = "NO." + String(selected + 1).padStart(3, "0");
   const panel = $("#detail-content");
   panel.dataset.lane = String(fileLocation(selected).lane);
+  panel.toggleAttribute("data-game-preview", Boolean(r.game));
+  panel.setAttribute("aria-labelledby", "preview-title");
+  panel.tabIndex = -1;
+  if (r.game || r.directory) {
+    renderSpecialDetail(panel, r);
+    return;
+  }
   const source = new URL(r.source).hostname.replace(/^www\./, "");
   const year = /^\d{4}$/.test(r.date) && !r.department.includes(r.date) ? " · " + r.date : "";
   panel.innerHTML = `
@@ -888,12 +895,10 @@ function renderDetail() {
     <div id="tab-panel" class="tab-panel" role="tabpanel">${overview()}</div>
   </div>
   <div class="preview-actions">
-    <a class="preview-full" referrerpolicy="same-origin" href="${escapeHtml(r.href)}" aria-label="阅读全文 ${escapeHtml(r.title)}">阅读全文 <span aria-hidden="true">↗</span></a>
+    <a class="preview-full" referrerpolicy="same-origin" href="${escapeHtml(r.href ?? "")}" aria-label="阅读全文 ${escapeHtml(r.title)}">阅读全文 <span aria-hidden="true">↗</span></a>
     <button class="preview-save" data-action="bookmark"><span data-saved-icon aria-hidden="true">${saved.has(r.id) ? "✓" : "＋"}</span><span data-saved-label>${saved.has(r.id) ? "已收藏" : "收藏"}</span></button>
     <span class="preview-status">${escapeHtml(r.clearance)}</span>
   </div>`;
-  panel.setAttribute("aria-labelledby", "preview-title");
-  $("#detail-content").setAttribute("tabindex", "-1");
   $('[data-action="bookmark"]').setAttribute(
     "aria-pressed",
     String(saved.has(r.id)),
@@ -975,6 +980,7 @@ function notify(message: string) {
 function openModal(kind: NonNullable<typeof modal>) {
   if (!ready) return;
   if (!modal) {
+    arcadeSession?.pause();
     previousFocus = document.activeElement as HTMLElement;
     modalSiblings = [...$("#stage").children]
       .filter(
@@ -1049,7 +1055,7 @@ function renderResults() {
     .filter(
       ({ r, i }) =>
         (modal !== "saved" || saved.has(r.id)) &&
-        (filter === "全部档案" || r.category === filter || (filter === "游戏鉴赏" && r.kind === "游戏鉴赏")) &&
+        (filter === "全部档案" || r.category === filter) &&
         (matchesRhineQuery(r, searchQuery) || (searchQuery.trim().length > 0 && displayCode(i) === searchQuery.trim().toUpperCase())),
     );
   $("#search-results").innerHTML = results.length
@@ -1237,6 +1243,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (action === "sound-preview") audio.play("confirm");
+  if (action === "play-game" && mode === "detail") void startGame(el as HTMLButtonElement);
   if (action === "skip") {
     setMode("archive");
     audio.play("confirm");
@@ -1254,6 +1261,7 @@ document.addEventListener("click", (e) => {
   if (action === "open") openFile();
   if (action === "model-viewer" && mode === "detail" && scene) {
     const activeScene = scene;
+    arcadeSession?.pause();
     // Safari does not always focus a button when it is tapped. Capture the
     // actual opener so closing the modal reliably restores the right control.
     el.focus({ preventScroll: true });
@@ -1491,7 +1499,7 @@ function frame(ms: number) {
     return;
   }
   const root = document.documentElement;
-  if (document.hidden || root.hasAttribute("data-music-reading") || root.hasAttribute("data-arcade-open")) {
+  if (document.hidden || root.hasAttribute("data-music-reading")) {
     requestAnimationFrame(frame);
     return;
   }
@@ -1577,27 +1585,8 @@ function bindScene(scene: ArchiveScene, cell?: { lane: number; row: number }) {
   };
   scene.onHover = (i) => {
     const label = $("#hover-label");
-    if (i === null) {
-      label.hidden = true;
-      hoverCode.finish();
-      hoverTitle.finish();
-      return;
-    }
-    const animated = motionActive("rollingText") && mode === "archive";
-    const numbersAnimated =
-      motionActive("rollingNumbers") && mode === "archive";
-    hoverCode.update({
-      value: i + 1,
-      animated: !label.hidden && numbersAnimated,
-    });
-    hoverTitle.update({
-      text: records[i].title,
-      animated: !label.hidden && animated,
-    });
-    label.hidden = false;
-    // Prepare the first visible value so the next hover can animate immediately.
-    hoverCode.update({ animated: numbersAnimated });
-    hoverTitle.update({ animated });
+    label.hidden = i === null;
+    if (i !== null) label.textContent = displayCode(i) + " / " + records[i].title;
   };
 }
 function syncThreeButton() {

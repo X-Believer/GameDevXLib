@@ -9,7 +9,7 @@ const site = new URL(values.site);
 const browser = await chromium.launch({channel:'msedge',args:['--enable-webgl','--enable-unsafe-swiftshader']});
 const home = (root, params='') => new URL('?mode=3d&scene=archive' + params,root).href;
 const order = page => page.locator('.spine-tab').evaluateAll(nodes =>
-  nodes.map(node=>node.dataset.lane ?? node.dataset.shelf));
+  nodes.map(node=>node.dataset.shelf ?? node.dataset.lane));
 const previous = page => page.locator('[data-spine-step="-1"]');
 const next = page => page.locator('[data-spine-step="1"]');
 const waitForTabs = page => page.locator('.spine-tab').first().waitFor({timeout:45000});
@@ -37,7 +37,7 @@ try {
   await desktop.keyboard.press('End');
   assert.equal(await desktop.locator('[data-arcade-shelf]').evaluate(tile=>tile===document.activeElement),true);
   await desktop.keyboard.press('ArrowLeft');
-  const portfolio=desktop.locator('.spine-tab[href$="/portfolio/"]');
+  const portfolio=desktop.locator('.spine-tab[data-shelf="portfolio"]');
   assert(await portfolio.isVisible());
   assert.equal(await portfolio.evaluate(link=>link===document.activeElement),true);
   await desktop.keyboard.press('ArrowRight');
@@ -46,7 +46,7 @@ try {
   await desktop.locator('.spine-pages').hover();
   const beforeWheel=await order(desktop);
   await desktop.mouse.wheel(0,121);
-  await desktop.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.lane ?? item?.dataset.shelf)!==first; },beforeWheel[0]);
+  await desktop.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.shelf ?? item?.dataset.lane)!==first; },beforeWheel[0]);
   const shelf=await locateArchiveShelf(desktop,4);
   await shelf.click();
   await desktop.waitForFunction(()=>document.querySelector('.spine-tab[data-lane="4"]')?.getAttribute('aria-pressed')==='true');
@@ -64,11 +64,17 @@ try {
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(bounds.x+bounds.width-12)]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(bounds.x+24)]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await mobile.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.lane ?? item?.dataset.shelf)!==first; },beforeSwipe[0]);
-  const tile=mobile.locator('.spine-tab[href$="/en/portfolio/"]');
+  await mobile.waitForFunction(first=>{ const item=document.querySelector('.spine-tab'); return (item?.dataset.shelf ?? item?.dataset.lane)!==first; },beforeSwipe[0]);
+  const tile=mobile.locator('.spine-tab[data-shelf="portfolio"]');
   for(let i=0;i<8&&!await tile.isVisible();i++) await next(mobile).tap();
   const count=Number((await tile.locator('small').textContent()).split(' ')[0]);
   await tile.tap();
+  assert.equal(await mobile.evaluate(()=>window.rhine.stats().mode),'archive');
+  assert.equal(await mobile.evaluate(()=>window.rhine.stats().selectedLane),6);
+  await mobile.locator('#archive-ui .read-file').tap();
+  await mobile.locator('#preview-title').waitFor();
+  if (count) await mobile.goto(new URL('portfolio/',en).href);
+  else await mobile.locator('#detail-content .preview-full').tap();
   await mobile.waitForURL(new URL('portfolio/',en).href);
   await mobile.getByRole('heading',{name:'Portfolio',exact:true}).waitFor();
   assert.equal(await mobile.locator('.portfolio .card').count(),count);

@@ -186,3 +186,13 @@
   #stage[data-layout="portrait"] #detail-content { --preview-gutter: 12px; left: 12px; right: 12px; top: 29.5%; }
   #stage[data-layout="portrait"] .object-caption { bottom: 70.5%; }
 }
+
+#stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content[data-game-preview] {
+  bottom: calc(var(--bottom-edge) + 50px);
+}
+#stage[data-layout="portrait"] #detail-content[data-game-preview] {
+  bottom: calc(var(--bottom-edge) + 62px);
+}
+#detail-content [data-action="play-game"] { cursor: pointer; }
+#detail-content [data-action="play-game"]:disabled { cursor: progress; opacity: .7; }
+#detail-content :is(.arcade-summary, .arcade-load-error) { margin-block: 12px; }

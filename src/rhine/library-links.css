@@ -146,6 +146,7 @@
   color: var(--archive-accent);
 }
 #stage[data-mode="archive"] #record-full { color: #e4ecec; }
+#stage[data-mode="archive"] #record-full[hidden] { display: none; }
 .record-actions .read-file > span { color: inherit; font-size: max(19px, var(--terminal-min-text, 0px)); }
 .record-actions a:hover, .record-credit a:hover { text-decoration: underline; }
 .record-actions a, .record-credit a { pointer-events: auto; }

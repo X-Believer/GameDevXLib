@@ -226,3 +226,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.10.4](https://github.com/X-Believer/GameDevXLib/tree/v5.10.4)**　调整档案速览的 160 毫秒交叉淡化，左侧档案编号和模型入口接替磁带页 Logo。减少动态效果模式直接切换。
 
 **[v5.10.5](https://github.com/X-Believer/GameDevXLib/tree/v5.10.5)**　降低磁带分类栏高度，将分类栏排在档案概览下方。磁带悬停提示改为白字。
+
+**[v5.11.0](https://github.com/X-Believer/GameDevXLib/tree/v5.11.0)**　游戏鉴赏、作品集和小游戏纳入实体磁带导航。每款小游戏有独立磁带，在速览右侧启动。空作品集保留目录磁带，已有档案编号沿用原顺序。

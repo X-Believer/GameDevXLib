@@ -98,15 +98,21 @@ if(values.site) {
     assert.equal(await link.evaluate(node=>document.activeElement===node),true);
     assert.equal(parseInt(await link.locator('small').textContent(),10),slugs.length);
     await link.click();
-    await desktop.waitForURL(new URL(route,root).href);
-    const firstArticle=desktop.locator('#group-2026 + ul a').first();
-    await firstArticle.click();
+    assert.equal(await desktop.evaluate(()=>window.rhine.stats().mode),'archive');
+    assert.equal(await desktop.evaluate(()=>window.rhine.stats().selectedLane),5);
+    await desktop.locator('#archive-ui .read-file').click();
+    const articleLink=desktop.locator('#detail-content .preview-full');
+    await articleLink.waitFor();
+    const articleUrl=new URL(await articleLink.getAttribute('href'),root);
+    assert.match(articleUrl.pathname,/\/notes\/tga-/);
+    await articleLink.click();
+    await desktop.waitForURL(articleUrl.href);
     const picture=desktop.locator('.appreciation-diagram img');
     await picture.scrollIntoViewIfNeeded();
     assert.equal(await picture.evaluate(image=>image.decode().then(()=>image.naturalWidth)),960);
     const counterpart=desktop.locator('a[data-language-switch][href*="/en/notes/"]').first();
     await counterpart.click();
-    await desktop.waitForURL(/\/en\/notes\/tga-2026-/);
+    await desktop.waitForURL(/\/en\/notes\/tga-/);
     assert.match(await desktop.locator('.appreciation-diagram img').getAttribute('src'),/-en\.webp$/);
 
     const phone=await browser.newPage({viewport:{width:320,height:700},hasTouch:true,isMobile:true});
