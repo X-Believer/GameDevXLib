@@ -31,14 +31,16 @@ export function mountArcade(host, gameId) {
   host.querySelector('.arcade-placeholder').outerHTML =
     '<div class="arcade-play">' +
       '<section class="arcade-field" aria-labelledby="preview-title">' +
-        '<p data-score></p>' +
         '<div class="arcade-board">' +
           '<canvas tabindex="0" width="'+gameSize.width+'" height="'+gameSize.height+'"></canvas>' +
           '<div class="arcade-cards" hidden></div>' +
           '<div class="arcade-bridge" role="region" aria-label="'+text('桥牌牌桌','Bridge table')+'" tabindex="0" hidden></div>' +
         '</div>' +
-        '<p class="arcade-result" role="status"></p>' +
       '</section>' +
+      '<div class="arcade-score">' +
+        '<p data-score></p>' +
+        '<p class="arcade-result" role="status"></p>' +
+      '</div>' +
       '<aside class="arcade-guide" aria-labelledby="arcade-classic-title" tabindex="-1">' +
         '<div class="arcade-session">' +
           '<button type="button" data-action="back">'+sessionGlyph('←')+'<span class="arcade-session-label">'+text('返回磁带','Back to tapes')+'</span></button>' +

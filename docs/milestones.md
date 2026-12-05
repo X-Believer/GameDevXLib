@@ -240,3 +240,5 @@ v3.2.2 的文章布局误用了自闭合标签，正文落到 HTML 文档以外�
 **[v5.11.5](https://github.com/X-Believer/GameDevXLib/tree/v5.11.5)**　收紧速览面板。手机横屏让棋盘与控制区各占自己的空间，介绍在右栏独立滚动。
 
 **[v5.11.6](https://github.com/X-Believer/GameDevXLib/tree/v5.11.6)**　画布小游戏的控制条独立悬浮在速览框下方。速览较窄时，棋盘使用整栏宽度，介绍移到下方滚动阅读。站内普通操作改用无框文字和图标，并保留清晰的选中态和键盘焦点。
+
+**[v5.11.7](https://github.com/X-Believer/GameDevXLib/tree/v5.11.7)**　加大可用空间充足时的棋盘。并排布局共用棋盘和介绍的上下边界，实时记分排在棋盘下方。

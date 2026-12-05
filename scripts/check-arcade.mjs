@@ -122,6 +122,14 @@ try {
     return pane.bottom-game.bottom;
   });
   assert(panelGap>=0 && panelGap<=22,'The desktop game panel has excess height');
+  const desktopBoard=await dialog.evaluate(host=>{
+    const canvas=host.querySelector('canvas').getBoundingClientRect();
+    const guide=host.querySelector('.arcade-guide').getBoundingClientRect();
+    const score=host.querySelector('[data-score]').getBoundingClientRect();
+    return {height:canvas.height,aligned:Math.abs(canvas.top-guide.top)<=1 && Math.abs(canvas.bottom-guide.bottom)<=1,
+      scoreBelow:score.top>=canvas.bottom && score.left>=canvas.left-1 && score.right<=canvas.right+1};
+  });
+  assert(desktopBoard.height>=210 && desktopBoard.aligned && desktopBoard.scoreBelow,JSON.stringify(desktopBoard));
   await desktop.keyboard.press('c');
   await desktop.keyboard.press('z');
   await desktop.keyboard.press('Space');
@@ -243,17 +251,21 @@ try {
       const dock=tray.getBoundingClientRect();
       const canvas=host.querySelector('canvas').getBoundingClientRect();
       const guide=host.querySelector('.arcade-guide').getBoundingClientRect();
+      const score=host.querySelector('[data-score]').getBoundingClientRect();
       return {controls:controls.length,reachable:controls.every(inFront),unboxed,
         dockBelow:dock.top>=viewport.bottom+4, hits:controls.every(button=>button.getBoundingClientRect().height>=43),
         singleRow:new Set(controls.map(button=>button.getBoundingClientRect().top)).size===1,
         stacked:guide.top>=canvas.bottom,
+        aligned:Math.abs(canvas.top-guide.top)<=1 && Math.abs(canvas.bottom-guide.bottom)<=1,
+        scoreBelow:score.top>=canvas.bottom && score.bottom<=viewport.bottom+1,
         footerGap:footer.top-pane.bottom,boardHeight:canvas.height};
     });
     assert(layout.controls===7 && layout.reachable && layout.dockBelow && layout.hits && layout.unboxed &&
-      layout.footerGap>=-1 && layout.boardHeight>=65,
+      layout.footerGap>=-1 && layout.boardHeight>=63 && layout.scoreBelow,
       `${width}×${height}: ${JSON.stringify(layout)}`);
     if(width>height) assert(layout.singleRow,`${width}×${height}: play controls wrap`);
     assert.equal(layout.stacked,width<900);
+    if(!layout.stacked) assert(layout.aligned,`${width}×${height}: the game and guide edges do not align`);
     await opening(compact).locator('[data-arcade-action=action]').tap();
     await compact.waitForFunction(()=>/(?:分数|Score) [1-9]/.test(document.querySelector('[data-score]').textContent));
     const scroll=opening(compact).locator('.preview-scroll');

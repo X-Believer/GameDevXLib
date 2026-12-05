@@ -14,16 +14,27 @@
 #archive-arcade button:disabled { opacity:.45;cursor:default; }
 #archive-arcade :is(button,canvas):focus-visible { outline:2px solid var(--arcade-accent);outline-offset:2px; }
 #archive-arcade .arcade-play {
-  display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr);
-  gap:clamp(8px, 1.1vw, 16px); align-items:start; margin-top:10px;
+  display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:"board guide" "score .";
+  gap:6px clamp(8px, 1.1vw, 16px); align-items:start; margin-top:10px;
 }
-#archive-arcade .arcade-field { min-width:0; display:grid; gap:6px; }
+#archive-arcade .arcade-field { grid-area:board; min-width:0; }
 #archive-arcade .arcade-board { min-width:0; }
+#archive-arcade .arcade-score {
+  grid-area:score; min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px;
+}
+#archive-arcade .arcade-score:not(:has([data-score]:not([hidden]), .arcade-result:not(:empty))) { display:none; }
 #archive-arcade .arcade-guide {
-  display:grid; gap:8px; padding:12px; border:1px solid var(--arcade-line);
+  grid-area:guide; display:grid; gap:8px; padding:12px; border:1px solid var(--arcade-line);
   background:#0f1c25; color:#d4dfe1; overflow-wrap:anywhere;
 }
+#archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide {
+  contain:size; align-self:stretch; grid-template-rows:auto minmax(0,1fr);
+}
 #archive-arcade .arcade-guide-copy { display:grid; gap:8px; }
+#archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide-copy {
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+}
 #archive-arcade .arcade-guide-jump { display:none; }
 #stage #detail-content .arcade-guide h3 {
   margin:0; color:var(--arcade-accent); font:600 1.15em/1.3 MiSans,system-ui,sans-serif;
@@ -34,9 +45,14 @@
 }
 #stage #detail-content .arcade-guide p { color:inherit; }
 #stage #detail-content .arcade-guide [data-instructions] { font-size:.92em; color:#afc0c6; }
-#stage[data-layout="portrait"] #archive-arcade .arcade-play { grid-template-columns:minmax(0, 1fr); }
 #archive-arcade [data-score] { color:var(--arcade-accent); font:13px/1.5 ui-monospace,monospace; }
-#archive-arcade canvas { display:block; width:min(100%,42rem); height:auto; margin-inline:auto; border:1px solid var(--arcade-line); }
+#archive-arcade canvas {
+  display:block; width:100%; height:auto; border:1px solid var(--arcade-line);
+  background:#111e28;
+}
+#stage[data-layout="desktop"] #archive-arcade canvas {
+  max-height:32rem; object-fit:contain;
+}
 #archive-arcade .arcade-controls {
   flex:none; display:flex; flex-wrap:wrap; justify-content:center; align-self:flex-end;
   width:100%; gap:6px; padding:6px 8px;
@@ -59,7 +75,7 @@
 }
 #archive-arcade .arcade-cards [data-face] { color:var(--arcade-accent); border-color:var(--arcade-accent); }
 #archive-arcade .arcade-cards [data-face="matched"] { background:#36413f; color:#f1dfae; }
-#archive-arcade .arcade-result { color:var(--arcade-accent); text-align:center; }
+#archive-arcade .arcade-result { color:var(--arcade-accent); }
 #archive-arcade .arcade-result:empty { display:none; }
 #archive-arcade .arcade-bridge { min-width:0; display:grid; gap:8px; }
 #archive-arcade .arcade-bridge:focus-visible { outline:2px solid var(--arcade-accent); outline-offset:2px; }
@@ -101,11 +117,12 @@
 #archive-arcade .bridge-auction-detail summary { color:var(--arcade-accent); cursor:pointer; }
 @media (max-height: 480px) and (orientation: landscape) {
   #archive-arcade .arcade-play {
-    flex:1 1 auto; min-height:0; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr);
+    flex:1 1 auto; min-height:0; grid-template-columns:minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-rows:minmax(0,1fr) auto;
     align-items:stretch; margin-top:6px;
   }
   #archive-arcade .arcade-field {
-    display:flex; flex-direction:column; min-height:0; gap:4px;
+    display:flex; flex-direction:column; min-height:0;
   }
   #archive-arcade .arcade-board,
   #archive-arcade .arcade-guide-copy {
@@ -113,25 +130,15 @@
   }
   #archive-arcade .arcade-board { flex:1 1 auto; }
   #archive-arcade .arcade-board:has(canvas:not([hidden])) {
-    display:grid; align-items:center; container-type:size;
-  }
-  /* Share the title row with the live score so the game keeps its vertical space. */
-  #stage #detail-content[data-game-preview]:has(canvas:not([hidden])) .preview-header {
-    min-height:37px;
-    align-items:center;
+    container-type:size;
   }
   #detail-content[data-game-preview]:has(canvas:not([hidden])) .preview-section { display:none; }
-  #detail-content[data-game-preview]:has(canvas:not([hidden])) #preview-title { max-width:47%; }
-  #archive-arcade .arcade-field:has(canvas:not([hidden])) :is([data-score], .arcade-result:not(:empty)) {
-    position:absolute; inset-block-start:6px; inset-inline-end:var(--preview-gutter);
-    display:grid; align-content:center; max-width:49%; min-height:28px; text-align:end;
-    font:13px/1.1 ui-monospace,monospace; word-break:keep-all;
-  }
-  #archive-arcade .arcade-field:has(canvas:not([hidden])):has(.arcade-result:not(:empty)) [data-score] {
-    visibility:hidden;
+  #archive-arcade .arcade-score :is([data-score], .arcade-result) {
+    font:13px/1.25 ui-monospace,monospace;
+    word-break:keep-all;
   }
   #archive-arcade canvas {
-    width:min(100%, max(1px, (100cqh - 2px) * 5 / 3));
+    height:100%; object-fit:contain;
     outline-offset:-2px;
   }
   #archive-arcade .arcade-controls {
@@ -159,22 +166,40 @@
   #archive-arcade .bridge-middle { grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr); }
 }
 @media (orientation: portrait) {
+  #stage[data-layout="portrait"] #archive-arcade .arcade-play {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"board" "score" "guide";
+  }
+  #stage[data-layout="portrait"] #archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide {
+    contain:none; grid-template-rows:auto auto;
+  }
+  #stage[data-layout="portrait"] #archive-arcade .arcade-guide-copy { overflow:visible; }
   #stage[data-layout="portrait"] #archive-arcade canvas {
     max-width:max(8rem, (100cqh - 78px) * 5 / 3);
+    margin-inline:auto;
   }
 }
 @container arcade (max-width:420px) {
-  #archive-arcade .arcade-play { grid-template-columns:minmax(0,1fr); }
+  #archive-arcade .arcade-play {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"board" "score" "guide";
+  }
+  #archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide {
+    contain:none; grid-template-rows:auto auto;
+  }
+  #archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide-copy { overflow:visible; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   @container arcade (max-width:420px) {
-    #archive-arcade .arcade-play { flex:none; align-items:start; }
+    #archive-arcade .arcade-play { flex:none; align-items:start; grid-template-rows:none; }
     #archive-arcade .arcade-board:has(canvas:not([hidden])) {
-      flex:none; height:max(67px, 100cqh - 44px);
+      flex:none; height:max(65px, 100cqh - 62px);
     }
-    #archive-arcade .arcade-guide-copy { overflow:visible; }
+    #archive-arcade canvas {
+      width:min(100%, max(1px, (100cqh - 2px) * 5 / 3)); height:auto; margin-inline:auto;
+    }
     #archive-arcade .arcade-play:has(canvas:not([hidden])) .arcade-guide-jump {
-      position:absolute; inset-block-start:47px; inset-inline-end:var(--preview-gutter);
+      position:absolute; inset-block-start:45px; inset-inline-end:var(--preview-gutter);
       display:grid; place-items:center; color:var(--arcade-accent); font-size:20px;
     }
   }

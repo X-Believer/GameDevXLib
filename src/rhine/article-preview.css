@@ -208,8 +208,9 @@
   background: var(--preview-paper);
 }
 #stage[data-layout="desktop"] #detail-content[data-game-preview] {
+  left: 54%;
   bottom: auto;
-  max-height: 62.5%;
+  max-height: 65.5%;
 }
 #stage:is([data-layout="portrait"], [data-layout="compact"]) #detail-content[data-game-preview] {
   bottom: calc(var(--bottom-edge) + 62px);
@@ -242,11 +243,14 @@
     width: auto;
     right: var(--edge);
     top: 50px;
-    bottom: calc(var(--landscape-footer-inset, var(--bottom-edge)) + 52px);
+    bottom: calc(var(--landscape-footer-inset, var(--bottom-edge)) + 48px);
+  }
+  #detail-content[data-game-preview] #archive-arcade {
+    gap: 6px;
   }
   #stage[data-layout="compact"] #detail-content[data-game-preview] .preview-header {
     flex: none;
-    padding-block: 4px;
+    padding-block: 3px;
   }
   #stage[data-layout="compact"] #detail-content[data-game-preview] h2 {
     font-size: 20px;
@@ -254,7 +258,7 @@
   #detail-content[data-game-preview] .preview-scroll:has(.arcade-play) {
     display: flex;
     flex-direction: column;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     container-type: size;
   }
 }
