@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.22.3](https://github.com/X-Believer/GameDevXLib/tree/v5.22.3)**　配乐署名回到右栏。桌面、窄屏及手机横屏的静物绘图区按视口分配尺寸，曲目信息换行时不挤压插图。唱片套的 X 标志采用较细的描边。
+
 **[v5.22.2](https://github.com/X-Believer/GameDevXLib/tree/v5.22.2)**　先用 ImageGen 绘制一幅留声机静物画，再根据底稿提取轮廓。前景唱片和纸套保留原画的透视和遮挡，封面使用站点共用的 X 标志路径。插图沿用深浅色描边与网格。
 
 <details>

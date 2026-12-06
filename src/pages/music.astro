@@ -73,17 +73,19 @@ const tracks = [
       </div>
     </div>
     <div class="provider" data-view="local" data-gramophone aria-label="曲目详情">
-      <div class="provider-head"><strong id="provider-name">完整播放 · 免登录</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">曲目来源 ↗</a></div>
-      <p id="license-details"><span id="credit">{tracks[0].credit}</span> · <a id="track-license" href={tracks[0].license?.href} target="_blank" rel="noopener">{tracks[0].license?.name}</a></p>
-      <p id="spotify-availability" hidden>站内 Spotify 选曲可顺序播放或循环。分享歌单由 Spotify 接播。完整播放取决于曲目、地区和账号。</p>
-      <p id="hint" role="status">选一首曲目，或按播放键开始。</p>
-      <button type="button" id="spotify-retry" hidden>重新加载卡片</button>
-      <div id="medium"></div>
+      <div class="provider-content">
+        <div class="provider-head"><strong id="provider-name">完整播放 · 免登录</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">曲目来源 ↗</a></div>
+        <p id="license-details"><span id="credit">{tracks[0].credit}</span> · <a id="track-license" href={tracks[0].license?.href} target="_blank" rel="noopener">{tracks[0].license?.name}</a></p>
+        <p id="spotify-availability" hidden>站内 Spotify 选曲可顺序播放或循环。分享歌单由 Spotify 接播。完整播放取决于曲目、地区和账号。</p>
+        <p id="hint" role="status">选一首曲目，或按播放键开始。</p>
+        <button type="button" id="spotify-retry" hidden>重新加载卡片</button>
+        <div id="medium"></div>
+      </div>
       <div class="music-gramophone" aria-hidden="true" style={{'--music-art': `url("${rootBase}music-still-life.webp")`}}>
         <svg class="music-cover-mark" viewBox="0 0 1536 1024" focusable="false">
           <g transform="translate(468 751) rotate(4) skewX(-4) scale(.78) translate(-155 -72)" fill="none" stroke="currentColor" stroke-linejoin="bevel">
-            <path d={bootMarkContour} stroke-width="14" />
-            <path d={whiteMarkDetails} stroke-width="9" />
+            <path d={bootMarkContour} stroke-width="10" />
+            <path d={whiteMarkDetails} stroke-width="6" />
           </g>
         </svg>
       </div>

@@ -8,11 +8,13 @@
 .provider{position:relative;overflow:auto;scrollbar-gutter:stable;padding-inline-end:4px}
 .provider[data-gramophone]{
   --grid-line:color-mix(in srgb,var(--paper) 11%,transparent);
-  display:flex;flex-direction:column;overflow:hidden;scrollbar-gutter:auto;padding-inline:12px;
+  display:grid;grid-template-rows:minmax(0,1fr) min(244px,68%);
+  overflow:hidden;scrollbar-gutter:auto;padding-inline:12px;
   background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
     linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
   background-position:center top;background-size:18px 18px;
 }
+.provider[data-gramophone] .provider-content{min-width:0;min-height:0;overflow:auto;scrollbar-color:inherit}
 .provider[data-gramophone] .music-gramophone{display:block}
 .provider:not([data-view=sp]) #medium{position:absolute;inset-inline:0;inset-block-start:0;opacity:0;pointer-events:none}
 .music-dock #expand[data-spotify-attention]{color:var(--brass)}
@@ -63,7 +65,7 @@
 #track-story p{margin:5px 0;font-size:13px}
 #track-story-meta,#ambient-note{color:var(--light-muted, #b7c2c1)}
 .music-gramophone{
-  display:none;position:relative;flex:1;min-block-size:0;margin:4px auto 8px;
+  display:none;position:relative;min-block-size:0;margin:4px auto 8px;
   inline-size:min(100%,430px);
 }
 .music-gramophone::before{
@@ -77,15 +79,14 @@
   color:color-mix(in srgb,var(--brass) 62%,var(--light-muted,#71909a));
 }
 @media(min-width:651px) and (max-height:510px){
-  .provider[data-gramophone]{padding-inline-end:49%}
+  .provider[data-gramophone]{grid-template:minmax(0,1fr) / repeat(2,minmax(0,1fr));column-gap:12px}
   .provider[data-gramophone] .provider-head{gap:5px}
-  .provider[data-gramophone] .music-gramophone{position:absolute;inset:6px 3px 6px 52%;inline-size:auto;margin:0}
 }
 @media(max-width:650px){
   #panel{display:block;overflow:auto;height:min(420px,54dvh);padding:9px 0}
   .queue,.provider{overflow:visible}.provider{scrollbar-gutter:auto;padding-inline-end:0}
-  .provider[data-gramophone]{margin-top:10px}
-  .music-gramophone{flex:none;block-size:clamp(148px,29dvh,240px)}
+  .provider[data-gramophone]{margin-top:10px;grid-template-rows:auto clamp(148px,29dvh,240px)}
+  .provider[data-gramophone] .provider-content{overflow:visible}
   .queue-tracks{flex:none;min-height:0;max-height:126px}
   #panel header{flex-wrap:nowrap}#filter{font-size:14px}.provider-head{margin-top:10px}
 }

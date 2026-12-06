@@ -148,7 +148,6 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   const linkedRow = document.querySelector('#spotify-imported');
   const defaultMusic = dock.querySelector('#default-music');
   const provider = medium.closest('.provider');
-  const providerHeading = provider.querySelector('.provider-head');
   const retry = dock.querySelector('#spotify-retry');
   const ambientNote = dock.querySelector('#ambient-note');
   const licenseDetails = dock.querySelector('#license-details');
@@ -483,8 +482,6 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     };
     document.querySelector('#provider-name').textContent = providerNames[view];
     document.querySelector('#spotify-availability').hidden = !isSpotify;
-    const attributionAfter = view==='ambient' ? ambientNote : providerHeading;
-    if (attributionAfter.nextElementSibling !== licenseDetails) attributionAfter.after(licenseDetails);
     licenseDetails.hidden = isSpotify || !row;
     document.querySelector('#credit').textContent = credit;
     const licenseLink = document.querySelector('#track-license');
