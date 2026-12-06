@@ -646,8 +646,9 @@ export class ModelViewer {
     const portrait =
       this.root.closest<HTMLElement>("[data-layout]")?.dataset.layout ===
       "portrait";
-    const fittedZoom = portrait ? Math.min(1.15, this.camera.aspect / 0.85) : 1;
-    const zoom = fittedZoom / (1 + 0.12 * this.spread.value);
+    const zoom = portrait
+      ? Math.min(1.15, this.camera.aspect / 0.85) / (1 + 0.12 * this.spread.value)
+      : THREE.MathUtils.lerp(1.17, 0.89, this.spread.value);
     if (this.camera.zoom !== zoom) {
       this.camera.zoom = zoom;
       this.controlCamera.zoom = zoom;
@@ -658,7 +659,7 @@ export class ModelViewer {
     // the user zooms. The assembled model is centered on the world origin.
     const fog = this.scene.fog as THREE.Fog;
     const objectDistance = this.camera.position.length();
-    fog.near = Math.max(0, objectDistance - 1);
+    fog.near = Math.max(0, objectDistance + 0.35);
     fog.far = objectDistance + 12;
     if (this.quality.antialias === "smaa") this.pipeline.composer.render();
     else this.renderer.render(this.scene, this.camera);

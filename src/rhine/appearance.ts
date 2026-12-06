@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { glassRevealGLSL, frostedTransmissionGLSL, FROSTED_ROUGHNESS } from "./glass-reveal.ts";
+import { CLEAR_ROUGHNESS, FROSTED_ROUGHNESS, frostedTransmissionGLSL, glassRevealGLSL } from "./glass-reveal.ts";
 import { internalOpticsFragment } from "./internal-optics.ts";
 import { themeMaterial } from "./theme-material";
 import { tintCorner } from "./shelf-mark";
@@ -9,6 +9,13 @@ type Palette = { high: Surface; low?: Surface };
 const archiveCoverage = `#include <color_fragment>
 float coverage = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
 if (archiveQuality <= coverage) discard;`;
+const brushedFinish = `#include <roughnessmap_fragment>
+// Fade the machined grain before it becomes subpixel on a small cassette.
+float insertPhase = vInsertPosition.y * 275.0 + vInsertPosition.x * 41.0;
+float insertGrain = sin(insertPhase + sin(vInsertPosition.x * 73.0) * 0.65)
+  * (1.0 - smoothstep(0.8, 3.0, fwidth(insertPhase)));
+diffuseColor.rgb *= 1.0 + 0.032 * insertGrain;
+roughnessFactor += 0.055 * insertGrain;`;
 
 // The array and selected file share geometry. Morph their surface properties
 // on one mesh so transparent shells never overlap during a quality change.
@@ -77,7 +84,7 @@ export class CardAppearance {
           );
           shader.fragmentShader = shader.fragmentShader.replace(
             "#include <roughnessmap_fragment>",
-            `#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(0.28, ${FROSTED_ROUGHNESS}, archiveQuality), 0.025, glassRevealAtHeight(archiveClarity, vArchiveHeight));`,
+            `#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(0.28, ${FROSTED_ROUGHNESS}, archiveQuality), ${CLEAR_ROUGHNESS}, glassRevealAtHeight(archiveClarity, vArchiveHeight));`,
           );
         } else if (!palette.low) {
           // Stable screen-space coverage adds internal geometry without an
@@ -85,6 +92,15 @@ export class CardAppearance {
           shader.fragmentShader = shader.fragmentShader.replace(
             "#include <color_fragment>",
             archiveCoverage,
+          );
+        }
+        if (name === "Insert_Alloy" || name === "Insert_Machined") {
+          shader.vertexShader = "varying vec2 vInsertPosition;\n" + shader.vertexShader.replace(
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\nvInsertPosition = position.xy;",
+          );
+          shader.fragmentShader = "varying vec2 vInsertPosition;\n" + shader.fragmentShader.replace(
+            "#include <roughnessmap_fragment>", brushedFinish,
           );
         }
       };
@@ -117,12 +133,12 @@ export class CardAppearance {
         );
       mat.thickness = THREE.MathUtils.lerp(
         baseline("thickness"),
-        0.018,
+        0.009,
         clarity,
       );
       mat.transmission = THREE.MathUtils.lerp(
         baseline("transmission"),
-        0.985,
+        0.996,
         clarity,
       );
       mat.attenuationDistance = THREE.MathUtils.lerp(
