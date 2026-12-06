@@ -1,4 +1,4 @@
-import{f as Wi,c as Eh,a as Ur,r as Pl}from"./hoisted.2jR76QOk.js";import{f as Du}from"./boot-tracks.B6gOhTuv.js";import{a as Dl}from"./audio.D2EsT6wW.js";import{g as Ll,h as Lu}from"./ShareMeta.astro_astro_type_script_index_0_lang.CEFdxS2p.js";/**
+import{f as Wi,c as Eh,a as Ur,r as Pl}from"./hoisted.BsujdwFu.js";import{f as Du}from"./brand.CMZICjc2.js";import{a as Dl}from"./audio.Bb7rJmoi.js";import{g as Ll,h as Lu}from"./ShareMeta.astro_astro_type_script_index_0_lang.D3MWMRcg.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
