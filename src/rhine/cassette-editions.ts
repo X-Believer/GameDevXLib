@@ -1,5 +1,4 @@
 // The corner label and reading console share the same symbol for each format.
-// The edition index also selects the machined insert inside the cassette.
 const editions = [
   ["其他档案", "M4 5H11L13 8H21V19H4Z"],
   ["章节研读", "M3 5Q8 3 12 7Q16 3 21 5V18Q16 16 12 20Q8 16 3 18ZM12 7V20"],

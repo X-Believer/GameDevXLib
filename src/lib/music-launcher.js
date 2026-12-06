@@ -7,9 +7,11 @@ if (launcher && window === window.top) {
   const root = document.documentElement;
   const preferences = bindMusicPreferences(launcher);
   const restore = launcher.querySelector('[data-act=restore]');
+  const transport = launcher.querySelector('.transport');
   function show(visible, focus = false) {
     root.dataset.dockFoot = visible ? 'open' : 'hidden';
     launcher.classList.toggle('is-hidden', !visible);
+    transport.inert = !visible;
     if (focus) (visible ? launcher.querySelector('[data-act=hide]') : restore).focus();
     window.dispatchEvent(new Event('resize'));
   }

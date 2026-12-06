@@ -27,22 +27,6 @@ export class CardAppearance {
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;
       if (mesh.userData.archiveFace) continue;
-      if (mesh.userData.cassetteInlay) {
-        const inherited = mesh.userData.appearance;
-        const mat = mesh.material as THREE.MeshStandardMaterial;
-        const insert = inherited ? mat.clone() : mat;
-        const amount = { value: 0 };
-        mesh.material = insert;
-        mesh.userData.appearance = amount;
-        insert.onBeforeCompile = shader => {
-          shader.uniforms.archiveQuality = amount;
-          shader.fragmentShader = "uniform float archiveQuality;\n" + shader.fragmentShader.replace(
-            "#include <color_fragment>",
-            archiveCoverage,
-          );
-        };
-        continue;
-      }
       const name = mesh.userData.surface as string;
       const palette = this.palettes.get(name);
       if (!palette) {
@@ -159,10 +143,6 @@ export class CardAppearance {
   apply(group: THREE.Group, value: number) {
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;
-      if (mesh.userData.cassetteInlay) {
-        mesh.userData.appearance.value = value;
-        continue;
-      }
       const palette = this.palettes.get(mesh.userData.surface);
       if (!palette) {
         // The printed canvas belongs to this file, including returning copies.

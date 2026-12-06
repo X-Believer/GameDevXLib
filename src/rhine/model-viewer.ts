@@ -13,7 +13,6 @@ import {
 } from "./quality-renderer";
 import { fullMotion, type MotionPreferences } from "./motion-preferences";
 import { inputDevice, onInputDevice } from "./gamepad";
-import { inlayStats } from "./cassette-inlay";
 
 const PARTS = [
   { id: "fasteners", label: "紧固件", en: "FASTENERS", depth: 2.75 },
@@ -24,7 +23,7 @@ const PARTS = [
     en: "REFRACTIVE RINGS",
     depth: 0.75,
   },
-  { id: "optical-core", label: "档案内板", en: "ARCHIVE INLAY", depth: -0.15 },
+  { id: "optical-core", label: "光学核心", en: "OPTICAL CORE", depth: -0.15 },
   { id: "substrate", label: "信息基板", en: "SUBSTRATE", depth: -1.1 },
   { id: "carrier", label: "背板与框架", en: "CARRIER", depth: -2.05 },
 ] as const;
@@ -115,7 +114,7 @@ export class ModelViewer {
         <span class="viewer-index">360<span>°</span></span>
       </header>
       <div class="viewer-surface" role="group" aria-label="玻璃模式"><button data-viewer="clear" aria-pressed="true">清晰</button><button data-viewer="frosted" aria-pressed="false">磨砂</button></div>
-      <aside class="viewer-parts" aria-label="模型装配结构"><div>ASSEMBLY / 装配结构</div>${PARTS.map(p => `<p data-part="${p.id}"><span></span><strong>${p.label}</strong><small>${p.en}</small></p>`).join("")}</aside>
+      <aside class="viewer-parts" aria-label="模型装配结构"><div>ASSEMBLY / 装配结构</div>${PARTS.map((p, i) => `<p data-part="${p.id}"><span>${String(i + 1).padStart(2, "0")}</span><strong>${p.label}</strong><small>${p.en}</small></p>`).join("")}</aside>
       <div class="viewer-loading" role="status"><span>正在载入模型…</span><button data-viewer="retry" hidden>重新载入 ↗</button></div>
       <footer class="viewer-footer">
         <div class="viewer-help"><span>拖动旋转</span><span>↑ ↓ ← → 平移</span><span>滚轮缩放</span></div>
@@ -287,13 +286,7 @@ export class ModelViewer {
         const group = this.groups.get(child.userData.assemblyPart ?? "cover");
         group?.add(child);
       }
-      let partNumber = 0;
-      for (const [id, group] of this.groups) {
-        const label = this.root.querySelector<HTMLParagraphElement>(`[data-part="${id}"]`)!;
-        label.hidden = !group.children.some(child => child.visible);
-        if (!label.hidden) label.firstElementChild!.textContent = String(++partNumber).padStart(2, "0");
-        source.model.add(group);
-      }
+      for (const group of this.groups.values()) source.model.add(group);
       source.model.position.set(0, -1.85, 0);
       this.scene.add(source.model);
       applyTextureQuality(source.model, this.renderer, this.quality);
@@ -674,7 +667,6 @@ export class ModelViewer {
     else this.renderer.render(this.scene, this.camera);
     this.root.dataset.stats = JSON.stringify({
       ready: Boolean(this.source),
-      cassetteInlay: this.source ? inlayStats(this.source.model) : null,
       clarity: this.clarity.value,
       targetClarity: this.targetClarity,
       spread: this.spread.value,

@@ -68,9 +68,9 @@ try {
       async function snapshot(id) {
         await page.evaluate(()=>document.fonts.ready);
         return page.evaluate(id=>{
-          const s=window.rhine.stats();const {topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,triangles,selectedLane,selected,mode,motion,cassetteInlay}=s;
+          const s=window.rhine.stats();const {topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,triangles,selectedLane,selected,mode,motion}=s;
           const renderQuality=JSON.parse(document.querySelector('#three-scene').dataset.renderQuality);
-          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,cassetteInlay,marks:window.qaMarks()};
+          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,marks:window.qaMarks()};
         },id);
       }
       await stable('archive');
@@ -94,21 +94,15 @@ try {
         const url = document.querySelector('#viewport').dataset.catalogUrl;
         return (await (await fetch(url)).json()).records;
       });
-      const profiles = new Set();
-      for (const kind of ['章节研读','课程对读','Jam 作品分析','GDC 精读','小游戏','游戏算法']) {
+      for (const kind of ['章节研读','GDC 精读','游戏算法']) {
         const index = records.findIndex(record => record.kind === kind);
         assert.ok(index >= 0,kind);
         await page.evaluate(index => window.rhine.select(index),index);
         await stable('archive');
         await page.waitForFunction(id => window.rhine.stats().selected === id, records[index].id);
         const sample = await snapshot(kind);
-        assert.equal(sample.marks.faceCenterEmpty,true,'The canvas over the inner plate should be transparent');
-        assert.equal(sample.cassetteInlay?.kind,kind);
-        assert.ok(sample.cassetteInlay.vertices>200 && sample.cassetteInlay.vertices<3000,kind);
-        profiles.add(sample.cassetteInlay.vertices);
-        if (name==='desktop') await page.screenshot({path:join(out,'inlay-'+index+'.png')});
+        assert.equal(sample.marks.faceCenterEmpty,true,'The label canvas must leave the original reels visible');
       }
-      assert(profiles.size>=5,'Selected records must use distinct low-poly inlays');
       const lane=0;
       await (await locateArchiveShelf(page,lane)).click();
       const first=await page.locator('#record-full').getAttribute('href');
@@ -120,7 +114,6 @@ try {
       const detail=await snapshot('detail');
       assert.equal(detail.selectedLane,lane);
       assert.equal(detail.marks.faceCenterEmpty,true);
-      assert.ok(detail.cassetteInlay?.vertices>0);
       rows.push(detail);
       await page.screenshot({path:join(out,name+'-detail.png')});
       await page.locator('[data-action="model-viewer"]').click();
@@ -128,8 +121,8 @@ try {
       await page.locator('[data-viewer="explode"]').click();
       const model = page.locator('[data-stats]').filter({has:page.locator('[data-viewer="explode"]')});
       const stats = JSON.parse(await model.getAttribute('data-stats'));
-      assert.deepEqual(stats.cassetteInlay, detail.cassetteInlay);
-      assert(await model.locator('[data-part=optical-lenses]').getAttribute('hidden')!==null);
+      assert(stats.parts.find(part=>part.id==='optical-lenses')?.meshes>0);
+      assert(await model.locator('[data-part=optical-lenses]').isVisible());
       assert.equal(await page.evaluate(() => window.qaMarks().faceCenterEmpty),true);
       rows.push(await snapshot('viewer'));
       await page.screenshot({path:join(out,name+'-viewer.png')});

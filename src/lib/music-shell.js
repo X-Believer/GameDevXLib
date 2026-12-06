@@ -106,6 +106,8 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   }
   const reader = document.querySelector('#reading');
   const dock = document.querySelector('#dock');
+  const transport = dock.querySelector('.transport');
+  transport.inert = dock.classList.contains('is-hidden');
   const panel = document.querySelector('#panel');
   const expand = document.querySelector('#expand');
   const play = document.querySelector('#pause');
@@ -185,6 +187,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
 
   function showDock(visible) {
     dock.classList.toggle('is-hidden', !visible);
+    transport.inert = !visible;
     if (!visible) dismissPanel();
     if (inline) {
       document.documentElement.dataset.dockFoot=visible ? 'open' : 'hidden';

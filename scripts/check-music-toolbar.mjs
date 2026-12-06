@@ -227,6 +227,28 @@ async function checkLibraryLayout() {
       const panel=page.locator('#panel');
       const art=page.locator('.music-gramophone');
       await art.waitFor();
+      const repeat=page.locator('#music-repeat');
+      const repeatStyle=await repeat.evaluate(el=>{
+        const style=getComputedStyle(el);
+        const icon=el.previousElementSibling.getBoundingClientRect();
+        return {border:style.borderTopWidth,background:style.backgroundColor,opacity:style.opacity,
+          iconLeft:icon.right<=el.getBoundingClientRect().left+parseFloat(style.paddingLeft)};
+      });
+      assert.equal(repeatStyle.border,'0px');
+      assert.equal(repeatStyle.background,'rgba(0, 0, 0, 0)');
+      if (viewport.width>960) assert(repeatStyle.iconLeft && repeatStyle.opacity==='1');
+      else assert.equal(repeatStyle.opacity,'0');
+      for (const [value,selector] of [['sequence','.sequence-mark'],['one','.repeat-one'],['favorites','.favorites-mark'],['all','.repeat-mark']]) {
+        await repeat.selectOption(value);
+        assert(await page.locator('.repeat-indicator '+selector).isVisible(),value);
+      }
+      if (viewport.width>960) {
+        await repeat.focus();
+        await repeat.press('ArrowUp');
+        assert.equal(await repeat.inputValue(),'sequence');
+        assert.notEqual(await repeat.evaluate(el=>getComputedStyle(el.parentElement).boxShadow),'none');
+        await repeat.selectOption('all');
+      }
       const artSize=()=>art.evaluate(el=>[el.clientWidth,el.clientHeight]);
       const expectedArtSize=await artSize();
       assert(await page.locator('.provider #license-details').isVisible());
@@ -303,6 +325,44 @@ async function checkLibraryLayout() {
     } finally {await page.close();}
   }
   report.libraryLayout=checks;
+}
+
+async function checkDrawerMotion() {
+  for (const reducedMotion of ['no-preference','reduce']) {
+    const page=await browser.newPage({viewport:{width:1200,height:800},reducedMotion});
+    try {
+      await openToolbar(page,'local');
+      const finish=selector=>page.locator(selector).evaluate(el=>
+        Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{}))));
+      await finish('#panel');
+      async function toggle(action,selector) {
+        const result=await page.evaluate(({action,selector})=>{
+          const surface=document.querySelector(selector);
+          getComputedStyle(surface).transform;
+          document.querySelector('#dock [data-act="'+action+'"]').click();
+          const curve=getComputedStyle(surface).transitionTimingFunction;
+          return {curve,moving:surface.getAnimations().some(animation=>animation.transitionProperty==='transform'),inert:surface.inert};
+        },{action,selector});
+        await finish(selector);
+        return result;
+      }
+      for (const [surface,close,open] of [['#panel','library','library'],['#dock .transport','hide','restore']]) {
+        const shutting=await toggle(close,surface);
+        const opening=await toggle(open,surface);
+        assert.equal(shutting.inert,true);
+        assert.equal(opening.inert,false);
+        assert.equal(shutting.moving,reducedMotion!=='reduce',surface);
+        assert.equal(opening.moving,reducedMotion!=='reduce',surface);
+        if (reducedMotion!=='reduce') {
+          assert.match(shutting.curve,/cubic-bezier\(0.42, 0, 0.82, 0.54\)/);
+          assert.match(opening.curve,/cubic-bezier\(0.2, 0.82, 0.26, 1\)/);
+        }
+      }
+      assert(await page.locator('#dock [data-act=start]').isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight));
+    } finally {await page.close();}
+  }
+  report.drawerMotion='Music bar and library slide with distinct open/close curves and honor reduced motion';
 }
 
 async function checkControls() {
@@ -1044,6 +1104,7 @@ try {
   if (!values['archive-only']) {
     await checkReadingPosition();
     await checkLibraryLayout();
+    await checkDrawerMotion();
     await checkControls();
     await checkOpenTracks();
     await checkVolumeFallback();

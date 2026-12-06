@@ -1,7 +1,21 @@
 #panel{height:min(380px,47dvh);overflow:hidden;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(306px,1fr);gap:clamp(15px,3vw,46px);max-width:1250px;margin:auto;padding:15px 0;border-bottom:1px solid var(--border)}
+#panel{
+  --library-travel:min(48px,10dvh);
+  background:var(--light-surface, #141b1e);transform:translateY(0);opacity:1;clip-path:inset(0);
+  transition:transform var(--music-slide-in),opacity var(--music-slide-in),clip-path var(--music-slide-in);
+}
 #dock{position:relative}
 /* A collapsed panel leaves the embedded player rendered at its normal size. */
-#panel[data-collapsed]{position:absolute;inset-inline:0;inset-block-end:0;opacity:0;pointer-events:none}
+#panel[data-collapsed]{
+  position:absolute;inset-inline:0;inset-block-end:100%;
+  transform:translateY(var(--library-travel));opacity:0;clip-path:inset(0 0 var(--library-travel));pointer-events:none;
+  transition:transform var(--music-slide-out),opacity var(--music-slide-out),clip-path var(--music-slide-out);
+}
+@starting-style {
+  #panel:not([data-collapsed]){transform:translateY(var(--library-travel));opacity:0;clip-path:inset(0 0 var(--library-travel))}
+}
+[data-surface-motion="off"] #panel{transition:none}
+@media(prefers-reduced-motion:reduce){:root:not([data-surface-motion="on"]) #panel{transition:none}}
 .queue,.provider{min-width:0;min-height:0;scrollbar-color:var(--light-line, #546164) transparent;overscroll-behavior:contain}
 .queue{display:flex;flex-direction:column;overflow:auto}
 .queue>*{flex:none}
