@@ -25,7 +25,7 @@
 .pwa-actions:empty { display: none; }
 .pwa-actions button { min-height: 44px; border-bottom: 1px solid #8e897b; font-size: max(12px, var(--terminal-min-text, 0px)); }
 @media (display-mode: standalone) { body { overscroll-behavior: none; } }
-[data-mobile-boot="true"] > .mobile-entry { display: flex; position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); align-items: center; gap: 32px; min-height: 48px; padding: 0 16px; font-size: max(14px, var(--terminal-min-text, 0px)); border-bottom: 1px solid #8e897b; }
+[data-mobile-boot="true"] > .mobile-entry { display: flex; position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); align-items: center; gap: 32px; min-height: 48px; padding: 0 16px; font-size: max(14px, var(--terminal-min-text, 0px)); }
 [data-mobile-boot="true"] .skip { display: none; }
 .three-scene canvas { touch-action: none; }
 [data-layout="desktop"] .archive-callout { left: 50.520833%; width: 49.479167%; }

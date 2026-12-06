@@ -290,14 +290,23 @@ button {
   font-size: max(14px, var(--terminal-min-text, 0px));
   letter-spacing: 1.1px;
   opacity: 0.55;
+  min-height: 44px;
   padding: 10px 0;
 }
 .skip span {
   margin-left: 28px;
   font-size: 23px;
 }
-.skip:hover {
+.skip:is(:hover, :focus-visible) {
   opacity: 1;
+}
+:is(.skip, .mobile-entry):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+:is(.skip, .mobile-entry):focus-visible {
+  outline: none;
 }
 .brand,
 .powered {
