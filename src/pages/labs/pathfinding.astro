@@ -1,0 +1,29 @@
+---
+import Layout from '../../components/Layout.astro';
+import PathfindingLab from '../../components/PathfindingLab.astro';
+import { isEnglish, notePath, sitePath } from '../../lib/paths.js';
+
+const t = (zh: string, en: string) => isEnglish ? en : zh;
+const title = t('同一张地图，三种寻路', 'One map, three searches');
+---
+<Layout title={title} active="算法回顾">
+  <article class="nav-experiment" aria-labelledby="nav-experiment-title">
+    <a class="nav-return" href={sitePath('categories/algorithms/')}>{t('← 算法回顾', '← Algorithm Review')}</a>
+    <h1 id="nav-experiment-title">{title}</h1>
+    <p>{t('先用 BFS 穿过泥地，再切换到 Dijkstra 或 A*。比较路径步数、地形代价，以及各自展开了多少格。', 'Run BFS across the mud, then try Dijkstra or A*. Compare the number of moves, the terrain cost, and the cells each search expands.')}</p>
+    <PathfindingLab />
+    <nav class="nav-reading" aria-label={t('阅读算法档案', 'Read the algorithms')}>
+      <a href={notePath('game-algorithm-astar')}>A* ↗</a>
+      <a href={notePath('game-algorithm-dijkstra')}>Dijkstra ↗</a>
+      <a href={notePath('game-algorithm-flood-fill')}>BFS ↗</a>
+    </nav>
+  </article>
+</Layout>
+<style>
+  .nav-experiment { max-width:57rem; margin:clamp(1rem,3.5vw,3rem) auto 4rem; }
+  .nav-experiment h1 { margin:.55rem 0; font-size:clamp(2rem,5vw,4rem); letter-spacing:-.04em; line-height:1.1; }
+  .nav-experiment > p { margin:.8rem 0 0; max-width:65ch; color:var(--muted); }
+  .nav-return, .nav-reading a { color:var(--accent); min-height:44px; display:inline-flex; align-items:center; }
+  .nav-return:hover, .nav-reading a:hover { text-decoration:underline; }
+  .nav-reading { display:flex; flex-wrap:wrap; gap:1rem; }
+</style>

@@ -59,7 +59,10 @@ const difficulty = {
       </section>
     ))}
     <section id="game-algorithms" class="algorithm-section" aria-labelledby="game-algorithms-heading">
-      <div class="algorithm-section-heading"><h2 id="game-algorithms-heading">{t('游戏算法', 'Game Algorithms')}</h2></div>
+      <div class="algorithm-section-heading">
+        <h2 id="game-algorithms-heading">{t('游戏算法', 'Game Algorithms')}</h2>
+        <a href={sitePath('labs/pathfinding/')}>{t('寻路演示 ↗', 'Pathfinding Lab ↗')}</a>
+      </div>
       <div class="algorithm-groups">
         {gameOrder.map((group, index) => (
           <details open={index === 0} data-game-algorithm-group>

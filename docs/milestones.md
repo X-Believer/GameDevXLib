@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.18.0](https://github.com/X-Believer/GameDevXLib/tree/v5.18.0)**　新增可编辑的双语寻路实验。A*、Dijkstra 和 BFS 共用四邻网格，按一次展开一格的粒度比较搜索，提供回退和直接查看结果。使用 CSS 网格和一条 SVG 路径，被动停留时不运行绘制循环。
+
 **[v5.17.1](https://github.com/X-Believer/GameDevXLib/tree/v5.17.1)**　两套力扣题单合计 183 道独立题。每道题采用本站原创 C++17，提供中文和英文注释、复杂度和用例走读。以力扣当前公开接口做签名核对，并从正文提取代码跑本地用例。
 
 **[v5.17.0](https://github.com/X-Believer/GameDevXLib/tree/v5.17.0)**　算法回顾作为第九个磁带分类发布。按力扣两份官方题单索引 183 道独立题，收录 31 篇开发算法，每篇均有中英文版。档案正文使用自托管 JetBrains Mono。

@@ -3,7 +3,7 @@ import Layout from '../../components/Layout.astro';
 import EntrySweep from '../../components/EntrySweep.astro';
 import '../../components/entry-sweep.css';
 import { byId } from '../../lib/catalog.js';
-import { notePath, sitePath } from '../../lib/paths.js';
+import { isEnglish, notePath, sitePath } from '../../lib/paths.js';
 
 const projects = [
   {
@@ -59,6 +59,10 @@ const projects = [
           <a href={sitePath('labs/grid-circle/')}>
             <h3>格子上的治疗圈 <span aria-hidden="true">↗</span></h3>
             <p>给 5 × 5 棋盘切换判定规则，预测边缘的角色能否回血。</p>
+          </a>
+          <a href={sitePath('labs/pathfinding/')}>
+            <h3>{isEnglish ? 'One map, three searches' : '同一张地图，三种寻路'} <span aria-hidden="true">↗</span></h3>
+            <p>{isEnglish ? 'Edit the grid and step through A*, Dijkstra and BFS on the same terrain.' : '修改网格上的障碍与地形，对照 A*、Dijkstra 和 BFS 的逐步搜索。'}</p>
           </a>
         </div>
       </div>

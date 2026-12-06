@@ -3,6 +3,7 @@ import Layout from '../../components/Layout.astro';
 import VideoSource from '../../components/VideoSource.astro';
 import ArticleOutline from '../../components/ArticleOutline.astro';
 import ArticleAnnotations from '../../components/ArticleAnnotations.astro';
+import PathfindingLab from '../../components/PathfindingLab.astro';
 import screenings from '../../lib/screenings.json';
 import SaveNote from '../../components/SaveNote.astro';
 import PracticeQuestion from '../../components/PracticeQuestion.astro';
@@ -17,6 +18,11 @@ const { Content } = n;
 const videoId = screenings.pages[n.id as keyof typeof screenings.pages] as keyof typeof screenings.videos;
 const video = screenings.videos[videoId];
 const lessons = lessonsForNote(n.id);
+const pathfinding = new Map<string, 'astar' | 'dijkstra' | 'bfs'>([
+  ['game-algorithm-astar', 'astar'],
+  ['game-algorithm-dijkstra', 'dijkstra'],
+  ['game-algorithm-flood-fill', 'bfs'],
+]).get(n.id);
 const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
 const appreciation = category === 'game-appreciation';
@@ -29,7 +35,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
 ---
 <Layout title={n.title} description={n.subtitle} article archiveRecord={n.id}>
   <Fragment slot="reader-tools">
-    <ArticleOutline headings={n.headings} />
+    <ArticleOutline headings={n.headings} pathfinding={!!pathfinding} />
     <ArticleAnnotations id={n.id} />
   </Fragment>
   <article class="reader" data-pagefind-body>
@@ -67,9 +73,11 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
     {video && !appreciation && <VideoSource video={{id:videoId,...video}} />}
     <SaveNote id={n.id} />
     {n.keywords && <p class="keywords" data-pagefind-weight="8">{n.keywords}</p>}
+    {pathfinding && <a class="path-lab-jump" data-pagefind-ignore href="#pathfinding-lab">{isEnglish ? 'Try the pathfinding demo ↓' : '试试寻路演示 ↓'}</a>}
     {gas ? <details class="answer"><summary>{n.interviewScenario ? (isEnglish ? "Reveal the explanation" : "展开参考解析") : "参考答案与带注释的项目代码"}</summary><div class="prose" data-annotation-region="body"><Content /></div></details> :
       <div class="prose" data-annotation-region="body"><Content /></div>}
     {video && appreciation && <VideoSource video={{id:videoId,...video}} development />}
+    {pathfinding && <PathfindingLab initial={pathfinding} />}
     {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
       <nav class="lesson-nav" data-trail-pending data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>

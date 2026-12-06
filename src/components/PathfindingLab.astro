@@ -1,0 +1,238 @@
+---
+import { isEnglish } from '../lib/paths.js';
+import { algorithms, sampleBoard, terrain } from '../lib/pathfinding-search.js';
+import { searchRules } from '../lib/pathfinding-lab.js';
+
+interface Props { initial?: 'astar' | 'dijkstra' | 'bfs'; }
+const { initial = 'astar' } = Astro.props;
+const t = (zh: string, en: string) => isEnglish ? en : zh;
+const names = { astar: 'A*', dijkstra: 'Dijkstra', bfs: 'BFS' };
+const tools = [
+  { id: 'wall', name: t('墙', 'Wall') },
+  { id: 'mud', name: t('泥地', 'Mud') },
+  { id: 'start', name: t('起点', 'Start') },
+  { id: 'goal', name: t('终点', 'Goal') },
+];
+const key = [
+  { id: 'wall', label: t('墙', 'Wall') },
+  { id: 'mud', label: t('泥地 · 5', 'Mud · 5') },
+  { id: 'open', label: t('待展开', 'Frontier') },
+  { id: 'closed', label: t('已展开', 'Expanded') },
+  { id: 'route', label: t('路径', 'Route') },
+];
+const { tiles, columns, rows, start, goal } = sampleBoard();
+const axis = Array.from({ length: columns }, (_, index) => String.fromCharCode(65 + index));
+---
+<section class="path-lab" id="pathfinding-lab" data-pathfinding={initial} data-language={isEnglish ? 'en' : 'zh'}
+  aria-labelledby="pathfinding-title" data-pagefind-ignore>
+  <header class="path-heading">
+    <h2 id="pathfinding-title">{t('寻路演示', 'Pathfinding Lab')}</h2>
+    <span>{t('四邻网格', 'Four-way grid')} <b>{columns} × {rows}</b></span>
+  </header>
+  <fieldset data-pathfinding-controls disabled>
+    <legend class="visually-hidden">{t('寻路演示控制', 'Pathfinding controls')}</legend>
+    <div class="path-algorithms" role="group" aria-label={t('搜索算法', 'Search algorithm')}>
+      {algorithms.map(id => <button type="button" data-algorithm={id} aria-pressed={id === initial ? 'true' : 'false'}>{names[id]}</button>)}
+    </div>
+    <div class="path-layout">
+      <div class="path-map">
+        <div class="path-brushes" role="group" aria-label={t('编辑地图', 'Edit the map')}>
+          {tools.map(tool => <button type="button" data-brush={tool.id} aria-pressed={tool.id === 'wall' ? 'true' : 'false'}>
+            <span class="brush-icon" data-brush-icon={tool.id} aria-hidden="true"></span>{tool.name}
+          </button>)}
+          <button class="path-default" type="button" data-search-action="restore">{t('恢复示例', 'Restore map')}</button>
+        </div>
+        <p id="pathfinding-help">{t('选工具再点格子。重复点按可擦除墙或泥地。', 'Pick a tool, then tap a tile. Tap a wall or mud tile again to erase it.')}</p>
+        <div class="path-coordinates" style={`--path-cols:${columns};--path-rows:${rows}`}>
+          <div class="path-axis-x" aria-hidden="true">{axis.map(letter => <span>{letter}</span>)}</div>
+          <div class="path-axis-y" aria-hidden="true">{Array.from({length:rows}, (_, y) => <span>{y+1}</span>)}</div>
+          <div class="path-board" role="grid" aria-label={t('寻路地图', 'Pathfinding grid')} aria-describedby="pathfinding-help">
+            {Array.from({ length: rows }, (_, y) => (
+              <div class="path-row" role="row">
+                {axis.map((letter, x) => {
+                  const index = y * columns + x;
+                  const marker = index === start ? 'start' : index === goal ? 'goal' : undefined;
+                  const tile = tiles[index] === terrain.wall ? 'wall' : tiles[index] === terrain.mud ? 'mud' : 'floor';
+                  return <div role="gridcell">
+                    <button class="path-cell" type="button" data-cell={index} data-tile={tile} data-marker={marker}
+                      tabindex={index === start ? 0 : -1} aria-label={letter + (y+1)}>
+                      <span aria-hidden="true">{marker === 'start' ? 'S' : marker === 'goal' ? 'G' : ''}</span>
+                    </button>
+                  </div>;
+                })}
+              </div>
+            ))}
+            <svg class="path-line" viewBox={`0 0 ${columns} ${rows}`} preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            </svg>
+          </div>
+        </div>
+        <ul class="path-key" aria-label={t('地图图例', 'Map legend')}>
+          {key.map(item => <li><span class="key-swatch" data-key={item.id} aria-hidden="true"></span>{item.label}</li>)}
+        </ul>
+        <div class="path-transport" role="group" aria-label={t('操作搜索进度', 'Search steps')}>
+          <button type="button" data-search-action="previous" disabled>{t('← 上一步', '← Previous')}</button>
+          <button type="button" data-search-action="next" class="path-primary">{t('下一步 →', 'Next →')}</button>
+          <button type="button" data-search-action="finish">{t('查看结果', 'Show result')}</button>
+          <button type="button" data-search-action="rewind" disabled>{t('重置步数', 'Reset steps')}</button>
+        </div>
+      </div>
+      <aside class="path-readout" aria-label={t('搜索进度', 'Search progress')}>
+        <p class="path-rule" data-search-rule>{searchRules[initial][isEnglish ? 1 : 0]}</p>
+        <dl class="path-stats">
+          <div><dt>{t('已展开', 'Expanded')}</dt><dd data-expanded>0</dd></div>
+          <div><dt>{t('待展开', 'Frontier')}</dt><dd data-frontier>0</dd></div>
+          <div><dt>{t('路径步数', 'Moves')}</dt><dd data-moves>—</dd></div>
+          <div><dt>{t('地形代价', 'Cost')}</dt><dd data-cost>—</dd></div>
+        </dl>
+        <p class="path-status" data-search-status role="status" aria-atomic="true">{t('点「下一步」展开起点。', 'Select “Next” to expand the start.')}</p>
+        <p class="path-terrain-note">{t('进入空地耗费 1，泥地为 5。BFS 只计步数。', 'Entering a clear tile costs 1 and mud costs 5. BFS counts moves.')}</p>
+      </aside>
+    </div>
+  </fieldset>
+  <noscript><p>{t('启用 JavaScript 后可编辑地图和查看逐步搜索。', 'Enable JavaScript to edit the map and step through the search.')}</p></noscript>
+</section>
+
+<script>
+  const panels = document.querySelectorAll<HTMLElement>('[data-pathfinding]');
+  if (panels.length) import('../lib/pathfinding-lab.js').then(({ mountPathfinding }) => panels.forEach(mountPathfinding));
+</script>
+
+<style>
+  .path-lab {
+    --map: var(--light-surface, #101e29);
+    --map-line: var(--light-line, #425c68);
+    --path-gold: var(--light-accent, #ddc69c);
+    --map-open: #245064;
+    --map-closed: #213646;
+    --map-outline: #87b9cd;
+    --map-wall: #40515a;
+    --map-mud: #634a32;
+    --map-ink: #eff4ed;
+    border-block: 1px solid var(--map-line);
+    padding: clamp(.6rem, 2vw, 1.3rem) 0;
+    margin: 2rem 0;
+    scroll-margin-block-start: .75rem;
+  }
+  :global([data-site-theme="light"]) .path-lab {
+    --map-open: #adccd3;
+    --map-closed: #cedddd;
+    --map-outline: #275965;
+    --map-wall: #7d8e95;
+    --map-mud: #ddc49c;
+    --map-ink: #142831;
+  }
+  .path-heading, .path-brushes, .path-transport { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .65rem; }
+  .path-heading { justify-content:space-between; margin-bottom:.75rem; }
+  .path-heading h2 { margin:0; font-size:clamp(1.55rem,3vw,2.3rem); letter-spacing:-.03em; line-height:1.15; }
+  .path-heading > span { font-size:.83rem; color:var(--muted); }
+  .path-heading b { color:var(--path-gold); font:500 .86rem/1.4 var(--archive-code-face); padding-inline-start:.45rem; }
+  .visually-hidden { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+  fieldset { min-inline-size:0; margin:0; padding:0; border:0; }
+  button { touch-action:manipulation; }
+  button:disabled { color:var(--muted); opacity:.52; cursor:default; }
+  .path-algorithms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--map-line); background:var(--map); }
+  .path-algorithms button, .path-brushes button, .path-transport button {
+    min-block-size:42px; padding:.3rem .66rem; background:none; color:var(--text); border:0; line-height:1.3;
+  }
+  .path-algorithms button { font-weight:650; }
+  .path-algorithms button + button { border-inline-start:1px solid var(--map-line); }
+  .path-algorithms [aria-pressed="true"], .path-transport .path-primary:enabled { color:#17232a; background:#ddc69c; }
+  .path-algorithms button:not([aria-pressed="true"]):hover, .path-transport button:enabled:hover { box-shadow:inset 0 -2px var(--path-gold); }
+  .path-transport .path-primary:enabled:hover { background:#f0d8aa; }
+  .path-layout {
+    display:grid; grid-template-columns:minmax(0,2.6fr) minmax(11rem,1fr);
+    gap:clamp(.8rem,2.2vw,1.25rem); background:var(--map);
+    padding:clamp(.6rem,2vw,1rem); border:1px solid var(--map-line); border-block-start:0;
+  }
+  .path-map { min-width:0; }
+  .path-brushes { gap:.1rem .2rem; }
+  .path-brushes button { display:inline-flex; align-items:center; gap:.36rem; font-size:.87rem; }
+  .path-brushes button:enabled:is(:hover,[aria-pressed="true"]) { color:var(--path-gold); box-shadow:inset 0 -2px var(--path-gold); }
+  .path-brushes .path-default { margin-inline-start:auto; color:var(--muted); }
+  #pathfinding-help { color:var(--muted); margin:.35rem 0 .5rem; font-size:.84rem; }
+  .path-coordinates { display:grid; grid-template-columns:1.15rem minmax(0,1fr); grid-template-rows:1.15rem auto; }
+  .path-axis-x, .path-axis-y {
+    display:grid; place-items:center; color:var(--muted);
+    font:500 .75rem/1 var(--archive-code-face);
+  }
+  .path-axis-x { grid-area:1/2; grid-template-columns:repeat(var(--path-cols),minmax(0,1fr)); }
+  .path-axis-y { grid-area:2/1; grid-template-rows:repeat(var(--path-rows),minmax(0,1fr)); }
+  .path-board {
+    grid-area:2/2; position:relative; display:grid;
+    grid-template-rows:repeat(var(--path-rows),minmax(0,1fr));
+    aspect-ratio:12/8; box-shadow:inset 0 0 0 1px var(--map-line);
+    border-block-start:1px solid var(--map-line); border-inline-start:1px solid var(--map-line);
+    isolation:isolate;
+  }
+  .path-row { display:grid; grid-template-columns:repeat(var(--path-cols),minmax(0,1fr)); }
+  .path-cell {
+    position:relative; display:grid; place-items:center; inline-size:100%; block-size:100%;
+    padding:0; color:var(--map-ink); border:0; border-inline-end:1px solid var(--map-line);
+    border-block-end:1px solid var(--map-line); background:transparent; border-radius:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .path-cell:enabled:hover { box-shadow:inset 0 0 0 2px var(--map-outline); }
+  .path-cell:focus-visible { z-index:3; outline:2px solid var(--path-gold); outline-offset:-2px; }
+  .path-cell[data-tile="wall"], [data-key="wall"], [data-brush-icon="wall"] {
+    background:repeating-linear-gradient(135deg,transparent 0 4px,#b0c9d240 4px 5px),var(--map-wall);
+  }
+  .path-cell[data-tile="mud"], [data-key="mud"], [data-brush-icon="mud"] {
+    background:radial-gradient(circle,#e9d2a872 1px,transparent 1.4px) 0 0 / 6px 6px,var(--map-mud);
+  }
+  .path-cell[data-search="open"] { box-shadow:inset 0 0 0 1px var(--map-outline); }
+  .path-cell[data-search="open"]:not([data-tile="mud"]), [data-key="open"] { background-color:var(--map-open); }
+  .path-cell[data-search="closed"]:not([data-tile="mud"]), [data-key="closed"] { background-color:var(--map-closed); }
+  .path-cell[data-search="closed"][data-tile="mud"] { box-shadow:inset 0 0 0 100px #48616d55; }
+  .path-cell[data-search="current"] { box-shadow:inset 0 0 0 2px var(--path-gold); }
+  .path-cell[data-search="current"]:not([data-tile="mud"]) { background-color:var(--map-open); }
+  .path-cell[data-marker] span {
+    position:relative; z-index:2; min-inline-size:52%; aspect-ratio:1; display:grid; place-items:center;
+    padding:.08rem; border:1px solid currentColor; background:var(--map);
+    font:700 clamp(.68rem,1.85vw,1.05rem)/1 var(--archive-code-face);
+  }
+  .path-cell[data-marker="start"] span { border-radius:50%; color:var(--map-outline); }
+  .path-cell[data-marker="goal"] span { color:var(--path-gold); }
+  .path-line { pointer-events:none; position:absolute; inset:0; z-index:1; width:100%; height:100%; color:var(--path-gold); }
+  .path-key {
+    display:flex; flex-wrap:wrap; gap:.28rem .9rem; padding:0; margin:.6rem 0 0 1.15rem;
+    list-style:none; color:var(--muted); font-size:.8rem;
+  }
+  .path-key li { display:inline-flex; align-items:center; gap:.35rem; }
+  .key-swatch, .brush-icon { width:.85rem; height:.85rem; border:1px solid var(--map-line); flex:none; }
+  [data-key="open"] { border-color:var(--map-outline); }
+  [data-key="route"] { height:3px; border:0; background:var(--path-gold); }
+  [data-brush-icon="start"] { border-radius:50%; border-color:var(--map-outline); }
+  [data-brush-icon="goal"] { border-color:var(--path-gold); }
+  .path-readout { border-inline-start:1px solid var(--map-line); padding-inline-start:clamp(.8rem,2vw,1.2rem); }
+  .path-readout p { margin:0; }
+  .path-rule { min-block-size:3em; color:var(--text); font-size:.94rem; }
+  .path-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.7rem 0; border-block-start:1px solid var(--map-line); }
+  .path-stats div { padding:.45rem .12rem; border-block-end:1px solid var(--map-line); }
+  .path-stats dt { color:var(--muted); font-size:.83rem; }
+  .path-stats dd { color:var(--path-gold); margin:0; font:600 clamp(1.2rem,2.6vw,1.8rem)/1.15 var(--archive-code-face); }
+  .path-status { min-block-size:3em; font-size:.87rem; color:var(--text); }
+  .path-readout .path-terrain-note { margin-top:.5rem; color:var(--muted); font-size:.81rem; }
+  .path-transport { padding-top:.45rem; margin:.6rem 0 0 1.15rem; border-block-start:1px solid var(--map-line); }
+  .path-transport button { font-size:.88rem; }
+  @media (max-width: 650px) {
+    .path-layout { grid-template-columns:minmax(0,1fr); }
+    .path-readout { border-inline-start:0; border-block-start:1px solid var(--map-line); padding:.65rem 0 0; }
+    .path-rule, .path-status { min-block-size:0; }
+    .path-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
+  @media (max-width: 400px) {
+    .path-layout { padding-inline:.35rem; }
+    .path-coordinates { grid-template-columns:.82rem minmax(0,1fr); }
+    .path-key { margin-inline-start:.82rem; gap:.25rem .6rem; }
+    .path-brushes button, .path-transport button { padding-inline:.48rem; min-block-size:44px; }
+    .path-transport { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-inline-start:.82rem; }
+  }
+  @media (forced-colors: active) {
+    .path-cell[data-tile="wall"] { border:2px solid CanvasText; }
+    .path-cell[data-search="open"] { outline:1px dashed Highlight; outline-offset:-2px; }
+    .path-cell[data-search="closed"]::before { content:'·'; }
+    .path-cell[data-search="current"] { outline:2px solid Highlight; outline-offset:-2px; }
+    .path-line { color:Highlight; }
+  }
+</style>
