@@ -269,7 +269,7 @@ async function checkLibraryLayout() {
         return {
           width:el.clientWidth, height:el.clientHeight,
           mask:outline.maskImage, mode:outline.maskMode, color:outline.backgroundImage,
-          grid:getComputedStyle(column).backgroundImage, border:getComputedStyle(column).borderTopWidth,
+          background:getComputedStyle(column).backgroundImage, border:getComputedStyle(column).borderTopWidth,
           columnHeight:column.clientHeight, listHeight:column.previousElementSibling.clientHeight,
         };
       });
@@ -278,7 +278,7 @@ async function checkLibraryLayout() {
       assert.deepEqual(await art.locator('.music-cover-mark path').evaluateAll(paths=>paths.map(path=>path.getAttribute('stroke-width'))),['10','6']);
       assert.equal(artwork.mode,'luminance');
       assert.match(artwork.color,/linear-gradient/);
-      assert.equal(artwork.grid.match(/linear-gradient/g)?.length,2);
+      assert.equal(artwork.background,'none');
       assert.equal(artwork.border,'0px');
       if (viewport.width>650) assert.equal(artwork.columnHeight,artwork.listHeight);
       assert.equal(await page.locator('#track-story').isVisible(),false);

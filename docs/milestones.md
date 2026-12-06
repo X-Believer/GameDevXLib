@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.22.8](https://github.com/X-Believer/GameDevXLib/tree/v5.22.8)**　留声机插画直接使用曲库底色，保留勾线配色和封面 X 标志。
+
 **[v5.22.7](https://github.com/X-Believer/GameDevXLib/tree/v5.22.7)**　中英文共用应用安装清单，桌面和移动端图标均由标签页标志导出。循环模式使用单击切换。音乐栏和曲库连同两侧底色一起滑动，收起后正文补足底部高度。
 
 **[v5.22.6](https://github.com/X-Believer/GameDevXLib/tree/v5.22.6)**　360° 拆解页的两组操作改为无框样式，深浅主题沿用各自的文字和选中态配色。
