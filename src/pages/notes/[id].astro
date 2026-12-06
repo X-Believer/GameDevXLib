@@ -4,12 +4,15 @@ import VideoSource from '../../components/VideoSource.astro';
 import ArticleOutline from '../../components/ArticleOutline.astro';
 import ArticleAnnotations from '../../components/ArticleAnnotations.astro';
 import PathfindingLab from '../../components/PathfindingLab.astro';
+import AlgorithmTrace from '../../components/AlgorithmTrace.astro';
 import screenings from '../../lib/screenings.json';
 import SaveNote from '../../components/SaveNote.astro';
 import PracticeQuestion from '../../components/PracticeQuestion.astro';
 import { notes, byId, categories } from '../../lib/catalog.js';
 import { isEnglish, sitePath, notePath } from '../../lib/paths.js';
 import { lessonsForNote } from '../../lib/trails.js';
+import leetcodeTraces from '../../lib/leetcode-traces.json';
+import { gameAlgorithmTraces } from '../../lib/game-algorithm-traces.js';
 export function getStaticPaths() {
   return notes.map(n => ({ params: { id: n.id }, props: { n } }));
 }
@@ -23,6 +26,14 @@ const pathfinding = new Map<string, 'astar' | 'dijkstra' | 'bfs'>([
   ['game-algorithm-dijkstra', 'dijkstra'],
   ['game-algorithm-flood-fill', 'bfs'],
 ]).get(n.id);
+const recordedTrace = leetcodeTraces[n.id as keyof typeof leetcodeTraces];
+const gameTrace = gameAlgorithmTraces[n.id];
+const trace = recordedTrace || gameTrace;
+const lab = pathfinding
+  ? {href:'#pathfinding-lab',label:isEnglish ? 'Pathfinding Lab' : '寻路演示'}
+  : trace ? {href:'#algorithm-replay',label:recordedTrace
+    ? isEnglish ? 'C++ execution replay' : 'C++ 执行回放'
+    : isEnglish ? 'Algorithm demonstration' : '机制演示'} : undefined;
 const gas = n.kind === '面试题';
 const category = gas ? 'gas' : n.categories[0];
 const appreciation = category === 'game-appreciation';
@@ -35,7 +46,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
 ---
 <Layout title={n.title} description={n.subtitle} article archiveRecord={n.id}>
   <Fragment slot="reader-tools">
-    <ArticleOutline headings={n.headings} pathfinding={!!pathfinding} />
+    <ArticleOutline headings={n.headings} lab={lab} />
     <ArticleAnnotations id={n.id} />
   </Fragment>
   <article class="reader" data-pagefind-body>
@@ -73,11 +84,14 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
     {video && !appreciation && <VideoSource video={{id:videoId,...video}} />}
     <SaveNote id={n.id} />
     {n.keywords && <p class="keywords" data-pagefind-weight="8">{n.keywords}</p>}
-    {pathfinding && <a class="path-lab-jump" data-pagefind-ignore href="#pathfinding-lab">{isEnglish ? 'Try the pathfinding demo ↓' : '试试寻路演示 ↓'}</a>}
+    {lab && <a class="path-lab-jump" data-pagefind-ignore href={lab.href}>
+      {pathfinding ? isEnglish ? 'Try the pathfinding demo ↓' : '试试寻路演示 ↓' : lab.label + ' ↓'}
+    </a>}
     {gas ? <details class="answer"><summary>{n.interviewScenario ? (isEnglish ? "Reveal the explanation" : "展开参考解析") : "参考答案与带注释的项目代码"}</summary><div class="prose" data-annotation-region="body"><Content /></div></details> :
       <div class="prose" data-annotation-region="body"><Content /></div>}
     {video && appreciation && <VideoSource video={{id:videoId,...video}} development />}
     {pathfinding && <PathfindingLab initial={pathfinding} />}
+    {trace && <AlgorithmTrace trace={trace} illustrative={!!gameTrace} />}
     {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
       <nav class="lesson-nav" data-trail-pending data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>

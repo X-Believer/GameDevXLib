@@ -33,16 +33,29 @@ const axis = Array.from({ length: columns }, (_, index) => String.fromCharCode(6
     <legend class="visually-hidden">{t('寻路演示控制', 'Pathfinding controls')}</legend>
     <div class="path-algorithms" role="group" aria-label={t('搜索算法', 'Search algorithm')}>
       {algorithms.map(id => <button type="button" data-algorithm={id} aria-pressed={id === initial ? 'true' : 'false'}>{names[id]}</button>)}
+      <button type="button" data-algorithm="compare" aria-pressed="false">{t('并排对比', 'Compare')}</button>
     </div>
-    <div class="path-layout">
-      <div class="path-map">
-        <div class="path-brushes" role="group" aria-label={t('编辑地图', 'Edit the map')}>
+    <div class="path-shared">
+      <div class="path-brushes" role="group" aria-label={t('编辑地图', 'Edit the map')}>
           {tools.map(tool => <button type="button" data-brush={tool.id} aria-pressed={tool.id === 'wall' ? 'true' : 'false'}>
             <span class="brush-icon" data-brush-icon={tool.id} aria-hidden="true"></span>{tool.name}
           </button>)}
           <button class="path-default" type="button" data-search-action="restore">{t('恢复示例', 'Restore map')}</button>
-        </div>
-        <p id="pathfinding-help">{t('选工具再点格子。重复点按可擦除墙或泥地。', 'Pick a tool, then tap a tile. Tap a wall or mud tile again to erase it.')}</p>
+      </div>
+      <p id="pathfinding-help">{t('选工具再点格子。重复点按可擦除墙或泥地。', 'Pick a tool, then tap a tile. Tap a wall or mud tile again to erase it.')}</p>
+      <p class="path-sync-label"><span data-shared-step>{t('同步第 0 步', 'Shared step 0')}</span>
+        {t('每步各展开一格，先完成的地图保留结果。', 'Each running search expands one cell per step. Finished maps keep their result.')}</p>
+    </div>
+    <div class="path-phone" role="group" aria-label={t('在手机上选择地图', 'Choose the visible grid')}>
+      {algorithms.map(id => <button type="button" data-phone-algorithm={id} aria-pressed={id === initial ? 'true' : 'false'}>
+        <strong>{names[id]}</strong><span data-phone-progress>0</span>
+      </button>)}
+    </div>
+    <div class="path-panels">
+      <section class="path-panel" data-map-view={initial} data-phone-current aria-label={names[initial]}>
+        <h3 class="path-panel-title" data-panel-title>{names[initial]}</h3>
+        <div class="path-layout">
+          <div class="path-map">
         <div class="path-coordinates" style={`--path-cols:${columns};--path-rows:${rows}`}>
           <div class="path-axis-x" aria-hidden="true">{axis.map(letter => <span>{letter}</span>)}</div>
           <div class="path-axis-y" aria-hidden="true">{Array.from({length:rows}, (_, y) => <span>{y+1}</span>)}</div>
@@ -70,25 +83,41 @@ const axis = Array.from({ length: columns }, (_, index) => String.fromCharCode(6
         <ul class="path-key" aria-label={t('地图图例', 'Map legend')}>
           {key.map(item => <li><span class="key-swatch" data-key={item.id} aria-hidden="true"></span>{item.label}</li>)}
         </ul>
+        <div data-transport-slot></div>
+          </div>
+          <aside class="path-readout" aria-label={t('搜索进度', 'Search progress')}>
+            <p class="path-rule" data-search-rule>{searchRules[initial][isEnglish ? 1 : 0]}</p>
+            <dl class="path-stats">
+              <div><dt>{t('已展开', 'Expanded')}</dt><dd data-expanded>0</dd></div>
+              <div><dt>{t('待展开', 'Frontier')}</dt><dd data-frontier>0</dd></div>
+              <div><dt>{t('路径步数', 'Moves')}</dt><dd data-moves>—</dd></div>
+              <div><dt>{t('地形代价', 'Cost')}</dt><dd data-cost>—</dd></div>
+            </dl>
+            <p class="path-status" data-search-status>{t('点「下一步」展开起点。', 'Select “Next” to expand the start.')}</p>
+          </aside>
+        </div>
+      </section>
+    </div>
+    <ul class="path-key path-shared-key" aria-label={t('地图图例', 'Map legend')}>
+      {key.map(item => <li><span class="key-swatch" data-key={item.id} aria-hidden="true"></span>{item.label}</li>)}
+    </ul>
+    <div class="path-timeline" data-shared-transport>
         <div class="path-transport" role="group" aria-label={t('操作搜索进度', 'Search steps')}>
           <button type="button" data-search-action="previous" disabled>{t('← 上一步', '← Previous')}</button>
           <button type="button" data-search-action="next" class="path-primary">{t('下一步 →', 'Next →')}</button>
+          <button type="button" data-search-action="play" aria-pressed="false">{t('自动播放', 'Play')}</button>
           <button type="button" data-search-action="finish">{t('查看结果', 'Show result')}</button>
           <button type="button" data-search-action="rewind" disabled>{t('重置步数', 'Reset steps')}</button>
+          <label class="path-speed">
+            {t('速度', 'Speed')}
+            <select data-search-speed>
+              <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+            </select>
+          </label>
         </div>
-      </div>
-      <aside class="path-readout" aria-label={t('搜索进度', 'Search progress')}>
-        <p class="path-rule" data-search-rule>{searchRules[initial][isEnglish ? 1 : 0]}</p>
-        <dl class="path-stats">
-          <div><dt>{t('已展开', 'Expanded')}</dt><dd data-expanded>0</dd></div>
-          <div><dt>{t('待展开', 'Frontier')}</dt><dd data-frontier>0</dd></div>
-          <div><dt>{t('路径步数', 'Moves')}</dt><dd data-moves>—</dd></div>
-          <div><dt>{t('地形代价', 'Cost')}</dt><dd data-cost>—</dd></div>
-        </dl>
-        <p class="path-status" data-search-status role="status" aria-atomic="true">{t('点「下一步」展开起点。', 'Select “Next” to expand the start.')}</p>
-        <p class="path-terrain-note">{t('进入空地耗费 1，泥地为 5。BFS 只计步数。', 'Entering a clear tile costs 1 and mud costs 5. BFS counts moves.')}</p>
-      </aside>
     </div>
+    <p class="path-terrain-note">{t('进入空地耗费 1，泥地为 5。BFS 只计步数。', 'Entering a clear tile costs 1 and mud costs 5. BFS counts moves.')}</p>
+    <span class="visually-hidden" data-search-announcement role="status" aria-atomic="true"></span>
   </fieldset>
   <noscript><p>{t('启用 JavaScript 后可编辑地图和查看逐步搜索。', 'Enable JavaScript to edit the map and step through the search.')}</p></noscript>
 </section>
@@ -131,7 +160,7 @@ const axis = Array.from({ length: columns }, (_, index) => String.fromCharCode(6
   fieldset { min-inline-size:0; margin:0; padding:0; border:0; }
   button { touch-action:manipulation; }
   button:disabled { color:var(--muted); opacity:.52; cursor:default; }
-  .path-algorithms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--map-line); background:var(--map); }
+  .path-algorithms { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--map-line); background:var(--map); }
   .path-algorithms button, .path-brushes button, .path-transport button {
     min-block-size:42px; padding:.3rem .66rem; background:none; color:var(--text); border:0; line-height:1.3;
   }
@@ -143,9 +172,10 @@ const axis = Array.from({ length: columns }, (_, index) => String.fromCharCode(6
   .path-layout {
     display:grid; grid-template-columns:minmax(0,2.6fr) minmax(11rem,1fr);
     gap:clamp(.8rem,2.2vw,1.25rem); background:var(--map);
-    padding:clamp(.6rem,2vw,1rem); border:1px solid var(--map-line); border-block-start:0;
+    padding:.45rem clamp(.6rem,2vw,1rem) clamp(.6rem,2vw,1rem); border:1px solid var(--map-line); border-block-start:0;
   }
   .path-map { min-width:0; }
+  .path-shared { background:var(--map); border-inline:1px solid var(--map-line); padding:.45rem clamp(.6rem,2vw,1rem) 0; }
   .path-brushes { gap:.1rem .2rem; }
   .path-brushes button { display:inline-flex; align-items:center; gap:.36rem; font-size:.87rem; }
   .path-brushes button:enabled:is(:hover,[aria-pressed="true"]) { color:var(--path-gold); box-shadow:inset 0 -2px var(--path-gold); }
@@ -212,9 +242,40 @@ const axis = Array.from({ length: columns }, (_, index) => String.fromCharCode(6
   .path-stats dt { color:var(--muted); font-size:.83rem; }
   .path-stats dd { color:var(--path-gold); margin:0; font:600 clamp(1.2rem,2.6vw,1.8rem)/1.15 var(--archive-code-face); }
   .path-status { min-block-size:3em; font-size:.87rem; color:var(--text); }
-  .path-readout .path-terrain-note { margin-top:.5rem; color:var(--muted); font-size:.81rem; }
+  .path-terrain-note { margin:.55rem 0 0; color:var(--muted); font-size:.81rem; }
   .path-transport { padding-top:.45rem; margin:.6rem 0 0 1.15rem; border-block-start:1px solid var(--map-line); }
   .path-transport button { font-size:.88rem; }
+  .path-speed { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; color:var(--muted); font-size:.85rem; padding-inline:.45rem; }
+  .path-speed select { border:1px solid var(--map-line); background:var(--map); padding:.32rem .28rem; color:var(--text); font:inherit; }
+  .path-panel-title, .path-phone, .path-sync-label, .path-shared-key { display:none; }
+  [data-comparing] .path-sync-label { display:flex; flex-wrap:wrap; gap:.2rem .75rem; color:var(--muted); font-size:.84rem; margin:.35rem 0 .55rem; }
+  .path-sync-label span { color:var(--path-gold); font-variant-numeric:tabular-nums; }
+  [data-comparing] .path-panels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; }
+  [data-comparing] .path-panel { min-width:0; background:var(--map); border:1px solid var(--map-line); }
+  [data-comparing] .path-panel-title { display:block; margin:0; padding:.4rem .65rem; border-bottom:1px solid var(--map-line); color:var(--path-gold); font-size:.98rem; }
+  [data-comparing] .path-layout { grid-template-columns:minmax(0,1fr); gap:.45rem; border:0; padding:.45rem; }
+  [data-comparing] .path-readout { border:0; padding:0; }
+  [data-comparing] .path-axis-x, [data-comparing] .path-axis-y { font-size:.69rem; }
+  [data-comparing] .path-coordinates { grid-template-columns:.8rem minmax(0,1fr); grid-template-rows:.85rem auto; }
+  [data-comparing] .path-cell[data-marker] span { min-inline-size:50%; font-size:.67rem; padding:0; }
+  [data-comparing] .path-key { display:none; }
+  [data-comparing] .path-shared-key { display:flex; margin-inline-start:.35rem; }
+  [data-comparing] .path-rule, [data-comparing] .path-status { min-block-size:2.6em; }
+  [data-comparing] .path-stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin:.3rem 0; }
+  [data-comparing] .path-stats dt { font-size:.77rem; }
+  [data-comparing] .path-stats dd { font-size:clamp(1rem,1.9vw,1.45rem); }
+  [data-comparing] .path-timeline .path-transport { margin-inline-start:0; }
+  @media (max-width: 740px) {
+    [data-comparing] .path-panels { display:block; }
+    [data-comparing] .path-panel:not([data-phone-current]) { display:none; }
+    [data-comparing] .path-phone { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--map-line); margin-bottom:.5rem; }
+    .path-phone button { border:0; display:grid; gap:.15rem; padding:.36rem .1rem; background:var(--map); color:var(--text); font-size:.8rem; }
+    .path-phone button[aria-pressed="true"] { box-shadow:inset 0 -2px var(--path-gold); color:var(--path-gold); }
+    .path-phone span { font-variant-numeric:tabular-nums; color:var(--muted); }
+    [data-comparing] .path-key { display:flex; }
+    [data-comparing] .path-shared-key { display:none; }
+    [data-comparing] .path-panel-title { display:none; }
+  }
   @media (max-width: 650px) {
     .path-layout { grid-template-columns:minmax(0,1fr); }
     .path-readout { border-inline-start:0; border-block-start:1px solid var(--map-line); padding:.65rem 0 0; }

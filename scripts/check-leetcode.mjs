@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-const { values } = parseArgs({ options: { compiler: { type: 'string' }, work: { type: 'string' } } });
+const { values } = parseArgs({ options: { compiler: { type: 'string' }, work: { type: 'string' }, record: {type:'string'}, debugger: {type:'string'} } });
 const root = fileURLToPath(new URL('../', import.meta.url));
 const cases = JSON.parse(await readFile(join(root, 'scripts/leetcode-cases.json'), 'utf8'));
 const plans = JSON.parse(await readFile(join(root, 'src/lib/algorithm-plans.json'), 'utf8'));
@@ -109,6 +110,7 @@ TreeNode* tree(initializer_list<optional<int>> input) {
 
 const codeFence = /^```cpp\r?\n([\s\S]+?)\r?\n```$/m;
 const withoutComments = code => code.replace(/\/\/[^\n]*/g, '').split('\n').map(line => line.trimEnd()).filter(Boolean);
+const lineSignature = code => code.replace(/\/\/[^\n]*/g,'').split('\n').map(line=>line.trimEnd()).join('\n');
 const finished = await Promise.all([...ids].map(async id => {
   const [zh, en] = await Promise.all(['notes', 'en-notes'].map(async locale => {
     const page = (await readFile(join(root, 'content', locale, id + '.md'), 'utf8')).replaceAll('\r\n', '\n');
@@ -143,15 +145,33 @@ const source = [
 const directory = await mkdtemp(join(resolve(root, values.work || '.'), '.leetcode-check-'));
 const cpp = join(directory, 'cases.cpp');
 const executable = join(directory, 'cases.exe');
-function run(command, args) {
-  const result = spawnSync(command, args, {encoding:'utf8'});
+function run(command, args, options = {}) {
+  const result = spawnSync(command, args, {encoding:'utf8', maxBuffer:16*1024*1024, ...options});
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`C++ check failed\n${result.stderr}`);
 }
 try {
   await writeFile(cpp, source);
-  run(values.compiler || 'g++', ['-std=c++17', '-O1', cpp, '-o', executable]);
+  run(values.compiler || 'g++', ['-std=c++17', ...(values.record ? ['-g', '-O0'] : ['-O1']), cpp, '-o', executable]);
   run(executable, []);
+  if (values.record) {
+    const gdbCommands = join(directory, 'record.gdb');
+    const locations = join(directory, 'locations.json');
+    await writeFile(locations,JSON.stringify(Object.fromEntries(finished.map(({id,code}) => [id, {
+      sourceHash:createHash('sha256').update(lineSignature(code)).digest('hex').slice(0,16),
+      lines:code.split('\n'),
+    }]))));
+    await writeFile(gdbCommands, 'set pagination off\nset confirm off\n' +
+      'source ' + join(root,'scripts/record-leetcode.py').replaceAll('\\','/') + '\n');
+    try {
+      run(values.debugger || 'gdb', ['-nx','--batch','-x',gdbCommands,executable], {
+        env: {...process.env, GDX_TRACE_OUTPUT:resolve(values.record), GDX_TRACE_LOCATIONS:locations},
+      });
+    } finally {
+      await unlink(gdbCommands);
+      await unlink(locations);
+    }
+  }
 } finally {
   for (const file of [cpp, executable]) {
     try { await unlink(file); } catch (error) { if (error.code !== 'ENOENT') throw error; }

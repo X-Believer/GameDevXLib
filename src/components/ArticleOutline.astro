@@ -3,9 +3,9 @@ import { isEnglish } from '../lib/paths.js';
 
 interface Props {
   headings: { text: string; slug: string; depth: number }[];
-  pathfinding?: boolean;
+  lab?: { href: string; label: string };
 }
-const { headings, pathfinding = false } = Astro.props;
+const { headings, lab } = Astro.props;
 const title = isEnglish ? 'Article outline' : '文章大纲';
 ---
 <details class="article-outline" data-article-outline data-pagefind-ignore>
@@ -19,7 +19,7 @@ const title = isEnglish ? 'Article outline' : '文章大纲';
       {headings.map(heading => <li class:list={[{'outline-subheading':heading.depth === 3}]}>
         <a href={'#'+heading.slug}>{heading.text}</a>
       </li>)}
-      {pathfinding && <li><a href="#pathfinding-lab">{isEnglish ? 'Pathfinding Lab' : '寻路演示'}</a></li>}
+      {lab && <li><a href={lab.href}>{lab.label}</a></li>}
       <li><a href="#reader-sources">{isEnglish ? 'Sources and related reading' : '来源与关联阅读'}</a></li>
     </ol>
   </nav>

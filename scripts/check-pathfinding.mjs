@@ -135,6 +135,42 @@ try {
   await action('restore').click();
   assert.equal(await cell(sample.start).getAttribute('data-marker'),'start');
   assert.equal(await cell(sample.goal).getAttribute('data-marker'),'goal');
+  await algorithm('compare').click();
+  const compared = lab.locator('[data-map-view]:visible');
+  assert.equal(await compared.count(),3);
+  await action('next').click();
+  assert.deepEqual(await compared.locator('[data-expanded]').allTextContents(),['1','1','1']);
+  const comparisonMap = id => compared.filter({has:desktop.locator(`.path-board[aria-label^="${id}"]`)});
+  await brush('start').click();
+  await comparisonMap('Dijkstra').locator('[data-cell="0"]').click();
+  assert.equal(await compared.locator('[data-cell="0"][data-marker=start]').count(),3);
+  assert.deepEqual(await compared.locator('[data-expanded]').allTextContents(),['0','0','0']);
+  await brush('goal').click();
+  await comparisonMap('BFS').locator('[data-cell="2"]').click();
+  assert.equal(await compared.locator('[data-cell="2"][data-marker=goal]').count(),3);
+  await brush('wall').click();
+  await comparisonMap('A*').locator('[data-cell="1"]').click();
+  assert.equal(await compared.locator('[data-cell="1"][data-tile=wall]').count(),3);
+  await lab.locator('[data-search-speed]').selectOption('8');
+  await action('play').click();
+  await desktop.waitForFunction(() => Number(document.querySelector('.path-panel:not([hidden]) [data-expanded]').textContent) >= 2);
+  await action('play').click();
+  const paused = await compared.locator('[data-expanded]').allTextContents();
+  await desktop.waitForTimeout(220);
+  assert.deepEqual(await compared.locator('[data-expanded]').allTextContents(),paused);
+  await action('finish').click();
+  const edited = sampleBoard();
+  edited.start = 0;
+  edited.goal = 2;
+  edited.tiles[1] = 0;
+  const expectedCost = String(reference(edited,true));
+  assert.deepEqual(await compared.locator('[data-cost]').allTextContents(),Array(3).fill(expectedCost));
+  if (values.screenshots) {
+    await lab.locator('.path-algorithms').scrollIntoViewIfNeeded();
+    await desktop.screenshot({path:join(values.screenshots,'pathfinding-compare-desktop.png')});
+  }
+  await action('previous').click();
+  assert.equal(await lab.getAttribute('data-phase'),'searching');
   assert.deepEqual(errors,[]);
 
   const mobile = await browser.newPage({viewport:{width:320,height:700}, isMobile:true,hasTouch:true});
@@ -156,6 +192,16 @@ try {
   if (values.screenshots) {
     await mobileLab.locator('.path-board').scrollIntoViewIfNeeded();
     await mobile.screenshot({path:join(values.screenshots,'pathfinding-mobile.png')});
+  }
+  await mobileLab.locator('[data-algorithm=compare]').tap();
+  assert.equal(await mobileLab.locator('[data-map-view]:visible').count(),1);
+  await mobileLab.locator('[data-phone-algorithm=astar]').tap();
+  assert.equal(await mobileLab.locator('[data-map-view]:visible').getAttribute('data-map-view'),'astar');
+  await mobileLab.locator('[data-search-action=next]').tap();
+  assert.deepEqual(await mobileLab.locator('[data-phone-progress]').allTextContents(),['2 expanded','2 expanded','2 expanded']);
+  if (values.screenshots) {
+    await mobileLab.locator('.path-phone').scrollIntoViewIfNeeded();
+    await mobile.screenshot({path:join(values.screenshots,'pathfinding-compare-mobile.png')});
   }
   for (const [file, selected] of [['astar','astar'],['dijkstra','dijkstra']]) {
     await mobile.goto(new URL('en/notes/game-algorithm-' + file + '/',home).href);

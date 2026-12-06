@@ -1,0 +1,58 @@
+---
+import { isEnglish } from '../lib/paths.js';
+import '../lib/algorithm-trace.css';
+
+const { trace, illustrative = false } = Astro.props;
+const t = (zh: string, en: string) => isEnglish ? en : zh;
+const title = illustrative ? t('机制演示', 'Algorithm demonstration') : t('C++ 执行回放', 'C++ execution replay');
+const total = trace.frames.length;
+const data = JSON.stringify(trace).replaceAll('<','\\u003c');
+---
+<section id="algorithm-replay" class="trace-lab" data-algorithm-trace data-locale={isEnglish ? 'en' : 'zh'}
+  data-illustrative={illustrative ? 'yes' : 'no'} aria-labelledby="trace-title" data-pagefind-ignore>
+  <header class="trace-heading">
+    <h2 id="trace-title">{title}</h2>
+    <span data-trace-count>1 / {total}</span>
+  </header>
+  <p class="trace-guide">{illustrative
+    ? t('用简化输入逐步查看关键状态。', 'Step through the key states of a simplified example.')
+    : t('回放本站题解的本地用例。变量显示的是高亮语句执行前的值，金色边框标出变化。', 'Replay a local case from this C++ solution. Values are shown before the highlighted statement runs. Gold marks a change.')}</p>
+  {trace.truncated && <p class="trace-guide">{t('此用例的执行较长，回放节选了开始部分。', 'This longer case shows an excerpt from the start of execution.')}</p>}
+  {!trace.truncated && total < trace.total && <p class="trace-guide">{t('此用例较长，回放选取了部分执行记录。', 'This longer case samples the execution trace.')}</p>}
+  <div class:list={['trace-workbench', {'trace-example':illustrative}]}>
+    <div class="trace-code" data-trace-code aria-hidden={illustrative ? 'true' : undefined} hidden={illustrative}></div>
+    <div class="trace-states">
+      <p class="trace-caption" data-trace-caption role="status" aria-atomic="true"></p>
+      <dl class="trace-variables" data-trace-variables></dl>
+    </div>
+  </div>
+  <div class="trace-controls">
+    <button type="button" data-trace-step="-1" disabled>{t('← 上一步', '← Previous')}</button>
+    <button type="button" data-trace-step="1" disabled>{t('下一步 →', 'Next →')}</button>
+    <label class="trace-range">
+      <span>{t('回放进度', 'Replay position')}</span>
+      <input type="range" data-trace-range min="0" max={total-1} value="0" step="1" disabled/>
+    </label>
+  </div>
+  <noscript><p>{t('启用 JavaScript 后可以逐步查看。', 'Enable JavaScript to step through this replay.')}</p></noscript>
+  <script is:inline type="application/json" data-trace-data set:html={data}></script>
+</section>
+
+<script>
+  const labs = document.querySelectorAll<HTMLElement>('[data-algorithm-trace]');
+  if (labs.length) {
+    const mount = async (lab: HTMLElement) => {
+      const { mountAlgorithmTrace } = await import('../lib/algorithm-trace.js');
+      mountAlgorithmTrace(lab);
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          void mount(entry.target as HTMLElement);
+        }
+      }
+    }, { rootMargin: '220px' });
+    labs.forEach(lab => observer.observe(lab));
+  }
+</script>
