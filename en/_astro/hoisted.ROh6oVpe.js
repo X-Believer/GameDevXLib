@@ -1,0 +1,1 @@
+import{mountMusicShell as o}from"./music-shell.DFh22hlG.js";import"./ShareMeta.astro_astro_type_script_index_0_lang.CtHTnXe_.js";import"./audio.DnwfXxbk.js";import"./boot-tracks.B6gOhTuv.js";o({base:document.body.dataset.base});
