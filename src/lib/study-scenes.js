@@ -1,4 +1,5 @@
-import { ink,amber,dim,dark,blue,fmt,line,label,rect,dot,path,gridFloor,moving } from './study-drawing.js';
+import { ink,amber,dim,cell,blue,face,side,cap,coolFill,warmFill,warmSoft,warmBright,warmWash,strongInk,
+  fmt,line,label,rect,dot,path,gridFloor,moving } from './study-drawing.js';
 import { additionalExperiments } from './study-mechanisms.js';
 
 function neighbors(mode, frame, t) {
@@ -14,7 +15,7 @@ function neighbors(mode, frame, t) {
   }
   let art=gridFloor(43,34,444,147,38)+line(210,34,210,181,blue,false,2)+label(204,24,t('格界 x = 10','Edge x = 10'),blue);
   const [ox,oy]=project(points[0]);
-  art+=`<circle cx="${ox}" cy="${oy}" r="76" fill="#d1ab6911" stroke="${amber}" stroke-dasharray="4 5"/>`;
+  art+=`<circle cx="${ox}" cy="${oy}" r="76" fill="${warmWash}" stroke="${amber}" stroke-dasharray="4 5"/>`;
   points.forEach((p,i)=>{
     const [cx,cy]=project(p);
     if(inspected.includes(i)) art+=line(ox,oy,cx,cy,found.includes(i)?amber:dim,true);
@@ -40,7 +41,7 @@ function relay(mode,frame,t) {
   [previous,cells].forEach((row,r)=>row.forEach((v,i)=>{
     const x=135+94*i,y=56+88*r;
     if(i<3) art+=line(x+19,y,x+75,y,dim,true);
-    art+=dot(x,y,18,v?amber:dim,v?'#a57a42':dark)+dot(x,y,7,v?'#fff1be':dim,v?'#ffdfa2':dark);
+    art+=dot(x,y,18,v?amber:dim,v?warmFill:cell)+dot(x,y,7,v?amber:dim,v?warmBright:cell);
     if(r===0) art+=label(x,22,'ABCD'[i]);
     if(r===1 && i && frame && v!==previous[i]) art+=line(x+1,y-32,x+1,y-24,amber);
   }));
@@ -57,10 +58,10 @@ function fixedStep(mode,frame,t) {
     let available=elapsed[i]+remainder,ticks=Math.floor(available/10),left=available%10;
     if(active){real+=elapsed[i];totalTicks+=ticks;remainder=mode?left:0;}
     art+=label(32,y+20,names[i],active?ink:dim,'start');
-    art+=rect(118,y,253,24,'#14232c',dim);
+    art+=rect(118,y,253,24);
     if(active){
-      art+=rect(118,y,ticks*100,24,'#49717c',blue);
-      if(left) art+=rect(118+ticks*100,y,left*10,24,mode?'#a1804b':'#4d4740',amber);
+      art+=rect(118,y,ticks*100,24,coolFill,blue);
+      if(left) art+=rect(118+ticks*100,y,left*10,24,mode?warmFill:warmSoft,amber);
     }
     for(const x of [218,318])art+=line(x,y,x,y+24,ink,true);
     art+=label(515,y+20,active?t(`${ticks} 步 / ${mode?'留':'弃'} ${left}`,`${ticks} / ${mode?'keep':'drop'} ${left}`):`+${elapsed[i]} ms`,active?amber:dim,'end');
@@ -76,7 +77,7 @@ function command(mode,frame,t) {
   // A board square spans one world unit. Projecting its four corners keeps the
   // obstacle, the recorded path, and the moving pawn in the same coordinates.
   const screen=(x,y,z=0)=>[67+57*x-22*y,140-4*x-36*y-z];
-  function face(corners,color,edge=dim) {
+  function quad(corners,color,edge=dim) {
     const pts=corners.map(v=>screen(...v));
     return path([...pts,pts[0]],edge,1.4,color);
   }
@@ -84,14 +85,14 @@ function command(mode,frame,t) {
     `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" stroke="${color}" fill="${fill}" stroke-width="1.5"/>`;
   let art='';
   for(let i=0;i<7;i++) {
-    art+=face([[i,0],[i+1,0],[i+1,1],[i,1]],i%2?'#253a45':'#1e313b');
-    art+=face([[i,0],[i+1,0],[i+1,0,-7],[i,0,-7]],'#344650');
+    art+=quad([[i,0],[i+1,0],[i+1,1],[i,1]],i%2?face:cell);
+    art+=quad([[i,0],[i+1,0],[i+1,0,-7],[i,0,-7]],side);
     const [x,y]=screen(i+.5,-.65);
     art+=label(x,y,i,i===pos?amber:ink);
   }
-  art+=face([[5.12,.08],[5.78,.08],[5.78,.08,45],[5.12,.08,45]],'#3a5666',ink);
-  art+=face([[5.12,.08],[5.12,.88],[5.12,.88,45],[5.12,.08,45]],'#57737e',ink);
-  art+=face([[5.12,.08,45],[5.12,.88,45],[5.78,.88,45],[5.78,.08,45]],'#94a8ab',ink);
+  art+=quad([[5.12,.08],[5.78,.08],[5.78,.08,45],[5.12,.08,45]],face,ink);
+  art+=quad([[5.12,.08],[5.12,.88],[5.12,.88,45],[5.12,.08,45]],side,ink);
+  art+=quad([[5.12,.08,45],[5.12,.88,45],[5.78,.88,45],[5.78,.08,45]],cap,ink);
   const [wx,wy]=screen(5.45,.5,45);
   art+=path([[wx,wy],[wx+24,wy-20],[wx+46,wy-20]],ink,1)+label(wx+50,wy-15,t('墙','Wall'),ink,'start');
   const [x,y]=screen(pos+.5,.5);
@@ -99,9 +100,9 @@ function command(mode,frame,t) {
     const [sx,sy]=screen((frame===1?start:end)+.5,.5);
     art+=line(sx,sy,x,y,amber,true,2)+ellipse(sx,sy,15,6,dim,'none');
   }
-  art+=moving('chess',x,y,ellipse(0,4,20,7,'#16252d','#101d25')
-    +rect(-16,-7,32,7,'#967347',amber)+ellipse(0,0,16,6,amber,'#957247')
-    +ellipse(0,-7,16,6,amber,'#e9c88d')+dot(0,-8,2,'#514330','#514330'));
+  art+=moving('chess',x,y,ellipse(0,4,20,7,dim,cell)
+    +rect(-16,-7,32,7,warmFill,amber)+ellipse(0,0,16,6,amber,warmFill)
+    +ellipse(0,-7,16,6,amber,warmBright)+dot(0,-8,2,strongInk,strongInk));
   art+=label(44,202,t(`起点 ${start}  ·  指令 +${request}`,`Start ${start}  ·  command +${request}`),ink,'start')
     +label(490,202,t(`棋子 x = ${pos}`,`Piece x = ${pos}`),amber,'end');
   const text=[t('棋子在 2，收到右移 3 格的命令。','The piece at 2 receives a command to move three cells right.'),
@@ -114,8 +115,8 @@ function command(mode,frame,t) {
 function health(mode,frame,t) {
   const cap=[100,150,100][frame], current=mode?40*cap/100:40;
   const x=57, scale=2.7, y=108;
-  let art=label(x,36,t('装备变更前','Before changing gear'),ink,'start')+rect(x,48,100*scale,21)+rect(x,48,40*scale,21,'#547884',blue);
-  art+=label(x,96,t('当前状态','Current health'),amber,'start')+rect(x,y,cap*scale,36)+rect(x,y,current*scale,36,'#96794f',amber);
+  let art=label(x,36,t('装备变更前','Before changing gear'),ink,'start')+rect(x,48,100*scale,21)+rect(x,48,40*scale,21,coolFill,blue);
+  art+=label(x,96,t('当前状态','Current health'),amber,'start')+rect(x,y,cap*scale,36)+rect(x,y,current*scale,36,warmFill,amber);
   for(let val=0;val<=150;val+=10) art+=line(x+val*scale,150,x+val*scale,val%50===0?161:156,dim);
   for(let val=0;val<=150;val+=50) art+=label(x+val*scale,185,val);
   art+=label(470,64,'40/100',ink,'end');
@@ -130,7 +131,7 @@ function focus(mode,frame,t) {
   const w=mode?145:90,h=29,gap=10, start=(530-cols*(w+gap)+gap)/2;
   for(let i=0;i<7;i++){
     const x=start+(i%cols)*(w+gap),y=26+Math.floor(i/cols)*(h+gap);
-    art+=rect(x,y,w,h,i+1===id?'#665439':dark,i+1===id?amber:dim)+label(x+w/2,y+21,i+1,i+1===id?amber:ink);
+    art+=rect(x,y,w,h,i+1===id?warmFill:cell,i+1===id?amber:dim)+label(x+w/2,y+21,i+1,i+1===id?amber:ink);
   }
   const action=[t('起始焦点','Start'),t('向下 ↓','Down ↓'),t('向上 ↑','Up ↑')][frame];
   art+=label(265,203,t(`背包 ${cols} 列  ·  ${action}`,`${cols} columns  ·  ${action}`),blue);
@@ -151,9 +152,9 @@ function dirty(mode,frame,t) {
   for(let v=0;v<=25;v+=5) art+=label(px(v),182,v);
   const axle=px(parent), sign=px(parent+local),mark=px(cached);
   // The attached sign moves in world space even while the cached result is stale.
-  const wheels=[-15,15].map(dx=>dot(dx,135,9,ink,'#263944')+dot(dx,135,3,blue)).join('');
-  art+=moving('parent',axle,0,line(0,117,sign-axle,94,ink,false,3)+rect(-24,106,48,25,'#4c6b76',blue)
-    +wheels+line(sign-axle,70,sign-axle,128,ink,false,3)+rect(sign-axle-18,61,36,22,'#7c694b',amber)
+  const wheels=[-15,15].map(dx=>dot(dx,135,9,ink,face)+dot(dx,135,3,blue)).join('');
+  art+=moving('parent',axle,0,line(0,117,sign-axle,94,ink,false,3)+rect(-24,106,48,25,side,blue)
+    +wheels+line(sign-axle,70,sign-axle,128,ink,false,3)+rect(sign-axle-18,61,36,22,warmFill,amber)
     +label(0,90,t('父','Parent'),blue)+label(sign-axle,49,t('挂件','Child'),ink));
   art+=line(mark,147,mark,158,amber,false,3)+path([[mark-5,143],[mark+5,143],[mark,149],[mark-5,143]],amber,1,amber);
   art+=label(32,23,t(`父坐标 ${parent}  +  局部偏移 ${local}`,`Parent ${parent}  +  local ${local}`),ink,'start')
@@ -171,9 +172,9 @@ function pool(mode,frame,t) {
   const visible=(frame===0 || frame>=2) && !accepted;
   const owner=frame<2?t('角色甲','Player A'):t('角色乙','Player B');
   let art=label(111,37,t('借出记录','Checkouts'),ink)+label(385,37,t('浮字槽位 0','Popup slot 0'),blue);
-  art+=rect(36,57,155,40,'#253946',dim)+label(114,83,t('甲 / 编号 8','A / token 8'),ink);
-  art+=rect(36,113,155,40,frame>=2?'#4c4636':dark,frame>=2?amber:dim)+label(114,139,t('乙 / 编号 9','B / token 9'),frame>=2?amber:dim);
-  art+=line(202,frame<2?78:133,302,100,amber,true)+rect(309,58,152,81,visible?'#344c56':dark,visible?blue:dim);
+  art+=rect(36,57,155,40,face,dim)+label(114,83,t('甲 / 编号 8','A / token 8'),ink);
+  art+=rect(36,113,155,40,frame>=2?warmSoft:cell,frame>=2?amber:dim)+label(114,139,t('乙 / 编号 9','B / token 9'),frame>=2?amber:dim);
+  art+=line(202,frame<2?78:133,302,100,amber,true)+rect(309,58,152,81,visible?coolFill:cell,visible?blue:dim);
   art+=label(385,92,visible?owner:t('已隐藏','Hidden'),visible?amber:ink)+label(385,123,t(`世代 ${generation}`,`Token ${generation}`),ink);
   const text=[
     t('甲借出 0 号槽，预约稍后隐藏这次浮字。','A checks out slot 0 and schedules a callback to hide the popup.'),

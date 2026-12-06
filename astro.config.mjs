@@ -73,5 +73,8 @@ export default defineConfig({
   },
   integrations: [deferTerminalStyles()],
   trailingSlash: 'always',
-  markdown: { remarkPlugins: [projectLinks], shikiConfig: { theme: 'github-dark' } }
+  markdown: {
+    remarkPlugins: [projectLinks],
+    shikiConfig: { themes: { dark: 'github-dark', light: 'github-light-high-contrast' }, defaultColor: false }
+  }
 });

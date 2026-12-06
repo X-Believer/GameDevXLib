@@ -111,12 +111,9 @@ summary {
 .brand-mark {
   flex: none;
   fill: none;
-  stroke: #fff;
+  stroke: var(--site-logo-ink,#fff);
   stroke-width: 20;
   stroke-linejoin: bevel;
-}
-[data-site-theme="light"] .brand-mark {
-  filter: drop-shadow(0 0 1px #24363a) drop-shadow(0 1px 1px #24363a);
 }
 .bar nav {
   gap: clamp(14px, 2.4vw, 36px);
@@ -380,6 +377,18 @@ footer.shell {
   overflow-x: auto;
   font-size: 0.9rem;
   line-height: 1.65;
+  color: var(--shiki-dark,var(--text));
+  background: var(--shiki-dark-bg,#24292e);
+}
+.prose .astro-code span {
+  color: var(--shiki-dark,inherit);
+}
+[data-site-theme="light"] .prose pre {
+  color: var(--shiki-light,var(--text));
+  background: var(--light-input);
+}
+[data-site-theme="light"] .prose .astro-code span {
+  color: var(--shiki-light,inherit);
 }
 .prose :not(pre) > code {
   color: var(--text);

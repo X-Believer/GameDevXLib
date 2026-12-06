@@ -5,7 +5,7 @@
   padding: 0;
   min-width: 44px;
   min-height: 44px;
-  color: #fff;
+  color: var(--site-logo-ink,#fff);
   background: none;
   border: 0;
   border-radius: 3px;
@@ -19,15 +19,16 @@
   height: auto;
   pointer-events: none;
 }
-.boot-logo svg { color: #fff; }
-[data-site-theme="light"] :is(.logo-replay, .boot-logo) svg,
+.boot-logo svg { color: var(--site-logo-ink,#fff); }
 [data-dark-surface="false"] :is(.archive-shelf-logo, .boot-logo) svg {
-  filter: drop-shadow(0 0 1px #26373c) drop-shadow(0 1px 2px #162026db);
+  color: #080a08;
 }
 .logo-replay svg text, .boot-logo svg text {
   font-family: GDXEntryBrand, MiSans, system-ui, sans-serif;
 }
-.logo-replay:is(:hover, :active, [data-replaying]) svg { filter: drop-shadow(0 0 4px #e5d6b964); }
+:root:not([data-site-theme="light"]):not([data-dark-surface="false"]) .logo-replay:is(:hover, :active, [data-replaying]) svg {
+  filter: drop-shadow(0 0 4px #e5d6b964);
+}
 .logo-replay:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;

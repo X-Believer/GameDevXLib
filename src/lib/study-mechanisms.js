@@ -1,7 +1,7 @@
-import { amber, blue, dark, dim, ink, arrow, dot, fmt, gridFloor, label, line, moving, path, rect, rotating } from './study-drawing.js';
+import { amber,blue,cell,dim,ink,strongInk,coolFill,warmFill,warmSoft,coolWash,warmWash,
+  arrow,dot,fmt,gridFloor,label,line,moving,path,rect,rotating } from './study-drawing.js';
 import { cellPoint,traceSearch } from './pathfinding-search.js';
 
-const light = '#e4f1ed', sand = '#80694d', teal = '#315963';
 const road = [0,1,2,3,4,5,6];
 const degrees = Math.PI / 180;
 
@@ -20,7 +20,7 @@ function weightedRoute(mode,frame,t) {
   let art='';
   for (let index=0; index<routeMap.length; index++) {
     const [x,y]=point(index), mud=routeMap[index]==='m';
-    art+=rect(x-25,y-23,50,46,visited.has(index)?(mud?sand:teal):(mud?'#463f36':dark));
+    art+=rect(x-25,y-23,50,46,visited.has(index)?(mud?warmFill:coolFill):(mud?warmSoft:cell));
     const text=routeMap[index].replace('.', '1').replace('m','5');
     art+=label(x,y+5,text,mud?amber:ink);
   }
@@ -42,12 +42,12 @@ function weightedRoute(mode,frame,t) {
 function rollback(mode,frame,t) {
   const states=frame<3 ? [[0],[0,2],[0,2,4,6]][frame] : mode && frame===4 ? [0,1,3,5] : [0,1];
   const x=value=>66+59*value;
-  let art=gridFloor(42,46,446,98,28)+line(x(0),99,x(6),99,'#7795a1',true);
+  let art=gridFloor(42,46,446,98,28)+line(x(0),99,x(6),99,dim,true);
   road.forEach(position=>{art+=line(x(position),140,x(position),149,dim)+label(x(position),171,position);});
   if(frame>=3) art+=line(x(0),99,x(6),99,dim,true)+dot(x(6),99,13,dim);
   art+=path(states.map(pos=>[x(pos),99]),frame>=3?blue:ink,3);
   const current=states.at(-1);
-  art+=moving(frame>=3?'confirmed':'predicted',x(current),99,dot(0,0,12,amber,sand)+dot(0,0,3,light,light));
+  art+=moving(frame>=3?'confirmed':'predicted',x(current),99,dot(0,0,12,amber,warmFill)+dot(0,0,3,strongInk,strongInk));
   art+=label(42,25,t('位置 / 格','Position / cells'),ink,'start')+label(487,25,`x = ${current}`,amber,'end');
   const messages=[
     t('角色从格点 0 出发。客户端每次移动指令走 2 格。','Start at cell 0. Each local movement command adds two cells.'),
@@ -65,7 +65,7 @@ function snapshots(mode,frame,t) {
   const point=60+time*4;
   let art=gridFloor(41,51,448,79,25)+line(a,91,b,91,blue,true,2);
   art+=dot(a,91,12,blue)+dot(b,91,12,blue)+label(a,36,'A',ink)+label(b,36,'B',ink);
-  art+=moving(mode?'proxy':'sample-'+visible,visible,91,rect(-11,-11,22,22,sand,amber)+dot(0,0,3,light,light));
+  art+=moving(mode?'proxy':'sample-'+visible,visible,91,rect(-11,-11,22,22,warmFill,amber)+dot(0,0,3,strongInk,strongInk));
   art+=line(a,173,b,173,dim,false,2)+moving('time',point,173,dot(0,0,5,amber,amber));
   for(let i=0;i<=4;i++) art+=label(60+i*100,203,`${i*25}${i===4?' ms':''}`);
   return {art,text:t(`渲染时刻 ${time} ms，位置已走过区间的 ${(visible-a)/4}%。${mode?'用已缓冲的 A、B 两点插值。':'沿用左侧快照直到到达 B 的时刻。'}`,
@@ -83,9 +83,9 @@ function camera(mode,frame,t) {
   const center=camera[frame], position=positions[frame], x=v=>164+v*78;
   let art=gridFloor(40,37,449,136,26);
   art+=moving('viewport',x(center),93,
-    rect(-108,-47,216,94,'#88becb18',blue)+line(0,-44,0,44,blue,true)
-      +(mode?rect(-78*1.25,-29,156*1.25,58,'#f1cc8c10',amber):''));
-  art+=moving('player',x(position),93,dot(0,0,12,amber,sand)+dot(0,0,3,light,light));
+    rect(-108,-47,216,94,coolWash,blue)+line(0,-44,0,44,blue,true)
+      +(mode?rect(-78*1.25,-29,156*1.25,58,warmWash,amber):''));
+  art+=moving('player',x(position),93,dot(0,0,12,amber,warmFill)+dot(0,0,3,strongInk,strongInk));
   art+=label(41,199,t(`角色 ${position}`,`Player ${position}`),amber,'start')
     +label(489,199,t(`镜头中心 ${center}`,`Camera ${center}`),blue,'end');
   return {art,text:t(`第 ${frame} 步，角色在 ${position}，镜头中心在 ${center}。${mode?'只有越过死区边界，镜头才跟进。':'镜头中心每步都对准角色。'}`,
@@ -96,7 +96,7 @@ function heading(mode,frame,t) {
   const start=350, difference=mode?20:-340, turn=difference*frame/4;
   const polar=(angle,radius)=>[265+Math.sin(angle*degrees)*radius,107-Math.cos(angle*degrees)*radius];
   const curve=Array.from({length:frame*12+1},(_,i)=>polar(start+(frame?turn*i/(frame*12):0),66));
-  let art=dot(265,107,66,dim,'#172833')+line(188,107,342,107,dim,true)+line(265,32,265,182,dim,true);
+  let art=dot(265,107,66,dim,cell)+line(188,107,342,107,dim,true)+line(265,32,265,182,dim,true);
   art+=path(curve,blue,3)+rotating('direction',265,107,start+turn,arrow(0,0,0,-66)+dot(0,-66,6,amber,amber));
   art+=dot(...polar(10,78),4,blue,blue)+label(265,22,'0° / 360°',ink);
   art+=label(45,106,'350° → 10°',ink,'start')+label(487,108,t(`已转 ${Math.abs(turn)}°`,`${Math.abs(turn)}° turned`),amber,'end');
@@ -123,7 +123,7 @@ function separation(mode,frame,t) {
   let art=gridFloor(45,40,440,134,25)+arrow(376,56,453,56,blue);
   agents.forEach((x,i)=>{
     art+=moving('agent-'+i,x,103+i*13,
-      path([[-13,-8],[13,0],[-13,8],[-8,0],[-13,-8]],i===0?amber:blue,2,i===0?sand:teal));
+      path([[-13,-8],[13,0],[-13,8],[-8,0],[-13,-8]],i===0?amber:blue,2,i===0?warmFill:coolFill));
     if(i) art+=line(agents[i-1],166,x,166,mode?blue:amber,true);
   });
   art+=label(46,205,t(`最小沿线间距 ${fmt(gap)}`,`Smallest x gap ${fmt(gap)}`),amber,'start');
@@ -139,8 +139,8 @@ function scatter(mode,frame,t) {
   samples.slice(0,attempts).forEach(([x,y])=>{
     const allowed=!mode || accepted.every(([px,py])=>Math.hypot(x-px,y-py)>=radius);
     if(allowed) accepted.push([x,y]);
-    if(mode && allowed) art+=`<circle cx="${x}" cy="${y}" r="${radius}" fill="none" stroke="#85adc499" stroke-dasharray="3 6" clip-path="url(#study-board-clip)"/>`;
-    art+=allowed?dot(x,y,6,amber,sand):line(x-5,y-5,x+5,y+5,ink)+line(x-5,y+5,x+5,y-5,ink);
+    if(mode && allowed) art+=`<circle cx="${x}" cy="${y}" r="${radius}" fill="none" stroke="${blue}" stroke-opacity=".6" stroke-dasharray="3 6" clip-path="url(#study-board-clip)"/>`;
+    art+=allowed?dot(x,y,6,amber,warmFill):line(x-5,y-5,x+5,y+5,ink)+line(x-5,y+5,x+5,y-5,ink);
   });
   art+=label(43,200,t(`候选 ${attempts}`,`Candidates ${attempts}`),ink,'start')
     +label(487,200,t(`接受 ${accepted.length}`,`Accepted ${accepted.length}`),amber,'end');
@@ -175,7 +175,7 @@ function collision(mode,frame,t) {
   const hit=selected.gap<=0, {first,second}=selected;
   const min=Math.min(first[0],second[0]), max=Math.max(first[1],second[1]), map=val=>76+(val-min)*379/(max-min);
   let art=gridFloor(41,7,446,126,28)
-    +path([...a,a[0]],blue,2,teal)+moving('box',bx,by,path([...b,b[0]].map(([x,y])=>[x-bx,y-by]),amber,2,sand));
+    +path([...a,a[0]],blue,2,coolFill)+moving('box',bx,by,path([...b,b[0]].map(([x,y])=>[x-bx,y-by]),amber,2,warmFill));
   art+=line(67,177,467,177,dim,true)+line(map(first[0]),167,map(first[1]),167,blue,false,7)
     +line(map(second[0]),186,map(second[1]),186,amber,false,7);
   art+=label(42,209,t('最能区分两盒的投影轴','Best separating projection'),ink,'start')
@@ -199,7 +199,7 @@ function pruning(mode,frame,t) {
     }
     best=Math.max(best,low);
   }
-  let art=label(265,23,Number.isFinite(best)?`MAX  ${best}`:'MAX',amber)+dot(265,41,7,amber,sand);
+  let art=label(265,23,Number.isFinite(best)?`MAX  ${best}`:'MAX',amber)+dot(265,41,7,amber,warmFill);
   payoffs.forEach((values,i)=>{
     const x=82+i*122;
     art+=line(265,43,x,94,i<frame?blue:dim)+dot(x,98,8,i<frame?blue:dim)
@@ -207,7 +207,7 @@ function pruning(mode,frame,t) {
     values.forEach((value,j)=>{
       const idx=i*2+j, pos=x+(j?25:-25);
       art+=line(x,134,pos,164,checked.has(idx)?blue:dim,skipped.has(idx))
-        +rect(pos-16,165,32,27,checked.has(idx)?teal:dark)
+        +rect(pos-16,165,32,27,checked.has(idx)?coolFill:cell)
         +label(pos,184,skipped.has(idx)?'×':checked.has(idx)?value:'?',skipped.has(idx)?amber:ink);
     });
   });
@@ -220,12 +220,12 @@ function frustum(mode,frame,t) {
   const center=[106,120,105,92,107][frame], origin=75, near=129, far=440, slope=.23, size=13;
   const half=x=>(x-origin)*slope;
   const polygon=[[near,center-half(near)],[far,center-half(far)],[far,center+half(far)],[near,center+half(near)]];
-  let art=gridFloor(40,11,450,182,26)+path([...polygon,polygon[0]],blue,2,'#88becb13');
-  art+=moving('camera',origin,center,path([[-13,-10],[0,-10],[0,-2],[12,-8],[12,8],[0,2],[0,10],[-13,10],[-13,-10]],amber,1.5,sand));
+  let art=gridFloor(40,11,450,182,26)+path([...polygon,polygon[0]],blue,2,coolWash);
+  art+=moving('camera',origin,center,path([[-13,-10],[0,-10],[0,-2],[12,-8],[12,8],[0,2],[0,10],[-13,10],[-13,-10]],amber,1.5,warmFill));
   const visible=frustumObjects.map(([x,y])=>x+size>=near && x-size<=far && Math.abs(y-center)-half(x)<=size*Math.hypot(1,slope));
   frustumObjects.forEach(([x,y],i)=>{
     const draw=!mode||visible[i], color=draw?(visible[i]?amber:ink):dim;
-    art+=dot(x,y,size,color,draw?(visible[i]?sand:teal):dark)+label(x,y+5,'ABCDE'[i],color);
+    art+=dot(x,y,size,color,draw?(visible[i]?warmFill:coolFill):cell)+label(x,y+5,'ABCDE'[i],color);
   });
   const drawn=mode?visible.filter(Boolean).length:frustumObjects.length;
   art+=label(41,213,t(`提交绘制 ${drawn} / 5`,`Submitted ${drawn} / 5`),amber,'start');

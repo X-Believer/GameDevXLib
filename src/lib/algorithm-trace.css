@@ -25,7 +25,7 @@
 .trace-custom { margin-block:.65rem; }
 .trace-workbench { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid var(--line); background:var(--light-surface,#101e29); }
 .trace-example { grid-template-columns:minmax(0,1fr); }
-.trace-code { padding:.75rem 0; border-inline-end:1px solid var(--line); overflow-x:auto; }
+.trace-code { padding:.75rem 0; border-inline-end:1px solid var(--line); overflow-x:auto; background:var(--light-input,transparent); }
 .trace-code-line { display:grid; grid-template-columns:2.5rem minmax(max-content,1fr); min-width:max-content; padding:.26rem .55rem; white-space:pre; }
 .trace-code-line[aria-current] { background:var(--light-raised,#26404f); box-shadow:inset 2px 0 var(--accent); }
 .trace-code-line code { font:inherit; }

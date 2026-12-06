@@ -6,9 +6,8 @@
   color: var(--light-ink, #e6edea);
   background-color: var(--light-page, #111a20);
   background-image:
-    radial-gradient(ellipse at 50% 44%, var(--light-raised, #20333c88), transparent 46%),
-    repeating-linear-gradient(0deg, transparent 0 47px, var(--light-grid, #a9c8d206) 47px 48px),
-    repeating-linear-gradient(90deg, transparent 0 47px, var(--light-grid, #a9c8d206) 47px 48px);
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--light-grid, #b5cdd815) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--light-grid, #b5cdd815) 47px 48px);
 }
 #gdx-connect::before, #viewport > #loading::before {
   content: ""; position: absolute; inset: clamp(16px, 3.4vw, 54px);

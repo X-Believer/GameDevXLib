@@ -1,5 +1,10 @@
 // A shared drafting sheet for the lightweight homepage experiments.
-export const ink = '#b4ccd6', amber = '#f1cc8c', dim = '#536e7c', dark = '#1c303c', blue = '#88becb';
+export const ink = 'var(--study-ink)', amber = 'var(--study-accent)', dim = 'var(--study-edge)',
+  cell = 'var(--study-cell)', blue = 'var(--study-cool)';
+export const strongInk = 'var(--study-strong-ink)', face = 'var(--study-face)', side = 'var(--study-side)',
+  cap = 'var(--study-cap)', coolFill = 'var(--study-cool-fill)', warmFill = 'var(--study-warm-fill)',
+  warmSoft = 'var(--study-warm-soft)', warmBright = 'var(--study-warm-bright)',
+  coolWash = 'var(--study-cool-wash)', warmWash = 'var(--study-warm-wash)';
 export const fmt = n => Number(n.toFixed(2));
 const escape = value => String(value).replace(/[&<>]/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[char]);
 export function line(x,y,x2,y2,color=dim,dashed=false,weight=1.5) {
@@ -8,10 +13,10 @@ export function line(x,y,x2,y2,color=dim,dashed=false,weight=1.5) {
 export function label(x,y,text,color=ink,anchor='middle') {
   return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}">${escape(text)}</text>`;
 }
-export function rect(x,y,w,h,fill=dark,stroke=dim) {
+export function rect(x,y,w,h,fill=cell,stroke=dim) {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
 }
-export function dot(x,y,r,color=amber,fill=dark) {
+export function dot(x,y,r,color=amber,fill=cell) {
   return `<circle cx="${x}" cy="${y}" r="${r}" stroke="${color}" fill="${fill}" stroke-width="2"/>`;
 }
 export function path(points,color,width=2,fill='none') {
@@ -19,9 +24,10 @@ export function path(points,color,width=2,fill='none') {
   return `<polyline points="${points.map(point=>point.join(',')).join(' ')}" stroke="${color}" stroke-width="${width}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 export function gridFloor(left,top,width,height,step=30) {
-  let art=rect(left,top,width,height,'#152730',dim);
-  for (let x=left+step; x<left+width; x+=step) art+=line(x,top,x,top+height,'#304851');
-  for (let y=top+step; y<top+height; y+=step) art+=line(left,y,left+width,y,'#304851');
+  const grid = 'var(--study-grid)';
+  let art=rect(left,top,width,height,'var(--study-ground)',dim);
+  for (let x=left+step; x<left+width; x+=step) art+=line(x,top,x,top+height,grid);
+  for (let y=top+step; y<top+height; y+=step) art+=line(left,y,left+width,y,grid);
   return art;
 }
 export function moving(key,x,y,art) {

@@ -48,6 +48,55 @@ if(out) {
 }
 const {chromium}=createRequire(import.meta.url)(values.playwright || 'playwright-core');
 const browser=await chromium.launch({channel:'msedge'});
+async function changeTheme(page, theme) {
+  await page.locator('.page-settings .settings-open').click();
+  await page.locator(`#page-settings [data-theme-choice="${theme}"]`).click();
+  assert.equal(await page.locator('html').getAttribute('data-site-theme'),theme);
+  await page.locator('#page-settings form button').click();
+}
+async function entryColors(page, light) {
+  const scheme=await page.evaluate(()=>{
+    const logo=document.querySelector('.loading-mark svg');
+    const panel=document.querySelector('.entry-study .study-diagram');
+    return {
+      logo:getComputedStyle(logo.querySelector('path')).stroke,
+      filter:getComputedStyle(logo).filter,
+      wallpaper:getComputedStyle(document.querySelector('#loading')).backgroundImage,
+      diagram:getComputedStyle(panel).backgroundColor,
+      drawing:getComputedStyle(panel.querySelector('svg text')).fill,
+    };
+  });
+  assert.equal(scheme.logo,light?'rgb(8, 10, 8)':'rgb(255, 255, 255)');
+  if(light) assert.equal(scheme.filter,'none','The light logo has no shadow, including on hover');
+  assert.equal(scheme.diagram,light?'rgb(251, 250, 246)':'rgb(19, 31, 40)');
+  assert(scheme.wallpaper.startsWith('repeating-linear-gradient('));
+  assert(!scheme.wallpaper.includes('radial-gradient'),'The entry uses a flat background with a grid');
+  return scheme;
+}
+async function readerColors(page, lang) {
+  await page.goto(new URL((lang==='en'?'en/':'')+'notes/leetcode-72/',values.site).href);
+  assert.equal(await page.locator('html').getAttribute('data-site-theme'),'light');
+  const pre=page.locator('.prose pre.astro-code[data-language="cpp"]').first();
+  const syntax=()=>pre.evaluate(block=>{
+    const keyword=[...block.querySelectorAll('[style*="--shiki-light"]')].find(token=>token.textContent.trim()==='return');
+    return {paper:getComputedStyle(block).backgroundColor, keyword:getComputedStyle(keyword).color};
+  });
+  const articleLogo=page.locator('.brand-mark');
+  assert.deepEqual(await articleLogo.evaluate(node=>[getComputedStyle(node).stroke,getComputedStyle(node).filter]),
+    ['rgb(8, 10, 8)','none']);
+  const light=await syntax();
+  assert.equal(light.paper,'rgb(251, 250, 246)');
+  const replay=page.locator('[data-trace-code]');
+  await replay.scrollIntoViewIfNeeded();
+  await replay.locator('[aria-current="step"]').waitFor();
+  assert.equal(await replay.evaluate(node=>getComputedStyle(node).backgroundColor),light.paper);
+  if(out) await pre.screenshot({path:join(out,`code-light-${lang}.png`)});
+  await changeTheme(page,'dark');
+  const dark=await syntax();
+  assert.equal(dark.paper,'rgb(36, 41, 46)');
+  assert.notEqual(dark.keyword,light.keyword,'Syntax tokens change together with the code background');
+  assert.equal(await articleLogo.evaluate(node=>getComputedStyle(node).stroke),'rgb(255, 255, 255)');
+}
 try {
   for(const {width,height,lang,reduced,seed,light} of [
     {width:1600,height:900,lang:'zh',seed:.52},
@@ -79,6 +128,7 @@ try {
       const initial=Math.floor(seed*20);
       assert.equal(await lab.getAttribute('data-study'),experiments[initial].id);
       assert(!requests.some(path=>/\.glb$|\.ogg$|\/catalog\//.test(path)), 'Entering remains deferred');
+      const firstColors=await entryColors(page,Boolean(light));
       if(width>=620 && height<=500) {
         const layout=await lab.evaluate(node=>({
           top:node.getBoundingClientRect().top,
@@ -154,8 +204,24 @@ try {
         });
       });
       assert(fits,`Controls fit within ${width} × ${height}`);
+      if(width===1600 || width===390) {
+        // Change the theme in place before following it to a reader page.
+        const before=await entryColors(page,false);
+        const study=await lab.getAttribute('data-study');
+        await changeTheme(page,'light');
+        await page.locator('.loading-mark').hover();
+        const changed=await entryColors(page,true);
+        assert.notEqual(before.drawing,changed.drawing,'SVG paint changes along with its drafting surface');
+        assert.equal(await lab.getAttribute('data-study'),study);
+        if(width===1600) {
+          await select.selectOption('0');
+          assert.equal(await lab.locator('.wall-note text').evaluate(node=>getComputedStyle(node).fill),'rgb(43, 69, 76)');
+          if(out) await page.screenshot({path:join(out,'entry-light-sweep.png'),animations:'disabled'});
+        }
+        await readerColors(page,lang);
+      } else if(light) assert.equal(firstColors.drawing,'rgb(128, 80, 21)','Light frustum diagram uses its own visible palette');
       assert.deepEqual(errors,[]);
     } finally { await page.close(); }
   }
 } finally { await browser.close(); }
-console.log('Verified random start, loop navigation, steps and playback, reduced motion, and desktop and phone layouts in both languages.');
+console.log('Verified study controls and phone layouts, live theme switching, logo colors, SVG paints, and reader syntax colors.');

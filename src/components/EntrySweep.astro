@@ -46,13 +46,13 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
       <svg viewBox="0 0 530 228" role="img" aria-label={t('轴测图。球半径一厘米，沿轨道从零移到二十厘米。墙体占据九至十一厘米。','A sphere with a 1 cm radius moves from 0 to 20 cm. The wall spans 9 to 11 cm.')}>
         <defs>
           <linearGradient id="sweep-panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
-            <stop stop-color="#7794a0"/><stop offset="1" stop-color="#385361"/>
+            <stop stop-color="var(--study-cap)"/><stop offset="1" stop-color="var(--study-side)"/>
           </linearGradient>
           <pattern id="sweep-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-            <path d="M0 0V8" stroke="#d0e1e6" stroke-opacity=".28" stroke-width="1.3"/>
+            <path d="M0 0V8" stroke="var(--study-ink)" stroke-opacity=".28" stroke-width="1.3"/>
           </pattern>
           <radialGradient id="sweep-sphere" cx="32%" cy="22%" r="88%">
-            <stop stop-color="#aac7cc" stop-opacity=".5"/><stop offset=".6" stop-color="#334b54"/><stop offset="1" stop-color="#15232c"/>
+            <stop stop-color="var(--study-cap)" stop-opacity=".5"/><stop offset=".6" stop-color="var(--study-face)"/><stop offset="1" stop-color="var(--study-ground)"/>
           </radialGradient>
           <g id="sweep-ball" stroke="currentColor" stroke-width="1.5" fill="none">
             <circle r={scale} fill="url(#sweep-sphere)"/>
@@ -61,49 +61,49 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
           </g>
         </defs>
         <g stroke-linejoin="round">
-          <path d={path([[-2,-halfWidth,0],[22,-halfWidth,0],[22,-halfWidth,-.48],[-2,-halfWidth,-.48]],true)} fill="#334650" stroke="#829ba6"/>
-          <path d={path([[-2,-halfWidth,0],[-2,halfWidth,0],[-2,halfWidth,-.48],[-2,-halfWidth,-.48]],true)} fill="#20313a" stroke="#647f8c"/>
-          <path d={path([[-2,-halfWidth,0],[22,-halfWidth,0],[22,halfWidth,0],[-2,halfWidth,0]],true)} fill="#1d303a" stroke="#79929b"/>
-          <path d={deckLines} fill="none" stroke="#6e8f9d" stroke-opacity=".4" stroke-width=".8"/>
-          <path d={ticks} fill="none" stroke="#bfd1d6" stroke-width="1.1"/>
+          <path d={path([[-2,-halfWidth,0],[22,-halfWidth,0],[22,-halfWidth,-.48],[-2,-halfWidth,-.48]],true)} fill="var(--study-face)" stroke="var(--study-edge)"/>
+          <path d={path([[-2,-halfWidth,0],[-2,halfWidth,0],[-2,halfWidth,-.48],[-2,-halfWidth,-.48]],true)} fill="var(--study-side)" stroke="var(--study-edge)"/>
+          <path d={path([[-2,-halfWidth,0],[22,-halfWidth,0],[22,halfWidth,0],[-2,halfWidth,0]],true)} fill="var(--study-cell)" stroke="var(--study-edge)"/>
+          <path d={deckLines} fill="none" stroke="var(--study-edge)" stroke-opacity=".48" stroke-width=".8"/>
+          <path d={ticks} fill="none" stroke="var(--study-ink)" stroke-width="1.1"/>
         </g>
-        <g class="rail-labels" fill="#b9cbd0" text-anchor="middle">
+        <g class="rail-labels" fill="var(--study-ink)" text-anchor="middle">
           {axisMarks.map(x => <text transform={position([x,-halfWidth,-.48])} y="18">{x === end ? '20 cm' : x}</text>)}
         </g>
-        <path d={path([[0,0,radius],[end,0,radius]])} stroke="#9ab1bd" stroke-width="1.4" stroke-dasharray="3 5"/>
-        <g class="sample-ends" color="#a4d9e6">
-          {[0,end].map(x => <g><ellipse transform={position([x,0,0])} rx="12" ry="4" fill="#08151c"/><use href="#sweep-ball" transform={position([x,0,radius])}/></g>)}
+        <path d={path([[0,0,radius],[end,0,radius]])} stroke="var(--study-edge)" stroke-width="1.4" stroke-dasharray="3 5"/>
+        <g class="sample-ends" color="var(--study-cool)">
+          {[0,end].map(x => <g><ellipse transform={position([x,0,0])} rx="12" ry="4" fill="var(--study-side)"/><use href="#sweep-ball" transform={position([x,0,radius])}/></g>)}
         </g>
-        <g class="sample-mid" color="#ffd298"><use href="#sweep-ball" transform={position([middle,0,radius])}/></g>
-        <g class="wall-skin" stroke="#c2d7df" stroke-width="1.3" stroke-linejoin="round">
-          <path d={path([[wallIn,-halfWidth,0],[wallOut,-halfWidth,0],[wallOut,-halfWidth,wallHeight],[wallIn,-halfWidth,wallHeight]],true)} fill="#34505e"/>
+        <g class="sample-mid" color="var(--study-accent)"><use href="#sweep-ball" transform={position([middle,0,radius])}/></g>
+        <g class="wall-skin" stroke="var(--study-ink)" stroke-width="1.3" stroke-linejoin="round">
+          <path d={path([[wallIn,-halfWidth,0],[wallOut,-halfWidth,0],[wallOut,-halfWidth,wallHeight],[wallIn,-halfWidth,wallHeight]],true)} fill="var(--study-face)"/>
           <path d={path([[wallIn,-halfWidth,0],[wallIn,halfWidth,0],[wallIn,halfWidth,wallHeight],[wallIn,-halfWidth,wallHeight]],true)} fill="url(#sweep-panel)"/>
           <path d={path([[wallIn,-halfWidth,0],[wallIn,halfWidth,0],[wallIn,halfWidth,wallHeight],[wallIn,-halfWidth,wallHeight]],true)} fill="url(#sweep-hatch)" stroke="none"/>
-          <path d={path([[wallIn,-halfWidth,wallHeight],[wallIn,halfWidth,wallHeight],[wallOut,halfWidth,wallHeight],[wallOut,-halfWidth,wallHeight]],true)} fill="#97acb2"/>
+          <path d={path([[wallIn,-halfWidth,wallHeight],[wallIn,halfWidth,wallHeight],[wallOut,halfWidth,wallHeight],[wallOut,-halfWidth,wallHeight]],true)} fill="var(--study-cap)"/>
         </g>
-        <g class="wall-note" fill="#b9cdd6">
-          <path d={`M${project([wallOut,0,wallHeight]).join(' ')}l20-15h17`} fill="none" stroke="#97b0bc"/>
+        <g class="wall-note" fill="var(--study-ink)">
+          <path d={`M${project([wallOut,0,wallHeight]).join(' ')}l20-15h17`} fill="none" stroke="var(--study-edge)"/>
           <text x="318" y="43">{t('墙 9–11 cm','Wall 9–11 cm')}</text>
         </g>
         <g class="live-trace" transform={position([0,0,radius])} aria-hidden="true">
-          <line x2="0" y2="0" stroke="#f3ca87" stroke-opacity=".23" stroke-width={2*scale} stroke-linecap="round"/>
+          <line x2="0" y2="0" stroke="var(--study-accent)" stroke-opacity=".23" stroke-width={2*scale} stroke-linecap="round"/>
         </g>
-        <g class="live-ball" color="#ffdfa4" aria-hidden="true"><use href="#sweep-ball"/></g>
+        <g class="live-ball" color="var(--study-accent)" aria-hidden="true"><use href="#sweep-ball"/></g>
         <g class="sample-sweep">
           <g transform={`translate(${startX} ${startY}) rotate(${sweepAngle})`}>
-            <path d={`M0 -${scale}H${sweepLength}a${scale} ${scale} 0 0 1 0 ${2*scale}H0a${scale} ${scale} 0 0 1 0 -${2*scale}Z`} fill="#d9b071" fill-opacity=".16" stroke="#dbb982" stroke-dasharray="3 4"/>
+            <path d={`M0 -${scale}H${sweepLength}a${scale} ${scale} 0 0 1 0 ${2*scale}H0a${scale} ${scale} 0 0 1 0 -${2*scale}Z`} fill="var(--study-warm-wash)" stroke="var(--study-accent)" stroke-dasharray="3 4"/>
           </g>
-          <use href="#sweep-ball" transform={position([hit,0,radius])} color="#f4d59f"/>
-          <path d={`M${project([wallIn,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="#f4cf8a" stroke-width="1.5"/>
-          <circle transform={position([wallIn,0,radius])} r="3.5" fill="#ffe0a0" stroke="#182128"/>
-          <text x="174" y="87" text-anchor="end" fill="#f4cf8a">{t('触点 9 cm','Contact 9 cm')}</text>
-          <path d={`M${hitX} ${hitY}L172 170h-13`} fill="none" stroke="#e0f5ff" stroke-width="1.5"/>
-          <circle cx={hitX} cy={hitY} r="3.5" fill="#10232c" stroke="#e0f5ff" stroke-width="1.7"/>
-          <text x="153" y="176" text-anchor="end" fill="#e0f5ff">{t('球心 8 cm','Center 8 cm')}</text>
+          <use href="#sweep-ball" transform={position([hit,0,radius])} color="var(--study-accent)"/>
+          <path d={`M${project([wallIn,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="var(--study-accent)" stroke-width="1.5"/>
+          <circle transform={position([wallIn,0,radius])} r="3.5" fill="var(--study-warm-bright)" stroke="var(--study-accent)"/>
+          <text x="174" y="87" text-anchor="end" fill="var(--study-accent)">{t('触点 9 cm','Contact 9 cm')}</text>
+          <path d={`M${hitX} ${hitY}L172 170h-13`} fill="none" stroke="var(--study-strong-ink)" stroke-width="1.5"/>
+          <circle cx={hitX} cy={hitY} r="3.5" fill="var(--study-cell)" stroke="var(--study-strong-ink)" stroke-width="1.7"/>
+          <text x="153" y="176" text-anchor="end" fill="var(--study-strong-ink)">{t('球心 8 cm','Center 8 cm')}</text>
         </g>
         <g class="sample-mid">
-          <path d={`M${project([middle,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="#f4cf8a" stroke-width="1.5"/>
-          <text x="174" y="87" text-anchor="end" fill="#f4cf8a">{t('球心 10 cm','Center 10 cm')}</text>
+          <path d={`M${project([middle,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="var(--study-accent)" stroke-width="1.5"/>
+          <text x="174" y="87" text-anchor="end" fill="var(--study-accent)">{t('球心 10 cm','Center 10 cm')}</text>
         </g>
       </svg>
     </div>
