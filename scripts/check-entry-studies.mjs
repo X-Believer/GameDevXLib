@@ -102,8 +102,10 @@ try {
     {width:1600,height:900,lang:'zh',seed:.52},
     {width:320,height:720,lang:'zh',reduced:true,seed:.01},
     {width:390,height:844,lang:'en',seed:.87},
+    {width:568,height:320,lang:'zh',seed:.62},
     {width:667,height:375,lang:'zh',seed:.65},
     {width:740,height:390,lang:'en',reduced:true,seed:.99,light:true},
+    {width:890,height:400,lang:'zh',seed:.62},
     {width:960,height:440,lang:'zh',seed:.67},
   ]) {
     const page=await browser.newPage({
@@ -129,16 +131,26 @@ try {
       assert.equal(await lab.getAttribute('data-study'),experiments[initial].id);
       assert(!requests.some(path=>/\.glb$|\.ogg$|\/catalog\//.test(path)), 'Entering remains deferred');
       const firstColors=await entryColors(page,Boolean(light));
-      if(width>=620 && height<=500) {
-        const layout=await lab.evaluate(node=>({
-          top:node.getBoundingClientRect().top,
-          bottom:node.getBoundingClientRect().bottom,
-          mark:document.querySelector('.loading-mark').getBoundingClientRect().top,
-          dock:document.querySelector('.music-dock:not([hidden])')?.getBoundingClientRect().top ?? innerHeight,
-          overflow:getComputedStyle(node).overflowY,
-        }));
-        assert(layout.mark>=0 && layout.top>=50 && layout.bottom<=layout.dock && layout.overflow==='auto',
-          `Keep the logo and scrollable panel clear of fixed controls at ${width} × ${height}: ${JSON.stringify(layout)}`);
+      if(width>=560 && height<=500) {
+        const layout=await lab.evaluate(node=>{
+          const area=node.getBoundingClientRect();
+          const diagram=node.querySelector('.study-diagram svg').getBoundingClientRect();
+          const transport=node.querySelector('.query-transport').getBoundingClientRect();
+          const dock=document.querySelector('.music-dock:not([hidden])')?.getBoundingClientRect().top ?? innerHeight;
+          const controls=[...document.querySelectorAll('.home-settings,.home-fullscreen:not([hidden])')]
+            .map(control=>control.getBoundingClientRect().right);
+          return {top:area.top,bottom:area.bottom,left:area.left,
+            mark:document.querySelector('.loading-mark').getBoundingClientRect().top,dock,controls,
+            diagramTop:diagram.top,diagramBottom:diagram.bottom,diagramHeight:diagram.height,
+            transport:transport.bottom,overflow:getComputedStyle(node).overflowY};
+        });
+        assert(layout.mark>=0 && layout.top>=0 && layout.bottom<=layout.dock && layout.dock-layout.bottom<=10 &&
+          layout.overflow==='auto' && layout.controls.every(right=>right<=layout.left),
+          `Use the space above the dock and avoid fixed controls at ${width} × ${height}: ${JSON.stringify(layout)}`);
+        assert(layout.diagramTop>=layout.top && layout.diagramBottom<=layout.bottom && layout.diagramHeight>= (width===890?110:54),
+          `Keep the complete diagram visible at ${width} × ${height}: ${JSON.stringify(layout)}`);
+        if(height>=375) assert(layout.transport<=layout.bottom,
+          `Show playback, stepping and scrubbing without scrolling at ${width} × ${height}: ${JSON.stringify(layout)}`);
       }
       if (width===1600) {
         // Walk every option through the live gallery, including the special sweep.

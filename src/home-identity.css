@@ -94,29 +94,6 @@ body #gdx-connect .loading-mark svg { width: 100%; height: auto; }
   #loading .entry-status { margin-top: 5px; }
   :is(#loading,#gdx-connect) .entry-shortcuts { position: static; order: 4; flex: none; margin-top: 6px; }
 }
-@media (max-height: 500px) and (min-width: 881px) {
-  #viewport > #loading, body #gdx-connect { overflow: auto; justify-content: flex-start; padding-block: 18px 70px; }
-  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { width: 106px; height: auto; margin-bottom: .4rem; }
-  #loading .entry-title, #gdx-connect .entry-title { margin-bottom: .5rem; }
-  #viewport > #loading .entry-controls { margin-top: .65rem; }
-  #viewport > #loading .entry-shortcuts, #gdx-connect .entry-shortcuts { position: static; order: 6; margin-top: 8px; }
-}
-@media (min-width: 620px) and (max-height: 500px) {
-  #viewport > #loading, body #gdx-connect { justify-content: flex-start; padding-block-start: 21px; }
-  #viewport .entry-study, #gdx-connect .entry-study {
-    top: 56px; bottom: 10px; margin: 0; align-self: stretch; transform: none; overflow: auto;
-    padding-inline-end: .45rem; scroll-padding-block: .4rem; overscroll-behavior: contain;
-    scrollbar-width: thin; scrollbar-color: var(--light-line,#58707c) transparent;
-  }
-}
-@media (min-width: 620px) and (max-width: 880px) and (max-height: 500px) {
-  #viewport > #loading, body #gdx-connect { align-items: flex-start; padding-inline: 5vw; text-align: left; }
-  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { width: clamp(74px,11vw,103px); margin: 0 0 8px; }
-  :is(#loading,#gdx-connect) .entry-title, #viewport > #loading .entry-controls { max-width: 46vw; }
-  #viewport > #loading .entry-controls { align-items: flex-start; text-align: left; }
-  :is(#loading,#gdx-connect) .entry-shortcuts { max-width: 46vw; justify-content: flex-start; }
-}
-
 @media (max-width: 900px) {
   :is(#loading,#gdx-connect) .entry-shortcuts {
     max-width: 100%;
@@ -125,6 +102,74 @@ body #gdx-connect .loading-mark svg { width: 100%; height: auto; }
     justify-content: center;
   }
   :is(#loading,#gdx-connect) .entry-shortcuts .listen-link {display:none}
+}
+
+@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  #viewport > #loading, body #gdx-connect {
+    align-items: flex-start; justify-content: safe center; overflow: auto; text-align: left;
+    padding: max(10px, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right)) 6px max(4vw, env(safe-area-inset-left));
+  }
+  #viewport > #loading::after, #gdx-connect::after { height: 30dvh; bottom: 0; }
+  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark {
+    flex: none; width: clamp(66px, 10vw, 102px); margin: 0 0 6px;
+  }
+  :is(#loading,#gdx-connect) .entry-title { flex: none; max-width: 45vw; margin-bottom: 6px; }
+  :is(#loading,#gdx-connect) .entry-title h1 { font-size: clamp(34px, 5.45vw, 56px); }
+  :is(#loading,#gdx-connect) .entry-title p { font-size: clamp(13px, 1.8vw, 17px); }
+  :is(#loading,#gdx-connect) > span { max-width: 45vw; }
+  :is(#loading,#gdx-connect) > i { display: none; }
+  #viewport > #loading .entry-controls { flex: none; align-items: flex-start; text-align: left; max-width: 45vw; margin-top: 6px; }
+  #viewport > #loading .entry-status { margin-top: 1px; }
+  :is(#loading,#gdx-connect) .entry-shortcuts {
+    position: static; flex: none; order: 6; max-width: 46vw; gap: 0 clamp(6px,1.6vw,14px);
+    justify-content: flex-start; margin-top: 1px;
+  }
+  :is(#loading,#gdx-connect) .entry-shortcuts a { font-size: clamp(12px,1.6vw,14px); }
+  body:has(#gdx-connect,#viewport > #loading) > .home-settings {
+    inset-block-start: max(5px,env(safe-area-inset-top)); inset-inline-end: calc(52vw + 48px);
+  }
+  body:has(#gdx-connect,#viewport > #loading) > .home-fullscreen {
+    inset-block-start: max(5px,env(safe-area-inset-top)); inset-inline-end: 52vw;
+  }
+  #viewport .entry-study, #gdx-connect .entry-study {
+    position: absolute; top: max(5px,env(safe-area-inset-top)); right: max(4vw,env(safe-area-inset-right));
+    bottom: 6px; width: min(45vw,650px); margin: 0; align-self: stretch; transform: none; overflow: auto;
+    display: flex; flex-direction: column; padding: 3px 0; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--light-line,#58707c) transparent;
+  }
+  :is(#loading,#gdx-connect) .entry-study .study-navigator { flex: none; margin: 0 0 3px; }
+  :is(#loading,#gdx-connect) .entry-study header { flex: none; gap: 1px; }
+  :is(#loading,#gdx-connect) .entry-study .study-source { font-size: 10px; }
+  :is(#loading,#gdx-connect) .entry-study h2 { font-size: clamp(17px,2.25vw,23px); }
+  :is(#loading,#gdx-connect) .entry-study fieldset {
+    flex: 1 0 auto; display: grid; grid-template-rows: minmax(64px,1fr) auto auto auto;
+    grid-template-columns: minmax(0,1fr);
+  }
+  :is(#loading,#gdx-connect) .entry-study .study-diagram {
+    grid-row: 1; min-width: 0; max-width: none; margin: 4px 0 3px;
+  }
+  :is(#loading,#gdx-connect) .entry-study .study-diagram svg { position: absolute; inset: 0; height: 100%; }
+  :is(#loading,#gdx-connect) .entry-study .study-modes { grid-row: 2; }
+  :is(#loading,#gdx-connect) .entry-study .query-transport { grid-row: 3; margin-top: 0; }
+  :is(#loading,#gdx-connect) .entry-study .study-readout {
+    grid-row: 4; min-height: 0; margin: 3px 0 0; font-size: 12px; line-height: 1.3;
+  }
+  :is(#loading,#gdx-connect) .entry-study .study-link { flex: none; min-height: 26px; font-size: 12px; }
+}
+
+@media (min-width: 850px) and (max-height: 500px) and (orientation: landscape) {
+  :is(#loading,#gdx-connect) .entry-study fieldset {
+    grid-template: minmax(64px,1fr) auto auto / minmax(0,1fr) minmax(224px,58%);
+    column-gap: 6px;
+  }
+  :is(#loading,#gdx-connect) .entry-study :is(.study-diagram,.study-readout) { grid-column: 1 / -1; }
+  :is(#loading,#gdx-connect) .entry-study .study-modes { grid-column: 1; }
+  :is(#loading,#gdx-connect) .entry-study .study-modes label span { padding: 2px; font-size: 12px; }
+  :is(#loading,#gdx-connect) .entry-study .query-transport {
+    grid-column: 2; grid-row: 2; grid-template-columns: auto 44px 44px minmax(26px,1fr) auto; gap: 2px;
+  }
+  :is(#loading,#gdx-connect) .entry-study .study-play { min-width: 48px; }
+  :is(#loading,#gdx-connect) .entry-study .study-readout { grid-row: 3; }
 }
 
 .profile-link { color: inherit; text-decoration: none; }
