@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Insert Delete GetRandom O(1)","O(1) 时间插入、删除和获取随机元素","380","insert-delete-getrandom-o1","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/insert-delete-getrandom-o1/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/insert-delete-getrandom-o1.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/insert-delete-getrandom-o1/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,63 +21,40 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/insert-delete-getrandom-o1.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(1)
-// Space: O(n)
-
 class RandomizedSet {
+    vector<int> items;
+    unordered_map<int,size_t> index;
+    mt19937 engine{random_device{}()};
 public:
-    /** Initialize your data structure here. */
-    RandomizedSet() : gen_(random_device()()) {
-
-    }
-
-    /** Inserts a value to the set. Returns true if the set did not already contain the specified element. */
-    bool insert(int val) {
-        if (used_.count(val)) {
-            return false;
-        }
-
-        set_.emplace_back(val);
-        used_[val] = set_.size() - 1;
-
+    bool insert(int value) {
+        if (!index.try_emplace(value,items.size()).second) return false;
+        items.push_back(value);
         return true;
     }
 
-    /** Removes a value from the set. Returns true if the set contained the specified element. */
-    bool remove(int val) {
-        if (!used_.count(val)) {
-            return false;
-        }
-
-        used_[set_.back()] = used_[val];
-        swap(set_[used_[val]], set_.back());
-
-        used_.erase(val);
-        set_.pop_back();
-
+    bool remove(int value) {
+        auto slot = index.find(value);
+        if (slot == index.end()) return false;
+        const size_t hole = slot->second;
+        const int last = items.back();
+        // 用尾项填补空槽，让活跃元素始终紧密排列，已有键的下标同步更新。
+        items[hole] = last;
+        index.at(last) = hole;
+        items.pop_back();
+        index.erase(slot);
         return true;
     }
 
-    /** Get a random element from the set. */
     int getRandom() {
-        uniform_int_distribution<int> dist(0, set_.size() - 1);
-        return set_[dist(gen_)];
+        // 等概率抽取合法下标，每个元素在数组中恰好占一个位置。
+        return items[uniform_int_distribution<size_t>(0,items.size()-1)(engine)];
     }
-
-private:
-    vector<int> set_;
-    unordered_map<int, int> used_;
-    default_random_engine gen_;
 };
-
-/**
- * Your RandomizedSet object will be instantiated and called as such:
- * RandomizedSet obj = new RandomizedSet();
- * bool param_1 = obj.insert(val);
- * bool param_2 = obj.remove(val);
- * int param_3 = obj.getRandom();
- */
 ```
+
+时间复杂度为 **O(1)（摊还）**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+添加 7、9，再移除 7，此时多次随机抽取都只能返回 9。

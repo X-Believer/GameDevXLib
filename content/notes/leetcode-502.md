@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["IPO","IPO","502","ipo","堆","Heaps","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/ipo/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/ipo.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/ipo/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,33 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/ipo.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(nlogn)
-// Space: O(n)
-
 class Solution {
 public:
-    int findMaximizedCapital(int k, int W, vector<int>& Profits, vector<int>& Capital) {
-        vector<pair<int, int>> future;
-        for (int i = 0; i < Profits.size(); ++i) {
-            future.emplace_back(Capital[i], Profits[i]);
+    int findMaximizedCapital(int k, int capital, vector<int>& profits, vector<int>& required) {
+        vector<pair<int,int>> projects;
+        for (size_t i = 0; i < profits.size(); ++i) projects.emplace_back(required[i],profits[i]);
+        sort(projects.begin(),projects.end());
+        priority_queue<int> eligible;
+        size_t next = 0;
+        for (int attempt = 0; attempt < k; ++attempt) {
+            // 本轮新达到门槛的项目进大顶堆，已入堆的项目不会丢失资格。
+            while (next < projects.size() && projects[next].first <= capital) eligible.push(projects[next++].second);
+            if (eligible.empty()) break;
+            // 此时选利润最高的可做项目，为下一轮保留最多资本。
+            capital += eligible.top();
+            eligible.pop();
         }
-        sort(future.begin(), future.end(), greater<pair<int, int>>());
-
-        priority_queue<int> curr;
-        while (k--) {
-            while (!future.empty() && future.back().first <= W) {
-                curr.emplace(future.back().second);
-                future.pop_back();
-            }
-            if (!curr.empty()) {
-                W += curr.top();
-                curr.pop();
-            }
-        }
-        return W;
+        return capital;
     }
 };
 ```
+
+时间复杂度为 **O((n+k) log(n+1))**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+初始资本 0，只能先做收益为 1 的项目，到账后才能选择门槛 1、收益 3 的项目，最终为 4。

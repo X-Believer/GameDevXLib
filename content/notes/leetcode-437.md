@@ -21,25 +21,31 @@ DFS 维护根到当前节点的前缀和频次。路径差等于目标时计数�
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
-    int pathSum(TreeNode* root, int target) {
-        unordered_map<long long, int> prefixCounts{{0, 1}};
-        auto visit = [&](auto&& self, TreeNode* node, long long prefix) -> int {
+    int pathSum(TreeNode* root, int targetSum) {
+        unordered_map<long long,int> frequency{{0,1}};
+        auto count = [&](auto&& self,TreeNode* node,long long prefix) -> int {
             if (!node) return 0;
             prefix += node->val;
-            auto match = prefixCounts.find(prefix - target);
-            int count = match == prefixCounts.end() ? 0 : match->second;
-            ++prefixCounts[prefix];
-            count += self(self, node->left, prefix);
-            count += self(self, node->right, prefix);
-            if (--prefixCounts[prefix] == 0) prefixCounts.erase(prefix);
-            return count;
+            // 当前前缀减去起点前的前缀等于目标。先查询再记自己，避免把空路径算进去。
+            auto earlier = frequency.find(prefix-targetSum);
+            int result = earlier == frequency.end() ? 0 : earlier->second;
+            ++frequency[prefix];
+            result += self(self,node->left,prefix);
+            result += self(self,node->right,prefix);
+            // 离开节点时撤销记录，使兄弟分支只能看到它们各自的祖先。
+            if (--frequency[prefix] == 0) frequency.erase(prefix);
+            return result;
         };
-        return visit(visit, root, 0);
+        return count(count,root,0);
     }
 };
 ```
+
+时间复杂度为 **O(n)（平均）**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+根和两个孩子都为 0 时，和为零的路径有三个单节点和两条父子路径，共 5 条。

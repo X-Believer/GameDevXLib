@@ -17,21 +17,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## 解题思路
 
-入栈时为该深度保存当前最小值，或用辅助栈保存最小值及出现次数。出栈与最小值记录同步，重复最小值尤其需要检查。
+栈的每一层都保存实际压入值和压入时的全局最小值。最小值重复出现时，各层都有自己的记录，弹掉一个仍能从下面一层读出另一个。
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class MinStack {
-    stack<pair<int, int>> entries;
+    stack<pair<int,int>> data;
 public:
     void push(int value) {
-        entries.emplace(value, entries.empty() ? value : min(value, entries.top().second));
+        // 每个栈帧保存这一深度的最小值。弹出后，旧最小值随前一个帧恢复。
+        const int minimum = data.empty() ? value : min(value,data.top().second);
+        data.emplace(value,minimum);
     }
-    void pop() { entries.pop(); }
-    int top() { return entries.top().first; }
-    int getMin() { return entries.top().second; }
+
+    void pop() { data.pop(); }
+    int top() { return data.top().first; }
+    int getMin() { return data.top().second; }
 };
 ```
+
+时间复杂度为 **O(1) 每次操作**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+压入 8、3、3 后弹出一个 3，另一个 3 仍是最小值。再弹出一次才恢复为 8。

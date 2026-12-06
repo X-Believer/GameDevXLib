@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Best Time to Buy and Sell Stock IV","买卖股票的最佳时机 IV","188","best-time-to-buy-and-sell-stock-iv","多维动态规划","Multidimensional DP","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iv/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/best-time-to-buy-and-sell-stock-iv.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iv/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,55 +17,37 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/b
 
 ## 解题思路
 
-一般做法按交易次数维护持仓和空仓状态，或对相邻上涨段维护合并收益。当 k 已覆盖所有可能交易时，可按无限交易处理。比较实现时要确认 k 和数组长度对复杂度的影响。
+令 holding[t] 和 sold[t] 分别记录第 t 笔持仓与最多完成 t 笔交易时的最优余额。买入需要读取少一笔的卖出状态，卖出需要读取同一笔的持仓状态。每天倒序更新交易编号，以免被刚更新的状态搅乱。当 k 至少达到天数的一半时，直接累加相邻两日的正收益。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/best-time-to-buy-and-sell-stock-iv.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
-    int maxProfit(int k, vector<int> &prices) {
-        vector<int> profits;
-        vector<pair<int, int>> v_p_stk;  // mono stack, where v is increasing and p is strictly decreasing
-        for (int v = -1, p = -1; p + 1 < size(prices);) { // at most O(n) peaks, so v_p_stk and profits are both at most O(n) space
-            for (v = p + 1; v + 1 < size(prices); ++v) {
-                if (prices[v] < prices[v + 1]) {
-                    break;
-                }
-            }
-            for (p = v; p + 1 < size(prices); ++p) {
-                if (prices[p] > prices[p + 1]) {
-                    break;
-                }
-            }
-            while (!empty(v_p_stk) && (prices[v_p_stk.back().first] > prices[v])) {  // not overlapped
-                const auto [last_v, last_p] = move(v_p_stk.back()); v_p_stk.pop_back();
-                profits.emplace_back(prices[last_p] - prices[last_v]);  // count [prices[last_v], prices[last_p]] interval
-            }
-            while (!empty(v_p_stk) && (prices[v_p_stk.back().second] <= prices[p])) {  // overlapped
-                // prices[last_v] <= prices[v] <= prices[last_p] <= prices[p],
-                // treat overlapped as [prices[v], prices[last_p]], [prices[last_v], prices[p]] intervals due to invariant max profit
-                const auto [last_v, last_p] = move(v_p_stk.back()); v_p_stk.pop_back();
-                profits.emplace_back(prices[last_p] - prices[v]);  // count [prices[v], prices[last_p]] interval
-                v = last_v;
-            }
-            v_p_stk.emplace_back(v, p);  // keep [prices[last_v], prices[p]] interval to check overlapped
+    int maxProfit(int k, vector<int>& prices) {
+        const int n = prices.size();
+        if (!n || !k) return 0;
+        // 可完成的非重叠交易对最多 n/2 笔。达到上限时，收集连续上涨的总收益即可。
+        if (k >= n/2) {
+            int profit = 0;
+            for (int i = 1; i < n; ++i) profit += max(0,prices[i]-prices[i-1]);
+            return profit;
         }
-        while (!empty(v_p_stk))  {
-            const auto [last_v, last_p] = move(v_p_stk.back()); v_p_stk.pop_back();
-            profits.emplace_back(prices[last_p] - prices[last_v]);  // count [prices[last_v], prices[last_p]] interval
+        vector<int> holding(k+1,-prices[0]), sold(k+1);
+        for (int price : prices) {
+            for (int trade = k; trade >= 1; --trade) {
+                // 倒序保留昨日的 sold[trade-1]，先卖再买则仍读昨日的 holding[trade]。
+                sold[trade] = max(sold[trade],holding[trade]+price);
+                holding[trade] = max(holding[trade],sold[trade-1]-price);
+            }
         }
-        if (k > size(profits)) {
-            k = size(profits);
-        } else {
-            nth_element(begin(profits), begin(profits) + k - 1, end(profits), greater<int>());
-        }
-        return accumulate(cbegin(profits), cbegin(profits) + k, 0);  // top k profits of nonoverlapped intervals
+        return sold[k];
     }
 };
 ```
+
+时间复杂度为 **O(n·min(k,n))**，额外空间为 **O(min(k,n))**，返回结果的空间另计。
+
+## 用例走读
+
+[3,2,6,5,0,3] 在 k 为 2 时收益为 7，只允许一笔交易时为 4。

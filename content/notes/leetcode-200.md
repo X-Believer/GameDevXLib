@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Number of Islands","岛屿数量","200","number-of-islands","图论","Graph theory","图","Graphs","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/number-of-islands/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/number-of-islands.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/number-of-islands/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,72 +21,36 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/n
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/number-of-islands.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(m * n * α(n)) ~= O(m * n)
-// Space: O(m * n)
-
 class Solution {
 public:
     int numIslands(vector<vector<char>>& grid) {
-        if (grid.empty()) {
-            return 0;
-        }
-        int zero_count = 0;
-        UnionFind union_find(grid.size() * grid[0].size());
-        for (int i = 0; i < grid.size(); ++i) {
-            for (int j = 0; j < grid[0].size(); ++j) {
-                if (grid[i][j] == '1') {
-                    if (i && grid[i][j] == grid[i - 1][j]) {
-                        union_find.union_set(index(grid[0].size(), i - 1, j),
-                                             index(grid[0].size(), i, j));
-                    }
-                    if (j && grid[i][j] == grid[i][j - 1]) {
-                        union_find.union_set(index(grid[0].size(), i, j - 1),
-                                             index(grid[0].size(), i, j));
-                    }
-                } else {
-                    ++zero_count;
-                }
+        const int rows = grid.size(), cols = grid[0].size();
+        int islands = 0;
+        vector<pair<int,int>> stack;
+        auto visit = [&](int r,int c) {
+            if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] != '1') return;
+            grid[r][c] = '0';                 // 入栈时标记，避免邻居重复安排同一格。
+            stack.emplace_back(r,c);
+        };
+        for (int r = 0; r < rows; ++r) for (int c = 0; c < cols; ++c) {
+            if (grid[r][c] != '1') continue;
+            ++islands;
+            visit(r,c);
+            // 一次填满当前连通分量，其余格再从外层扫描找新岛。
+            while (!stack.empty()) {
+                auto [x,y] = stack.back();
+                stack.pop_back();
+                visit(x-1,y); visit(x+1,y); visit(x,y-1); visit(x,y+1);
             }
         }
-        return union_find.size() - zero_count;
-    }
-
-private:
-    class UnionFind {
-    public:
-        UnionFind(const int n) : set_(n), count_(n) {
-            iota(set_.begin(), set_.end(), 0);
-        }
-
-        int find_set(const int x) {
-           if (set_[x] != x) {
-               set_[x] = find_set(set_[x]);  // Path compression.
-           }
-           return set_[x];
-        }
-
-        void union_set(const int x, const int y) {
-            int x_root = find_set(x), y_root = find_set(y);
-            if (x_root != y_root) {
-                set_[min(x_root, y_root)] = max(x_root, y_root);
-                --count_;
-            }
-        }
-
-        int size() const {
-            return count_;
-        }
-
-    private:
-        vector<int> set_;
-        int count_;
-    };
-
-    int index(int n, int i, int j) {
-        return i * n + j;
+        return islands;
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(mn)**，返回结果的空间另计。
+
+## 用例走读
+
+只有对角线两个格为陆地时，四邻规则判为两座岛。

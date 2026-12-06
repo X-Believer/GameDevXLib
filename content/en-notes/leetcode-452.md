@@ -21,23 +21,25 @@ Place an arrow at the earliest finishing endpoint. A new arrow is needed only wh
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int findMinArrowShots(vector<vector<int>>& points) {
-        sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
-            return a[1] < b[1];
-        });
+        sort(points.begin(),points.end(),[](const auto& a,const auto& b) { return a[1] < b[1]; });
         int arrows = 0, position = 0;
         for (const auto& balloon : points) {
-            if (arrows == 0 || balloon[0] > position) {
-                position = balloon[1];
-                ++arrows;
-            }
+            if (arrows && balloon[0] <= position) continue;
+            // Place the arrow at the earliest remaining end. Moving it left cannot cover any extra later interval.
+            position = balloon[1];
+            ++arrows;
         }
         return arrows;
     }
 };
 ```
+
+Time **O(n log n)**. Auxiliary space **O(log n)**, excluding the returned result.
+
+## Walk through a test
+
+[1,2] and [2,4] share an arrow at 2. [5,8] needs a second arrow.

@@ -21,29 +21,31 @@ Traverse the current level using its links and use a dummy head and tail to stit
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     Node* connect(Node* root) {
         for (Node* level = root; level;) {
-            Node dummy(0);
-            Node* tail = &dummy;
-            for (Node* node = level; node; node = node->next) {
-                if (node->left) {
-                    tail->next = node->left;
-                    tail = tail->next;
-                }
-                if (node->right) {
-                    tail->next = node->right;
-                    tail = tail->next;
+            Node sentinel;
+            Node* tail = &sentinel;
+            for (Node* n = level; n; n = n->next) {
+                // Follow the established links at this level and append existing children in order.
+                for (Node* child : {n->left, n->right}) {
+                    if (!child) continue;
+                    tail->next = child;
+                    tail = child;
                 }
             }
             tail->next = nullptr;
-            level = dummy.next;
+            level = sentinel.next;
         }
         return root;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Two grandchildren across missing slots become neighbors in the next chain.

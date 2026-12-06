@@ -21,22 +21,24 @@ When a node has a left subtree, attach its old right subtree to the rightmost no
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     void flatten(TreeNode* root) {
-        TreeNode* next = nullptr;
-        auto visit = [&](auto&& self, TreeNode* node) -> void {
-            if (!node) return;
-            self(self, node->right);
-            self(self, node->left);
-            node->right = next;
-            node->left = nullptr;
-            next = node;
-        };
-        visit(visit, root);
+        for (TreeNode* current = root; current; current = current->right) {
+            if (!current->left) continue;
+            TreeNode* end = current->left;
+            while (end->right) end = end->right;
+            // The left subtree comes first. Save the old right subtree at its rightmost link before moving it.
+            end->right = current->right;
+            current->right = exchange(current->left, nullptr);
+        }
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Flattening [1,2,5,3,4,null,6] gives right links 1,2,3,4,5,6 and null left links.

@@ -21,25 +21,31 @@ Maintain prefix-sum frequencies along the current DFS path. Count matching diffe
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
-    int pathSum(TreeNode* root, int target) {
-        unordered_map<long long, int> prefixCounts{{0, 1}};
-        auto visit = [&](auto&& self, TreeNode* node, long long prefix) -> int {
+    int pathSum(TreeNode* root, int targetSum) {
+        unordered_map<long long,int> frequency{{0,1}};
+        auto count = [&](auto&& self,TreeNode* node,long long prefix) -> int {
             if (!node) return 0;
             prefix += node->val;
-            auto match = prefixCounts.find(prefix - target);
-            int count = match == prefixCounts.end() ? 0 : match->second;
-            ++prefixCounts[prefix];
-            count += self(self, node->left, prefix);
-            count += self(self, node->right, prefix);
-            if (--prefixCounts[prefix] == 0) prefixCounts.erase(prefix);
-            return count;
+            // Look up the earlier prefix before registering the current one, so empty paths are excluded.
+            auto earlier = frequency.find(prefix-targetSum);
+            int result = earlier == frequency.end() ? 0 : earlier->second;
+            ++frequency[prefix];
+            result += self(self,node->left,prefix);
+            result += self(self,node->right,prefix);
+            // Undo the current prefix on return so sibling branches see only their own ancestors.
+            if (--frequency[prefix] == 0) frequency.erase(prefix);
+            return result;
         };
-        return visit(visit, root, 0);
+        return count(count,root,0);
     }
 };
 ```
+
+Time **O(n) expected**. Auxiliary space **O(h)**, excluding the returned result.
+
+## Walk through a test
+
+A root and two children all equal to 0 give five zero-sum paths: three singletons and two parent-child paths.

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Two Sum II - Input Array Is Sorted","两数之和 II - 输入有序数组","167","two-sum-ii-input-array-is-sorted","双指针","Two pointers","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/two-sum-ii-input-array-is-sorted/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/two-sum-ii-input-array-is-sorted.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/two-sum-ii-input-array-is-sorted/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,29 +21,25 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/t
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/two-sum-ii-input-array-is-sorted.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<int> twoSum(vector<int>& numbers, int target) {
-        int left = 0, right = numbers.size() - 1;
-
-        while (left != right) {
-            const auto sum = numbers[left] + numbers[right];
-            if (sum > target) {
-                --right;
-            } else if (sum < target) {
-                ++left;
-            } else {
-                return {left + 1, right + 1};
-            }
+        int lo = 0, hi = numbers.size()-1;
+        while (lo < hi) {
+            const int sum = numbers[lo] + numbers[hi];
+            if (sum == target) return {lo+1,hi+1};
+            // 和偏小时，固定 lo 配更靠左的位置只会更小，所以可丢掉 lo。偏大时同理。
+            if (sum < target) ++lo;
+            else --hi;
         }
-
-        return {0, 0};
+        return {};
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,7,11,15] 寻找和 9，应按从 1 开始的下标返回 [1,2]。

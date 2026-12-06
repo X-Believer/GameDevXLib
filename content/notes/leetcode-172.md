@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Factorial Trailing Zeroes","阶乘后的零","172","factorial-trailing-zeroes","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/factorial-trailing-zeroes/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/factorial-trailing-zeroes.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/factorial-trailing-zeroes/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,21 +21,23 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/f
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/factorial-trailing-zeroes.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(logn) = O(1)
-// Space: O(1)
-
 class Solution {
 public:
     int trailingZeroes(int n) {
-        int number = 0;
-        while (n > 0) {
-            number += n / 5;
+        int count = 0;
+        while (n >= 5) {
+            // 每除一次 5 就多数一层因子，25 会被两轮计入，125 会被三轮计入。
             n /= 5;
+            count += n;
         }
-        return number;
+        return count;
     }
 };
 ```
+
+时间复杂度为 **O(log(n+1))**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+25! 有五个 5 的倍数，其中 25 还多贡献一个 5，因此结尾有六个零。

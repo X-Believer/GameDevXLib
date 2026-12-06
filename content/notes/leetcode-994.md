@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Rotting Oranges","腐烂的橘子","994","rotting-oranges","图论","Graph theory","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/rotting-oranges/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/rotting-oranges.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/rotting-oranges/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,48 +21,43 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/rotting-oranges.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(m * n)
-// Space: O(m * n)
-
 class Solution {
 public:
     int orangesRotting(vector<vector<int>>& grid) {
-        static const vector<pair<int, int>> directions{{0, 1}, {1, 0},
-                                                       {0, -1}, {-1, 0}};
-
-        int count = 0;
-        queue<tuple<int, int, int>> q;
-        for (int r = 0; r < grid.size(); ++r) {
-            for (int c = 0; c < grid[r].size(); ++c) {
-                if (grid[r][c] == 2) {
-                    q.emplace(r, c, 0);
-                } else if (grid[r][c]  == 1) {
-                    ++count;
+        const int rows = grid.size(), cols = grid[0].size();
+        queue<pair<int,int>> rotten;
+        int fresh = 0;
+        // 全部初始腐烂格共同组成第零分钟的起点。
+        for (int r = 0; r < rows; ++r) for (int c = 0; c < cols; ++c) {
+            if (grid[r][c] == 2) rotten.emplace(r,c);
+            if (grid[r][c] == 1) ++fresh;
+        }
+        int minutes = 0;
+        const int dr[] = {-1,1,0,0}, dc[] = {0,0,-1,1};
+        while (fresh && !rotten.empty()) {
+            size_t wave = rotten.size();
+            ++minutes;
+            // 这一分钟只处理进入循环前已有的腐烂格，新感染的格留给下一轮。
+            while (wave--) {
+                auto [r,c] = rotten.front();
+                rotten.pop();
+                for (int d = 0; d < 4; ++d) {
+                    const int x = r+dr[d], y = c+dc[d];
+                    if (x < 0 || x >= rows || y < 0 || y >= cols || grid[x][y] != 1) continue;
+                    grid[x][y] = 2;
+                    --fresh;
+                    rotten.emplace(x,y);
                 }
             }
         }
-
-        int result = 0;
-        while (!q.empty()) {
-            int r, c;
-            tie(r, c, result) = q.front(); q.pop();
-            for (const auto& d : directions) {
-                int nr = r + d.first, nc = c + d.second;
-                if  (!(0 <= nr && nr < grid.size() &&
-                       0 <= nc && nc < grid[r].size())) {
-                    continue;
-                }
-                if (grid[nr][nc] == 1) {
-                    --count;
-                    grid[nr][nc] = 2;
-                    q.emplace(nr, nc, result + 1);
-                }
-            }
-        }
-        return (count == 0) ? result : -1;
+        return fresh ? -1 : minutes;
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(mn)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,1,1,2] 两侧同时感染，中间两个橘子都在第一分钟变坏。

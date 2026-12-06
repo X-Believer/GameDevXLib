@@ -21,23 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/g
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int canCompleteCircuit(vector<int>& gas, vector<int>& cost) {
-        int start = 0, tank = 0, total = 0;
-        for (int i = 0; i < gas.size(); ++i) {
-            int change = gas[i] - cost[i];
-            total += change;
-            tank += change;
+        int total = 0, tank = 0, start = 0;
+        for (int i = 0; i < static_cast<int>(gas.size()); ++i) {
+            const int net = gas[i] - cost[i];
+            total += net;
+            tank += net;
+            // 本段此前的前缀油量都非负。略过一个这样的前缀从中途出发，只会让到 i 的油量更少或相等。
             if (tank < 0) {
                 start = i + 1;
                 tank = 0;
             }
         }
-        return total < 0 ? -1 : start;
+        return total >= 0 ? start : -1;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+gas 为 [1,2,3]、cost 为 [3,1,2] 时总站油量刚够，应从下标 1 出发。

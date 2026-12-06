@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Zigzag Conversion","Z 字形变换","6","zigzag-conversion","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/zigzag-conversion/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/zigzag-conversion.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/zigzag-conversion/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -17,34 +17,36 @@ Read a string row by row after placing its characters on a zigzag with a fixed n
 
 ## Approach
 
-One trip down and back up spans 2r−2 positions. Visit each row's vertical and diagonal indices, omitting the second visit on the first and last rows. One row returns the original string.
+Simulate the row number as the input is read. Turn at the first and last rows so each interior row receives both downward and upward visits. The row buffers preserve arrival order and can be joined directly.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/zigzag-conversion.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     string convert(string s, int numRows) {
-        if (numRows == 1) {
-            return s;
+        if (numRows <= 1 || static_cast<int>(s.size()) <= numRows) return s;
+        vector<string> rows(numRows);
+        int row = 0;
+        int step = 1;
+        for (char ch : s) {
+            rows[row].push_back(ch);
+            // Reverse at the top and bottom before stepping to the next row.
+            if (row == 0) step = 1;
+            if (row == numRows - 1) step = -1;
+            row += step;
         }
-        const int step = 2 * numRows - 2;
-        string zigzag;
-        for (int i = 0; i < numRows; ++i) {
-            for (int j = i; j < s.length(); j += step) {
-                zigzag.push_back(s[j]);
-                if (0 < i && i < numRows - 1 &&
-                    j + step - 2 * i < s.length()) {
-                    zigzag.push_back(s[j + step - 2 * i]);
-                }
-            }
-        }
-        return zigzag;
+        string answer;
+        answer.reserve(s.size());
+        // Reading the rows preserves the arrival order within each row.
+        for (const auto& line : rows) answer += line;
+        return answer;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+With ABCDE and three rows, the first row receives A and E, the second B and D, and the result is AEBDC.

@@ -21,22 +21,29 @@ Use the sum of incoming path counts, but set a blocked cell to zero. In a rollin
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int uniquePathsWithObstacles(vector<vector<int>>& grid) {
-        constexpr long long cap = numeric_limits<int>::max();
-        vector<long long> paths(grid[0].size());
-        paths[0] = 1;
+        vector<long long> path(grid.front().size());
+        path.front() = 1;
         for (const auto& row : grid) {
-            for (int col = 0; col < row.size(); ++col) {
-                if (row[col]) paths[col] = 0;
-                else if (col) paths[col] = min(cap, paths[col] + paths[col - 1]);
+            for (size_t col = 0; col < row.size(); ++col) {
+                // An obstacle cuts off both the old path count from above and the new count from the left.
+                if (row[col]) path[col] = 0;
+                else if (col) {
+                    // A disconnected region can still have many routes. Saturate nonnegative counts to avoid overflow.
+                    path[col] = min<long long>(INT_MAX, path[col] + path[col - 1]);
+                }
             }
         }
-        return paths.back();
+        return static_cast<int>(path.back());
     }
 };
 ```
+
+Time **O(mn)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+Blocking the center of a 3×3 grid leaves two routes, one around each side.

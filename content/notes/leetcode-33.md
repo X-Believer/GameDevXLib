@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Search in Rotated Sorted Array","搜索旋转排序数组","33","search-in-rotated-sorted-array","二分查找","Binary search","二分查找","Binary search","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/search-in-rotated-sorted-array/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/search-in-rotated-sorted-array.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/search-in-rotated-sorted-array/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,30 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/search-in-rotated-sorted-array.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        int left = 0, right = nums.size() - 1;
-
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
-            if (nums[mid] == target) {
-                return mid;
-            } else if ((nums[mid] >= nums[left] && nums[left] <= target && target < nums[mid]) ||
-                       (nums[mid] < nums[left] && !(nums[mid] < target && target <= nums[right]))) {
-                right = mid - 1;
+        int low = 0, high = static_cast<int>(nums.size()) - 1;
+        while (low <= high) {
+            const int mid = low + (high - low) / 2;
+            if (nums[mid] == target) return mid;
+            // 元素互异，至少一侧连续升序，可以用这侧的端点判断目标是否在其中。
+            if (nums[low] <= nums[mid]) {
+                if (nums[low] <= target && target < nums[mid]) high = mid - 1;
+                else low = mid + 1;
             } else {
-                left = mid + 1;
+                if (nums[mid] < target && target <= nums[high]) low = mid + 1;
+                else high = mid - 1;
             }
         }
-
         return -1;
     }
 };
 ```
+
+时间复杂度为 **O(log n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[4,5,6,7,0,1,2] 中找 0，要舍弃左边的有序段，得到下标 4。

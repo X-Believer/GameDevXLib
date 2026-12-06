@@ -21,36 +21,40 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/d
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class WordDictionary {
-    struct Trie {
-        array<unique_ptr<Trie>, 26> children;
-        bool word = false;
+    struct Entry {
+        array<unique_ptr<Entry>,26> next{};
+        bool terminal = false;
     };
-    Trie root;
+    Entry root;
+
+    static bool match(const Entry* entry,string_view word,size_t i) {
+        if (!entry) return false;
+        // 必须消耗完整查询并到达词尾，恰好匹配前缀也无法安置更多字符。
+        if (i == word.size()) return entry->terminal;
+        if (word[i] != '.') return match(entry->next[word[i]-'a'].get(),word,i+1);
+        // 点号恰好吃一个字符，只查看已经存在的分支。
+        for (const auto& child : entry->next) if (child && match(child.get(),word,i+1)) return true;
+        return false;
+    }
 public:
     void addWord(string word) {
-        auto* node = &root;
-        for (char c : word) {
-            auto& child = node->children[c - 'a'];
-            if (!child) child = make_unique<Trie>();
-            node = child.get();
+        Entry* entry = &root;
+        for (char ch : word) {
+            auto& next = entry->next[ch-'a'];
+            if (!next) next = make_unique<Entry>();
+            entry = next.get();
         }
-        node->word = true;
+        entry->terminal = true;
     }
 
-    bool search(string word) {
-        auto match = [&](auto&& self, const Trie* node, int i) -> bool {
-            if (!node) return false;
-            if (i == word.size()) return node->word;
-            if (word[i] != '.') return self(self, node->children[word[i] - 'a'].get(), i + 1);
-            for (const auto& child : node->children)
-                if (self(self, child.get(), i + 1)) return true;
-            return false;
-        };
-        return match(match, &root, 0);
-    }
+    bool search(string word) { return match(&root,word,0); }
 };
 ```
+
+时间复杂度为 **添加 O(L)，查询最坏遍历 O(min(T, L·26ʷ)) 个节点**，额外空间为 **O(T+L)**，返回结果的空间另计。 L 为查询长度，w 为其中点号数量，T 为 Trie 的节点数。实际访问数同时会被现有分支数量限制。
+
+## 用例走读
+
+加入 badge 后 b.d.e 匹配，但 b.d. 只消耗了四位，查询失败。

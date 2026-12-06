@@ -1,0 +1,645 @@
+{
+  "leetcode-1": [
+    "vector<int> nums{3,3};",
+    "assert((Solution{}.twoSum(nums,6)==vector<int>{0,1}));"
+  ],
+  "leetcode-2": [
+    "assert((values(Solution{}.addTwoNumbers(makeList({9,9}),makeList({1})))==vector<int>{0,0,1}));"
+  ],
+  "leetcode-3": [
+    "assert(Solution{}.lengthOfLongestSubstring(\"abba\")==2);"
+  ],
+  "leetcode-4": [
+    "vector<int> a,b{2,4};",
+    "assert(Solution{}.findMedianSortedArrays(a,b)==3.0);"
+  ],
+  "leetcode-5": [
+    "assert(Solution{}.longestPalindrome(\"cbbd\")==\"bb\");"
+  ],
+  "leetcode-6": [
+    "assert(Solution{}.convert(\"ABCDE\",3)==\"AEBDC\");"
+  ],
+  "leetcode-9": [
+    "assert(Solution{}.isPalindrome(12321) && !Solution{}.isPalindrome(10));"
+  ],
+  "leetcode-11": [
+    "vector<int> a{1,3,3,1};",
+    "assert(Solution{}.maxArea(a)==3);"
+  ],
+  "leetcode-12": [
+    "assert(Solution{}.intToRoman(944)==\"CMXLIV\");"
+  ],
+  "leetcode-13": [
+    "assert(Solution{}.romanToInt(\"MCMXCIV\")==1994);"
+  ],
+  "leetcode-14": [
+    "vector<string> a{\"flow\",\"flower\",\"fl\"};",
+    "assert(Solution{}.longestCommonPrefix(a)==\"fl\");"
+  ],
+  "leetcode-15": [
+    "vector<int> a{0,0,0,0};",
+    "assert((Solution{}.threeSum(a)==vector<vector<int>>{{0,0,0}}));"
+  ],
+  "leetcode-17": [
+    "auto out=Solution{}.letterCombinations(\"79\");",
+    "assert(out.size()==16 && out.front()==\"pw\");"
+  ],
+  "leetcode-19": [
+    "assert((values(Solution{}.removeNthFromEnd(makeList({1,2}),2))==vector<int>{2}));"
+  ],
+  "leetcode-20": [
+    "assert(!Solution{}.isValid(\"([)]\") && Solution{}.isValid(\"{[]}\"));"
+  ],
+  "leetcode-21": [
+    "assert((values(Solution{}.mergeTwoLists(makeList({1,4}),makeList({1,2})))==vector<int>{1,1,2,4}));"
+  ],
+  "leetcode-22": [
+    "assert((Solution{}.generateParenthesis(2)==vector<string>{\"(())\",\"()()\"}));"
+  ],
+  "leetcode-23": [
+    "vector<ListNode*> a{makeList({1,4}),nullptr,makeList({2,3})};",
+    "assert((values(Solution{}.mergeKLists(a))==vector<int>{1,2,3,4}));"
+  ],
+  "leetcode-24": [
+    "assert((values(Solution{}.swapPairs(makeList({1,2,3})))==vector<int>{2,1,3}));"
+  ],
+  "leetcode-25": [
+    "assert((values(Solution{}.reverseKGroup(makeList({1,2,3,4,5}),3))==vector<int>{3,2,1,4,5}));"
+  ],
+  "leetcode-26": [
+    "vector<int> a{0,0,1,1,2};",
+    "assert(Solution{}.removeDuplicates(a)==3 && a[0]==0 && a[1]==1 && a[2]==2);"
+  ],
+  "leetcode-27": [
+    "vector<int> a{3,2,2,3};",
+    "assert(Solution{}.removeElement(a,3)==2 && a[0]==2 && a[1]==2);"
+  ],
+  "leetcode-28": [
+    "assert(Solution{}.strStr(\"ababac\",\"abac\")==2);"
+  ],
+  "leetcode-30": [
+    "vector<string> words{\"foo\",\"bar\"};",
+    "assert((Solution{}.findSubstring(\"foofoofoobar\",words)==vector<int>{6}));"
+  ],
+  "leetcode-31": [
+    "vector<int> a{1,3,2}; Solution{}.nextPermutation(a);",
+    "assert((a==vector<int>{2,1,3}));"
+  ],
+  "leetcode-32": [
+    "assert(Solution{}.longestValidParentheses(\"(()\")==2);"
+  ],
+  "leetcode-33": [
+    "vector<int> a{4,5,6,7,0,1,2};",
+    "assert(Solution{}.search(a,0)==4 && Solution{}.search(a,3)==-1);"
+  ],
+  "leetcode-34": [
+    "vector<int> a{1,2,2,2,3};",
+    "assert((Solution{}.searchRange(a,2)==vector<int>{1,3}));",
+    "assert((Solution{}.searchRange(a,4)==vector<int>{-1,-1}));"
+  ],
+  "leetcode-35": [
+    "vector<int> a{1,3,5};",
+    "assert(Solution{}.searchInsert(a,6)==3 && Solution{}.searchInsert(a,3)==1);"
+  ],
+  "leetcode-36": [
+    "vector<vector<char>> b(9,vector<char>(9,'.')); b[0][0]='5'; b[1][1]='5';",
+    "assert(!Solution{}.isValidSudoku(b));"
+  ],
+  "leetcode-39": [
+    "vector<int> a{2,3,6,7};",
+    "assert((Solution{}.combinationSum(a,7)==vector<vector<int>>{{2,2,3},{7}}));"
+  ],
+  "leetcode-41": [
+    "vector<int> a{1,1,-1};",
+    "assert(Solution{}.firstMissingPositive(a)==2);"
+  ],
+  "leetcode-42": [
+    "vector<int> a{4,0,2};",
+    "assert(Solution{}.trap(a)==2);"
+  ],
+  "leetcode-45": [
+    "vector<int> a{2,3,1,1,4};",
+    "assert(Solution{}.jump(a)==2);"
+  ],
+  "leetcode-46": [
+    "vector<int> a{1,2,3}; auto out=Solution{}.permute(a);",
+    "assert((set<vector<int>>(out.begin(),out.end()).size()==6 && a==vector<int>{1,2,3}));"
+  ],
+  "leetcode-48": [
+    "vector<vector<int>> a{{1,2},{3,4}}; Solution{}.rotate(a);",
+    "assert((a==vector<vector<int>>{{3,1},{4,2}}));"
+  ],
+  "leetcode-49": [
+    "vector<string> a{\"eat\",\"tea\",\"eat\",\"tan\"};",
+    "assert((Solution{}.groupAnagrams(a)==vector<vector<string>>{{\"eat\",\"tea\",\"eat\"},{\"tan\"}}));"
+  ],
+  "leetcode-50": [
+    "assert(Solution{}.myPow(2,-3)==0.125 && Solution{}.myPow(1,INT_MIN)==1.0);"
+  ],
+  "leetcode-51": [
+    "assert(Solution{}.solveNQueens(4).size()==2 && Solution{}.solveNQueens(2).empty());"
+  ],
+  "leetcode-52": [
+    "assert(Solution{}.totalNQueens(8)==92 && Solution{}.totalNQueens(1)==1);"
+  ],
+  "leetcode-53": [
+    "vector<int> a{-5,-2,-7};",
+    "assert(Solution{}.maxSubArray(a)==-2);"
+  ],
+  "leetcode-54": [
+    "vector<vector<int>> a{{1},{2},{3}}, b{{1,2,3},{4,5,6}};",
+    "assert((Solution{}.spiralOrder(a)==vector<int>{1,2,3}));",
+    "assert((Solution{}.spiralOrder(b)==vector<int>{1,2,3,6,5,4}));"
+  ],
+  "leetcode-55": [
+    "vector<int> a{3,2,1,0,4};",
+    "assert(!Solution{}.canJump(a));"
+  ],
+  "leetcode-56": [
+    "vector<vector<int>> a{{4,5},{1,4}};",
+    "assert((Solution{}.merge(a)==vector<vector<int>>{{1,5}}));"
+  ],
+  "leetcode-57": [
+    "vector<vector<int>> a{{1,2},{5,6}}; vector<int> b{2,5};",
+    "assert((Solution{}.insert(a,b)==vector<vector<int>>{{1,6}}));"
+  ],
+  "leetcode-58": [
+    "assert(Solution{}.lengthOfLastWord(\"  hello world   \")==5);"
+  ],
+  "leetcode-61": [
+    "assert((values(Solution{}.rotateRight(makeList({1,2,3}),4))==vector<int>{3,1,2}));"
+  ],
+  "leetcode-62": [
+    "assert(Solution{}.uniquePaths(3,2)==3);"
+  ],
+  "leetcode-63": [
+    "vector<vector<int>> a{{0,0,0},{0,1,0},{0,0,0}}, b{{1}};",
+    "assert(Solution{}.uniquePathsWithObstacles(a)==2 && Solution{}.uniquePathsWithObstacles(b)==0);"
+  ],
+  "leetcode-64": [
+    "vector<vector<int>> a{{1,9},{2,3}};",
+    "assert(Solution{}.minPathSum(a)==6);"
+  ],
+  "leetcode-66": [
+    "vector<int> a{9,9};",
+    "assert((Solution{}.plusOne(a)==vector<int>{1,0,0}));"
+  ],
+  "leetcode-67": [
+    "assert(Solution{}.addBinary(\"111\",\"1\")==\"1000\");"
+  ],
+  "leetcode-68": [
+    "vector<string> a{\"a\",\"b\",\"cc\",\"dddddd\"};",
+    "assert((Solution{}.fullJustify(a,8)==vector<string>{\"a  b  cc\",\"dddddd  \"}));"
+  ],
+  "leetcode-69": [
+    "assert(Solution{}.mySqrt(INT_MAX)==46340 && Solution{}.mySqrt(0)==0);"
+  ],
+  "leetcode-70": [
+    "assert(Solution{}.climbStairs(3)==3);"
+  ],
+  "leetcode-71": [
+    "assert(Solution{}.simplifyPath(\"/a//b/../.../.\")==\"/a/...\");"
+  ],
+  "leetcode-72": [
+    "assert(Solution{}.minDistance(\"horse\",\"ros\")==3 && Solution{}.minDistance(\"\",\"abc\")==3);"
+  ],
+  "leetcode-73": [
+    "vector<vector<int>> a{{1,0},{1,1}}; Solution{}.setZeroes(a);",
+    "assert((a==vector<vector<int>>{{0,0},{1,0}}));"
+  ],
+  "leetcode-74": [
+    "vector<vector<int>> a{{1,4},{7,9}};",
+    "assert(Solution{}.searchMatrix(a,7) && !Solution{}.searchMatrix(a,6));"
+  ],
+  "leetcode-75": [
+    "vector<int> a{2,0,1}; Solution{}.sortColors(a);",
+    "assert((a==vector<int>{0,1,2}));"
+  ],
+  "leetcode-76": [
+    "assert(Solution{}.minWindow(\"ABAAC\",\"AAC\")==\"AAC\");"
+  ],
+  "leetcode-77": [
+    "auto a=Solution{}.combine(4,2);",
+    "assert((a.size()==6 && a.back()==vector<int>{3,4}));"
+  ],
+  "leetcode-78": [
+    "vector<int> input{1,2};",
+    "auto a=Solution{}.subsets(input);",
+    "assert(a.size()==4 && a.front().empty());"
+  ],
+  "leetcode-79": [
+    "vector<vector<char>> a{{'A','B'}};",
+    "assert(Solution{}.exist(a,\"AB\") && !Solution{}.exist(a,\"ABA\") && a[0][0]=='A');"
+  ],
+  "leetcode-80": [
+    "vector<int> a{1,1,1,2,2,2};",
+    "assert((Solution{}.removeDuplicates(a)==4 && vector<int>(a.begin(),a.begin()+4)==vector<int>{1,1,2,2}));"
+  ],
+  "leetcode-82": [
+    "assert((values(Solution{}.deleteDuplicates(makeList({1,1,2,3,3})))==vector<int>{2}));"
+  ],
+  "leetcode-84": [
+    "vector<int> a{2,1,5,6,2,3};",
+    "assert(Solution{}.largestRectangleArea(a)==10);"
+  ],
+  "leetcode-86": [
+    "assert((values(Solution{}.partition(makeList({1,4,3,2,5,2}),3))==vector<int>{1,2,2,4,3,5}));"
+  ],
+  "leetcode-88": [
+    "vector<int> a{1,4,0,0}, b{2,5}; Solution{}.merge(a,2,b,2);",
+    "assert((a==vector<int>{1,2,4,5}));"
+  ],
+  "leetcode-92": [
+    "assert((values(Solution{}.reverseBetween(makeList({1,2,3,4,5}),2,4))==vector<int>{1,4,3,2,5}));"
+  ],
+  "leetcode-94": [
+    "assert((Solution{}.inorderTraversal(tree({2,1,3}))==vector<int>{1,2,3}));"
+  ],
+  "leetcode-97": [
+    "assert(Solution{}.isInterleave(\"ab\",\"cd\",\"acbd\") && !Solution{}.isInterleave(\"ab\",\"cd\",\"adbc\"));"
+  ],
+  "leetcode-98": [
+    "assert(!Solution{}.isValidBST(tree({5,1,7,nullopt,nullopt,4,9})));"
+  ],
+  "leetcode-100": [
+    "assert(!Solution{}.isSameTree(tree({1,2}),tree({1,nullopt,2})));"
+  ],
+  "leetcode-101": [
+    "assert(Solution{}.isSymmetric(tree({1,2,2,3,nullopt,nullopt,3})));"
+  ],
+  "leetcode-102": [
+    "assert((Solution{}.levelOrder(tree({1,2,3,nullopt,4}))==vector<vector<int>>{{1},{2,3},{4}}));"
+  ],
+  "leetcode-103": [
+    "assert((Solution{}.zigzagLevelOrder(tree({1,2,3,4,5}))==vector<vector<int>>{{1},{3,2},{4,5}}));"
+  ],
+  "leetcode-104": [
+    "assert(Solution{}.maxDepth(tree({1,nullopt,2,nullopt,3}))==3);"
+  ],
+  "leetcode-105": [
+    "vector<int> a{2,1,3}, b{1,2,3};",
+    "auto* root=Solution{}.buildTree(a,b);",
+    "assert(root->val==2 && root->left->val==1 && root->right->val==3);"
+  ],
+  "leetcode-106": [
+    "vector<int> a{1,2,3}, b{1,3,2}; auto* r=Solution{}.buildTree(a,b);",
+    "assert(r->val==2 && r->left->val==1 && r->right->val==3);"
+  ],
+  "leetcode-108": [
+    "vector<int> a{-3,0,5}; auto* r=Solution{}.sortedArrayToBST(a);",
+    "assert(r->val==0 && r->left->val==-3 && r->right->val==5);"
+  ],
+  "leetcode-112": [
+    "auto* r=tree({1,2});",
+    "assert(!Solution{}.hasPathSum(r,1) && Solution{}.hasPathSum(r,3));"
+  ],
+  "leetcode-114": [
+    "auto* r=tree({1,2,5,3,4,nullopt,6}); Solution{}.flatten(r);",
+    "for(int v=1;v<=6;++v){assert(r && r->val==v && !r->left); r=r->right;} assert(!r);"
+  ],
+  "leetcode-117": [
+    "Node r(1), a(2), b(3), x(4), y(5); r.left=&a; r.right=&b; a.right=&x; b.left=&y;",
+    "assert(Solution{}.connect(&r)==&r && a.next==&b && x.next==&y && !y.next);"
+  ],
+  "leetcode-118": [
+    "assert((Solution{}.generate(4).back()==vector<int>{1,3,3,1}));"
+  ],
+  "leetcode-120": [
+    "vector<vector<int>> a{{2},{3,4},{6,5,7}};",
+    "assert(Solution{}.minimumTotal(a)==10);"
+  ],
+  "leetcode-121": [
+    "vector<int> a{7,1,5,3,6,4};",
+    "assert(Solution{}.maxProfit(a)==5);"
+  ],
+  "leetcode-122": [
+    "vector<int> a{1,3,2,5}; assert(Solution{}.maxProfit(a)==5);"
+  ],
+  "leetcode-123": [
+    "vector<int> a{3,3,5,0,0,3,1,4};",
+    "assert(Solution{}.maxProfit(a)==6);"
+  ],
+  "leetcode-124": [
+    "assert(Solution{}.maxPathSum(tree({-10,9,20,nullopt,nullopt,15,7}))==42);"
+  ],
+  "leetcode-125": [
+    "assert(Solution{}.isPalindrome(\" , \") && !Solution{}.isPalindrome(\"0P\"));"
+  ],
+  "leetcode-127": [
+    "vector<string> a{\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"};",
+    "assert(Solution{}.ladderLength(\"hit\",\"cog\",a)==5);",
+    "a.pop_back(); assert(Solution{}.ladderLength(\"hit\",\"cog\",a)==0);"
+  ],
+  "leetcode-128": [
+    "vector<int> a{100,4,2,1,3,2}; assert(Solution{}.longestConsecutive(a)==4);"
+  ],
+  "leetcode-129": [
+    "assert(Solution{}.sumNumbers(tree({1,2,3}))==25);"
+  ],
+  "leetcode-130": [
+    "vector<vector<char>> a{{'O','X','X'},{'X','O','X'},{'X','X','X'}};",
+    "Solution{}.solve(a); assert(a[0][0]=='O' && a[1][1]=='X');"
+  ],
+  "leetcode-131": [
+    "assert((Solution{}.partition(\"aab\")==vector<vector<string>>{{\"a\",\"a\",\"b\"},{\"aa\",\"b\"}}));"
+  ],
+  "leetcode-133": [
+    "Node a(1), b(2); a.neighbors={&b}; b.neighbors={&a};",
+    "auto* r=Solution{}.cloneGraph(&a); assert(r!=&a && r->neighbors[0]!=&b && r->neighbors[0]->neighbors[0]==r);"
+  ],
+  "leetcode-134": [
+    "vector<int> a{1,2,3}, b{3,1,2};",
+    "assert(Solution{}.canCompleteCircuit(a,b)==1);"
+  ],
+  "leetcode-135": [
+    "vector<int> a{1,3,2,1}; assert(Solution{}.candy(a)==7);"
+  ],
+  "leetcode-136": [
+    "vector<int> a{8,-4,8}; assert(Solution{}.singleNumber(a)==-4);"
+  ],
+  "leetcode-137": [
+    "vector<int> a{-7,5,5,5}; assert(Solution{}.singleNumber(a)==-7);"
+  ],
+  "leetcode-138": [
+    "Node a(4), b(8); a.next=&b; a.random=&b; b.random=&b;",
+    "auto* c=Solution{}.copyRandomList(&a);",
+    "assert(c!=&a && c->next!=&b && c->random==c->next && c->next->random==c->next && a.next==&b);"
+  ],
+  "leetcode-139": [
+    "vector<string> a{\"leet\",\"code\"};",
+    "assert(Solution{}.wordBreak(\"leetcode\",a) && !Solution{}.wordBreak(\"leetcodez\",a));"
+  ],
+  "leetcode-141": [
+    "ListNode a(9); a.next=&a;",
+    "assert(Solution{}.hasCycle(&a) && !Solution{}.hasCycle(makeList({1,2})));"
+  ],
+  "leetcode-142": [
+    "ListNode a(1),b(2),c(3); a.next=&b; b.next=&c; c.next=&b;",
+    "assert(Solution{}.detectCycle(&a)==&b);"
+  ],
+  "leetcode-146": [
+    "LRUCache a(2); a.put(1,11); a.put(2,22); assert(a.get(1)==11); a.put(3,33);",
+    "assert(a.get(2)==-1 && a.get(3)==33);"
+  ],
+  "leetcode-148": [
+    "assert((values(Solution{}.sortList(makeList({4,2,1,3})))==vector<int>{1,2,3,4}));"
+  ],
+  "leetcode-149": [
+    "vector<vector<int>> a{{0,0},{1,1},{-2,-2},{2,0}};",
+    "assert(Solution{}.maxPoints(a)==3);"
+  ],
+  "leetcode-150": [
+    "vector<string> a{\"7\",\"3\",\"-\",\"-2\",\"/\"}; assert(Solution{}.evalRPN(a)==-2);"
+  ],
+  "leetcode-151": [
+    "assert(Solution{}.reverseWords(\"  hello   world \")==\"world hello\");"
+  ],
+  "leetcode-152": [
+    "vector<int> a{-2,3,-4}; assert(Solution{}.maxProduct(a)==24);"
+  ],
+  "leetcode-153": [
+    "vector<int> a{4,5,1,2,3}; assert(Solution{}.findMin(a)==1);"
+  ],
+  "leetcode-155": [
+    "MinStack a; a.push(8); a.push(3); a.push(3); a.pop();",
+    "assert(a.getMin()==3); a.pop(); assert(a.getMin()==8);"
+  ],
+  "leetcode-160": [
+    "ListNode tail(5), a(1,&tail), b(1,&tail), c(2,&b);",
+    "assert(Solution{}.getIntersectionNode(&a,&c)==&tail);"
+  ],
+  "leetcode-162": [
+    "vector<int> a{1,2,3}; assert(Solution{}.findPeakElement(a)==2);"
+  ],
+  "leetcode-167": [
+    "vector<int> a{2,7,11,15}; assert((Solution{}.twoSum(a,9)==vector<int>{1,2}));"
+  ],
+  "leetcode-169": [
+    "vector<int> a{2,1,1,2,2}; assert(Solution{}.majorityElement(a)==2);"
+  ],
+  "leetcode-172": [
+    "assert(Solution{}.trailingZeroes(25)==6);"
+  ],
+  "leetcode-173": [
+    "BSTIterator it(tree({2,1,4,nullopt,nullopt,3}));",
+    "for(int i=1;i<=4;++i) assert(it.hasNext() && it.next()==i);",
+    "assert(!it.hasNext());"
+  ],
+  "leetcode-188": [
+    "vector<int> a{3,2,6,5,0,3}; assert(Solution{}.maxProfit(2,a)==7 && Solution{}.maxProfit(1,a)==4);"
+  ],
+  "leetcode-189": [
+    "vector<int> a{1,2,3,4,5}; Solution{}.rotate(a,7);",
+    "assert((a==vector<int>{4,5,1,2,3}));"
+  ],
+  "leetcode-190": [
+    "assert(Solution{}.reverseBits(2)==(1<<30));"
+  ],
+  "leetcode-191": [
+    "assert(Solution{}.hammingWeight(0b101100)==3);"
+  ],
+  "leetcode-198": [
+    "vector<int> a{2,7,9,3,1}; assert(Solution{}.rob(a)==12);"
+  ],
+  "leetcode-199": [
+    "assert((Solution{}.rightSideView(tree({1,2,3,nullopt,5}))==vector<int>{1,3,5}));"
+  ],
+  "leetcode-200": [
+    "vector<vector<char>> a{{'1','0'},{'0','1'}}; assert(Solution{}.numIslands(a)==2);"
+  ],
+  "leetcode-201": [
+    "assert(Solution{}.rangeBitwiseAnd(5,7)==4);"
+  ],
+  "leetcode-202": [
+    "assert(Solution{}.isHappy(19) && !Solution{}.isHappy(2));"
+  ],
+  "leetcode-205": [
+    "assert(Solution{}.isIsomorphic(\"egg\",\"add\") && !Solution{}.isIsomorphic(\"ab\",\"aa\"));"
+  ],
+  "leetcode-206": [
+    "assert((values(Solution{}.reverseList(makeList({1,2,3})))==vector<int>{3,2,1}));"
+  ],
+  "leetcode-207": [
+    "vector<vector<int>> a{{0,1},{1,0}}; assert(!Solution{}.canFinish(3,a));"
+  ],
+  "leetcode-208": [
+    "Trie trie; trie.insert(\"apple\"); assert(trie.startsWith(\"app\") && !trie.search(\"app\"));",
+    "trie.insert(\"app\"); assert(trie.search(\"app\"));"
+  ],
+  "leetcode-209": [
+    "vector<int> a{2,3,1,2,4,3}; assert(Solution{}.minSubArrayLen(7,a)==2);"
+  ],
+  "leetcode-210": [
+    "vector<vector<int>> a{{2,1},{1,0}}; assert((Solution{}.findOrder(3,a)==vector<int>{0,1,2}));"
+  ],
+  "leetcode-211": [
+    "WordDictionary a; a.addWord(\"badge\");",
+    "assert(a.search(\"b.d.e\") && !a.search(\"b.d.\"));"
+  ],
+  "leetcode-212": [
+    "vector<vector<char>> a{{'a','b','a'}};",
+    "vector<string> words{\"ab\",\"aba\",\"abba\"};",
+    "auto out=Solution{}.findWords(a,words); sort(out.begin(),out.end());",
+    "assert((out==vector<string>{\"ab\",\"aba\"} && a[0][0]=='a'));"
+  ],
+  "leetcode-215": [
+    "vector<int> a{5,3,5,1,5}; assert(Solution{}.findKthLargest(a,3)==5);"
+  ],
+  "leetcode-219": [
+    "vector<int> a{1,2,1}; assert(Solution{}.containsNearbyDuplicate(a,2) && !Solution{}.containsNearbyDuplicate(a,1));"
+  ],
+  "leetcode-221": [
+    "vector<vector<char>> a{{'1','1'},{'0','1'}}; assert(Solution{}.maximalSquare(a)==1);"
+  ],
+  "leetcode-222": [
+    "assert(Solution{}.countNodes(tree({1,2,3,4,5,6}))==6);"
+  ],
+  "leetcode-224": [
+    "assert(Solution{}.calculate(\"-(2-(3+4))\")==5);"
+  ],
+  "leetcode-226": [
+    "auto* a=Solution{}.invertTree(tree({1,2,3,4}));",
+    "assert(a->left->val==3 && a->right->right->val==4 && !a->right->left);"
+  ],
+  "leetcode-228": [
+    "vector<int> a{-2,-1,1,2,4};",
+    "assert((Solution{}.summaryRanges(a)==vector<string>{\"-2->-1\",\"1->2\",\"4\"}));"
+  ],
+  "leetcode-230": [
+    "assert(Solution{}.kthSmallest(tree({3,1,4,nullopt,2}),2)==2);"
+  ],
+  "leetcode-234": [
+    "auto* a=makeList({1,2,3,2,1});",
+    "assert((Solution{}.isPalindrome(a) && values(a)==vector<int>{1,2,3,2,1}));"
+  ],
+  "leetcode-236": [
+    "auto* a=tree({3,5,1,6,2}); assert(Solution{}.lowestCommonAncestor(a,a->left,a->left->left)==a->left);"
+  ],
+  "leetcode-238": [
+    "vector<int> a{2,0,3}; assert((Solution{}.productExceptSelf(a)==vector<int>{0,6,0}));"
+  ],
+  "leetcode-239": [
+    "vector<int> a{4,4,1,2}; assert((Solution{}.maxSlidingWindow(a,2)==vector<int>{4,4,2}));"
+  ],
+  "leetcode-240": [
+    "vector<vector<int>> a{{1,4},{2,6}}; assert(Solution{}.searchMatrix(a,2) && !Solution{}.searchMatrix(a,3));"
+  ],
+  "leetcode-242": [
+    "assert(Solution{}.isAnagram(\"aab\",\"aba\") && !Solution{}.isAnagram(\"aab\",\"abb\"));"
+  ],
+  "leetcode-274": [
+    "vector<int> a{3,0,6,1,5}; assert(Solution{}.hIndex(a)==3);"
+  ],
+  "leetcode-279": [
+    "assert(Solution{}.numSquares(12)==3 && Solution{}.numSquares(13)==2);"
+  ],
+  "leetcode-283": [
+    "vector<int> a{0,3,0,1,0}; Solution{}.moveZeroes(a);",
+    "assert((a==vector<int>{3,1,0,0,0}));"
+  ],
+  "leetcode-287": [
+    "vector<int> a{1,3,4,2,2}; assert(Solution{}.findDuplicate(a)==2);"
+  ],
+  "leetcode-289": [
+    "vector<vector<int>> a{{0,0,0},{1,1,1},{0,0,0}}; Solution{}.gameOfLife(a);",
+    "assert((a==vector<vector<int>>{{0,1,0},{0,1,0},{0,1,0}}));"
+  ],
+  "leetcode-290": [
+    "assert(Solution{}.wordPattern(\"abba\",\"dog cat cat dog\") && !Solution{}.wordPattern(\"abba\",\"dog dog dog dog\"));"
+  ],
+  "leetcode-295": [
+    "MedianFinder a; for(int n : {2,1,6,3}) a.addNum(n);",
+    "assert(a.findMedian()==2.5);"
+  ],
+  "leetcode-300": [
+    "vector<int> a{3,5,2,2,4,6}; assert(Solution{}.lengthOfLIS(a)==3);"
+  ],
+  "leetcode-322": [
+    "vector<int> a{2,5}; assert(Solution{}.coinChange(a,7)==2 && Solution{}.coinChange(a,3)==-1);"
+  ],
+  "leetcode-347": [
+    "vector<int> a{4,4,4,2,2,3}; assert((Solution{}.topKFrequent(a,2)==vector<int>{4,2}));"
+  ],
+  "leetcode-373": [
+    "vector<int> a{1,7}, b{2,4};",
+    "assert((Solution{}.kSmallestPairs(a,b,3)==vector<vector<int>>{{1,2},{1,4},{7,2}}));"
+  ],
+  "leetcode-380": [
+    "RandomizedSet a; assert(a.insert(7) && a.insert(9) && a.remove(7) && !a.remove(7));",
+    "assert(a.getRandom()==9 && a.remove(9) && !a.remove(9));"
+  ],
+  "leetcode-383": [
+    "assert(!Solution{}.canConstruct(\"aab\",\"ab\") && Solution{}.canConstruct(\"aab\",\"baac\"));"
+  ],
+  "leetcode-392": [
+    "assert(Solution{}.isSubsequence(\"ace\",\"abcde\") && !Solution{}.isSubsequence(\"aec\",\"abcde\"));"
+  ],
+  "leetcode-394": [
+    "assert(Solution{}.decodeString(\"2[a3[b]]\")==\"abbbabbb\");"
+  ],
+  "leetcode-399": [
+    "vector<vector<string>> links{{\"a\",\"b\"},{\"b\",\"c\"}}, q{{\"a\",\"c\"},{\"x\",\"x\"}};",
+    "vector<double> rates{2,3};",
+    "assert((Solution{}.calcEquation(links,rates,q)==vector<double>{6.0,-1.0}));"
+  ],
+  "leetcode-416": [
+    "vector<int> a{1,5,11,5}, b{1,2,5};",
+    "assert(Solution{}.canPartition(a) && !Solution{}.canPartition(b));"
+  ],
+  "leetcode-427": [
+    "vector<vector<int>> a{{1,1},{1,1}};",
+    "assert(Solution{}.construct(a)->isLeaf);",
+    "a[1][1]=0; auto* node=Solution{}.construct(a);",
+    "assert(!node->isLeaf && !node->bottomRight->val && node->topLeft->val);"
+  ],
+  "leetcode-433": [
+    "vector<string> a{\"AACCGGTA\",\"AAACGGTA\"};",
+    "assert(Solution{}.minMutation(\"AACCGGTT\",\"AAACGGTA\",a)==2);"
+  ],
+  "leetcode-437": [
+    "assert(Solution{}.pathSum(tree({0,0,0}),0)==5);",
+    "assert(Solution{}.pathSum(tree({1000000000,nullopt,1000000000,nullopt,1000000000}),0)==0);"
+  ],
+  "leetcode-438": [
+    "assert((Solution{}.findAnagrams(\"abab\",\"ab\")==vector<int>{0,1,2}));"
+  ],
+  "leetcode-452": [
+    "vector<vector<int>> a{{1,2},{2,4},{5,8}}; assert(Solution{}.findMinArrowShots(a)==2);"
+  ],
+  "leetcode-502": [
+    "vector<int> a{1,3,2}, b{0,1,1}; assert(Solution{}.findMaximizedCapital(2,0,a,b)==4);"
+  ],
+  "leetcode-530": [
+    "assert(Solution{}.getMinimumDifference(tree({8,3,12,nullopt,7}))==1);"
+  ],
+  "leetcode-543": [
+    "assert(Solution{}.diameterOfBinaryTree(tree({1,2,3,4,5}))==3);"
+  ],
+  "leetcode-560": [
+    "vector<int> a{1,-1,0}; assert(Solution{}.subarraySum(a,0)==3);"
+  ],
+  "leetcode-637": [
+    "assert((Solution{}.averageOfLevels(tree({3,9,20}))==vector<double>{3,14.5}));"
+  ],
+  "leetcode-739": [
+    "vector<int> a{70,70,71}; assert((Solution{}.dailyTemperatures(a)==vector<int>{2,1,0}));"
+  ],
+  "leetcode-763": [
+    "assert((Solution{}.partitionLabels(\"abac\")==vector<int>{3,1}));"
+  ],
+  "leetcode-909": [
+    "vector<vector<int>> a{{-1,-1,-1},{-1,-1,-1},{-1,9,-1}};",
+    "assert(Solution{}.snakesAndLadders(a)==1);"
+  ],
+  "leetcode-918": [
+    "vector<int> a{5,-3,5}, b{-3,-2};",
+    "assert(Solution{}.maxSubarraySumCircular(a)==10 && Solution{}.maxSubarraySumCircular(b)==-2);"
+  ],
+  "leetcode-994": [
+    "vector<vector<int>> a{{2,1,1,2}}, b{{2,0,1}};",
+    "assert(Solution{}.orangesRotting(a)==1 && Solution{}.orangesRotting(b)==-1);"
+  ],
+  "leetcode-1143": [
+    "assert(Solution{}.longestCommonSubsequence(\"abcde\",\"ace\")==3);"
+  ]
+}

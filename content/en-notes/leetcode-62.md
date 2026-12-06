@@ -21,17 +21,24 @@ Every path enters its last cell from above or the left. A rolling row adds the o
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
-    int uniquePaths(int rows, int columns) {
-        vector<int> paths(columns, 1);
-        for (int row = 1; row < rows; ++row)
-            for (int col = 1; col < columns; ++col)
-                paths[col] += paths[col - 1];
+    int uniquePaths(int m, int n) {
+        if (m < n) swap(m, n);
+        // The first row and column each have exactly one route.
+        vector<int> paths(n, 1);
+        for (int row = 1; row < m; ++row) {
+            // The previous slot is from the current row, while this slot still holds the row above.
+            for (int col = 1; col < n; ++col) paths[col] += paths[col - 1];
+        }
         return paths.back();
     }
 };
 ```
+
+Time **O(mn)**. Auxiliary space **O(min(m,n))**, excluding the returned result.
+
+## Walk through a test
+
+A 3×2 grid needs two down steps and one right step, giving three paths.

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["H-Index","H 指数","274","h-index","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/h-index/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/h-index.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/h-index/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,35 +21,26 @@ Cap each citation count at the paper count. Accumulate frequency buckets from th
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/h-index.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
-// Counting sort.
 class Solution {
 public:
     int hIndex(vector<int>& citations) {
-        const auto n = citations.size();
-        vector<int> count(n + 1, 0);
-        for (const auto& x : citations) {
-            // Put all x >= n in the same bucket.
-            if (x >= n) {
-                ++count[n];
-            } else {
-                ++count[x];
-            }
+        const int n = citations.size();
+        vector<int> frequency(n+1);
+        // H cannot exceed the paper count, so larger citation counts are equivalent for this search.
+        for (int c : citations) ++frequency[min(n,c)];
+        int papers = 0;
+        for (int h = n; h >= 0; --h) {
+            papers += frequency[h];
+            if (papers >= h) return h;
         }
-
-        int h = 0;
-        for (int i = n; i >= 0; --i) {
-            h += count[i];
-            if (h >= i) {
-                return i;
-            }
-        }
-        return h;
+        return 0;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+[3,0,6,1,5] has three papers with at least three citations but only two with at least four.

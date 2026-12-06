@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Common Prefix","最长公共前缀","14","longest-common-prefix","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-common-prefix/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-common-prefix.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-common-prefix/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,27 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-common-prefix.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n * k), k is the length of the common prefix
-// Space: O(1)
-
 class Solution {
 public:
-    string longestCommonPrefix(vector<string>& strs) {
-        if (strs.empty()) {
-            return "";
-        }
-
-        for (int i = 0; i < strs[0].length(); ++i) {
-            for (const auto& str : strs) {
-                if (i >= str.length() || str[i] != strs[0][i]) {
-                    return strs[0].substr(0, i);
+    string longestCommonPrefix(vector<string>& strings) {
+        if (strings.empty()) return {};
+        const auto& first = strings.front();
+        for (size_t column = 0; column < first.size(); ++column) {
+            for (size_t row = 1; row < strings.size(); ++row) {
+                // 只有整列都一致才能扩展前缀。较短字符串也会使扫描停止。
+                if (column >= strings[row].size() || strings[row][column] != first[column]) {
+                    return first.substr(0, column);
                 }
             }
         }
-        return strs[0];
+        return first;
     }
 };
 ```
+
+时间复杂度为 **O(kp)**，额外空间为 **O(1)**，返回结果的空间另计。 k 是字符串数，p 是第一个字符串的长度，最多比较 p 列。
+
+## 用例走读
+
+flow、flower 和 fl 在第三列停止，公共前缀为 fl。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Container With Most Water","盛最多水的容器","11","container-with-most-water","双指针","Two pointers","双指针","Two pointers","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/container-with-most-water/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/container-with-most-water.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/container-with-most-water/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,27 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/container-with-most-water.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int maxArea(vector<int>& height) {
-        int i = 0, j = height.size() - 1, max_area = 0;
-        while (i < j) {
-            max_area = max(max_area, min(height[i], height[j]) * (j - i));
-            if (height[i] > height[j]) {
-                --j;
-            } else if (height[i] < height[j]) {
-                ++i;
-            } else {  // height[i] == height[j].
-                ++i, --j;
-            }
+        int left = 0;
+        int right = static_cast<int>(height.size()) - 1;
+        int best = 0;
+        while (left < right) {
+            const int limit = min(height[left], height[right]);
+            best = max(best, limit * (right - left));
+            // 固定较短侧再缩小宽度无法增加面积，只保留可能换到更高挡板的方向。
+            if (height[left] <= height[right]) ++left;
+            else --right;
         }
-        return max_area;
+        return best;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,3,3,1] 的最佳挡板在中间，容积是 3。两端虽然更宽，高度只有 1，同样得到 3。

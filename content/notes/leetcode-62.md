@@ -21,17 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/u
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
-    int uniquePaths(int rows, int columns) {
-        vector<int> paths(columns, 1);
-        for (int row = 1; row < rows; ++row)
-            for (int col = 1; col < columns; ++col)
-                paths[col] += paths[col - 1];
+    int uniquePaths(int m, int n) {
+        if (m < n) swap(m, n);
+        // 首行只可一路向右，首列同理，因此缓冲区以 1 初始化。
+        vector<int> paths(n, 1);
+        for (int row = 1; row < m; ++row) {
+            // 左边刚更新成当前行，上方仍存在当前槽里，保持从左向右更新。
+            for (int col = 1; col < n; ++col) paths[col] += paths[col - 1];
+        }
         return paths.back();
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(min(m,n))**，返回结果的空间另计。
+
+## 用例走读
+
+3×2 的网格需要两次向下、一次向右，三种排列对应三条路径。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Binary Tree Inorder Traversal","二叉树的中序遍历","94","binary-tree-inorder-traversal","二叉树","Binary trees","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/binary-tree-inorder-traversal/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-tree-inorder-traversal.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/binary-tree-inorder-traversal/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -17,50 +17,36 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/b
 
 ## 解题思路
 
-访问顺序固定为左子树、当前节点、右子树。Morris 做法借用中序前驱的空右指针返回当前节点；第二次遇到该线索一定要拆掉。
+从根开始沿左边走，把暂时不能访问的祖先压入栈。走到空指针时，栈顶的左子树已经处理完，可以访问这个节点并改走它的右子树。这个过程只需要保存当前路径上的待访问节点。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-tree-inorder-traversal.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     vector<int> inorderTraversal(TreeNode* root) {
-        vector<int> res;
-        TreeNode *curr = root;
-        while (curr) {
-            if (!curr->left) {
-                res.emplace_back(curr->val);
-                curr = curr->right;
-            } else {
-                TreeNode *node = curr->left;
-                while (node->right && node->right != curr) {
-                    node = node->right;
-                }
-                if (!node->right) {
-                    node->right = curr;
-                    curr = curr->left;
-                } else {
-                    res.emplace_back(curr->val);
-                    node->right = nullptr;
-                    curr = curr->right;
-                }
+        vector<int> ordered;
+        vector<TreeNode*> pending;
+        TreeNode* node = root;
+        while (node || !pending.empty()) {
+            // 左转时把还不能输出的祖先留在栈上。
+            while (node) {
+                pending.push_back(node);
+                node = node->left;
             }
+            // 左边走完后弹出祖先，输出它，然后才进入右边。
+            node = pending.back();
+            pending.pop_back();
+            ordered.push_back(node->val);
+            node = node->right;
         }
-        return res;
+        return ordered;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。 h 为树高。沿一边退化的树会保留更长的待访问栈。
+
+## 用例走读
+
+根为 2，左孩子为 1、右孩子为 3，应依次得到 1、2、3。

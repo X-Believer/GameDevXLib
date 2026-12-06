@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Surrounded Regions","被围绕的区域","130","surrounded-regions","图","Graphs","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/surrounded-regions/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/surrounded-regions.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/surrounded-regions/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,66 +21,33 @@ Mark every O reachable from a boundary O first. The unmarked O cells have no esc
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/surrounded-regions.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(m * n)
-// Space: O(m + n)
-
 class Solution {
 public:
     void solve(vector<vector<char>>& board) {
-        if (board.empty()) {
-            return;
+        const int rows = board.size(), cols = board[0].size();
+        queue<pair<int,int>> pending;
+        auto mark = [&](int row, int col) {
+            if (row < 0 || row >= rows || col < 0 || col >= cols || board[row][col] != 'O') return;
+            // Mark on enqueue to visit each safe cell once.
+            board[row][col] = '.';
+            pending.emplace(row,col);
+        };
+        for (int row = 0; row < rows; ++row) { mark(row,0); mark(row,cols-1); }
+        for (int col = 0; col < cols; ++col) { mark(0,col); mark(rows-1,col); }
+        while (!pending.empty()) {
+            auto [r,c] = pending.front();
+            pending.pop();
+            mark(r+1,c); mark(r-1,c); mark(r,c+1); mark(r,c-1);
         }
-
-        queue<pair<int, int>> q;
-        for (int i = 0; i < board.size(); ++i) {
-            if (board[i][0] == 'O') {
-                board[i][0] = 'V';
-                q.emplace(i, 0);
-            }
-            if (board[i][board[0].size() - 1] == 'O') {
-                board[i][board[0].size() - 1] = 'V';
-                q.emplace(i, board[0].size() - 1);
-            }
-        }
-
-        for (int j = 1; j < board[0].size() - 1; ++j) {
-            if (board[0][j] == 'O') {
-                board[0][j] = 'V';
-                q.emplace(0, j);
-            }
-            if (board[board.size() - 1][j] == 'O') {
-                board[board.size() - 1][j] = 'V';
-                q.emplace(board.size() - 1, j);
-            }
-        }
-        while (!q.empty()) {
-            int i, j;
-            tie(i, j) = q.front();
-            q.pop();
-            static const vector<pair<int, int>> directions{{0, -1}, {0, 1},
-                                                           {-1, 0}, {1, 0}};
-            for (const auto& d : directions) {
-                const int x = i + d.first, y = j + d.second;
-                if (0 <= x && x < board.size() &&
-                    0 <= y && y < board[0].size() &&
-                    board[x][y] == 'O') {
-                    board[x][y] = 'V';
-                    q.emplace(x, y);
-                }
-            }
-        }
-        for (int i = 0; i < board.size(); ++i) {
-            for (int j = 0; j < board[0].size(); ++j) {
-                if (board[i][j] != 'V') {
-                    board[i][j] = 'X';
-                } else {
-                    board[i][j] = 'O';
-                }
-            }
-        }
+        // Flip unmarked O cells and restore all marked boundary-connected cells.
+        for (auto& row : board) for (char& cell : row) cell = cell == '.' ? 'O' : 'X';
     }
 };
 ```
+
+Time **O(mn)**. Auxiliary space **O(mn)**, excluding the returned result.
+
+## Walk through a test
+
+An O in the corner only touches the center diagonally. Keep the corner and flip the center.

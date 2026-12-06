@@ -17,33 +17,35 @@ Build a quadtree representing a square binary grid.
 
 ## Approach
 
-Uniform regions become leaves. Build the four quadrants and collapse four equal leaves into a single one.
+A two-dimensional prefix sum gives the number of ones in a square from its four corners. A zero or full-area sum makes it a leaf. Otherwise, process the four equal quadrants and attach them to an internal node.
 
 ## C++ implementation
-
-This C++ example uses the function signature and data types supplied by LeetCode.
 
 ```cpp
 class Solution {
 public:
     Node* construct(vector<vector<int>>& grid) {
-        auto visit = [&](auto&& self, int row, int col, int side) -> Node* {
-            if (side == 1) return new Node(grid[row][col] == 1, true);
-            int half = side / 2;
-            auto* a = self(self, row, col, half);
-            auto* b = self(self, row, col + half, half);
-            auto* c = self(self, row + half, col, half);
-            auto* d = self(self, row + half, col + half, half);
-            if (a->isLeaf && b->isLeaf && c->isLeaf && d->isLeaf &&
-                a->val == b->val && a->val == c->val && a->val == d->val) {
-                delete b;
-                delete c;
-                delete d;
-                return a;
-            }
-            return new Node(false, false, a, b, c, d);
+        const int n = grid.size();
+        vector<vector<int>> sum(n+1,vector<int>(n+1));
+        for (int r = 0; r < n; ++r)
+            for (int c = 0; c < n; ++c)
+                sum[r+1][c+1] = grid[r][c]+sum[r][c+1]+sum[r+1][c]-sum[r][c];
+        auto make = [&](auto&& self,int row,int col,int side) -> Node* {
+            const int r = row+side, c = col+side;
+            const int ones = sum[r][c]-sum[row][c]-sum[r][col]+sum[row][col];
+            // A binary block is uniform when its sum is zero or its full area.
+            if (!ones || ones == side*side) return new Node(ones != 0,true);
+            const int h = side/2;
+            return new Node(false,false,self(self,row,col,h),self(self,row,col+h,h),
+                                        self(self,row+h,col,h),self(self,row+h,col+h,h));
         };
-        return visit(visit, 0, 0, grid.size());
+        return make(make,0,0,n);
     }
 };
 ```
+
+Time **O(n²)**. Auxiliary space **O(n²)**, excluding the returned result. n is the grid side length. The prefix table uses O(n²) auxiliary space.
+
+## Walk through a test
+
+A uniform 2×2 array becomes one true leaf. Changing the lower-right value to zero creates four children.

@@ -17,21 +17,28 @@ Build a stack whose minimum can be read in constant time.
 
 ## Approach
 
-Store the current minimum at each depth or maintain an auxiliary stack of minima with counts. Push and pop must keep that information in sync, including duplicate minima.
+Store each pushed value together with the minimum at that depth. Equal minima have independent entries, so popping one still exposes the other as the minimum.
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class MinStack {
-    stack<pair<int, int>> entries;
+    stack<pair<int,int>> data;
 public:
     void push(int value) {
-        entries.emplace(value, entries.empty() ? value : min(value, entries.top().second));
+        // Store the minimum at each depth so popping naturally restores the previous minimum.
+        const int minimum = data.empty() ? value : min(value,data.top().second);
+        data.emplace(value,minimum);
     }
-    void pop() { entries.pop(); }
-    int top() { return entries.top().first; }
-    int getMin() { return entries.top().second; }
+
+    void pop() { data.pop(); }
+    int top() { return data.top().first; }
+    int getMin() { return data.top().second; }
 };
 ```
+
+Time **O(1) per operation**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+After pushing 8,3,3, one pop leaves a minimum of 3. A second pop restores 8.

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Swap Nodes in Pairs","两两交换链表中的节点","24","swap-nodes-in-pairs","链表","Linked lists","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/swap-nodes-in-pairs/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/swap-nodes-in-pairs.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/swap-nodes-in-pairs/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,36 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/swap-nodes-in-pairs.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
     ListNode* swapPairs(ListNode* head) {
-        ListNode dummy{0};
-        dummy.next = head;
-        auto curr = &dummy;
-        while (curr->next && curr->next->next) {
-            auto next_one = curr->next;
-            auto next_two = next_one->next;
-            auto next_three = next_two->next;
-            curr->next = next_two;
-            next_two->next = next_one;
-            next_one->next = next_three;
-            curr = next_one;
+        ListNode dummy(0, head);
+        ListNode* previous = &dummy;
+        while (previous->next && previous->next->next) {
+            ListNode* first = previous->next;
+            ListNode* second = first->next;
+            // 先把第一个节点接到剩余后缀，再把第二个插到前面，避免弄丢后缀。
+            first->next = second->next;
+            second->next = first;
+            previous->next = second;
+            previous = first;
         }
+        // 余下一个节点时不动它到哨兵的现有连接。
         return dummy.next;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2,3] 只交换前两个节点，尾节点 3 留在原位。

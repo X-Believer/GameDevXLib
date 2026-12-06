@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["House Robber","打家劫舍","198","house-robber","动态规划","Dynamic programming","一维动态规划","1D dynamic programming","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/house-robber/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/house-robber.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/house-robber/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,22 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/h
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/house-robber.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int rob(vector<int>& nums) {
-        int last = 0, result = 0;
-        for (const auto& i : nums) {
-            auto tmp = result;
-            result = max(last + i, result);
-            last = tmp;
+        int previous = 0, beforePrevious = 0;
+        for (int value : nums) {
+            // 选择这栋房子时隔开上一栋，接到倒数第二个前缀的最优解上。
+            const int next = max(previous,beforePrevious+value);
+            beforePrevious = previous;
+            previous = next;
         }
-        return result;
+        return previous;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,7,9,3,1] 选下标 0、2、4，得到最大收益 12。

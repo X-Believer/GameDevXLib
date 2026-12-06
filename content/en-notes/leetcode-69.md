@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Sqrt(x)","x 的平方根 ","69","sqrtx","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/sqrtx/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/sqrtx.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/sqrtx/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,30 +21,27 @@ Binary-search for the greatest integer whose square fits. Compare mid to x/mid t
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/sqrtx.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
 class Solution {
 public:
     int mySqrt(int x) {
-        if (x < 2) {
-            return x;
+        if (!x) return 0;
+        int low = 1, high = x, best = 0;
+        while (low <= high) {
+            const int mid = low + (high - low) / 2;
+            // mid is positive, so integer division replaces a potentially overflowing square.
+            if (mid <= x / mid) {
+                best = mid;
+                low = mid + 1;
+            } else high = mid - 1;
         }
-
-        int left = 1, right = x / 2;
-        while (left <= right) {
-            const auto mid = left + (right - left) / 2;
-            if (mid > x / mid) {
-                right = mid - 1;
-            } else {
-                left = mid + 1;
-            }
-        }
-
-        return left - 1;
+        return best;
     }
 };
 ```
+
+Time **O(log(x+1))**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+The floor of sqrt(INT_MAX) is 46340, and sqrt(0) is 0.

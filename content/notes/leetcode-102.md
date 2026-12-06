@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Binary Tree Level Order Traversal","二叉树的层序遍历","102","binary-tree-level-order-traversal","二叉树","Binary trees","二叉树层次遍历","Binary tree BFS","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/binary-tree-level-order-traversal/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-tree-level-order-traversal.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/binary-tree-level-order-traversal/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,49 +21,33 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/b
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-tree-level-order-traversal.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
+        if (!root) return {};
+        queue<TreeNode*> pending;
+        pending.push(root);
         vector<vector<int>> result;
-        queue<TreeNode *> que;
-
-        if (root != nullptr) {
-            que.emplace(root);
-        }
-
-        while (!que.empty()) {
-            vector<int> level;
-            int size = que.size();
-            for (int i = 0; i < size; i++) {
-                auto *front = que.front();
-                que.pop();
-                level.emplace_back(front->val);
-                if (front->left != nullptr) {
-                    que.emplace(front->left);
-                }
-                if (front->right != nullptr) {
-                    que.emplace(front->right);
-                }
+        while (!pending.empty()) {
+            // 每轮固定当前层节点数，后来入队的孩子留到下一层。
+            size_t remaining = pending.size();
+            vector<int>& row = result.emplace_back();
+            while (remaining--) {
+                auto* node = pending.front();
+                pending.pop();
+                row.push_back(node->val);
+                if (node->left) pending.push(node->left);
+                if (node->right) pending.push(node->right);
             }
-            result.emplace_back(move(level));
         }
-
         return result;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(w)**，返回结果的空间另计。 w 为树的最大层宽。队列同时容纳相邻层的一部分。
+
+## 用例走读
+
+[1,2,3,null,4] 应分成三层 [1]、[2,3] 和 [4]。

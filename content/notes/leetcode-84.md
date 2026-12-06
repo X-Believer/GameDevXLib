@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Largest Rectangle in Histogram","柱状图中最大的矩形","84","largest-rectangle-in-histogram","栈","Stacks","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/largest-rectangle-in-histogram/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/largest-rectangle-in-histogram.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/largest-rectangle-in-histogram/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -17,29 +17,37 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## 解题思路
 
-单调栈延迟结算仍可能向右延展的高度。遇到更矮柱子时得到被弹出高度的右边界，栈里的前一项给出左边界，末尾再清完剩余项。
+栈中记录高度和这个高度能够向左延伸的最早下标。遇到更矮的柱子时，可以结算所有高于它的栈顶项，因为这些高度无法再向右通过当前位置。新高度接过被弹出的最早下标，最后放一个高度为零的哨兵，让仍在等待的柱子有机会结算。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/largest-rectangle-in-histogram.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int largestRectangleArea(vector<int>& heights) {
-        vector<int> stk = {-1};
-        int result = 0;
-        for (int i = 0; i <= size(heights); ++i) {
-            while (stk.back() != -1 && (i == size(heights) || heights[stk.back()] >= heights[i])) {
-                int last = stk.back(); stk.pop_back();
-                result = max(result, heights[last] * ((i - 1) - stk.back()));
+        vector<pair<int, int>> active;
+        const int n = heights.size();
+        int best = 0;
+        for (int i = 0; i <= n; ++i) {
+            const int height = i == n ? 0 : heights[i];
+            int start = i;
+            // 矮柱确定栈顶高度不能再向右延展，可以结算从其最早起点一直到 i 前的宽度。
+            while (!active.empty() && active.back().second > height) {
+                auto [left, level] = active.back();
+                active.pop_back();
+                best = max(best, (i - left) * level);
+                start = left;
             }
-            stk.emplace_back(i);
+            // 新高度更低时，它可以接管刚弹出的柱子占据的左侧范围。
+            if (active.empty() || active.back().second < height) active.emplace_back(start, height);
         }
-        return result;
+        return best;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,1,5,6,2,3] 在读到后面的 2 时结算高度 5，宽度为 2，最大面积 10。

@@ -21,17 +21,22 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
         if (!root) return nullptr;
-        swap(root->left, root->right);
+        // 当前位置左右换边后，两边自己的内部结构还需要分别镜像。
+        swap(root->left,root->right);
         invertTree(root->left);
         invertTree(root->right);
         return root;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2,3,4] 翻转后 3 成为左孩子，原来位于左下侧的 4 移到右下侧。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Find First and Last Position of Element in Sorted Array","在排序数组中查找元素的第一个和最后一个位置","34","find-first-and-last-position-of-element-in-sorted-array","二分查找","Binary search","二分查找","Binary search","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-first-and-last-position-of-element-in-sorted-array.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,22 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/f
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-first-and-last-position-of-element-in-sorted-array.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
 class Solution {
 public:
     vector<int> searchRange(vector<int>& nums, int target) {
-        const auto start = lower_bound(cbegin(nums), cend(nums), target);
-        const auto end = upper_bound(cbegin(nums), cend(nums), target);
-        if (start != cend(nums) && *start == target) {
-            return {static_cast<int>(start - cbegin(nums)),
-                    static_cast<int>(end - cbegin(nums) - 1)};
-        }
-        return {-1, -1};
+        auto boundary = [&](bool skipEqual) {
+            int lo = 0, hi = nums.size();
+            while (lo < hi) {
+                const int mid = lo + (hi - lo) / 2;
+                // 同一套半开区间规则，区别只在遇到等值时是否继续向右。
+                if (nums[mid] < target || (skipEqual && nums[mid] == target)) lo = mid + 1;
+                else hi = mid;
+            }
+            return lo;
+        };
+        const int begin = boundary(false);
+        // 下界可能落在数组范围之外，也可能只是下一个更大的值。
+        if (begin == static_cast<int>(nums.size()) || nums[begin] != target) return {-1,-1};
+        return {begin, boundary(true) - 1};
     }
 };
 ```
+
+时间复杂度为 **O(log n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+在 [1,2,2,2,3] 中查 2 应得到 [1,3]，查询不存在的 4 应返回 [-1,-1]。

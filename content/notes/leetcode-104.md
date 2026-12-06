@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Maximum Depth of Binary Tree","二叉树的最大深度","104","maximum-depth-of-binary-tree","二叉树","Binary trees","二叉树","Binary trees","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/maximum-depth-of-binary-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/maximum-depth-of-binary-tree.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/maximum-depth-of-binary-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,28 +21,19 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/maximum-depth-of-binary-tree.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(h)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     int maxDepth(TreeNode* root) {
-        if (!root) {
-            return 0;
-        }
-        return max(maxDepth(root->left), maxDepth(root->right)) + 1;
+        if (!root) return 0;
+        // 两侧子树分别计算深度，当前节点只在较长那条路径上增加一层。
+        return 1 + max(maxDepth(root->left),maxDepth(root->right));
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+树 [1,null,2,null,3] 只有右侧链，深度按节点数算为 3。

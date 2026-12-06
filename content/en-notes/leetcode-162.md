@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Find Peak Element","寻找峰值","162","find-peak-element","二分查找","Binary search","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/find-peak-element/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-peak-element.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/find-peak-element/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,27 +21,24 @@ Compare the midpoint to its right neighbor. An uphill slope guarantees a candida
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-peak-element.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
 class Solution {
 public:
     int findPeakElement(vector<int>& nums) {
-        int left = 0, right = nums.size() - 1;
-
-        while (left < right) {
-            const auto mid = left + (right - left) / 2;
-            if (nums[mid] > nums[mid + 1]) {
-                right = mid;
-            } else {
-                left = mid + 1;
-            }
+        int lo = 0, hi = nums.size()-1;
+        while (lo < hi) {
+            int mid = lo + (hi-lo)/2;
+            // The uphill direction guarantees a peak somewhere on that side of the interval.
+            if (nums[mid] < nums[mid+1]) lo = mid+1;
+            else hi = mid;
         }
-
-        return left;
+        return lo;
     }
 };
 ```
+
+Time **O(log n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+[1,2,3] rises to the end, where the outside sentinel makes index 2 a peak.

@@ -21,32 +21,39 @@ Choose one column per row. Reserve that column and the two diagonal keys, undo t
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     vector<vector<string>> solveNQueens(int n) {
-        vector<vector<string>> answers;
-        vector<string> board(n, string(n, '.'));
-        vector<bool> columns(n), rising(2 * n - 1), falling(2 * n - 1);
+        vector<vector<string>> result;
+        vector<int> placements(n);
+        vector<bool> col(n), sum(2 * n - 1), difference(2 * n - 1);
         auto place = [&](auto&& self, int row) -> void {
             if (row == n) {
-                answers.push_back(board);
+                // Materialize the full board only after placing every queen.
+                vector<string> board(n, string(n, '.'));
+                for (int r = 0; r < n; ++r) board[r][placements[r]] = 'Q';
+                result.push_back(move(board));
                 return;
             }
-            for (int col = 0; col < n; ++col) {
-                int up = row + col, down = row - col + n - 1;
-                if (columns[col] || rising[up] || falling[down]) continue;
-                columns[col] = rising[up] = falling[down] = true;
-                board[row][col] = 'Q';
+            for (int c = 0; c < n; ++c) {
+                // Squares on a diagonal share a coordinate sum or difference.
+                const int a = row + c, b = row - c + n - 1;
+                if (col[c] || sum[a] || difference[b]) continue;
+                placements[row] = c;
+                col[c] = sum[a] = difference[b] = true;
                 self(self, row + 1);
-                board[row][col] = '.';
-                columns[col] = rising[up] = falling[down] = false;
+                col[c] = sum[a] = difference[b] = false;
             }
         };
         place(place, 0);
-        return answers;
+        return result;
     }
 };
 ```
+
+Time **O(n·n!+Rn²)**. Auxiliary space **O(n)**, excluding the returned result. R counts valid layouts. Each layout is materialized as an n×n board.
+
+## Walk through a test
+
+Four queens have two layouts and two queens have none.

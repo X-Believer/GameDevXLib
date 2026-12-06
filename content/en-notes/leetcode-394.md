@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Decode String","字符串解码","394","decode-string","栈","Stacks","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/decode-string/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/decode-string.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/decode-string/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -21,38 +21,36 @@ Save the outer prefix and count when opening a bracket. Restore and concatenate 
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/decode-string.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     string decodeString(string s) {
-        string curr;
-        vector<int> nums;
-        vector<string> strs;
-        int n = 0;
-        for (const auto& c: s) {
-            if (isdigit(c)) {
-                n = n * 10 + c - '0';
-            } else if (isalpha(c)) {
-                curr += c;
-            } else if (c == '[') {
-                nums.emplace_back(n);
-                strs.emplace_back(curr);
-                n = 0;
-                curr.clear();
-            } else if (c == ']') {
-                for (; nums.back() > 0; --nums.back()) {
-                    strs.back() += curr;
-                }
-                nums.pop_back();
-                curr = move(strs.back()); strs.pop_back();
-            }
+        vector<pair<string,int>> active;
+        string current;
+        int count = 0;
+        for (char ch : s) {
+            if (ch >= '0' && ch <= '9') count = count*10 + ch-'0';
+            else if (ch == '[') {
+                // Save the outer prefix and multiplier, then start a fresh nested fragment.
+                active.emplace_back(move(current),count);
+                current.clear();
+                count = 0;
+            } else if (ch == ']') {
+                auto [prefix,repeat] = move(active.back());
+                active.pop_back();
+                // The inner fragment is already decoded. Append its requested copies to the saved prefix.
+                prefix.reserve(prefix.size()+current.size()*repeat);
+                for (int i = 0; i < repeat; ++i) prefix += current;
+                current = move(prefix);
+            } else current.push_back(ch);
         }
-        return curr;
+        return current;
     }
 };
 ```
+
+Time **O(n+C)**. Auxiliary space **O(d+M)**, excluding the returned result. n is the encoded length and C counts characters appended over all closures, including repeated copies at different nesting levels. d is nesting depth and M the decoded length.
+
+## Walk through a test
+
+2[a3[b]] decodes the inner bbb first, then repeats abbb to get abbbabbb.

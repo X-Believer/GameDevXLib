@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Bitwise AND of Numbers Range","数字范围按位与","201","bitwise-and-of-numbers-range","位运算","Bit manipulation","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/bitwise-and-of-numbers-range/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/bitwise-and-of-numbers-range.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/bitwise-and-of-numbers-range/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -17,23 +17,24 @@ Compute the bitwise AND over an inclusive integer range.
 
 ## Approach
 
-The endpoints' common high-bit prefix is fixed throughout the range. The first differing bit and the lower bits encounter zero at the boundary. Shift to the common prefix, then restore its position.
+Repeatedly clear the highest endpoint's lowest set bit. While the reduced endpoint exceeds left, each cleared bit varies somewhere in the original interval. Once the endpoints meet or cross, the retained bits are their common high prefix.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/bitwise-and-of-numbers-range.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(1)
-// Space: O(1)
-
 class Solution {
 public:
-    int rangeBitwiseAnd(int m, int n) {
-        while (m < n) {  // Remove the last bit 1 until n <= m.
-            n &= n - 1;
-        }
-        return n;
+    int rangeBitwiseAnd(int left, int right) {
+        // Clear the low set bit while the right endpoint is still above left, converging on the shared high prefix.
+        while (right > left) right &= right - 1;
+        // After clearing varying low bits, only the common high prefix remains.
+        return right;
     }
 };
 ```
+
+Time **O(b)**. Auxiliary space **O(1)**, excluding the returned result. b is the integer bit width. Each iteration clears a bit.
+
+## Walk through a test
+
+In [5,7], only the bit at value 4 is set throughout.

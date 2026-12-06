@@ -21,27 +21,33 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/w
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     bool wordBreak(string s, vector<string>& wordDict) {
-        unordered_set<string_view> words(wordDict.begin(), wordDict.end());
-        size_t longest = 0;
-        for (string_view word : words) longest = max(longest, word.size());
-        string_view input(s);
-        vector<bool> reachable(s.size() + 1);
+        unordered_set<string_view> tokens;
+        size_t limit = 0;
+        const string_view input(s);
+        for (const auto& word : wordDict) {
+            tokens.insert(word);
+            limit = max(limit,word.size());
+        }
+        vector<bool> reachable(s.size()+1);
         reachable[0] = true;
-        for (size_t end = 1; end <= input.size(); ++end) {
-            for (size_t size = 1; size <= min(longest, end); ++size) {
-                if (reachable[end - size] && words.count(input.substr(end - size, size))) {
-                    reachable[end] = true;
-                    break;
-                }
-            }
+        for (size_t i = 0; i < input.size(); ++i) {
+            if (!reachable[i]) continue;
+            // 只从能切分到的边界开始延伸。哈希查询用 string_view 避免为每个候选拷贝正文。
+            const size_t maxLength = min(limit,input.size()-i);
+            for (size_t len = 1; len <= maxLength; ++len)
+                if (tokens.count(input.substr(i,len))) reachable[i+len] = true;
         }
         return reachable.back();
     }
 };
 ```
+
+时间复杂度为 **O(D+nL²)（平均）**，额外空间为 **O(n+k)**，返回结果的空间另计。 D 为字典词的总字符数，k 为词数，n 为待切分字符串长度，L 为最长字典词长。
+
+## 用例走读
+
+字典只有 leet、code 时，leetcode 可以切分，leetcodez 的最后一位无法覆盖。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Word Pattern","单词规律","290","word-pattern","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/word-pattern/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-pattern.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/word-pattern/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,48 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/w
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-pattern.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(c), c is unique count of pattern
-
 class Solution {
 public:
-    bool wordPattern(string pattern, string str) {
-        // Count the words.
-        int cnt = str.empty() ? 0 : 1;
-        for (const auto& c : str) {
-            if (c == ' ') {
-                ++cnt;
-            }
+    bool wordPattern(string pattern, string s) {
+        istringstream input(s);
+        array<size_t,256> lastLetter{};
+        unordered_map<string,size_t> lastWord;
+        string word;
+        for (size_t i = 0; i < pattern.size(); ++i) {
+            if (!(input >> word)) return false;
+            auto& letter = lastLetter[static_cast<unsigned char>(pattern[i])];
+            auto& prior = lastWord[word];
+            // 上次同时出现才能继续沿用同一映射，另一方向的冲突也会在这里被发现。
+            if (letter != prior) return false;
+            letter = prior = i+1;
         }
-        if (pattern.size() != cnt) {
-            return false;
-        }
-
-        unordered_map<string, char> w2p;
-        unordered_map<char, string> p2w;
-        int i = 0, j = 0;
-        for (const auto& p : pattern) {
-            // Get a word at a time without saving all the words.
-            j = str.find(" ", i);
-            if (j == string::npos) {
-                j = str.length();
-            }
-            const string w = str.substr(i, j - i);
-
-            if (!w2p.count(w) && !p2w.count(p)) {
-                // Build mapping. Space: O(c)
-                w2p[w] = p;
-                p2w[p] = w;
-            } else if (!w2p.count(w) || w2p[w] != p) {
-                // Contradict mapping.
-                return false;
-            }
-            i = j + 1;
-        }
-        return true;
+        return !(input >> word);
     }
 };
 ```
+
+时间复杂度为 **O(n+L)（平均）**，额外空间为 **O(L)**，返回结果的空间另计。 n 为模式长度，L 为文本总长度。
+
+## 用例走读
+
+abba 与 dog cat cat dog 匹配，abba 与 dog dog dog dog 违反一一对应。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Text Justification","文本左右对齐","68","text-justification","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/text-justification/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/text-justification.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/text-justification/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,55 +21,40 @@ Pack the maximum number of words into each line. Divide extra spaces across gaps
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/text-justification.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<string> fullJustify(vector<string>& words, int maxWidth) {
-        vector<string> res;
+        vector<string> lines;
         const int n = words.size();
-        int begin = 0, len = 0;
-        for (int i = 0; i < n; ++i) {
-            if (len + words[i].size() + (i - begin) > maxWidth) {
-                res.emplace_back(connect(words, maxWidth, begin, i, len, false));
-                begin = i;
-                len = 0;
+        for (int first = 0; first < n;) {
+            int end = first + 1, characters = words[first].size();
+            // While packing, leave at least one space for every gap.
+            while (end < n && characters + static_cast<int>(words[end].size()) + end - first <= maxWidth) {
+                characters += words[end++].size();
             }
-            len += words[i].size();
+            int gaps = end - first - 1, spaces = maxWidth - characters;
+            const bool leftJustified = end == n || gaps == 0;
+            string line;
+            for (int i = first; i < end; ++i) {
+                if (i != first) {
+                    // Give the extra spaces to the leftmost gaps on fully justified lines.
+                    const int gap = leftJustified ? 1 : spaces / gaps + (i - first <= spaces % gaps);
+                    line.append(gap, ' ');
+                }
+                line += words[i];
+            }
+            line.resize(maxWidth, ' ');
+            lines.push_back(move(line));
+            first = end;
         }
-        // Last line.
-        res.emplace_back(connect(words, maxWidth, begin, n, len, true));
-        return res;
-    }
-
-private:
-    string connect(const vector<string>& words, int maxWidth,
-                   int begin, int end, int len,
-                   bool is_last) {
-        string s;
-        int n = end - begin;
-        for (int i = 0; i < n; ++i) {
-            s += words[begin + i];
-            addSpaces(i, n - 1, maxWidth - len, is_last, &s);
-        }
-        // For only one word in a line.
-        if (s.size() < maxWidth) {
-            s.append(maxWidth - s.size(), ' ');
-        }
-        return s;
-    }
-
-    void addSpaces(int i, int spaceCnt, int maxWidth, bool is_last, string *s) {
-        if (i < spaceCnt) {
-            // For the last line of text, it should be left justified,
-            // and no extra space is inserted between words.
-            int spaces = is_last ? 1 : maxWidth / spaceCnt + (i < maxWidth % spaceCnt);
-            s->append(spaces, ' ');
-        }
+        return lines;
     }
 };
 ```
+
+Time **O(L)**. Auxiliary space **O(1)**, excluding the returned result. L counts all output characters, including justification spaces.
+
+## Walk through a test
+
+At width 8, a, b, and cc form a  b  cc. The last line dddddd is padded by two spaces.

@@ -21,22 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/u
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int uniquePathsWithObstacles(vector<vector<int>>& grid) {
-        constexpr long long cap = numeric_limits<int>::max();
-        vector<long long> paths(grid[0].size());
-        paths[0] = 1;
+        vector<long long> path(grid.front().size());
+        path.front() = 1;
         for (const auto& row : grid) {
-            for (int col = 0; col < row.size(); ++col) {
-                if (row[col]) paths[col] = 0;
-                else if (col) paths[col] = min(cap, paths[col] + paths[col - 1]);
+            for (size_t col = 0; col < row.size(); ++col) {
+                // 障碍会切断来自上方的旧路径和来自左方的新路径。
+                if (row[col]) path[col] = 0;
+                else if (col) {
+                    // 无法到终点的区域也可能很大。计数只会累加，封顶可避免其溢出。
+                    path[col] = min<long long>(INT_MAX, path[col] + path[col - 1]);
+                }
             }
         }
-        return paths.back();
+        return static_cast<int>(path.back());
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+3×3 网格只有中心格封闭时，可沿上边或左边各走一条，共两条路径。

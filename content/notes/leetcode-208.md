@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Implement Trie (Prefix Tree)","实现 Trie (前缀树)","208","implement-trie-prefix-tree","图论","Graph theory","字典树","Tries","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/implement-trie-prefix-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/implement-trie-prefix-tree.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/implement-trie-prefix-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,73 +21,45 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/implement-trie-prefix-tree.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n), per operation
-// Space: O(1)
-
-class TrieNode {
-public:
-    // Initialize your data structure here.
-    TrieNode() : is_string(false) {
-
-    }
-    bool is_string;
-    unordered_map<char, TrieNode *> leaves;
-};
-
 class Trie {
+    struct Prefix {
+        array<unique_ptr<Prefix>,26> next{};
+        bool word = false;
+    };
+    Prefix root;
+    const Prefix* follow(string_view text) const {
+        const Prefix* node = &root;
+        for (char ch : text) {
+            node = node->next[ch-'a'].get();
+            if (!node) return nullptr;
+        }
+        return node;
+    }
 public:
-    Trie() {
-        root_ = new TrieNode();
-    }
-
-    // Inserts a word into the trie.
     void insert(string word) {
-        auto *cur = root_;
-        for (const auto& c : word) {
-            if (!cur->leaves.count(c)) {
-                cur->leaves[c] = new TrieNode();
-            }
-            cur = cur->leaves[c];
+        Prefix* node = &root;
+        for (char ch : word) {
+            auto& edge = node->next[ch-'a'];
+            // 已有的边直接复用，单词重叠的前缀只会存一份。
+            if (!edge) edge = make_unique<Prefix>();
+            node = edge.get();
         }
-        cur->is_string = true;
+        node->word = true;
     }
 
-    // Returns if the word is in the trie.
     bool search(string word) {
-        auto *node = childSearch(word);
-        if (node) {
-            return node->is_string;
-        }
-        return false;
+        const Prefix* node = follow(word);
+        // 路径存在只代表有同样的前缀，完整词还要看到终止标记。
+        return node && node->word;
     }
 
-    // Returns if there is any word in the trie
-    // that starts with the given prefix.
-    bool startsWith(string prefix) {
-        return childSearch(prefix);
-    }
-
-    TrieNode *childSearch(const string& word) {
-        auto *cur = root_;
-        for (const auto& c : word) {
-            if (cur->leaves.count(c)) {
-                cur = cur->leaves[c];
-            } else {
-                return nullptr;
-            }
-        }
-        return cur;
-    }
-
-private:
-    TrieNode *root_;
+    bool startsWith(string prefix) { return follow(prefix) != nullptr; }
 };
-
-// Your Trie object will be instantiated and called as such:
-// Trie trie;
-// trie.insert("somestring");
-// trie.search("key");
 ```
+
+时间复杂度为 **每次操作 O(L)**，额外空间为 **O(D)**，返回结果的空间另计。 L 是本次操作的单词或前缀长度，D 是字典中所有已插入词的总字符数上界。
+
+## 用例走读
+
+插入 apple 后，app 是前缀但还不是词。再插入 app 后完整词查询才成功。

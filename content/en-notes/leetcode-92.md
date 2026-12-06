@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Reverse Linked List II","反转链表 II","92","reverse-linked-list-ii","链表","Linked lists","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/reverse-linked-list-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list-ii.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/reverse-linked-list-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,45 +21,28 @@ Find the predecessor, then move each subsequent node of the range to the front. 
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list-ii.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode* reverseBetween(ListNode* head, int m, int n) {
-        ListNode dummy{0};
-        dummy.next = head;
-
-        auto *prev = &dummy;
-
-        for (int i = 0; i < m - 1; ++i) {
-            prev = prev->next;
+    ListNode* reverseBetween(ListNode* head, int left, int right) {
+        ListNode dummy(0, head);
+        ListNode* before = &dummy;
+        for (int i = 1; i < left; ++i) before = before->next;
+        ListNode* tail = before->next;
+        for (int i = left; i < right; ++i) {
+            // The original first node stays as the new tail. Move its next node to the front each round.
+            ListNode* moving = tail->next;
+            tail->next = moving->next;
+            moving->next = before->next;
+            before->next = moving;
         }
-
-        auto *head2 = prev;
-
-        prev = prev->next;
-        auto *cur = prev->next;
-
-        for (int i = m; i < n; ++i) {
-            prev->next = cur->next;  // Remove cur from the list.
-            cur->next = head2->next; // Add cur to the head.
-            head2->next = cur;       // Add cur to the head.
-            cur = prev->next;        // Get next cur.
-        }
-
         return dummy.next;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Reverse positions 2 through 4 of [1,2,3,4,5] to get [1,4,3,2,5].

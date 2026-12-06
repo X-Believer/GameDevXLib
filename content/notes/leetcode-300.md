@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Increasing Subsequence","最长递增子序列","300","longest-increasing-subsequence","动态规划","Dynamic programming","一维动态规划","1D dynamic programming","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-increasing-subsequence/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-increasing-subsequence.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-increasing-subsequence/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,36 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-increasing-subsequence.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(nlogn)
-// Space: O(n)
-
-// Binary search solution with STL.
 class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
-        vector<int> LIS;
-
-        for (const auto& num : nums) {
-            insert(&LIS, num);
+        vector<int> tail;
+        for (int value : nums) {
+            auto spot = lower_bound(tail.begin(),tail.end(),value);
+            // tail[i] 是长度 i+1 的最小可达尾值，并不要求各槽拼成一条实际子序列。
+            if (spot == tail.end()) tail.push_back(value);
+            else *spot = value;       // 相等就替换，严格递增不接受等值延长。
         }
-
-        return LIS.size();
-    }
-
-private:
-    void insert(vector<int> *LIS, const int target) {
-        // Find the first index "left" which satisfies LIS[left] >= target
-        auto it = lower_bound(LIS->begin(), LIS->end(), target);
-
-        // If not found, append the target.
-        if (it == LIS->end()) {
-            LIS->emplace_back(target);
-        } else {
-            *it = target;
-        }
+        return tail.size();
     }
 };
 ```
+
+时间复杂度为 **O(n log n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[3,5,2,2,4,6] 中重复的 2 不增加长度，最长长度为 3。

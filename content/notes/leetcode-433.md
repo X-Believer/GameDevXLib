@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Minimum Genetic Mutation","最小基因变化","433","minimum-genetic-mutation","图的广度优先搜索","Graph BFS","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/minimum-genetic-mutation/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/minimum-genetic-mutation.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/minimum-genetic-mutation/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,47 +21,37 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/minimum-genetic-mutation.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n * b), n is the length of gene string, b is size of bank
-// Space: O(b)
-
 class Solution {
 public:
     int minMutation(string start, string end, vector<string>& bank) {
-        unordered_map<string, bool> lookup;
-        for (const auto& b : bank) {
-            lookup.emplace(b, false);
-        }
-
-        queue<pair<string, int>> q;
-        q.emplace(start, 0);
-        while (!q.empty()) {
-            string cur;
-            int level;
-            tie(cur, level) = q.front(); q.pop();
-
-            if (cur == end) {
-                return level;
-            }
-
-            for (int i = 0; i < cur.size(); ++i) {
-                auto cur_copy = cur;
-                for (const auto& c : {'A', 'T', 'C', 'G'}) {
-                    if (cur_copy[i] == c) {
-                        continue;
-                    }
-                    cur_copy[i] = c;
-                    if (lookup.count(cur_copy) && lookup[cur_copy] == false) {
-                        q.emplace(cur_copy, level + 1);
-                        lookup[cur_copy] = true;
-                    }
+        unordered_set<string> fresh(bank.begin(),bank.end());
+        // 起始字符串允许在基因库外，先独立入队并从未发现集合中移除。
+        fresh.erase(start);
+        queue<pair<string,int>> work;
+        work.emplace(start,0);
+        while (!work.empty()) {
+            auto [gene,steps] = work.front();
+            work.pop();
+            if (gene == end) return steps;
+            // 一条边只改变一位。候选还在基因库时才入队，同时标记为已发现。
+            for (char& base : gene) {
+                const char previous = base;
+                for (char ch : string_view("ACGT")) {
+                    if (ch == previous) continue;
+                    base = ch;
+                    if (fresh.erase(gene)) work.emplace(gene,steps+1);
                 }
+                base = previous;
             }
         }
-
         return -1;
     }
 };
 ```
+
+时间复杂度为 **O(BL²)（平均）**，额外空间为 **O(BL)**，返回结果的空间另计。 B 为基因库容量，L 为序列长度。每个位置尝试固定数量的字符，哈希时仍要读取整条序列。
+
+## 用例走读
+
+AACCGGTT 经 AACCGGTA 到 AAACGGTA，两个中间步骤都要来自基因库。

@@ -21,26 +21,32 @@ Swap an unused value into the current position, recurse on the suffix, then undo
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>> answers;
-        auto place = [&](auto&& self, int position) -> void {
-            if (position == nums.size()) {
-                answers.push_back(nums);
+        vector<vector<int>> result;
+        auto visit = [&](auto&& self, size_t slot) -> void {
+            if (slot == nums.size()) {
+                result.push_back(nums);
                 return;
             }
-            for (int i = position; i < nums.size(); ++i) {
-                swap(nums[position], nums[i]);
-                self(self, position + 1);
-                swap(nums[position], nums[i]);
+            // The prefix before slot is fixed, so choices come from the unused suffix.
+            for (size_t i = slot; i < nums.size(); ++i) {
+                swap(nums[slot], nums[i]);
+                self(self, slot + 1);
+                // Restore the old suffix before trying the next sibling.
+                swap(nums[slot], nums[i]);
             }
         };
-        place(place, 0);
-        return answers;
+        visit(visit, 0);
+        return result;
     }
 };
 ```
+
+Time **O(n·n!)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+[1,2,3] produces six distinct permutations, and the input is restored.

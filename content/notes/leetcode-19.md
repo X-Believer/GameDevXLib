@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Remove Nth Node From End of List","删除链表的倒数第 N 个结点","19","remove-nth-node-from-end-of-list","链表","Linked lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/remove-nth-node-from-end-of-list/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-nth-node-from-end-of-list.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/remove-nth-node-from-end-of-list/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,45 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-nth-node-from-end-of-list.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode *removeNthFromEnd(ListNode *head, int n) {
-        ListNode dummy{0};
-        dummy.next = head;
-        auto slow = &dummy;
-        auto fast = &dummy;
-
-        // fast is n-step ahead.
-        while (n > 0) {
-            fast = fast->next;
-            --n;
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        ListNode sentinel(0, head);
+        ListNode* lead = &sentinel;
+        ListNode* before = &sentinel;
+        for (int i = 0; i < n; ++i) lead = lead->next;
+        // 两指针间隔 n 个节点，lead 到尾时 before 正好在待删节点前。
+        while (lead->next) {
+            lead = lead->next;
+            before = before->next;
         }
-
-        // When fast reaches the end, slow must be nth to last node.
-        while (fast->next != nullptr) {
-            slow = slow->next;
-            fast = fast->next;
-        }
-
-        auto node_to_delete = slow->next;
-        slow->next = slow->next->next;
-        delete node_to_delete;
-
-        return dummy.next;
+        // 头节点也有哨兵作为前驱，只需调整同一条 next。
+        before->next = before->next->next;
+        return sentinel.next;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+从 [1,2] 删除倒数第二项时，返回的新头节点值为 2。

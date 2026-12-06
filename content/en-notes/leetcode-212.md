@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Word Search II","单词搜索 II","212","word-search-ii","字典树","Tries","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/word-search-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-search-ii.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/word-search-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,109 +21,59 @@ Use a trie to reject impossible prefixes during DFS. Clear a terminal match once
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-search-ii.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(m * n * 4 * 3^(h - 1)) ~= O(m * n * 3^h), h is the height of trie
-// Space: O(t), t is the number of nodes in trie
-
 class Solution {
-private:
-    struct TrieNode {
-        bool isString = false;
-        unordered_map<char, TrieNode *> leaves;
-
-        bool Insert(const string& s) {
-            auto* p = this;
-            for (const auto& c : s) {
-                if (p->leaves.find(c) == p->leaves.cend()) {
-                    p->leaves[c] = new TrieNode;
-                }
-                p = p->leaves[c];
-            }
-
-            // s already existed in this trie.
-            if (p->isString) {
-                return false;
-            } else {
-                p->isString = true;
-                return true;
-            }
-        }
-
-        ~TrieNode() {
-            for (auto& kv : leaves) {
-                if (kv.second) {
-                    delete kv.second;
-                }
-            }
-        }
+    struct Prefix {
+        array<unique_ptr<Prefix>,26> children{};
+        int index = -1, remaining = 0;
     };
-
 public:
-    /**
-     * @param board: A list of lists of character
-     * @param words: A list of string
-     * @return: A list of string
-     */
     vector<string> findWords(vector<vector<char>>& board, vector<string>& words) {
-        unordered_set<string> ret;
-        vector<vector<bool>> visited(board.size(), vector<bool>(board[0].size(), false));
-        string cur;
-        TrieNode trie;
-        for (const auto& word : words) {
-            trie.Insert(word);
-        }
-
-        for (int i = 0; i < board.size(); ++i) {
-            for (int j = 0; j < board[0].size(); ++j) {
-                findWordsDFS(board, visited, &trie, i, j, cur,  ret);
+        Prefix root;
+        for (int i = 0; i < static_cast<int>(words.size()); ++i) {
+            Prefix* node = &root;
+            ++node->remaining;
+            for (char ch : words[i]) {
+                auto& child = node->children[ch-'a'];
+                if (!child) child = make_unique<Prefix>();
+                node = child.get();
+                ++node->remaining;
             }
+            node->index = i;
         }
-
-        return vector<string>(ret.begin(), ret.end());
-    }
-
-    void findWordsDFS(vector<vector<char>> &grid,
-             vector<vector<bool>> &visited,
-             TrieNode *trie,
-             int i,
-             int j,
-             string cur,
-             unordered_set<string> &ret) {
-        // Invalid state.
-        if (!trie || i < 0 || i >= grid.size() || j < 0 || j >= grid[0].size()) {
-            return;
-        }
-
-        // Not in trie or visited.
-        if (!trie->leaves[grid[i][j] ] || visited[i][j]) {
-            return;
-        }
-
-        // Get next trie nodes.
-        TrieNode *nextNode = trie->leaves[grid[i][j]];
-
-        // Update current string.
-        cur.push_back(grid[i][j]);
-
-        // Find the string, add to the answers.
-        if (nextNode->isString) {
-            ret.insert(cur);
-        }
-
-        // Marked as visited.
-        visited[i][j] = true;
-
-        // Try each direction.
-        const vector<pair<int, int>> directions{{0, -1}, {0, 1},
-                                                {-1, 0}, {1, 0}};
-        for (const auto& d : directions) {
-            findWordsDFS(grid, visited, nextNode,
-                         i + d.first, j + d.second, cur, ret);
-        }
-
-        visited[i][j] = false;
+        vector<string> result;
+        const int rows = board.size(), cols = board[0].size();
+        auto visit = [&](auto&& self,int r,int c,Prefix& parent) -> int {
+            if (r < 0 || r >= rows || c < 0 || c >= cols) return 0;
+            char& cell = board[r][c];
+            if (cell == '#') return 0;
+            auto& child = parent.children[cell-'a'];
+            if (!child || !child->remaining) return 0;
+            int found = 0;
+            if (child->index >= 0) {
+                // Clear a reported terminal so alternate board paths cannot emit the word twice.
+                result.push_back(words[exchange(child->index,-1)]);
+                ++found;
+            }
+            const char saved = exchange(cell,'#');
+            if (found < child->remaining) found += self(self,r+1,c,*child);
+            if (found < child->remaining) found += self(self,r-1,c,*child);
+            if (found < child->remaining) found += self(self,r,c+1,*child);
+            if (found < child->remaining) found += self(self,r,c-1,*child);
+            cell = saved;
+            // Deduct emitted words on return so exhausted prefixes can be skipped.
+            child->remaining -= found;
+            return found;
+        };
+        for (int r = 0; r < rows && root.remaining; ++r)
+            for (int c = 0; c < cols && root.remaining; ++c) root.remaining -= visit(visit,r,c,root);
+        return result;
     }
 };
 ```
+
+Time **O(D+mn·3ᴸ)**. Auxiliary space **O(D+L)**, excluding the returned result. D is total dictionary length and L the longest word. The search stops at missing or exhausted prefixes.
+
+## Walk through a test
+
+The row aba spells ab from either end but emits it once, alongside aba.

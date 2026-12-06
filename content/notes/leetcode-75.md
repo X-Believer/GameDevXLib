@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Sort Colors","颜色分类","75","sort-colors","技巧","Techniques","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/sort-colors/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/sort-colors.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/sort-colors/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,27 +21,25 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/sort-colors.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-// Tri-Partition solution.
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        static const int target = 1;
-        for (int i = 0, left = 0, right = nums.size() - 1; i <= right;) {
-            if (nums[i] > target) {
-                swap(nums[i], nums[right--]);
-            } else {
-                if (nums[i] < target) {
-                    swap(nums[left++], nums[i]);
-                }
-                ++i;
-            }
+        size_t zeroEnd = 0, scan = 0, twoBegin = nums.size();
+        // 未分类区间是 [scan,twoBegin)，两端外侧的 0 和 2 已经就位。
+        while (scan < twoBegin) {
+            if (nums[scan] == 0) swap(nums[zeroEnd++], nums[scan++]);
+            else if (nums[scan] == 2) {
+                // 从右边换回来的值还没检查，保持 scan 在原位。
+                swap(nums[scan], nums[--twoBegin]);
+            } else ++scan;
         }
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,0,1] 第一次交换会把 1 换到开头，重新检查后应得到 [0,1,2]。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Add Two Numbers","两数相加","2","add-two-numbers","链表","Linked lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/add-two-numbers/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/add-two-numbers.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/add-two-numbers/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,38 +21,36 @@ Take one digit from each list per iteration and treat an exhausted list as zero.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/add-two-numbers.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        ListNode dummy{0};
-        auto curr = &dummy;
-
-        auto carry = 0;
-        while (l1 || l2 || carry) {
-            auto a = l1? l1->val : 0, b = l2? l2->val : 0;
-            auto val = carry + a + b;
-            curr->next = new ListNode(val % 10);
-            carry = val / 10;
-            l1 = l1 ? l1->next : nullptr;
-            l2 = l2 ? l2->next : nullptr;
-            curr = curr->next;
+    ListNode* addTwoNumbers(ListNode* first, ListNode* second) {
+        ListNode result;
+        ListNode* tail = &result;
+        int carry = 0;
+        // Digits arrive least significant first. A finished list contributes zeros.
+        while (first || second || carry) {
+            int column = carry;
+            if (first) {
+                column += first->val;
+                first = first->next;
+            }
+            if (second) {
+                column += second->val;
+                second = second->next;
+            }
+            tail->next = new ListNode(column % 10);
+            tail = tail->next;
+            // Carry may produce one more node after both lists end.
+            carry = column / 10;
         }
-
-        return dummy.next;
+        return result.next;
     }
 };
 ```
+
+Time **O(m+n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Add [9,9] and [1] in reverse digit order. The final carry must produce [0,0,1].

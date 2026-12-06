@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Valid Palindrome","验证回文串","125","valid-palindrome","双指针","Two pointers","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/valid-palindrome/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-palindrome.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/valid-palindrome/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,28 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/v
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-palindrome.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     bool isPalindrome(string s) {
-        int i = 0, j = s.length() - 1;
-        while (i < j) {
-            if (!isalnum(s[i])) {
-                ++i;
-            } else if (!isalnum(s[j])) {
-                --j;
-            } else if (tolower(s[i]) != tolower(s[j])) {
-                return false;
-            } else {
-                ++i, --j;
-            }
+        size_t begin = 0, end = s.size();
+        while (begin < end) {
+            // 使用 unsigned char 调用字符分类函数，end 始终是尚未处理区间的右开边界。
+            while (begin < end && !isalnum(static_cast<unsigned char>(s[begin]))) ++begin;
+            while (begin < end && !isalnum(static_cast<unsigned char>(s[end - 1]))) --end;
+            if (begin >= end) break;
+            if (tolower(static_cast<unsigned char>(s[begin])) !=
+                tolower(static_cast<unsigned char>(s[end - 1]))) return false;
+            if (end - begin <= 1) break;
+            ++begin;
+            --end;
         }
         return true;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+只含逗号和空格的字符串过滤后为空，判为回文。0P 则不是。

@@ -21,18 +21,22 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/t
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int minimumTotal(vector<vector<int>>& triangle) {
-        vector<int> costs = triangle.back();
-        for (int row = static_cast<int>(triangle.size()) - 2; row >= 0; --row) {
-            for (int col = 0; col <= row; ++col)
-                costs[col] = triangle[row][col] + min(costs[col], costs[col + 1]);
+        vector<int> totals = triangle.back();
+        for (int r = static_cast<int>(triangle.size()) - 2; r >= 0; --r) {
+            // 从左往右写，右下子节点 totals[c+1] 尚未被本行覆盖。
+            for (int c = 0; c <= r; ++c) totals[c] = triangle[r][c] + min(totals[c],totals[c+1]);
         }
-        return costs[0];
+        return totals[0];
     }
 };
 ```
+
+时间复杂度为 **O(n²)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[[2],[3,4],[6,5,7]] 的最小路径走 2→3→5，总和 10。

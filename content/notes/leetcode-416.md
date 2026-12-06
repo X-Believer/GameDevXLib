@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Partition Equal Subset Sum","分割等和子集","416","partition-equal-subset-sum","动态规划","Dynamic programming","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/partition-equal-subset-sum/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/partition-equal-subset-sum.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/partition-equal-subset-sum/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,30 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/partition-equal-subset-sum.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n * s), s is the sum of nums.
-// Space: O(s)
-
 class Solution {
 public:
     bool canPartition(vector<int>& nums) {
-       const auto sum = accumulate(nums.cbegin(), nums.cend(), 0);
-       if (sum % 2) {
-           return false;
-       }
-
-       vector<bool> dp(sum / 2 + 1);
-       dp[0]  = true;
-       for (const auto& num : nums) {
-           for (int i = dp.size() - 1; i >= 0; --i) {
-               if (num <= i) {
-                   dp[i] = dp[i] || dp[i - num];
-               }
-           }
-       }
-       return dp.back();
+        const int total = accumulate(nums.begin(),nums.end(),0);
+        if (total%2) return false;
+        const int half = total/2;
+        vector<bool> reachable(half+1);
+        reachable[0] = true;
+        for (int value : nums) {
+            // 倒序遍历金额，reachable[sum-value] 仍来自上一轮，每个数只用一次。
+            for (int sum = half; sum >= value; --sum)
+                reachable[sum] = reachable[sum] || reachable[sum-value];
+            if (reachable[half]) return true;
+        }
+        return reachable[half];
     }
 };
 ```
+
+时间复杂度为 **O(nS)**，额外空间为 **O(S)**，返回结果的空间另计。 S 为总和的一半。空间随数值总和增长，即使数组元素个数很小也可能比输入长度大。
+
+## 用例走读
+
+[1,5,11,5] 可拆成 [11] 和 [1,5,5]。[1,2,5] 不能重复用 2 凑到 4。

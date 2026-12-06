@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["First Missing Positive","缺失的第一个正数","41","first-missing-positive","普通数组","Arrays","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/first-missing-positive/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/first-missing-positive.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/first-missing-positive/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,26 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/f
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/first-missing-positive.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int firstMissingPositive(vector<int>& nums) {
-        for (int i = 0; i < size(nums); ++i) {
-            while (1 <= nums[i] && nums[i] <= size(nums) && nums[nums[i] - 1] != nums[i]) {
-                swap(nums[nums[i] - 1], nums[i]);
+        const int n = nums.size();
+        for (int i = 0; i < n; ++i) {
+            while (nums[i] >= 1 && nums[i] <= n) {
+                const int home = nums[i] - 1;
+                // 如果目标槽已经是同一个值，再交换也不会产生进展。
+                if (nums[home] == nums[i]) break;
+                swap(nums[i], nums[home]);
             }
         }
-        for (int i = 0; i < size(nums); ++i) {
-            if (nums[i] != i + 1) {
-                return i + 1;
-            }
-        }
-        return size(nums) + 1;
+        // 长度为 n 的数组最多容纳 1 到 n。全都齐全时第一个缺失数是 n+1。
+        for (int i = 0; i < n; ++i) if (nums[i] != i + 1) return i + 1;
+        return n + 1;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,1,-1] 中重复的 1 要停止交换，最终返回缺失的 2。

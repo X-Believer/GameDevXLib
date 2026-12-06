@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Linked List Cycle II","环形链表 II","142","linked-list-cycle-ii","链表","Linked lists","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/linked-list-cycle-ii/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/linked-list-cycle-ii.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/linked-list-cycle-ii/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -21,37 +21,26 @@ After the slow and fast pointers meet, reset one to the head and move both one s
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/linked-list-cycle-ii.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode *detectCycle(ListNode *head) {
-        ListNode *slow = head, *fast = head;
-
-        while (fast && fast->next) {
-            slow = slow->next, fast = fast->next->next;
-            if (slow == fast) {  // There is a cycle.
-                slow = head;
-                // Both pointers advance at the same time.
-                while (slow != fast) {
-                    slow = slow->next, fast = fast->next;
-                }
-                return slow;  // slow is the begin of cycle.
-            }
-        }
-        return nullptr;  // No cycle.
+    ListNode* detectCycle(ListNode* head) {
+        ListNode* slow = head;
+        ListNode* fast = head;
+        do {
+            if (!fast || !fast->next) return nullptr;
+            slow = slow->next;
+            fast = fast->next->next;
+        } while (slow != fast);
+        // The distance difference is a multiple of the cycle length, aligning the meeting point and head modulo the cycle.
+        for (ListNode* entry = head; ; entry = entry->next, slow = slow->next)
+            if (entry == slow) return entry;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+For 1 to 2 to 3 with 3 linking back to 2, return node 2 even if the first meeting is at 3.

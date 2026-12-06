@@ -21,16 +21,21 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
-    bool hasPathSum(TreeNode* root, int remaining) {
+    bool hasPathSum(TreeNode* root, int targetSum) {
         if (!root) return false;
-        remaining -= root->val;
+        const int remaining = targetSum - root->val;
+        // 只有叶子代表完整的一条根到叶路径。内节点处即使余数为零也继续。
         if (!root->left && !root->right) return remaining == 0;
-        return hasPathSum(root->left, remaining) || hasPathSum(root->right, remaining);
+        return hasPathSum(root->left,remaining) || hasPathSum(root->right,remaining);
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+根 1、左孩子 2 的树不存在和为 1 的根到叶路径，目标为 3 时才成功。

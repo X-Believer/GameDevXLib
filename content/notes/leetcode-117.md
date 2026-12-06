@@ -21,29 +21,31 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     Node* connect(Node* root) {
         for (Node* level = root; level;) {
-            Node dummy(0);
-            Node* tail = &dummy;
-            for (Node* node = level; node; node = node->next) {
-                if (node->left) {
-                    tail->next = node->left;
-                    tail = tail->next;
-                }
-                if (node->right) {
-                    tail->next = node->right;
-                    tail = tail->next;
+            Node sentinel;
+            Node* tail = &sentinel;
+            for (Node* n = level; n; n = n->next) {
+                // 本层 next 已经接好。依次接孩子，跨过缺失的槽位。
+                for (Node* child : {n->left, n->right}) {
+                    if (!child) continue;
+                    tail->next = child;
+                    tail = child;
                 }
             }
             tail->next = nullptr;
-            level = dummy.next;
+            level = sentinel.next;
         }
         return root;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+根的左右孩子各只有一个内侧子节点时，这两个孙节点应由 next 跨过空槽相连。

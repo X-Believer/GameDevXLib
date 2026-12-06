@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Simplify Path","简化路径","71","simplify-path","栈","Stacks","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/simplify-path/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/simplify-path.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/simplify-path/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,49 +21,37 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/simplify-path.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     string simplifyPath(string path) {
-        vector<string> names;
-        vector<string> tokens(move(split(path, '/')));
-        for (const auto& token : tokens) {
-            if (token == ".." && !names.empty()) {
-                names.pop_back();
-            } else if (token != ".." && token != "." && !token.empty()) {
-                names.emplace_back(token);
-            }
+        vector<string_view> directories;
+        const string_view input(path);
+        size_t start = 0;
+        while (start < input.size()) {
+            size_t stop = input.find('/', start);
+            if (stop == string_view::npos) stop = input.size();
+            const auto name = input.substr(start, stop - start);
+            // 只认整个目录名为两个点的上一级指令，三个点是普通名字。
+            if (name == "..") {
+                if (!directories.empty()) directories.pop_back();
+            } else if (!name.empty() && name != ".") directories.push_back(name);
+            if (stop == input.size()) break;
+            start = stop + 1;
         }
-        return string("/").append(join(names, '/'));
-    }
-
-private:
-    // Split string by delimitor.
-    vector<string> split(const string& s, const char delim) {
-        vector<string> tokens;
-        stringstream ss(s);
-        string token;
-        while (getline(ss, token, delim)) {
-            tokens.emplace_back(token);
+        // 栈内只放有效的目录名，拼接时就能统一重建斜杠。
+        string result;
+        for (auto directory : directories) {
+            result.push_back('/');
+            result += directory;
         }
-        return tokens;
-    }
-
-    // Join strings with delimitor.
-    string join(const vector<string>& names, const char delim) {
-        ostringstream ss;
-        if (!names.empty()) {
-            const string delim_str(1, delim);
-            copy(names.cbegin(), prev(names.cend()),
-                 ostream_iterator<string>(ss, delim_str.c_str()));
-            ss << names.back();
-        }
-        return ss.str();
+        return result.empty() ? "/" : result;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+/a//b/../.../. 应归约为 /a/...，三个点的目录仍要保留。

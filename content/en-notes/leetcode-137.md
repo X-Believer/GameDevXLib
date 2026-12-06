@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Single Number II","只出现一次的数字 II","137","single-number-ii","位运算","Bit manipulation","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/single-number-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/single-number-ii.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/single-number-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -17,28 +17,29 @@ Find the value occurring once when others occur three times.
 
 ## Approach
 
-Count each bit modulo three, keeping bits with remainder one. Two masks can track the same finite-state counts in parallel and clear on the third occurrence. Preserve the sign bit.
+Track every bit in parallel with two masks. The first occurrence sets once, the second moves that bit to twice, and the third clears both. The sign bit follows the same transitions as any other bit.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/single-number-ii.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        int one = 0, two = 0;
-
-        for (const auto& i : nums) {
-            int new_one = (~i & one) | (i & ~one & ~two);
-            int new_two = (~i & two) | (i & one);
-            one = new_one, two = new_two;
+        int once = 0, twice = 0;
+        for (int value : nums) {
+            // Each bit cycles through states 00, 01, and 10. Bits seen once remain in once.
+            const int newOnce = (once ^ value) & ~twice;
+            // Use the updated once mask so a bit can never occupy both counts.
+            twice = (twice ^ value) & ~newOnce;
+            once = newOnce;
         }
-
-        return one;
+        return once;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+In [-7,5,5,5], the sign bit participates like any other and the answer is -7.

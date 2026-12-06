@@ -21,24 +21,30 @@ Define distance between prefixes. Equal final characters use the diagonal unchan
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
-    int minDistance(string from, string to) {
-        vector<int> dp(to.size() + 1);
-        iota(dp.begin(), dp.end(), 0);
-        for (int i = 1; i <= from.size(); ++i) {
-            int diagonal = dp[0]++;
-            for (int j = 1; j <= to.size(); ++j) {
-                int above = dp[j];
-                dp[j] = min({above + 1, dp[j - 1] + 1,
-                             diagonal + (from[i - 1] != to[j - 1])});
+    int minDistance(string a, string b) {
+        if (a.size() < b.size()) swap(a, b);
+        vector<int> row(b.size() + 1);
+        iota(row.begin(), row.end(), 0);
+        for (size_t i = 1; i <= a.size(); ++i) {
+            // dp[i][0]=i. Save the old first entry as the upper-left predecessor.
+            int diagonal = row[0];
+            row[0] = i;
+            for (size_t j = 1; j <= b.size(); ++j) {
+                const int above = row[j], left = row[j - 1];
+                row[j] = min({above + 1, left + 1, diagonal + (a[i - 1] != b[j - 1])});
                 diagonal = above;
             }
         }
-        return dp.back();
+        return row.back();
     }
 };
 ```
+
+Time **O(mn)**. Auxiliary space **O(min(m,n))**, excluding the returned result.
+
+## Walk through a test
+
+horse takes three edits to become ros, and an empty string needs three insertions to become abc.

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Course Schedule","课程表","207","course-schedule","图论","Graph theory","图","Graphs","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/course-schedule/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/course-schedule.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/course-schedule/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,39 +21,33 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/course-schedule.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(|V| + |E|)
-// Space: O(|E|)
-
-// Kahn’s algorithm (bfs solution)
 class Solution {
 public:
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        unordered_map<int, vector<int>> adj;
-        unordered_map<int, int> in_degree;
-        for (const auto& p : prerequisites) {
-            ++in_degree[p[0]];
-            adj[p[1]].emplace_back(p[0]);
+    bool canFinish(int n, vector<vector<int>>& prerequisites) {
+        vector<vector<int>> unlocks(n);
+        vector<int> needed(n);
+        for (const auto& edge : prerequisites) {
+            unlocks[edge[1]].push_back(edge[0]);
+            ++needed[edge[0]];
         }
-        queue<int> q;
-        for (int i = 0; i < numCourses; ++i) {
-            if (!in_degree.count(i)) {
-                q.emplace(i);
-            }
+        queue<int> ready;
+        for (int i = 0; i < n; ++i) if (!needed[i]) ready.push(i);
+        int finished = 0;
+        while (!ready.empty()) {
+            int course = ready.front();
+            ready.pop();
+            ++finished;
+            // 完成前置课后才减入度，降为零的后续课程才可加入队列。
+            for (int next : unlocks[course]) if (!--needed[next]) ready.push(next);
         }
-        vector<int> result;
-        while (!q.empty()) {
-            const auto node = q.front(); q.pop();
-            result.emplace_back(node);
-            for (const auto& i : adj[node]) {
-                if (!--in_degree[i]) {
-                    q.emplace(i);
-                }
-            }
-        }
-        return size(result) == numCourses;
+        return finished == n;
     }
 };
 ```
+
+时间复杂度为 **O(V+E)**，额外空间为 **O(V+E)**，返回结果的空间另计。
+
+## 用例走读
+
+0 与 1 互为前置，课程 2 可以先修但无法让这两门课解锁，结果为 false。

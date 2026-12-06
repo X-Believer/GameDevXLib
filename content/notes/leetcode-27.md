@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Remove Element","移除元素","27","remove-element","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/remove-element/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-element.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/remove-element/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,28 +17,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## 解题思路
 
-题目只检查有效前缀。可以逐项写回保留值；若实现用尾部交换，则被换到当前位置的新值仍需检查。
+使用读写两个位置处理同一个数组。遇见要保留的值就写到有效前缀的末端，遇见待删除值则继续扫描。写入位置不会超过当前读取位置，所以原地操作也不会破坏还未访问的项。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-element.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
-    int removeElement(vector<int>& nums, int val) {
-        int left = 0, right = nums.size();
-        while (left < right) {
-            if (nums[left] != val) {
-                ++left;
-            } else {
-                swap(nums[left],  nums[--right]);
-            }
+    int removeElement(vector<int>& nums, int value) {
+        int next = 0;
+        for (const int item : nums) {
+            // next 指向有效前缀之后的第一个位置，只为需要保留的项推进。
+            if (item != value) nums[next++] = item;
         }
-        return right;
+        // 数组尾部内容无需清空，调用方只读取这段新前缀。
+        return next;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+在 [3,2,2,3] 中移除 3，返回长度 2，前缀是 [2,2]。

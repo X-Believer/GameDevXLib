@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Isomorphic Strings","同构字符串","205","isomorphic-strings","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/isomorphic-strings/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/isomorphic-strings.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/isomorphic-strings/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,29 +21,25 @@ A forward map alone permits two source characters to share one destination. Trac
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/isomorphic-strings.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     bool isIsomorphic(string s, string t) {
-        if (s.length() != t.length()) {
-            return false;
-        }
-        vector<int> s2t(256, 0), t2s(256, 0);
-        for (int i = 0; i < s.length(); ++i) {
-            if (s2t[s[i]] == 0 && t2s[t[i]] == 0) {
-                s2t[s[i]] = t[i];
-                t2s[t[i]] = s[i];
-            } else if (s2t[s[i]] != t[i]) {
-                // Contradict mapping.
-                return false;
-            }
+        if (s.size() != t.size()) return false;
+        array<size_t,256> seenS{}, seenT{};
+        for (size_t i = 0; i < s.size(); ++i) {
+            const auto a = static_cast<unsigned char>(s[i]), b = static_cast<unsigned char>(t[i]);
+            // Matched characters must share the same prior position, including the unseen case.
+            if (seenS[a] != seenT[b]) return false;
+            seenS[a] = seenT[b] = i+1;
         }
         return true;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+egg and add share an occurrence pattern. ab and aa cannot map bijectively.

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Next Permutation","下一个排列","31","next-permutation","技巧","Techniques","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/next-permutation/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/next-permutation.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/next-permutation/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -21,33 +21,27 @@ Find the rightmost ascent, swap its pivot with the smallest greater suffix value
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/next-permutation.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     void nextPermutation(vector<int>& nums) {
-        int pivot = -1;
-        for (int i = nums.size() - 2; i >= 0; --i) {
-            if (nums[i] < nums[i + 1]) {
-                pivot = i;
-                break;
-            }
+        int pivot = static_cast<int>(nums.size()) - 2;
+        // The suffix after the rightmost ascent is already in its largest order.
+        while (pivot >= 0 && nums[pivot] >= nums[pivot + 1]) --pivot;
+        if (pivot >= 0) {
+            int successor = nums.size() - 1;
+            // The first strictly greater value from the end increases the prefix by the least amount.
+            while (nums[successor] <= nums[pivot]) --successor;
+            swap(nums[pivot], nums[successor]);
         }
-        if (pivot == -1) {
-            reverse(begin(nums), end(nums));
-            return;
-        }
-        for (int i = nums.size() - 1; i > pivot; --i) {
-            if (nums[i] > nums[pivot]) {
-                swap(nums[pivot], nums[i]);
-                break;
-            }
-        }
-        reverse(begin(nums) + pivot + 1, end(nums));
+        // Reversing the still-descending suffix gives the smallest possible tail.
+        reverse(nums.begin() + pivot + 1, nums.end());
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+The next permutation of [1,3,2] is [2,1,3], including the reordered suffix.

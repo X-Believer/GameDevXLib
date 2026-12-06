@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Single Number","只出现一次的数字","136","single-number","技巧","Techniques","位运算","Bit manipulation","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/single-number/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/single-number.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/single-number/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,17 +21,20 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/single-number.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        return accumulate(nums.cbegin(), nums.cend(),
-                          0, std::bit_xor<int>());
+        int remaining = 0;
+        // 异或可交换，顺序任意。相同值异或为零，成对数字会全部抵消。
+        for (int value : nums) remaining ^= value;
+        return remaining;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[8,-4,8] 中的两个 8 抵消，留下负数 -4。

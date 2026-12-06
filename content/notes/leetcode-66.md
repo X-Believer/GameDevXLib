@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Plus One","加一","66","plus-one","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/plus-one/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/plus-one.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/plus-one/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,27 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/plus-one.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-// in-place solution
 class Solution {
 public:
     vector<int> plusOne(vector<int>& digits) {
-        for (int i = digits.size() - 1; i >= 0; --i) {
-            if (digits[i] == 9) {
-                digits[i] = 0;
-            } else {
-                ++digits[i];
+        // 只要遇到第一位非 9，进位就会被这一位消耗。
+        for (auto it = digits.rbegin(); it != digits.rend(); ++it) {
+            if (*it < 9) {
+                ++*it;
                 return digits;
             }
+            *it = 0;
         }
-        digits[0] = 1;
-        digits.emplace_back(0);
+        // 所有位都已变为 0，最高位还需增加一个新的 1。
+        digits.insert(digits.begin(), 1);
         return digits;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[9,9] 加一，进位通过所有位置，得到 [1,0,0]。

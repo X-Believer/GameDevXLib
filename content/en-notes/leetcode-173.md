@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Binary Search Tree Iterator","二叉搜索树迭代器","173","binary-search-tree-iterator","二叉树","Binary trees","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/binary-search-tree-iterator/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-search-tree-iterator.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/binary-search-tree-iterator/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,50 +21,33 @@ Keep the next left spine on a stack. Pop its top and push the left spine of that
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-search-tree-iterator.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(1), amortized
-// Space: O(h)
-
-/**
- * Definition for binary tree
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class BSTIterator {
+    vector<TreeNode*> pending;
+    void descend(TreeNode* node) {
+        // Push the left spine so the top is the next unvisited node in inorder.
+        while (node) {
+            pending.push_back(node);
+            node = node->left;
+        }
+    }
 public:
-    BSTIterator(TreeNode* root) {
-        traverseLeft(root);
-    }
-
-    bool hasNext() {
-        return !empty(stk_);
-    }
+    explicit BSTIterator(TreeNode* root) { descend(root); }
 
     int next() {
-        TreeNode *node = stk_.back(); stk_.pop_back();
-        traverseLeft(node->right);
+        TreeNode* node = pending.back();
+        pending.pop_back();
+        // After popping the node, expose the next candidate from its right subtree or a saved ancestor.
+        descend(node->right);
         return node->val;
     }
 
-private:
-    void traverseLeft(TreeNode *node) {
-        for (; node != nullptr; node = node->left) {
-            stk_.emplace_back(node);
-        }
-    }
-
-    vector<TreeNode *> stk_;
+    bool hasNext() { return !pending.empty(); }
 };
-
-/**
- * Your BSTIterator will be called like this:
- * BSTIterator i = BSTIterator(root);
- * while (i.hasNext()) cout << i.next();
- */
 ```
+
+Time **O(h) construction, amortized O(1) next**. Auxiliary space **O(h)**, excluding the returned result. h is the tree height. A single next can push a left spine, but each node is pushed and popped only once overall.
+
+## Walk through a test
+
+Repeated next calls on [2,1,4,null,null,3] return 1,2,3,4.

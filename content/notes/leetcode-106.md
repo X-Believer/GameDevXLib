@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Construct Binary Tree from Inorder and Postorder Traversal","从中序与后序遍历序列构造二叉树","106","construct-binary-tree-from-inorder-and-postorder-traversal","二叉树","Binary trees","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/construct-binary-tree-from-inorder-and-postorder-traversal/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/construct-binary-tree-from-inorder-and-postorder-traversal.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/construct-binary-tree-from-inorder-and-postorder-traversal/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,50 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/construct-binary-tree-from-inorder-and-postorder-traversal.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
-        unordered_map<int, size_t> in_entry_idx_map;
-        for (size_t i = 0; i < inorder.size(); ++i) {
-            in_entry_idx_map.emplace(inorder[i], i);
-        }
-        return ReconstructPostInOrdersHelper(postorder, 0, postorder.size(), inorder, 0, inorder.size(),
-                                             in_entry_idx_map);
-    }
-
-    TreeNode * ReconstructPostInOrdersHelper(const vector<int>& postorder, size_t post_s, size_t post_e,
-                                             const vector<int>& inorder, size_t in_s, size_t in_e,
-                                             const unordered_map<int, size_t>& in_entry_idx_map) {
-        if (post_s == post_e || in_s == in_e) {
-            return nullptr;
-        }
-
-        auto idx = in_entry_idx_map.at(postorder[post_e - 1]);
-        auto left_tree_size = idx - in_s;
-
-        TreeNode *node = new TreeNode(postorder[post_e - 1]);
-        // Recursively builds the left subtree.
-        node->left =ReconstructPostInOrdersHelper(postorder, post_s, post_s + left_tree_size,
-                                                  inorder, in_s, idx, in_entry_idx_map);
-        // Recursively builds the right subtree.
-        node->right = ReconstructPostInOrdersHelper(postorder, post_s + left_tree_size, post_e - 1,
-                                                    inorder, idx + 1, in_e, in_entry_idx_map);
-        return node;
+        unordered_map<int,int> position;
+        for (int i = 0; i < static_cast<int>(inorder.size()); ++i) position[inorder[i]] = i;
+        size_t remaining = postorder.size();
+        auto build = [&](auto&& self, int begin, int end) -> TreeNode* {
+            if (begin == end) return nullptr;
+            const int value = postorder[--remaining];
+            const int split = position.at(value);
+            auto* root = new TreeNode(value);
+            // 倒着消费后序，顺序变成根、右、左，右子树必须先取得自己的根。
+            root->right = self(self, split + 1, end);
+            root->left = self(self, begin, split);
+            return root;
+        };
+        return build(build,0,inorder.size());
     }
 };
 ```
+
+时间复杂度为 **O(n)（平均）**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+中序 [1,2,3] 和后序 [1,3,2] 应还原为根 2，右孩子 3。

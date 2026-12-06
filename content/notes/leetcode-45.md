@@ -21,21 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/j
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int jump(vector<int>& nums) {
-        int jumps = 0, boundary = 0, furthest = 0;
-        for (int i = 0; i + 1 < nums.size(); ++i) {
+        int jumps = 0, endOfLayer = 0, furthest = 0;
+        for (int i = 0; i + 1 < static_cast<int>(nums.size()); ++i) {
             furthest = max(furthest, i + nums[i]);
-            if (i == boundary) {
-                boundary = furthest;
+            // 本层的每个起跳点都已看过，能用下一层最远点作为新边界。
+            if (i == endOfLayer) {
                 ++jumps;
+                endOfLayer = furthest;
             }
         }
+        // 循环在终点前停止，抵达后不额外计一次跳跃。
         return jumps;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,3,1,1,4] 可以走 0→1→4，最少跳两次。

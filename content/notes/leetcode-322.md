@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Coin Change","零钱兑换","322","coin-change","动态规划","Dynamic programming","一维动态规划","1D dynamic programming","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/coin-change/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/coin-change.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/coin-change/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,28 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/coin-change.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n * k), n is the number of coins, k is the amount of money
-// Space: O(k)
-
-// DP solution. (164ms)
 class Solution {
 public:
     int coinChange(vector<int>& coins, int amount) {
-        vector<int> dp(amount + 1, numeric_limits<int>::max());
-        dp[0] = 0;
-        for (int i = 0; i <= amount; ++i) {
-            if (dp[i] != numeric_limits<int>::max()) {
-                for (const auto& coin : coins) {
-                    if (coin <= numeric_limits<int>::max() - i && i + coin <= amount) {
-                        dp[i + coin] = min(dp[i + coin], dp[i] + 1);
-                    }
-                }
+        const int unreachable = amount+1;
+        vector<int> fewest(amount+1,unreachable);
+        fewest[0] = 0;
+        for (int sum = 1; sum <= amount; ++sum) {
+            for (int coin : coins) {
+                // 只从可达的较小金额转移。金额递增，当前币种可以反复使用。
+                if (coin <= sum && fewest[sum-coin] != unreachable)
+                    fewest[sum] = min(fewest[sum],fewest[sum-coin]+1);
             }
         }
-        return dp[amount] == numeric_limits<int>::max() ? -1 : dp[amount];
+        return fewest[amount] == unreachable ? -1 : fewest[amount];
     }
 };
 ```
+
+时间复杂度为 **O(nA)**，额外空间为 **O(A)**，返回结果的空间另计。 n 为币种数，A 为目标金额。
+
+## 用例走读
+
+面值 [2,5] 凑 7 只需两枚，凑 3 不可达，返回 -1。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Valid Parentheses","有效的括号","20","valid-parentheses","栈","Stacks","栈","Stacks","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/valid-parentheses/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-parentheses.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/valid-parentheses/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,32 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/v
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-parentheses.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     bool isValid(string s) {
-        const  unordered_map<char, char> symbol_pair = {{')', '('},
-                                                        {']', '['},
-                                                        {'}', '{'}};
-        stack<char> parentheses;
-        for (const auto& c: s) {
-            const auto& it = symbol_pair.find(c);
-            if (it != symbol_pair.cend()) {
-                if (parentheses.empty() ||
-                    parentheses.top() != it->second) {
-                    return false;
-                }
-                parentheses.pop();
-            } else {
-                parentheses.emplace(c);
+        string expected;
+        for (char ch : s) {
+            // 栈里存的是将来需要读到的右括号，栈顶对应最近尚未闭合的一层。
+            if (ch == '(') expected += ')';
+            else if (ch == '[') expected += ']';
+            else if (ch == '{') expected += '}';
+            else {
+                if (expected.empty() || expected.back() != ch) return false;
+                expected.pop_back();
             }
         }
-        return parentheses.empty();
+        // 扫描结束后若还有期待项，说明至少有一层没合上。
+        return expected.empty();
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+([)] 的符号数量相等，第三个字符却无法匹配栈顶。{[]} 可以配对。

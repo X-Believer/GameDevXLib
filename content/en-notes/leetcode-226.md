@@ -21,17 +21,22 @@ Swap the two children of every node and recurse. An empty subtree returns immedi
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
         if (!root) return nullptr;
-        swap(root->left, root->right);
+        // Swap the children at this node, then mirror the interiors of both resulting subtrees.
+        swap(root->left,root->right);
         invertTree(root->left);
         invertTree(root->right);
         return root;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(h)**, excluding the returned result.
+
+## Walk through a test
+
+After inverting [1,2,3,4], 3 becomes the left child and 4 moves to the lower right.

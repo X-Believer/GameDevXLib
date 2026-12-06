@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Search a 2D Matrix II","搜索二维矩阵 II","240","search-a-2d-matrix-ii","矩阵","Matrices","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/search-a-2d-matrix-ii/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/search-a-2d-matrix-ii.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/search-a-2d-matrix-ii/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -21,37 +21,25 @@ Start at top-right. Move left when the value is too high, and down when it is to
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/search-a-2d-matrix-ii.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(m + n)
-// Space: O(1)
-
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        const int m = matrix.size();
-        if (m == 0) {
-            return false;
+        int row = 0, col = static_cast<int>(matrix[0].size())-1;
+        while (row < static_cast<int>(matrix.size()) && col >= 0) {
+            int current = matrix[row][col];
+            if (current == target) return true;
+            // At the top-right of the remaining region, a high value eliminates a column and a low one eliminates a row.
+            if (current > target) --col;
+            else ++row;
         }
-        const int n = matrix[0].size();
-        if  (n == 0) {
-            return false;
-        }
-        int count = 0;
-
-        int i = 0, j = n - 1;
-        while (i < m && j >= 0) {
-            if (matrix[i][j] == target) {
-                return true;
-            } else if (matrix[i][j] > target) {
-                --j;
-            } else {
-                ++i;
-            }
-        }
-
         return false;
     }
 };
 ```
+
+Time **O(m+n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Searching for 2 in [[1,4],[2,6]] moves left from 4, then down from 1 to the target.

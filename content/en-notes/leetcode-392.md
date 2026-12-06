@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Is Subsequence","判断子序列","392","is-subsequence","双指针","Two pointers","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/is-subsequence/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/is-subsequence.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/is-subsequence/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,30 +21,22 @@ Scan the longer string and greedily match the next required character. Choosing 
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/is-subsequence.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-// Greedy solution.
 class Solution {
 public:
     bool isSubsequence(string s, string t) {
-        if (s.empty()) {
-            return true;
+        size_t matched = 0;
+        for (char ch : t) {
+            // Match at the earliest usable position to leave the longest possible suffix for the remaining letters.
+            if (matched < s.size() && ch == s[matched]) ++matched;
         }
-
-        int i = 0;
-        for (const auto& c : t) {
-            if (c == s[i]) {
-                ++i;
-            }
-            if (i == s.length()) {
-                break;
-            }
-        }
-        return i == s.length();
+        return matched == s.size();
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+ace is a subsequence of abcde, while aec breaks relative order.

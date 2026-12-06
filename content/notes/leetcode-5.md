@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Palindromic Substring","最长回文子串","5","longest-palindromic-substring","多维动态规划","Multidimensional DP","多维动态规划","Multidimensional DP","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-palindromic-substring/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-palindromic-substring.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-palindromic-substring/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,64 +17,41 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## 解题思路
 
-把偶数和奇数长度回文统一到同一组中心，用已经探明的回文右边界及镜像半径跳过已知字符。扩展越过当前最右边界时才推进这个边界，这是 Manacher 线性扫描的关键。
+把每个字符以及相邻字符之间的空隙都当作中心，然后向两侧比较。像 cbbd 这样的字符串只在空隙处能扩出偶数长度的回文。一次扩展结束时，两个指针刚好停在回文外侧，因此起点是左边界加一，长度是右边界减左边界再减一。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-palindromic-substring.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
-// Manacher's Algorithm.
 class Solution {
 public:
     string longestPalindrome(string s) {
-        string T = preProcess(s);
-        const int n = T.length();
-        vector<int> P(n);
-        int C = 0, R = 0;
-        for (int i = 1; i < n - 1; ++i) {
-            int i_mirror = 2 * C - i; // equals to i' = C - (i-C)
-
-            P[i] = (R > i) ? min(R - i, P[i_mirror]) : 0;
-
-            // Attempt to expand palindrome centered at i
-            while (T[i + 1 + P[i]] == T[i - 1 - P[i]]) {
-                ++P[i];
+        const int n = s.size();
+        int start = 0;
+        int bestLength = 0;
+        auto expand = [&](int left, int right) {
+            // left 和 right 指向这轮待比较的新字符，越界或不相等时结束。
+            while (left >= 0 && right < n && s[left] == s[right]) {
+                --left;
+                ++right;
             }
-
-            // If palindrome centered at i expands the past R,
-            // adjust center based on expanded palindrome.
-            if (i + P[i] > R) {
-                C = i;
-                R = i + P[i];
+            // 两端都停在回文区间外，开区间 (left,right) 中恰有 right-left-1 个字符。
+            const int length = right - left - 1;
+            if (length > bestLength) {
+                bestLength = length;
+                start = left + 1;
             }
+        };
+        for (int i = 0; i < n; ++i) {
+            expand(i, i);        // 奇数长度以一个字符为中心。
+            expand(i, i + 1);    // 偶数长度以两字符之间为中心。
         }
-
-        // Find the maximum element in P.
-        int max_i = 0;
-        for (int i = 1; i < n - 1; ++i) {
-            if (P[i] > P[max_i]) {
-                max_i = i;
-            }
-        }
-
-        return s.substr((max_i - P[max_i]) / 2, P[max_i]);
-    }
-
-private:
-    string preProcess(const string& s) {
-        if (s.empty()) {
-            return "^$";
-        }
-        string ret = "^";
-        for (int i = 0; i < s.length(); ++i) {
-            ret += "#" + s.substr(i, 1);
-        }
-        ret += "#$";
-        return ret;
+        return s.substr(start, bestLength);
     }
 };
 ```
+
+时间复杂度为 **O(n²)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+在 cbbd 中最长回文是 bb，中心落在两个 b 之间。

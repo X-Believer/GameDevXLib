@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Lowest Common Ancestor of a Binary Tree","二叉树的最近公共祖先","236","lowest-common-ancestor-of-a-binary-tree","二叉树","Binary trees","二叉树","Binary trees","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/lowest-common-ancestor-of-a-binary-tree.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,36 +21,23 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/lowest-common-ancestor-of-a-binary-tree.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(h)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        if (!root || root == p || root == q) {
-            return root;
-        }
-        TreeNode *left = lowestCommonAncestor(root->left, p, q);
-        TreeNode *right = lowestCommonAncestor(root->right, p, q);
-         // 1. If the current subtree contains both p and q,
-         //    return their LCA.
-         // 2. If only one of them is in that subtree,
-         //    return that one of them.
-         // 3. If neither of them is in that subtree,
-         //    return the node of that subtree.
-        return left ? (right ? root : left) : right;
+        // 一个目标本身也可以是祖先，命中时让该节点直接随递归返回。
+        if (!root || root == p || root == q) return root;
+        auto* left = lowestCommonAncestor(root->left,p,q);
+        auto* right = lowestCommonAncestor(root->right,p,q);
+        // 两侧都有命中时，首次把目标分到不同子树的这个节点就是答案。
+        if (left && right) return root;
+        return left ? left : right;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+根 3 的左孩子 5 同时是节点 6 的父节点。查询 5 和 6 应返回 5。

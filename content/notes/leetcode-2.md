@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Add Two Numbers","两数相加","2","add-two-numbers","链表","Linked lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/add-two-numbers/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/add-two-numbers.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/add-two-numbers/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,38 +21,36 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/a
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/add-two-numbers.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        ListNode dummy{0};
-        auto curr = &dummy;
-
-        auto carry = 0;
-        while (l1 || l2 || carry) {
-            auto a = l1? l1->val : 0, b = l2? l2->val : 0;
-            auto val = carry + a + b;
-            curr->next = new ListNode(val % 10);
-            carry = val / 10;
-            l1 = l1 ? l1->next : nullptr;
-            l2 = l2 ? l2->next : nullptr;
-            curr = curr->next;
+    ListNode* addTwoNumbers(ListNode* first, ListNode* second) {
+        ListNode result;
+        ListNode* tail = &result;
+        int carry = 0;
+        // 链表从个位开始。较短的链走空后，其余位按 0 计算。
+        while (first || second || carry) {
+            int column = carry;
+            if (first) {
+                column += first->val;
+                first = first->next;
+            }
+            if (second) {
+                column += second->val;
+                second = second->next;
+            }
+            tail->next = new ListNode(column % 10);
+            tail = tail->next;
+            // 两条输入链都结束后，carry 仍可能让循环再写一位。
+            carry = column / 10;
         }
-
-        return dummy.next;
+        return result.next;
     }
 };
 ```
+
+时间复杂度为 **O(m+n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+用按低位到高位存放的 [9,9] 和 [1] 相加。末尾的进位要独立生成节点，返回 [0,0,1]。

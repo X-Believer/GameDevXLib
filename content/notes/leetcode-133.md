@@ -21,23 +21,35 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     Node* cloneGraph(Node* node) {
-        unordered_map<Node*, Node*> copies;
-        auto clone = [&](auto&& self, Node* original) -> Node* {
-            if (!original) return nullptr;
-            if (auto it = copies.find(original); it != copies.end()) return it->second;
-            auto* copy = new Node(original->val);
-            copies.emplace(original, copy);
-            for (auto* neighbor : original->neighbors)
-                copy->neighbors.push_back(self(self, neighbor));
-            return copy;
-        };
-        return clone(clone, node);
+        if (!node) return nullptr;
+        unordered_map<Node*,Node*> clones{{node,new Node(node->val)}};
+        queue<Node*> waiting;
+        waiting.push(node);
+        while (!waiting.empty()) {
+            Node* src = waiting.front();
+            waiting.pop();
+            Node* target = clones.at(src);
+            for (Node* neighbor : src->neighbors) {
+                auto [found,newEntry] = clones.try_emplace(neighbor,nullptr);
+                if (newEntry) {
+                    // 先登记副本，再把原节点入队展开邻居，环不会重复创建同一节点。
+                    found->second = new Node(neighbor->val);
+                    waiting.push(neighbor);
+                }
+                target->neighbors.push_back(found->second);
+            }
+        }
+        return clones.at(node);
     }
 };
 ```
+
+时间复杂度为 **O(V+E)（平均）**，额外空间为 **O(V)**，返回结果的空间另计。 V 为节点数，E 为边数。原图用邻接表表示。
+
+## 用例走读
+
+两个互相连接的节点复制后也应形成环，副本回边指向新根节点。

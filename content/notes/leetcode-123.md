@@ -21,21 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/b
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int buyFirst = -prices[0], buySecond = -prices[0];
-        int sellFirst = 0, sellSecond = 0;
+        int buyOne = -prices.front(), sellOne = 0;
+        int buyTwo = -prices.front(), sellTwo = 0;
         for (int price : prices) {
-            sellSecond = max(sellSecond, buySecond + price);
-            buySecond = max(buySecond, sellFirst - price);
-            sellFirst = max(sellFirst, buyFirst + price);
-            buyFirst = max(buyFirst, -price);
+            // 从交易链后端更新，每个买入或卖出状态只读取上一日的前驱状态。
+            sellTwo = max(sellTwo, buyTwo + price);
+            buyTwo = max(buyTwo, sellOne - price);
+            sellOne = max(sellOne, buyOne + price);
+            buyOne = max(buyOne, -price);
         }
-        return sellSecond;
+        // 初始两种卖出余额为零，允许最终只完成一笔交易或完全不交易。
+        return sellTwo;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[3,3,5,0,0,3,1,4] 的两笔交易合计可赚 6。

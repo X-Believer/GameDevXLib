@@ -21,21 +21,28 @@ Add each cell's cost to the cheaper of its two possible predecessors. The first 
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int minPathSum(vector<vector<int>>& grid) {
-        vector<int> costs(grid[0].size(), numeric_limits<int>::max());
-        costs[0] = 0;
-        for (const auto& row : grid) {
-            for (int col = 0; col < row.size(); ++col) {
-                if (col) costs[col] = min(costs[col], costs[col - 1]);
-                costs[col] += row[col];
-            }
+        const size_t cols = grid.front().size();
+        vector<int> cost(cols);
+        for (size_t c = 0; c < cols; ++c) {
+            // Seed with prefix sums because the first row can only be reached from the left.
+            cost[c] = grid[0][c] + (c ? cost[c - 1] : 0);
         }
-        return costs.back();
+        for (size_t r = 1; r < grid.size(); ++r) {
+            cost[0] += grid[r][0];
+            // cost[c] represents above, while cost[c-1] already represents the left cell.
+            for (size_t c = 1; c < cols; ++c) cost[c] = grid[r][c] + min(cost[c], cost[c - 1]);
+        }
+        return cost.back();
     }
 };
 ```
+
+Time **O(mn)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+In [[1,9],[2,3]], go down first for a total cost of 6.

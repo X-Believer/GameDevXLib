@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["3Sum","三数之和","15","3sum","双指针","Two pointers","双指针","Two pointers","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/3sum/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/3sum.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/3sum/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,37 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/3
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/3sum.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n^2)
-// Space: O(1)
-
 class Solution {
 public:
-    vector<vector<int>> threeSum(vector<int> &nums) {
-        sort(begin(nums), end(nums));
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
         vector<vector<int>> result;
-        for (int i = size(nums) - 1; i >= 2; --i) {
-            if (i + 1 < size(nums) && nums[i] == nums[i + 1]) {
-                continue;
-            }
-            const auto& target = -nums[i];
-            int left = 0, right = i - 1;
+        const int n = nums.size();
+        for (int i = 0; i + 2 < n && nums[i] <= 0; ++i) {
+            if (i && nums[i] == nums[i - 1]) continue;
+            int left = i + 1, right = n - 1;
             while (left < right) {
-                if (nums[left] + nums[right] < target) {
-                    ++left;
-                } else if (nums[left] + nums[right] > target) {
-                    --right;
-                } else {
-                    result.push_back({nums[left], nums[right], nums[i]});
-                    ++left; --right;
-                    while (left < right && nums[left] == nums[left - 1]) {
-                        ++left;
-                    }
-                    while (left < right && nums[right] == nums[right + 1]) {
-                        --right;
-                    }
+                const long long sum = static_cast<long long>(nums[i]) + nums[left] + nums[right];
+                // 排序保证移动左端只会让和增大，移动右端只会让和减小。
+                if (sum < 0) ++left;
+                else if (sum > 0) --right;
+                else {
+                    result.push_back({nums[i], nums[left], nums[right]});
+                    const int a = nums[left], b = nums[right];
+                    // 记住刚命中的值，跳过相同值，避免写出同一组三元组。
+                    while (left < right && nums[left] == a) ++left;
+                    while (left < right && nums[right] == b) --right;
                 }
             }
         }
@@ -59,3 +49,9 @@ public:
     }
 };
 ```
+
+时间复杂度为 **O(n²)**，额外空间为 **O(log n)**，返回结果的空间另计。
+
+## 用例走读
+
+[0,0,0,0] 有多个下标组合，结果里只能出现一次 [0,0,0]。

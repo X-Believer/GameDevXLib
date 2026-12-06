@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Summary Ranges","汇总区间","228","summary-ranges","区间","Intervals","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/summary-ranges/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/summary-ranges.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/summary-ranges/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,37 +21,27 @@ Track each run's start and end, emitting at the next gap. Widen the comparison t
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/summary-ranges.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<string> summaryRanges(vector<int>& nums) {
-        vector<string> ranges;
-        if (nums.empty()) {
-            return ranges;
+        vector<string> result;
+        for (size_t begin = 0; begin < nums.size();) {
+            size_t end = begin;
+            // Widen before adding one so the endpoint comparison handles integer limits.
+            while (end+1 < nums.size() && static_cast<long long>(nums[end])+1 == nums[end+1]) ++end;
+            string range = to_string(nums[begin]);
+            if (end != begin) range += "->" + to_string(nums[end]);
+            result.push_back(move(range));
+            begin = end+1;
         }
-
-        int start = nums[0], end = nums[0];
-        for (int i = 1; i <= nums.size(); ++i) {
-            if (i < nums.size() && nums[i] == end + 1) {
-                end = nums[i];
-            } else  {
-                auto&& range = to_string(start);
-                if (start != end) {
-                    range.append("->" + to_string(end));
-                }
-                ranges.emplace_back(range);
-                if (i < nums.size()) {
-                    start = end = nums[i];
-                }
-            }
-        }
-
-        return ranges;
+        return result;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+[-2,-1,1,2,4] splits after -1 and 2, giving -2->-1, 1->2, and 4.

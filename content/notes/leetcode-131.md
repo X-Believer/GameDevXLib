@@ -21,35 +21,41 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     vector<vector<string>> partition(string s) {
-        int n = s.size();
-        vector<vector<bool>> pal(n, vector<bool>(n));
-        for (int left = n - 1; left >= 0; --left) {
+        const int n = s.size();
+        vector<vector<bool>> palindrome(n, vector<bool>(n));
+        for (int left = n-1; left >= 0; --left) {
+            // 去掉两端后的区间位于更靠下一行，倒序准备 left 可让它先算好。
             for (int right = left; right < n; ++right)
-                pal[left][right] = s[left] == s[right] &&
-                                   (right - left <= 1 || pal[left + 1][right - 1]);
+                palindrome[left][right] = s[left] == s[right] &&
+                                         (right-left < 2 || palindrome[left+1][right-1]);
         }
-        vector<string> path;
-        vector<vector<string>> answers;
-        auto split = [&](auto&& self, int left) -> void {
+        vector<vector<string>> result;
+        vector<string> parts;
+        auto split = [&](auto&& self,int left) -> void {
             if (left == n) {
-                answers.push_back(path);
+                result.push_back(parts);
                 return;
             }
             for (int end = left; end < n; ++end) {
-                if (!pal[left][end]) continue;
-                path.push_back(s.substr(left, end - left + 1));
-                self(self, end + 1);
-                path.pop_back();
+                if (!palindrome[left][end]) continue;
+                // 递归返回后移除这段，才能从同一个起点尝试其它长度。
+                parts.push_back(s.substr(left,end-left+1));
+                self(self,end+1);
+                parts.pop_back();
             }
         };
-        split(split, 0);
-        return answers;
+        split(split,0);
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(n²+n·2ⁿ)**，额外空间为 **O(n²)**，返回结果的空间另计。
+
+## 用例走读
+
+aab 的合法切分为 [a,a,b] 和 [aa,b]，ab 当作一段时会在表中被排除。

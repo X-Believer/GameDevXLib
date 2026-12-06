@@ -21,36 +21,40 @@ Use a trie. A literal follows one edge and a dot tries existing children. A matc
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class WordDictionary {
-    struct Trie {
-        array<unique_ptr<Trie>, 26> children;
-        bool word = false;
+    struct Entry {
+        array<unique_ptr<Entry>,26> next{};
+        bool terminal = false;
     };
-    Trie root;
+    Entry root;
+
+    static bool match(const Entry* entry,string_view word,size_t i) {
+        if (!entry) return false;
+        // After the entire pattern is consumed, only a terminal node makes it a word.
+        if (i == word.size()) return entry->terminal;
+        if (word[i] != '.') return match(entry->next[word[i]-'a'].get(),word,i+1);
+        // A dot consumes exactly one character and tries existing branches.
+        for (const auto& child : entry->next) if (child && match(child.get(),word,i+1)) return true;
+        return false;
+    }
 public:
     void addWord(string word) {
-        auto* node = &root;
-        for (char c : word) {
-            auto& child = node->children[c - 'a'];
-            if (!child) child = make_unique<Trie>();
-            node = child.get();
+        Entry* entry = &root;
+        for (char ch : word) {
+            auto& next = entry->next[ch-'a'];
+            if (!next) next = make_unique<Entry>();
+            entry = next.get();
         }
-        node->word = true;
+        entry->terminal = true;
     }
 
-    bool search(string word) {
-        auto match = [&](auto&& self, const Trie* node, int i) -> bool {
-            if (!node) return false;
-            if (i == word.size()) return node->word;
-            if (word[i] != '.') return self(self, node->children[word[i] - 'a'].get(), i + 1);
-            for (const auto& child : node->children)
-                if (self(self, child.get(), i + 1)) return true;
-            return false;
-        };
-        return match(match, &root, 0);
-    }
+    bool search(string word) { return match(&root,word,0); }
 };
 ```
+
+Time **O(L) add, worst-case O(min(T, L·26ʷ)) search**. Auxiliary space **O(T+L)**, excluding the returned result. L is the query length, w its wildcard count, and T the trie node count. Existing branches also bound how many nodes a search can visit.
+
+## Walk through a test
+
+After adding badge, b.d.e matches, but b.d. consumes only four letters and fails.

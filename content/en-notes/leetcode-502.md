@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["IPO","IPO","502","ipo","堆","Heaps","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/ipo/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/ipo.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/ipo/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,33 +21,30 @@ Scan projects by requirement and queue affordable profits in a max-heap. Each ro
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/ipo.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(nlogn)
-// Space: O(n)
-
 class Solution {
 public:
-    int findMaximizedCapital(int k, int W, vector<int>& Profits, vector<int>& Capital) {
-        vector<pair<int, int>> future;
-        for (int i = 0; i < Profits.size(); ++i) {
-            future.emplace_back(Capital[i], Profits[i]);
+    int findMaximizedCapital(int k, int capital, vector<int>& profits, vector<int>& required) {
+        vector<pair<int,int>> projects;
+        for (size_t i = 0; i < profits.size(); ++i) projects.emplace_back(required[i],profits[i]);
+        sort(projects.begin(),projects.end());
+        priority_queue<int> eligible;
+        size_t next = 0;
+        for (int attempt = 0; attempt < k; ++attempt) {
+            // Add newly affordable projects to the max heap. Previously eligible projects stay affordable.
+            while (next < projects.size() && projects[next].first <= capital) eligible.push(projects[next++].second);
+            if (eligible.empty()) break;
+            // Use the highest affordable profit to maximize funding available next round.
+            capital += eligible.top();
+            eligible.pop();
         }
-        sort(future.begin(), future.end(), greater<pair<int, int>>());
-
-        priority_queue<int> curr;
-        while (k--) {
-            while (!future.empty() && future.back().first <= W) {
-                curr.emplace(future.back().second);
-                future.pop_back();
-            }
-            if (!curr.empty()) {
-                W += curr.top();
-                curr.pop();
-            }
-        }
-        return W;
+        return capital;
     }
 };
 ```
+
+Time **O((n+k) log(n+1))**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+Starting with zero capital, take the profit-1 project first, then the profit-3 project unlocked at capital 1.

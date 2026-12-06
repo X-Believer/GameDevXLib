@@ -21,26 +21,32 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/f
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     vector<vector<int>> kSmallestPairs(vector<int>& a, vector<int>& b, int k) {
+        using Cursor = tuple<long long,int,int>;
+        priority_queue<Cursor,vector<Cursor>,greater<Cursor>> queue;
         if (a.empty() || b.empty() || k <= 0) return {};
-        using Pair = tuple<long long, int, int>;
-        priority_queue<Pair, vector<Pair>, greater<Pair>> rows;
-        for (int i = 0; i < min(k, static_cast<int>(a.size())); ++i)
-            rows.emplace(static_cast<long long>(a[i]) + b[0], i, 0);
-        vector<vector<int>> answers;
-        while (k-- > 0 && !rows.empty()) {
-            auto [sum, i, j] = rows.top();
-            rows.pop();
-            answers.push_back({a[i], b[j]});
-            if (j + 1 < b.size())
-                rows.emplace(static_cast<long long>(a[i]) + b[j + 1], i, j + 1);
+        // 固定 a[i] 后，一行已按和升序。第 k 行以后的首项前面至少已有 k 个同样小的候选。
+        for (int i = 0; i < min(k,static_cast<int>(a.size())); ++i)
+            queue.emplace(static_cast<long long>(a[i])+b[0],i,0);
+        vector<vector<int>> answer;
+        while (k-- > 0 && !queue.empty()) {
+            const auto [sum,i,j] = queue.top();
+            queue.pop();
+            answer.push_back({a[i],b[j]});
+            // 堆中每一行只保留最先尚未消费的配对。
+            if (j+1 < static_cast<int>(b.size()))
+                queue.emplace(static_cast<long long>(a[i])+b[j+1],i,j+1);
         }
-        return answers;
+        return answer;
     }
 };
 ```
+
+时间复杂度为 **O(k log(min(m,k)+1))**，额外空间为 **O(min(m,k))**，返回结果的空间另计。 m 为第一个数组长度，堆最多保留 min(m,k) 行的头部。
+
+## 用例走读
+
+从 [1,7] 和 [2,4] 取和最小的三对，应先取完第一行 [1,2]、[1,4]，再取 [7,2]。

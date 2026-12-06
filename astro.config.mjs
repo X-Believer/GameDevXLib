@@ -8,7 +8,7 @@ const base = root + (english ? '/en' : '');
 function projectLinks() {
   function visit(node, seen) {
     if (['link', 'image', 'definition'].includes(node.type) && /^\/(?!\/)/.test(node.url)) {
-      node.url = (/^\/(?:rhine|social|licenses)\/|\.(?:zip|svg|png|jpe?g|webp|json|py)(?:[?#]|$)/i.test(node.url) ? root : base) + node.url;
+      node.url = (/^\/(?:rhine|social)\/|\.(?:zip|svg|png|jpe?g|webp|json|py)(?:[?#]|$)/i.test(node.url) ? root : base) + node.url;
     }
     if (node.type === 'html') {
       // Figures in the original Markdown refer to the shared lab captures.

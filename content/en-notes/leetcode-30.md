@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Substring with Concatenation of All Words","串联所有单词的子串","30","substring-with-concatenation-of-all-words","滑动窗口","Sliding window","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/substring-with-concatenation-of-all-words/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/substring-with-concatenation-of-all-words.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/substring-with-concatenation-of-all-words/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,55 +21,47 @@ Run a word-sized sliding window for each offset modulo word length. Reset on unk
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/substring-with-concatenation-of-all-words.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O((m + n) * k), m is the length of the string,
-//                        n is the size of the dictionary,
-//                        k is the length of each word
-// Space: O(n * k)
-
-// Sliding window solution.
 class Solution {
 public:
     vector<int> findSubstring(string s, vector<string>& words) {
-        if (words.empty()) {
-            return {};
-        }
+        const int width = words.front().size(), count = words.size(), n = s.size();
+        const string_view text(s);
+        unordered_map<string_view, int> required;
+        for (const auto& word : words) ++required[word];
 
-        vector<int> result;
-        const int m = s.length(), n = words.size(), k = words.front().length();
-        if (m < n * k) {
-            return result;
-        }
-
-        unordered_map<string, int> lookup;
-        for (const auto& word : words) {
-            ++lookup[word];                        // Space: O(n * k)
-        }
-        for (int i = 0; i < k; ++i) {              // Time:  O(k)
-            unordered_map<string, int> tmp;
-            for (int j = i, left = i, count = 0; j <= m - k; j += k) {  // Time:  O(m / k)
-                const auto& str = s.substr(j, k);  // Time:  O(k)
-                if (lookup.count(str)) {
-                    ++tmp[str];
-                    ++count;
-                    while (tmp[str] > lookup[str]) {
-                        --tmp[s.substr(left, k)];
-                        --count;
-                        left += k;
-                    }
-                    if (count == n) {
-                        result.emplace_back(left);
-                    }
-                } else {
-                    tmp.clear();
-                    count = 0;
-                    left = j + k;
+        vector<int> starts;
+        // Group starts by their offset modulo the word width, then advance one word per step.
+        for (int offset = 0; offset < width && offset + width * count <= n; ++offset) {
+            unordered_map<string_view, int> used;
+            int left = offset, size = 0;
+            for (int right = offset; right + width <= n; right += width) {
+                const auto word = text.substr(right, width);
+                const auto need = required.find(word);
+                if (need == required.end()) {
+                    used.clear();
+                    left = right + width;
+                    size = 0;
+                    continue;
                 }
+                ++used[word];
+                ++size;
+                // Only the new word can exceed its quota. Shrink until it fits again.
+                while (used[word] > need->second) {
+                    --used[text.substr(left, width)];
+                    left += width;
+                    --size;
+                }
+                if (size == count) starts.push_back(left);
             }
         }
-        return result;
+        return starts;
     }
 };
 ```
+
+Time **O((n+k)w) expected**. Auxiliary space **O(k)**, excluding the returned result. n is the text length, k the word count, and w their common width. A view avoids copying, but hashing still reads w characters.
+
+## Walk through a test
+
+Searching foofoofoobar for foo and bar forces earlier foo tokens out. Only index 6 matches.

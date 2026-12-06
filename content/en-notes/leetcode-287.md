@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Find the Duplicate Number","寻找重复数","287","find-the-duplicate-number","技巧","Techniques","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/find-the-duplicate-number/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-the-duplicate-number.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/find-the-duplicate-number/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -17,33 +17,28 @@ Find the repeated number without modifying the array, where values can serve as 
 
 ## Approach
 
-Treat each value as a successor. Floyd's two phases find the cycle entry shared by two predecessors.
+Treat each value as a successor index. Since no value is zero, the starting index lies outside the cycle. The entry has both an incoming edge from outside and one from within, identifying the repeated value. After the first Floyd meeting, move one pointer from zero and one from the meeting point at equal speed.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-the-duplicate-number.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-// Two pointers method, same as Linked List Cycle II.
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        int slow = nums[0];
-        int fast = nums[nums[0]];
-        while (slow != fast) {
+        int slow = 0, fast = 0;
+        // Every value is a valid successor. Starting outside the cycle at 0, the entry has two incoming routes.
+        do {
             slow = nums[slow];
             fast = nums[nums[fast]];
-        }
-
-        fast = 0;
-        while (slow != fast) {
-            slow = nums[slow];
-            fast = nums[fast];
-        }
-        return slow;
+        } while (slow != fast);
+        for (int fromStart = 0; ; fromStart = nums[fromStart], slow = nums[slow])
+            if (fromStart == slow) return fromStart;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Starting at index 0 in [1,3,4,2,2] enters the 2-to-4 cycle at 2.

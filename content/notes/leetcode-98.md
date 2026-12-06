@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Validate Binary Search Tree","验证二叉搜索树","98","validate-binary-search-tree","二叉树","Binary trees","二叉搜索树","Binary search trees","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/validate-binary-search-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/validate-binary-search-tree.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/validate-binary-search-tree/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,59 +17,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/v
 
 ## 解题思路
 
-中序遍历必须严格递增，等值也不允许。若用边界法，就将祖先给出的上下界一起传下去，只比父子会漏掉跨一层的违规。
+每个递归位置都带着祖先限定的开区间。进入左子树时收紧上界，进入右子树时收紧下界，两条边界必须一直传下去。这样即使某个节点满足与父节点的大小关系，只要越过更早的祖先限制，一样会被检出。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/validate-binary-search-tree.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
-
-// Morris Traversal
 class Solution {
 public:
     bool isValidBST(TreeNode* root) {
-        TreeNode *prev = nullptr;
-        TreeNode *curr = root;
-        while (curr) {
-            if (!curr->left) {
-                if (prev && prev->val >= curr->val) {
-                    return false;
-                }
-                prev = curr;
-                curr = curr->right;
-            } else {
-                TreeNode *node = curr->left;
-                while (node->right && node->right != curr) {
-                    node = node->right;
-                }
-                if (!node->right) {
-                    node->right = curr;
-                    curr = curr->left;
-                } else {
-                    if (prev && prev->val >= curr->val) {
-                        return false;
-                    }
-                    prev = curr;
-                    node->right = nullptr;
-                    curr = curr->right;
-                }
-            }
-        }
-
-        return true;
+        auto check = [&](auto&& self, TreeNode* node, long long low, long long high) -> bool {
+            if (!node) return true;
+            // 上下界来自祖先，节点即使和父节点关系正确，也可能越过更早的一条边界。
+            if (node->val <= low || node->val >= high) return false;
+            return self(self, node->left, low, node->val) && self(self, node->right, node->val, high);
+        };
+        // 使用更宽的开区间，允许合法节点本身取 INT_MIN 或 INT_MAX。
+        return check(check,root,LLONG_MIN,LLONG_MAX);
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+[5,1,7,null,null,4,9] 中的 4 小于根 5，却落在其右子树，整棵树应判为非法。

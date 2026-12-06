@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Move Zeroes","移动零","283","move-zeroes","双指针","Two pointers","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/move-zeroes/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/move-zeroes.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/move-zeroes/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,21 +21,23 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/move-zeroes.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
-        int pos = 0;
-        for (auto& num : nums) {
-            if (num) {
-                swap(nums[pos++], num);
-            }
+        size_t write = 0;
+        for (int value : nums) {
+            // 顺着扫描顺序密排非零值，保住它们的原始先后关系。
+            if (value) nums[write++] = value;
         }
+        // 未写入的尾部仍可能有重复的旧值，统一填成零。
+        fill(nums.begin()+write,nums.end(),0);
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[0,3,0,1,0] 要保留 3 在 1 前面，得到 [3,1,0,0,0]。

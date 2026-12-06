@@ -21,35 +21,41 @@ Try each segment end from the current start and recurse only through palindromes
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     vector<vector<string>> partition(string s) {
-        int n = s.size();
-        vector<vector<bool>> pal(n, vector<bool>(n));
-        for (int left = n - 1; left >= 0; --left) {
+        const int n = s.size();
+        vector<vector<bool>> palindrome(n, vector<bool>(n));
+        for (int left = n-1; left >= 0; --left) {
+            // Descending left endpoints ensure the inner range is filled before it is needed.
             for (int right = left; right < n; ++right)
-                pal[left][right] = s[left] == s[right] &&
-                                   (right - left <= 1 || pal[left + 1][right - 1]);
+                palindrome[left][right] = s[left] == s[right] &&
+                                         (right-left < 2 || palindrome[left+1][right-1]);
         }
-        vector<string> path;
-        vector<vector<string>> answers;
-        auto split = [&](auto&& self, int left) -> void {
+        vector<vector<string>> result;
+        vector<string> parts;
+        auto split = [&](auto&& self,int left) -> void {
             if (left == n) {
-                answers.push_back(path);
+                result.push_back(parts);
                 return;
             }
             for (int end = left; end < n; ++end) {
-                if (!pal[left][end]) continue;
-                path.push_back(s.substr(left, end - left + 1));
-                self(self, end + 1);
-                path.pop_back();
+                if (!palindrome[left][end]) continue;
+                // Remove this piece on return before trying another length from the same start.
+                parts.push_back(s.substr(left,end-left+1));
+                self(self,end+1);
+                parts.pop_back();
             }
         };
-        split(split, 0);
-        return answers;
+        split(split,0);
+        return result;
     }
 };
 ```
+
+Time **O(n²+n·2ⁿ)**. Auxiliary space **O(n²)**, excluding the returned result.
+
+## Walk through a test
+
+aab splits into [a,a,b] and [aa,b]. The lookup table rejects ab as a segment.

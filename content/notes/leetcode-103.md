@@ -21,30 +21,33 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/b
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
-        if (!root) return {};
-        queue<TreeNode*> pending;
-        pending.push(root);
-        vector<vector<int>> levels;
-        while (!pending.empty()) {
-            int size = pending.size();
-            bool reverseOrder = levels.size() % 2;
-            vector<int> values(size);
-            for (int i = 0; i < size; ++i) {
-                auto* node = pending.front();
-                pending.pop();
-                values[reverseOrder ? size - 1 - i : i] = node->val;
-                if (node->left) pending.push(node->left);
-                if (node->right) pending.push(node->right);
+        vector<vector<int>> result;
+        if (!root) return result;
+        vector<TreeNode*> layer{root};
+        while (!layer.empty()) {
+            vector<TreeNode*> next;
+            vector<int> values(layer.size());
+            for (size_t i = 0; i < layer.size(); ++i) {
+                auto* node = layer[i];
+                // 只翻转这一层写到结果的位置，下一层的左右遍历顺序保持一致。
+                values[result.size() % 2 ? layer.size() - 1 - i : i] = node->val;
+                if (node->left) next.push_back(node->left);
+                if (node->right) next.push_back(node->right);
             }
-            levels.push_back(move(values));
+            result.push_back(move(values));
+            layer = move(next);
         }
-        return levels;
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(w)**，返回结果的空间另计。 w 为树的最大层宽。当前层和待处理层均以节点指针保存。
+
+## 用例走读
+
+[1,2,3,4,5] 的第二层写为 [3,2]，第三层仍写 [4,5]。

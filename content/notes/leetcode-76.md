@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Minimum Window Substring","最小覆盖子串","76","minimum-window-substring","子串","Substrings","滑动窗口","Sliding window","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/minimum-window-substring/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/minimum-window-substring.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/minimum-window-substring/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,35 +21,33 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/minimum-window-substring.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(k)
-
 class Solution {
 public:
     string minWindow(string s, string t) {
-        unordered_map<int, int> count;
-        for (const auto& c : t) {
-            ++count[c];
-        }
-        int remain = t.length();
-        int left = -1, right = -1;
-        for (int i = 0, j = 0; j < s.length(); ++j) {
-            remain -= count[s[j]]-- > 0;
-            if (remain) {
-                continue;
-            }
-            while (count[s[i]] < 0) {
-                ++count[s[i++]];
-            }
-            if (right == -1 || j - i + 1 < right - left + 1) {
-                left = i;
-                right = j;
+        if (t.empty()) return {};
+        array<int, 256> deficit{};
+        for (unsigned char ch : t) ++deficit[ch];
+        size_t missing = t.size(), left = 0, start = 0, length = s.size() + 1;
+        for (size_t right = 0; right < s.size(); ++right) {
+            // deficit 可以为负，表示窗口正好还保有额外的同类字符。
+            if (deficit[static_cast<unsigned char>(s[right])]-- > 0) --missing;
+            while (!missing) {
+                if (right - left + 1 < length) {
+                    start = left;
+                    length = right - left + 1;
+                }
+                // 舍掉多余字符无需补回。移除必需项才会令窗口失效。
+                if (++deficit[static_cast<unsigned char>(s[left++])] > 0) ++missing;
             }
         }
-        return left >= 0 ? s.substr(left, right - left + 1) : "";
+        return length <= s.size() ? s.substr(start, length) : "";
     }
 };
 ```
+
+时间复杂度为 **O(n+m)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+从 ABAAC 中找包含两次 A 和一次 C 的最短串，答案为 AAC。

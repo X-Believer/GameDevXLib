@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Daily Temperatures","每日温度","739","daily-temperatures","栈","Stacks","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/daily-temperatures/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/daily-temperatures.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/daily-temperatures/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,26 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/d
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/daily-temperatures.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     vector<int> dailyTemperatures(vector<int>& temperatures) {
-        vector<int> result(temperatures.size());
-        stack<int> stk;
-        for (int i = 0; i < temperatures.size(); ++i) {
-            while (!stk.empty() &&
-                   temperatures[stk.top()] < temperatures[i]) {
-                const auto idx = stk.top(); stk.pop();
-                result[idx] = i - idx;
+        vector<int> waits(temperatures.size());
+        vector<int> pending;
+        for (int today = 0; today < static_cast<int>(temperatures.size()); ++today) {
+            // 严格升温才有答案。温度相同的日期仍保留在栈上等待。
+            while (!pending.empty() && temperatures[today] > temperatures[pending.back()]) {
+                const int then = pending.back();
+                pending.pop_back();
+                waits[then] = today-then;
             }
-            stk.emplace(i);
+            pending.push_back(today);
         }
-        return result;
+        return waits;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[70,70,71] 中两个 70 分别还需等 2 和 1 天，最后一天没有后续。

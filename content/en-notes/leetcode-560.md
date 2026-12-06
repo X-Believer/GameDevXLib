@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Subarray Sum Equals K","和为 K 的子数组","560","subarray-sum-equals-k","子串","Substrings","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/subarray-sum-equals-k/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/subarray-sum-equals-k.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/subarray-sum-equals-k/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -21,25 +21,27 @@ Look up the prior prefix matching the current sum minus K before inserting the c
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/subarray-sum-equals-k.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
-        auto result{0};
-        auto accumulated_sum{0};
-        unordered_map<int, int> lookup;
-        ++lookup[0];
-        for (const auto& num : nums) {
-            accumulated_sum += num;
-            result += lookup[accumulated_sum - k];
-            ++lookup[accumulated_sum];
+        unordered_map<long long,int> prior{{0,1}};
+        long long sum = 0;
+        int answer = 0;
+        for (int value : nums) {
+            sum += value;
+            // Every earlier prefix of sum-k defines a valid interval. Seed zero to include intervals starting at index 0.
+            auto hit = prior.find(sum-k);
+            if (hit != prior.end()) answer += hit->second;
+            ++prior[sum];
         }
-        return result;
+        return answer;
     }
 };
 ```
+
+Time **O(n) expected**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+[1,-1,0] has three zero-sum subarrays: [1,-1], the entire array, and the final [0].

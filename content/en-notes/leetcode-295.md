@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Find Median from Data Stream","数据流的中位数","295","find-median-from-data-stream","堆","Heaps","堆","Heaps","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/find-median-from-data-stream/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-median-from-data-stream.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/find-median-from-data-stream/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,46 +21,34 @@ A max-heap keeps the lower half and a min-heap keeps the higher half. Balance th
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-median-from-data-stream.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(nlogn) for total n addNums, O(logn) per addNum, O(1) per findMedian.
-// Space: O(n), total space
-
-// Heap solution.
 class MedianFinder {
+    priority_queue<int> lower;
+    priority_queue<int,vector<int>,greater<int>> upper;
 public:
-
-    // Adds a number into the data structure.
     void addNum(int num) {
-        // Balance smaller half and larger half.
-        if (max_heap_.empty() || num > max_heap_.top()) {
-            min_heap_.emplace(num);
-            if (min_heap_.size() > max_heap_.size() + 1) {
-                max_heap_.emplace(min_heap_.top());
-                min_heap_.pop();
-            }
-        } else {
-            max_heap_.emplace(num);
-            if (max_heap_.size() > min_heap_.size()) {
-                min_heap_.emplace(max_heap_.top());
-                max_heap_.pop();
-            }
+        // lower owns the smaller half and also the middle element when the size is odd.
+        if (lower.empty() || num <= lower.top()) lower.push(num);
+        else upper.push(num);
+        if (lower.size() < upper.size()) {
+            lower.push(upper.top());
+            upper.pop();
+        } else if (lower.size() > upper.size()+1) {
+            upper.push(lower.top());
+            lower.pop();
         }
     }
 
-    // Returns the median of current data stream
     double findMedian() {
-        return min_heap_.size() == max_heap_.size() ?
-                   (max_heap_.top() + min_heap_.top()) / 2.0 :
-                   min_heap_.top();
-
+        // Convert before adding so averaging extreme int values does not overflow.
+        if (lower.size() == upper.size()) return (static_cast<double>(lower.top()) + upper.top())/2;
+        return lower.top();
     }
-
-private:
-    // min_heap_ stores the larger half seen so far.
-    priority_queue<int, vector<int>, greater<int>> min_heap_;
-    // max_heap_ stores the smaller half seen so far.
-    priority_queue<int, vector<int>, less<int>> max_heap_;
 };
 ```
+
+Time **O(log n) insert, O(1) query**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+After inserting 2,1,6,3, the heap roots are 2 and 3, whose average is the median 2.5.

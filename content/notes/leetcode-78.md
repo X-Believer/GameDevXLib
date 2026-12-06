@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Subsets","子集","78","subsets","回溯","Backtracking","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/subsets/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/subsets.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/subsets/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,25 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/subsets.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time: O(n * 2^n)
-// Space: O(1)
-
 class Solution {
 public:
-    vector<vector<int> > subsets(vector<int> &nums) {
-        vector<vector<int>> result(1);
-        sort(nums.begin(), nums.end());
-        for (size_t i = 0; i < nums.size(); ++i) {
-            const size_t size = result.size();
-            for (size_t j = 0; j < size; ++j) {
-                result.emplace_back(result[j]);
-                result.back().emplace_back(nums[i]);
+    vector<vector<int>> subsets(vector<int>& nums) {
+        vector<vector<int>> result;
+        vector<int> path;
+        auto choose = [&](auto&& self, size_t first) -> void {
+            // 进入节点时，路径本身就是一个子集。根节点因此会保存空集。
+            result.push_back(path);
+            for (size_t i = first; i < nums.size(); ++i) {
+                path.push_back(nums[i]);
+                // 只看更靠后的元素，每个下标集合便恰好有一条生成路径。
+                self(self, i + 1);
+                path.pop_back();
             }
-        }
+        };
+        choose(choose, 0);
         return result;
     }
 };
 ```
+
+时间复杂度为 **O(n·2ⁿ)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2] 生成空集、两个单元素集合和 {1,2}，共四个。

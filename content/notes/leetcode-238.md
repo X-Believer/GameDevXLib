@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Product of Array Except Self","除了自身以外数组的乘积","238","product-of-array-except-self","普通数组","Arrays","数组 / 字符串","Arrays and strings","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/product-of-array-except-self/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/product-of-array-except-self.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/product-of-array-except-self/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,33 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/product-of-array-except-self.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        if (nums.empty()) {
-            return {};
+        vector<int> answer(nums.size());
+        int prefix = 1;
+        for (size_t i = 0; i < nums.size(); ++i) {
+            // 写入时 prefix 只含 i 左侧，乘入 nums[i] 后再移到下一项。
+            answer[i] = prefix;
+            prefix *= nums[i];
         }
-
-        vector<int> left_product(nums.size());
-
-        left_product[0] = 1;
-        for (int i = 1; i < nums.size(); ++i) {
-            left_product[i] = left_product[i - 1] * nums[i - 1];
+        int suffix = 1;
+        for (size_t i = nums.size(); i-- > 0;) {
+            answer[i] *= suffix;
+            suffix *= nums[i];
         }
-
-        int right_product = 1;
-        for (int i = static_cast<int>(nums.size()) - 2; i >= 0; --i) {
-            right_product *= nums[i + 1];
-            left_product[i] = left_product[i] * right_product;
-        }
-
-        return left_product;
+        return answer;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,0,3] 只有零所在位置能得到非零积，结果为 [0,6,0]。

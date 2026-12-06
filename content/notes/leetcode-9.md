@@ -21,19 +21,25 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     bool isPalindrome(int x) {
+        // 负号和非零整数的末尾零均无法配对。
         if (x < 0 || (x != 0 && x % 10 == 0)) return false;
-        int reversedHalf = 0;
-        while (x > reversedHalf) {
-            reversedHalf = reversedHalf * 10 + x % 10;
+        int reversed = 0;
+        while (x > reversed) {
+            reversed = reversed * 10 + x % 10;
             x /= 10;
         }
-        return x == reversedHalf || x == reversedHalf / 10;
+        // 奇数长度时 reversed 多出原整数的中间一位，整除 10 后再比。
+        return x == reversed || x == reversed / 10;
     }
 };
 ```
+
+时间复杂度为 **O(log n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+12321 要略过中间位 3，10 的末尾零则应直接判为 false。

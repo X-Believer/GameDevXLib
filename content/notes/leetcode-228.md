@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Summary Ranges","汇总区间","228","summary-ranges","区间","Intervals","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/summary-ranges/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/summary-ranges.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/summary-ranges/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,37 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/summary-ranges.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<string> summaryRanges(vector<int>& nums) {
-        vector<string> ranges;
-        if (nums.empty()) {
-            return ranges;
+        vector<string> result;
+        for (size_t begin = 0; begin < nums.size();) {
+            size_t end = begin;
+            // 进行加一比较前扩到 long long，可安全容纳整数上界及其后继。
+            while (end+1 < nums.size() && static_cast<long long>(nums[end])+1 == nums[end+1]) ++end;
+            string range = to_string(nums[begin]);
+            if (end != begin) range += "->" + to_string(nums[end]);
+            result.push_back(move(range));
+            begin = end+1;
         }
-
-        int start = nums[0], end = nums[0];
-        for (int i = 1; i <= nums.size(); ++i) {
-            if (i < nums.size() && nums[i] == end + 1) {
-                end = nums[i];
-            } else  {
-                auto&& range = to_string(start);
-                if (start != end) {
-                    range.append("->" + to_string(end));
-                }
-                ranges.emplace_back(range);
-                if (i < nums.size()) {
-                    start = end = nums[i];
-                }
-            }
-        }
-
-        return ranges;
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[-2,-1,1,2,4] 的断点在 -1、2 后面，输出 -2→-1、1→2 和 4。

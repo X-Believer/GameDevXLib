@@ -71,7 +71,7 @@ node scripts/check-site.mjs
 - 修改音乐时，在可访问的本地静态构建上运行 `node scripts/check-music-toolbar.mjs --site <网址> --playwright <playwright-core 路径> --width 320 --bilingual`。当前曲库的预期 Spotify 数量可用 `--tracks` 传入。需要额外检查真实 Spotify 卡片时加 `--live`。
 - 修改阅读页时，在同一预览上运行 `node scripts/check-reader-annotations.mjs --site <网址> --playwright <playwright-core 路径>`。批注按语言和档案 slug 保存于浏览器。正文修改后，仍能找到原文及其上下文时会恢复定位。
 - 阅读页导航、书签和批注共用固定顶栏。修改后运行 `scripts/check-article-outline.mjs`，覆盖正文滚动、目录跳转、手持设备横屏和底部曲栏。顶栏高度由布局测量，滚动容器保留相应锚点间距。
-- 算法题解用 `leetcode-<题号>`，游戏算法用 `game-algorithm-<slug>`，分别建立中英文同名 Markdown 并标为 `algorithms`。两套官方题单的归属、难度与顺序在 `src/lib/algorithm-plans.json`。复述题意并链接原题，引用 MIT 代码时紧邻代码块保留署名与许可链接。游戏算法给出使用场景、可解释的伪代码和复验方法。运行 `node scripts/check-site.mjs` 核对双语页面、题单覆盖和搜索归类。
+- 算法题解用 `leetcode-<题号>`，游戏算法用 `game-algorithm-<slug>`，分别建立中英文同名 Markdown 并标为 `algorithms`。两套官方题单的归属、难度与顺序在 `src/lib/algorithm-plans.json`。力扣题解使用本站独立编写的 C++17，复述题意并链接原题。两版实现一致，分别用中文和英文注释状态、关键转移和边界，正文交代复杂度并带读者走完一个具体用例。用例写入 `scripts/leetcode-cases.json`，运行 `node scripts/check-leetcode.mjs` 从正文提取、编译并运行代码。游戏算法给出使用场景、可解释的伪代码和复验方法。运行 `node scripts/check-site.mjs` 核对双语页面、题单覆盖和搜索归类。
 - 全站偏好统一经由 `src/lib/site-settings.ts` 读写和订阅。调整音量、音效开关或动画时，用阅读页和音乐工具栏的回归分别验证静态页面，以及保留磁带会话时的即时同步。
 - 修改磁带界面时，在同一预览上运行 `node scripts/check-category-carousel.mjs --site <网址> --playwright <playwright-core 路径>` 和 `node scripts/check-archive-typography.mjs --site <网址> --playwright <playwright-core 路径>`，并检查手机和桌面视口、栏目滚动、键盘焦点、阅读入口及主题对比度。
 - 源码和双语正文保存在 `main`，已构建的网站保存在 `gh-pages`。确认本次变更通过回归后，再按本次任务的发布范围同步到远端。正式发布脚本 `node scripts/publish-pages.mjs` 读取干净、与远端同步的 `main` 和本地 `dist`。带版本节点的改动更新 `CHANGELOG.md` 和 `docs/milestones.md`，公开站可访问后复核一次。

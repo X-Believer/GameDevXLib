@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["H-Index","H 指数","274","h-index","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/h-index/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/h-index.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/h-index/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,35 +21,26 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/h
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/h-index.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
-// Counting sort.
 class Solution {
 public:
     int hIndex(vector<int>& citations) {
-        const auto n = citations.size();
-        vector<int> count(n + 1, 0);
-        for (const auto& x : citations) {
-            // Put all x >= n in the same bucket.
-            if (x >= n) {
-                ++count[n];
-            } else {
-                ++count[x];
-            }
+        const int n = citations.size();
+        vector<int> frequency(n+1);
+        // H 指数最多为总论文数。再大的引用量对任何候选 H 的作用都一样。
+        for (int c : citations) ++frequency[min(n,c)];
+        int papers = 0;
+        for (int h = n; h >= 0; --h) {
+            papers += frequency[h];
+            if (papers >= h) return h;
         }
-
-        int h = 0;
-        for (int i = n; i >= 0; --i) {
-            h += count[i];
-            if (h >= i) {
-                return i;
-            }
-        }
-        return h;
+        return 0;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[3,0,6,1,5] 有三篇至少被引用三次，却只有两篇至少被引用四次，应为 3。

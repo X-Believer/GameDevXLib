@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Plus One","加一","66","plus-one","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/plus-one/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/plus-one.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/plus-one/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,27 +21,27 @@ Carry from the last digit, stopping at the first one below nine. If all digits b
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/plus-one.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-// in-place solution
 class Solution {
 public:
     vector<int> plusOne(vector<int>& digits) {
-        for (int i = digits.size() - 1; i >= 0; --i) {
-            if (digits[i] == 9) {
-                digits[i] = 0;
-            } else {
-                ++digits[i];
+        // The first non-nine digit absorbs the carry.
+        for (auto it = digits.rbegin(); it != digits.rend(); ++it) {
+            if (*it < 9) {
+                ++*it;
                 return digits;
             }
+            *it = 0;
         }
-        digits[0] = 1;
-        digits.emplace_back(0);
+        // If every digit rolled to zero, one new leading digit is required.
+        digits.insert(digits.begin(), 1);
         return digits;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Both digits of [9,9] carry, giving [1,0,0].

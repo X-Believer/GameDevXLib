@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Game of Life","生命游戏","289","game-of-life","矩阵","Matrices","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/game-of-life/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/game-of-life.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/game-of-life/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,40 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/g
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/game-of-life.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(m * n)
-// Space: O(1)
-
 class Solution {
 public:
     void gameOfLife(vector<vector<int>>& board) {
-        const int m = board.size(), n = m ? board[0].size() : 0;
-        for (int i = 0; i < m; ++i) {
-            for (int j = 0; j < n; ++j) {
-                int count = 0;
-                // Count live cells in 3x3 block.
-                for (int I = max(i - 1, 0); I < min(i + 2, m); ++I) {
-                    for (int J = max(j - 1, 0); J < min(j + 2, n); ++J) {
-                        count += board[I][J] & 1;
-                    }
-                }
-                // if (count == 4 && board[i][j]) means:
-                //     Any live cell with three live neighbors lives.
-                // if (count == 3) means:
-                //     Any live cell with two live neighbors.
-                //     Any dead cell with exactly three live neighbors lives.
-                if ((count == 4 && board[i][j]) || count == 3) {
-                    board[i][j] |= 2;  // Mark as live.
-                }
-            }
+        const int rows = board.size(), cols = board[0].size();
+        for (int r = 0; r < rows; ++r) for (int c = 0; c < cols; ++c) {
+            int living = 0;
+            for (int rr = max(0,r-1); rr <= min(rows-1,r+1); ++rr)
+                for (int cc = max(0,c-1); cc <= min(cols-1,c+1); ++cc)
+                    // 低位保留旧状态，邻居即使算过也不会影响当前代计数。
+                    if (rr != r || cc != c) living += board[rr][cc] & 1;
+            const bool next = living == 3 || ((board[r][c] & 1) && living == 2);
+            if (next) board[r][c] |= 2;
         }
-        for (int i = 0; i < m; ++i) {
-            for (int j = 0; j < n; ++j) {
-                board[i][j] >>= 1;  // Update to the next state.
-            }
-        }
+        // 所有新状态都确定后，再统一扔掉旧位，完成同步更新。
+        for (auto& row : board) for (int& cell : row) cell >>= 1;
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+3×3 棋盘中横向三个相邻活格更新后变为竖向三个活格。

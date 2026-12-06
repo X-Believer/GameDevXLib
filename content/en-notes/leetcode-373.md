@@ -21,26 +21,32 @@ Treat the pairs from each fixed first value as a sorted stream. Merge their head
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     vector<vector<int>> kSmallestPairs(vector<int>& a, vector<int>& b, int k) {
+        using Cursor = tuple<long long,int,int>;
+        priority_queue<Cursor,vector<Cursor>,greater<Cursor>> queue;
         if (a.empty() || b.empty() || k <= 0) return {};
-        using Pair = tuple<long long, int, int>;
-        priority_queue<Pair, vector<Pair>, greater<Pair>> rows;
-        for (int i = 0; i < min(k, static_cast<int>(a.size())); ++i)
-            rows.emplace(static_cast<long long>(a[i]) + b[0], i, 0);
-        vector<vector<int>> answers;
-        while (k-- > 0 && !rows.empty()) {
-            auto [sum, i, j] = rows.top();
-            rows.pop();
-            answers.push_back({a[i], b[j]});
-            if (j + 1 < b.size())
-                rows.emplace(static_cast<long long>(a[i]) + b[j + 1], i, j + 1);
+        // With a[i] fixed, one row is sorted by sum. Rows after the first k cannot improve the first k choices.
+        for (int i = 0; i < min(k,static_cast<int>(a.size())); ++i)
+            queue.emplace(static_cast<long long>(a[i])+b[0],i,0);
+        vector<vector<int>> answer;
+        while (k-- > 0 && !queue.empty()) {
+            const auto [sum,i,j] = queue.top();
+            queue.pop();
+            answer.push_back({a[i],b[j]});
+            // Keep only the next unconsumed pair from each row.
+            if (j+1 < static_cast<int>(b.size()))
+                queue.emplace(static_cast<long long>(a[i])+b[j+1],i,j+1);
         }
-        return answers;
+        return answer;
     }
 };
 ```
+
+Time **O(k log(min(m,k)+1))**. Auxiliary space **O(min(m,k))**, excluding the returned result. m is the first array length. The heap holds at most min(m,k) row heads.
+
+## Walk through a test
+
+For [1,7] and [2,4], the three smallest pairs are [1,2], [1,4], and [7,2].

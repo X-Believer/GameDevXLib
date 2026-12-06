@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Reverse Linked List","反转链表","206","reverse-linked-list","链表","Linked lists","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/reverse-linked-list/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/reverse-linked-list/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,33 +21,25 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        auto dummy = ListNode{0};
-
+        ListNode* previous = nullptr;
         while (head) {
-            auto tmp = head->next;
-            head->next = dummy.next;
-            dummy.next = head;
-            head = tmp;
+            // 先保住剩余链再反接当前节点，previous 永远是已完成前缀的头。
+            ListNode* after = head->next;
+            head->next = previous;
+            previous = head;
+            head = after;
         }
-
-        return dummy.next;
+        return previous;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2,3] 翻转为 [3,2,1]，原头节点 1 成为末尾。

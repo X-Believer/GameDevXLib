@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Copy List with Random Pointer","随机链表的复制","138","copy-list-with-random-pointer","链表","Linked lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/copy-list-with-random-pointer/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/copy-list-with-random-pointer.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/copy-list-with-random-pointer/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,55 +21,37 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/copy-list-with-random-pointer.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/*
-// Definition for a Node.
-class Node {
-public:
-    int val;
-    Node* next;
-    Node* random;
-
-    Node(int _val) {
-        val = _val;
-        next = NULL;
-        random = NULL;
-    }
-};
-*/
-
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        // Insert the copied node after the original one.
-        for (auto *curr = head; curr; curr = curr->next->next) {
-            auto *node = new Node(curr->val);
-            node->next = curr->next;
-            curr->next = node;
+        for (Node* current = head; current;) {
+            auto* copy = new Node(current->val);
+            copy->next = current->next;
+            current->next = copy;
+            current = copy->next;
         }
-
-        // Update random node.
-        for (auto *curr = head; curr; curr = curr->next->next) {
-            if (curr->random) {
-                curr->next->random = curr->random->next;
-            }
+        for (Node* current = head; current; current = current->next->next) {
+            // 原节点的后继是自己的副本，random 的目标也可沿一步 next 找到对应副本。
+            if (current->random) current->next->random = current->random->next;
         }
-
-        // Seperate the copied nodes from original ones.
-        Node dummy(0);
-        for (auto *curr = head, *copy_curr = &dummy;
-             curr;
-             copy_curr = copy_curr->next, curr = curr->next) {
-            copy_curr->next = curr->next;
-            curr->next = curr->next->next;
+        Node stub;
+        Node* tail = &stub;
+        for (Node* current = head; current;) {
+            // 拆分时同时修复两条链，原链与副本不再共享 next。
+            Node* copy = current->next;
+            current->next = copy->next;
+            tail->next = copy;
+            tail = copy;
+            current = current->next;
         }
-
-        return dummy.next;
+        return stub.next;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+a 的 random 指向 b，b 的 random 指向自己。复制链要保留这两个关系，a 的原 next 仍指向 b。

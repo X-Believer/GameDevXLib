@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Happy Number","快乐数","202","happy-number","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/happy-number/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/happy-number.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/happy-number/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,30 +21,32 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/h
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/happy-number.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(k), where k is the steps to be happy number
-// Space: O(k)
-
 class Solution {
-public:
-    bool isHappy(int n) {
-        unordered_set<int> visited;
-        while (n != 1 && !visited.count(n)) {
-            visited.emplace(n);
-            n = nextNumber(n);
-        }
-        return n == 1;
-    }
-
-    int nextNumber(int n) {
+    static int next(int n) {
         int sum = 0;
         while (n) {
-            sum += pow(n % 10, 2);
+            const int digit = n%10;
+            sum += digit*digit;
             n /= 10;
         }
         return sum;
     }
+public:
+    bool isHappy(int n) {
+        int slow = n, fast = n;
+        // 平方和给每个数字唯一后继。这条路径要么进入 1，要么进入其它环。
+        do {
+            slow = next(slow);
+            fast = next(next(fast));
+        } while (slow != fast);
+        return slow == 1;
+    }
 };
 ```
+
+时间复杂度为 **O(log(n+1))**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+19 的迭代最终到达 1，2 则进入另一个环。

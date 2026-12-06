@@ -21,26 +21,32 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>> answers;
-        auto place = [&](auto&& self, int position) -> void {
-            if (position == nums.size()) {
-                answers.push_back(nums);
+        vector<vector<int>> result;
+        auto visit = [&](auto&& self, size_t slot) -> void {
+            if (slot == nums.size()) {
+                result.push_back(nums);
                 return;
             }
-            for (int i = position; i < nums.size(); ++i) {
-                swap(nums[position], nums[i]);
-                self(self, position + 1);
-                swap(nums[position], nums[i]);
+            // slot 前面的前缀已经固定，候选只来自未使用的后缀。
+            for (size_t i = slot; i < nums.size(); ++i) {
+                swap(nums[slot], nums[i]);
+                self(self, slot + 1);
+                // 恢复进入分支前的后缀，再尝试同层下一个候选。
+                swap(nums[slot], nums[i]);
             }
         };
-        place(place, 0);
-        return answers;
+        visit(visit, 0);
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(n·n!)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+对 [1,2,3] 得到六个不同排列，函数结束时输入仍是 [1,2,3]。

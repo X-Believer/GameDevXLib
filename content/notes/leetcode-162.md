@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Find Peak Element","寻找峰值","162","find-peak-element","二分查找","Binary search","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/find-peak-element/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-peak-element.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/find-peak-element/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,27 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/f
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/find-peak-element.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
 class Solution {
 public:
     int findPeakElement(vector<int>& nums) {
-        int left = 0, right = nums.size() - 1;
-
-        while (left < right) {
-            const auto mid = left + (right - left) / 2;
-            if (nums[mid] > nums[mid + 1]) {
-                right = mid;
-            } else {
-                left = mid + 1;
-            }
+        int lo = 0, hi = nums.size()-1;
+        while (lo < hi) {
+            int mid = lo + (hi-lo)/2;
+            // 往上坡的方向至少有一个峰，区间只保留保证含有峰的一侧。
+            if (nums[mid] < nums[mid+1]) lo = mid+1;
+            else hi = mid;
         }
-
-        return left;
+        return lo;
     }
 };
 ```
+
+时间复杂度为 **O(log n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2,3] 一路上升，最后一项因外部边界视为负无穷而是峰，返回 2。

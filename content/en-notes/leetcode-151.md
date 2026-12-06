@@ -21,20 +21,19 @@ Reverse the entire character sequence and then reverse each word to restore its 
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     string reverseWords(string s) {
-        reverse(s.begin(), s.end());
-        size_t write = 0, read = 0;
+        reverse(s.begin(),s.end());
+        size_t read = 0, write = 0;
         while (read < s.size()) {
             while (read < s.size() && s[read] == ' ') ++read;
             if (read == s.size()) break;
             size_t start = read;
             while (read < s.size() && s[read] != ' ') ++read;
-            reverse(s.begin() + start, s.begin() + read);
+            // Reversing the whole string ordered the words. Restore the letters in each word and compact it.
+            reverse(s.begin()+start,s.begin()+read);
             if (write) s[write++] = ' ';
             while (start < read) s[write++] = s[start++];
         }
@@ -43,3 +42,9 @@ public:
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Extra leading, trailing, and internal spaces around hello world become a single separator in world hello.

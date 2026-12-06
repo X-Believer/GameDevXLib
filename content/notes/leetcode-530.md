@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Minimum Absolute Difference in BST","二叉搜索树的最小绝对差","530","minimum-absolute-difference-in-bst","二叉搜索树","Binary search trees","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/minimum-absolute-difference-in-bst/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/minimum-absolute-difference-in-bst.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/minimum-absolute-difference-in-bst/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,46 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/minimum-absolute-difference-in-bst.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(h)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     int getMinimumDifference(TreeNode* root) {
-        int result = numeric_limits<int>::max();
-        TreeNode *prev = nullptr;
-
-        inorderTraversal(root, &prev, &result);
-
-        return result;
-    }
-
-private:
-    void inorderTraversal(TreeNode *root, TreeNode **prev, int *result) {
-        if (!root) {
-            return;
-        }
-
-        inorderTraversal(root->left, prev, result);
-
-        if (*prev) {
-            *result = min(*result, root->val - (*prev)->val);
-        }
-        *prev = root;
-
-        inorderTraversal(root->right, prev, result);
+        int best = INT_MAX;
+        optional<int> previous;
+        auto walk = [&](auto&& self,TreeNode* node) -> void {
+            if (!node) return;
+            self(self,node->left);
+            // 升序中相邻键的差足以覆盖最小差，跨过中间项只会扩大差距。
+            if (previous) best = min(best,node->val-*previous);
+            previous = node->val;
+            self(self,node->right);
+        };
+        walk(walk,root);
+        return best;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+搜索树 [8,3,12,null,7] 的最小差来自 7 和 8，而非两个根孩子。

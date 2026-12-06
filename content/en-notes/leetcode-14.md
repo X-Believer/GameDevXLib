@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Common Prefix","最长公共前缀","14","longest-common-prefix","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/longest-common-prefix/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-common-prefix.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/longest-common-prefix/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,27 +21,27 @@ Scan one column at a time until a string ends or a character differs. The preced
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-common-prefix.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n * k), k is the length of the common prefix
-// Space: O(1)
-
 class Solution {
 public:
-    string longestCommonPrefix(vector<string>& strs) {
-        if (strs.empty()) {
-            return "";
-        }
-
-        for (int i = 0; i < strs[0].length(); ++i) {
-            for (const auto& str : strs) {
-                if (i >= str.length() || str[i] != strs[0][i]) {
-                    return strs[0].substr(0, i);
+    string longestCommonPrefix(vector<string>& strings) {
+        if (strings.empty()) return {};
+        const auto& first = strings.front();
+        for (size_t column = 0; column < first.size(); ++column) {
+            for (size_t row = 1; row < strings.size(); ++row) {
+                // Extend only after the whole column agrees, and stop at a shorter string's end.
+                if (column >= strings[row].size() || strings[row][column] != first[column]) {
+                    return first.substr(0, column);
                 }
             }
         }
-        return strs[0];
+        return first;
     }
 };
 ```
+
+Time **O(kp)**. Auxiliary space **O(1)**, excluding the returned result. k is the string count and p is the length of the first string, which bounds the inspected columns.
+
+## Walk through a test
+
+The third column ends the scan for flow, flower, and fl. The common prefix is fl.

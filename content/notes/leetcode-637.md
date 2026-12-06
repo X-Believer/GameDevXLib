@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Average of Levels in Binary Tree","二叉树的层平均值","637","average-of-levels-in-binary-tree","二叉树层次遍历","Binary tree BFS","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/average-of-levels-in-binary-tree/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/average-of-levels-in-binary-tree.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/average-of-levels-in-binary-tree/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,44 +21,34 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/a
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/average-of-levels-in-binary-tree.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(h)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
 public:
     vector<double> averageOfLevels(TreeNode* root) {
-        vector<double> result;
-        vector<TreeNode *> q;
-        q.emplace_back(root);
-        while (!q.empty()) {
-            long long sum = 0, count = 0;
-            vector<TreeNode *> next_q;
-            for (const auto& n : q) {
-                sum += n->val;
-                ++count;
-                if (n->left) {
-                    next_q.emplace_back(n->left);
-                }
-                if (n->right) {
-                    next_q.emplace_back(n->right);
-                }
+        vector<double> average;
+        if (!root) return average;
+        queue<TreeNode*> queue;
+        queue.push(root);
+        while (!queue.empty()) {
+            const size_t width = queue.size();
+            long long sum = 0;
+            for (size_t i = 0; i < width; ++i) {
+                auto* node = queue.front();
+                queue.pop();
+                // 整层先用 64 位加总，再统一转换成浮点数求平均。
+                sum += node->val;
+                if (node->left) queue.push(node->left);
+                if (node->right) queue.push(node->right);
             }
-            swap(q, next_q);
-            result.emplace_back(sum * 1.0 / count);
+            average.push_back(static_cast<double>(sum)/width);
         }
-        return result;
+        return average;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(w)**，返回结果的空间另计。 w 为二叉树的最大层宽。
+
+## 用例走读
+
+[3,9,20] 的第二层均值为 14.5，应保留小数。

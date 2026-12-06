@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Climbing Stairs","爬楼梯","70","climbing-stairs","动态规划","Dynamic programming","一维动态规划","1D dynamic programming","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/climbing-stairs/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/climbing-stairs.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/climbing-stairs/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,49 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/climbing-stairs.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
 class Solution {
 public:
     int climbStairs(int n) {
-	    vector<vector<int>> T = {{1, 1},
-                                 {1, 0}};
-        return matrixMult({{1, 0}}, matrixExpo(T, n))[0][0];  // [a0, a(-1)] * T^n
-    }
-
-private:
-    vector<vector<int>> matrixExpo(const vector<vector<int>>& A, int pow) {
-        vector<vector<int>> result(A.size(), vector<int>(A.size()));
-        vector<vector<int>> A_exp(A);
-        for (int i = 0; i < A.size(); ++i) {
-            result[i][i] = 1;
+        // 到第 0 阶的空走法计 1，它正是直接踏上第 2 阶的那一种来源。
+        int before = 1, current = 1;
+        for (int step = 2; step <= n; ++step) {
+            const int next = before + current;
+            before = current;
+            current = next;
         }
-        while (pow) {
-            if (pow % 2 == 1) {
-                result = matrixMult(result, A_exp);
-            }
-            A_exp = matrixMult(A_exp, A_exp);
-            pow /= 2;
-        }
-        return result;
-    }
-
-    vector<vector<int>> matrixMult(const vector<vector<int>>& A, const vector<vector<int>>& B) {
-        vector<vector<int>> result(A.size(), vector<int>(B[0].size()));
-        for (int i = 0; i < A.size(); ++i) {
-            for (int j = 0; j < B[0].size(); ++j) {
-                int64_t entry = 0;
-                for (int k = 0; k < B.size(); ++k) {
-                    entry = (static_cast<int64_t>(A[i][k]) * B[k][j] + entry);
-                }
-                result[i][j] = static_cast<int>(entry);
-            }
-        }
-        return result;
+        return current;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+到第 3 阶可走 1+1+1、1+2、2+1，一共三种。

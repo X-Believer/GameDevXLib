@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Simplify Path","简化路径","71","simplify-path","栈","Stacks","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/simplify-path/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/simplify-path.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/simplify-path/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,49 +21,37 @@ Split on slashes, ignore empty and single-dot components, and pop one directory 
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/simplify-path.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     string simplifyPath(string path) {
-        vector<string> names;
-        vector<string> tokens(move(split(path, '/')));
-        for (const auto& token : tokens) {
-            if (token == ".." && !names.empty()) {
-                names.pop_back();
-            } else if (token != ".." && token != "." && !token.empty()) {
-                names.emplace_back(token);
-            }
+        vector<string_view> directories;
+        const string_view input(path);
+        size_t start = 0;
+        while (start < input.size()) {
+            size_t stop = input.find('/', start);
+            if (stop == string_view::npos) stop = input.size();
+            const auto name = input.substr(start, stop - start);
+            // Only a component equal to two dots goes up a level. Three dots is an ordinary name.
+            if (name == "..") {
+                if (!directories.empty()) directories.pop_back();
+            } else if (!name.empty() && name != ".") directories.push_back(name);
+            if (stop == input.size()) break;
+            start = stop + 1;
         }
-        return string("/").append(join(names, '/'));
-    }
-
-private:
-    // Split string by delimitor.
-    vector<string> split(const string& s, const char delim) {
-        vector<string> tokens;
-        stringstream ss(s);
-        string token;
-        while (getline(ss, token, delim)) {
-            tokens.emplace_back(token);
+        // Rebuild slashes from the accepted components.
+        string result;
+        for (auto directory : directories) {
+            result.push_back('/');
+            result += directory;
         }
-        return tokens;
-    }
-
-    // Join strings with delimitor.
-    string join(const vector<string>& names, const char delim) {
-        ostringstream ss;
-        if (!names.empty()) {
-            const string delim_str(1, delim);
-            copy(names.cbegin(), prev(names.cend()),
-                 ostream_iterator<string>(ss, delim_str.c_str()));
-            ss << names.back();
-        }
-        return ss.str();
+        return result.empty() ? "/" : result;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+/a//b/../.../. simplifies to /a/..., retaining the three-dot component.

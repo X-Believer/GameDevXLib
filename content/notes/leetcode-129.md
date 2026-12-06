@@ -21,19 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int sumNumbers(TreeNode* root) {
-        auto visit = [&](auto&& self, TreeNode* node, int prefix) -> int {
+        auto sum = [&](auto&& self, TreeNode* node, int prefix) -> int {
             if (!node) return 0;
-            int value = 10 * prefix + node->val;
+            // 往下一层相当于在十进制数末尾补一位。只有到叶子才计入结果。
+            const int value = 10 * prefix + node->val;
             if (!node->left && !node->right) return value;
-            return self(self, node->left, value) + self(self, node->right, value);
+            return self(self,node->left,value) + self(self,node->right,value);
         };
-        return visit(visit, root, 0);
+        return sum(sum,root,0);
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+根为 1、孩子为 2 和 3，得到两个数 12、13，总和是 25。

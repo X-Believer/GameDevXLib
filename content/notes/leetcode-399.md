@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Evaluate Division","除法求值","399","evaluate-division","图","Graphs","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/evaluate-division/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/evaluate-division.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/evaluate-division/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,119 +17,55 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/e
 
 ## 解题思路
 
-带权并查集将节点权重表示为对父节点的比值。路径压缩时累乘，两点同根时相除即可；未知变量无从推导。
+把已知比值建成带权图，a/b 是一条从 a 指向 b 的边，b/a 用它的倒数。查询时从分子出发做宽度优先搜索，队列项携带从起点到当前变量累乘得到的比值。遇到分母即可返回。变量未出现或它们位于不同分量时，题目给出的条件不足以求出这个比值。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/evaluate-division.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O((e + q) * α(n)) ~= O(e + q), using either one of "path compression" and "union by rank" results in amortized O(logn)
-//                                     , using  both results in α(n) ~= O(1)
-// Space: O(n)
-
 class Solution {
 public:
-    vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values, vector<vector<string>>& queries) {
-        UnionFind union_find;
-        for (int i = 0; i < equations.size(); ++i) {
-            union_find.union_set(equations[i][0], equations[i][1], values[i]);
+    vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values,
+                                vector<vector<string>>& queries) {
+        unordered_map<string,vector<pair<string,double>>> graph;
+        for (size_t i = 0; i < equations.size(); ++i) {
+            const auto& a = equations[i][0];
+            const auto& b = equations[i][1];
+            // 用倒数建回边，让搜索也能从 b 推出 a 的比值。
+            graph[a].emplace_back(b,values[i]);
+            graph[b].emplace_back(a,1.0/values[i]);
         }
-
         vector<double> result;
         for (const auto& q : queries) {
-            result.emplace_back(union_find.query_set(q[0], q[1]));
+            const auto& source = q[0];
+            const auto& target = q[1];
+            if (!graph.count(source) || !graph.count(target)) {
+                result.push_back(-1.0);
+                continue;
+            }
+            queue<pair<string,double>> pending;
+            unordered_set<string> seen{source};
+            pending.emplace(source,1.0);
+            double value = -1.0;
+            // 队列中保存 source/当前变量。走过当前/邻居这条边时，把两个比值相乘。
+            while (!pending.empty()) {
+                const auto [current,ratio] = pending.front();
+                pending.pop();
+                if (current == target) {
+                    value = ratio;
+                    break;
+                }
+                for (const auto& [next,edge] : graph.at(current))
+                    if (seen.insert(next).second) pending.emplace(next,ratio*edge);
+            }
+            result.push_back(value);
         }
         return result;
     }
-
-private:
-    class UnionFind {
-    public:
-        UnionFind() {
-        }
-
-        pair<string, double> find_set(const string& x) {
-            if (!set_.count(x)) {
-                set_[x] = pair(x, 1.0);
-            }
-            const auto& [xp, xr] = set_[x];
-            if (x != xp) {
-                const auto& [pp, pr] = find_set(xp);  // Path compression.
-                set_[x] = pair(pp, xr * pr);
-            }
-            return set_[x];
-        }
-
-        bool union_set(const string& x, const string& y, double r) {
-            const auto& [xp, xr] = find_set(x);
-            const auto& [yp, yr] = find_set(y);
-            if (xp == yp) {
-                return false;
-            }
-            if (rank_[xp] < rank_[yp]) {  // Union by rank.
-                set_[xp] = pair(yp, r * yr / xr);
-            } else if (rank_[xp] > rank_[yp]) {
-                set_[yp] = pair(xp, 1.0 / r * xr / yr);
-            } else {
-                set_[yp] = pair(xp, 1.0 / r * xr / yr);
-                ++rank_[xp];
-            }
-            return true;
-        }
-
-        double query_set(const string& x, const string& y) {
-            if (!set_.count(x) || !set_.count(y)) {
-                return -1.0;
-            }
-            const auto& [xp, xr] = find_set(x);
-            const auto& [yp, yr] = find_set(y);
-            return (xp == yp) ? xr / yr : -1.0;
-        }
-
-    private:
-        unordered_map<string, pair<string, double>> set_;
-        unordered_map<string, int> rank_;
-    };
-
-    class UnionFindPathCompressionOnly {
-    public:
-        UnionFindPathCompressionOnly() {
-        }
-
-        pair<string, double> find_set(const string& x) {
-            if (!set_.count(x)) {
-                set_[x] = pair(x, 1.0);
-            }
-            const auto& [xp, xr] = set_[x];
-            if (x != xp) {
-                const auto& [pp, pr] = find_set(xp);  // Path compression.
-                set_[x] = pair(pp, xr * pr);
-            }
-            return set_[x];
-        }
-
-        bool union_set(const string& x, const string& y, double r) {
-            const auto& [xp, xr] = find_set(x);
-            const auto& [yp, yr] = find_set(y);
-            if (xp == yp) {
-                return false;
-            }
-            set_[xp] = pair(yp, r * yr / xr);
-            return true;
-        }
-
-        double query_set(const string& x, const string& y) {
-            if (!set_.count(x) || !set_.count(y)) {
-                return -1.0;
-            }
-            const auto& [xp, xr] = find_set(x);
-            const auto& [yp, yr] = find_set(y);
-            return (xp == yp) ? xr / yr : -1.0;
-        }
-
-    private:
-        unordered_map<string, pair<string, double>> set_;
-    };
 };
 ```
+
+时间复杂度为 **O(E+Q(V+E))（平均）**，额外空间为 **O(V+E)**，返回结果的空间另计。 V 是变量数，E 是已知等式数，Q 是查询数。最坏情况下每次查询可能扫完整个连通分量。
+
+## 用例走读
+
+a/b=2、b/c=3 得出 a/c=6。未知变量 x 连自身比值也无法由题目推导。

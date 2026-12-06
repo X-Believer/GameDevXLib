@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Ransom Note","赎金信","383","ransom-note","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/ransom-note/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/ransom-note.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/ransom-note/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,29 +21,21 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/ransom-note.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     bool canConstruct(string ransomNote, string magazine) {
-        vector<int> counts(26);
-        int letters = 0;
-        for (const auto& c : ransomNote) {
-            if (counts[c - 'a']++ == 0) {
-                ++letters;
-            }
-        }
-        for (const auto& c : magazine) {
-            if (--counts[c - 'a'] == 0 && --letters == 0) {
-                // Break as soon as possible if letters have been enough.
-                break;
-            }
-        }
-        return letters == 0;
+        array<int,26> stock{};
+        for (char ch : magazine) ++stock[ch-'a'];
+        // 字母引用按份计。某一位库存刚变成负数时，该次需求无法满足。
+        for (char ch : ransomNote) if (--stock[ch-'a'] < 0) return false;
+        return true;
     }
 };
 ```
+
+时间复杂度为 **O(n+m)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+aab 不能从 ab 取出，因为第二次取 a 时库存不足。

@@ -21,25 +21,31 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/n
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int totalNQueens(int n) {
-        const int full = (1 << n) - 1;
-        auto count = [&](auto&& self, int cols, int left, int right) -> int {
-            if (cols == full) return 1;
-            int choices = full & ~(cols | left | right);
+        const unsigned mask = (1u << n) - 1;
+        auto place = [&](auto&& self, unsigned columns, unsigned left, unsigned right) -> int {
+            if (columns == mask) return 1;
+            unsigned free = mask & ~(columns | left | right);
             int total = 0;
-            while (choices) {
-                int bit = choices & -choices;
-                choices ^= bit;
-                total += self(self, cols | bit, ((left | bit) << 1) & full, (right | bit) >> 1);
+            while (free) {
+                // 隔出最右的可用列，余下位留给同一行后续分支。
+                const unsigned choice = free & (0u - free);
+                free ^= choice;
+                // 下一行的两种斜线攻击方向相反，列占用则保持原位。
+                total += self(self, columns | choice, (left | choice) << 1, (right | choice) >> 1);
             }
             return total;
         };
-        return count(count, 0, 0, 0);
+        return place(place, 0, 0, 0);
     }
 };
 ```
+
+时间复杂度为 **O(n!)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+8 皇后应统计到 92 种布局。1 皇后只有 1 种。

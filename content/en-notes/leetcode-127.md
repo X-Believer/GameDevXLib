@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Word Ladder","单词接龙","127","word-ladder","图的广度优先搜索","Graph BFS","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/word-ladder/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-ladder.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/word-ladder/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,51 +21,43 @@ Model words as vertices and one-letter changes as equal-cost edges. Bidirectiona
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-ladder.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(b^(d/2)), b is the branch factor of bfs, d is the result depth
-// Space: O(w * l), w is the number of words, l is the max length of words
-
-// two-end bfs
 class Solution {
 public:
     int ladderLength(string beginWord, string endWord, vector<string>& wordList) {
-        unordered_set<string> words(cbegin(wordList), cend(wordList));
-        if (!words.count(endWord)) {
-            return 0;
-        }
-        int ladder = 2;
-        unordered_set<string> left = {beginWord}, right = {endWord};
-        while (!empty(left)) {
-            for (const auto& word : left) {
-                words.erase(word);
-            }
-            unordered_set<string> new_left;
-            for (const auto& word : left) {
-                auto new_word = word;
-                for (int i = 0; i < size(new_word); ++i) {
-                    char prev = new_word[i];
-                    for (int j = 0; j < 26; ++j) {
-                        new_word[i] = 'a' + j;
-                        if (!words.count(new_word)) {
-                            continue;
-                        }
-                        if (right.count(new_word)) {
-                            return ladder;
-                        }
-                        new_left.emplace(new_word);
+        unordered_set<string> unused(wordList.begin(),wordList.end());
+        if (!unused.count(endWord)) return 0;
+        unordered_set<string> front{beginWord}, back{endWord};
+        unused.erase(beginWord);
+        unused.erase(endWord);
+        int distance = 1;
+        while (!front.empty() && !back.empty()) {
+            // Always expand the smaller frontier and test for a connection to the other one.
+            if (front.size() > back.size()) front.swap(back);
+            unordered_set<string> next;
+            for (string word : front) {
+                for (char& letter : word) {
+                    const char original = letter;
+                    for (char ch = 'a'; ch <= 'z'; ++ch) {
+                        if (ch == original) continue;
+                        letter = ch;
+                        if (back.count(word)) return distance + 1;
+                        // Erase on discovery so different parents cannot enqueue the same word.
+                        if (unused.erase(word)) next.insert(word);
                     }
-                    new_word[i] = prev;
+                    letter = original;
                 }
             }
-            left = move(new_left);
-            ++ladder;
-            if (size(left) > size(right)) {
-                swap(left, right);
-            }
+            front.swap(next);
+            ++distance;
         }
         return 0;
     }
 };
 ```
+
+Time **O(DL²) expected**. Auxiliary space **O(DL)**, excluding the returned result. D is the dictionary size and L the word length. A hash lookup can read all L characters of a candidate.
+
+## Walk through a test
+
+hit to hot to dot to dog to cog counts five words. Removing cog from the bank makes it unreachable.

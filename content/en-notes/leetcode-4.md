@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Median of Two Sorted Arrays","寻找两个正序数组的中位数","4","median-of-two-sorted-arrays","二分查找","Binary search","二分查找","Binary search","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/median-of-two-sorted-arrays/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/median-of-two-sorted-arrays.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/median-of-two-sorted-arrays/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,54 +21,38 @@ Binary-search a cut in the shorter array and derive the other cut from the desir
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/median-of-two-sorted-arrays.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(log(min(m, n)))
-// Space: O(1)
-
 class Solution {
 public:
-    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
-        const auto& binary_search = [](int left, int right, const auto& check) {
-            while (left <= right) {
-                int mid = left + (right - left) / 2;
-                if (check(mid)) {
-                    right = mid - 1;
-                } else {
-                    left = mid + 1;
-                }
+    double findMedianSortedArrays(vector<int>& first, vector<int>& second) {
+        // Search the shorter array so the implied cut in the other one stays in bounds.
+        const auto& a = first.size() <= second.size() ? first : second;
+        const auto& b = first.size() <= second.size() ? second : first;
+        const int p = a.size(), q = b.size(), leftSize = (p + q + 1) / 2;
+        int low = 0, high = p;
+        while (low <= high) {
+            const int i = low + (high - low) / 2;
+            const int j = leftSize - i;
+            const int aLeft = i ? a[i - 1] : INT_MIN;
+            const int aRight = i < p ? a[i] : INT_MAX;
+            const int bLeft = j ? b[j - 1] : INT_MIN;
+            const int bRight = j < q ? b[j] : INT_MAX;
+            // Both arrays are sorted, leaving only two cross-array ordering checks.
+            if (aLeft > bRight) high = i - 1;
+            else if (bLeft > aRight) low = i + 1;
+            else {
+                const double lower = max(aLeft, bLeft);
+                if ((p + q) % 2) return lower;
+                return (lower + min(aRight, bRight)) / 2;
             }
-            return left;
-        };
-
-        const auto& findKthInTwoSortedArrays = [&](auto& A, auto& B, int k) {
-            int m = size(A);
-            int n = size(B);
-
-            // Make sure m is the smaller one.
-            if (m > n) {
-                swap(m, n);
-                swap(A, B);
-            }
-
-            // Find a partition of A and B
-            // where min i s.t. A[i] >= B[k - 1 - i]. Thus A[i] is the (k+1)-th or above element.
-            const int i = binary_search(max(k - n, 0), min(m, k) - 1, [&](int i) {
-                return A[i] >= B[k - 1 - i];
-            });
-            // kth element would be A[i - 1] or B[k - 1 - i].
-            const int Ai_minus_1 = i - 1 >= 0 ? A[i - 1] : numeric_limits<int>::min();
-            const int Bj = k - 1 - i >= 0 ? B[k - 1 - i] : numeric_limits<int>::min();
-            return max(Ai_minus_1, Bj);
-        };
-
-        if ((size(nums1) + size(nums2)) % 2 == 1) {
-            return findKthInTwoSortedArrays(nums1, nums2, (size(nums1) + size(nums2)) / 2 + 1);
-        } else {
-            return (findKthInTwoSortedArrays(nums1, nums2, (size(nums1) + size(nums2)) / 2) +
-                    findKthInTwoSortedArrays(nums1, nums2, (size(nums1) + size(nums2)) / 2 + 1)) / 2.0;
         }
+        return 0;
     }
 };
 ```
+
+Time **O(log(min(m,n)+1))**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Cutting an empty first array alongside [2,4] still yields the middle pair 2 and 4, averaging 3.

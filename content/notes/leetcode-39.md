@@ -21,28 +21,36 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
-    vector<vector<int>> combinationSum(vector<int>& values, int target) {
-        sort(values.begin(), values.end());
-        vector<vector<int>> answers;
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+        sort(candidates.begin(), candidates.end());
+        vector<vector<int>> result;
         vector<int> path;
-        auto search = [&](auto&& self, int first, int remaining) -> void {
-            if (remaining == 0) {
-                answers.push_back(path);
+        auto visit = [&](auto&& self, int from, int remainder) -> void {
+            if (remainder == 0) {
+                result.push_back(path);
                 return;
             }
-            for (int i = first; i < values.size() && values[i] <= remaining; ++i) {
-                path.push_back(values[i]);
-                self(self, i, remaining - values[i]);
+            for (int i = from; i < static_cast<int>(candidates.size()); ++i) {
+                const int value = candidates[i];
+                // 已排序，当前值超额后，更大的候选也无法填入。
+                if (value > remainder) break;
+                path.push_back(value);
+                // 从 i 继续允许复用，同时排除同一组合的不同排列。
+                self(self, i, remainder - value);
                 path.pop_back();
             }
         };
-        search(search, 0, target);
-        return answers;
+        visit(visit, 0, target);
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(s log s + V + dR)**，额外空间为 **O(d + log s)**，返回结果的空间另计。 s 是候选数量，V 是递归访问的节点数，d 是最大路径深度，R 是输出组合数。复制一组最多需要 d 步。
+
+## 用例走读
+
+[2,3,6,7] 在目标 7 下应生成 [2,2,3] 和 [7]。

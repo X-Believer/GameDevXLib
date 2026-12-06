@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Copy List with Random Pointer","随机链表的复制","138","copy-list-with-random-pointer","链表","Linked lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/copy-list-with-random-pointer/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/copy-list-with-random-pointer.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/copy-list-with-random-pointer/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,55 +21,37 @@ Interleave each clone after its original, so an original random target's next li
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/copy-list-with-random-pointer.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/*
-// Definition for a Node.
-class Node {
-public:
-    int val;
-    Node* next;
-    Node* random;
-
-    Node(int _val) {
-        val = _val;
-        next = NULL;
-        random = NULL;
-    }
-};
-*/
-
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        // Insert the copied node after the original one.
-        for (auto *curr = head; curr; curr = curr->next->next) {
-            auto *node = new Node(curr->val);
-            node->next = curr->next;
-            curr->next = node;
+        for (Node* current = head; current;) {
+            auto* copy = new Node(current->val);
+            copy->next = current->next;
+            current->next = copy;
+            current = copy->next;
         }
-
-        // Update random node.
-        for (auto *curr = head; curr; curr = curr->next->next) {
-            if (curr->random) {
-                curr->next->random = curr->random->next;
-            }
+        for (Node* current = head; current; current = current->next->next) {
+            // Each original is followed by its clone, so a random target's next points to its copy.
+            if (current->random) current->next->random = current->random->next;
         }
-
-        // Seperate the copied nodes from original ones.
-        Node dummy(0);
-        for (auto *curr = head, *copy_curr = &dummy;
-             curr;
-             copy_curr = copy_curr->next, curr = curr->next) {
-            copy_curr->next = curr->next;
-            curr->next = curr->next->next;
+        Node stub;
+        Node* tail = &stub;
+        for (Node* current = head; current;) {
+            // Restore the original links while attaching clones to their own chain.
+            Node* copy = current->next;
+            current->next = copy->next;
+            tail->next = copy;
+            tail = copy;
+            current = current->next;
         }
-
-        return dummy.next;
+        return stub.next;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+For a pointing randomly to b and b pointing to itself, preserve both relations in the clone and restore a's original next link.

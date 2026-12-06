@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Count Complete Tree Nodes","完全二叉树的节点个数","222","count-complete-tree-nodes","二叉树","Binary trees","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/count-complete-tree-nodes/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/count-complete-tree-nodes.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/count-complete-tree-nodes/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,46 +21,34 @@ Compare subtree heights to identify a perfect side. Count it arithmetically and 
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/count-complete-tree-nodes.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(h * h) = O((logn)^2)
-// Space: O(1)
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class Solution {
+    static int leftHeight(TreeNode* node) {
+        int height = 0;
+        for (; node; node = node->left) ++height;
+        return height;
+    }
 public:
     int countNodes(TreeNode* root) {
-        int count = 0, h = height(root);
+        int count = 0;
         while (root) {
-            if (height(root->right) == h - 1) {
-                count += 1 << h;
+            const int left = leftHeight(root->left), right = leftHeight(root->right);
+            // Equal heights make the left subtree perfect. Otherwise the shorter right subtree is perfect.
+            if (left == right) {
+                count += 1 << left;    // A perfect subtree plus its parent contributes 2^height.
                 root = root->right;
             } else {
-                count += 1 << (h - 1);
+                count += 1 << right;
                 root = root->left;
             }
-            --h;
         }
         return count;
     }
-
-private:
-    int height(TreeNode *root) {
-        int h = -1;
-        while (root) {
-            ++h;
-            root = root->left;
-        }
-        return h;
-    }
 };
 ```
+
+Time **O(log²(n+1))**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+[1,2,3,4,5,6] lacks only the bottom-right node and contains six nodes.

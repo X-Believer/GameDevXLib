@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Zigzag Conversion","Z 字形变换","6","zigzag-conversion","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/zigzag-conversion/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/zigzag-conversion.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/zigzag-conversion/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,34 +17,36 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/z
 
 ## 解题思路
 
-一次从顶到底再回到顶的周期是 2r−2。逐行用周期找正向落点和斜向落点，首尾行只有一种落点。只有一行时直接返回原串。
+按输入顺序模拟写入行号。从顶行一路向下，到底行时改变步进方向，到顶行再往下走。中间行会从两种方向接到字符，但每行内部仍保持字符到达的顺序，最后直接按行拼接即可。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/zigzag-conversion.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     string convert(string s, int numRows) {
-        if (numRows == 1) {
-            return s;
+        if (numRows <= 1 || static_cast<int>(s.size()) <= numRows) return s;
+        vector<string> rows(numRows);
+        int row = 0;
+        int step = 1;
+        for (char ch : s) {
+            rows[row].push_back(ch);
+            // 到达首行或尾行就掉头，保证下一步仍在合法行内。
+            if (row == 0) step = 1;
+            if (row == numRows - 1) step = -1;
+            row += step;
         }
-        const int step = 2 * numRows - 2;
-        string zigzag;
-        for (int i = 0; i < numRows; ++i) {
-            for (int j = i; j < s.length(); j += step) {
-                zigzag.push_back(s[j]);
-                if (0 < i && i < numRows - 1 &&
-                    j + step - 2 * i < s.length()) {
-                    zigzag.push_back(s[j + step - 2 * i]);
-                }
-            }
-        }
-        return zigzag;
+        string answer;
+        answer.reserve(s.size());
+        // 逐行读回，同一行中的字符保持输入时抵达的顺序。
+        for (const auto& line : rows) answer += line;
+        return answer;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+ABCDE 放入三行时，首行收到 A 和 E，中间收到 B 和 D，输出 AEBDC。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Merge Sorted Array","合并两个有序数组","88","merge-sorted-array","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/merge-sorted-array/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/merge-sorted-array.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/merge-sorted-array/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,32 +21,23 @@ Compare the last unmerged values and write the larger one into the last free slo
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/merge-sorted-array.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
-    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        int i = m + n;
-        while (m > 0 && n > 0) {
-            if (nums1[m - 1] > nums2[n - 1]) {
-                nums1[i - 1] = nums1[m - 1];
-                --m;
-            } else {
-                nums1[i - 1] = nums2[n - 1];
-                --n;
-            }
-            --i;
-        }
-
+    void merge(vector<int>& a, int m, vector<int>& b, int n) {
+        int write = m + n - 1;
         while (n > 0) {
-            nums1[i - 1] = nums2[n - 1];
-            --n;
-            --i;
+            // Write the largest remaining value from the right to avoid overwriting the unread prefix of a.
+            if (m > 0 && a[m - 1] > b[n - 1]) a[write--] = a[--m];
+            else a[write--] = b[--n];
         }
+        // Once b is exhausted, the surviving prefix of a is already in its final place.
     }
 };
 ```
+
+Time **O(m+n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Merging [2,5] into the reserved space in [1,4,0,0] gives [1,2,4,5].

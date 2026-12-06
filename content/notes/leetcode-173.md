@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Binary Search Tree Iterator","二叉搜索树迭代器","173","binary-search-tree-iterator","二叉树","Binary trees","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/binary-search-tree-iterator/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-search-tree-iterator.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/binary-search-tree-iterator/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,50 +21,33 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/b
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/binary-search-tree-iterator.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(1), amortized
-// Space: O(h)
-
-/**
- * Definition for binary tree
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
 class BSTIterator {
+    vector<TreeNode*> pending;
+    void descend(TreeNode* node) {
+        // 将左链压栈，栈顶总是下一次中序访问的最小待处理节点。
+        while (node) {
+            pending.push_back(node);
+            node = node->left;
+        }
+    }
 public:
-    BSTIterator(TreeNode* root) {
-        traverseLeft(root);
-    }
-
-    bool hasNext() {
-        return !empty(stk_);
-    }
+    explicit BSTIterator(TreeNode* root) { descend(root); }
 
     int next() {
-        TreeNode *node = stk_.back(); stk_.pop_back();
-        traverseLeft(node->right);
+        TreeNode* node = pending.back();
+        pending.pop_back();
+        // 当前节点已输出，下一候选来自其右子树的最左分支或栈中的祖先。
+        descend(node->right);
         return node->val;
     }
 
-private:
-    void traverseLeft(TreeNode *node) {
-        for (; node != nullptr; node = node->left) {
-            stk_.emplace_back(node);
-        }
-    }
-
-    vector<TreeNode *> stk_;
+    bool hasNext() { return !pending.empty(); }
 };
-
-/**
- * Your BSTIterator will be called like this:
- * BSTIterator i = BSTIterator(root);
- * while (i.hasNext()) cout << i.next();
- */
 ```
+
+时间复杂度为 **构造 O(h)，next 摊还 O(1)**，额外空间为 **O(h)**，返回结果的空间另计。 h 为树高。虽然单次 next 最多压入一条左链，完整遍历中每个节点仅入栈、出栈各一次。
+
+## 用例走读
+
+对 [2,1,4,null,null,3] 连续调用 next 应依次返回 1、2、3、4。

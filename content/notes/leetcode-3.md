@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Substring Without Repeating Characters","无重复字符的最长子串","3","longest-substring-without-repeating-characters","滑动窗口","Sliding window","滑动窗口","Sliding window","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-substring-without-repeating-characters/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-substring-without-repeating-characters.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-substring-without-repeating-characters/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,25 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-substring-without-repeating-characters.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int result = 0;
-        unordered_map<char, int> lookup;
-        for (int left = 0, right = 0; right < s.length(); ++right) {
-            if (lookup.count(s[right])) {
-                left = max(left, lookup[s[right]] + 1);
-            }
-            lookup[s[right]] = right;
-            result = max(result, right - left + 1);
+        // after[c] 是 c 上次出现的位置加一，初始为零表示还没遇到。
+        array<int, 256> after{};
+        int left = 0;
+        int best = 0;
+        for (int right = 0; right < static_cast<int>(s.size()); ++right) {
+            auto byte = static_cast<unsigned char>(s[right]);
+            // 上次出现可能已经在窗外。取 max 可防止左端退回。
+            left = max(left, after[byte]);
+            best = max(best, right - left + 1);
+            after[byte] = right + 1;
         }
-        return result;
+        return best;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+扫到 abba 末尾的 a 时，左边界不能回到第一个 a 后面。正确的最大长度为 2。

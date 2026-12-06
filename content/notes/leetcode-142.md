@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Linked List Cycle II","环形链表 II","142","linked-list-cycle-ii","链表","Linked lists","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/linked-list-cycle-ii/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/linked-list-cycle-ii.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/linked-list-cycle-ii/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,37 +21,26 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/linked-list-cycle-ii.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode *detectCycle(ListNode *head) {
-        ListNode *slow = head, *fast = head;
-
-        while (fast && fast->next) {
-            slow = slow->next, fast = fast->next->next;
-            if (slow == fast) {  // There is a cycle.
-                slow = head;
-                // Both pointers advance at the same time.
-                while (slow != fast) {
-                    slow = slow->next, fast = fast->next;
-                }
-                return slow;  // slow is the begin of cycle.
-            }
-        }
-        return nullptr;  // No cycle.
+    ListNode* detectCycle(ListNode* head) {
+        ListNode* slow = head;
+        ListNode* fast = head;
+        do {
+            if (!fast || !fast->next) return nullptr;
+            slow = slow->next;
+            fast = fast->next->next;
+        } while (slow != fast);
+        // 两指针累计步数之差为环长的倍数。相遇点到入口的剩余步数与头到入口同余。
+        for (ListNode* entry = head; ; entry = entry->next, slow = slow->next)
+            if (entry == slow) return entry;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+1→2→3 后从 3 接回 2，应返回节点 2，即使第一次相遇发生在 3。

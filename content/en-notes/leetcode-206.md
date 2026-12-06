@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Reverse Linked List","反转链表","206","reverse-linked-list","链表","Linked lists","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/reverse-linked-list/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/reverse-linked-list/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## Problem
@@ -21,33 +21,25 @@ Save the current next link before pointing the node at the reversed prefix. Adva
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        auto dummy = ListNode{0};
-
+        ListNode* previous = nullptr;
         while (head) {
-            auto tmp = head->next;
-            head->next = dummy.next;
-            dummy.next = head;
-            head = tmp;
+            // Preserve the unread suffix before rewiring the node. previous stays at the head of the reversed prefix.
+            ListNode* after = head->next;
+            head->next = previous;
+            previous = head;
+            head = after;
         }
-
-        return dummy.next;
+        return previous;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+[1,2,3] becomes [3,2,1], with the former head as the tail.

@@ -21,26 +21,31 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     bool isInterleave(string first, string second, string target) {
         if (first.size() + second.size() != target.size()) return false;
-        vector<bool> match(second.size() + 1);
-        match[0] = true;
-        for (int j = 1; j <= second.size(); ++j)
-            match[j] = match[j - 1] && second[j - 1] == target[j - 1];
-        for (int i = 1; i <= first.size(); ++i) {
-            match[0] = match[0] && first[i - 1] == target[i - 1];
-            for (int j = 1; j <= second.size(); ++j) {
-                char next = target[i + j - 1];
-                match[j] = (match[j] && first[i - 1] == next) ||
-                           (match[j - 1] && second[j - 1] == next);
+        vector<bool> reachable(second.size() + 1);
+        reachable[0] = true;
+        for (size_t j = 1; j <= second.size(); ++j)
+            reachable[j] = reachable[j - 1] && second[j - 1] == target[j - 1];
+        for (size_t i = 1; i <= first.size(); ++i) {
+            reachable[0] = reachable[0] && first[i - 1] == target[i - 1];
+            for (size_t j = 1; j <= second.size(); ++j) {
+                const char last = target[i + j - 1];
+                // 当前槽尚存上一行，左侧槽已属于这一行，分别代表从 first 或 second 取末字符。
+                reachable[j] = (reachable[j] && first[i - 1] == last) ||
+                               (reachable[j - 1] && second[j - 1] == last);
             }
         }
-        return match.back();
+        return reachable.back();
     }
 };
 ```
+
+时间复杂度为 **O(mn+m+n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+ab 和 cd 可交错成 acbd。adbc 会打破 cd 的字符顺序。

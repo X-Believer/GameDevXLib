@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Valid Anagram","有效的字母异位词","242","valid-anagram","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/valid-anagram/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-anagram.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/valid-anagram/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,30 +21,24 @@ Reject unequal lengths and subtract letter frequencies. Zero counts show the mul
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-anagram.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if (size(s) != size(t)) {
-            return false;
+        if (s.size() != t.size()) return false;
+        array<int,26> difference{};
+        for (size_t i = 0; i < s.size(); ++i) {
+            // Subtract frequencies so the final difference is independent of input order.
+            ++difference[s[i]-'a'];
+            --difference[t[i]-'a'];
         }
-
-        unordered_map<char, int> count;
-        for (const auto& c: s) {
-            ++count[c];
-        }
-        for (const auto& c: t) {
-            --count[c];
-            if (count[c] < 0) {
-                return false;
-            }
-        }
-        return true;
+        return all_of(difference.begin(),difference.end(),[](int n){ return n == 0; });
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+aab rearranges to aba and fails to rearrange to abb, which has a different count of a.

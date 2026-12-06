@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Candy","分发糖果","135","candy","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/candy/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/candy.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/candy/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -17,31 +17,29 @@ Minimize candies when everyone gets one and higher-rated neighbors must get more
 
 ## Approach
 
-Scan from both directions to derive each child's lower bound from its left and right neighbor. The maximum satisfies both bounds. Equal ratings impose no inequality.
+The forward pass assigns enough candy to satisfy each left neighbor. The backward pass adds the right-neighbor constraint at descending pairs, using the right neighbor's finalized count. Taking the larger requirement preserves both conditions.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/candy.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int candy(vector<int>& ratings) {
-        vector<int> candies(ratings.size(), 1);
-        for (int i = 1; i < ratings.size(); ++i) {
-            if (ratings[i] > ratings[i - 1]) {
-                candies[i] = candies[i - 1] + 1;
-            }
-        }
-        for (int i = ratings.size() - 2; i >= 0; --i) {
-            if (ratings[i] > ratings[i + 1] && candies[i] <= candies[i + 1]) {
-                candies[i] = candies[i + 1] + 1;
-            }
-        }
-        return accumulate(candies.cbegin(), candies.cend(), 0);
+        const int n = ratings.size();
+        vector<int> required(n,1);
+        // The left-to-right pass computes the minimum imposed by each left neighbor.
+        for (int i = 1; i < n; ++i)
+            if (ratings[i] > ratings[i-1]) required[i] = required[i-1] + 1;
+        // In the backward pass, the right neighbor has already settled its own requirements.
+        for (int i = n-2; i >= 0; --i)
+            if (ratings[i] > ratings[i+1]) required[i] = max(required[i],required[i+1]+1);
+        return accumulate(required.begin(),required.end(),0);
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+For [1,3,2,1], the minimum allocation is [1,3,2,1]. The peak satisfies both sides for a total of 7.

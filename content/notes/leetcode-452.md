@@ -21,23 +21,25 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int findMinArrowShots(vector<vector<int>>& points) {
-        sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
-            return a[1] < b[1];
-        });
+        sort(points.begin(),points.end(),[](const auto& a,const auto& b) { return a[1] < b[1]; });
         int arrows = 0, position = 0;
         for (const auto& balloon : points) {
-            if (arrows == 0 || balloon[0] > position) {
-                position = balloon[1];
-                ++arrows;
-            }
+            if (arrows && balloon[0] <= position) continue;
+            // 用最早结束的气球右端作为箭的位置。向左移只会减少能覆盖的后续区间。
+            position = balloon[1];
+            ++arrows;
         }
         return arrows;
     }
 };
 ```
+
+时间复杂度为 **O(n log n)**，额外空间为 **O(log n)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2] 与 [2,4] 可以在 2 处同时刺破。[5,8] 需要第二支箭。

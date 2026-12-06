@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Snakes and Ladders","蛇梯棋","909","snakes-and-ladders","图的广度优先搜索","Graph BFS","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/snakes-and-ladders/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/snakes-and-ladders.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/snakes-and-ladders/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,47 +21,41 @@ Convert labels using alternating row direction. Apply at most one jump after a r
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/snakes-and-ladders.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n^2)
-// Space: O(n^2)
-
 class Solution {
 public:
     int snakesAndLadders(vector<vector<int>>& board) {
-        const int n = board.size();
-        unordered_map<int, int> lookup;
-        lookup[1] = 0;
-        queue<int> q({1});
-        while (!q.empty()) {
-            const auto s = q.front(); q.pop();
-            if (s == n * n) {
-                return lookup[s];
-            }
-            for (int i = s + 1; i < min(s + 6, n * n) + 1; ++i) {
-                int r, c;
-                tie(r, c) = coordinate(n, i);
-                int s2 = i;
-                if (board[r][c] != -1) {
-                    s2 = board[r][c];
-                }
-                if (!lookup.count(s2)) {
-                    lookup[s2] = lookup[s] + 1;
-                    q.emplace(s2);
-                }
+        const int n = board.size(), goal = n*n;
+        auto destination = [&](int number) {
+            const int layer = (number-1)/n, position = (number-1)%n;
+            // Count layers from the bottom, reversing the column on odd layers.
+            const int col = layer%2 ? n-1-position : position;
+            const int portal = board[n-1-layer][col];
+            return portal < 0 ? number : portal;
+        };
+        vector<int> rolls(goal+1,-1);
+        queue<int> states;
+        rolls[1] = 0;
+        states.push(1);
+        while (!states.empty()) {
+            const int here = states.front();
+            states.pop();
+            if (here == goal) return rolls[here];
+            for (int square = here+1; square <= min(here+6,goal); ++square) {
+                // Apply at most one jump for this die landing. BFS records the resulting square.
+                const int next = destination(square);
+                if (rolls[next] >= 0) continue;
+                rolls[next] = rolls[here]+1;
+                states.push(next);
             }
         }
         return -1;
     }
-
-private:
-    pair<int, int> coordinate(int n, int s) {
-        const int a = (s - 1) / n;
-        const int b = (s - 1) % n;
-        const int r = n - 1 - a;
-        const int c = (r % 2 != n % 2) ? b : n - 1 - b;
-        return {r, c};
-    }
 };
 ```
+
+Time **O(n²)**. Auxiliary space **O(n²)**, excluding the returned result.
+
+## Walk through a test
+
+On a 3×3 board, a ladder from the bottom-middle square 2 to 9 wins in one roll.

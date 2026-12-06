@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Integer to Roman","整数转罗马数字","12","integer-to-roman","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/integer-to-roman/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/integer-to-roman.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/integer-to-roman/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,31 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/integer-to-roman.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     string intToRoman(int num) {
-        const vector<int> nums{1000, 900, 500, 400, 100, 90,
-                               50, 40, 10, 9, 5, 4, 1};
-        const vector<string> romans{"M", "CM", "D", "CD", "C", "XC", "L",
-                                    "XL", "X", "IX", "V", "IV", "I"};
-
-        string result;
-        int i = 0;
-        while (num > 0) {
-            int times = num / nums[i];
-            while (times--) {
-                num -= nums[i];
-                result.append(romans[i]);
+        // 减法写法也作为一个整体参与贪心，避免 9 被拆成 VIIII。
+        const pair<int, string_view> symbols[] = {
+            {1000,"M"}, {900,"CM"}, {500,"D"}, {400,"CD"}, {100,"C"}, {90,"XC"},
+            {50,"L"}, {40,"XL"}, {10,"X"}, {9,"IX"}, {5,"V"}, {4,"IV"}, {1,"I"}
+        };
+        string answer;
+        for (const auto& [value, text] : symbols) {
+            // 当前面值已用尽后，剩下的数由更小面值处理。
+            while (value <= num) {
+                answer += text;
+                num -= value;
             }
-            ++i;
         }
-        return result;
+        return answer;
     }
 };
 ```
+
+时间复杂度为 **O(L)**，额外空间为 **O(1)**，返回结果的空间另计。 L 为输出的罗马数字长度。
+
+## 用例走读
+
+944 应拆成 900、40、4，输出 CMXLIV。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Maximum Product Subarray","乘积最大子数组","152","maximum-product-subarray","动态规划","Dynamic programming","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/maximum-product-subarray/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/maximum-product-subarray.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/maximum-product-subarray/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,23 +21,26 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/maximum-product-subarray.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int maxProduct(vector<int>& nums) {
-        int result = numeric_limits<int>::min();
-        int curr_min = 1, curr_max = 1;
-        for (const auto& num : nums) {
-            tie(curr_min, curr_max) = pair(min({num, curr_min * num, curr_max * num}),
-                                           max({num, curr_min * num, curr_max * num}));
-            result = max(result, curr_max);
+        int high = nums.front(), low = high, best = high;
+        for (size_t i = 1; i < nums.size(); ++i) {
+            const int value = nums[i];
+            // 负数会反转乘积顺序，上一轮最小值可能提供本轮最大值。
+            const int first = high * value, second = low * value;
+            high = max({value,first,second});
+            low = min({value,first,second});
+            best = max(best,high);
         }
-        return result;
+        return best;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[-2,3,-4] 中，两次负号翻转让整个区间的乘积达到 24。

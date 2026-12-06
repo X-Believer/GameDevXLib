@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Candy","分发糖果","135","candy","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/candy/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/candy.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/candy/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,31 +17,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## 解题思路
 
-从两边各扫一次，取得在左邻约束和右邻约束下各自需要的下界。每个孩子取两者较大值才能同时满足两侧，平分不增加要求。
+正向扫描先按左邻限制给糖。逆向遇到评分从左向右下降的位置，再要求当前孩子至少比右邻多拿一个。逆序此时已经决定了右邻的糖数。取两种要求的较大值，之前满足的左侧限制也能保住。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/candy.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int candy(vector<int>& ratings) {
-        vector<int> candies(ratings.size(), 1);
-        for (int i = 1; i < ratings.size(); ++i) {
-            if (ratings[i] > ratings[i - 1]) {
-                candies[i] = candies[i - 1] + 1;
-            }
-        }
-        for (int i = ratings.size() - 2; i >= 0; --i) {
-            if (ratings[i] > ratings[i + 1] && candies[i] <= candies[i + 1]) {
-                candies[i] = candies[i + 1] + 1;
-            }
-        }
-        return accumulate(candies.cbegin(), candies.cend(), 0);
+        const int n = ratings.size();
+        vector<int> required(n,1);
+        // 正向遍历给出每人满足左邻要求的最低糖果数。
+        for (int i = 1; i < n; ++i)
+            if (ratings[i] > ratings[i-1]) required[i] = required[i-1] + 1;
+        // 逆向扫描时，右邻已经满足它自己的两侧限制，可以直接作为比较基准。
+        for (int i = n-2; i >= 0; --i)
+            if (ratings[i] > ratings[i+1]) required[i] = max(required[i],required[i+1]+1);
+        return accumulate(required.begin(),required.end(),0);
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,3,2,1] 可分为 [1,3,2,1] 份糖果，高峰处要同时满足两侧，共 7 份。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Next Permutation","下一个排列","31","next-permutation","技巧","Techniques","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/next-permutation/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/next-permutation.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/next-permutation/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,33 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/n
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/next-permutation.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     void nextPermutation(vector<int>& nums) {
-        int pivot = -1;
-        for (int i = nums.size() - 2; i >= 0; --i) {
-            if (nums[i] < nums[i + 1]) {
-                pivot = i;
-                break;
-            }
+        int pivot = static_cast<int>(nums.size()) - 2;
+        // 从右扫描到第一处上升。它右侧已是当前素材能拼出的最大排列。
+        while (pivot >= 0 && nums[pivot] >= nums[pivot + 1]) --pivot;
+        if (pivot >= 0) {
+            int successor = nums.size() - 1;
+            // 从尾部找最小且严格更大的数，令前缀增量最小。
+            while (nums[successor] <= nums[pivot]) --successor;
+            swap(nums[pivot], nums[successor]);
         }
-        if (pivot == -1) {
-            reverse(begin(nums), end(nums));
-            return;
-        }
-        for (int i = nums.size() - 1; i > pivot; --i) {
-            if (nums[i] > nums[pivot]) {
-                swap(nums[pivot], nums[i]);
-                break;
-            }
-        }
-        reverse(begin(nums) + pivot + 1, end(nums));
+        // 交换后缀仍降序，反转即可得到新的最小尾部。
+        reverse(nums.begin() + pivot + 1, nums.end());
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,3,2] 的下一个排列是 [2,1,3]，升高首项后必须反转旧尾部。

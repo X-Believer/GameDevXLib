@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Consecutive Sequence","最长连续序列","128","longest-consecutive-sequence","哈希","Hashing","哈希表","Hash maps","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-consecutive-sequence/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-consecutive-sequence.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/longest-consecutive-sequence/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,43 +21,26 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/l
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-consecutive-sequence.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        // unprocessed_entries records the existence of each entry in num.
-        unordered_set<int> unprocessed_entries;
-        for (const auto& num : nums) {
-            unprocessed_entries.emplace(num);
+        unordered_set<long long> keys(nums.begin(), nums.end());
+        int best = 0;
+        for (long long start : keys) {
+            // 只从连续段的首项出发，每个不同值至多被这一段数一次。
+            if (keys.count(start - 1)) continue;
+            long long next = start + 1;
+            while (keys.count(next)) ++next;
+            best = max(best, static_cast<int>(next - start));
         }
-
-        int max_interval_size = 0;
-        while (!unprocessed_entries.empty()) {
-            int num = *unprocessed_entries.begin();
-            unprocessed_entries.erase(num);
-
-            // Finds the lower bound of the largest range containing a.
-            int lower_bound = num - 1;
-            while (unprocessed_entries.count(lower_bound)) {
-                unprocessed_entries.erase(lower_bound);
-                --lower_bound;
-            }
-
-            // Finds the upper bound of the largest range containing a.
-            int upper_bound = num + 1;
-            while (unprocessed_entries.count(upper_bound)) {
-                unprocessed_entries.erase(upper_bound);
-                ++upper_bound;
-            }
-            max_interval_size =
-            max(max_interval_size, upper_bound - lower_bound - 1);
-        }
-        return max_interval_size;
+        return best;
     }
 };
 ```
+
+时间复杂度为 **O(n)（平均）**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[100,4,2,1,3,2] 的连续段是 1 到 4，重复的 2 不增加长度。

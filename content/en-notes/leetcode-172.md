@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Factorial Trailing Zeroes","阶乘后的零","172","factorial-trailing-zeroes","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/factorial-trailing-zeroes/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/factorial-trailing-zeroes.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/factorial-trailing-zeroes/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,21 +21,23 @@ Each zero needs a factor pair of two and five, and fives are scarcer. Sum n/5, n
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/factorial-trailing-zeroes.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(logn) = O(1)
-// Space: O(1)
-
 class Solution {
 public:
     int trailingZeroes(int n) {
-        int number = 0;
-        while (n > 0) {
-            number += n / 5;
+        int count = 0;
+        while (n >= 5) {
+            // Each division by five counts another factor. 25 contributes in two rounds and 125 in three.
             n /= 5;
+            count += n;
         }
-        return number;
+        return count;
     }
 };
 ```
+
+Time **O(log(n+1))**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+25! includes five multiples of 5, and 25 contributes one extra factor, for six trailing zeros.

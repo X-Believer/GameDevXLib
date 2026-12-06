@@ -21,23 +21,28 @@ First check the total net fuel. If the current candidate first fails at i, a sta
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int canCompleteCircuit(vector<int>& gas, vector<int>& cost) {
-        int start = 0, tank = 0, total = 0;
-        for (int i = 0; i < gas.size(); ++i) {
-            int change = gas[i] - cost[i];
-            total += change;
-            tank += change;
+        int total = 0, tank = 0, start = 0;
+        for (int i = 0; i < static_cast<int>(gas.size()); ++i) {
+            const int net = gas[i] - cost[i];
+            total += net;
+            tank += net;
+            // Earlier prefixes of this segment have nonnegative balance. Starting later cannot improve the failed balance at i.
             if (tank < 0) {
                 start = i + 1;
                 tank = 0;
             }
         }
-        return total < 0 ? -1 : start;
+        return total >= 0 ? start : -1;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+With gas [1,2,3] and cost [3,1,2], total fuel is just sufficient and the valid start is index 1.

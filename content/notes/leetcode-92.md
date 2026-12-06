@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Reverse Linked List II","反转链表 II","92","reverse-linked-list-ii","链表","Linked lists","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/reverse-linked-list-ii/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list-ii.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/reverse-linked-list-ii/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,45 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-linked-list-ii.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode* reverseBetween(ListNode* head, int m, int n) {
-        ListNode dummy{0};
-        dummy.next = head;
-
-        auto *prev = &dummy;
-
-        for (int i = 0; i < m - 1; ++i) {
-            prev = prev->next;
+    ListNode* reverseBetween(ListNode* head, int left, int right) {
+        ListNode dummy(0, head);
+        ListNode* before = &dummy;
+        for (int i = 1; i < left; ++i) before = before->next;
+        ListNode* tail = before->next;
+        for (int i = left; i < right; ++i) {
+            // tail 是区间原来的首节点，始终留作新尾。每轮把它后面一节提到 before 之后。
+            ListNode* moving = tail->next;
+            tail->next = moving->next;
+            moving->next = before->next;
+            before->next = moving;
         }
-
-        auto *head2 = prev;
-
-        prev = prev->next;
-        auto *cur = prev->next;
-
-        for (int i = m; i < n; ++i) {
-            prev->next = cur->next;  // Remove cur from the list.
-            cur->next = head2->next; // Add cur to the head.
-            head2->next = cur;       // Add cur to the head.
-            cur = prev->next;        // Get next cur.
-        }
-
         return dummy.next;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+将 [1,2,3,4,5] 的第 2 到第 4 项反转，结果为 [1,4,3,2,5]。

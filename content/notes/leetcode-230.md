@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Kth Smallest Element in a BST","二叉搜索树中第 K 小的元素","230","kth-smallest-element-in-a-bst","二叉树","Binary trees","二叉搜索树","Binary search trees","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/kth-smallest-element-in-a-bst/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/kth-smallest-element-in-a-bst.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/kth-smallest-element-in-a-bst/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,46 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/k
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/kth-smallest-element-in-a-bst.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(max(h, k))
-// Space: O(min(h, k))
-
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
- * };
- */
-
 class Solution {
 public:
     int kthSmallest(TreeNode* root, int k) {
-        deque<TreeNode *> s;
-        TreeNode *cur = root;
-        int rank = 0;
-        while (!s.empty() || cur) {
-            if (cur) {
-                s.emplace_back(cur);
-                if (s.size() > k) {
-                    s.pop_front();
-                }
-                cur = cur->left;
-            } else {
-                cur = s.back();
-                s.pop_back();
-                if (++rank == k) {
-                    return cur->val;
-                }
-                cur = cur->right;
+        vector<TreeNode*> pending;
+        while (root || !pending.empty()) {
+            while (root) {
+                pending.push_back(root);
+                root = root->left;
             }
+            root = pending.back();
+            pending.pop_back();
+            // 中序弹栈对应升序名次，每弹出一个节点就消耗一个名次。
+            if (--k == 0) return root->val;
+            root = root->right;
         }
-
-        return INT_MIN;
+        return 0;
     }
 };
 ```
+
+时间复杂度为 **O(h+k)**，额外空间为 **O(h)**，返回结果的空间另计。
+
+## 用例走读
+
+搜索树 [3,1,4,null,2] 的中序为 1、2、3、4，所以第 2 小是 2。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Reverse Bits","颠倒二进制位","190","reverse-bits","位运算","Bit manipulation","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/reverse-bits/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-bits.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/reverse-bits/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -17,25 +17,29 @@ Reverse the order of bits in a 32-bit word.
 
 ## Approach
 
-Process exactly 32 bits, including leading zeros. Move the current low bit into the shifted result, then use an unsigned shift on the input. Bit-group swaps are another representation of the same reversal.
+The current interface takes a nonnegative even integer and interprets all 32 bits. Shift an unsigned copy to consume low bits and feed them into the result. The fixed iteration count retains leading zeros, and the old low zero becomes a zero sign bit in the result.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-bits.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(32)
-// Space: O(1)
-
 class Solution {
 public:
-    uint32_t reverseBits(uint32_t n) {
-        n = (n >> 16) | (n << 16);
-        n = ((n & 0xff00ff00) >> 8) | ((n & 0x00ff00ff) << 8);
-        n = ((n & 0xf0f0f0f0) >> 4) | ((n & 0x0f0f0f0f) << 4);
-        n = ((n & 0xcccccccc) >> 2) | ((n & 0x33333333) << 2);
-        n = ((n & 0xaaaaaaaa) >> 1) | ((n & 0x55555555) << 1);
-        return n;
+    int reverseBits(int n) {
+        uint32_t source = static_cast<uint32_t>(n);
+        uint32_t reversed = 0;
+        for (int i = 0; i < 32; ++i) {
+            // Feed each low input bit into the result. All 32 rounds are required to reverse leading zeros too.
+            reversed = (reversed << 1) | (source & 1u);
+            source >>= 1;
+        }
+        // The official input is even, so the old low bit becomes a zero sign bit in the result.
+        return static_cast<int>(reversed);
     }
 };
 ```
+
+Time **O(32)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+The set bit of 2 starts at position 1 and moves to position 30 when reversing all 32 bits.

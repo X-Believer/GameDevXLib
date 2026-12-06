@@ -21,18 +21,22 @@ Work bottom-up and add each entry to the smaller of its two adjacent children. O
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int minimumTotal(vector<vector<int>>& triangle) {
-        vector<int> costs = triangle.back();
-        for (int row = static_cast<int>(triangle.size()) - 2; row >= 0; --row) {
-            for (int col = 0; col <= row; ++col)
-                costs[col] = triangle[row][col] + min(costs[col], costs[col + 1]);
+        vector<int> totals = triangle.back();
+        for (int r = static_cast<int>(triangle.size()) - 2; r >= 0; --r) {
+            // Write left to right so totals[c+1] still belongs to the row below.
+            for (int c = 0; c <= r; ++c) totals[c] = triangle[r][c] + min(totals[c],totals[c+1]);
         }
-        return costs[0];
+        return totals[0];
     }
 };
 ```
+
+Time **O(n²)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+The minimum route through [[2],[3,4],[6,5,7]] is 2,3,5 with sum 10.

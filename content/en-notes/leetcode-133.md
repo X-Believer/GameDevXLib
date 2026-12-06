@@ -21,23 +21,35 @@ Map original node identities to clones and register each clone before following 
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     Node* cloneGraph(Node* node) {
-        unordered_map<Node*, Node*> copies;
-        auto clone = [&](auto&& self, Node* original) -> Node* {
-            if (!original) return nullptr;
-            if (auto it = copies.find(original); it != copies.end()) return it->second;
-            auto* copy = new Node(original->val);
-            copies.emplace(original, copy);
-            for (auto* neighbor : original->neighbors)
-                copy->neighbors.push_back(self(self, neighbor));
-            return copy;
-        };
-        return clone(clone, node);
+        if (!node) return nullptr;
+        unordered_map<Node*,Node*> clones{{node,new Node(node->val)}};
+        queue<Node*> waiting;
+        waiting.push(node);
+        while (!waiting.empty()) {
+            Node* src = waiting.front();
+            waiting.pop();
+            Node* target = clones.at(src);
+            for (Node* neighbor : src->neighbors) {
+                auto [found,newEntry] = clones.try_emplace(neighbor,nullptr);
+                if (newEntry) {
+                    // Register a clone before enqueuing the original, so cycles can reuse it.
+                    found->second = new Node(neighbor->val);
+                    waiting.push(neighbor);
+                }
+                target->neighbors.push_back(found->second);
+            }
+        }
+        return clones.at(node);
     }
 };
 ```
+
+Time **O(V+E) expected**. Auxiliary space **O(V)**, excluding the returned result. V is the number of nodes and E is the number of edges in the adjacency lists.
+
+## Walk through a test
+
+A two-node cycle is cloned as another cycle whose back edge points to the new root.

@@ -21,19 +21,25 @@ Reject negatives and nonzero numbers ending in zero. Reverse only the second hal
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     bool isPalindrome(int x) {
+        // A minus sign or a nonzero number's trailing zero prevents a match.
         if (x < 0 || (x != 0 && x % 10 == 0)) return false;
-        int reversedHalf = 0;
-        while (x > reversedHalf) {
-            reversedHalf = reversedHalf * 10 + x % 10;
+        int reversed = 0;
+        while (x > reversed) {
+            reversed = reversed * 10 + x % 10;
             x /= 10;
         }
-        return x == reversedHalf || x == reversedHalf / 10;
+        // An odd digit count leaves the center digit in reversed. Drop it for that comparison.
+        return x == reversed || x == reversed / 10;
     }
 };
 ```
+
+Time **O(log n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Ignore the center digit in 12321. Reject 10 because of its trailing zero.

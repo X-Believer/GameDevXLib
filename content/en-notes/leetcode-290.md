@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Word Pattern","单词规律","290","word-pattern","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/word-pattern/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-pattern.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/word-pattern/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,48 +21,29 @@ Align the sequences and maintain a two-way association. Reject conflicts in eith
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/word-pattern.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(c), c is unique count of pattern
-
 class Solution {
 public:
-    bool wordPattern(string pattern, string str) {
-        // Count the words.
-        int cnt = str.empty() ? 0 : 1;
-        for (const auto& c : str) {
-            if (c == ' ') {
-                ++cnt;
-            }
+    bool wordPattern(string pattern, string s) {
+        istringstream input(s);
+        array<size_t,256> lastLetter{};
+        unordered_map<string,size_t> lastWord;
+        string word;
+        for (size_t i = 0; i < pattern.size(); ++i) {
+            if (!(input >> word)) return false;
+            auto& letter = lastLetter[static_cast<unsigned char>(pattern[i])];
+            auto& prior = lastWord[word];
+            // Matching last-seen positions enforce the association in both directions.
+            if (letter != prior) return false;
+            letter = prior = i+1;
         }
-        if (pattern.size() != cnt) {
-            return false;
-        }
-
-        unordered_map<string, char> w2p;
-        unordered_map<char, string> p2w;
-        int i = 0, j = 0;
-        for (const auto& p : pattern) {
-            // Get a word at a time without saving all the words.
-            j = str.find(" ", i);
-            if (j == string::npos) {
-                j = str.length();
-            }
-            const string w = str.substr(i, j - i);
-
-            if (!w2p.count(w) && !p2w.count(p)) {
-                // Build mapping. Space: O(c)
-                w2p[w] = p;
-                p2w[p] = w;
-            } else if (!w2p.count(w) || w2p[w] != p) {
-                // Contradict mapping.
-                return false;
-            }
-            i = j + 1;
-        }
-        return true;
+        return !(input >> word);
     }
 };
 ```
+
+Time **O(n+L) expected**. Auxiliary space **O(L)**, excluding the returned result. n is the pattern length and L is the full text length.
+
+## Walk through a test
+
+abba matches dog cat cat dog but fails the bijection for dog dog dog dog.

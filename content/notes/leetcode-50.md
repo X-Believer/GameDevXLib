@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Pow(x, n)","Pow(x, n)","50","powx-n","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/powx-n/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/powx-n.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/powx-n/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,26 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/powx-n.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
-// Iterative solution.
 class Solution {
 public:
     double myPow(double x, int n) {
-        double result = 1;
-        long long abs_n = abs(static_cast<long long>(n));
-        while (abs_n > 0) {
-            if (abs_n & 1) {
-                result *= x;
-            }
-            abs_n >>= 1;
-            x *= x;
+        // 先扩宽指数，再取相反数，确保 INT_MIN 也能处理。
+        long long remaining = n;
+        if (remaining < 0) {
+            x = 1.0 / x;
+            remaining = -remaining;
         }
-        return n < 0 ? 1 / result : result;
+        double result = 1.0;
+        while (remaining) {
+            // result * x^remaining 始终等于原幂。吃掉最低位后，底数平方并把指数右移。
+            if (remaining & 1) result *= x;
+            x *= x;
+            remaining >>= 1;
+        }
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(log(**，额外空间为 **n**，返回结果的空间另计。
+
+## 用例走读
+
+2 的负三次方为 0.125，指数取 INT_MIN 时也应该安全完成。

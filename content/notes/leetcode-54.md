@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Spiral Matrix","螺旋矩阵","54","spiral-matrix","矩阵","Matrices","矩阵","Matrices","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/spiral-matrix/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/spiral-matrix.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/spiral-matrix/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,40 +21,34 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/spiral-matrix.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(m * n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
-        vector<int> res;
-        if (matrix.empty()) {
-            return res;
-        }
-
-        for (int left = 0, right = matrix[0].size() - 1,
-                 top = 0, bottom = matrix.size() - 1;
-             left <= right && top <= bottom;
-             ++left, --right, ++top, --bottom) {
-
-            for (int j = left; j <= right; ++j) {
-                res.emplace_back(matrix[top][j]);
+        vector<int> result;
+        int top = 0, bottom = matrix.size() - 1, left = 0, right = matrix[0].size() - 1;
+        while (top <= bottom && left <= right) {
+            for (int c = left; c <= right; ++c) result.push_back(matrix[top][c]);
+            ++top;
+            for (int r = top; r <= bottom; ++r) result.push_back(matrix[r][right]);
+            --right;
+            // 顶边、右边各消耗一层。单行或单列到这里可能已经走完。
+            if (top <= bottom) {
+                for (int c = right; c >= left; --c) result.push_back(matrix[bottom][c]);
+                --bottom;
             }
-            for (int i = top + 1; i < bottom; ++i) {
-                res.emplace_back(matrix[i][right]);
-            }
-            for (int j = right; top < bottom && j >= left; --j) {
-                res.emplace_back(matrix[bottom][j]);
-            }
-            for (int i = bottom - 1; left < right && i > top; --i) {
-                res.emplace_back(matrix[i][left]);
+            if (left <= right) {
+                for (int r = bottom; r >= top; --r) result.push_back(matrix[r][left]);
+                ++left;
             }
         }
-
-        return res;
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+单列 [[1],[2],[3]] 只能各读一次。2×3 矩阵应得到 1、2、3、6、5、4。

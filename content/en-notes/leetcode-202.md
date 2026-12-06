@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Happy Number","快乐数","202","happy-number","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/happy-number/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/happy-number.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/happy-number/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,30 +21,32 @@ Each value has one deterministic successor. A repeat before reaching one produce
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/happy-number.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(k), where k is the steps to be happy number
-// Space: O(k)
-
 class Solution {
-public:
-    bool isHappy(int n) {
-        unordered_set<int> visited;
-        while (n != 1 && !visited.count(n)) {
-            visited.emplace(n);
-            n = nextNumber(n);
-        }
-        return n == 1;
-    }
-
-    int nextNumber(int n) {
+    static int next(int n) {
         int sum = 0;
         while (n) {
-            sum += pow(n % 10, 2);
+            const int digit = n%10;
+            sum += digit*digit;
             n /= 10;
         }
         return sum;
     }
+public:
+    bool isHappy(int n) {
+        int slow = n, fast = n;
+        // The digit-square sum gives a unique successor, eventually reaching 1 or another cycle.
+        do {
+            slow = next(slow);
+            fast = next(next(fast));
+        } while (slow != fast);
+        return slow == 1;
+    }
 };
 ```
+
+Time **O(log(n+1))**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+The sequence starting at 19 reaches 1, while the one starting at 2 enters a different cycle.

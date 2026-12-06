@@ -21,25 +21,31 @@ Search by row with occupied columns and diagonals, or shift bitmasks for the nex
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int totalNQueens(int n) {
-        const int full = (1 << n) - 1;
-        auto count = [&](auto&& self, int cols, int left, int right) -> int {
-            if (cols == full) return 1;
-            int choices = full & ~(cols | left | right);
+        const unsigned mask = (1u << n) - 1;
+        auto place = [&](auto&& self, unsigned columns, unsigned left, unsigned right) -> int {
+            if (columns == mask) return 1;
+            unsigned free = mask & ~(columns | left | right);
             int total = 0;
-            while (choices) {
-                int bit = choices & -choices;
-                choices ^= bit;
-                total += self(self, cols | bit, ((left | bit) << 1) & full, (right | bit) >> 1);
+            while (free) {
+                // Isolate the lowest available bit and keep the rest for sibling branches.
+                const unsigned choice = free & (0u - free);
+                free ^= choice;
+                // Diagonal attacks shift in opposite directions for the next row. Columns stay fixed.
+                total += self(self, columns | choice, (left | choice) << 1, (right | choice) >> 1);
             }
             return total;
         };
-        return count(count, 0, 0, 0);
+        return place(place, 0, 0, 0);
     }
 };
 ```
+
+Time **O(n!)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+Eight queens have 92 layouts and a one-square board has exactly one.

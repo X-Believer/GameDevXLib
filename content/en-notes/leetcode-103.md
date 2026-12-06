@@ -21,30 +21,33 @@ Use a normal breadth-first queue and choose which end of the level buffer to wri
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
-        if (!root) return {};
-        queue<TreeNode*> pending;
-        pending.push(root);
-        vector<vector<int>> levels;
-        while (!pending.empty()) {
-            int size = pending.size();
-            bool reverseOrder = levels.size() % 2;
-            vector<int> values(size);
-            for (int i = 0; i < size; ++i) {
-                auto* node = pending.front();
-                pending.pop();
-                values[reverseOrder ? size - 1 - i : i] = node->val;
-                if (node->left) pending.push(node->left);
-                if (node->right) pending.push(node->right);
+        vector<vector<int>> result;
+        if (!root) return result;
+        vector<TreeNode*> layer{root};
+        while (!layer.empty()) {
+            vector<TreeNode*> next;
+            vector<int> values(layer.size());
+            for (size_t i = 0; i < layer.size(); ++i) {
+                auto* node = layer[i];
+                // Reverse where values are written, while collecting the next layer left to right.
+                values[result.size() % 2 ? layer.size() - 1 - i : i] = node->val;
+                if (node->left) next.push_back(node->left);
+                if (node->right) next.push_back(node->right);
             }
-            levels.push_back(move(values));
+            result.push_back(move(values));
+            layer = move(next);
         }
-        return levels;
+        return result;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(w)**, excluding the returned result. w is the maximum tree width. Both active layers store node pointers.
+
+## Walk through a test
+
+The second level of [1,2,3,4,5] is written as [3,2]. The third is still [4,5].

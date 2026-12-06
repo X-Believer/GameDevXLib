@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Insert Interval","插入区间","57","insert-interval","区间","Intervals","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/insert-interval/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/insert-interval.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/insert-interval/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,33 +21,29 @@ Emit intervals entirely before the insertion, then grow the new interval through
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/insert-interval.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<vector<int>> insert(vector<vector<int>>& intervals, vector<int>& newInterval) {
+        int low = newInterval[0], high = newInterval[1];
         size_t i = 0;
         vector<vector<int>> result;
-        // Insert intervals appeared before newInterval.
-        while (i < size(intervals) && newInterval[0] > intervals[i][1]) {
-            result.emplace_back(intervals[i++]);
-        }
-
-        // Merge intervals that overlap with newInterval.
-        while (i < size(intervals) && newInterval[1] >= intervals[i][0]) {
-            newInterval = {min(newInterval[0], intervals[i][0]),
-                           max(newInterval[1], intervals[i][1])};
+        while (i < intervals.size() && intervals[i][1] < low) result.push_back(intervals[i++]);
+        // The disjoint prefix is done. Test each later start against the growing merged end.
+        while (i < intervals.size() && intervals[i][0] <= high) {
+            low = min(low, intervals[i][0]);
+            high = max(high, intervals[i][1]);
             ++i;
         }
-        result.emplace_back(newInterval);
-
-        // Insert intervals appearing after newInterval.
-        copy(cbegin(intervals) + i, cend(intervals), back_inserter(result));
+        result.push_back({low, high});
+        result.insert(result.end(), intervals.begin() + i, intervals.end());
         return result;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Inserting [2,5] into [[1,2],[5,6]] connects at both ends, producing [1,6].

@@ -21,21 +21,28 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/m
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     int minPathSum(vector<vector<int>>& grid) {
-        vector<int> costs(grid[0].size(), numeric_limits<int>::max());
-        costs[0] = 0;
-        for (const auto& row : grid) {
-            for (int col = 0; col < row.size(); ++col) {
-                if (col) costs[col] = min(costs[col], costs[col - 1]);
-                costs[col] += row[col];
-            }
+        const size_t cols = grid.front().size();
+        vector<int> cost(cols);
+        for (size_t c = 0; c < cols; ++c) {
+            // 第一行只能向右走，直接以这一行的前缀和为初值。
+            cost[c] = grid[0][c] + (c ? cost[c - 1] : 0);
         }
-        return costs.back();
+        for (size_t r = 1; r < grid.size(); ++r) {
+            cost[0] += grid[r][0];
+            // cost[c] 尚为上方成本，cost[c-1] 已更新成左方成本。
+            for (size_t c = 1; c < cols; ++c) cost[c] = grid[r][c] + min(cost[c], cost[c - 1]);
+        }
+        return cost.back();
     }
 };
 ```
+
+时间复杂度为 **O(mn)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+在 [[1,9],[2,3]] 中应先向下，两步走完的代价为 6。

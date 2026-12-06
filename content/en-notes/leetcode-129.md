@@ -21,19 +21,24 @@ Append a digit by multiplying the prefix by ten and adding the node value. Commi
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int sumNumbers(TreeNode* root) {
-        auto visit = [&](auto&& self, TreeNode* node, int prefix) -> int {
+        auto sum = [&](auto&& self, TreeNode* node, int prefix) -> int {
             if (!node) return 0;
-            int value = 10 * prefix + node->val;
+            // Appending a digit multiplies the prefix by ten. Contribute only complete leaf paths.
+            const int value = 10 * prefix + node->val;
             if (!node->left && !node->right) return value;
-            return self(self, node->left, value) + self(self, node->right, value);
+            return self(self,node->left,value) + self(self,node->right,value);
         };
-        return visit(visit, root, 0);
+        return sum(sum,root,0);
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(h)**, excluding the returned result.
+
+## Walk through a test
+
+Root 1 with children 2 and 3 yields numbers 12 and 13, summing to 25.

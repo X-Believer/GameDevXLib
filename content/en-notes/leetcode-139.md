@@ -21,27 +21,33 @@ Track reachable prefix boundaries and add a word only from a reachable start. Ca
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     bool wordBreak(string s, vector<string>& wordDict) {
-        unordered_set<string_view> words(wordDict.begin(), wordDict.end());
-        size_t longest = 0;
-        for (string_view word : words) longest = max(longest, word.size());
-        string_view input(s);
-        vector<bool> reachable(s.size() + 1);
+        unordered_set<string_view> tokens;
+        size_t limit = 0;
+        const string_view input(s);
+        for (const auto& word : wordDict) {
+            tokens.insert(word);
+            limit = max(limit,word.size());
+        }
+        vector<bool> reachable(s.size()+1);
         reachable[0] = true;
-        for (size_t end = 1; end <= input.size(); ++end) {
-            for (size_t size = 1; size <= min(longest, end); ++size) {
-                if (reachable[end - size] && words.count(input.substr(end - size, size))) {
-                    reachable[end] = true;
-                    break;
-                }
-            }
+        for (size_t i = 0; i < input.size(); ++i) {
+            if (!reachable[i]) continue;
+            // Extend only reachable boundaries. String views avoid copying each candidate, though hashing still reads it.
+            const size_t maxLength = min(limit,input.size()-i);
+            for (size_t len = 1; len <= maxLength; ++len)
+                if (tokens.count(input.substr(i,len))) reachable[i+len] = true;
         }
         return reachable.back();
     }
 };
 ```
+
+Time **O(D+nL²) expected**. Auxiliary space **O(n+k)**, excluding the returned result. D is the total dictionary length, k the number of words, n the input string length, and L the longest dictionary word.
+
+## Walk through a test
+
+With only leet and code, leetcode splits successfully and leetcodez leaves a trailing unmatched character.

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Top K Frequent Elements","前 K 个高频元素","347","top-k-frequent-elements","堆","Heaps","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/top-k-frequent-elements/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/top-k-frequent-elements.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/top-k-frequent-elements/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,35 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/t
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/top-k-frequent-elements.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
-// Bucket Sort Solution
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        unordered_map<int, int> counts;
-        for (const auto& i : nums) {
-            ++counts[i];
-        }
-        vector<vector<int>> buckets(nums.size() + 1);
-        for (const auto& kvp : counts) {
-            buckets[kvp.second].emplace_back(kvp.first);
-        }
-
-        vector<int> result;
-        for (int i = buckets.size() - 1; i >= 0; --i) {
-            for (int j = 0; j < buckets[i].size(); ++j){
-                result.emplace_back(buckets[i][j]);
-                if (result.size() == k) {
-                    return result;
-                }
+        unordered_map<int,int> count;
+        for (int value : nums) ++count[value];
+        vector<vector<int>> buckets(nums.size()+1);
+        // 频次范围只到数组长度，可直接当作桶下标，无需比较不同值的排序。
+        for (const auto& [value,frequency] : count) buckets[frequency].push_back(value);
+        vector<int> answer;
+        for (int i = static_cast<int>(buckets.size())-1; i > 0; --i) {
+            for (int value : buckets[i]) {
+                answer.push_back(value);
+                if (static_cast<int>(answer.size()) == k) return answer;
             }
         }
-        return result;
+        return answer;
     }
 };
 ```
+
+时间复杂度为 **O(n)（平均）**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[4,4,4,2,2,3] 的前两个高频项是 4 和 2。

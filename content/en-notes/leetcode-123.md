@@ -21,21 +21,27 @@ Track the best balance after each buy and sell in sequence. A second buy can use
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int buyFirst = -prices[0], buySecond = -prices[0];
-        int sellFirst = 0, sellSecond = 0;
+        int buyOne = -prices.front(), sellOne = 0;
+        int buyTwo = -prices.front(), sellTwo = 0;
         for (int price : prices) {
-            sellSecond = max(sellSecond, buySecond + price);
-            buySecond = max(buySecond, sellFirst - price);
-            sellFirst = max(sellFirst, buyFirst + price);
-            buyFirst = max(buyFirst, -price);
+            // Update backward through the transaction chain so each transition reads yesterday's predecessor.
+            sellTwo = max(sellTwo, buyTwo + price);
+            buyTwo = max(buyTwo, sellOne - price);
+            sellOne = max(sellOne, buyOne + price);
+            buyOne = max(buyOne, -price);
         }
-        return sellSecond;
+        // Zero starting sale balances also allow a single transaction or no trade.
+        return sellTwo;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+The best two nonoverlapping trades in [3,3,5,0,0,3,1,4] total 6.

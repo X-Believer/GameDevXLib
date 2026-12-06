@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Partition List","分隔链表","86","partition-list","链表","Linked lists","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/partition-list/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/partition-list.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/partition-list/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,42 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/partition-list.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode *partition(ListNode *head, int x) {
-        ListNode dummy_smaller{0};
-        ListNode dummy_larger{0};
-        auto smaller = &dummy_smaller;
-        auto larger = &dummy_larger;
-
+    ListNode* partition(ListNode* head, int x) {
+        ListNode low, high;
+        ListNode* lowTail = &low;
+        ListNode* highTail = &high;
         while (head) {
-            if (head->val < x) {
-                smaller->next = head;
-                smaller = smaller->next;
-            } else {
-                larger->next = head;
-                larger = larger->next;
-            }
-            head = head->next;
+            ListNode* next = head->next;
+            // 逐个脱离原链再接到新分组尾部，保留组内遇到的先后顺序。
+            head->next = nullptr;
+            ListNode*& tail = head->val < x ? lowTail : highTail;
+            tail->next = head;
+            tail = head;
+            head = next;
         }
-        smaller->next = dummy_larger.next;
-        larger->next = nullptr;
-
-        return dummy_smaller.next;
+        lowTail->next = high.next;
+        return low.next;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+以 3 分隔 [1,4,3,2,5,2]，小的一组保持 [1,2,2]，后一组保持 [4,3,5]。

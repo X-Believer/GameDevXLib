@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Remove Duplicates from Sorted Array","删除有序数组中的重复项","26","remove-duplicates-from-sorted-array","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/remove-duplicates-from-sorted-array/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-duplicates-from-sorted-array.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/remove-duplicates-from-sorted-array/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,22 +21,26 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-duplicates-from-sorted-array.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-        int last = -1;
-        for (const auto& num : nums) {
-            if (last == -1 || nums[last] != num) {
-                nums[++last] = num;
+        int saved = 0;
+        for (int value : nums) {
+            // 有序输入里，相同值连续出现。有效前缀结尾足以判断这一项是否重复。
+            if (saved == 0 || nums[saved - 1] != value) {
+                nums[saved] = value;
+                ++saved;
             }
         }
-        return last + 1;
+        // 返回有效前缀长度，遍历时写指针始终不会追过读指针。
+        return saved;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[0,0,1,1,2] 返回 3，前三项依次为 0、1、2。

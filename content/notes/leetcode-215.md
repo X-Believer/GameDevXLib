@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Kth Largest Element in an Array","数组中的第K个最大元素","215","kth-largest-element-in-an-array","堆","Heaps","堆","Heaps","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/kth-largest-element-in-an-array/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/kth-largest-element-in-an-array.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/kth-largest-element-in-an-array/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -17,55 +17,37 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/k
 
 ## 解题思路
 
-用划分确定轴值最终下标，然后只进包含目标排名的区间。随机选轴使期望时间为线性。
+把数组视为按降序分组。挑一个轴值后，把当前区间划分成大于、等于和小于轴值三块。目标下标落在等值块时直接返回轴值，落在其余区域则只继续搜索其中一块。随机选轴让期望时间保持线性，连续选中极端轴值时最坏仍为平方级。
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/kth-largest-element-in-an-array.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n) on average, using Median of Medians could achieve O(n) (Intro Select)
-// Space: O(1)
-
-// optimized for duplicated nums
 class Solution {
 public:
     int findKthLargest(vector<int>& nums, int k) {
-        nth_element(nums, k - 1);
-        return nums[k - 1];
-    }
-
-private:
-    void nth_element(vector<int>& nums, int n) {
-        int left = 0, right = size(nums) - 1;
-        default_random_engine gen((random_device())());
-        while (left <= right) {
-            // Generates a random int in [left, right].
-            uniform_int_distribution<int> dis(left, right);
-            int pivot_idx = dis(gen);
-            const auto& [pivot_left, pivot_right] = TriPartition(left, right, nums[pivot_idx], &nums);
-            if (pivot_left <= n && n <= pivot_right) {
-                return;
-            } else if (pivot_left > n) {
-                right = pivot_left - 1;
-            } else {  // pivot_right < n.
-                left = pivot_right + 1;
+        mt19937 random(random_device{}());
+        int begin = 0, end = nums.size();
+        const int rank = k-1;
+        while (begin < end) {
+            const int pivot = nums[uniform_int_distribution<int>(begin,end-1)(random)];
+            int greaterEnd = begin, scan = begin, lessBegin = end;
+            // 将区间分成大于、等于、小于三组。等值块可以整段跳过。
+            while (scan < lessBegin) {
+                if (nums[scan] > pivot) swap(nums[greaterEnd++],nums[scan++]);
+                else if (nums[scan] < pivot) swap(nums[scan],nums[--lessBegin]);
+                else ++scan;
             }
+            if (rank < greaterEnd) end = greaterEnd;
+            else if (rank >= lessBegin) begin = lessBegin;
+            else return pivot;
         }
-    }
-
-    pair<int, int> TriPartition(int left, int right, int target, vector<int> *nums) {
-        for (int mid = left; mid <= right;) {
-            if ((*nums)[mid] == target) {
-                ++mid;
-            } else if ((*nums)[mid] > target) {
-                swap((*nums)[left++], (*nums)[mid]);
-                ++mid;
-            } else {
-                swap((*nums)[mid], (*nums)[right--]);
-            }
-        }
-        return {left, right};
+        return nums[rank];
     }
 };
 ```
+
+时间复杂度为 **O(n)（平均）**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[5,3,5,1,5] 的第 3 大仍为 5，排名允许落在重复值所在的整段里。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Insert Interval","插入区间","57","insert-interval","区间","Intervals","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/insert-interval/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/insert-interval.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/insert-interval/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,33 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/insert-interval.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     vector<vector<int>> insert(vector<vector<int>>& intervals, vector<int>& newInterval) {
+        int low = newInterval[0], high = newInterval[1];
         size_t i = 0;
         vector<vector<int>> result;
-        // Insert intervals appeared before newInterval.
-        while (i < size(intervals) && newInterval[0] > intervals[i][1]) {
-            result.emplace_back(intervals[i++]);
-        }
-
-        // Merge intervals that overlap with newInterval.
-        while (i < size(intervals) && newInterval[1] >= intervals[i][0]) {
-            newInterval = {min(newInterval[0], intervals[i][0]),
-                           max(newInterval[1], intervals[i][1])};
+        while (i < intervals.size() && intervals[i][1] < low) result.push_back(intervals[i++]);
+        // 已越过左侧不相交的区间。合并时持续扩大右边界，再用新边界检查下一段。
+        while (i < intervals.size() && intervals[i][0] <= high) {
+            low = min(low, intervals[i][0]);
+            high = max(high, intervals[i][1]);
             ++i;
         }
-        result.emplace_back(newInterval);
-
-        // Insert intervals appearing after newInterval.
-        copy(cbegin(intervals) + i, cend(intervals), back_inserter(result));
+        result.push_back({low, high});
+        result.insert(result.end(), intervals.begin() + i, intervals.end());
         return result;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+向 [[1,2],[5,6]] 插入 [2,5]，两个端点都相接，结果只有 [1,6]。

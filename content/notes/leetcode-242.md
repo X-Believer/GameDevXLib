@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Valid Anagram","有效的字母异位词","242","valid-anagram","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/valid-anagram/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-anagram.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/valid-anagram/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,30 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/v
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/valid-anagram.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if (size(s) != size(t)) {
-            return false;
+        if (s.size() != t.size()) return false;
+        array<int,26> difference{};
+        for (size_t i = 0; i < s.size(); ++i) {
+            // 频次做差保留每个字母净变化，输入顺序不影响结果。
+            ++difference[s[i]-'a'];
+            --difference[t[i]-'a'];
         }
-
-        unordered_map<char, int> count;
-        for (const auto& c: s) {
-            ++count[c];
-        }
-        for (const auto& c: t) {
-            --count[c];
-            if (count[c] < 0) {
-                return false;
-            }
-        }
-        return true;
+        return all_of(difference.begin(),difference.end(),[](int n){ return n == 0; });
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+aab 可重排为 aba，却不能重排为 abb，因为 a 的数量不同。

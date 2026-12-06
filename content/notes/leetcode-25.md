@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Reverse Nodes in k-Group","K 个一组翻转链表","25","reverse-nodes-in-k-group","链表","Linked lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/reverse-nodes-in-k-group/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-nodes-in-k-group.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/reverse-nodes-in-k-group/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,52 +21,38 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/reverse-nodes-in-k-group.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode dummy{0};
-        dummy.next = head;
-        auto curr = head, curr_dummy = &dummy;
-        int len = 0;
-
-        while (curr) {
-            auto next_curr = curr->next;
-            len = (len + 1) % k;
-
-            if (len == 0) {
-                auto next_dummy = curr_dummy->next;
-                reverse(&curr_dummy, curr->next);
-                curr_dummy = next_dummy;
+        ListNode dummy(0, head);
+        ListNode* before = &dummy;
+        while (true) {
+            ListNode* last = before;
+            // 先找到完整的一组再改指针，尾部长度不足 k 时保持原顺序。
+            for (int i = 0; i < k && last; ++i) last = last->next;
+            if (!last) break;
+            ListNode* stop = last->next;
+            ListNode* current = before->next;
+            ListNode* nextHead = stop;
+            // 从后缀的头开始倒接，原组头会自然变成已接回后缀的新组尾。
+            while (current != stop) {
+                ListNode* following = current->next;
+                current->next = nextHead;
+                nextHead = current;
+                current = following;
             }
-            curr = next_curr;
+            ListNode* tail = before->next;
+            before->next = last;
+            before = tail;
         }
         return dummy.next;
     }
-
-    void reverse(ListNode **begin, const ListNode *end) {
-        ListNode *first = (*begin)->next;
-        ListNode *curr = first->next;
-
-        while (curr != end) {
-            first->next = curr->next;
-            curr->next = (*begin)->next;
-            (*begin)->next = curr;
-            curr = first->next;
-        }
-    }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,2,3,4,5] 以 3 为一组，仅调换前三项，结果为 [3,2,1,4,5]。

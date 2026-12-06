@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Add Binary","二进制求和","67","add-binary","位运算","Bit manipulation","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/add-binary/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/add-binary.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/add-binary/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,33 +21,30 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/a
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/add-binary.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     string addBinary(string a, string b) {
-        string res;
-        size_t res_len = max(a.length(), b.length()) ;
-
-        size_t carry = 0;
-        for (int i = 0; i < res_len; ++i) {
-            const size_t a_bit_i = i < a.length() ? a[a.length() - 1 - i] - '0' : 0;
-            const size_t b_bit_i = i < b.length() ? b[b.length() - 1 - i] - '0' : 0;
-            size_t sum = carry + a_bit_i + b_bit_i;
-            carry = sum / 2;
-            sum %= 2;
-            res.push_back('0' + sum);
+        size_t i = a.size(), j = b.size();
+        int carry = 0;
+        string reversed;
+        // 各位从右向左对齐。某串用完后，其还没提供的高位算作 0。
+        while (i || j || carry) {
+            int column = carry;
+            if (i) column += a[--i] - '0';
+            if (j) column += b[--j] - '0';
+            reversed.push_back('0' + column % 2);
+            carry = column / 2;
         }
-        if (carry) {
-            res.push_back('0' + carry);
-        }
-        reverse(res.begin(), res.end());
-
-        return res;
+        // 计算时先写低位，显示答案前统一调换顺序。
+        reverse(reversed.begin(), reversed.end());
+        return reversed;
     }
 };
 ```
+
+时间复杂度为 **O(m+n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+111 加 1 会得到 1000，需要保留最后的进位。

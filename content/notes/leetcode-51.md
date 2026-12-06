@@ -21,32 +21,39 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/n
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     vector<vector<string>> solveNQueens(int n) {
-        vector<vector<string>> answers;
-        vector<string> board(n, string(n, '.'));
-        vector<bool> columns(n), rising(2 * n - 1), falling(2 * n - 1);
+        vector<vector<string>> result;
+        vector<int> placements(n);
+        vector<bool> col(n), sum(2 * n - 1), difference(2 * n - 1);
         auto place = [&](auto&& self, int row) -> void {
             if (row == n) {
-                answers.push_back(board);
+                // 只有找到完整方案才展开成 n×n 棋盘。
+                vector<string> board(n, string(n, '.'));
+                for (int r = 0; r < n; ++r) board[r][placements[r]] = 'Q';
+                result.push_back(move(board));
                 return;
             }
-            for (int col = 0; col < n; ++col) {
-                int up = row + col, down = row - col + n - 1;
-                if (columns[col] || rising[up] || falling[down]) continue;
-                columns[col] = rising[up] = falling[down] = true;
-                board[row][col] = 'Q';
+            for (int c = 0; c < n; ++c) {
+                // 同一条斜线上的格子具有相同的坐标和或坐标差。
+                const int a = row + c, b = row - c + n - 1;
+                if (col[c] || sum[a] || difference[b]) continue;
+                placements[row] = c;
+                col[c] = sum[a] = difference[b] = true;
                 self(self, row + 1);
-                board[row][col] = '.';
-                columns[col] = rising[up] = falling[down] = false;
+                col[c] = sum[a] = difference[b] = false;
             }
         };
         place(place, 0);
-        return answers;
+        return result;
     }
 };
 ```
+
+时间复杂度为 **O(n·n!+Rn²)**，额外空间为 **O(n)**，返回结果的空间另计。 R 为完整棋盘数量。每个方案要把列下标展开为一块 n×n 棋盘。
+
+## 用例走读
+
+4 皇后应得到两块棋盘，2 皇后没有解。

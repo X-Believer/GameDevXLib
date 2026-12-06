@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Longest Increasing Subsequence","最长递增子序列","300","longest-increasing-subsequence","动态规划","Dynamic programming","一维动态规划","1D dynamic programming","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/longest-increasing-subsequence/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-increasing-subsequence.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/longest-increasing-subsequence/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,36 +21,24 @@ Store the smallest possible tail for each length. Use lower bound to replace the
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/longest-increasing-subsequence.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(nlogn)
-// Space: O(n)
-
-// Binary search solution with STL.
 class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
-        vector<int> LIS;
-
-        for (const auto& num : nums) {
-            insert(&LIS, num);
+        vector<int> tail;
+        for (int value : nums) {
+            auto spot = lower_bound(tail.begin(),tail.end(),value);
+            // tail[i] stores the least possible endpoint for length i+1. The whole array need not be one subsequence.
+            if (spot == tail.end()) tail.push_back(value);
+            else *spot = value;       // Replace an equal tail because equal values cannot extend a strictly increasing subsequence.
         }
-
-        return LIS.size();
-    }
-
-private:
-    void insert(vector<int> *LIS, const int target) {
-        // Find the first index "left" which satisfies LIS[left] >= target
-        auto it = lower_bound(LIS->begin(), LIS->end(), target);
-
-        // If not found, append the target.
-        if (it == LIS->end()) {
-            LIS->emplace_back(target);
-        } else {
-            *it = target;
-        }
+        return tail.size();
     }
 };
 ```
+
+Time **O(n log n)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+Duplicate 2s do not increase the LIS length of [3,5,2,2,4,6], which is 3.

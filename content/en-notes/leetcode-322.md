@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Coin Change","零钱兑换","322","coin-change","动态规划","Dynamic programming","一维动态规划","1D dynamic programming","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/coin-change/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/coin-change.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/coin-change/"},{"label":"LeetCode Hot 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,28 +21,27 @@ Start from sum zero and try each coin as the last one. Preserve the unreachable 
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/coin-change.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n * k), n is the number of coins, k is the amount of money
-// Space: O(k)
-
-// DP solution. (164ms)
 class Solution {
 public:
     int coinChange(vector<int>& coins, int amount) {
-        vector<int> dp(amount + 1, numeric_limits<int>::max());
-        dp[0] = 0;
-        for (int i = 0; i <= amount; ++i) {
-            if (dp[i] != numeric_limits<int>::max()) {
-                for (const auto& coin : coins) {
-                    if (coin <= numeric_limits<int>::max() - i && i + coin <= amount) {
-                        dp[i + coin] = min(dp[i + coin], dp[i] + 1);
-                    }
-                }
+        const int unreachable = amount+1;
+        vector<int> fewest(amount+1,unreachable);
+        fewest[0] = 0;
+        for (int sum = 1; sum <= amount; ++sum) {
+            for (int coin : coins) {
+                // Extend only reachable smaller sums. Ascending sums allow a denomination to be reused.
+                if (coin <= sum && fewest[sum-coin] != unreachable)
+                    fewest[sum] = min(fewest[sum],fewest[sum-coin]+1);
             }
         }
-        return dp[amount] == numeric_limits<int>::max() ? -1 : dp[amount];
+        return fewest[amount] == unreachable ? -1 : fewest[amount];
     }
 };
 ```
+
+Time **O(nA)**. Auxiliary space **O(A)**, excluding the returned result. n is the denomination count and A the target amount.
+
+## Walk through a test
+
+Denominations [2,5] make 7 with two coins, while 3 is unreachable.

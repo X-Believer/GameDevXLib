@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Subarray Sum Equals K","和为 K 的子数组","560","subarray-sum-equals-k","子串","Substrings","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/subarray-sum-equals-k/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/subarray-sum-equals-k.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/subarray-sum-equals-k/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,25 +21,27 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/subarray-sum-equals-k.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
-        auto result{0};
-        auto accumulated_sum{0};
-        unordered_map<int, int> lookup;
-        ++lookup[0];
-        for (const auto& num : nums) {
-            accumulated_sum += num;
-            result += lookup[accumulated_sum - k];
-            ++lookup[accumulated_sum];
+        unordered_map<long long,int> prior{{0,1}};
+        long long sum = 0;
+        int answer = 0;
+        for (int value : nums) {
+            sum += value;
+            // 查的是所有和为 sum-k 的此前前缀。空前缀 0 让从下标 0 开始的段也能计入。
+            auto hit = prior.find(sum-k);
+            if (hit != prior.end()) answer += hit->second;
+            ++prior[sum];
         }
-        return result;
+        return answer;
     }
 };
 ```
+
+时间复杂度为 **O(n)（平均）**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+[1,-1,0] 中和为零的区间是 [1,-1]、整段与最后的 [0]，共三个。

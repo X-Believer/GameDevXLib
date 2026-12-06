@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Remove Element","移除元素","27","remove-element","数组 / 字符串","Arrays and strings","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/remove-element/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-element.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/remove-element/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -17,28 +17,27 @@ Remove a specified value from the valid array prefix and return the new length.
 
 ## Approach
 
-Only the valid prefix matters. Keep a write index for accepted elements, or swap unwanted values with the end and inspect any element swapped in before advancing.
+Scan the array into its own prefix, advancing the write position only for retained values. Since writes never pass the current read position, in-place compaction preserves everything the scan has yet to visit.
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/remove-element.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
-    int removeElement(vector<int>& nums, int val) {
-        int left = 0, right = nums.size();
-        while (left < right) {
-            if (nums[left] != val) {
-                ++left;
-            } else {
-                swap(nums[left],  nums[--right]);
-            }
+    int removeElement(vector<int>& nums, int value) {
+        int next = 0;
+        for (const int item : nums) {
+            // next is the first position after the retained prefix and advances only for kept values.
+            if (item != value) nums[next++] = item;
         }
-        return right;
+        // The caller reads only the returned prefix, so the unused suffix needs no clearing.
+        return next;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+Removing 3 from [3,2,2,3] leaves a two-item prefix [2,2].

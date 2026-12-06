@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Majority Element","多数元素","169","majority-element","技巧","Techniques","数组 / 字符串","Arrays and strings","力扣热题 100","LeetCode Hot 100","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/majority-element/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/majority-element.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/majority-element/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,31 +21,23 @@ Boyer–Moore 计票把不同的值两两抵消，多数值无论怎么配对都
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/majority-element.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(1)
-
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        const auto& boyer_moore_majority_vote = [&]() {
-            int result = 0, cnt = 0;
-            for (const auto& x : nums) {
-                if (cnt == 0) {
-                    result = x;
-                }
-                if (x == result) {
-                    ++cnt;
-                } else {
-                    --cnt;
-                }
-            }
-            return result;
-        };
-
-        return boyer_moore_majority_vote();
+        int candidate = 0, balance = 0;
+        for (int value : nums) {
+            // 归零表示旧候选已和同样数量的异值抵消，新的一段可以另选候选。
+            if (!balance) candidate = value;
+            balance += candidate == value ? 1 : -1;
+        }
+        return candidate;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[2,1,1,2,2] 中初始候选会被抵消，剩下的多数仍是 2。

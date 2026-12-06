@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Intersection of Two Linked Lists","相交链表","160","intersection-of-two-linked-lists","链表","Linked lists","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/intersection-of-two-linked-lists/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/intersection-of-two-linked-lists.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/intersection-of-two-linked-lists/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,29 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/i
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/intersection-of-two-linked-lists.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(m + n)
-// Space: O(1)
-
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
 class Solution {
 public:
-    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        ListNode *curA = headA, *curB = headB;
-        while (curA != curB) {
-            curA = curA ? curA->next : headB;
-            curB = curB ? curB->next : headA;
+    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {
+        ListNode* a = headA;
+        ListNode* b = headB;
+        // 走到空指针才换链。两者各走过 A+B 的总长度，因此会在共同后缀对齐。
+        while (a != b) {
+            a = a ? a->next : headB;
+            b = b ? b->next : headA;
         }
-        return curA;
+        return a;
     }
 };
 ```
+
+时间复杂度为 **O(m+n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+两条链分别经过一节和两节独立前缀后接到同一个节点，应按指针身份返回该节点。

@@ -21,20 +21,19 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/r
 
 ## C++ 实现
 
-这段 C++ 示例使用力扣提供的函数签名和数据类型。
-
 ```cpp
 class Solution {
 public:
     string reverseWords(string s) {
-        reverse(s.begin(), s.end());
-        size_t write = 0, read = 0;
+        reverse(s.begin(),s.end());
+        size_t read = 0, write = 0;
         while (read < s.size()) {
             while (read < s.size() && s[read] == ' ') ++read;
             if (read == s.size()) break;
             size_t start = read;
             while (read < s.size() && s[read] != ' ') ++read;
-            reverse(s.begin() + start, s.begin() + read);
+            // 整串倒过一次，词的顺序已就位。只需恢复单词内部并向前压缩。
+            reverse(s.begin()+start,s.begin()+read);
             if (write) s[write++] = ' ';
             while (start < read) s[write++] = s[start++];
         }
@@ -43,3 +42,9 @@ public:
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+带前后空格和中间多个空格的 hello world 应得到 world hello。

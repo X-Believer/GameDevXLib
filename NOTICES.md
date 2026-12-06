@@ -8,7 +8,7 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 面试题中的 GASDocumentation 示例源码节选来自 Dan Kestranek 的 UE 5.3 项目。各题链接到具体源码和 Epic 文档。[源码版本](https://github.com/tranek/GASDocumentation/tree/8f76c5780bdea69e0ea2cc161ab2f435f04182eb) · [MIT 许可副本](licenses/GASDocumentation.txt)
 
-算法回顾参考力扣官方题单的题名、题号和分组，题意和讲解由 GameDevXLib 编写。引用的 C++ 题解旁标有署名及 MIT 许可，并链接到对应的固定版本源码。[热题 100](https://leetcode.cn/studyplan/top-100-liked/) · [面试经典 150](https://leetcode.cn/studyplan/top-interview-150/) · [kamyu104 源码版本](https://github.com/kamyu104/LeetCode-Solutions/tree/59c79316b78700350de3f2099f42057a47fe653f) · [MIT 许可副本](public/licenses/LeetCode-Solutions.txt)
+算法回顾采用力扣官方题单的题名、题号和分组。题意由 GameDevXLib 复述，题解、C++ 实现、注释和示例由本站编写。各篇保留官方原题链接和评测接口。[热题 100](https://leetcode.cn/studyplan/top-100-liked/) · [面试经典 150](https://leetcode.cn/studyplan/top-interview-150/)
 
 档案代码使用 JetBrains Mono Regular 2.304，由本站随网页提供 WOFF2 文件，适用 SIL Open Font License 1.1。[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304) · [字体许可副本](public/fonts/JetBrainsMono-OFL.txt)
 

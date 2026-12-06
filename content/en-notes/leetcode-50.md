@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Pow(x, n)","Pow(x, n)","50","powx-n","数学","Math","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/powx-n/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/powx-n.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/powx-n/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,26 +21,30 @@ Split the exponent into bits. Square the base each round and multiply it into th
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/powx-n.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(logn)
-// Space: O(1)
-
-// Iterative solution.
 class Solution {
 public:
     double myPow(double x, int n) {
-        double result = 1;
-        long long abs_n = abs(static_cast<long long>(n));
-        while (abs_n > 0) {
-            if (abs_n & 1) {
-                result *= x;
-            }
-            abs_n >>= 1;
-            x *= x;
+        // Widen the exponent before negating it to handle INT_MIN.
+        long long remaining = n;
+        if (remaining < 0) {
+            x = 1.0 / x;
+            remaining = -remaining;
         }
-        return n < 0 ? 1 / result : result;
+        double result = 1.0;
+        while (remaining) {
+            // Keep result * x^remaining invariant by consuming the low bit and squaring the base.
+            if (remaining & 1) result *= x;
+            x *= x;
+            remaining >>= 1;
+        }
+        return result;
     }
 };
 ```
+
+Time **O(log(**. Auxiliary space **n**, excluding the returned result.
+
+## Walk through a test
+
+2 to the power of -3 is 0.125, and the loop also safely handles INT_MIN.

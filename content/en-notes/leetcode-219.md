@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Contains Duplicate II","存在重复元素 II","219","contains-duplicate-ii","哈希表","Hash maps","面试经典 150","Top Interview 150"]
-sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/contains-duplicate-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/contains-duplicate-ii.cpp"}]
+sources: [{"label":"LeetCode problem statement","url":"https://leetcode.com/problems/contains-duplicate-ii/"},{"label":"Top Interview 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## Problem
@@ -21,29 +21,24 @@ Keep the last index per value. If the nearest previous index is too far away, ev
 
 ## C++ implementation
 
-C++ reference implementation by [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/contains-duplicate-ii.cpp), used under the [MIT License](/licenses/LeetCode-Solutions.txt).
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     bool containsNearbyDuplicate(vector<int>& nums, int k) {
-        unordered_map<int, int> lookup;
-        for (int i = 0; i < nums.size(); ++i) {
-            if (lookup.find(nums[i]) == lookup.end()) {
-                lookup[nums[i]] = i;
-            } else {
-                // If the value occurs before, check the difference.
-                if (i - lookup[nums[i]] <= k) {
-                    return true;
-                }
-                // Update the index of the value.
-                lookup[nums[i]] = i;
-            }
+        unordered_map<int,int> recent;
+        for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+            auto where = recent.find(nums[i]);
+            // Only the most recent occurrence can be closest to i. Check it before replacing its position.
+            if (where != recent.end() && i-where->second <= k) return true;
+            recent[nums[i]] = i;
         }
         return false;
     }
 };
 ```
+
+Time **O(n) expected**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+The equal values in [1,2,1] are two positions apart, so k=2 works and k=1 fails.

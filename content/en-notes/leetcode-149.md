@@ -21,30 +21,34 @@ Anchor at one point and count normalized integer directions to the rest. Divide 
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int maxPoints(vector<vector<int>>& points) {
         int best = 1;
-        for (int i = 0; i < points.size(); ++i) {
-            map<pair<int, int>, int> count;
-            for (int j = i + 1; j < points.size(); ++j) {
-                int dx = points[j][0] - points[i][0];
-                int dy = points[j][1] - points[i][1];
-                int divisor = gcd(abs(dx), abs(dy));
-                dx /= divisor;
-                dy /= divisor;
-                // Opposite displacement vectors describe the same line.
-                if (dx < 0 || (dx == 0 && dy < 0)) {
-                    dx = -dx;
-                    dy = -dy;
+        for (int i = 0; i < static_cast<int>(points.size()); ++i) {
+            map<pair<int,int>, int> frequency;
+            for (int j = i+1; j < static_cast<int>(points.size()); ++j) {
+                int x = points[j][0]-points[i][0], y = points[j][1]-points[i][1];
+                // With distinct points, normalize the direction by its gcd instead of dividing floats.
+                const int divisor = gcd(x,y);
+                x /= divisor;
+                y /= divisor;
+                // Opposite vectors belong to the same line, so choose one canonical sign.
+                if (x < 0 || (x == 0 && y < 0)) {
+                    x = -x;
+                    y = -y;
                 }
-                best = max(best, 1 + ++count[{dx, dy}]);
+                best = max(best, 1 + ++frequency[{x,y}]);
             }
         }
         return best;
     }
 };
 ```
+
+Time **O(n²(log n+log C))**. Auxiliary space **O(n)**, excluding the returned result. C is the maximum absolute coordinate difference. For each anchor, compute a gcd and update an ordered map for every later point.
+
+## Walk through a test
+
+[0,0], [1,1], and [-2,-2] are collinear, including the opposite directions from the first point.

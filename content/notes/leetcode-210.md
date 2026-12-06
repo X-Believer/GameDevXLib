@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Course Schedule II","课程表 II","210","course-schedule-ii","图","Graphs","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/course-schedule-ii/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/course-schedule-ii.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/course-schedule-ii/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,39 +21,29 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/c
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/course-schedule-ii.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(|V| + |E|)
-// Space: O(|E|)
-
-// Kahn’s algorithm (bfs solution)
 class Solution {
 public:
-    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
-        unordered_map<int, vector<int>> adj;
-        unordered_map<int, int> in_degree;
-        for (const auto& p : prerequisites) {
-            ++in_degree[p[0]];
-            adj[p[1]].emplace_back(p[0]);
+    vector<int> findOrder(int n, vector<vector<int>>& prerequisites) {
+        vector<vector<int>> successors(n);
+        vector<int> before(n), order;
+        for (const auto& edge : prerequisites) {
+            successors[edge[1]].push_back(edge[0]);
+            ++before[edge[0]];
         }
-        queue<int> q;
-        for (int i = 0; i < numCourses; ++i) {
-            if (!in_degree.count(i)) {
-                q.emplace(i);
-            }
-        }
-        vector<int> result;
-        while (!q.empty()) {
-            const auto node = q.front(); q.pop();
-            result.emplace_back(node);
-            for (const auto& i : adj[node]) {
-                if (!--in_degree[i]) {
-                    q.emplace(i);
-                }
-            }
-        }
-        return size(result) == numCourses ? result : vector<int>();
+        for (int i = 0; i < n; ++i) if (!before[i]) order.push_back(i);
+        // order 既是结果也是待处理队列，cursor 以前的课程已释放所有出边。
+        for (size_t cursor = 0; cursor < order.size(); ++cursor)
+            for (int next : successors[order[cursor]])
+                if (!--before[next]) order.push_back(next);
+        // 未排满说明尚有依赖环，不能把局部顺序当作有效答案。
+        return order.size() == static_cast<size_t>(n) ? order : vector<int>{};
     }
 };
 ```
+
+时间复杂度为 **O(V+E)**，额外空间为 **O(V+E)**，返回结果的空间另计。
+
+## 用例走读
+
+2 依赖 1，1 又依赖 0 时，顺序应为 [0,1,2]。

@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Sliding Window Maximum","滑动窗口最大值","239","sliding-window-maximum","子串","Substrings","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/sliding-window-maximum/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/sliding-window-maximum.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/sliding-window-maximum/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,30 +21,26 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/sliding-window-maximum.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(k)
-
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
+        deque<int> candidates;
         vector<int> result;
-        deque<int> dq;
-        for (int i = 0; i < nums.size(); ++i) {
-            if (!dq.empty() && i - dq.front() == k) {
-                dq.pop_front();
-            }
-            while (!dq.empty() && nums[dq.back()] <= nums[i]) {
-                dq.pop_back();
-            }
-            dq.emplace_back(i);
-            if (i >= k - 1) {
-                result.emplace_back(nums[dq.front()]);
-            }
+        for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+            if (!candidates.empty() && candidates.front() <= i-k) candidates.pop_front();
+            // 新项比队尾更大或相等，又会在窗口里停得更久，旧项可以提前移除。
+            while (!candidates.empty() && nums[candidates.back()] <= nums[i]) candidates.pop_back();
+            candidates.push_back(i);
+            if (i+1 >= k) result.push_back(nums[candidates.front()]);
         }
         return result;
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(k)**，返回结果的空间另计。
+
+## 用例走读
+
+[4,4,1,2] 用宽度 2 滑动，两个相等的 4 不会干扰过期判断，结果 [4,4,2]。

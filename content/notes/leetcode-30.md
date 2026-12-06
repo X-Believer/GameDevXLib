@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Substring with Concatenation of All Words","串联所有单词的子串","30","substring-with-concatenation-of-all-words","滑动窗口","Sliding window","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/substring-with-concatenation-of-all-words/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/substring-with-concatenation-of-all-words.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/substring-with-concatenation-of-all-words/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,55 +21,47 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/substring-with-concatenation-of-all-words.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O((m + n) * k), m is the length of the string,
-//                        n is the size of the dictionary,
-//                        k is the length of each word
-// Space: O(n * k)
-
-// Sliding window solution.
 class Solution {
 public:
     vector<int> findSubstring(string s, vector<string>& words) {
-        if (words.empty()) {
-            return {};
-        }
+        const int width = words.front().size(), count = words.size(), n = s.size();
+        const string_view text(s);
+        unordered_map<string_view, int> required;
+        for (const auto& word : words) ++required[word];
 
-        vector<int> result;
-        const int m = s.length(), n = words.size(), k = words.front().length();
-        if (m < n * k) {
-            return result;
-        }
-
-        unordered_map<string, int> lookup;
-        for (const auto& word : words) {
-            ++lookup[word];                        // Space: O(n * k)
-        }
-        for (int i = 0; i < k; ++i) {              // Time:  O(k)
-            unordered_map<string, int> tmp;
-            for (int j = i, left = i, count = 0; j <= m - k; j += k) {  // Time:  O(m / k)
-                const auto& str = s.substr(j, k);  // Time:  O(k)
-                if (lookup.count(str)) {
-                    ++tmp[str];
-                    ++count;
-                    while (tmp[str] > lookup[str]) {
-                        --tmp[s.substr(left, k)];
-                        --count;
-                        left += k;
-                    }
-                    if (count == n) {
-                        result.emplace_back(left);
-                    }
-                } else {
-                    tmp.clear();
-                    count = 0;
-                    left = j + k;
+        vector<int> starts;
+        // 合法窗口由整词组成。按起点模词长分组后，每次可以跨一个词。
+        for (int offset = 0; offset < width && offset + width * count <= n; ++offset) {
+            unordered_map<string_view, int> used;
+            int left = offset, size = 0;
+            for (int right = offset; right + width <= n; right += width) {
+                const auto word = text.substr(right, width);
+                const auto need = required.find(word);
+                if (need == required.end()) {
+                    used.clear();
+                    left = right + width;
+                    size = 0;
+                    continue;
                 }
+                ++used[word];
+                ++size;
+                // 仅新加入的词可能超量。收缩到它恢复配额，其他词也不会超量。
+                while (used[word] > need->second) {
+                    --used[text.substr(left, width)];
+                    left += width;
+                    --size;
+                }
+                if (size == count) starts.push_back(left);
             }
         }
-        return result;
+        return starts;
     }
 };
 ```
+
+时间复杂度为 **O((n+k)w)（平均）**，额外空间为 **O(k)**，返回结果的空间另计。 n 是文本长度，k 是词数，w 是统一的词长。字符串视图避免复制，计算哈希仍需读 w 个字符。
+
+## 用例走读
+
+在 foofoofoobar 中找 foo 与 bar，前面连续的 foo 会迫使窗口左移，唯一答案是下标 6。

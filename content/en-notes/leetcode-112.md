@@ -21,16 +21,21 @@ Subtract the current node from the remaining target as you descend. Test for equ
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
-    bool hasPathSum(TreeNode* root, int remaining) {
+    bool hasPathSum(TreeNode* root, int targetSum) {
         if (!root) return false;
-        remaining -= root->val;
+        const int remaining = targetSum - root->val;
+        // A complete root-to-leaf path ends at a leaf. A zero remainder at an internal node keeps searching.
         if (!root->left && !root->right) return remaining == 0;
-        return hasPathSum(root->left, remaining) || hasPathSum(root->right, remaining);
+        return hasPathSum(root->left,remaining) || hasPathSum(root->right,remaining);
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(h)**, excluding the returned result.
+
+## Walk through a test
+
+A root 1 with left child 2 has no root-to-leaf sum of 1, while a target of 3 succeeds.

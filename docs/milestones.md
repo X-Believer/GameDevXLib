@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.17.1](https://github.com/X-Believer/GameDevXLib/tree/v5.17.1)**　两套力扣题单合计 183 道独立题。每道题采用本站原创 C++17，提供中文和英文注释、复杂度和用例走读。以力扣当前公开接口做签名核对，并从正文提取代码跑本地用例。
+
 **[v5.17.0](https://github.com/X-Believer/GameDevXLib/tree/v5.17.0)**　算法回顾作为第九个磁带分类发布。按力扣两份官方题单索引 183 道独立题，收录 31 篇开发算法，每篇均有中英文版。档案正文使用自托管 JetBrains Mono。
 
 **[v5.16.1](https://github.com/X-Believer/GameDevXLib/tree/v5.16.1)**　详情导航、目录书签和批注入口固定在阅读区上方。检查了键盘与触控目录、标题定位和横屏下与曲栏的间距。

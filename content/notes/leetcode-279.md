@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Perfect Squares","完全平方数","279","perfect-squares","动态规划","Dynamic programming","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/perfect-squares/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/perfect-squares.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/perfect-squares/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,24 +21,24 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/p
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/perfect-squares.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n * sqrt(n))
-// Space: O(n)
-
 class Solution {
 public:
     int numSquares(int n) {
-        static vector<int> num{0};
-        while (num.size() <= n) {
-            int squares = numeric_limits<int>::max();
-            for (int i = 1; i * i <= num.size(); ++i) {
-                squares = min(squares, num[num.size() - i * i] + 1);
+        vector<int> uses(n+1,n+1);
+        uses[0] = 0;
+        for (int total = 1; total <= n; ++total)
+            for (int root = 1; root <= total/root; ++root) {
+                // 枚举最后一个平方数，剩余值更小，所需项数已算好。
+                uses[total] = min(uses[total], uses[total-root*root]+1);
             }
-            num.emplace_back(squares);
-        }
-        return num[n];
+        return uses[n];
     }
 };
 ```
+
+时间复杂度为 **O(n√n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+12 可以用 4+4+4，无法用两个平方数组成。13 可以用 9+4。

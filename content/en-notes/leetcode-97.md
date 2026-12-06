@@ -21,26 +21,31 @@ State (i,j) records how many characters are consumed from both sources. Reach it
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     bool isInterleave(string first, string second, string target) {
         if (first.size() + second.size() != target.size()) return false;
-        vector<bool> match(second.size() + 1);
-        match[0] = true;
-        for (int j = 1; j <= second.size(); ++j)
-            match[j] = match[j - 1] && second[j - 1] == target[j - 1];
-        for (int i = 1; i <= first.size(); ++i) {
-            match[0] = match[0] && first[i - 1] == target[i - 1];
-            for (int j = 1; j <= second.size(); ++j) {
-                char next = target[i + j - 1];
-                match[j] = (match[j] && first[i - 1] == next) ||
-                           (match[j - 1] && second[j - 1] == next);
+        vector<bool> reachable(second.size() + 1);
+        reachable[0] = true;
+        for (size_t j = 1; j <= second.size(); ++j)
+            reachable[j] = reachable[j - 1] && second[j - 1] == target[j - 1];
+        for (size_t i = 1; i <= first.size(); ++i) {
+            reachable[0] = reachable[0] && first[i - 1] == target[i - 1];
+            for (size_t j = 1; j <= second.size(); ++j) {
+                const char last = target[i + j - 1];
+                // The current slot still belongs to the previous row. The left slot already belongs to the current row.
+                reachable[j] = (reachable[j] && first[i - 1] == last) ||
+                               (reachable[j - 1] && second[j - 1] == last);
             }
         }
-        return match.back();
+        return reachable.back();
     }
 };
 ```
+
+Time **O(mn+m+n)**. Auxiliary space **O(n)**, excluding the returned result.
+
+## Walk through a test
+
+ab and cd interleave into acbd. adbc reverses the relative order of c and d.

@@ -21,21 +21,27 @@ Scan the range reachable in the current number of jumps while accumulating the n
 
 ## C++ implementation
 
-This C++ example uses the function signature and data types supplied by LeetCode.
-
 ```cpp
 class Solution {
 public:
     int jump(vector<int>& nums) {
-        int jumps = 0, boundary = 0, furthest = 0;
-        for (int i = 0; i + 1 < nums.size(); ++i) {
+        int jumps = 0, endOfLayer = 0, furthest = 0;
+        for (int i = 0; i + 1 < static_cast<int>(nums.size()); ++i) {
             furthest = max(furthest, i + nums[i]);
-            if (i == boundary) {
-                boundary = furthest;
+            // Once every launch point in this layer has been scanned, commit the next boundary.
+            if (i == endOfLayer) {
                 ++jumps;
+                endOfLayer = furthest;
             }
         }
+        // Stop before the destination so reaching it does not add another jump.
         return jumps;
     }
 };
 ```
+
+Time **O(n)**. Auxiliary space **O(1)**, excluding the returned result.
+
+## Walk through a test
+
+[2,3,1,1,4] reaches the end via indices 0, 1, and 4 in two jumps.

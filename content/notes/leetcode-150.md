@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Evaluate Reverse Polish Notation","逆波兰表达式求值","150","evaluate-reverse-polish-notation","栈","Stacks","面试经典 150","Top Interview 150"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/evaluate-reverse-polish-notation/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/evaluate-reverse-polish-notation.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/evaluate-reverse-polish-notation/"},{"label":"面试经典 150","url":"https://leetcode.cn/studyplan/top-interview-150/"}]
 ---
 
 ## 题意
@@ -21,45 +21,34 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/e
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/evaluate-reverse-polish-notation.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(n)
-// Space: O(n)
-
 class Solution {
 public:
     int evalRPN(vector<string>& tokens) {
-        if (tokens.empty()) {
-            return 0;
-        }
-        stack<string> s;
-        for (const auto& tok : tokens) {
-            if (!is_operator(tok)) {
-                s.emplace(tok);
-            } else {
-                auto&& y = stoi(s.top());
-                s.pop();
-                auto&& x = stoi(s.top());
-                s.pop();
-                if (tok[0] == '+') {
-                    x += y;
-                } else if (tok[0] == '-') {
-                    x -= y;
-                } else if (tok[0] == '*') {
-                    x *= y;
-                } else {
-                    x /= y;
-                }
-                s.emplace(to_string(x));
+        vector<int> values;
+        for (const auto& token : tokens) {
+            if (token.size() != 1 || string_view("+-*/").find(token[0]) == string_view::npos) {
+                values.push_back(stoi(token));
+                continue;
+            }
+            // 栈顶是右操作数。只有先弹右边再取左边，减法和除法的顺序才正确。
+            const int right = values.back();
+            values.pop_back();
+            int& left = values.back();
+            switch (token[0]) {
+                case '+': left += right; break;
+                case '-': left -= right; break;
+                case '*': left *= right; break;
+                case '/': left /= right; break;
             }
         }
-        return stoi(s.top());
-    }
-
-private:
-    bool is_operator(const string& op) {
-        return op.length() == 1 && string("+-*/").find(op) != string::npos;
+        return values.back();
     }
 };
 ```
+
+时间复杂度为 **O(n)**，额外空间为 **O(n)**，返回结果的空间另计。
+
+## 用例走读
+
+7 3 - -2 / 表示 (7-3)/-2，结果为 -2。

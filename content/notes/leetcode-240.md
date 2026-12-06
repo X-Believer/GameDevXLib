@@ -6,7 +6,7 @@ group: "力扣题单"
 status: "题解"
 categories: ["algorithms"]
 keywords: ["Search a 2D Matrix II","搜索二维矩阵 II","240","search-a-2d-matrix-ii","矩阵","Matrices","力扣热题 100","LeetCode Hot 100"]
-sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/search-a-2d-matrix-ii/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"},{"label":"kamyu104 · C++","url":"https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/search-a-2d-matrix-ii.cpp"}]
+sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/search-a-2d-matrix-ii/"},{"label":"力扣热题 100","url":"https://leetcode.cn/studyplan/top-100-liked/"}]
 ---
 
 ## 题意
@@ -21,37 +21,25 @@ sources: [{"label":"力扣原题与用例","url":"https://leetcode.cn/problems/s
 
 ## C++ 实现
 
-C++ 参考实现来自 [kamyu104](https://github.com/kamyu104/LeetCode-Solutions/blob/59c79316b78700350de3f2099f42057a47fe653f/C%2B%2B/search-a-2d-matrix-ii.cpp)，按 [MIT 许可](/licenses/LeetCode-Solutions.txt) 使用。
-
 ```cpp
-// Time:  O(m + n)
-// Space: O(1)
-
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        const int m = matrix.size();
-        if (m == 0) {
-            return false;
+        int row = 0, col = static_cast<int>(matrix[0].size())-1;
+        while (row < static_cast<int>(matrix.size()) && col >= 0) {
+            int current = matrix[row][col];
+            if (current == target) return true;
+            // 在候选区间右上角，过大可排除整列，过小可排除整行。
+            if (current > target) --col;
+            else ++row;
         }
-        const int n = matrix[0].size();
-        if  (n == 0) {
-            return false;
-        }
-        int count = 0;
-
-        int i = 0, j = n - 1;
-        while (i < m && j >= 0) {
-            if (matrix[i][j] == target) {
-                return true;
-            } else if (matrix[i][j] > target) {
-                --j;
-            } else {
-                ++i;
-            }
-        }
-
         return false;
     }
 };
 ```
+
+时间复杂度为 **O(m+n)**，额外空间为 **O(1)**，返回结果的空间另计。
+
+## 用例走读
+
+[[1,4],[2,6]] 找 2 时先从 4 左移到 1，再向下命中。
