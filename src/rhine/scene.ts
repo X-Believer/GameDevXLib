@@ -19,6 +19,10 @@ import { normalizeQuality, type RenderQuality } from "./render-quality";
 import { applyTextureQuality, resizeQuality } from "./quality-renderer";
 import { CardAppearance } from "./appearance";
 import { configureInternalOptics } from "./internal-optics";
+import {
+  CassetteInteriors, cassetteInteriorStyle, interiorFinishes, retainCassetteEdgeGeometry,
+  type InteriorStyle,
+} from "./cassette-interiors";
 import { DecryptionController } from "./decryption";
 import { archiveColumns, fileLocation, records } from "./data";
 import {
@@ -60,6 +64,10 @@ const ease = (t: number) => {
   t = THREE.MathUtils.clamp(t, 0, 1);
   return t * t * t * (t * (t * 6 - 15) + 10);
 };
+
+const previousInsertSurfaces = new Set([
+  "Subsurface_Optics", "Optical_Film", "Optical_Film_Edge", "Amber_Optical_Inlay",
+]);
 export class ArchiveScene {
   private inputEvents = new AbortController();
   private presence = 1;
@@ -78,6 +86,9 @@ export class ArchiveScene {
   dispose() {
     this.inputEvents.abort();
     this.cancelPointer();
+    this.removeInterior(this.model);
+    this.outgoing.forEach(file => this.removeInterior(file.group));
+    this.cassetteInteriors.dispose();
     disposeThreeTree(this.scene);
     this.appearance.disposeSources();
     this.model.clear();
@@ -359,9 +370,11 @@ export class ArchiveScene {
       this.cells.push(cell);
     }
     for (const mesh of meshes) {
-      const originalGeometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
       const source = mesh.material as THREE.MeshStandardMaterial;
       const name = source.name.replace(/\.\d+$/, "");
+      if (name === "Carbon_Ink" || previousInsertSurfaces.has(name)) continue;
+      const originalGeometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+      if (name === "Optical_Edges") retainCassetteEdgeGeometry(originalGeometry);
       const geom = name === "Index_Inlay" ? cornerGeometry(originalGeometry) : originalGeometry;
       if (geom !== originalGeometry) originalGeometry.dispose();
 
@@ -392,11 +405,6 @@ export class ArchiveScene {
         mat.transmission = 0;
         mat.roughness = 0.7;
       }
-      if (name === "Subsurface_Optics") {
-        mat.color.set(this.lightingLook === "refined" ? "#b9a796" : "#b9aba1");
-        mat.roughness = 0.48;
-        mat.metalness = 0.05;
-      }
       if (name === "Optical_Edges") {
         // Internal refractive shoulders must be in the opaque capture: WebGL's
         // screen-space transmission cannot recursively sample another glass mesh.
@@ -406,7 +414,6 @@ export class ArchiveScene {
         mat.metalness = 0.08;
       }
       configureInternalOptics(name, mat);
-      if (name === "Carbon_Ink") continue;
       const selectedMesh = new THREE.Mesh(geom, mat);
       selectedMesh.userData.surface = name;
       selectedMesh.castShadow = name === "Optical_Diffuser";
@@ -486,7 +493,11 @@ export class ArchiveScene {
     this.scene.add(this.shadowCoverage.mesh);
     this.labelTexture = faceTexture(this.labelCanvas, this.renderer);
     this.model.add(faceMesh(this.labelTexture));
+    for (const [surface, finish] of Object.entries(interiorFinishes)) {
+      this.appearance.register(surface, new THREE.MeshPhysicalMaterial(finish));
+    }
     this.appearance.prepare(this.model);
+    this.syncInterior(this.selectedIndex);
     this.appearance.apply(this.model, 0);
     this.drawLabel(0);
     this.scene.add(this.model);
@@ -495,7 +506,29 @@ export class ArchiveScene {
   }
 
   private assemblyTemplate?: Promise<THREE.Group>;
-  async createAssemblyModel() {
+  private cassetteInteriors = new CassetteInteriors();
+  private interiorStyle?: InteriorStyle;
+
+  private removeInterior(group: THREE.Group) {
+    for (const child of [...group.children]) {
+      if (!(child instanceof THREE.Mesh) || !child.userData.cassetteInterior) continue;
+      group.remove(child);
+      (child.material as THREE.Material).dispose();
+    }
+  }
+
+  private syncInterior(index: number) {
+    const style = cassetteInteriorStyle(records[index].id);
+    if (this.interiorStyle === style) return;
+    this.removeInterior(this.model);
+    const insert = new THREE.Group();
+    insert.add(...this.cassetteInteriors.meshes(style));
+    this.appearance.prepare(insert);
+    this.model.add(...insert.children);
+    this.interiorStyle = style;
+  }
+
+  async createAssemblyModel(recordId: string) {
     this.assemblyTemplate ??= new GLTFLoader()
       .loadAsync(publicAsset("assets/archive-assembly.glb"))
       .then((gltf) => {
@@ -509,8 +542,11 @@ export class ArchiveScene {
     const template = await this.assemblyTemplate;
     const model = new THREE.Group();
     const meshes: THREE.Mesh[] = [];
+    const style = cassetteInteriorStyle(recordId);
     template.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
+      const part = object.userData.assemblyPart;
+      if (part === "optical-core" || part === "optical-lenses") return;
       const name = (object.material as THREE.Material).name.replace(
         /\.\d+$/,
         "",
@@ -520,10 +556,13 @@ export class ArchiveScene {
       if (geometry !== originalGeometry) originalGeometry.dispose();
       const mesh = new THREE.Mesh(geometry, object.material);
       mesh.userData.surface = name;
-      mesh.userData.assemblyPart = object.userData.assemblyPart;
+      mesh.userData.assemblyPart = part;
       model.add(mesh);
       meshes.push(mesh);
     });
+    const insert = this.cassetteInteriors.meshes(style, true);
+    model.add(...insert);
+    meshes.push(...insert);
     this.appearance.prepare(model);
     this.appearance.apply(model, 1);
     this.appearance.setClarity(model, this.modelClarity());
@@ -537,6 +576,7 @@ export class ArchiveScene {
     meshes.push(label);
     return {
       model,
+      style,
       setClarity: (value: number) => this.appearance.setClarity(model, value),
       dispose: () => {
         for (const mesh of meshes) {
@@ -753,6 +793,7 @@ export class ArchiveScene {
       this.pendingPulse = this.looping ? { ...cell } : null;
     } else this.emitPulse(cell);
     this.targetRotation = 0;
+    if (this.loaded) this.syncInterior(index);
     this.drawLabel(index);
   }
   private emitPulse(cell: ArchiveCell) {
@@ -1865,6 +1906,7 @@ export class ArchiveScene {
       selectedSlot: this.selectedSlot,
       selectedLane: fileLocation(this.selectedIndex).lane,
       selectedIndex: this.selectedIndex,
+      interiorStyle: this.interiorStyle,
       selectedCell: { ...this.selectedCell },
       hoverCell: this.hoverCell ? { ...this.hoverCell } : null,
       hoverLifts: Object.fromEntries(this.hoverLifts),

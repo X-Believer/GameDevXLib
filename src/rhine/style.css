@@ -1964,7 +1964,7 @@ button {
 }
 .viewer-parts {
   position: absolute;
-  top: 300px;
+  top: clamp(140px, 24vh, 264px);
   right: 70px;
   width: 230px;
   pointer-events: none;
@@ -1986,8 +1986,8 @@ button {
 }
 .viewer-parts p {
   position: relative;
-  padding: 0 0 18px 38px;
-  margin: 0 0 20px;
+  padding: 0 0 12px 38px;
+  margin: 0 0 13px;
   border-bottom: 1px solid #cec9bc;
 }
 .viewer-parts p > span {

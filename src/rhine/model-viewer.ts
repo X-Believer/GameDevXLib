@@ -13,23 +13,21 @@ import {
 } from "./quality-renderer";
 import { fullMotion, type MotionPreferences } from "./motion-preferences";
 import { inputDevice, onInputDevice } from "./gamepad";
+import type { InteriorStyle } from "./cassette-interiors";
 
 const PARTS = [
-  { id: "fasteners", label: "紧固件", en: "FASTENERS", depth: 2.75 },
-  { id: "cover", label: "透明盖板", en: "OPTICAL COVER", depth: 1.85 },
-  {
-    id: "optical-lenses",
-    label: "折射环组",
-    en: "REFRACTIVE RINGS",
-    depth: 0.75,
-  },
-  { id: "optical-core", label: "光学核心", en: "OPTICAL CORE", depth: -0.15 },
-  { id: "substrate", label: "信息基板", en: "SUBSTRATE", depth: -1.1 },
-  { id: "carrier", label: "背板与框架", en: "CARRIER", depth: -2.05 },
+  { id: "fasteners", label: "紧固件", en: "FASTENERS", offset: [-1.05, 0.18, 2.95] },
+  { id: "cover", label: "透明盖板", en: "OPTICAL COVER", offset: [-0.85, 0.04, 1.96] },
+  { id: "read-head", label: "读头", en: "READ HEAD", offset: [-0.35, -0.2, 1.04] },
+  { id: "guides", label: "导轮与导向件", en: "GUIDES", offset: [0.16, 0.34, 0.32] },
+  { id: "medium", label: "带体／介质", en: "MEDIA", offset: [0.58, -0.18, -0.47] },
+  { id: "substrate", label: "信息基板", en: "SUBSTRATE", offset: [0.63, 0, -1.37] },
+  { id: "carrier", label: "背板与框架", en: "CARRIER", offset: [0.75, 0, -2.28] },
 ] as const;
 
 type ModelSource = {
   model: THREE.Group;
+  style: InteriorStyle;
   dispose: () => void;
   setClarity?: (value: number) => void;
 };
@@ -634,7 +632,8 @@ export class ModelViewer {
         this.setStatus(this.targetSpread ? "已拆解" : "已组装");
       }
       for (const part of PARTS) {
-        this.groups.get(part.id)!.position.z = part.depth * this.spread.value;
+        const [x, y, z] = part.offset;
+        this.groups.get(part.id)!.position.set(x, y, z).multiplyScalar(this.spread.value);
       }
     }
     this.controls.update();
@@ -647,10 +646,8 @@ export class ModelViewer {
     const portrait =
       this.root.closest<HTMLElement>("[data-layout]")?.dataset.layout ===
       "portrait";
-    const zoom = portrait
-      ? Math.min(1.15, this.camera.aspect / 0.85) /
-        (1 + 0.08 * this.spread.value)
-      : 1;
+    const fittedZoom = portrait ? Math.min(1.15, this.camera.aspect / 0.85) : 1;
+    const zoom = fittedZoom / (1 + 0.12 * this.spread.value);
     if (this.camera.zoom !== zoom) {
       this.camera.zoom = zoom;
       this.controlCamera.zoom = zoom;
@@ -667,6 +664,7 @@ export class ModelViewer {
     else this.renderer.render(this.scene, this.camera);
     this.root.dataset.stats = JSON.stringify({
       ready: Boolean(this.source),
+      interiorStyle: this.source?.style,
       clarity: this.clarity.value,
       targetClarity: this.targetClarity,
       spread: this.spread.value,
@@ -684,6 +682,7 @@ export class ModelViewer {
       parts: [...this.groups].map(([id, group]) => ({
         id,
         z: group.position.z,
+        position: group.position.toArray(),
         meshes: group.children.length,
       })),
     });

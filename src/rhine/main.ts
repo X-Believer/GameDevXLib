@@ -1284,6 +1284,7 @@ document.addEventListener("click", (e) => {
   if (action === "open") openFile();
   if (action === "model-viewer" && mode === "detail" && scene) {
     const activeScene = scene;
+    const record = records[selected];
     arcadeSession?.pause();
     // Safari does not always focus a button when it is tapped. Capture the
     // actual opener so closing the modal reliably restores the right control.
@@ -1302,9 +1303,9 @@ document.addEventListener("click", (e) => {
     viewer.setMotion(prefs.motion);
     scene.finishDecryption();
     viewer.open(
-      records[selected].id,
-      records[selected].title,
-      () => activeScene.createAssemblyModel(),
+      record.id,
+      record.title,
+      () => activeScene.createAssemblyModel(record.id),
       !motionActive("viewerNavigation"),
     );
     audio.play("page-open");

@@ -184,6 +184,7 @@
 [data-layout="portrait"] .viewer-parts { top: auto; bottom: 102px; left: var(--edge); width: calc(100% - 2 * var(--edge)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 [data-layout="portrait"] .viewer-parts > div { display: none; }
 [data-layout="portrait"] .viewer-parts p { margin: 0; }
+[data-layout="portrait"] .viewer-parts p:not([data-part="read-head"], [data-part="guides"], [data-part="medium"]) { display: none; }
 [data-layout="portrait"] .viewer-footer { bottom: calc(var(--bottom-edge) + 24px); flex-wrap: wrap; }
 [data-layout="portrait"] .viewer-help { order: 3; max-width: none; width: 100%; justify-content: center; }
 

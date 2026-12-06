@@ -70,7 +70,7 @@ try {
         return page.evaluate(id=>{
           const s=window.rhine.stats();const {topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,triangles,selectedLane,selected,mode,motion}=s;
           const renderQuality=JSON.parse(document.querySelector('#three-scene').dataset.renderQuality);
-          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,marks:window.qaMarks()};
+          return {id,mode,selected,selectedLane,interiorStyle:s.interiorStyle,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,marks:window.qaMarks()};
         },id);
       }
       await stable('archive');
@@ -101,7 +101,8 @@ try {
         await stable('archive');
         await page.waitForFunction(id => window.rhine.stats().selected === id, records[index].id);
         const sample = await snapshot(kind);
-        assert.equal(sample.marks.faceCenterEmpty,true,'The label canvas must leave the original reels visible');
+        assert.equal(sample.marks.faceCenterEmpty,true,'The label canvas must leave the insert visible');
+        assert.ok(sample.interiorStyle, 'Every record should resolve to an insert');
       }
       const lane=0;
       await (await locateArchiveShelf(page,lane)).click();
@@ -127,12 +128,18 @@ try {
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
       const model = page.locator('[data-stats]').filter({has:page.locator('[data-viewer="explode"]')});
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('.model-viewer').dataset.stats).spread>=.99);
       const stats = JSON.parse(await model.getAttribute('data-stats'));
-      assert(stats.parts.find(part=>part.id==='optical-lenses')?.meshes>0);
-      assert(await model.locator('[data-part=optical-lenses]').isVisible());
+      assert.equal(stats.interiorStyle,detail.interiorStyle);
+      const groups = ['read-head','guides','medium'].map(id=>stats.parts.find(part=>part.id===id));
+      assert.ok(groups.every(part=>part?.meshes>0));
+      assert.equal(new Set(groups.map(part=>part.z)).size,3);
+      for (const part of groups) assert(await model.locator('[data-part='+part.id+']').isVisible());
       assert.equal(await page.evaluate(() => window.qaMarks().faceCenterEmpty),true);
       rows.push(await snapshot('viewer'));
       await page.screenshot({path:join(out,name+'-viewer.png')});
+      await page.locator('[data-viewer="assemble"]').click();
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('.model-viewer').dataset.stats).spread===0);
       await page.locator('[data-viewer="close"]').click();
       await page.locator('.back-button').click();
       await stable('archive');
