@@ -608,17 +608,19 @@ button {
   gap: 8px;
   flex: none;
 }
+.system-footer .system-footer-actions :is(.archive-home, [data-fullscreen-toggle]) {
+  color: var(--light-accent, #dfc396);
+}
+.system-footer .system-footer-actions :is(.archive-home, [data-fullscreen-toggle]):is(:hover, :focus-visible) {
+  color: var(--light-accent, #f1dfb8);
+}
 .system-footer .archive-home {
   display: grid;
   place-items: center;
   flex: none;
   inline-size: 44px;
   block-size: 44px;
-  color: #dfc396;
   touch-action: manipulation;
-}
-.system-footer .archive-home:is(:hover, :focus-visible) {
-  color: #f1dfb8;
 }
 .system-footer .archive-home svg {
   inline-size: 20px;

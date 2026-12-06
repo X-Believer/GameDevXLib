@@ -1,6 +1,6 @@
 # 开发里程碑
 
-**[v5.21.2](https://github.com/X-Believer/GameDevXLib/tree/v5.21.2)**　片头入口使用无框文字与箭头，键盘焦点通过下划线显示。
+**[v5.21.2](https://github.com/X-Believer/GameDevXLib/tree/v5.21.2)**　片头入口使用无框文字与箭头，键盘焦点通过下划线显示。磁带页的全屏与主页图标共用主题色。
 
 **[v5.21.1](https://github.com/X-Believer/GameDevXLib/tree/v5.21.1)**　浅色模式中的档案馆标志改为黑色，机制图板和详情页代码块使用浅色配色。推演图元共享两套颜色变量，文章由 Shiki 同时生成深浅语法色，切换系统设置时当前页面即时生效。初始页去除蓝色光晕并提高深色网格的可辨度。
 
