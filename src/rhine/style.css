@@ -608,10 +608,10 @@ button {
   gap: 8px;
   flex: none;
 }
-.system-footer .system-footer-actions :is(.archive-home, [data-fullscreen-toggle]) {
+.system-footer-actions :is(.archive-home, [data-fullscreen-toggle]) svg {
   color: var(--light-accent, #dfc396);
 }
-.system-footer .system-footer-actions :is(.archive-home, [data-fullscreen-toggle]):is(:hover, :focus-visible) {
+.system-footer-actions :is(.archive-home, [data-fullscreen-toggle]):is(:hover, :focus-visible) svg {
   color: var(--light-accent, #f1dfb8);
 }
 .system-footer .archive-home {
