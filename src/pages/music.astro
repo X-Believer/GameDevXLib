@@ -6,6 +6,7 @@ import ShareMeta from '../components/ShareMeta.astro';
 import MusicTransport from '../components/MusicTransport.astro';
 import SiteTheme from '../components/SiteTheme.astro';
 import Icon from '../components/Icon.astro';
+import { bootMarkContour, whiteMarkDetails } from '../rhine/brand';
 import '../lib/music-transport.css';
 const defaultMusic = {
   id: 'archive-default', title: '默认背景音乐', game: '档案馆原声', credit: 'LBEILC · RhineLabUI',
@@ -78,7 +79,14 @@ const tracks = [
       <p id="hint" role="status">选一首曲目，或按播放键开始。</p>
       <button type="button" id="spotify-retry" hidden>重新加载卡片</button>
       <div id="medium"></div>
-      <div class="music-gramophone" aria-hidden="true" style={{'--gramophone-mask': `url("${rootBase}gramophone-outline.webp")`}}></div>
+      <div class="music-gramophone" aria-hidden="true" style={{'--music-art': `url("${rootBase}music-still-life.webp")`}}>
+        <svg class="music-cover-mark" viewBox="0 0 1536 1024" focusable="false">
+          <g transform="translate(468 751) rotate(4) skewX(-4) scale(.78) translate(-155 -72)" fill="none" stroke="currentColor" stroke-linejoin="bevel">
+            <path d={bootMarkContour} stroke-width="14" />
+            <path d={whiteMarkDetails} stroke-width="9" />
+          </g>
+        </svg>
+      </div>
       <section id="track-story" aria-labelledby="track-story-heading" hidden>
         <h3 id="track-story-heading">曲目介绍</h3>
         <p id="track-story-meta"></p>

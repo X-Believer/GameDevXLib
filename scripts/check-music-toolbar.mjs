@@ -226,9 +226,10 @@ async function checkLibraryLayout() {
       const mode=name=>page.locator('[data-collection="'+name+'"]');
       const panel=page.locator('#panel');
       const art=page.locator('.music-gramophone');
+      await art.waitFor();
+      assert(await page.locator('.provider #license-details').isVisible());
       const height=async()=>Math.round((await panel.boundingBox()).height);
       const expected=await height();
-      assert(await art.isVisible());
       const artwork=await art.evaluate(el=>{
         const column=el.parentElement;
         const outline=getComputedStyle(el,'::before');
@@ -240,7 +241,8 @@ async function checkLibraryLayout() {
         };
       });
       assert(viewport.height<450 ? artwork.width>=115 && artwork.height>=100 : artwork.width>=250 && artwork.height>=135);
-      assert.match(artwork.mask,/gramophone-outline\.webp/);
+      assert.match(artwork.mask,/music-still-life\.webp/);
+      assert.equal(await art.locator('.music-cover-mark path').count(),2);
       assert.equal(artwork.mode,'luminance');
       assert.match(artwork.color,/linear-gradient/);
       assert.equal(artwork.grid.match(/linear-gradient/g)?.length,2);
@@ -279,6 +281,8 @@ async function checkLibraryLayout() {
       assert.equal(await height(),expected);
       assert(await art.isVisible());
       assert(await page.locator('#ambient-note').isVisible());
+      assert.match(await page.locator('.queue #license-details').textContent(),/LBEILC.*RhineLabUI.*MIT/);
+      assert.equal(await page.locator('.provider #license-details').count(),0);
       assert.equal(await page.locator('#track-story').isVisible(),false);
       assert.equal(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
       checks.push({viewport,panelHeight:expected});

@@ -1,5 +1,16 @@
 # 开发里程碑
 
+**[v5.22.2](https://github.com/X-Believer/GameDevXLib/tree/v5.22.2)**　先用 ImageGen 绘制一幅留声机静物画，再根据底稿提取轮廓。前景唱片和纸套保留原画的透视和遮挡，封面使用站点共用的 X 标志路径。插图沿用深浅色描边与网格。
+
+<details>
+<summary>静物底稿与勾线提示词</summary>
+
+> Paint a carefully observed traditional studio still life for a music archive website, horizontal 3:2 composition. This is the full tonal painting that will establish the composition and perspective before a separate contour-drawing pass. One antique hand-cranked gramophone sits right of center on a dark wood table. Its large fluted brass horn opens toward the upper left. In the lower-left foreground put a single muted charcoal record sleeve leaning gently against the left front corner of the gramophone cabinet, with one black vinyl record visibly slipping a little out of the sleeve toward the left. The sleeve must genuinely obscure the inner part of that disc; do not draw the disc through the sleeve. Treat them as one coherent compact pyramid of objects, all with consistent eye level, depth and illumination. The room is dark, empty and quiet, with soft directional lighting from the upper left and believable contact shadows. Leave modest even breathing room around the group. Traditional observational still-life painting in understated oil or gouache, warm brass, muted slate and parchment, well-defined large forms, no hard outlines or technical graphic treatment. No lettering, logos, decorations, extra objects or panel borders.
+
+> Translate the attached, fully painted still life into a precise contour drawing for the same website, using the painting as the composition lock. Trace the actual outer silhouette and selected construction edges of these exact objects at their existing angles. Keep the horn sweeping upper left from the cabinet at right, the record sleeve leaning in front of the cabinet, and the partially exposed grooved edge of the vinyl behind the sleeve. Preserve the overlaps and stop hidden lines at the foreground edge. Keep the same relative sizes, spacing, perspective and horizontal framing with all objects fully in view. Reduce the painting to clean continuous white ink strokes on a totally uniform black backdrop. Use readable medium-weight silhouettes and thinner lines for only a few record grooves, two or three horn ribs, cabinet trim and crank. Keep black everywhere else, especially all object interiors, with no residual painted tones, fill, shading, hatching, tabletop line, floor cast shadow, vignette, added details, decorative marks, lettering or border. The result is a single luminance mask that will receive color in the website, suitable for 150 to 380 pixels wide.
+
+</details>
+
 **[v5.22.1](https://github.com/X-Believer/GameDevXLib/tree/v5.22.1)**　使用 ImageGen 绘制八角机柜、左侧摇柄和花瓣喇叭的留声机轮廓。站内用主题色为线条上色，右栏网格按视口铺满。收藏按当前选曲来源展示右栏。
 
 <details>
