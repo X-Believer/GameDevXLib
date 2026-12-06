@@ -20,6 +20,14 @@ const genshin = [
   ['57vJE3lavClY5slCzNCP9K','神女劈观·唤情',/Devastation and Redemption|神女劈/],
   ['5hedsofvnAQ45IE5BE295a','寒光裂涛',/Combat Beneath the Waves|寒光裂|波を裂く寒光/],
 ];
+const repeatModes = ['sequence','all','one','favorites'];
+const repeatMode = button => button.evaluate(element=>element.parentElement.dataset.repeat);
+async function setRepeat(button, mode) {
+  const current = await repeatMode(button);
+  const clicks = (repeatModes.indexOf(mode) - repeatModes.indexOf(current) + repeatModes.length) % repeatModes.length;
+  for (let step = 0; step < clicks; step++) await button.click();
+  assert.equal(await repeatMode(button), mode);
+}
 
 // A controllable implementation of the documented events and commands lets the
 // assertions exercise precise positions, pause requests and delayed readiness.
@@ -230,25 +238,26 @@ async function checkLibraryLayout() {
       const repeat=page.locator('#music-repeat');
       const repeatStyle=await repeat.evaluate(el=>{
         const style=getComputedStyle(el);
-        const icon=el.previousElementSibling.getBoundingClientRect();
-        return {border:style.borderTopWidth,background:style.backgroundColor,opacity:style.opacity,
-          iconLeft:icon.right<=el.getBoundingClientRect().left+parseFloat(style.paddingLeft)};
+        const icon=el.querySelector('.repeat-indicator').getBoundingClientRect();
+        const label=el.querySelector('.repeat-label').getBoundingClientRect();
+        return {border:style.borderTopWidth,background:style.backgroundColor,
+          iconLeft:icon.right<=label.left,labelVisible:label.width>0};
       });
       assert.equal(repeatStyle.border,'0px');
       assert.equal(repeatStyle.background,'rgba(0, 0, 0, 0)');
-      if (viewport.width>960) assert(repeatStyle.iconLeft && repeatStyle.opacity==='1');
-      else assert.equal(repeatStyle.opacity,'0');
-      for (const [value,selector] of [['sequence','.sequence-mark'],['one','.repeat-one'],['favorites','.favorites-mark'],['all','.repeat-mark']]) {
-        await repeat.selectOption(value);
+      if (viewport.width>960) assert(repeatStyle.iconLeft && repeatStyle.labelVisible);
+      else assert.equal(repeatStyle.labelVisible,false);
+      assert.equal(await repeatMode(repeat),'all');
+      for (const [value,selector] of [['one','.repeat-one'],['favorites','.favorites-mark'],['sequence','.sequence-mark'],['all','.repeat-mark']]) {
+        await repeat.click();
+        assert.equal(await repeatMode(repeat),value);
         assert(await page.locator('.repeat-indicator '+selector).isVisible(),value);
       }
-      if (viewport.width>960) {
-        await repeat.focus();
-        await repeat.press('ArrowUp');
-        assert.equal(await repeat.inputValue(),'sequence');
-        assert.notEqual(await repeat.evaluate(el=>getComputedStyle(el.parentElement).boxShadow),'none');
-        await repeat.selectOption('all');
-      }
+      await repeat.press('Enter');
+      assert.equal(await repeatMode(repeat),'one');
+      await repeat.press('Space');
+      assert.equal(await repeatMode(repeat),'favorites');
+      await setRepeat(repeat,'all');
       const artSize=()=>art.evaluate(el=>[el.clientWidth,el.clientHeight]);
       const expectedArtSize=await artSize();
       assert(await page.locator('.provider #license-details').isVisible());
@@ -329,7 +338,7 @@ async function checkLibraryLayout() {
 
 async function checkDrawerMotion() {
   for (const reducedMotion of ['no-preference','reduce']) {
-    const page=await browser.newPage({viewport:{width:1200,height:800},reducedMotion});
+    const page=await browser.newPage({viewport:{width:1520,height:800},reducedMotion});
     try {
       await openToolbar(page,'local');
       const finish=selector=>page.locator(selector).evaluate(el=>
@@ -340,15 +349,29 @@ async function checkDrawerMotion() {
           const surface=document.querySelector(selector);
           getComputedStyle(surface).transform;
           document.querySelector('#dock [data-act="'+action+'"]').click();
-          const curve=getComputedStyle(surface).transitionTimingFunction;
-          return {curve,moving:surface.getAnimations().some(animation=>animation.transitionProperty==='transform'),inert:surface.inert};
+          const style=getComputedStyle(surface);
+          const {left,width}=surface.getBoundingClientRect();
+          return {curve:style.transitionTimingFunction,background:style.backgroundColor,
+            fullWidth:left===0&&width===innerWidth,moving:surface.getAnimations().some(animation=>animation.transitionProperty==='transform'),inert:surface.inert};
         },{action,selector});
         await finish(selector);
         return result;
       }
-      for (const [surface,close,open] of [['#panel','library','library'],['#dock .transport','hide','restore']]) {
+      for (const [surface,close,open] of [['#panel','library','library'],['#dock .transport-surface','hide','restore']]) {
         const shutting=await toggle(close,surface);
+        if(close==='hide') {
+          const {dockHeight,readerBottom,viewportHeight}=await page.evaluate(()=>({
+            dockHeight:document.querySelector('#dock').getBoundingClientRect().height,
+            readerBottom:document.querySelector('#reading').getBoundingClientRect().bottom,
+            viewportHeight:innerHeight,
+          }));
+          assert.equal(dockHeight,0);
+          assert.equal(readerBottom,viewportHeight,'The reading surface should reach the bottom of the page');
+        }
         const opening=await toggle(open,surface);
+        assert(shutting.fullWidth && opening.fullWidth);
+        assert.notEqual(shutting.background,'rgba(0, 0, 0, 0)');
+        assert.equal(shutting.background,opening.background);
         assert.equal(shutting.inert,true);
         assert.equal(opening.inert,false);
         assert.equal(shutting.moving,reducedMotion!=='reduce',surface);
@@ -434,9 +457,10 @@ async function checkControls() {
     assert.equal(await page.locator('#now').innerText(),'Dirtmouth');
     assert(await page.locator('#dock #music-volume').isVisible());
     assert(await page.locator('#dock #music-repeat').isVisible());
-    assert.equal(await page.locator('#dock .transport-preferences').getAttribute('data-spotify'),'');
+    assert.match(await page.locator('#dock #music-volume').getAttribute('aria-label'),/预设和背景音乐/);
+    assert.equal(await page.locator('#music-preferences-scope').count(),0);
     await page.locator('#dock #music-volume').fill('28');
-    await page.locator('#dock #music-repeat').selectOption('one');
+    await setRepeat(page.locator('#dock #music-repeat'),'one');
     assert(await panel.isVisible(),'Controls within the music bar closed the track library');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('GameDevXLib:rhine-settings:v1')).musicVolume),.28);
     assert.match(await page.locator('#spotify-availability').textContent(),/可顺序播放或循环/);
@@ -638,14 +662,14 @@ async function checkOpenTracks() {
     await page.locator('#music-volume').fill('24');
     assert(!await page.locator('#medium audio').evaluate(audio=>audio.muted));
     const repeat=page.locator('#music-repeat');
-    await repeat.selectOption('one');
+    await setRepeat(repeat,'one');
     assert(await page.locator('#medium audio').evaluate(audio=>audio.loop));
     await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.2;});
     await page.waitForFunction(()=>{
       const audio=document.querySelector('#medium audio');
       return audio.src.endsWith('/0ad-highland-mist.mp3') && audio.currentTime>0 && audio.currentTime<3 && !audio.paused;
     });
-    await repeat.selectOption('all');
+    await setRepeat(repeat,'all');
     await page.locator('#seek').evaluate(slider=>{
       slider.value='40';
       slider.dispatchEvent(new Event('input'));
@@ -714,14 +738,14 @@ async function checkOpenTracks() {
       const audio=document.querySelector('#medium audio');
       return audio.src.endsWith('/tmw-sail-away.mp3') && !audio.paused && Number.isFinite(audio.duration);
     });
-    await repeat.selectOption('sequence');
+    await setRepeat(repeat,'sequence');
     await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.15;});
     await page.waitForFunction(()=>document.querySelector('#medium audio').ended);
     assert.equal(await page.locator('#dock[data-playing]').count(),0);
     assert.match(await page.locator('#medium audio').getAttribute('src'),/tmw-sail-away\.mp3$/);
     const settings=new URL('music/?transport=options',base);
     await page.goto(settings.href);
-    assert.equal(await repeat.inputValue(),'sequence');
+    assert.equal(await repeatMode(repeat),'sequence');
     assert.equal(await page.locator('#music-volume').inputValue(),'24');
     assert.equal(spotifyRequests,0,'native playback contacted Spotify');
     report.openTracks={count:library.length,seekPastPreview:true,keptAcrossNavigation:true,lecturePaused:true,autoAdvance:true,repeatTrack:true,sequenceEnds:true,volumePersists:true};
@@ -818,7 +842,7 @@ async function checkSpotifyQueue() {
     const counts=new Map();
     for (const game of games) counts.set(game,(counts.get(game) || 0)+1);
     assert(games.length>=200 && [...counts.values()].every(count=>count===3));
-    const select=page.locator('#music-repeat');
+    const repeat=page.locator('#music-repeat');
     const command=name=>page.locator('#dock [data-act="'+name+'"]');
     const start=async row=>{
       const title=await row.locator('strong').textContent();
@@ -835,7 +859,7 @@ async function checkSpotifyQueue() {
     },clearPosition);
 
     await start(rows.first());
-    await select.selectOption('sequence');
+    await setRepeat(repeat,'sequence');
     await command('library').click();
     assert.equal(await command('library').getAttribute('aria-expanded'),'false');
     await page.locator('#medium iframe').evaluate(frame=>{frame.dataset.identity='queue';});
@@ -848,20 +872,20 @@ async function checkSpotifyQueue() {
     assert.equal(await page.locator('#medium iframe').getAttribute('data-identity'),'queue');
 
     const before=await page.evaluate(()=>window.spotifyProbe.sessions.length);
-    await select.selectOption('one');
+    await setRepeat(repeat,'one');
     await finish(true);
     await page.waitForFunction(()=>window.spotifyProbe.sessions.at(-1).commands.includes('restart') &&
       document.querySelector('#dock').hasAttribute('data-playing'));
     assert.equal(await page.evaluate(()=>window.spotifyProbe.sessions.length),before);
 
     await command('library').click();
-    await select.selectOption('all');
+    await setRepeat(repeat,'all');
     await start(rows.last());
     await finish(true);
     await expectTitle(await rows.first().locator('strong').textContent());
 
     await start(rows.last());
-    await select.selectOption('sequence');
+    await setRepeat(repeat,'sequence');
     await finish(false);
     assert.equal(await page.locator('#dock[data-playing]').count(),0);
     assert.equal(await page.locator('#now').textContent(),await rows.last().getAttribute('data-title'));
@@ -901,7 +925,7 @@ async function checkFavorites() {
     const preset='tsmn-somber-piano', [spotify,spotifyTitle]=genshin[0];
     const expectPlaying=title=>page.waitForFunction(value=>
       document.querySelector('#now').textContent===value && document.querySelector('#dock').hasAttribute('data-playing'),title);
-    await repeat.selectOption('favorites');
+    await setRepeat(repeat,'favorites');
     await play.click();
     assert.match(await page.locator('#empty').innerText(),/还没有收藏曲目/);
     await collection('local').click();
@@ -945,7 +969,7 @@ async function checkFavorites() {
     });
     assert.equal(await page.locator('#medium audio').getAttribute('data-single-favorite'),'yes');
     await openToolbar(page,'local');
-    assert.equal(await repeat.inputValue(),'favorites');
+    assert.equal(await repeatMode(repeat),'favorites');
     assert.equal(await favorite(preset).getAttribute('aria-pressed'),'true');
     await collection('favorites').click();
     assert.equal(await page.locator('.queue-track:visible').count(),1);
@@ -1029,7 +1053,7 @@ async function checkInlineArchive() {
     const theme=articleFrame.locator('#page-settings');
     await theme.getByRole('button',{name:'浅色',exact:true}).click();
     await page.waitForFunction(()=>document.documentElement.dataset.siteTheme==='light');
-    assert.equal(await page.locator('#dock').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(255, 253, 248)');
+    assert.equal(await page.locator('#dock .transport-surface').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(255, 253, 248)');
     await theme.locator('[data-volume=musicVolume]').fill('27');
     await page.waitForFunction(()=>document.querySelector('#music-volume').value === '27' &&
       window.rhine.stats().audio.preferences.musicVolume === .27);
@@ -1096,6 +1120,12 @@ async function checkInlineArchive() {
     await page.waitForFunction(()=>document.querySelector('#reading').hidden);
     assert.equal(await page.evaluate(()=>window.rhine.stats().selected),record);
     assert(await page.locator('#dock[data-playing]').count());
+    await page.locator('#dock [data-act=hide]').click();
+    await page.waitForFunction(()=>Math.abs(document.querySelector('#viewport').getBoundingClientRect().bottom-innerHeight)<1);
+    assert(await page.locator('#dock [data-act=restore]').isVisible());
+    assert(await page.locator('#dock[data-playing]').count());
+    await page.locator('#dock [data-act=restore]').click();
+    await page.waitForFunction(()=>document.querySelector('#viewport').getBoundingClientRect().bottom<innerHeight);
     report.inlineArchive={earlyPreload:true, renderedBeforeCut:true, sameCanvas:true, firstArticleKeepsStems:true, restoredDefault:true, persistentAcrossReading:true};
   } finally {await page.close();}
 }

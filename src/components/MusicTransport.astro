@@ -1,7 +1,7 @@
 ---
 import { isEnglish } from '../lib/paths.js';
 import Icon from './Icon.astro';
-const repeatLabel = isEnglish ? 'Repeat mode' : '循环模式';
+const repeatLabel = isEnglish ? 'Repeat list' : '列表循环';
 const volumeLabel = isEnglish ? 'Volume' : '音量';
 const marks = {
   previous: 'M17 5 7 12l10 7z M5 5v14', next: 'm7 5 10 7-10 7z M19 5v14',
@@ -14,6 +14,7 @@ const marks = {
 };
 const { now, game } = Astro.props;
 ---
+<div class="transport-surface">
 <div class="transport">
   <div class="track-info"><span class="groove" aria-hidden="true"></span><div><strong id="now">{now}</strong><small id="album">{game}</small></div></div>
   <div class="transport-keys">
@@ -27,29 +28,23 @@ const { now, game } = Astro.props;
     <output id="duration" aria-label={isEnglish ? 'Track duration' : '曲目时长'}>—</output>
   </div>
   <div class="transport-preferences" data-repeat="all">
-    <span id="music-preferences-scope" title={isEnglish ? 'These controls set preferences for preset music' : '这两个控件用于调整预设音乐'}>{isEnglish ? 'Presets' : '预设'}</span>
-    <div class="repeat-option">
+    <button type="button" id="music-repeat" aria-label={`${isEnglish ? 'Repeat mode' : '循环模式'} · ${repeatLabel}`} title={repeatLabel}>
       <span class="repeat-indicator" aria-hidden="true">
         <svg class="repeat-mark" viewBox="0 0 24 24"><path d={marks.repeat}/></svg>
         <svg class="sequence-mark" viewBox="0 0 24 24"><path d={marks.sequence}/></svg>
         <Icon name="heart" class="favorites-mark" />
         <span class="repeat-one">1</span>
       </span>
-      <select id="music-repeat" aria-label={repeatLabel} aria-describedby="music-preferences-scope">
-        <option value="sequence">{isEnglish ? 'Play in order' : '顺序播放'}</option>
-        <option value="all" selected>{isEnglish ? 'Repeat list' : '列表循环'}</option>
-        <option value="one">{isEnglish ? 'Repeat track' : '单曲循环'}</option>
-        <option value="favorites">{isEnglish ? 'Repeat favorites' : '收藏循环'}</option>
-      </select>
-      <svg class="repeat-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.down}/></svg>
-    </div>
+      <span class="repeat-label">{repeatLabel}</span>
+    </button>
     <label class="volume-option">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks.volume}/></svg>
-      <input id="music-volume" type="range" min="0" max="100" step="1" value="55" aria-label={volumeLabel} aria-describedby="music-preferences-scope"/>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="55" aria-label={volumeLabel}/>
       <output id="music-level" for="music-volume" aria-hidden="true">55%</output>
     </label>
   </div>
   <div class="transport-menu"><button type="button" id="expand" data-act="library" aria-expanded="false" aria-label="展开曲库" title="展开曲库"><svg viewBox="0 0 24 24"><path d={marks.list}/></svg><span>曲库</span></button>
     <button type="button" data-act="hide" title="隐藏音乐栏" aria-label="隐藏音乐栏"><svg viewBox="0 0 24 24"><path d={marks.down}/></svg></button></div>
+</div>
 </div>
 <button type="button" class="dock-restore" data-act="restore" aria-label="显示音乐栏"><svg viewBox="0 0 24 24"><path d={marks.up}/></svg>音乐</button>

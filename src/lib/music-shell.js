@@ -106,7 +106,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   }
   const reader = document.querySelector('#reading');
   const dock = document.querySelector('#dock');
-  const transport = dock.querySelector('.transport');
+  const transport = dock.querySelector('.transport-surface');
   transport.inert = dock.classList.contains('is-hidden');
   const panel = document.querySelector('#panel');
   const expand = document.querySelector('#expand');

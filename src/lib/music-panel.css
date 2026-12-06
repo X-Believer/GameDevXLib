@@ -1,13 +1,18 @@
-#panel{height:min(380px,47dvh);overflow:hidden;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(306px,1fr);gap:clamp(15px,3vw,46px);max-width:1250px;margin:auto;padding:15px 0;border-bottom:1px solid var(--border)}
 #panel{
   --library-travel:min(48px,10dvh);
-  background:var(--light-surface, #141b1e);transform:translateY(0);opacity:1;clip-path:inset(0);
+  position:absolute;inset-inline:0;inset-block-end:var(--music-bar-height);
+  height:min(380px,47dvh);overflow:hidden;overscroll-behavior:contain;
+  padding:15px var(--music-gutter-right) 15px var(--music-gutter-left);border-bottom:1px solid var(--border);
+  background:var(--music-surface);transform:translateY(0);opacity:1;clip-path:inset(0);
   transition:transform var(--music-slide-in),opacity var(--music-slide-in),clip-path var(--music-slide-in);
+}
+.library-layout{
+  height:100%;max-width:1250px;margin:auto;display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(306px,1fr);gap:clamp(15px,3vw,46px)
 }
 #dock{position:relative}
 /* A collapsed panel leaves the embedded player rendered at its normal size. */
 #panel[data-collapsed]{
-  position:absolute;inset-inline:0;inset-block-end:100%;
   transform:translateY(var(--library-travel));opacity:0;clip-path:inset(0 0 var(--library-travel));pointer-events:none;
   transition:transform var(--music-slide-out),opacity var(--music-slide-out),clip-path var(--music-slide-out);
 }
@@ -97,7 +102,8 @@
   .provider[data-gramophone] .provider-head{gap:5px}
 }
 @media(max-width:650px){
-  #panel{display:block;overflow:auto;height:min(420px,54dvh);padding:9px 0}
+  #panel{overflow:auto;height:min(420px,54dvh);padding-block:9px}
+  .library-layout{display:block;height:auto}
   .queue,.provider{overflow:visible}.provider{scrollbar-gutter:auto;padding-inline-end:0}
   .provider[data-gramophone]{margin-top:10px;grid-template-rows:auto clamp(148px,29dvh,240px)}
   .provider[data-gramophone] .provider-content{overflow:visible}

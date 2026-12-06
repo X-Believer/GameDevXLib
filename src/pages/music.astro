@@ -23,6 +23,7 @@ const tracks = [
 <iframe id="reading" title="档案正文" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
 <section id="dock" class="music-dock" aria-label="阅读配乐">
   <div id="panel" hidden>
+    <div class="library-layout">
     <div class="queue">
       <header><h2>阅读配乐</h2><button id="shuffle" type="button" title="随机选曲">随机选曲</button></header>
       <div class="queue-controls">
@@ -98,6 +99,7 @@ const tracks = [
           <a id="spotify-story-video" target="_blank" rel="noopener" hidden>观看官方演出 ↗</a>
         </p>
       </section>
+    </div>
     </div>
   </div>
   <MusicTransport now={tracks[0].title} game={tracks[0].game}/>

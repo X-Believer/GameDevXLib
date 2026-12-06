@@ -1,19 +1,29 @@
 /* Common transport on the entry, the reading pages and the persistent player. */
+:root {
+  --music-bar-height:calc(67px + env(safe-area-inset-bottom));
+}
 .music-dock {
   --paper:var(--light-ink, #ece7dd); --brass:var(--light-accent, #d8b780); --border:var(--light-line, #394346);
+  --music-surface:var(--light-surface, #141b1e);
+  --music-gutter-left:max(10px,env(safe-area-inset-left));
+  --music-gutter-right:max(10px,env(safe-area-inset-right));
   --music-close-time:155ms;
   --music-slide-in:210ms cubic-bezier(.2,.82,.26,1); --music-slide-out:var(--music-close-time) cubic-bezier(.42,0,.82,.54);
-  background:var(--light-surface, #141b1e); color:var(--paper); border-top:1px solid var(--border);
-  font:14px/1.35 system-ui,sans-serif; box-sizing:border-box;
-  padding:0 max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));
+  height:var(--music-bar-height); color:var(--paper);
+  font:14px/1.35 system-ui,sans-serif;
   color-scheme:var(--site-scheme,dark);
 }
 .music-dock *, .music-dock *::before, .music-dock *::after {box-sizing:border-box}
 .music-dock [hidden] {display:none!important}
+.music-dock .transport-surface {
+  position:absolute;z-index:1;inset:auto 0 0;height:var(--music-bar-height);
+  padding:0 var(--music-gutter-right) env(safe-area-inset-bottom) var(--music-gutter-left);
+  border-top:1px solid var(--border);background:var(--music-surface);
+  transform:translateY(0);clip-path:inset(0);visibility:visible;
+  transition:transform var(--music-slide-in),clip-path var(--music-slide-in),visibility 0s
+}
 .music-dock .transport {
-  max-width:1250px;margin:auto;display:flex;align-items:center;gap:clamp(9px,2vw,30px);height:66px;
-  background:var(--light-surface, #141b1e);opacity:1;transform:translateY(0);visibility:visible;
-  transition:transform var(--music-slide-in),opacity var(--music-slide-in),visibility 0s
+  max-width:1250px;margin:auto;display:flex;align-items:center;gap:clamp(9px,2vw,30px);height:66px
 }
 .music-dock .track-info {display:flex;align-items:center;gap:12px;flex:1 1 220px;min-width:0}
 .music-dock .track-info div {min-width:0}
@@ -27,7 +37,6 @@
 .music-dock button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:44px;padding:4px 8px;border:0;background:transparent;color:var(--paper);cursor:pointer;font:inherit;white-space:nowrap;box-shadow:none}
 .music-dock button:not(:disabled):hover {color:var(--brass)}
 .music-dock button:disabled {opacity:.5;cursor:default}
-.music-dock .repeat-option:has(select:disabled) {opacity:.55}
 .music-dock svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .music-dock :focus-visible {outline:2px solid var(--brass);outline-offset:-2px}
 .music-dock .transport-keys,.music-dock .transport-menu,.music-dock .transport-seek {display:flex;align-items:center}
@@ -43,16 +52,14 @@
 .music-dock .transport-seek output {flex:none;min-inline-size:5ch;text-align:center}
 .music-dock .transport-seek #seek:disabled {opacity:.7}
 .music-dock input[type=range] {width:100%;min-width:0;accent-color:var(--brass)}
-.music-dock .dock-restore {display:none;border:1px solid var(--border);border-bottom:0;border-radius:4px 4px 0 0;font-size:12px;letter-spacing:.05em;background:var(--light-surface, #161e21);color:var(--brass);height:28px;min-height:28px;padding:1px 10px}
+.music-dock .dock-restore {display:none;position:absolute;inset-block-end:env(safe-area-inset-bottom);inset-inline-end:var(--music-gutter-right);border:1px solid var(--border);border-bottom:0;border-radius:4px 4px 0 0;font-size:12px;letter-spacing:.05em;background:var(--music-surface);color:var(--brass);height:28px;min-height:28px;padding:1px 10px}
 .music-dock .dock-restore svg {width:13px}
-.music-dock.is-hidden {border-color:transparent;background:transparent;pointer-events:none;display:flex;justify-content:flex-end}
-.music-dock.is-hidden .transport {
-  position:absolute;inset-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
-  inset-block-end:env(safe-area-inset-bottom);
-  opacity:0;transform:translateY(100%);visibility:hidden;
-  transition:transform var(--music-slide-out),opacity var(--music-slide-out),visibility 0s var(--music-close-time)
+.music-dock.is-hidden {height:0;pointer-events:none}
+.music-dock.is-hidden .transport-surface {
+  transform:translateY(100%);clip-path:inset(0 0 100%);visibility:hidden;
+  transition:transform var(--music-slide-out),clip-path var(--music-slide-out),visibility 0s var(--music-close-time)
 }
-.music-dock.is-hidden .dock-restore {position:relative;z-index:1;display:inline-flex;pointer-events:auto}
+.music-dock.is-hidden .dock-restore {display:inline-flex;pointer-events:auto}
 @media (max-width:650px) {
  .music-dock .groove {width:29px;height:29px}
  .music-dock .track-info {gap:7px;flex:1 1 90px}
@@ -68,16 +75,9 @@
  .music-dock button {min-width:32px;padding:3px}
  .music-dock .main-key {width:36px;height:36px;min-height:36px}
 }
-/* Input and repeat stay in the transport row. Compact widths keep the
-   native select's accessible label and menu while showing its icon. */
+/* Compact widths show the mode icon in place of its text. */
 .music-dock .transport-preferences {display:flex;align-items:center;gap:12px;flex:none}
-.music-dock .repeat-option {position:relative;flex:none}
-.music-dock #music-preferences-scope {display:none;font-size:11px;color:var(--light-muted, #b7c2c1)}
-.music-dock [data-spotify] #music-preferences-scope {display:inline}
-.music-dock .repeat-indicator,.music-dock .repeat-chevron {
-  position:absolute;inset-block-start:50%;transform:translateY(-50%);pointer-events:none
-}
-.music-dock .repeat-indicator {inset-inline-start:3px;width:22px;height:22px;display:grid;place-items:center;color:var(--brass)}
+.music-dock .repeat-indicator {position:relative;flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--brass)}
 .music-dock .repeat-indicator :is(svg,.repeat-one) {display:none}
 .music-dock .repeat-indicator .repeat-mark,
 .music-dock [data-repeat=sequence] .sequence-mark,
@@ -86,32 +86,24 @@
 .music-dock :is([data-repeat=sequence],[data-repeat=favorites]) .repeat-mark {display:none}
 .music-dock [data-repeat=one] .repeat-one {
   display:block;position:absolute;inset-block-start:-4px;inset-inline-end:-2px;padding:0 1px;
-  background:var(--light-surface, #141b1e);font-size:11px
+  background:var(--music-surface);font-size:11px
 }
-.music-dock .repeat-chevron {inset-inline-end:4px;width:13px;height:13px}
 .music-dock #music-repeat {
-  appearance:none;max-width:11rem;min-height:36px;padding:4px 22px 4px 29px;
-  border:0;background:transparent;color:var(--paper);font:inherit;font-size:13px;cursor:pointer
+  flex:none;padding-inline:4px;font-size:13px
 }
-.music-dock #music-repeat:disabled {cursor:default}
-.music-dock #music-repeat:focus-visible {outline:none}
-.music-dock .repeat-option:has(select:focus-visible) {box-shadow:inset 0 -2px var(--brass)}
 .music-dock .volume-option {display:flex;align-items:center;gap:6px}
 .music-dock #music-volume {width:84px;min-height:36px;margin:0}
 .music-dock #music-level {min-width:3ch;font:11px ui-monospace,monospace;color:var(--brass);text-align:right}
 @media(max-width:960px) {
   .music-dock .transport-preferences {gap:6px}
-  .music-dock :is(#music-level,[data-spotify] #music-preferences-scope) {display:none}
-  .music-dock .repeat-option {width:36px;height:44px}
-  .music-dock .repeat-indicator {inset-inline-start:50%;transform:translate(-50%,-50%)}
-  .music-dock .repeat-chevron {display:none}
-  .music-dock #music-repeat {opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0}
+  .music-dock :is(#music-level,.repeat-label) {display:none}
+  .music-dock #music-repeat {min-width:36px}
   .music-dock #music-volume {width:62px}
 }
 @media(max-width:650px) {
   .music-dock .transport-preferences {grid-column:3;grid-row:1;gap:2px}
   .music-dock .transport-menu {grid-column:4;grid-row:1;gap:0;margin-left:0}
-  .music-dock .repeat-option {width:32px}
+  .music-dock #music-repeat {min-width:32px}
   .music-dock #music-volume {width:clamp(44px,12vw,56px);min-height:44px}
 }
 @media(max-width:420px) {
@@ -119,9 +111,9 @@
   .music-dock .transport:has(.transport-preferences:not([hidden])) .groove {display:none}
 }
 [data-surface-motion="off"] .music-dock[data-playing] .groove {animation:none}
-[data-surface-motion="off"] .music-dock .transport {transition:none}
+[data-surface-motion="off"] .music-dock .transport-surface {transition:none}
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-surface-motion="on"]) .music-dock[data-playing] .groove {animation:none}
-  :root:not([data-surface-motion="on"]) .music-dock .transport {transition:none}
+  :root:not([data-surface-motion="on"]) .music-dock .transport-surface {transition:none}
 }
 
