@@ -117,6 +117,13 @@ try {
       rows.push(detail);
       await page.screenshot({path:join(out,name+'-detail.png')});
       await page.locator('[data-action="model-viewer"]').click();
+      const controls=page.locator('.model-viewer :is(.viewer-surface,.viewer-actions)');
+      assert.equal(await controls.count(),2);
+      assert(await controls.evaluateAll(groups=>groups.every(group=>{
+        const style=getComputedStyle(group);
+        return style.backgroundColor==='rgba(0, 0, 0, 0)' &&
+          ['borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth'].every(side=>style[side]==='0px');
+      })));
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
       const model = page.locator('[data-stats]').filter({has:page.locator('[data-viewer="explode"]')});

@@ -2029,16 +2029,12 @@ button {
 .viewer-actions {
   display: flex;
   pointer-events: auto;
-  border: 1px solid #a4a08f;
-  background: #e8e5e1;
 }
 .viewer-actions button {
   min-width: 166px;
   padding: 19px 24px;
   font-size: max(15px, var(--terminal-min-text, 0px));
-  transition:
-    background 0.2s,
-    color 0.2s;
+  transition: color 0.2s;
 }
 .viewer-actions button span {
   margin-right: 10px;
