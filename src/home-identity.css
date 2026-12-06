@@ -27,12 +27,13 @@
 #viewport > #loading > i::after { background: var(--light-accent, #d4ac75); }
 #viewport > #loading .entry-choices { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; max-width: 100%; }
 #viewport > #loading .entry-choices button { box-sizing: border-box; min-width: 88px; min-height: 48px; padding: 8px clamp(10px, 3.5vw, 22px); margin: 0; font: 560 15px/1.35 system-ui,sans-serif; font-family: inherit; letter-spacing: .04em; }
-#viewport > #loading .entry-silent { text-decoration: none; }
-#viewport > #loading .entry-start { color: var(--light-accent, #e3c391); border: 0; }
-#viewport > #loading .entry-choices button:hover { text-decoration: underline; text-underline-offset: .3em; }
+#viewport > #loading .entry-choices button { border: 0; background: transparent; box-shadow: none; text-decoration: none; }
+#viewport > #loading .entry-start { color: var(--light-accent, #e3c391); }
+#viewport > #loading .entry-choices button:is(:hover,:focus-visible) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
 #viewport > #loading .entry-title h1, #viewport > #loading .loading-mark text { font-family: GDXEntryBrand,system-ui,sans-serif; }
 #viewport > #loading .entry-status, #viewport > #loading .entry-silent { color: var(--light-muted, #b3c3c9); }
 #viewport > #loading :focus-visible { outline: 2px solid var(--light-accent, #e3c391); outline-offset: 5px; }
+#viewport > #loading .entry-choices button:focus-visible { outline: none; }
 :is(#loading,#gdx-connect) .entry-shortcuts { position: absolute; inset: auto 0 max(6vh,24px); display: flex; gap: 24px; justify-content: center; }
 :is(#loading,#gdx-connect) .entry-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--light-muted, #c7d4d7); text-decoration: underline; text-underline-offset: .4em; font: 14px/1.4 system-ui,sans-serif; }
 .gdx-trail { display: none; }
@@ -100,13 +101,21 @@ body #gdx-connect .loading-mark svg { width: 100%; height: auto; }
   #loading .entry-title, #gdx-connect .entry-title { margin-bottom: .5rem; }
   #viewport > #loading .entry-controls { margin-top: .65rem; }
   #viewport > #loading .entry-shortcuts, #gdx-connect .entry-shortcuts { position: static; order: 6; margin-top: 8px; }
-  #viewport .entry-study, #gdx-connect .entry-study { top: 18px; transform: none; }
 }
-@media (min-width: 700px) and (max-width: 880px) and (max-height: 500px) {
-  #viewport > #loading, body #gdx-connect { justify-content: center; align-items: flex-start; padding: 16px 5vw; text-align: left; }
-  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { margin: 0 0 8px; }
+@media (min-width: 620px) and (max-height: 500px) {
+  #viewport > #loading, body #gdx-connect { justify-content: flex-start; padding-block-start: 21px; }
+  #viewport .entry-study, #gdx-connect .entry-study {
+    top: 56px; bottom: 10px; margin: 0; align-self: stretch; transform: none; overflow: auto;
+    padding-inline-end: .45rem; scroll-padding-block: .4rem; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--light-line,#58707c) transparent;
+  }
+}
+@media (min-width: 620px) and (max-width: 880px) and (max-height: 500px) {
+  #viewport > #loading, body #gdx-connect { align-items: flex-start; padding-inline: 5vw; text-align: left; }
+  #viewport > #loading .loading-mark, body #gdx-connect .loading-mark { width: clamp(74px,11vw,103px); margin: 0 0 8px; }
+  :is(#loading,#gdx-connect) .entry-title, #viewport > #loading .entry-controls { max-width: 46vw; }
   #viewport > #loading .entry-controls { align-items: flex-start; text-align: left; }
-  :is(#loading,#gdx-connect) .entry-shortcuts { justify-content: flex-start; }
+  :is(#loading,#gdx-connect) .entry-shortcuts { max-width: 46vw; justify-content: flex-start; }
 }
 
 @media (max-width: 900px) {

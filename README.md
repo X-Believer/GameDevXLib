@@ -6,7 +6,7 @@ Shuyang Xing 的 Unreal Engine 与游戏设计档案馆。通过三维档案终�
 
 [GDC 年鉴](https://x-believer.github.io/GameDevXLib/gdc/) 收录 2003–2026 连续 24 个大会年份。每场精读都有单独地址和原始来源；[材料核读清单](docs/gdc-materials.md) 记录录像转录、作者讲稿、讲义及仍待核查的范围。[会议访谈](https://x-believer.github.io/GameDevXLib/gdc/#interviews)列有受访者、采访原文和对应导读。[查看年份索引](docs/screenshots/conference-v27/yearbook-desktop.jpg)
 
-首页每次随机打开一个可操作的工程小实验，可用按钮在十种演示之间切换。例如，在薄墙实验中选择端点、中点或连续扫掠，再单步观察球心与触点。选择有声或静音会进入三维档案，也可直接打开[轻量目录](https://x-believer.github.io/GameDevXLib/browse/)和[研读路线](https://x-believer.github.io/GameDevXLib/trails/)。档案盒里的条目对应站内文章，研究记录可以直达引用段落。
+首页每次从 20 个双语机制推演中随机打开一个，可以用下拉菜单或左右箭头切换。每个推演都有可比较的条件，并支持播放、暂停、前后单步和拖动进度。例如，薄墙实验可以在首尾取样、中点取样和连续扫掠之间比较球心与触点。选择有声或静音会进入三维档案，也可直接打开轻量目录和研读路线。档案盒里的条目对应站内文章，研究记录可以直达引用段落。[轻量目录](https://x-believer.github.io/GameDevXLib/browse/) · [研读路线](https://x-believer.github.io/GameDevXLib/trails/)
 
 ![英文三维资料架，黑色选中磁带旁显示对应书籍章节，底部为 Spotify 音乐栏](docs/screenshots/bilingual-v5/english-shelf.jpg)
 

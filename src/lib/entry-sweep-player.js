@@ -1,9 +1,14 @@
 // Discrete modes change only at queried positions. Only the sweep visits the space between frames.
 (() => {
-  const panel = document.currentScript.closest(".entry-study").querySelector("fieldset");
+  const root = document.currentScript.closest(".entry-study");
+  const panel = root.querySelector("fieldset");
+  const t = (zh,en) => root.dataset.locale === 'en' ? en : zh;
   const controls = panel.querySelector('.query-transport');
   const play = controls.querySelector('[data-play]');
+  const playLabel = play.querySelector('[data-play-label]');
   const step = controls.querySelector('[data-step]');
+  const back = controls.querySelector('[data-back]');
+  const timeline = controls.querySelector('[data-timeline]');
   const counter = controls.querySelector('.frame-count');
   const caption = panel.querySelector('.frame-caption');
   const ball = panel.querySelector('.live-ball');
@@ -27,18 +32,18 @@
 
   const modes = {
     ends: [
-      [0, '球心 0 cm。起点取样，与墙分离。'],
-      [distance, '球心 20 cm。终点也与墙分离，两次取样遗漏了中间的墙。'],
+      [0, t('球心 0 cm。起点取样，与墙分离。','Center at 0 cm. The start sample is clear.')],
+      [distance, t('球心 20 cm。终点也与墙分离，两次取样遗漏了中间的墙。','Center at 20 cm. The end sample is clear, so both samples miss the wall between them.')],
     ],
     mid: [
-      [0, '球心 0 cm。第一次取样，与墙分离。'],
-      [distance / 2, '球心 10 cm。中点取样发现重叠，此时球心已在墙内。'],
-      [distance, '球心 20 cm。终点已分离，中点的那次查询记录了重叠。'],
+      [0, t('球心 0 cm。第一次取样，与墙分离。','Center at 0 cm. The first sample is clear.')],
+      [distance / 2, t('球心 10 cm。中点取样发现重叠，此时球心已在墙内。','Center at 10 cm. The midpoint finds an overlap with the center already inside the wall.')],
+      [distance, t('球心 20 cm。终点已分离，中点的那次查询记录了重叠。','Center at 20 cm. The end is clear; only the midpoint recorded an overlap.')],
     ],
     sweep: [
-      [0, '从 0 cm 向 20 cm 扫掠，查询球的半径为 1 cm。'],
-      [hit / 2, '球心经过 4 cm，仍未触墙。这里是同一次扫掠的过程示意。'],
-      [hit, '首次命中在全程 40%。球心止于 8 cm，球面接触墙的 9 cm 处。'],
+      [0, t('从 0 cm 向 20 cm 扫掠，查询球的半径为 1 cm。','Sweep a sphere with a 1 cm radius from 0 toward 20 cm.')],
+      [hit / 2, t('球心经过 4 cm，仍未触墙。这里是同一次扫掠的过程示意。','The moving sphere passes 4 cm without touching the wall.')],
+      [hit, t('首次命中在全程 40%。球心止于 8 cm，球面接触墙的 9 cm 处。','The first hit is 40% along the sweep. The center stops at 8 cm, touching the wall at 9 cm.')],
     ],
   };
   const selection = () => panel.querySelector('input:checked').value;
@@ -46,24 +51,38 @@
   let timer = 0;
   let animation = 0;
   let playing = false;
+  let paused = false;
+
+  function progress(count) {
+    back.disabled = index <= 0;
+    step.title = index === count-1 ? t('回到起点','Return to start') : t('下一步','Next step');
+    step.setAttribute('aria-label',step.title);
+    timeline.max = count-1;
+    timeline.value = Math.max(0,index);
+    timeline.style.setProperty('--study-progress', (100*Math.max(0,index)/(count-1))+'%');
+    timeline.setAttribute('aria-valuetext',index<0 ? t('结果预览','Result preview')
+      : t(`第 ${index+1} 步，共 ${count} 步`,`Step ${index+1} of ${count}`));
+    counter.textContent = `${index<0?'–':index+1} / ${count}`;
+  }
 
   function stop() {
     clearTimeout(timer);
     cancelAnimationFrame(animation);
     document.removeEventListener('visibilitychange', resetWhenHidden);
     playing = false;
-    play.textContent = '播放一次';
+    play.removeAttribute('data-playing');
+    playLabel.textContent = t('播放','Play');
   }
   function resetWhenHidden() {
     if (document.hidden) reset();
   }
   function reset() {
     stop();
+    paused = false;
     index = -1;
     delete panel.dataset.frame;
     caption.textContent = '';
-    counter.textContent = '';
-    step.textContent = '逐步查看';
+    progress(modes[selection()].length);
   }
   function showFrame(next) {
     const mode = selection();
@@ -74,11 +93,10 @@
     panel.dataset.frame = mode === 'sweep' && x === hit ? 'contact'
       : mode === 'mid' && x === distance / 2 ? 'overlap' : 'clear';
     caption.textContent = text;
-    counter.textContent = `${index + 1} / ${frames.length}`;
-    step.textContent = index === frames.length - 1 ? '回到起点' : '下一步';
+    progress(frames.length);
   }
   function advance() {
-    if (!panel.isConnected || document.hidden) { reset(); return; }
+    if (!panel.isConnected || document.hidden || root.closest('[inert],#loading.loaded')) { reset(); return; }
     const frames = modes[selection()];
     const next = index + 1;
     const finish = () => {
@@ -99,17 +117,33 @@
   }
 
   play.addEventListener('click', () => {
-    if (playing) { reset(); return; }
-    showFrame(0);
-    play.textContent = '停止播放';
+    if (playing) { stop(); showFrame(index); paused = true; return; }
+    if (!paused || index === modes[selection()].length-1) showFrame(0);
+    paused = false;
+    play.setAttribute('data-playing','');
+    playLabel.textContent = t('暂停','Pause');
     playing = true;
     document.addEventListener('visibilitychange', resetWhenHidden);
     timer = window.setTimeout(advance, 900);
   });
   step.addEventListener('click', () => {
     stop();
+    paused = false;
     showFrame((index + 1) % modes[selection()].length);
   });
-  panel.addEventListener('change', reset);
+  back.addEventListener('click', () => {
+    stop();
+    paused = false;
+    showFrame(Math.max(0,index-1));
+  });
+  timeline.addEventListener('input', () => {
+    stop();
+    paused = false;
+    showFrame(Number(timeline.value));
+  });
+  panel.addEventListener('change',event => { if (event.target.name === 'entry-query') reset(); });
+  panel.addEventListener('study-reset',reset);
+  window.addEventListener('pagehide',stop);
+  progress(modes[selection()].length);
   controls.hidden = false;
 })();

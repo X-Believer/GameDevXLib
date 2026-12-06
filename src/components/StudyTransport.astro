@@ -1,0 +1,18 @@
+---
+import { isEnglish } from '../lib/paths.js';
+const t = (zh: string, en: string) => isEnglish ? en : zh;
+const { hidden = false } = Astro.props;
+---
+<div class="query-transport" hidden={hidden}>
+  <button type="button" class="study-play" data-play>
+    <span class="study-play-icon" aria-hidden="true"></span>
+    <span data-play-label>{t('播放', 'Play')}</span>
+  </button>
+  <button type="button" class="study-frame-button" data-back aria-label={t('上一步','Previous step')} title={t('上一步','Previous step')}>‹</button>
+  <button type="button" class="study-frame-button" data-step aria-label={t('下一步','Next step')} title={t('下一步','Next step')}>›</button>
+  <label class="study-timeline">
+    <input type="range" data-timeline min="0" max="1" value="0" step="1"
+      aria-label={t('实验进度','Experiment progress')} />
+  </label>
+  <output class="frame-count" aria-hidden="true"></output>
+</div>

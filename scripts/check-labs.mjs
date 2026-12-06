@@ -129,7 +129,7 @@ try {
   await page.goto(lab);
   await page.getByRole('link',{name:/固定步长插值/}).click();
   assert.equal(new URL(page.url()).hash,'#timing-caption');
-  const range = page.getByRole('slider');
+  const range = page.locator('#timestep-elapsed');
   await range.focus();
   await page.keyboard.press('End');
   assert.equal(await page.locator('[data-position]').textContent(),'40');

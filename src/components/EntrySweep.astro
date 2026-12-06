@@ -1,8 +1,10 @@
 ---
-import { sitePath } from '../lib/paths.js';
+import { isEnglish, sitePath } from '../lib/paths.js';
+import StudyTransport from './StudyTransport.astro';
 import playerScript from '../lib/entry-sweep-player.js?raw';
 const { heading: Heading = 'h2' } = Astro.props;
 const article = sitePath('notes/gdc-2015-foddy-physics/') + '#在-ue-532-给两个问题做一次可重复的区分';
+const t = (zh: string, en: string) => isEnglish ? en : zh;
 
 // Orthographic projection in world centimeters. Both rotations have sine 5/13
 // and cosine 12/13. A unit sphere therefore has a circular outline of radius 19.5.
@@ -32,16 +34,16 @@ const [hitX, hitY] = project([hit,0,radius]);
 const sweepLength = +Math.hypot(hitX - startX, hitY - startY).toFixed(2);
 const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).toFixed(2);
 ---
-<section class="entry-study" aria-labelledby="entry-study-title">
+<section class="entry-study" aria-labelledby="entry-study-title" data-locale={isEnglish ? 'en' : 'zh'}>
   <slot />
   <header>
-    <div class="study-source">UE 5.3.2 <span>/</span> 场景查询</div>
-    <Heading id="entry-study-title">球穿过了墙吗？</Heading>
+    <div class="study-source">UE 5.3.2 <span>/</span> {t('场景查询','Scene queries')}</div>
+    <Heading id="entry-study-title">{t('球穿过了墙吗？','Did the sphere pass through the wall?')}</Heading>
   </header>
   <fieldset data-start={project([0,0,radius]).join(' ')} data-end={project([end,0,radius]).join(' ')} data-distance={end} data-hit={hit}>
-    <legend>比较检测方式</legend>
+    <legend>{t('比较检测方式','Compare collision queries')}</legend>
     <div class="study-diagram">
-      <svg viewBox="0 0 530 228" role="img" aria-label="轴测图。球半径一厘米，沿轨道从零移到二十厘米。墙体占据九至十一厘米。">
+      <svg viewBox="0 0 530 228" role="img" aria-label={t('轴测图。球半径一厘米，沿轨道从零移到二十厘米。墙体占据九至十一厘米。','A sphere with a 1 cm radius moves from 0 to 20 cm. The wall spans 9 to 11 cm.')}>
         <defs>
           <linearGradient id="sweep-panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
             <stop stop-color="#7794a0"/><stop offset="1" stop-color="#385361"/>
@@ -81,7 +83,7 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
         </g>
         <g class="wall-note" fill="#b9cdd6">
           <path d={`M${project([wallOut,0,wallHeight]).join(' ')}l20-15h17`} fill="none" stroke="#97b0bc"/>
-          <text x="318" y="43">墙 9–11 cm</text>
+          <text x="318" y="43">{t('墙 9–11 cm','Wall 9–11 cm')}</text>
         </g>
         <g class="live-trace" transform={position([0,0,radius])} aria-hidden="true">
           <line x2="0" y2="0" stroke="#f3ca87" stroke-opacity=".23" stroke-width={2*scale} stroke-linecap="round"/>
@@ -94,34 +96,30 @@ const sweepAngle = +(Math.atan2(hitY - startY, hitX - startX) * 180 / Math.PI).t
           <use href="#sweep-ball" transform={position([hit,0,radius])} color="#f4d59f"/>
           <path d={`M${project([wallIn,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="#f4cf8a" stroke-width="1.5"/>
           <circle transform={position([wallIn,0,radius])} r="3.5" fill="#ffe0a0" stroke="#182128"/>
-          <text x="174" y="87" text-anchor="end" fill="#f4cf8a">触点 9 cm</text>
+          <text x="174" y="87" text-anchor="end" fill="#f4cf8a">{t('触点 9 cm','Contact 9 cm')}</text>
           <path d={`M${hitX} ${hitY}L172 170h-13`} fill="none" stroke="#e0f5ff" stroke-width="1.5"/>
           <circle cx={hitX} cy={hitY} r="3.5" fill="#10232c" stroke="#e0f5ff" stroke-width="1.7"/>
-          <text x="153" y="176" text-anchor="end" fill="#e0f5ff">球心 8 cm</text>
+          <text x="153" y="176" text-anchor="end" fill="#e0f5ff">{t('球心 8 cm','Center 8 cm')}</text>
         </g>
         <g class="sample-mid">
           <path d={`M${project([middle,0,radius]).join(' ')}L193 82h-13`} fill="none" stroke="#f4cf8a" stroke-width="1.5"/>
-          <text x="174" y="87" text-anchor="end" fill="#f4cf8a">球心 10 cm</text>
+          <text x="174" y="87" text-anchor="end" fill="#f4cf8a">{t('球心 10 cm','Center 10 cm')}</text>
         </g>
       </svg>
     </div>
     <div class="study-modes">
-      <label><input type="radio" name="entry-query" value="ends" aria-describedby="query-result-ends"/><span>首尾取样</span></label>
-      <label><input type="radio" name="entry-query" value="mid" aria-describedby="query-result-mid"/><span>中点取样</span></label>
-      <label><input type="radio" name="entry-query" value="sweep" aria-describedby="query-result-sweep" checked/><span>整段扫掠</span></label>
+      <label><input type="radio" name="entry-query" value="ends" aria-describedby="query-result-ends"/><span>{t('首尾取样','End points')}</span></label>
+      <label><input type="radio" name="entry-query" value="mid" aria-describedby="query-result-mid"/><span>{t('中点取样','Midpoint')}</span></label>
+      <label><input type="radio" name="entry-query" value="sweep" aria-describedby="query-result-sweep" checked/><span>{t('整段扫掠','Full sweep')}</span></label>
     </div>
     <div class="study-readout">
-      <span id="query-result-ends">首尾均无重叠。球心从 0 到 20 cm。</span>
-      <span id="query-result-mid">中点发生重叠。球心在墙内的 10 cm 处。</span>
-      <span id="query-result-sweep">路程 40% 时首次命中。球心在 8 cm，接触点在 9 cm。</span>
+      <span id="query-result-ends">{t('首尾均无重叠。球心从 0 到 20 cm。','Neither end point overlaps. The center moves from 0 to 20 cm.')}</span>
+      <span id="query-result-mid">{t('中点发生重叠。球心在墙内的 10 cm 处。','The midpoint overlaps because the center is inside the wall at 10 cm.')}</span>
+      <span id="query-result-sweep">{t('路程 40% 时首次命中。球心在 8 cm，接触点在 9 cm。','The first hit is 40% along the sweep. The center is at 8 cm and contact is at 9 cm.')}</span>
       <div class="frame-caption" role="status" aria-atomic="true"></div>
     </div>
-    <div class="query-transport" hidden>
-      <button type="button" data-play>播放一次</button>
-      <button type="button" data-step>逐步查看</button>
-      <span class="frame-count" aria-hidden="true"></span>
-    </div>
+    <StudyTransport hidden />
   </fieldset>
-  <a class="study-link" href={article}>查看 UE 实测与演讲笔记 <span aria-hidden="true">↗</span></a>
+  <a class="study-link" href={article}><span data-study-link-label>{t('查看 UE 实测与演讲笔记','Read the UE experiment and talk notes')}</span><span aria-hidden="true">↗</span></a>
   <script is:inline set:html={playerScript}></script>
 </section>
