@@ -91,7 +91,7 @@ const related = n.related.length ? n.related.map(id => byId.get(id)) :
       <div class="prose" data-annotation-region="body"><Content /></div>}
     {video && appreciation && <VideoSource video={{id:videoId,...video}} development />}
     {pathfinding && <PathfindingLab initial={pathfinding} />}
-    {trace && <AlgorithmTrace trace={trace} illustrative={!!gameTrace} />}
+    {trace && <AlgorithmTrace trace={trace} illustrative={!!gameTrace} noteId={n.id} />}
     {gas && n.categories.includes('gas') && <PracticeQuestion id={n.id} />}
     {lessons.map(({ trail, position, previous, next }) =>
       <nav class="lesson-nav" data-trail-pending data-trail={trail.id} aria-label={trail.name+'研读路线'} data-pagefind-ignore>

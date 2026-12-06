@@ -1,0 +1,897 @@
+{
+  "runtime": "21aebe46011151825a6beaaec7e0890978c10bf2e754f70620866c98dc3d2700",
+  "binary": "d16277415c2a6ced27e640e536d115989c70280d191616cba45ac66f37acac24",
+  "cases": {
+    "1": {
+      "hash": "2a055d33525cee8a0b60fbb1dd2fa6f36309be07c78b651bdedac5b3c99410f7",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "3": {
+      "hash": "e29b9a81f7b21b36cee708c0645906e81f77590131d26756110ea3a840180814",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "4": {
+      "hash": "655ce577c45b774b7fd04a83c5174a345c9f5ef059ac019e3e5d43b6557a0452",
+      "params": [
+        {
+          "name": "first",
+          "type": "list"
+        },
+        {
+          "name": "second",
+          "type": "list"
+        }
+      ]
+    },
+    "5": {
+      "hash": "8c91ac6bf88d3077bd6499b91a5861dfbbfecbee9f416d523f18c80b014f775a",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "6": {
+      "hash": "e232721ebbd3bee853704b8891f994a559dfd44b1d664351829b49b5f9acebd5",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "numRows",
+          "type": "int"
+        }
+      ]
+    },
+    "11": {
+      "hash": "6ba3acbc7e1d08f321ddb7b07f1a9d81beaa40ae77efbbcc205c7406b0241f8a",
+      "params": [
+        {
+          "name": "height",
+          "type": "list"
+        }
+      ]
+    },
+    "14": {
+      "hash": "6a0b8d55cc1a351d913eca364d92b5688580e50a8a5ee4818a9a656555b7bebb",
+      "params": [
+        {
+          "name": "strings",
+          "type": "words"
+        }
+      ]
+    },
+    "15": {
+      "hash": "a9b440e973d5077c70d026785a89d626e6f93d3df6644be58e628818e0037d5c",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "20": {
+      "hash": "39bf6eaa4776fe1afdef1c8c5a624069973a8c4d863290cef4a3cfc0cc8251e9",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "26": {
+      "hash": "375d6302f121b877dc884780b6aaa40c2a81e2c3b79b5d2aa39df0e720133c42",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "27": {
+      "hash": "df55651db7b5dda805e19eb8674f8b2506a17b460127f5540761afa8413d09b0",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "value",
+          "type": "int"
+        }
+      ]
+    },
+    "28": {
+      "hash": "10a3ab27f9283d21b8c03f1363b7b4b42727be697ea9bdd7c728f6b3ea6a8106",
+      "params": [
+        {
+          "name": "text",
+          "type": "text"
+        },
+        {
+          "name": "pattern",
+          "type": "text"
+        }
+      ]
+    },
+    "31": {
+      "hash": "8646080a0ac1f6f526e8ecad96c840e06c638b724f600491d36a199b87468a84",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "32": {
+      "hash": "a6371f02b4ad1cff03149fd754906e172f71c8533d1bcae70f0d2a67f9a53275",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "33": {
+      "hash": "615a9b0154f8b0943fcd336b97a29c9979e224dda245793ae61c0d6f42781e3f",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "34": {
+      "hash": "e25ab8f0ae47cafcacca0788610267c03a3b5263ac7d5296e0ef18bf0857d10d",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "35": {
+      "hash": "2e11355299f27adc932af7197f94a7e58fb6aa895b84c3989162075bf6facf9a",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "41": {
+      "hash": "b9df9b784f02d5e31e52f900dba5fb5196cf2cfb080d3243826eb8043abeea4f",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "42": {
+      "hash": "6e40c7fbd81f9d95b0d366f7338b446f01a61f23ec87e3b09897ee474dde5b7a",
+      "params": [
+        {
+          "name": "height",
+          "type": "list"
+        }
+      ]
+    },
+    "45": {
+      "hash": "616976200ae575d379d374c4f3cde1024e72891b25f928ca5323ac4ddcf220cc",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "48": {
+      "hash": "4a67e8b0162429574035648f97c0f6869782a541c78107af010fb40e76807a5a",
+      "params": [
+        {
+          "name": "matrix",
+          "type": "matrix"
+        }
+      ]
+    },
+    "49": {
+      "hash": "e0735829e25e67900a30b3a7b93db4753972ea22ef9bf6178a1ed3568057288e",
+      "params": [
+        {
+          "name": "words",
+          "type": "words"
+        }
+      ]
+    },
+    "53": {
+      "hash": "66045eaf5a10c930d7164ab4b5c7e71f045d1b409e6d2f85c5dc9878bd995147",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "54": {
+      "hash": "560e43cad5f9d5b49e9ef8c9e88a1517bb15570650ee745f9de0cebccecabe50",
+      "params": [
+        {
+          "name": "matrix",
+          "type": "matrix"
+        }
+      ]
+    },
+    "55": {
+      "hash": "e833fc19f1a4ec5546a95e2d1962513c5ac2580f1058fc90e436c41f117b8cc2",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "56": {
+      "hash": "a50f19589c5e0cceb5499ff8794c0a8c33775d10632d469d04bbaa23bd5d384f",
+      "params": [
+        {
+          "name": "intervals",
+          "type": "matrix"
+        }
+      ]
+    },
+    "58": {
+      "hash": "f3a5615cbee5ebbd92267fca97036593447161e8a8ef78c1de51f540c167ba54",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "62": {
+      "hash": "c916762eb56b64fa8e2178f1a61b2e9641e7d5300c089225bf533fcade39fb67",
+      "params": [
+        {
+          "name": "m",
+          "type": "int"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ]
+    },
+    "63": {
+      "hash": "1c1ff66ed0205493b0ba70261215388529a99f9ece2e676bd91c284de8595309",
+      "params": [
+        {
+          "name": "grid",
+          "type": "matrix"
+        }
+      ]
+    },
+    "64": {
+      "hash": "705a1fe82489e3289fdb3f078ab88a4ace492016fcab8187d3c28c919a6c10b3",
+      "params": [
+        {
+          "name": "grid",
+          "type": "matrix"
+        }
+      ]
+    },
+    "66": {
+      "hash": "a626607361396921c47e20358e085487f6988cac2f8ca4c040ecbf2432d739ea",
+      "params": [
+        {
+          "name": "digits",
+          "type": "list"
+        }
+      ]
+    },
+    "67": {
+      "hash": "0011225ed5b4ee89187646583bb844f71700e499c6b4277462c06b43a298bb16",
+      "params": [
+        {
+          "name": "a",
+          "type": "text"
+        },
+        {
+          "name": "b",
+          "type": "text"
+        }
+      ]
+    },
+    "70": {
+      "hash": "99fbaa0dfa7a36d55e0994ee0b25e34a441232d4bea3f77451e424a947dae565",
+      "params": [
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ]
+    },
+    "71": {
+      "hash": "4c8cf9c0028993f6e4293fdb5e3ed4da2e48e279c53a7c5cd827c50b70309f4a",
+      "params": [
+        {
+          "name": "path",
+          "type": "text"
+        }
+      ]
+    },
+    "72": {
+      "hash": "b586e5734e3cc88266278957612297a40b0e439326da72f4725907cbc60830d5",
+      "params": [
+        {
+          "name": "a",
+          "type": "text"
+        },
+        {
+          "name": "b",
+          "type": "text"
+        }
+      ]
+    },
+    "73": {
+      "hash": "9376df35d435cf634dbc311dded249c55ea92681e65417e1a74143b23724b3de",
+      "params": [
+        {
+          "name": "matrix",
+          "type": "matrix"
+        }
+      ]
+    },
+    "74": {
+      "hash": "304c49c8b722bbc7918dcd90f694f36445b80041b5b4ea6b3972db21ed70c175",
+      "params": [
+        {
+          "name": "matrix",
+          "type": "matrix"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "75": {
+      "hash": "e0039170fd8aa5029137de12cc7675d795fce532876744c7d87050666441c524",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "76": {
+      "hash": "1a70739fe1b77c59ceb429b0960693539c532d4fe64d059982813180df16468b",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "t",
+          "type": "text"
+        }
+      ]
+    },
+    "80": {
+      "hash": "657bda691983c9bc925e2c457a79c53b4ab6eb71a5641afb8031f26548d194ed",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "84": {
+      "hash": "98dfce6674ea6e070f4fb00e0a35b66bd8856cbca6eaf21e2c4aac59b1c69b22",
+      "params": [
+        {
+          "name": "heights",
+          "type": "list"
+        }
+      ]
+    },
+    "88": {
+      "hash": "2e8b6e3b87be3a57066d44d1124f377d0f1c0fa72e69967c63c3a173c26c9d95",
+      "params": [
+        {
+          "name": "a",
+          "type": "list"
+        },
+        {
+          "name": "m",
+          "type": "int"
+        },
+        {
+          "name": "b",
+          "type": "list"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ]
+    },
+    "97": {
+      "hash": "681fc2e2c55dc3cc0c5da899573d4ea56626f70eadedc5f99b10872747ad7338",
+      "params": [
+        {
+          "name": "first",
+          "type": "text"
+        },
+        {
+          "name": "second",
+          "type": "text"
+        },
+        {
+          "name": "target",
+          "type": "text"
+        }
+      ]
+    },
+    "118": {
+      "hash": "10a05e88ccd797082a54618a3707bffc974a50ddc4e19ac6311105127731d716",
+      "params": [
+        {
+          "name": "numRows",
+          "type": "int"
+        }
+      ]
+    },
+    "120": {
+      "hash": "ab033ca20c54401cff10741fe8da7ecb7589c40b0c0588120a8601c815b6d91e",
+      "params": [
+        {
+          "name": "triangle",
+          "type": "matrix"
+        }
+      ]
+    },
+    "121": {
+      "hash": "1be01551f75d88bf270df107013054b166684c9d7ba3245ab88e6246da4c54ae",
+      "params": [
+        {
+          "name": "prices",
+          "type": "list"
+        }
+      ]
+    },
+    "122": {
+      "hash": "f66a9683f2daa625a7b902e8f5424c5ed1435aeee440d8c8c803713937826473",
+      "params": [
+        {
+          "name": "prices",
+          "type": "list"
+        }
+      ]
+    },
+    "123": {
+      "hash": "675aaa06b0468b4f9708ab4114a4f6cbbf620df313f9b06b07b1be79d74fa46b",
+      "params": [
+        {
+          "name": "prices",
+          "type": "list"
+        }
+      ]
+    },
+    "125": {
+      "hash": "f9be5f6a9bca64fb17aacf3004f71f1812c4abba91b27ec470c4603c621d39f1",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "128": {
+      "hash": "ff2066b3f86c0bae88f8f7c0c593f5f9cbd0f9ada4a157c724c67ab359582993",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "134": {
+      "hash": "75838d2f4ccdd2a2839097428989b4d2010d8c1aa942033cb47ff9b0da1641df",
+      "params": [
+        {
+          "name": "gas",
+          "type": "list"
+        },
+        {
+          "name": "cost",
+          "type": "list"
+        }
+      ]
+    },
+    "135": {
+      "hash": "6b1b41e41e638fbf0ba21c3f0a4720b49bf5494c5603dd4306700ebfdcbbbab1",
+      "params": [
+        {
+          "name": "ratings",
+          "type": "list"
+        }
+      ]
+    },
+    "139": {
+      "hash": "328c4ebedbde391f29e4c6fdc54f10121887dc36f9d222ba2e26a3b93eae91f9",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "wordDict",
+          "type": "words"
+        }
+      ]
+    },
+    "151": {
+      "hash": "c5b2f4fa886880c04d516529d21026421cedbfd48a2381f6b1def777a1fea96c",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "153": {
+      "hash": "7b7af668703113369804b039956cb10fe02caaf14ca1cbf905d04389150a22b2",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "162": {
+      "hash": "727c9b4a925da008bf63b24ae35eafcb8534f45680b325738ad65b4e4e73a467",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "167": {
+      "hash": "160f8cadfd50210fff689d6dde908f641564796eec8e03b78f36e3d33fc763b0",
+      "params": [
+        {
+          "name": "numbers",
+          "type": "list"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "169": {
+      "hash": "dcca409f154a2715c6a7530c8dd7651da379f91b4e5016dbf16c7b66a4d44e85",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "188": {
+      "hash": "ea4175dc85904bee5ded4d3e2704c98712642a25cdf8b4b3c82c799bcb4aaabd",
+      "params": [
+        {
+          "name": "k",
+          "type": "int"
+        },
+        {
+          "name": "prices",
+          "type": "list"
+        }
+      ]
+    },
+    "189": {
+      "hash": "14cb9feb7e6cf6823c596587b5a792072350dba8aeb8988cc2fac95145b1ead2",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ]
+    },
+    "198": {
+      "hash": "39d407dc3b406e24745c94a6fc1ec3dab73ad4fe33ef0b1c5b628ce2f8276cd9",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "205": {
+      "hash": "c74d7af7dd3ce1d0f9f589d8146815a14d96f12a0a8c0bf44ff7aedbf328ce78",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "t",
+          "type": "text"
+        }
+      ]
+    },
+    "209": {
+      "hash": "4cbed47ebe367e49f5eaafcdccfdfff8370bd746abd5e2bd5700a2aa06ca510b",
+      "params": [
+        {
+          "name": "target",
+          "type": "int"
+        },
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "219": {
+      "hash": "c57ced32bbcf41e568e4563f4a91d9e17d136f84cf0efafec77ec3975c540bd0",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ]
+    },
+    "221": {
+      "hash": "f207e6ec94380a67a4a29956a917af260bc0be076088df706442509b7e391b32",
+      "params": [
+        {
+          "name": "matrix",
+          "type": "binaryMatrix"
+        }
+      ]
+    },
+    "239": {
+      "hash": "9401493ef1dcf2cdb5275716edf929096209391c3e844551d2b5be4386e26eee",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ]
+    },
+    "240": {
+      "hash": "d0384c78bc9812db68cb87b85c9fc9b0cd3661aeb2c588e3bbb71238b9a1a7c3",
+      "params": [
+        {
+          "name": "matrix",
+          "type": "matrix"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ]
+    },
+    "242": {
+      "hash": "38e5ccab86ab53521e01ed97b3d59e6a419ebd10035cfda756793b6a18f6cecc",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "t",
+          "type": "text"
+        }
+      ]
+    },
+    "274": {
+      "hash": "5ce8592f4a2e3c3b0b2a3f80242a512f6274de71eb37b933ade8b389958c43cf",
+      "params": [
+        {
+          "name": "citations",
+          "type": "list"
+        }
+      ]
+    },
+    "279": {
+      "hash": "6b074904551b4b266e282a0268067ec1e2cc7e6b006a6d2e2a17fab4b360ed1f",
+      "params": [
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ]
+    },
+    "283": {
+      "hash": "6da6c083c200cb507fbc25de8c84db4ed26c738126aa8d62ba427a434e328d72",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "290": {
+      "hash": "162f45d3d4d0c0a3ad54b4ed3de7f8d5f90536a3eeb94e53154a44199e30dde0",
+      "params": [
+        {
+          "name": "pattern",
+          "type": "text"
+        },
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "300": {
+      "hash": "ea8fbca034ad156c278f5b8affefbc2c07d0c6a52ec7d35ff981a4bdef64f35d",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "322": {
+      "hash": "02695a228509968414fa772ebb2a058dcd9febdc560e16b3d1dfa871c9761644",
+      "params": [
+        {
+          "name": "coins",
+          "type": "list"
+        },
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ]
+    },
+    "383": {
+      "hash": "6b202cd27c3708c5552f6bd9514c253ee734c553b8079e435afc1b0821ea246a",
+      "params": [
+        {
+          "name": "ransomNote",
+          "type": "text"
+        },
+        {
+          "name": "magazine",
+          "type": "text"
+        }
+      ]
+    },
+    "392": {
+      "hash": "c5ad83c1da809395b06743fea664d84137009c1325ca39d77bc8288cf1eb029e",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "t",
+          "type": "text"
+        }
+      ]
+    },
+    "416": {
+      "hash": "4bc2c63d21cb666e1834d3d1552111db22a9f9cacf31b8fe6cc06b9dcd4689a6",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "438": {
+      "hash": "6f9018d3f84ca7dd5db541cdd75668e26898b0f03b7352b98c8ad7a7f1bf0c85",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        },
+        {
+          "name": "p",
+          "type": "text"
+        }
+      ]
+    },
+    "560": {
+      "hash": "981a8b6fa0789c8d47cf7480a4d84d5359bba56a452ea9c1b630a2cb96c6ef6c",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ]
+    },
+    "739": {
+      "hash": "a0a0c033d17772f09056422a033ae6d64ddaae302944079150ebe0e3e4fd991f",
+      "params": [
+        {
+          "name": "temperatures",
+          "type": "list"
+        }
+      ]
+    },
+    "763": {
+      "hash": "e934b6564826b8178c6a85b3f7c53e91205a79adfec106d5f2516f65bf58b71a",
+      "params": [
+        {
+          "name": "s",
+          "type": "text"
+        }
+      ]
+    },
+    "918": {
+      "hash": "d0020e067aa64f1bfff1fde991fa7450d28734e61b24923e7523bfda05da20a0",
+      "params": [
+        {
+          "name": "nums",
+          "type": "list"
+        }
+      ]
+    },
+    "1143": {
+      "hash": "3de879c3111aec94c3ebd783d756590e97026f6f3bc85107864d73f6a548e76d",
+      "params": [
+        {
+          "name": "first",
+          "type": "text"
+        },
+        {
+          "name": "second",
+          "type": "text"
+        }
+      ]
+    }
+  }
+}

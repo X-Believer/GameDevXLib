@@ -3,7 +3,7 @@ export const rootBase = projectBase.replace(/en\/$/, '');
 export const isEnglish = rootBase !== projectBase;
 export function sitePath(path) {
   const clean = path.replace(/^\/+/, '');
-  const shared = /^(?:rhine|social)\/|\.(?:svg|zip|png|jpe?g|webp|py)(?:[?#]|$)/i.test(clean);
+  const shared = /^(?:rhine|social)\/|\.(?:svg|zip|png|jpe?g|webp|py|wasm)(?:[?#]|$)/i.test(clean);
   return (shared ? rootBase : projectBase) + clean;
 }
 export const tapeArchivePath = id => sitePath('?' + new URLSearchParams({mode: '3d', scene: 'archive', record: id}));

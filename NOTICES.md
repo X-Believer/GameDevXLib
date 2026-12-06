@@ -10,6 +10,8 @@ GameDevXLib 原创站点代码和构建工具采用 [MIT](LICENSE)。中英文�
 
 算法回顾采用力扣官方题单的题名、题号和分组。题意由 GameDevXLib 复述，题解、C++ 实现、注释和示例由本站编写。各篇保留官方原题链接和评测接口。[热题 100](https://leetcode.cn/studyplan/top-100-liked/) · [面试经典 150](https://leetcode.cn/studyplan/top-interview-150/)
 
+自定义用例的 WebAssembly 由 WASI SDK 30 构建，链接该版本所固定的 LLVM C++ 运行库、compiler-rt 和 wasi-libc。随站点提供各运行库的原始许可文本。[WASI SDK 30](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-30) · [运行库来源和许可](public/labs/leetcode-runtime-licenses/README.md)
+
 档案代码使用 JetBrains Mono Regular 2.304，由本站随网页提供 WOFF2 文件，适用 SIL Open Font License 1.1。[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304) · [字体许可副本](public/fonts/JetBrainsMono-OFL.txt)
 
 演讲、教程和访谈归各自作者及发布方，文章的 sources 字段和文内链接说明来源。GDC Vault、Tom Looman、Unreal Directive、Epic 和游戏开发团队与本项目之间均无官方隶属或背书关系。

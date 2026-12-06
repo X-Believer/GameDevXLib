@@ -1,15 +1,33 @@
 ---
-import { isEnglish } from '../lib/paths.js';
+import { isEnglish, sitePath } from '../lib/paths.js';
+import { customCases } from '../lib/leetcode-custom-cases.js';
+import { ruleDetails } from '../lib/leetcode-custom-input.js';
+import manifest from '../lib/leetcode-custom-manifest.json';
 import '../lib/algorithm-trace.css';
 
-const { trace, illustrative = false } = Astro.props;
+const { trace, illustrative = false, noteId = '' } = Astro.props;
 const t = (zh: string, en: string) => isEnglish ? en : zh;
 const title = illustrative ? t('机制演示', 'Algorithm demonstration') : t('C++ 执行回放', 'C++ execution replay');
 const total = trace.frames.length;
 const data = JSON.stringify(trace).replaceAll('<','\\u003c');
+const id = Number(/^leetcode-(\d+)$/.exec(noteId)?.[1]);
+const entry = manifest.cases[String(id) as keyof typeof manifest.cases];
+const config = customCases[id];
+const custom = entry && config ? entry.params.map((param,index) => ({...param,initial:config[0][index]})) : null;
+const rule = config?.[1] ? ruleDetails[config[1]]?.[isEnglish ? 1 : 0] : '';
+const hints = {
+  int: t('整数，-10,000 至 10,000', 'Integer, −10,000 to 10,000'),
+  text: t('最长 48 个可打印 ASCII 字符', 'Up to 48 printable ASCII characters'),
+  list: t('JSON 数组，最多 24 个整数', 'JSON array of up to 24 integers'),
+  words: t('JSON 数组，最多 12 个字符串', 'JSON array of up to 12 strings'),
+  matrix: t('JSON 二维数组，最多 12 行，每行最多 12 项', 'JSON nested array, up to 12 rows and 12 entries per row'),
+  binaryMatrix: t('JSON 二维数组，单元格用 "0" 或 "1"，最多 12 行 12 列', 'JSON nested array of "0" or "1" strings, up to 12 × 12'),
+};
 ---
 <section id="algorithm-replay" class="trace-lab" data-algorithm-trace data-locale={isEnglish ? 'en' : 'zh'}
-  data-illustrative={illustrative ? 'yes' : 'no'} aria-labelledby="trace-title" data-pagefind-ignore>
+  data-illustrative={illustrative ? 'yes' : 'no'} data-custom-id={custom ? id : undefined}
+  data-wasm-url={custom ? sitePath('labs/leetcode-custom.wasm') : undefined}
+  data-trace-mode="preset" aria-labelledby="trace-title" data-pagefind-ignore>
   <header class="trace-heading">
     <h2 id="trace-title">{title}</h2>
     <span data-trace-count>1 / {total}</span>
@@ -17,15 +35,39 @@ const data = JSON.stringify(trace).replaceAll('<','\\u003c');
   <p class="trace-guide">{illustrative
     ? t('用简化输入逐步查看关键状态。', 'Step through the key states of a simplified example.')
     : t('回放本站题解的本地用例。变量显示的是高亮语句执行前的值，金色边框标出变化。', 'Replay a local case from this C++ solution. Values are shown before the highlighted statement runs. Gold marks a change.')}</p>
-  {trace.truncated && <p class="trace-guide">{t('此用例的执行较长，回放节选了开始部分。', 'This longer case shows an excerpt from the start of execution.')}</p>}
-  {!trace.truncated && total < trace.total && <p class="trace-guide">{t('此用例较长，回放选取了部分执行记录。', 'This longer case samples the execution trace.')}</p>}
-  <div class:list={['trace-workbench', {'trace-example':illustrative}]}>
-    <div class="trace-code" data-trace-code aria-hidden={illustrative ? 'true' : undefined} hidden={illustrative}></div>
-    <div class="trace-states">
-      <p class="trace-caption" data-trace-caption role="status" aria-atomic="true"></p>
-      <dl class="trace-variables" data-trace-variables></dl>
+  {custom && <div class="trace-custom">
+    <div class="trace-mode" role="group" aria-label={t('选择测试用例', 'Choose a test case')}>
+      <button type="button" data-trace-preset aria-controls="trace-inputs" aria-pressed="true">{t('预设用例', 'Preset case')}</button>
+      <button type="button" data-trace-custom aria-controls="trace-inputs" aria-pressed="false">{t('自定义用例', 'Custom case')}</button>
     </div>
-  </div>
+    <form id="trace-inputs" class="trace-form" data-trace-form hidden novalidate>
+      <p>{t('输入数据后运行题解。数据只在当前浏览器中处理。', 'Enter your data and run the solution. Your input stays in this browser.')}</p>
+      <div class="trace-fields">
+        {custom.map(({name,type,initial},index) => {
+          const field = 'trace-field-'+index;
+          const hint = hints[type as keyof typeof hints];
+          const multiline = type !== 'int' && type !== 'text';
+          return <div class="trace-field">
+            <label for={field}><code>{name}</code></label>
+            {multiline
+              ? <textarea id={field} data-trace-field={type} aria-describedby={field+'-hint'} rows="2"
+                  maxlength="2048" spellcheck="false" autocapitalize="off" autocomplete="off">{JSON.stringify(initial)}</textarea>
+              : <input id={field} data-trace-field={type} aria-describedby={field+'-hint'}
+                  value={String(initial)} maxlength={type === 'text' ? 48 : 7} spellcheck="false"
+                  autocapitalize="off" autocomplete="off" />}
+            <small id={field+'-hint'}>{hint}</small>
+          </div>;
+        })}
+      </div>
+      {rule && <p class="trace-rule">{rule}</p>}
+      <div class="trace-run">
+        <button type="submit" data-trace-run>{t('运行并生成回放', 'Run and replay')}</button>
+        <p data-trace-status role="status" aria-atomic="true"></p>
+      </div>
+    </form>
+  </div>}
+  {trace.truncated && <p class="trace-guide" data-trace-preset-hint>{t('此用例的执行较长，回放节选了开始部分。', 'This longer case shows an excerpt from the start of execution.')}</p>}
+  {!trace.truncated && total < trace.total && <p class="trace-guide" data-trace-preset-hint>{t('此用例较长，回放选取了部分执行记录。', 'This longer case samples the execution trace.')}</p>}
   <div class="trace-controls">
     <button type="button" data-trace-step="-1" disabled>{t('← 上一步', '← Previous')}</button>
     <button type="button" data-trace-step="1" disabled>{t('下一步 →', 'Next →')}</button>
@@ -33,6 +75,13 @@ const data = JSON.stringify(trace).replaceAll('<','\\u003c');
       <span>{t('回放进度', 'Replay position')}</span>
       <input type="range" data-trace-range min="0" max={total-1} value="0" step="1" disabled/>
     </label>
+  </div>
+  <div class:list={['trace-workbench', {'trace-example':illustrative}]}>
+    <div class="trace-code" data-trace-code aria-hidden={illustrative ? 'true' : undefined} hidden={illustrative}></div>
+    <div class="trace-states">
+      <p class="trace-caption" data-trace-caption role="status" aria-atomic="true"></p>
+      <dl class="trace-variables" data-trace-variables></dl>
+    </div>
   </div>
   <noscript><p>{t('启用 JavaScript 后可以逐步查看。', 'Enable JavaScript to step through this replay.')}</p></noscript>
   <script is:inline type="application/json" data-trace-data set:html={data}></script>

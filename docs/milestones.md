@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.20.0](https://github.com/X-Believer/GameDevXLib/tree/v5.20.0)**　83 道力扣题支持自定义输入。题解脚本从双语正文抽取同一份 C++，生成带行号和变量快照的 WebAssembly。模块按需加载，用例在用户设备上执行。增加默认用例结果、代码行号、长回放采样及手机横竖屏回归。
+
 **[v5.19.0](https://github.com/X-Believer/GameDevXLib/tree/v5.19.0)**　寻路对比共享地形和步数，支持变速播放。力扣 183 题的回放取自编译运行本站 C++ 用例时的状态，另为 28 个游戏算法编写简化示例数据。
 
 **[v5.18.0](https://github.com/X-Believer/GameDevXLib/tree/v5.18.0)**　新增可编辑的双语寻路实验。A*、Dijkstra 和 BFS 共用四邻网格，按一次展开一格的粒度比较搜索，提供回退和直接查看结果。使用 CSS 网格和一条 SVG 路径，被动停留时不运行绘制循环。
