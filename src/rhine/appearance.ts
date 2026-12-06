@@ -3,10 +3,12 @@ import { glassRevealGLSL, frostedTransmissionGLSL, FROSTED_ROUGHNESS } from "./g
 import { internalOpticsFragment } from "./internal-optics.ts";
 import { themeMaterial } from "./theme-material";
 import { tintCorner } from "./shelf-mark";
-import { patchCassetteReels, prepareCassetteReels, reelSurfaces } from "./cassette-reels";
 
 type Surface = THREE.MeshPhysicalMaterial;
 type Palette = { high: Surface; low?: Surface };
+const archiveCoverage = `#include <color_fragment>
+float coverage = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+if (archiveQuality <= coverage) discard;`;
 
 // The array and selected file share geometry. Morph their surface properties
 // on one mesh so transparent shells never overlap during a quality change.
@@ -25,6 +27,22 @@ export class CardAppearance {
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;
       if (mesh.userData.archiveFace) continue;
+      if (mesh.userData.cassetteInlay) {
+        const inherited = mesh.userData.appearance;
+        const mat = mesh.material as THREE.MeshStandardMaterial;
+        const insert = inherited ? mat.clone() : mat;
+        const amount = { value: 0 };
+        mesh.material = insert;
+        mesh.userData.appearance = amount;
+        insert.onBeforeCompile = shader => {
+          shader.uniforms.archiveQuality = amount;
+          shader.fragmentShader = "uniform float archiveQuality;\n" + shader.fragmentShader.replace(
+            "#include <color_fragment>",
+            archiveCoverage,
+          );
+        };
+        continue;
+      }
       const name = mesh.userData.surface as string;
       const palette = this.palettes.get(name);
       if (!palette) {
@@ -39,10 +57,7 @@ export class CardAppearance {
         mesh.renderOrder = mat.userData.opticalOrder;
       mesh.userData.appearance = amount;
       mesh.userData.glassClarity = clarity;
-      const reel = reelSurfaces.has(name);
-      if (reel) prepareCassetteReels(mesh);
       mat.onBeforeCompile = (shader) => {
-        if (reel) patchCassetteReels(shader, mesh);
         if (mat.userData.opticalOrder)
           shader.fragmentShader = internalOpticsFragment(shader.fragmentShader);
         shader.uniforms.archiveQuality = amount;
@@ -85,7 +100,7 @@ export class CardAppearance {
           // abrupt visibility toggle or a second transparent body.
           shader.fragmentShader = shader.fragmentShader.replace(
             "#include <color_fragment>",
-            "#include <color_fragment>\nfloat coverage = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));\nif (archiveQuality <= coverage) discard;",
+            archiveCoverage,
           );
         }
       };
@@ -144,6 +159,10 @@ export class CardAppearance {
   apply(group: THREE.Group, value: number) {
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;
+      if (mesh.userData.cassetteInlay) {
+        mesh.userData.appearance.value = value;
+        continue;
+      }
       const palette = this.palettes.get(mesh.userData.surface);
       if (!palette) {
         // The printed canvas belongs to this file, including returning copies.

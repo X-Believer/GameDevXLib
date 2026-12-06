@@ -1,7 +1,13 @@
-#panel{max-height:46dvh;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:clamp(15px,3vw,46px);max-width:1250px;margin:auto;padding:15px 0;border-bottom:1px solid var(--border)}
+#panel{height:min(380px,47dvh);overflow:hidden;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(306px,1fr);gap:clamp(15px,3vw,46px);max-width:1250px;margin:auto;padding:15px 0;border-bottom:1px solid var(--border)}
 #dock{position:relative}
 /* A collapsed panel leaves the embedded player rendered at its normal size. */
-#panel[data-collapsed]{position:absolute;inset-inline:0;inset-block-end:0;max-height:none;overflow:visible;opacity:0;pointer-events:none}
+#panel[data-collapsed]{position:absolute;inset-inline:0;inset-block-end:0;opacity:0;pointer-events:none}
+.queue,.provider{min-width:0;min-height:0;scrollbar-color:var(--light-line, #546164) transparent;overscroll-behavior:contain}
+.queue{display:flex;flex-direction:column;overflow:auto}
+.queue>*{flex:none}
+.provider{position:relative;overflow:auto;scrollbar-gutter:stable;padding-inline-end:4px}
+.provider[data-view=local] .preset-art{display:grid}
+.provider:not([data-view=sp]) #medium{position:absolute;inset-inline:0;inset-block-start:0;opacity:0;pointer-events:none}
 .music-dock #expand[data-spotify-attention]{color:var(--brass)}
 #panel header,.provider-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #panel h2{font-size:17px;letter-spacing:.03em;margin:0}
@@ -29,7 +35,7 @@
 .music-dock .collections [aria-pressed=true]{color:var(--brass);text-decoration:underline;text-underline-offset:.28em}
 #license-details{color:var(--light-muted, #b7c2c1);font-size:13px;margin:5px 0}
 #track-license{color:var(--brass)}
-.queue-tracks{max-height:175px;overflow:auto;overscroll-behavior:contain;margin-top:8px;scrollbar-color:var(--light-line, #546164) transparent}
+.queue-tracks{flex:1 1 auto;min-height:min(84px,60%);overflow:auto;overscroll-behavior:contain;margin-top:8px;scrollbar-color:var(--light-line, #546164) transparent}
 .queue-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--light-line, #2b3638)}
 .music-dock .queue-track{width:100%;text-align:left;display:flex;gap:12px;justify-content:flex-start;padding:6px 8px;border-bottom:1px solid var(--light-line, #2b3638)}
 .music-dock .queue-entry .queue-track{min-width:0;border-bottom:0}
@@ -44,7 +50,23 @@
 .queue-track[aria-current=true]{box-shadow:inset 2px 0 var(--brass)}
 .provider-head{min-height:32px}.provider-head a{color:var(--brass);font-size:13px}
 #medium iframe{display:block;width:100%;border:0;margin-top:6px;border-radius:12px;clip-path:inset(0 round 12px)}#hint,#empty,#spotify-availability{color:var(--light-muted, #b7c2c1);font-size:13px;margin:8px 0}
-@media(max-width:650px){#panel{display:block;padding:9px 0}.queue-tracks{max-height:100px}#panel header{flex-wrap:nowrap}#filter{font-size:14px}.provider-head{margin-top:5px}}
+.music-dock #spotify-retry{min-height:36px;color:var(--brass);padding-inline:0;text-decoration:underline;text-underline-offset:.2em}
+#track-story{border-top:1px solid var(--border);margin-top:12px;padding:10px 0 3px}
+#track-story h3{font-size:14px;color:var(--brass);margin:0 0 5px}
+#track-story p{margin:5px 0;font-size:13px}
+#track-story-meta,#ambient-note{color:var(--light-muted, #b7c2c1)}
+.preset-art{display:none;place-items:center;margin:8px 0 2px;border:1px solid var(--border);color:var(--light-muted,#adb8b8);background:var(--light-input,#101719)}
+.music-dock .preset-art svg{display:block;width:min(100%,410px);height:auto;stroke-width:1.25}
+.preset-art .gram-body{fill:var(--light-surface,#172125)}
+.preset-art .gram-record{fill:var(--light-input,#11191c);stroke:var(--paper)}
+.preset-art .gram-gold,.preset-art .gram-horn{stroke:var(--brass)}
+.preset-art .gram-horn{fill:var(--light-surface,#172125)}
+@media(max-width:650px){
+  #panel{display:block;overflow:auto;height:min(420px,54dvh);padding:9px 0}
+  .queue,.provider{overflow:visible}.provider{scrollbar-gutter:auto;padding-inline-end:0}
+  .queue-tracks{flex:none;min-height:0;max-height:126px}
+  #panel header{flex-wrap:nowrap}#filter{font-size:14px}.provider-head{margin-top:10px}
+}
 
 #dock #default-music{width:auto;color:var(--brass);padding-inline:9px}
 #dock #spotify-album-fallback{margin:6px 0;font-size:13px}

@@ -25,23 +25,17 @@ try {
           : {scale:125,pixelRatio:2,antialias:'smaa',shadows:4096,aoSamples:32,aoResolution:1,depthOfField:100,transmission:1,anisotropy:16}}));
         const cornerColors = [];
         const locations = new WeakMap();
-        const reel = {};
         const gl = WebGL2RenderingContext.prototype;
         const lookup = gl.getUniformLocation;
-        const uniform3f = gl.uniform3f, uniform4f = gl.uniform4f;
+        const uniform3f = gl.uniform3f;
         gl.getUniformLocation = function (program, name) {
           const result = lookup.call(this, program, name);
-          if (result && ['gdxCornerColor','gdxReelSlots','gdxReelShape'].includes(name)) locations.set(result,name);
+          if (result && name==='gdxCornerColor') locations.set(result,name);
           return result;
         };
         gl.uniform3f = function (location, r, g, b) {
           if (locations.get(location)==='gdxCornerColor') cornerColors.push([r,g,b]);
-          if (locations.get(location)==='gdxReelSlots') reel.slots=[r,g,b];
           return uniform3f.call(this,location,r,g,b);
-        };
-        gl.uniform4f = function (location, a, b, c, d) {
-          if (locations.get(location)==='gdxReelShape') reel.shape=[a,b,c,d];
-          return uniform4f.call(this,location,a,b,c,d);
         };
         const canvas = CanvasRenderingContext2D.prototype;
         const drawImage = canvas.drawImage;
@@ -53,7 +47,7 @@ try {
             faceCenterEmpty = !pixels.some((channel,i) => i%4===3 && channel>0);
           }
         };
-        window.qaMarks = () => ({corner:cornerColors.at(-1), reel, faceCenterEmpty});
+        window.qaMarks = () => ({corner:cornerColors.at(-1), faceCenterEmpty});
       },{performance});
       const page=await ctx.newPage(), errors=[];
       page.on('pageerror',e=>errors.push(e.message));
@@ -74,9 +68,9 @@ try {
       async function snapshot(id) {
         await page.evaluate(()=>document.fonts.ready);
         return page.evaluate(id=>{
-          const s=window.rhine.stats();const {topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,triangles,selectedLane,selected,mode,motion}=s;
+          const s=window.rhine.stats();const {topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,triangles,selectedLane,selected,mode,motion,cassetteInlay}=s;
           const renderQuality=JSON.parse(document.querySelector('#three-scene').dataset.renderQuality);
-          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,marks:window.qaMarks()};
+          return {id,mode,selected,selectedLane,topLeft,topRight,labelTopLeft,labelBottomLeft,drawCalls,lastDrawn:window.qaDraws?.[mode+'-'+selectedLane],reusedFrames:s.reusedFrames,triangles,renderQuality,motion,cassetteInlay,marks:window.qaMarks()};
         },id);
       }
       await stable('archive');
@@ -101,19 +95,20 @@ try {
         return (await (await fetch(url)).json()).records;
       });
       const profiles = new Set();
-      for (const kind of ['章节研读','课程对读','Jam 作品分析','GDC 精读']) {
+      for (const kind of ['章节研读','课程对读','Jam 作品分析','GDC 精读','小游戏','游戏算法']) {
         const index = records.findIndex(record => record.kind === kind);
         assert.ok(index >= 0,kind);
         await page.evaluate(index => window.rhine.select(index),index);
         await stable('archive');
         await page.waitForFunction(id => window.rhine.stats().selected === id, records[index].id);
-        const marks = await page.evaluate(() => window.qaMarks());
-        assert.equal(marks.faceCenterEmpty,true,'The canvas over the reels should be transparent');
-        assert.ok(marks.reel.slots?.[0]>0 && marks.reel.shape?.length===4,kind);
-        profiles.add(JSON.stringify(marks.reel));
-        if (name==='desktop') await page.screenshot({path:join(out,'reels-'+index+'.png')});
+        const sample = await snapshot(kind);
+        assert.equal(sample.marks.faceCenterEmpty,true,'The canvas over the inner plate should be transparent');
+        assert.equal(sample.cassetteInlay?.kind,kind);
+        assert.ok(sample.cassetteInlay.vertices>200 && sample.cassetteInlay.vertices<3000,kind);
+        profiles.add(sample.cassetteInlay.vertices);
+        if (name==='desktop') await page.screenshot({path:join(out,'inlay-'+index+'.png')});
       }
-      assert.equal(profiles.size,4,'Selected records must use distinct reel profiles');
+      assert(profiles.size>=5,'Selected records must use distinct low-poly inlays');
       const lane=0;
       await (await locateArchiveShelf(page,lane)).click();
       const first=await page.locator('#record-full').getAttribute('href');
@@ -125,13 +120,16 @@ try {
       const detail=await snapshot('detail');
       assert.equal(detail.selectedLane,lane);
       assert.equal(detail.marks.faceCenterEmpty,true);
-      assert.ok(detail.marks.reel.slots?.[0]>0);
+      assert.ok(detail.cassetteInlay?.vertices>0);
       rows.push(detail);
       await page.screenshot({path:join(out,name+'-detail.png')});
       await page.locator('[data-action="model-viewer"]').click();
       await page.locator('[data-viewer="frosted"]').click();
       await page.locator('[data-viewer="explode"]').click();
-      assert.deepEqual(await page.evaluate(() => window.qaMarks().reel), detail.marks.reel);
+      const model = page.locator('[data-stats]').filter({has:page.locator('[data-viewer="explode"]')});
+      const stats = JSON.parse(await model.getAttribute('data-stats'));
+      assert.deepEqual(stats.cassetteInlay, detail.cassetteInlay);
+      assert(await model.locator('[data-part=optical-lenses]').getAttribute('hidden')!==null);
       assert.equal(await page.evaluate(() => window.qaMarks().faceCenterEmpty),true);
       rows.push(await snapshot('viewer'));
       await page.screenshot({path:join(out,name+'-viewer.png')});

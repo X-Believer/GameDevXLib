@@ -6,6 +6,7 @@ import { readSpotifyLink, spotifySearchUrl } from './spotify-links.js';
 import { clickedLink, isMusicPage, readableUrl } from './music-navigation.js';
 
 import { createSpotifyPlayer } from './spotify-player.js';
+import { listeningNote, recordingNotes } from './soundtrack-notes.js';
 import { TerminalAudio } from '../rhine/audio';
 import './music-panel.css';
 
@@ -24,22 +25,33 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     loadingAmbient:['正在读取档案馆原声…','Loading the archive soundtrack…'],
     failedAudio:['录音加载失败，请重试或打开曲目来源。','Audio could not load. Try again or open the track source.'],
     connecting:['正在连接 Spotify…','Connecting to Spotify…'],
-    ready:['Spotify 尚未开始播放。点一下卡片中的播放键，也可打开曲目原页。','Spotify has not started. Press play on the Spotify card or open the original track.'],
-    failed:['Spotify 卡片暂时不可用。可重试、切换下一首或打开曲目原页。','The Spotify card is unavailable. Retry, go to the next track or open the original on Spotify.'],
+    ready:['Spotify 尚未确认播放。可以点卡片内的播放键。若卡片报错，试着重新加载或打开曲目原页。','Spotify has not confirmed playback. Try the play button on the card. If the card shows an error, reload it or open the original track.'],
+    failed:['Spotify 卡片未能载入。可重新加载卡片或打开曲目原页。','The Spotify card did not load. Reload the card or open the original track.'],
+    embedError:['Spotify 卡片报告播放异常。可以重新加载，或在 Spotify 打开曲目。','Spotify reported a playback error. Reload the card or open the track in Spotify.'],
     emptyFavorites:['还没有收藏曲目。点击曲目右侧的心形添加收藏。','No favorites yet. Use the heart next to a track to save it.'],
     paused:['讲演已打开，阅读配乐已暂停。','The talk is open. Reading music has been paused.']
   };
   function message(key) {
     hintState=key;
-    hint.textContent=lang(...messages[key]);
-    hint.hidden=!hint.textContent;
+    paintHint();
     syncPanelControl();
-    if (!panelDismissed && (key==='ready' || key==='failed')) {
+    if (!panelDismissed && provider.dataset.view==='sp' && needsSpotifyAttention()) {
       openPanel(true);
       if (matchMedia('(max-width:650px)').matches) {
         panel.scrollTop += hint.getBoundingClientRect().top-panel.getBoundingClientRect().top-8;
+      } else {
+        provider.scrollTop = 0;
       }
     }
+  }
+  function needsSpotifyAttention() {
+    return ['ready','failed','embedError'].includes(hintState);
+  }
+  function paintHint() {
+    const kind=tracks[index].dataset.kind;
+    hint.textContent=lang(...messages[hintState]);
+    hint.hidden=provider.dataset.view!==kind || !hint.textContent;
+    retry.hidden=provider.dataset.view!=='sp' || kind!=='sp' || !needsSpotifyAttention();
   }
   function label(button,text){button.title=text;button.setAttribute('aria-label',text);}
   function applyLocale(value) {
@@ -59,9 +71,10 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     collectionButtons.find(button=>button.dataset.collection==='local').textContent=lang('预设音乐','Preset music');
     collectionButtons.find(button=>button.dataset.collection==='favorites').textContent=lang('我的收藏','Favorites');
     defaultMusic.textContent=defaultMusic.dataset.title=lang('默认背景音乐','Default background music');
-    liyueOfficial.textContent=lang('在 YouTube 听官方原声 ↗','Listen to the official audio on YouTube ↗');
     defaultMusic.dataset.game=lang('档案馆原声','Archive soundtrack');
-    albumFallback.querySelector('a').textContent=lang('在《皎月云间之梦》专辑中打开 ↗','Open the Jade Moon Upon a Sea of Clouds album ↗');
+    ambientNote.textContent=lang('档案馆原声会在浏览档案时连续循环。','The archive soundtrack loops while you browse.');
+    provider.setAttribute('aria-label',lang('曲目详情','Track details'));
+    retry.textContent=lang('重新加载卡片','Reload Spotify card');
     spotifySignIn.textContent=lang('登录 Spotify','Log in to Spotify');
     spotifySignIn.title=lang('在新标签页打开 Spotify 登录','Open Spotify login in a new tab');
     spotifySignInHelp.textContent=lang('登录后回到这里，重新选一次曲目。站内可播放的时长由 Spotify 决定。',
@@ -134,9 +147,18 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   const linkStatus = document.querySelector('#spotify-link-status');
   const linkedRow = document.querySelector('#spotify-imported');
   const defaultMusic = dock.querySelector('#default-music');
+  const provider = medium.closest('.provider');
+  const retry = dock.querySelector('#spotify-retry');
+  const ambientNote = dock.querySelector('#ambient-note');
+  const story = dock.querySelector('#track-story');
+  const storyText = dock.querySelector('#track-story-text');
+  const storyHeading = dock.querySelector('#track-story-heading');
+  const storyMeta = dock.querySelector('#track-story-meta');
   const albumFallback = dock.querySelector('#spotify-album-fallback');
-  const liyueOfficial = dock.querySelector('#liyue-official');
-  albumFallback.addEventListener('click', () => pauseMusic());
+  const albumLink = dock.querySelector('#spotify-album');
+  const officialVideo = dock.querySelector('#spotify-story-video');
+  albumLink.addEventListener('click', () => pauseMusic());
+  officialVideo.addEventListener('click', () => pauseMusic());
   const catalogTracks = [...dock.querySelectorAll('.queue-entry .queue-track')];
   const tracks = [...catalogTracks, defaultMusic];
   const trackKey = row => row.dataset.kind+':'+row.dataset.id;
@@ -183,7 +205,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     syncPanelControl();
   }
   function syncPanelControl() {
-    const needsSpotify = !panelOpen && (hintState==='ready' || hintState==='failed');
+    const needsSpotify = !panelOpen && needsSpotifyAttention();
     expand.toggleAttribute('data-spotify-attention', needsSpotify);
     expand.setAttribute('aria-expanded', String(panelOpen));
     expand.setAttribute('aria-controls','panel');
@@ -313,7 +335,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   } catch {}
   const inheritArchiveMusic = archiveAudio?.wantsMusic();
   if (inheritArchiveMusic) index = tracks.indexOf(defaultMusic);
-  let collection=initial.get('collection')==='spotify' || tracks[index].dataset.kind==='sp' ? 'sp' : 'local';
+  let collection=initial.get('collection')==='spotify' ? 'sp' : tracks[index].dataset.kind;
   try {
     const savedLink=readSpotifyLink(sessionStorage.getItem('gdx-spotify-link') || '');
     if (savedLink) setLinkedRow(savedLink);
@@ -341,8 +363,15 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     play.setAttribute('aria-label',playing?lang('暂停','Pause'):lang('播放','Play'));
     play.title=play.getAttribute('aria-label');
   }
+  function trackTitle(row) {
+    const {id,title}=row.dataset;
+    return (!english && recordingNotes[id]?.titleZh) || title;
+  }
+
   function updateTrackCredit(row) {
     const {game,credit}=row.dataset;
+    const heading=row.querySelector('strong');
+    if (heading) heading.textContent=trackTitle(row);
     const detail=row.querySelector('em');
     if (detail) detail.textContent=[musicGame(game,english),credit].filter(Boolean).join(' · ');
   }
@@ -360,7 +389,7 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     const saved=favoriteKeys.has(trackKey(row));
     const action=saved?lang('取消收藏','Remove from favorites'):lang('收藏','Add to favorites');
     button.setAttribute('aria-pressed',String(saved));
-    button.setAttribute('aria-label',action+' · '+row.dataset.title);
+    button.setAttribute('aria-label',action+' · '+trackTitle(row));
     button.title=action;
   }
 
@@ -420,30 +449,56 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     } catch { /* The official player can still load even when metadata is unavailable. */ }
   }
 
+  function displayProvider() {
+    const selected = tracks[index];
+    const view = collection==='favorites' ? selected.dataset.kind : collection;
+    const row = selected.dataset.kind===view ? selected : view==='ambient' ? defaultMusic : null;
+    const {id, game, source:href, credit='', license='', licenseUrl} = row?.dataset || {};
+    const recording = recordingNotes[id];
+    const isSpotify = view==='sp';
+    const note = isSpotify && row!==linkedRow && listeningNote(id,game);
+    provider.dataset.view = view;
+    // Leave the active iframe laid out even while another collection is open.
+    medium.inert = !isSpotify;
+    story.hidden = !isSpotify || !row;
+    storyHeading.textContent = lang('曲目介绍','About the music');
+    storyMeta.textContent = [row && trackTitle(row), row!==linkedRow && musicGame(game || '', english), credit].filter(Boolean).join(' · ');
+    storyText.hidden = !note;
+    storyText.textContent = note ? lang(...note) : '';
+    albumFallback.hidden = !isSpotify || !(recording?.album || recording?.video);
+    albumLink.hidden = !recording?.album;
+    if (recording?.album) albumLink.href = 'https://open.spotify.com/album/'+recording.album;
+    albumLink.textContent = lang('在 Spotify 专辑中打开 ↗','Open the album on Spotify ↗');
+    officialVideo.hidden = !recording?.video;
+    if (recording?.video) officialVideo.href = recording.video;
+    officialVideo.textContent = lang('观看官方演出 ↗','Watch the official performance ↗');
+    document.querySelector('#provider-name').textContent = isSpotify ? 'Spotify' :
+      view==='ambient' ? lang('档案馆原声','Archive soundtrack') : lang('预设音乐','Preset music');
+    document.querySelector('#spotify-availability').hidden = !isSpotify;
+    document.querySelector('#license-details').hidden = isSpotify || !row;
+    document.querySelector('#credit').textContent = credit;
+    const licenseLink = document.querySelector('#track-license');
+    licenseLink.textContent = license;
+    if (licenseUrl) licenseLink.href = licenseUrl;
+    else licenseLink.removeAttribute('href');
+    source.hidden = !href;
+    if (href) source.href = href;
+    source.textContent = isSpotify ? lang('用 Spotify 打开 ↗','Open in Spotify ↗') : lang('曲目来源 ↗','Track source ↗');
+    paintHint();
+  }
+
   function displayTrack() {
     const row = tracks[index];
-    const {title,game,source:href,kind,license,licenseUrl,credit} = row.dataset;
+    const {game,kind} = row.dataset;
+    const title=trackTitle(row);
     const isSpotify = kind === 'sp';
     const isAmbient = row === defaultMusic;
-    defaultMusic.setAttribute('aria-pressed',String(isAmbient));
-    albumFallback.hidden=!isSpotify || !['0JobBuLW1W123TWkwl6nwu','38wUUUqMNEQ6CoA02Uy6Iv'].includes(row.dataset.id);
-    liyueOfficial.hidden=!isSpotify || row.dataset.id!=='0JobBuLW1W123TWkwl6nwu';
     const now=document.querySelector('#now');
     now.textContent=now.title=title;
     document.querySelector('#album').textContent=musicAlbum(game,kind,english);
-    document.querySelector('#provider-name').textContent=isSpotify?'Spotify':
-      isAmbient?lang('档案馆原声','Archive soundtrack'):lang('完整播放 · 免登录','Full track · No sign-in');
-    document.querySelector('#spotify-availability').hidden=!isSpotify;
     preferences.setProvider(isSpotify ? (row===linkedRow?'spotify-link':'spotify') : isAmbient?'ambient':'preset');
     syncTransportNavigation();
-    document.querySelector('#license-details').hidden=isSpotify;
-    document.querySelector('#credit').textContent=credit;
-    const licenseLink=document.querySelector('#track-license');
-    licenseLink.textContent=license || '';
-    if (licenseUrl) licenseLink.href=licenseUrl;
-    else licenseLink.removeAttribute('href');
-    source.href=href;
-    source.textContent=isSpotify?lang('去 Spotify 听完整版 ↗','Listen on Spotify ↗'):lang('曲目来源 ↗','Track source ↗');
+    displayProvider();
     for (const [i,track] of tracks.entries()) track.setAttribute('aria-current',String(i===index));
     if (row===linkedRow) return;
     try {
@@ -456,25 +511,29 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   function filterTracks() {
     const isSpotify=collection==='sp';
     const favorites=collection==='favorites';
+    const isAmbient=collection==='ambient';
     filter.placeholder=isSpotify?lang('筛选本站 Spotify 选曲','Filter site picks'):
       lang('查找曲目、游戏或音乐人','Find a track, game or artist');
     filter.setAttribute('aria-label',filter.placeholder);
     spotifySearch.href=spotifySearchUrl(filter.value);
     const terms=filter.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     for (const row of catalogTracks) {
-      const {game,credit,title,kind} = row.dataset;
-      const text = [game,musicGame(game,true),musicGame(game,false),credit,title].join(' ').toLocaleLowerCase();
+      const {id,game,credit,title,kind} = row.dataset;
+      const text = [game,musicGame(game,true),musicGame(game,false),credit,title,recordingNotes[id]?.titleZh].join(' ').toLocaleLowerCase();
       const inCollection=favorites?favoriteKeys.has(trackKey(row)):kind===collection;
       row.parentElement.hidden=!inCollection || !terms.every(term=>text.includes(term));
     }
     for (const button of collectionButtons) button.setAttribute('aria-pressed',String(button.dataset.collection===collection));
     spotifySignIn.hidden=spotifySignInHelp.hidden=discovery.hidden=!isSpotify;
+    ambientNote.hidden=!isAmbient;
+    filter.hidden=isAmbient;
     linkedRow.hidden=!isSpotify||!linkedRow.dataset.entity;
     const hasMatches=catalogTracks.some(row=>!row.parentElement.hidden);
     const empty=document.querySelector('#empty');
     empty.textContent=favorites && !favoriteKeys.size ? lang(...messages.emptyFavorites) : lang('没有匹配的曲目。','No matching tracks.');
-    empty.hidden=hasMatches;
+    empty.hidden=hasMatches||isAmbient;
     document.querySelector('#shuffle').disabled=!hasMatches;
+    displayProvider();
   }
 
   function adjacentTrack(offset, wrap = true) {
@@ -694,9 +753,15 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     }
     void readLinkedTitle(item);
   });
+  retry.addEventListener('click',()=>{
+    if (tracks[index].dataset.kind!=='sp') return;
+    spotify.dispose();
+    loadTrack(index);
+  });
   for (const button of collectionButtons) button.addEventListener('click',()=>{
     collection=button.dataset.collection;
     filterTracks();
+    provider.scrollTop=0;
   });
   filter.addEventListener('input',filterTracks);
   seek.addEventListener('input',()=>{

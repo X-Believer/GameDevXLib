@@ -38,7 +38,7 @@ import { labelMarkSvg } from "./brand";
 import { tintCorner } from "./shelf-mark";
 import { cornerGeometry, faceMaterial, faceMesh, faceTexture, newFaceCanvas, paintFace } from "./cassette-face";
 import { drawEditionSeal } from "./cassette-editions";
-import { setCassetteReels } from "./cassette-reels";
+import { inlayStats, makeCassetteInlay, setCassetteInlay } from "./cassette-inlay";
 import { archiveFraming } from "./viewport-layout";
 import { ArchiveDrag, ArchivePlaneMomentum, type DragAxis, type DragProjection, type DragPosition } from "./archive-drag";
 import { assetUrl as publicAsset } from "./asset-url";
@@ -486,6 +486,7 @@ export class ArchiveScene {
     this.shadowCoverage = new ArchiveShadowCoverage(this.instances.find(mesh => mesh.castShadow)!);
     this.scene.add(this.shadowCoverage.mesh);
     this.labelTexture = faceTexture(this.labelCanvas, this.renderer);
+    this.model.add(makeCassetteInlay());
     this.model.add(faceMesh(this.labelTexture));
     this.appearance.prepare(this.model);
     this.appearance.apply(this.model, 0);
@@ -525,11 +526,13 @@ export class ArchiveScene {
       model.add(mesh);
       meshes.push(mesh);
     });
+    const inlay = makeCassetteInlay();
+    model.add(inlay);
     this.appearance.prepare(model);
     this.appearance.apply(model, 1);
     this.appearance.setClarity(model, this.modelClarity());
     this.appearance.setTheme(model, this.themeAmount);
-    setCassetteReels(model, this.looping ? records[this.selectedIndex]?.kind : undefined);
+    setCassetteInlay(model, this.looping ? records[this.selectedIndex]?.kind : undefined);
     const canvas = newFaceCanvas();
     canvas.getContext("2d")!.drawImage(this.labelCanvas, 0, 0);
     const texture = faceTexture(canvas, this.renderer);
@@ -541,6 +544,7 @@ export class ArchiveScene {
       model,
       setClarity: (value: number) => this.appearance.setClarity(model, value),
       dispose: () => {
+        inlay.material.dispose();
         for (const mesh of meshes) {
           mesh.geometry.dispose();
           (mesh.material as THREE.Material).dispose();
@@ -711,7 +715,7 @@ export class ArchiveScene {
     const changed = !sameCell(cell, this.selectedCell);
     if (this.looping && changed && this.loaded && this.lift.value > 0.0001) {
       const group = this.model.clone(true);
-      const label = group.children[group.children.length - 1] as THREE.Mesh;
+      const label = group.children.find(child => child.userData.archiveFace) as THREE.Mesh;
       const canvas = document.createElement("canvas");
       canvas.width = this.labelCanvas.width / 2;
       canvas.height = this.labelCanvas.height / 2;
@@ -764,7 +768,7 @@ export class ArchiveScene {
   private drawLabel(index: number) {
     if (!this.labelTexture) return;
     const record = this.looping ? records[index] : undefined;
-    setCassetteReels(this.model, record?.kind);
+    setCassetteInlay(this.model, record?.kind);
     paintFace(this.labelCanvas, c => {
       c.fillStyle = "#e6e2d9";
       c.fillRect(0, 0, 1024, 440);
@@ -1832,6 +1836,7 @@ export class ArchiveScene {
       return [Math.round((p.x + 1) * this.container.clientWidth / 2), Math.round((1 - p.y) * this.container.clientHeight / 2)];
     };
     return {
+      cassetteInlay: inlayStats(this.model),
       decryption: { ...this.decryption.frame, clarity: this.decryption.clarity, modelClarity: this.modelClarity() },
       topLeft: project(-2.5, 3.7, 0),
       topRight: project(2.5, 3.7, 0),

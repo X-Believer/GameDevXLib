@@ -41,8 +41,8 @@ export function createSpotifyPlayer({ host, progress, playing, hint, ended }) {
 
   function fallback(state, status) {
     clearTimeout(state.timer);
-    state.failed = status === 'failed';
-    state.wanted = false;
+    state.failed = status !== 'ready';
+    state.active = state.wanted = false;
     playing(false);
     hint(status);
   }
@@ -151,6 +151,11 @@ export function createSpotifyPlayer({ host, progress, playing, hint, ended }) {
           if (state.wanted) beginPlayback(state, 'play');
         });
         controller.addListener('playback_update', ({ data }) => readPlayback(state, data));
+        // Some provider failures arrive as an explicit event. Keep the
+        // watchdog for cards that only report the issue within the iframe.
+        controller.addListener('error', () => {
+          if (state === current && (state.ready || state.wanted)) fallback(state, 'embedError');
+        });
       });
     } catch {
       if (state === current) fallback(state, 'failed');

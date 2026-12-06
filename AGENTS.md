@@ -45,7 +45,7 @@ sources:
 
 | 内容 | 修改位置与验证方式 |
 | --- | --- |
-| Spotify 选曲 | 在 `src/lib/soundtrack-catalog.json` 的游戏分组中登记三首原版曲目、Spotify 22 位 ID、正式曲名、艺人和核对来源。打开官方专辑或曲目页检查嵌入元数据，抽测卡片和播放状态。 |
+| Spotify 选曲 | 在 `src/lib/soundtrack-catalog.json` 的游戏分组中登记三首原版曲目、Spotify 22 位 ID、正式曲名和艺人。在 `src/lib/soundtrack-notes.js` 登记双语导听、必要的本地化曲名及已核对的专辑入口。打开官方专辑和独立嵌入检查曲名、播放键和状态，再验证站内的重新载入操作。 |
 | 预设音乐 | 在 `src/lib/open-soundtrack.ts` 登记稳定 ID、曲名、艺人、原始来源及许可。Kevin MacLeod 的曲目同时使用 `src/lib/reading-soundtrack.json` 管理 ISRC。将完整录音放入 `public/soundtracks/<id>.mp3`，在 `public/soundtracks/CREDITS.md` 列逐曲来源、许可和转码改动，并同步 `NOTICES.md`。阅读选曲优先轻钢琴、拨弦、细节较少的器乐和低动态氛围音乐。 |
 | 默认背景音乐 | 现有三轨在 `public/rhine/audio/`，混音和循环由 `src/rhine/audio.ts` 管理。核对三轨同步、循环边界、总线音量和页面切换。上游署名见 `NOTICES.md` 与 `public/rhine/licenses/`。 |
 | 播放器界面与循环 | `src/pages/music.astro` 定义曲库，`src/lib/music-shell.js` 负责站内切换和本地收藏，`src/lib/spotify-player.js` 处理 Spotify 嵌入事件。收藏键使用来源和曲目 ID，避免曲名变化影响收藏。回归覆盖两种来源的收藏、循环、切歌、静音、页面续播和 GDC 录像暂停。 |
@@ -78,4 +78,5 @@ node scripts/check-site.mjs
 - 自定义力扣用例登记在 `src/lib/leetcode-custom-cases.js`，输入范围和题目约束写在 `src/lib/leetcode-custom-input.js`。修改已支持的题解或新增题目时，用 WASI SDK 30 的 Clang 运行 `node scripts/build-leetcode-wasm.mjs --compiler <clang++ 路径> --work <临时目录>`，提交生成的 `public/labs/leetcode-custom.wasm` 和 `src/lib/leetcode-custom-manifest.json`。通过 `node scripts/check-leetcode-custom.mjs` 验证默认结果和双语代码行号，可追加 `--site <网址> --playwright <playwright-core 路径>` 验证输入、步进和移动排版。输入仅由浏览器 Worker 处理，长用例在整个执行过程抽样。题解中的整数边界、数组形状及字符集约束须先由验证器保证。[WASI SDK 30](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-30)
 - 全站偏好统一经由 `src/lib/site-settings.ts` 读写和订阅。调整音量、音效开关或动画时，用阅读页和音乐工具栏的回归分别验证静态页面，以及保留磁带会话时的即时同步。
 - 修改磁带界面时，在同一预览上运行 `node scripts/check-category-carousel.mjs --site <网址> --playwright <playwright-core 路径>` 和 `node scripts/check-archive-typography.mjs --site <网址> --playwright <playwright-core 路径>`，并检查手机和桌面视口、栏目滚动、键盘焦点、阅读入口及主题对比度。
+- 磁带内板位于 `src/rhine/cassette-inlay.ts`，按 `cassette-editions.ts` 的类型顺序选择图样。图样合并为一块低面数网格，和 360° 查看器共享几何。修改后运行 `node scripts/check-cassette-mark.mjs --site <网址> --playwright <playwright-core 路径> --out <截图目录>`。
 - 源码和双语正文保存在 `main`，已构建的网站保存在 `gh-pages`。确认本次变更通过回归后，再按本次任务的发布范围同步到远端。正式发布脚本 `node scripts/publish-pages.mjs` 读取干净、与远端同步的 `main` 和本地 `dist`。带版本节点的改动更新 `CHANGELOG.md` 和 `docs/milestones.md`，公开站可访问后复核一次。
