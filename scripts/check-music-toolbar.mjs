@@ -225,16 +225,33 @@ async function checkLibraryLayout() {
       await openToolbar(page,'local');
       const mode=name=>page.locator('[data-collection="'+name+'"]');
       const panel=page.locator('#panel');
+      const art=page.locator('.music-gramophone');
       const height=async()=>Math.round((await panel.boundingBox()).height);
       const expected=await height();
-      assert(await page.locator('.preset-art').isVisible());
-      assert((await page.locator('.preset-art svg').boundingBox()).width>=250,'The artwork should fill the player area');
+      assert(await art.isVisible());
+      const artwork=await art.evaluate(el=>{
+        const column=el.parentElement;
+        const outline=getComputedStyle(el,'::before');
+        return {
+          width:el.clientWidth, height:el.clientHeight,
+          mask:outline.maskImage, mode:outline.maskMode, color:outline.backgroundImage,
+          grid:getComputedStyle(column).backgroundImage, border:getComputedStyle(column).borderTopWidth,
+          columnHeight:column.clientHeight, listHeight:column.previousElementSibling.clientHeight,
+        };
+      });
+      assert(viewport.height<450 ? artwork.width>=115 && artwork.height>=100 : artwork.width>=250 && artwork.height>=135);
+      assert.match(artwork.mask,/gramophone-outline\.webp/);
+      assert.equal(artwork.mode,'luminance');
+      assert.match(artwork.color,/linear-gradient/);
+      assert.equal(artwork.grid.match(/linear-gradient/g)?.length,2);
+      assert.equal(artwork.border,'0px');
+      if (viewport.width>650) assert.equal(artwork.columnHeight,artwork.listHeight);
       assert.equal(await page.locator('#track-story').isVisible(),false);
       await mode('sp').click();
       await page.locator('.queue-track[data-id="'+genshin[0][0]+'"]').click();
       await page.locator('#dock[data-playing]').waitFor();
       assert.equal(await height(),expected);
-      assert.equal(await page.locator('.preset-art').isVisible(),false);
+      assert.equal(await art.isVisible(),false);
       assert.match(await page.locator('#track-story-text').textContent(),/枫丹/);
       const iframe=page.locator('#medium iframe');
       assert(await iframe.evaluate(frame=>frame.clientWidth>=280));
@@ -249,14 +266,18 @@ async function checkLibraryLayout() {
       }
       await mode('local').click();
       assert.equal(await height(),expected);
-      assert(await page.locator('.preset-art').isVisible());
+      assert(await art.isVisible());
       assert.equal(await page.locator('#track-story').isVisible(),false);
       assert(await iframe.evaluate(frame=>frame===window.spotifyProbe.sessions[0].frame && frame.clientWidth>=280));
       assert.equal(await page.locator('#dock[data-playing]').count(),1);
       await mode('favorites').click();
       assert.equal(await height(),expected);
+      assert(await art.isVisible());
+      assert.equal(await page.locator('#track-story').isVisible(),false);
+      assert(await iframe.evaluate(frame=>frame===window.spotifyProbe.sessions[0].frame));
       await mode('ambient').click();
       assert.equal(await height(),expected);
+      assert(await art.isVisible());
       assert(await page.locator('#ambient-note').isVisible());
       assert.equal(await page.locator('#track-story').isVisible(),false);
       assert.equal(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
@@ -817,15 +838,22 @@ async function checkFavorites() {
     assert.equal(await page.locator('.queue-track:visible').count(),2);
     await page.locator('.queue-track[data-id="'+preset+'"]').click();
     await expectPlaying('Somber Piano Composition 2');
+    assert(await page.locator('.music-gramophone').isVisible());
+    assert.equal(await page.locator('#track-story').isVisible(),false);
     await page.waitForFunction(()=>Number.isFinite(document.querySelector('#medium audio')?.duration));
     await page.locator('#medium audio').evaluate(audio=>{audio.currentTime=audio.duration-.15;});
     await expectPlaying(spotifyTitle);
+    assert.equal(await page.locator('.music-gramophone').isVisible(),false);
+    assert(await page.locator('#medium iframe').isVisible());
+    assert.match(await page.locator('#track-story-meta').textContent(),/轻涟/);
     await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).update(true,142000));
     await expectPlaying('Somber Piano Composition 2');
     await page.locator('#dock [data-act=previous]').click();
     await expectPlaying(spotifyTitle);
     await favorite(spotify).click();
     assert.equal(await page.locator('.queue-track:visible').count(),1);
+    assert(await page.locator('.music-gramophone').isVisible());
+    assert.equal(await page.locator('#track-story').isVisible(),false);
     await page.evaluate(()=>window.spotifyProbe.sessions.at(-1).update(true,142000));
     await expectPlaying('Somber Piano Composition 2');
     await page.waitForFunction(()=>Number.isFinite(document.querySelector('#medium audio')?.duration));

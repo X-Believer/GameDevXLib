@@ -71,37 +71,14 @@ const tracks = [
         <p id="ambient-note" hidden>档案馆原声会在浏览档案时连续循环。</p>
       </div>
     </div>
-    <div class="provider" data-view="local" aria-label="曲目详情">
+    <div class="provider" data-view="local" data-gramophone aria-label="曲目详情">
       <div class="provider-head"><strong id="provider-name">完整播放 · 免登录</strong><a id="source" href={tracks[0].source} target="_blank" rel="noopener">曲目来源 ↗</a></div>
       <p id="license-details"><span id="credit">{tracks[0].credit}</span> · <a id="track-license" href={tracks[0].license?.href} target="_blank" rel="noopener">{tracks[0].license?.name}</a></p>
       <p id="spotify-availability" hidden>站内 Spotify 选曲可顺序播放或循环。分享歌单由 Spotify 接播。完整播放取决于曲目、地区和账号。</p>
       <p id="hint" role="status">选一首曲目，或按播放键开始。</p>
       <button type="button" id="spotify-retry" hidden>重新加载卡片</button>
       <div id="medium"></div>
-      <figure class="preset-art" aria-hidden="true">
-        <svg viewBox="0 0 400 218">
-          <defs>
-            <pattern id="gramophone-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-              <path d="M16 0H0V16" stroke="currentColor" stroke-opacity=".16"/>
-            </pattern>
-          </defs>
-          <path d="M12 10h376v198H12z" fill="url(#gramophone-grid)" stroke="none"/>
-          <path d="M12 24V10h14m348 0h14v14m0 170v14h-14m-348 0H12v-14" opacity=".68"/>
-          <path d="M76 164l163 28 84-45-151-24zM76 164v19l163 27 84-45v-18m-84 45v18" class="gram-body"/>
-          <path d="M92 177l128 21m36-9 53-28M141 180l38 7m-29-2 22 4" opacity=".45"/>
-          <ellipse cx="190" cy="158" rx="64" ry="19" transform="rotate(5 190 158)" class="gram-record"/>
-          <ellipse cx="190" cy="158" rx="55" ry="15" transform="rotate(5 190 158)" opacity=".42"/>
-          <ellipse cx="190" cy="158" rx="44" ry="12" transform="rotate(5 190 158)" opacity=".42"/>
-          <ellipse cx="190" cy="158" rx="10" ry="4" transform="rotate(5 190 158)" class="gram-gold"/>
-          <path d="M268 146c0 6-4 11-13 12l-32-2-12 4" class="gram-gold"/>
-          <path d="M278 146c3-28-4-46-22-53-12-5-25-1-35-1l-31-2 7 13 27 1c14-1 27 6 30 20l4 23z" class="gram-body"/>
-          <path d="M207 89C174 86 137 66 104 30c-17 0-26 32-17 58 8 24 19 34 27 31 34-10 66-15 93-15z" class="gram-horn"/>
-          <ellipse cx="100" cy="75" rx="16" ry="46" transform="rotate(-10 100 75)" class="gram-gold"/>
-          <path d="M105 45c9 20 29 32 57 42m-52 18c22-10 38-12 56-12m49 3c20-2 47 1 53 23" opacity=".65"/>
-          <path d="M308 160l23 5 8-12m0 0 7-3m-109 1 4 6" class="gram-gold"/>
-          <path d="M52 133h22m-11-11v22m284-61h14m-7-7v14" opacity=".46"/>
-        </svg>
-      </figure>
+      <div class="music-gramophone" aria-hidden="true" style={{'--gramophone-mask': `url("${rootBase}gramophone-outline.webp")`}}></div>
       <section id="track-story" aria-labelledby="track-story-heading" hidden>
         <h3 id="track-story-heading">曲目介绍</h3>
         <p id="track-story-meta"></p>

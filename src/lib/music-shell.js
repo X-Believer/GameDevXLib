@@ -451,13 +451,14 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
 
   function displayProvider() {
     const selected = tracks[index];
-    const view = collection==='favorites' ? selected.dataset.kind : collection;
+    const view = collection==='favorites' && favoriteKeys.has(trackKey(selected)) ? selected.dataset.kind : collection;
     const row = selected.dataset.kind===view ? selected : view==='ambient' ? defaultMusic : null;
     const {id, game, source:href, credit='', license='', licenseUrl} = row?.dataset || {};
     const recording = recordingNotes[id];
     const isSpotify = view==='sp';
     const note = isSpotify && row!==linkedRow && listeningNote(id,game);
     provider.dataset.view = view;
+    provider.toggleAttribute('data-gramophone', !isSpotify);
     // Leave the active iframe laid out even while another collection is open.
     medium.inert = !isSpotify;
     story.hidden = !isSpotify || !row;
@@ -472,8 +473,13 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     officialVideo.hidden = !recording?.video;
     if (recording?.video) officialVideo.href = recording.video;
     officialVideo.textContent = lang('观看官方演出 ↗','Watch the official performance ↗');
-    document.querySelector('#provider-name').textContent = isSpotify ? 'Spotify' :
-      view==='ambient' ? lang('档案馆原声','Archive soundtrack') : lang('预设音乐','Preset music');
+    const providerNames = {
+      sp: 'Spotify',
+      ambient: lang('档案馆原声','Archive soundtrack'),
+      favorites: lang('我的收藏','Favorites'),
+      local: lang('预设音乐','Preset music'),
+    };
+    document.querySelector('#provider-name').textContent = providerNames[view];
     document.querySelector('#spotify-availability').hidden = !isSpotify;
     document.querySelector('#license-details').hidden = isSpotify || !row;
     document.querySelector('#credit').textContent = credit;

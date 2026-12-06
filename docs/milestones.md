@@ -1,5 +1,14 @@
 # 开发里程碑
 
+**[v5.22.1](https://github.com/X-Believer/GameDevXLib/tree/v5.22.1)**　使用 ImageGen 绘制八角机柜、左侧摇柄和花瓣喇叭的留声机轮廓。站内用主题色为线条上色，右栏网格按视口铺满。收藏按当前选曲来源展示右栏。
+
+<details>
+<summary>留声机生成提示词</summary>
+
+> Generate a single gramophone as a monochrome stencil for the GameDevXLib music drawer. Choose a distinct antique model with an upright octagonal pedestal cabinet, a visible winding crank on the left, and a scalloped morning-glory horn pointing up and right. Draw it in three-quarter view with precise, uniform white outline strokes, sparse vinyl grooves and a few cabinet edges. Use a perfectly solid black backdrop and solid pure white strokes only. Every enclosed interior, including inside the horn, turntable and cabinet, stays black and empty except for its white structural line work. This is a line-only luminance mask. No colored strokes, filled surfaces, shading, hatching, gradients, shadows, grid, frame, corner marks, crosshairs, text, reflections or labels. Center the subject in a landscape image, filling around 80% of the height with even empty space around the shape.
+
+</details>
+
 **[v5.22.0](https://github.com/X-Believer/GameDevXLib/tree/v5.22.0)**　曲库分区等高，Spotify 播放器和曲目导听放在可滚动的详情栏。预设音乐使用站内绘制的留声机。独立嵌入复现旧《原神》曲目的禁用播放键，默认曲库换用三首新选曲并保留曲目原页。三维磁带用金属内板呈现类型，展开和拆解时共用同一套图案几何。
 
 **[v5.21.2](https://github.com/X-Believer/GameDevXLib/tree/v5.21.2)**　片头入口使用无框文字与箭头，键盘焦点通过下划线显示。磁带页的全屏与主页图标共用主题色。
