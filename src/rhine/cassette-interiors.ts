@@ -82,6 +82,35 @@ function shapePath<T extends THREE.Path>(path: T, points: Point[], clockwise: bo
 
 type Chunk = { part: InteriorPart; finish: Finish; geometry: THREE.BufferGeometry };
 
+function discardDegenerateFaces(geometry: THREE.BufferGeometry) {
+  const positions = geometry.getAttribute("position");
+  const origin = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3();
+  const faces: number[] = [];
+  for (let i = 0; i < positions.count; i += 3) {
+    origin.fromBufferAttribute(positions, i);
+    u.fromBufferAttribute(positions, i + 1).sub(origin);
+    v.fromBufferAttribute(positions, i + 2).sub(origin);
+    if (u.cross(v).lengthSq() > 1e-14) faces.push(i);
+  }
+  if (faces.length * 3 === positions.count) return geometry;
+
+  // Straight sections of extruded curves may emit zero-area faces. Their
+  // normals contaminate the downsampled transmission buffer behind the cover.
+  const clean = new THREE.BufferGeometry();
+  for (const [key, attribute] of Object.entries(geometry.attributes)) {
+    const { array, itemSize } = attribute;
+    const stride = 3 * itemSize;
+    const output = new Float32Array(faces.length * stride);
+    faces.forEach((face, index) => {
+      const start = face * itemSize;
+      output.set(array.subarray(start, start + stride), index * stride);
+    });
+    clean.setAttribute(key, new THREE.BufferAttribute(output, itemSize));
+  }
+  geometry.dispose();
+  return clean;
+}
+
 class Insert {
   private batches = new Map<string, { part: InteriorPart; finish: Finish; pieces: THREE.ExtrudeGeometry[] }>();
 
@@ -108,7 +137,7 @@ class Insert {
 
   chunks(): Chunk[] {
     return [...this.batches.values()].map(({ part, finish, pieces }) => {
-      const geometry = mergeGeometries(pieces)!;
+      const geometry = discardDegenerateFaces(mergeGeometries(pieces)!);
       pieces.forEach(piece => piece.dispose());
       return { part, finish, geometry };
     });
