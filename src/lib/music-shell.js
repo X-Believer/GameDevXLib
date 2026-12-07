@@ -4,7 +4,7 @@ import { bindMusicPreferences } from './music-preferences.js';
 import { notifyPortableChange } from './portable-data.js';
 import { writeSiteSettings } from './site-settings';
 import { readSpotifyLink, spotifySearchUrl } from './spotify-links.js';
-import { clickedLink, isMusicPage, readableUrl } from './music-navigation.js';
+import { mountMusicReader } from './music-reader.js';
 
 import { createSpotifyPlayer } from './spotify-player.js';
 import { listeningNote, recordingNotes } from './soundtrack-notes.js';
@@ -166,8 +166,20 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   const catalogTracks = [...dock.querySelectorAll('.queue-entry .queue-track')];
   const tracks = [...catalogTracks, defaultMusic];
   const trackKey = row => row.dataset.kind+':'+row.dataset.id;
+  // Catalog metadata is stable even as the visible titles switch languages.
+  // Index both labels once so typing does not normalize every track again.
+  const trackFilters = catalogTracks.map(row => {
+    const { id, game, credit, title, kind } = row.dataset;
+    return {
+      entry: row.parentElement,
+      key: trackKey(row),
+      kind,
+      searchText: [game, musicGame(game, true), musicGame(game, false), credit, title, recordingNotes[id]?.titleZh]
+        .join(' ').toLocaleLowerCase(),
+    };
+  });
   const favoriteStorage = 'gdx-music-favorites';
-  const trackKeys = new Set(catalogTracks.map(trackKey));
+  const trackKeys = new Set(trackFilters.map(track => track.key));
   const favoriteKeys = new Set();
   readFavorites();
   source.addEventListener('click', () => {
@@ -175,16 +187,6 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
   });
   const initial = new URLSearchParams(location.search);
   const action = requestedAction || initial.get('transport') || 'library';
-  const readable = value => readableUrl(value, rootBase);
-  const initialReader = readable(initial.get('read')) || new URL(base+'browse/', location.origin);
-  if (archiveAudio) reader.setAttribute('data-dock-owns-audio','');
-  if (inline) history.replaceState({...history.state, gdxInlineHome:true}, '');
-  else history.replaceState({reader:initialReader.href}, '', initialReader.href);
-  let firstLoad = !inline;
-  let activeDocument;
-  let previousFocus;
-  let pendingUrl;
-  let archiveUrl = location.href;
 
   function showDock(visible) {
     dock.classList.toggle('is-hidden', !visible);
@@ -218,120 +220,9 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
       needsSpotify ? lang('打开 Spotify 卡片继续播放','Open the Spotify card to continue') : lang('展开曲库','Open track library'));
     expand.title = expand.getAttribute('aria-label');
   }
-  function setReaderVisible(show) {
-    if (!inline || show === !reader.hidden) return;
-    reader.hidden = !show;
-    document.documentElement.toggleAttribute('data-music-reading', show);
-    if (show) {
-      previousFocus = document.activeElement;
-      activeDocument = Array.from(document.body.children).filter(node =>
-        node !== reader && node !== dock && !node.inert);
-      for (const node of activeDocument) node.inert = true;
-      reader.focus();
-    } else {
-      for (const node of activeDocument) node.inert = false;
-      activeDocument = undefined;
-      document.title = initialTitle;
-      applyLocale(base !== rootBase);
-      previousFocus?.focus({preventScroll:true});
-    }
-  }
-
-  function navigate(url, push) {
-    if (inline && !reader.hidden && url.href === archiveUrl) {
-      if (push) history.pushState({gdxInlineHome:true}, '', url.href);
-      pendingUrl = undefined;
-      setReaderVisible(false);
-      return;
-    }
-    if (inline && reader.hidden && push) archiveUrl = location.href;
-    pendingUrl = url.href;
-    if (push) history.pushState({reader:url.href}, '', url.href);
-    // The outer document owns history. Reusing the hidden reader must not add
-    // a second history entry for its previous document.
-    reader.contentWindow.location.replace(url.href);
-    setReaderVisible(true);
-  }
-  const initialTitle = document.title;
-  window.addEventListener('popstate', () => {
-    if (inline && history.state?.gdxInlineHome) {
-      pendingUrl = undefined;
-      setReaderVisible(false);
-      return;
-    }
-    const url = readable(location.href);
-    if (url && ((inline && reader.hidden) || (pendingUrl || reader.contentWindow.location.href) !== url.href))
-      navigate(url,false);
-  });
-
-  function handleReaderClick(event, owner) {
-    const link = clickedLink(event, owner);
-    if (!link) return;
-    const target = new URL(link.href);
-    if (target.origin !== location.origin) {
-      if (owner !== document) {link.target='_blank';link.rel='noopener';}
-      return;
-    }
-    if (isMusicPage(target, rootBase)) {
-      event.preventDefault();
-      openPanel(true);
-      return;
-    }
-    if (!readable(target) || !target.pathname.endsWith('/')) return;
-    const page = readable(owner.location.href);
-    if (target.pathname === page?.pathname && target.search === page.search && target.hash) return;
-    event.preventDefault();
-    navigate(target,true);
-  }
-  reader.addEventListener('gdx:reader-surface-click', () => {
-    if (panelOpen) dismissPanel();
-  });
-  reader.addEventListener('gdx:reader-click', ({detail:event}) => handleReaderClick(event, reader.contentDocument));
   document.addEventListener('click', event => {
     if (panelOpen && !dock.contains(event.target)) dismissPanel();
   }, true);
-  if (inline) document.addEventListener('click', event => {
-    if (reader.hidden && !dock.contains(event.target)) handleReaderClick(event, document);
-  });
-
-  reader.addEventListener('load', () => {
-    let doc, url;
-    try { doc = reader.contentDocument; url = readable(reader.contentWindow.location.href); } catch { return; }
-    if (!doc || !url || (inline && reader.hidden)) return;
-    if (pendingUrl && pendingUrl !== url.href) {
-      const expected = new URL(pendingUrl);
-      const initiated = reader.contentWindow.performance.getEntriesByType('navigation')[0]?.name;
-      // Search can normalize its URL before load. The entry screen may honour a saved locale or lightweight mode.
-      const entryRedirect = [rootBase,rootBase+'en/'].includes(expected.pathname) &&
-        [rootBase,rootBase+'en/',rootBase+'browse/',rootBase+'en/browse/'].includes(url.pathname);
-      expected.hash = '';
-      if (initiated !== expected.href && !entryRedirect) return;
-    }
-    pendingUrl = undefined;
-    history.replaceState({reader:url.href}, '', url.href);
-    document.title = doc.title;
-    if (reader.hasAttribute('data-dock-owns-audio'))
-      reader.contentWindow.postMessage({type:'gdx:music-override'}, location.origin);
-    applyLocale(url.pathname.startsWith(rootBase+'en/'));
-    if (firstLoad) {
-      firstLoad = false;
-      const y = Number(initial.get('y'));
-      if (y > 0 && Number.isFinite(y)) reader.contentWindow.scrollTo(0,y);
-      const demo = doc.querySelector('.study-navigator select');
-      if (demo && [...demo.options].some(o=>o.value===initial.get('demo'))) {
-        demo.value = initial.get('demo');
-        demo.dispatchEvent(new Event('change'));
-      }
-    }
-    function syncAddress() {
-      const next = readable(reader.contentWindow.location.href);
-      if (!next || pendingUrl || next.href === location.href || (inline && reader.hidden)) return;
-      history.replaceState({reader:next.href},'',next.href);
-    }
-    for (const event of ['hashchange','popstate','gdx:reader-location']) {
-      reader.contentWindow.addEventListener(event,syncAddress);
-    }
-  });
 
   let index = 0;
   try {
@@ -528,18 +419,18 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     filter.setAttribute('aria-label',filter.placeholder);
     spotifySearch.href=spotifySearchUrl(filter.value);
     const terms=filter.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-    for (const row of catalogTracks) {
-      const {id,game,credit,title,kind} = row.dataset;
-      const text = [game,musicGame(game,true),musicGame(game,false),credit,title,recordingNotes[id]?.titleZh].join(' ').toLocaleLowerCase();
-      const inCollection=favorites?favoriteKeys.has(trackKey(row)):kind===collection;
-      row.parentElement.hidden=!inCollection || !terms.every(term=>text.includes(term));
+    let hasMatches = false;
+    for (const { entry, key, kind, searchText } of trackFilters) {
+      const inCollection = favorites ? favoriteKeys.has(key) : kind === collection;
+      const matches = inCollection && terms.every(term => searchText.includes(term));
+      entry.toggleAttribute('hidden', !matches);
+      hasMatches ||= matches;
     }
     for (const button of collectionButtons) button.setAttribute('aria-pressed',String(button.dataset.collection===collection));
     spotifySignIn.hidden=spotifySignInHelp.hidden=discovery.hidden=!isSpotify;
     ambientNote.hidden=!isAmbient;
     filter.hidden=isAmbient;
     linkedRow.hidden=!isSpotify||!linkedRow.dataset.entity;
-    const hasMatches=catalogTracks.some(row=>!row.parentElement.hidden);
     const empty=document.querySelector('#empty');
     empty.textContent=favorites && !favoriteKeys.size ? lang(...messages.emptyFavorites) : lang('没有匹配的曲目。','No matching tracks.');
     empty.hidden=hasMatches||isAmbient;
@@ -839,6 +730,10 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
     else if (!startFavoriteQueue()) loadTrack(index);
   }
   if(action==='previous'||action==='next') loadTrack(adjacentTrack(action==='previous'?-1:1));
-  if (destination) navigate(destination,true);
-  else if (!inline) reader.src=initialReader.href;
+  mountMusicReader({
+    reader, dock, base, inline, initial, destination, ownsArchiveAudio: Boolean(archiveAudio),
+    onLocale: applyLocale,
+    onOpenLibrary: () => openPanel(true),
+    onReadingSurface: () => { if (panelOpen) dismissPanel(); },
+  });
 }

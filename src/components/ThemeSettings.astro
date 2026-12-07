@@ -36,42 +36,32 @@ const defaults = readSiteSettings();
   </dialog>
 </div>
 <script>
-  import { readSiteSettings, watchSiteSettings, writeSiteSettings, type SiteSettings } from '../lib/site-settings';
-  import { fullMotion, reducedMotion, motionPresetFor, type MotionKey } from '../rhine/motion-preferences';
+  import { readSiteSettings, watchSiteSettings, writeSiteSettings } from '../lib/site-settings';
+  import { isAudioToggle, isVolumeControl, syncSharedSettingsControls } from '../lib/settings-controls';
+  import { fullMotion, isMotionKey, reducedMotion } from '../rhine/motion-preferences';
   const open = document.querySelector<HTMLButtonElement>('.page-settings .settings-open');
   const dialog = document.querySelector<HTMLDialogElement>('#page-settings');
   if (open && dialog) {
     const choices = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
-    function sync(settings: SiteSettings) {
-      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === settings.colorTheme));
-      for (const input of dialog!.querySelectorAll<HTMLInputElement>('input[data-pref],input[data-volume],input[data-motion]')) {
-        const {pref,volume,motion} = input.dataset;
-        if (pref === 'sound' || pref === 'music') input.checked = settings[pref];
-        else if (volume === 'soundVolume' || volume === 'musicVolume') {
-          input.value = String(Math.round(settings[volume] * 100));
-          input.closest('label')?.querySelector('output')?.replaceChildren(input.value + '%');
-        } else if (motion) input.checked = settings.motion[motion as MotionKey];
-      }
-      const preset = motionPresetFor(settings.motion);
-      for (const button of dialog!.querySelectorAll('[data-preset]')) button.setAttribute('aria-pressed',String(button.getAttribute('data-preset') === preset));
-    }
     open.addEventListener('click', () => {
-      sync(readSiteSettings());
+      syncSharedSettingsControls(dialog, readSiteSettings());
       dialog.showModal();
       choices.find(choice => choice.getAttribute('aria-pressed') === 'true')?.focus();
     });
     for (const choice of choices) choice.addEventListener('click', () => writeSiteSettings({colorTheme:choice.dataset.themeChoice === 'light' ? 'light' : 'dark'}));
-    watchSiteSettings(sync);
+    watchSiteSettings(settings => syncSharedSettingsControls(dialog, settings));
     dialog.addEventListener('input', event => {
-      const input = event.target as HTMLInputElement;
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
       const volume = input.dataset.volume;
-      if (volume === 'soundVolume' || volume === 'musicVolume') writeSiteSettings({[volume]: Number(input.value) / 100});
+      if (isVolumeControl(volume)) writeSiteSettings({[volume]: Number(input.value) / 100});
     });
     dialog.addEventListener('change', event => {
-      const input = event.target as HTMLInputElement;
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
       const {pref,motion} = input.dataset;
-      if (pref === 'sound' || pref === 'music') writeSiteSettings({[pref]:input.checked});
-      if (motion) writeSiteSettings({motion:{...readSiteSettings().motion,[motion]:input.checked}});
+      if (isAudioToggle(pref)) writeSiteSettings({[pref]:input.checked});
+      if (isMotionKey(motion)) writeSiteSettings({motion:{...readSiteSettings().motion,[motion]:input.checked}});
     });
     dialog.addEventListener('click', event => {
       const preset = (event.target as HTMLElement).closest<HTMLElement>('[data-preset]')?.dataset.preset;
@@ -145,7 +135,8 @@ const defaults = readSiteSettings();
   .settings-popover :global(.motion-groups legend) { color:var(--light-accent,#ddc69c); }
   .settings-popover :global(.toggle) { display:none; }
   .settings-popover :global(:focus-visible), .settings-open:focus-visible { outline:2px solid var(--light-accent, #ddc69c); outline-offset:2px; }
-  @media (max-width:520px) {
+  /* Touch devices keep the same control when rotating into a wide viewport. */
+  @media (max-width:520px), (hover:none) and (pointer:coarse), (orientation:landscape) and (max-height:500px) {
     .settings-open { display:grid; place-items:center; min-width:38px; }
     .settings-open span { display:none; }
     .settings-open :global(svg) { display:block; }

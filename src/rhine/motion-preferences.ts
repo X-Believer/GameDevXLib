@@ -131,6 +131,16 @@ const REDUCED: MotionPreferences = {
   viewerModelTransition: false,
 };
 
+const motionKeys = Object.keys(FULL) as MotionKey[];
+
+export function isMotionKey(key: string | undefined): key is MotionKey {
+  return key !== undefined && Object.hasOwn(FULL, key);
+}
+
+export function sameMotion(left: MotionPreferences, right: MotionPreferences): boolean {
+  return motionKeys.every(key => left[key] === right[key]);
+}
+
 export function fullMotion(): MotionPreferences {
   return { ...FULL };
 }
@@ -159,9 +169,9 @@ export function createMotionPreferences(
           : FULL;
   const result = { ...base };
   if (stored) {
-    for (const key of Object.keys(FULL) as MotionKey[]) {
-      if (typeof stored[key] === "boolean")
-        result[key] = stored[key] as boolean;
+    for (const key of motionKeys) {
+      const value = stored[key];
+      if (typeof value === "boolean") result[key] = value;
     }
   }
   return result;

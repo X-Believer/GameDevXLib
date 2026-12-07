@@ -32,6 +32,8 @@ export function observeCloud(render) {
 }
 
 function enqueue(action) {
+  // A document serializes its own actions; the browser lock also covers other
+  // tabs and the same-origin article iframe sharing this workspace.
   const run = () => navigator.locks ? navigator.locks.request(stateKey, action) : action();
   const current = work.then(run);
   work = current.catch(() => {});
@@ -158,6 +160,8 @@ async function reconcile(client, owner, workspace, startMode) {
   const edits = workspace ? changedItems(live(previous), before) : new Map(startMode === 'merge' ? before : []);
   const conflict = new Map(workspace?.conflict ?? []);
   const writes = [];
+  // Keep deletions in the remote baseline. A device that missed a deletion
+  // must not recreate that record when it next uploads its local changes.
   for (const [key, value] of edits) {
     const base = previous.get(key)?.revision ?? null;
     const current = remote.get(key);
@@ -181,6 +185,8 @@ async function reconcile(client, owner, workspace, startMode) {
   const { data: { session }, error } = await client.auth.getSession();
   if (error || session?.user.id !== owner) throw error ?? new Error('Cloud account changed');
   const recent = readPortableData();
+  // Network requests can outlive a local edit. Keep it visible locally and
+  // leave it out of the baseline so the next pass can upload it.
   const newEdits = workspace ? changedItems(before, recent) : new Map();
   const next = applyChanges(live(remote), newEdits);
   const last = Date.now();

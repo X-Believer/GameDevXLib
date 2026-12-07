@@ -1,6 +1,7 @@
 import {
   createMotionPreferences,
   motionPresetFor,
+  sameMotion,
   type MotionPreferences,
   type StoredMotion,
 } from '../rhine/motion-preferences';
@@ -61,22 +62,35 @@ export function refreshSiteSettings() {
   const next = readSiteSettings();
   const previous = applied;
   const root = document.documentElement;
-  root.dataset.siteTheme = next.colorTheme;
-  root.dataset.siteMotion = motionPresetFor(next.motion);
-  root.dataset.surfaceMotion = next.motion.surfaceTransitions ? 'on' : 'off';
-  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'only ' + next.colorTheme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next.colorTheme === 'light' ? '#f4f1ea' : '#11181b');
+  const themeChanged = previous?.colorTheme !== next.colorTheme;
+  const motionChanged = !previous || !sameMotion(previous.motion, next.motion);
+  if (themeChanged) {
+    root.dataset.siteTheme = next.colorTheme;
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'only ' + next.colorTheme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next.colorTheme === 'light' ? '#f4f1ea' : '#11181b');
+  }
+  if (motionChanged) {
+    root.dataset.siteMotion = motionPresetFor(next.motion);
+    root.dataset.surfaceMotion = next.motion.surfaceTransitions ? 'on' : 'off';
+  }
   applied = next;
-  if (JSON.stringify(next) !== JSON.stringify(previous)) document.dispatchEvent(new CustomEvent(settingsEvent, {detail:next}));
+  if (themeChanged || motionChanged || previous?.sound !== next.sound || previous?.music !== next.music ||
+      previous?.soundVolume !== next.soundVolume || previous?.musicVolume !== next.musicVolume) {
+    document.dispatchEvent(new CustomEvent(settingsEvent, {detail:next}));
+  }
 }
 
 export function writeSiteSettings(patch: Partial<SiteSettings> & Record<string, unknown>) {
   const update = patch.musicVolume === undefined ? patch : { ...patch, sharedMusicVolume:true };
-  const stored = { ...readObject(terminalSettingsKey), ...unsaved, ...update };
+  const persisted = readObject(terminalSettingsKey);
+  const stored = { ...persisted, ...unsaved, ...update };
   try {
     localStorage.setItem(terminalSettingsKey, JSON.stringify(stored));
     unsaved = {};
-    if ('colorTheme' in patch || 'motion' in patch || 'reduced' in patch) notifyPortableChange();
+    // Archive rendering controls write the same object. Only portable edits
+    // should schedule a sync, including the first explicit selection of a default.
+    if (persisted.colorTheme !== stored.colorTheme || persisted.reduced !== stored.reduced ||
+        JSON.stringify(persisted.motion) !== JSON.stringify(stored.motion)) notifyPortableChange();
   } catch {
     unsaved = { ...unsaved, ...update };
   }

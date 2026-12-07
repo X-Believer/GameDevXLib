@@ -11,7 +11,7 @@ import {
   type QualityPreset,
   type RenderQuality,
 } from "./render-quality";
-import { qualityMarkup, syncQualityUI } from "./quality-settings";
+import { syncQualityUI } from "./quality-settings";
 import { superPerformanceQuality, wallpaperQuality } from "./wallpaper-quality";
 import "@kitlangton/rolling-number/styles.css";
 import "./style.css";
@@ -47,14 +47,14 @@ import {
   fileLocation,
 } from "./data";
 import { audio, entryAudioPreferences } from "./entry-audio";
-import { audioSettingsMarkup } from "./audio-settings";
+import { motionPreferenceNoteMarkup, terminalSettingsMarkup } from "./terminal-settings";
 import {
   fullMotion,
+  isMotionKey,
   motionEnabled,
   motionPresetFor,
-  motionSettingsMarkup,
-  motionSummary,
   reducedMotion,
+  sameMotion,
   type MotionKey,
 } from "./motion-preferences";
 import {
@@ -70,8 +70,9 @@ import { Workbench } from "./workbench";
 let workbench: Workbench | undefined;
 import { ArchivePlayground } from "./archive-playground";
 import { ARRAY_OPENING_END, openingShowsDetail } from "./wallpaper-opening";
-import { paintTheme, themeSettingsMarkup } from "./theme-ui";
+import { paintTheme } from "./theme-ui";
 import { readSiteSettings, terminalSettingsKey, watchSiteSettings, writeSiteSettings, type SiteSettings } from "../lib/site-settings";
+import { isAudioToggle, isVolumeControl, syncSharedSettingsControls, syncThemeControls, updateVolumeOutput } from "../lib/settings-controls";
 let playground: ArchivePlayground | undefined;
 import { WallpaperEffects } from "./wallpaper-effects";
 import { WallpaperBackground } from "./wallpaper-background";
@@ -83,7 +84,6 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
 import { brandHeading } from "./brand";
 import { alternateLocale, isEnglish } from "../lib/paths.js";
 import { settingsIcon } from "../lib/settings-icon.js";
-import { fullscreenLabel, pageIsFullscreen } from "../lib/fullscreen.js";
 
 const homeLabel = isEnglish ? "Return to start screen" : "返回初始页";
 const settingsLabel = isEnglish ? "Settings" : "系统设置";
@@ -1074,38 +1074,33 @@ function updateQualitySummary() {
   );
   summary.textContent = `${superPerformanceEnabled() ? "超级性能模式已启用 · 画质设置暂被覆盖，关闭后恢复 · " : ""}实际渲染 ${canvas.width} × ${canvas.height} · ${effectiveRenderQuality().antialias === "smaa" ? "SMAA" : "原始抗锯齿"} · 纹理 ${metrics.anisotropy ?? 1}×${metrics.limited ? " · 已达到缓冲上限" : ""}`;
 }
-function motionPreferenceNoteMarkup() {
-  const preset = prefs.motionPreset;
-  const allEnabled = Object.values(prefs.motion).every(Boolean);
-  return `<div id="motion-preference-note" class="motion-preference-note"><p>${motionSummary(prefs.motion)}</p><span>预设：${preset === "full" ? "完整动画" : preset === "reduced" ? "减少动画" : "自定义"} · 选择会保存在本站</span>${allEnabled ? "" : '<button data-action="enable-motion">启用完整动画并重播 ↻</button>'}</div>`;
-}
 function settingsMarkup() {
-  const backupLink = isWallpaper ? "" : `<a class="settings-sync-link" href="${sitePath("sync/")}">${isEnglish ? "Backup &amp; sync" : "备份与同步"} <span aria-hidden="true">↗</span></a>`;
-  return `<h2>SYSTEM SETTINGS<small>终端偏好设置</small></h2><p class="settings-intro">SHUYANG XING <span>·</span> SESSION AUTHORIZED</p>${backupLink}${isWallpaper ? '<p class="wallpaper-settings-note">每次启动都会读取 Wallpaper Engine 中的设置。在此修改仅对当前运行生效，无法持久保存；如需保留，请在 Wallpaper Engine 的壁纸属性中调整。</p>' : ""}<div class="settings-list">${themeSettingsMarkup(prefs.colorTheme === "dark")}${!isWallpaper ? `<label><div><strong>SUPER PERFORMANCE</strong><span>降低三维画质和渲染分辨率，保留完整动效；关闭后恢复原画质</span></div><input type="checkbox" data-pref="superPerformance" ${prefs.superPerformance ? "checked" : ""}/><i class="toggle"></i></label>` : ""}${workbench?.settingsMarkup() ?? ""}${audioSettingsMarkup(prefs)}</div>${motionPreferenceNoteMarkup()}${motionSettingsMarkup(prefs.motion, prefs.motionPreset)}${qualityMarkup(prefs.rendering)}<div class="settings-shortcuts">${isWallpaper ? "<span>DESKTOP CONTROLS</span><p>拖动阵列或点击界面按钮浏览档案。桌面模式下，方向键与滚轮可能无法传入壁纸。</p>" : "<span>KEYBOARD CONTROLS</span><p><kbd>←</kbd><kbd>→</kbd> 切列 <kbd>↑</kbd><kbd>↓</kbd> 选档 <kbd>ENTER</kbd> 读取 <kbd>/</kbd> 检索 <kbd>ESC</kbd> 返回</p>"}</div><div class="settings-bottom">${!isWallpaper ? `<button type="button" data-fullscreen-toggle><span data-fullscreen-label>${fullscreenLabel(isEnglish, pageIsFullscreen())}</span></button>` : ""}<button data-action="restart">REINITIALIZE SYSTEM <span>↻</span></button></div><div class="modal-bottom"><span>ANALYSIS OS / 1.0 · 使用 MiSans 字体（小米） <a href="${assetUrl("fonts/MiSans-license.pdf")}" target="_blank" rel="noopener">字体许可</a></span><span>POWERED BY GAMEDEVXLIB</span></div>`;
+  return terminalSettingsMarkup(prefs, workbench?.settingsMarkup() ?? "");
 }
 
-document.addEventListener("input", (e) => {
-  const slider = e.target as HTMLInputElement;
-  if (slider.dataset.quality) {
+function refreshMotionControls(panel: HTMLElement) {
+  syncSharedSettingsControls(panel, prefs);
+  const note = panel.querySelector("#motion-preference-note");
+  if (note) note.outerHTML = motionPreferenceNoteMarkup(prefs);
+}
+
+document.addEventListener("input", (event) => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+  if (input.dataset.quality) {
     const output = document.querySelector<HTMLOutputElement>(
-      `[data-quality-output="${slider.dataset.quality}"]`,
+      `[data-quality-output="${input.dataset.quality}"]`,
     );
-    if (output) output.value = `${slider.value}%`;
+    if (output) output.value = `${input.value}%`;
   }
-  const volume = e.target as HTMLInputElement;
-  if (
-    volume.closest(".settings-modal") &&
-    (volume.dataset.volume === "musicVolume" || volume.dataset.volume === "soundVolume")
-  ) {
-    prefs[volume.dataset.volume] = Number(volume.value) / 100;
-    volume
-      .closest("label")
-      ?.querySelector("output")
-      ?.replaceChildren(`${volume.value}%`);
+  const volume = input.dataset.volume;
+  if (isVolumeControl(volume) && input.closest(".settings-modal")) {
+    prefs[volume] = Number(input.value) / 100;
+    updateVolumeOutput(input);
     saveAudioPrefs();
   }
-  if ((e.target as HTMLElement).id === "archive-search") {
-    searchQuery = (e.target as HTMLInputElement).value;
+  if (input.id === "archive-search") {
+    searchQuery = input.value;
     renderResults();
   }
 });
@@ -1124,42 +1119,19 @@ document.addEventListener("change", (e) => {
   }
   if (el.dataset.pref && el.closest(".settings-modal")) {
     const key = el.dataset.pref;
-    if (
-      key === "sound" ||
-      key === "music" ||
-      key === "quality" ||
-      key === "superPerformance"
-    )
+    if (isAudioToggle(key) || key === "quality" || key === "superPerformance")
       prefs[key] = el.checked;
-    if (key === "sound" || key === "music") saveAudioPrefs();
+    if (isAudioToggle(key)) saveAudioPrefs();
     else savePrefs();
     audio.play("confirm");
   }
-  if (el.dataset.motion && el.closest(".settings-modal")) {
-    const key = el.dataset.motion as MotionKey;
+  const key = el.dataset.motion;
+  const settings = el.closest<HTMLElement>(".settings-modal");
+  if (isMotionKey(key) && settings) {
     prefs.motion[key] = el.checked;
     prefs.motionPreset = motionPresetFor(prefs.motion);
     savePrefs();
-    const motionRoot = $("#motion-settings");
-    const advancedOpen =
-      motionRoot.querySelector<HTMLDetailsElement>(".motion-advanced")?.open ??
-      false;
-    const settingsPanel = motionRoot.closest<HTMLElement>(".settings-modal");
-    const scrollTop = settingsPanel?.scrollTop ?? 0;
-    motionRoot.outerHTML = motionSettingsMarkup(
-      prefs.motion,
-      prefs.motionPreset,
-    );
-    $("#motion-preference-note").outerHTML = motionPreferenceNoteMarkup();
-    $("#motion-settings").querySelector<HTMLDetailsElement>(
-      ".motion-advanced",
-    )!.open = advancedOpen;
-    requestAnimationFrame(() => {
-      if (settingsPanel) settingsPanel.scrollTop = scrollTop;
-      document
-        .querySelector<HTMLInputElement>(`[data-motion="${key}"]`)
-        ?.focus({ preventScroll: true });
-    });
+    refreshMotionControls(settings);
     notify(
       key === "boot"
         ? "开场设置将在下次重播时生效"
@@ -1172,13 +1144,12 @@ document.addEventListener("change", (e) => {
 });
 function syncTheme() {
   scene?.setTheme(prefs.colorTheme === "dark", !motionActive("surfaceTransitions") || !started);
-  for (const button of document.querySelectorAll<HTMLElement>("[data-color-theme]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.colorTheme === prefs.colorTheme));
-  }
+  const settings = document.querySelector(".settings-modal");
+  if (settings) syncThemeControls(settings, prefs.colorTheme);
 }
 watchSiteSettings((next: SiteSettings) => {
   if (isWallpaper) return;
-  const motionChanged = (Object.keys(next.motion) as MotionKey[]).some(key => next.motion[key] !== prefs.motion[key]);
+  const motionChanged = !sameMotion(next.motion, prefs.motion);
   const themeChanged = prefs.colorTheme !== next.colorTheme;
   const audioChanged = prefs.sound !== next.sound || prefs.music !== next.music ||
     prefs.soundVolume !== next.soundVolume || prefs.musicVolume !== next.musicVolume;
@@ -1189,18 +1160,8 @@ watchSiteSettings((next: SiteSettings) => {
   else if (themeChanged) syncTheme();
   const settings = document.querySelector(".settings-modal");
   if (!settings) return;
-  for (const input of settings.querySelectorAll<HTMLInputElement>("input[data-volume],input[data-pref],input[data-motion]")) {
-    const volume = input.dataset.volume as "soundVolume" | "musicVolume";
-    const option = input.dataset.pref;
-    if (volume) {
-      input.value = String(Math.round(next[volume] * 100));
-      input.closest("label")?.querySelector("output")?.replaceChildren(input.value + "%");
-    } else if (option === "music" || option === "sound") input.checked = next[option];
-    else if (input.dataset.motion) input.checked = next.motion[input.dataset.motion as MotionKey];
-  }
-  for (const preset of settings.querySelectorAll<HTMLElement>("[data-preset]"))
-    preset.setAttribute("aria-pressed",String(preset.dataset.preset === prefs.motionPreset));
-  if (motionChanged) settings.querySelector("#motion-preference-note")!.outerHTML = motionPreferenceNoteMarkup();
+  if (motionChanged) refreshMotionControls(settings);
+  else syncSharedSettingsControls(settings, next);
 });
 document.addEventListener("click", (e) => {
   const themeButton = (e.target as Element).closest<HTMLElement>(
@@ -1216,20 +1177,14 @@ document.addEventListener("click", (e) => {
   if (modalClosing) return;
   const el = (e.target as Element).closest<HTMLElement>("button");
   if (!el) return;
-  if (el.dataset.action === "motion-preset" && el.closest(".settings-modal")) {
+  const settings = el.closest<HTMLElement>(".settings-modal");
+  if (el.dataset.action === "motion-preset" && settings) {
     const preset = el.dataset.preset;
     if (preset !== "full" && preset !== "reduced") return;
     prefs.motionPreset = preset;
     prefs.motion = preset === "full" ? fullMotion() : reducedMotion();
     savePrefs();
-    renderModal();
-    requestAnimationFrame(() =>
-      document
-        .querySelector<HTMLButtonElement>(
-          `[data-action="motion-preset"][data-preset="${prefs.motionPreset}"]`,
-        )
-        ?.focus({ preventScroll: true }),
-    );
+    refreshMotionControls(settings);
     audio.play("confirm");
     return;
   }
@@ -1868,29 +1823,8 @@ if (isWallpaper) {
       syncWallpaperBackground(true);
     if (properties.boot?.value === false && started && mode === "boot")
       setMode("archive");
-    // Keep an already-open settings surface in sync without replacing focused controls.
-    document
-      .querySelectorAll<HTMLInputElement>("[data-pref]")
-      .forEach((input) => {
-        const key = input.dataset.pref as
-          "sound" | "music" | "quality" | "superPerformance";
-        if (key in prefs) input.checked = prefs[key];
-      });
-    document
-      .querySelectorAll<HTMLInputElement>("[data-motion]")
-      .forEach((input) => {
-        input.checked = prefs.motion[input.dataset.motion as MotionKey];
-      });
-    document
-      .querySelectorAll<HTMLElement>('[data-action="motion-preset"]')
-      .forEach((button) => {
-        button.setAttribute(
-          "aria-pressed",
-          String(button.dataset.preset === prefs.motionPreset),
-        );
-      });
-    const note = document.querySelector("#motion-preference-note");
-    if (note) note.outerHTML = motionPreferenceNoteMarkup();
+    const settings = document.querySelector<HTMLElement>(".settings-modal");
+    if (settings) refreshMotionControls(settings);
     for (const key of ["soundVolume", "musicVolume"] as const) {
       const input = document.querySelector<HTMLInputElement>(
         `[data-volume="${key}"]`,

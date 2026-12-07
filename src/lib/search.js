@@ -79,7 +79,9 @@ function localMatches(text, selected) {
     )
       return false;
     if (!terms.length) return true;
-    const haystack = [
+    // The fallback catalog is loaded once. Reuse each normalized document
+    // across keystrokes while Pagefind warms up or is unavailable.
+    n.searchText ??= [
       n.title,
       n.subtitle,
       n.group,
@@ -89,7 +91,7 @@ function localMatches(text, selected) {
     ]
       .join(" ")
       .toLowerCase();
-    return terms.every((term) => haystack.includes(term));
+    return terms.every((term) => n.searchText.includes(term));
   });
 }
 

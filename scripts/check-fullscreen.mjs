@@ -64,6 +64,14 @@ try {
   assert.equal(await settingsEntry.getAttribute('aria-label'), '系统设置');
   const tapeSettingsPath = await settingsEntry.locator('svg path').getAttribute('d');
   await settingsEntry.click();
+  const advanced = desktop.locator('.settings-modal .motion-advanced');
+  await advanced.locator('summary').click();
+  const animation = advanced.locator('input[data-motion=boot]');
+  const checked = await animation.isChecked();
+  await animation.focus();
+  await desktop.keyboard.press('Space');
+  assert.notEqual(await animation.isChecked(), checked);
+  assert(await animation.evaluate(input => document.activeElement === input && input.closest('details').open));
   const settings = desktop.locator('.settings-bottom [data-fullscreen-toggle]');
   await settings.click();
   await whenFullscreen(desktop,true);
@@ -110,6 +118,18 @@ try {
   const mobileEntryMusic = mobile.locator('.entry-shortcuts').getByRole('link',{name:'Reading music'});
   assert(await mobileEntryMusic.locator('svg').isVisible());
   await mobile.close();
+
+  const landscape = await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  for (const route of ['?mode=3d','library/','en/'+chapter,'sync/']) {
+    await landscape.goto(new URL(route,site).href);
+    const opener = landscape.locator('.settings-open');
+    assert(await opener.locator('svg').isVisible());
+    assert(!await opener.locator('span').isVisible());
+    assert.equal(await opener.locator('svg path').getAttribute('d'), tapeSettingsPath);
+    await opener.tap();
+    assert(await landscape.locator('#page-settings[open]').isVisible());
+  }
+  await landscape.close();
 
   for (const [width,height] of [[844,390],[667,375]]) {
     const landscape = await browser.newPage({
