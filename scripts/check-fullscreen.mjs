@@ -40,6 +40,14 @@ try {
   const desktop = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await desktop.goto(new URL('?mode=3d',site).href);
   const entryUrl=desktop.url();
+  const homeSettings = desktop.locator('.home-settings .settings-open');
+  const homeSettingsIcon = homeSettings.locator('svg');
+  assert(await homeSettingsIcon.isVisible());
+  assert.equal((await homeSettings.textContent()).trim(), '');
+  assert.equal(await homeSettingsIcon.evaluate(el => getComputedStyle(el).width), '20px');
+  await homeSettings.click();
+  await desktop.locator('#page-settings[open]').waitFor();
+  await desktop.locator('#page-settings form button').click();
   const entryLinks = desktop.locator('.entry-shortcuts');
   assert.equal(await entryLinks.locator('[data-language-switch]').textContent(), 'EN-US');
   const entryMusic = entryLinks.getByRole('link', {name:'阅读配乐'});
@@ -63,6 +71,12 @@ try {
   assert.equal((await settingsEntry.innerText()).trim(), '');
   assert.equal(await settingsEntry.getAttribute('aria-label'), '系统设置');
   const tapeSettingsPath = await settingsEntry.locator('svg path').getAttribute('d');
+  const styles = await desktop.locator('.system-nav').evaluate(nav => {
+    const search = getComputedStyle(nav.querySelector('.nav-glyph'));
+    const settings = getComputedStyle(nav.querySelector('.settings-button svg'));
+    return { search: [search.color, search.width, search.height], settings: [settings.stroke, settings.width, settings.height] };
+  });
+  assert.deepEqual(styles.settings, styles.search);
   await settingsEntry.click();
   const advanced = desktop.locator('.settings-modal .motion-advanced');
   await advanced.locator('summary').click();

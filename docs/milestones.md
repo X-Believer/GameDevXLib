@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.23.4](https://github.com/X-Believer/GameDevXLib/tree/v5.23.4)**　统一桌面初始页与磁带页的设置图标表现。
+
 **[v5.23.3](https://github.com/X-Believer/GameDevXLib/tree/v5.23.3)**　统一手机横屏的设置图标。共用设置控件，拆分阅读导航与音乐播放职责，并减少搜索与主题过渡的重复工作。
 
 **[v5.23.2](https://github.com/X-Believer/GameDevXLib/tree/v5.23.2)**　统一语言切换的显示格式，简化初始页配乐和磁带页设置入口。

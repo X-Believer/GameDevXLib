@@ -50,7 +50,7 @@ try {
         JSON.stringify({width,height,...visible}));
       assert(Object.values(visible.found).every(size=>size>=10.98),JSON.stringify({width,height,...visible}));
       assert(visible.scrollWidth<=width && visible.footerContained,JSON.stringify({width,height,...visible}));
-      const layout = await page.evaluate(() => {
+      const measuredLayout = await page.waitForFunction(() => {
         const card = document.querySelector('.selected-record');
         const tabs = document.querySelector('.spine-index');
         const box = tabs.getBoundingClientRect();
@@ -60,7 +60,7 @@ try {
           const item = element.getBoundingClientRect();
           return item.left < box.right && item.right > box.left && item.top < box.bottom && item.bottom > box.top;
         };
-        return {
+        const layout = {
           attached:card.nextElementSibling === tabs,
           gap:box.top-overview.bottom,
           aligned:Math.abs(box.left-overview.left)<1 && Math.abs(box.right-overview.right)<1,
@@ -70,7 +70,10 @@ try {
           hoverColor:getComputedStyle(document.querySelector('#hover-label')).color,
           hoverBackground:getComputedStyle(document.querySelector('#hover-label')).backgroundColor,
         };
-      });
+        // The first rolling-counter measurement can wrap before its final text width is applied.
+        return layout.clear ? layout : false;
+      }, null, {timeout:5000});
+      const layout = await measuredLayout.jsonValue();
       assert(layout.attached && layout.aligned && layout.inside && layout.clear
         && layout.gap>=7 && layout.gap<=24, JSON.stringify({width,height,...layout}));
       assert.equal(layout.hoverColor,'rgb(255, 255, 255)');
@@ -92,7 +95,13 @@ try {
         await page.waitForFunction(()=>document.documentElement.dataset.darkSurface==='false');
         assert.equal(await page.locator('html').getAttribute('data-site-theme'),'light');
         assert.equal(await page.locator('#hover-label').evaluate(el=>getComputedStyle(el).color),'rgb(8, 10, 8)');
-        assert.equal(await page.locator('#detail-content').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 253, 248)');
+        await page.waitForFunction(() => getComputedStyle(document.querySelector('#detail-content')).backgroundColor === 'rgb(255, 253, 248)');
+        const navColors = await page.locator('.system-nav').evaluate(nav => {
+          const search = getComputedStyle(nav.querySelector('.nav-glyph'));
+          const settings = getComputedStyle(nav.querySelector('.settings-button svg'));
+          return { search: search.color, settings: settings.stroke };
+        });
+        assert.equal(navColors.settings, navColors.search);
       }
       if (width===568) {
         const recovery = await page.locator('.selected-record').evaluate(element => {

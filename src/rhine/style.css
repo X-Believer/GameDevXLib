@@ -347,7 +347,8 @@ button {
 .system-nav button:hover {
   color: #9b7247;
 }
-.nav-glyph {
+.nav-glyph,
+.system-nav .settings-button svg {
   width: 23px;
   height: 23px;
 }
@@ -368,7 +369,6 @@ button {
   min-width: 44px;
   min-height: 44px;
   justify-content: center;
-  color: var(--archive-accent);
 }
 .archive-ui {
   opacity: 0;
