@@ -19,7 +19,9 @@ import { terminalSettingsKey } from '../lib/site-settings';
 </script>
 <script>
   import { refreshSiteSettings, terminalSettingsKey } from '../lib/site-settings';
+  import { mountCloudSync } from '../lib/cloud-sync.js';
   refreshSiteSettings();
+  mountCloudSync();
   window.addEventListener('storage', event => {
     if (event.key === terminalSettingsKey || event.key === null) refreshSiteSettings();
   });

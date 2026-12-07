@@ -1,6 +1,7 @@
 import { musicAlbum, musicGame } from './music-labels.js';
 import { createPresetVolume } from './music-volume.js';
 import { bindMusicPreferences } from './music-preferences.js';
+import { notifyPortableChange } from './portable-data.js';
 import { writeSiteSettings } from './site-settings';
 import { readSpotifyLink, spotifySearchUrl } from './spotify-links.js';
 import { clickedLink, isMusicPage, readableUrl } from './music-navigation.js';
@@ -722,7 +723,10 @@ export function mountMusicShell({base, inline = false, action:requestedAction, d
       const key=trackKey(row);
       if (favoriteKeys.has(key)) favoriteKeys.delete(key);
       else favoriteKeys.add(key);
-      try { localStorage.setItem(favoriteStorage,JSON.stringify([...favoriteKeys])); } catch {}
+      try {
+        localStorage.setItem(favoriteStorage,JSON.stringify([...favoriteKeys]));
+        notifyPortableChange();
+      } catch {}
       paintFavorite(row);
       filterTracks();
       syncTransportNavigation();

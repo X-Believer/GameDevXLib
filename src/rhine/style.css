@@ -1262,6 +1262,14 @@ button {
 .settings-intro > span {
   margin: 0 18px;
 }
+.settings-sync-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--archive-accent);
+  text-underline-offset: .25em;
+}
 .settings-list {
   border-top: 1px solid #c1b8a7;
 }

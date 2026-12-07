@@ -7,6 +7,7 @@ const href = root + (en ? '' : 'en/') + path;
 ---
 <a class="language-switch" data-language-switch href={href} hreflang={en?'zh-CN':'en'} lang={en?'zh-CN':'en'} aria-label={en?'切换为简体中文':'Switch to English'}>{en?'中文':'English'}</a>
 <script>
+  import { notifyPortableChange } from '../lib/portable-data.js';
   function update(event: Event) {
     const link=(event.target as Element)?.closest?.('a[data-language-switch]') as HTMLAnchorElement | null;
     if(!link) return;
@@ -20,7 +21,10 @@ const href = root + (en ? '' : 'en/') + path;
     next.hash = location.hash;
     link.href = next.href;
     if(event.type==='click') {
-      try { localStorage.setItem('gdx-language', link.hreflang==='en'?'en':'zh'); } catch {}
+      try {
+        localStorage.setItem('gdx-language', link.hreflang==='en'?'en':'zh');
+        notifyPortableChange();
+      } catch {}
     }
   }
   document.addEventListener('click', update, true);

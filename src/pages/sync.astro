@@ -1,0 +1,192 @@
+---
+import Layout from '../components/Layout.astro';
+import { isEnglish } from '../lib/paths.js';
+const t = (zh: string, en: string) => isEnglish ? en : zh;
+const title = t('备份与同步', 'Backup & sync');
+const description = t('在设备之间转移或同步设置、收藏和学习记录。', 'Move or sync your settings, favorites, and study records between devices.');
+---
+<Layout {title} {description}>
+  <article class="sync-page" data-sync-page data-language={isEnglish ? 'en' : 'zh'} data-pagefind-ignore>
+    <header>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="sync-options">
+      <section aria-labelledby="local-backup-title">
+        <h2 id="local-backup-title">{t('本地备份', 'Local backup')}</h2>
+        <p>{t('导出 JSON 文件，在另一台设备导入。备份包含阅读清单、音乐收藏、批注、面试练习状态和通用偏好。', 'Export a JSON file and import it on another device. It includes your reading list, music favorites, notes, interview practice, and portable preferences.')}</p>
+        <div class="sync-actions">
+          <button type="button" data-backup="export">{t('导出备份', 'Export backup')}</button>
+          <button type="button" data-backup="select">{t('选取备份文件', 'Choose backup file')}</button>
+          <input type="file" accept=".json,application/json" data-backup-file hidden aria-label={t('备份文件', 'Backup file')} />
+        </div>
+        <div class="backup-preview" data-backup-preview hidden>
+          <p data-backup-count></p>
+          <div class="sync-actions">
+            <button type="button" data-backup="apply">{t('合并备份', 'Merge backup')}</button>
+            <button type="button" data-backup="cancel">{t('取消', 'Cancel')}</button>
+          </div>
+        </div>
+        <p class="sync-status" data-backup-status role="status"></p>
+      </section>
+      <section aria-labelledby="cloud-sync-title">
+        <h2 id="cloud-sync-title">{t('跨设备同步', 'Cross-device sync')}</h2>
+        <p>{t('在各设备使用同一个 GitHub 账号登录。本站会在你修改数据、重新联网或返回页面时进行同步。', 'Sign in with the same GitHub account on each device. The site syncs when you make changes, reconnect, or return to the page.')}</p>
+        <p class="sync-status" data-cloud-status role="status"></p>
+        <p data-cloud-choice hidden>{t('你可以把本机的访客记录合并到账号，或直接加载云端。合并时，同一条记录以云端为准。退出后会恢复本机的访客记录。', 'Merge this device’s guest data into the account, or load the cloud data directly. Cloud copies take priority when merging matching records. Signing out restores this device’s guest data.')}</p>
+        <div class="sync-actions">
+          <button type="button" data-cloud="sign-in" hidden>{t('使用 GitHub 登录', 'Sign in with GitHub')}</button>
+          <button type="button" data-cloud="check" hidden>{t('重新检查', 'Check again')}</button>
+          <button type="button" data-cloud="merge" hidden>{t('合并本机数据', 'Merge this device’s data')}</button>
+          <button type="button" data-cloud="download" hidden>{t('加载云端数据', 'Load cloud data')}</button>
+          <button type="button" data-cloud="refresh" hidden>{t('立即同步', 'Sync now')}</button>
+          <button type="button" data-cloud="sign-out" hidden>{t('退出登录', 'Sign out')}</button>
+        </div>
+        <div class="backup-preview" data-cloud-conflict hidden>
+          <p>{t('有记录在另一台设备上先发生了变更。已采用云端版本，你可以下载本机版本留存。', 'Some records changed on another device first. The cloud versions were applied. You can download a copy of your local versions.')}</p>
+          <div class="sync-actions">
+            <button type="button" data-cloud="conflicts">{t('下载本机版本', 'Download local versions')}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="sync-footnote">{t('音量、3D 渲染质量和播放器展开状态由各设备独立保存。同步的音乐收藏来自本站曲库的爱心标记。', 'Volume, 3D rendering quality, and the player’s expanded state are saved per device. Music favorites sync the hearts you’ve marked in this site’s library.')}</p>
+  </article>
+</Layout>
+
+<script>
+  import { backupText, mergeBackup, notifyPortableChange, readBackup, readPortableData, replacePortableData } from '../lib/portable-data.js';
+  import { checkCloudSetup, cloudConflicts, observeCloud, signInCloud, signOutCloud, syncCloud } from '../lib/cloud-sync.js';
+  const page = document.querySelector<HTMLElement>('[data-sync-page]')!;
+  const t = (zh: string, en: string) => page.dataset.language === 'en' ? en : zh;
+  const backupStatus = page.querySelector('[data-backup-status]')!;
+  const file = page.querySelector<HTMLInputElement>('[data-backup-file]')!;
+  const preview = page.querySelector<HTMLElement>('[data-backup-preview]')!;
+  const cloudStatus = page.querySelector('[data-cloud-status]')!;
+  const cloudChoice = page.querySelector<HTMLElement>('[data-cloud-choice]')!;
+  const conflict = page.querySelector<HTMLElement>('[data-cloud-conflict]')!;
+  let incoming: Awaited<ReturnType<typeof readBackup>> | undefined;
+  let fileSelection = 0;
+
+  function exportData(records: ReturnType<typeof readPortableData>, suffix = '') {
+    const blob = new Blob([backupText(records)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `GameDevXLib${suffix}-${new Date().toISOString().slice(0, 10)}.json`;
+    page.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  file.addEventListener('change', async () => {
+    const selected = file.files?.[0];
+    file.value = '';
+    if (!selected) return;
+    const selection = ++fileSelection;
+    preview.hidden = true;
+    incoming = undefined;
+    backupStatus.textContent = '';
+    try {
+      const records = await readBackup(selected);
+      if (selection !== fileSelection) return;
+      incoming = records;
+      page.querySelector('[data-backup-count]')!.textContent = t(
+        `备份含 ${records.size} 条记录。合并会应用备份里的偏好、添加缺少的收藏，并保留较新的批注。`,
+        `This backup contains ${records.size} records. Merging applies its preferences, adds missing favorites, and keeps the newer version of each note.`,
+      );
+      preview.hidden = false;
+      page.querySelector<HTMLButtonElement>('[data-backup="apply"]')!.focus();
+    } catch {
+      if (selection === fileSelection) backupStatus.textContent = t('无法读取备份，请选取有效的 GameDevXLib JSON 文件。', 'This backup could not be read. Choose a valid GameDevXLib JSON file.');
+    }
+  });
+
+  page.addEventListener('click', event => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button');
+    if (!button) return;
+    const local = button.dataset.backup;
+    try {
+      if (local === 'export') {
+        exportData(readPortableData());
+        backupStatus.textContent = t('已生成备份。文件含你的批注，请自行妥善保存。', 'Backup created. Keep it somewhere safe, as it includes your notes.');
+      }
+      if (local === 'select') file.click();
+      if (local === 'apply' && incoming) {
+        replacePortableData(mergeBackup(readPortableData(), incoming));
+        notifyPortableChange();
+        backupStatus.textContent = t('备份已合并。语言偏好会在下次打开首页时生效。', 'Backup merged. Your language preference will apply the next time you open the home page.');
+      }
+      if (local === 'cancel' || local === 'apply') {
+        preview.hidden = true;
+        incoming = undefined;
+        page.querySelector<HTMLButtonElement>('[data-backup="select"]')!.focus();
+      }
+      const action = button.dataset.cloud;
+      if (action === 'sign-in') void signInCloud();
+      if (action === 'check') void checkCloudSetup();
+      if (action === 'merge' || action === 'download') void syncCloud(action);
+      if (action === 'refresh') void syncCloud();
+      if (action === 'sign-out') void signOutCloud(() => confirm(t(
+        '还有未同步的改动或未导出的冲突版本。现在退出会恢复访客记录。是否继续？',
+        'There are unsynced changes or local conflict copies. Signing out will restore your guest data. Continue?',
+      )));
+      if (action === 'conflicts') exportData(cloudConflicts(), '-conflicts');
+    } catch {
+      backupStatus.textContent = t('无法访问浏览器存储。请检查当前浏览器的站点存储权限。', 'Browser storage could not be accessed. Check this site’s storage permissions.');
+    }
+  });
+
+  observeCloud(({ phase, busy, last, conflict: hasConflict, hasSession }: {
+    phase: string; busy: boolean; last?: number; conflict?: boolean; hasSession?: boolean;
+  }) => {
+    const time = last ? new Date(last).toLocaleString() : '';
+    const states: Record<string, string> = {
+      unconfigured: t('云同步尚未启用。现在可以使用本地备份。', 'Cloud sync isn’t enabled yet. Local backups are available.'),
+      'setup-pending': t('GitHub 登录尚未启用。现在可以使用本地备份。', 'GitHub sign-in isn’t enabled yet. Local backups are available.'),
+      'setup-error': t('暂时无法确认云同步状态。请检查网络后重试。', 'Couldn’t check the cloud sync status. Check your connection and try again.'),
+      guest: t('登录后可以启用云同步。', 'Sign in to enable cloud sync.'),
+      choose: t('已登录。请选择如何在本机开始同步。', 'You’re signed in. Choose how to start syncing on this device.'),
+      active: t(`上次同步：${time}`, `Last synced: ${time}`),
+      'sync-error': t('暂时无法连接云端。改动已保存在此设备，联网后会重试。', 'The cloud is unavailable. Your changes are saved on this device, and sync will retry when you reconnect.'),
+      'login-error': t('GitHub 登录未完成。请重试。', 'GitHub sign-in didn’t finish. Try again.'),
+      'logout-error': t('暂时无法退出，请重新联网后重试。', 'Couldn’t sign out. Reconnect and try again.'),
+      error: t('暂时无法启用云同步。请检查网络或浏览器的存储权限。', 'Couldn’t enable cloud sync. Check your connection and storage permissions.'),
+    };
+    cloudStatus.textContent = busy ? t('正在连接…', 'Connecting…') : states[phase];
+    const active = ['active', 'sync-error'].includes(phase);
+    const choose = phase === 'choose' || (phase === 'error' && Boolean(hasSession));
+    const visible: Record<string, boolean> = {
+      'sign-in': ['guest', 'login-error'].includes(phase) || (phase === 'error' && !hasSession),
+      check: ['setup-pending', 'setup-error'].includes(phase),
+      merge: choose, download: choose, refresh: active,
+      'sign-out': active || choose || phase === 'logout-error', conflicts: Boolean(hasConflict),
+    };
+    cloudChoice.hidden = !choose;
+    conflict.hidden = !hasConflict;
+    for (const button of page.querySelectorAll<HTMLButtonElement>('button[data-cloud]')) {
+      button.hidden = !visible[button.dataset.cloud!];
+      button.disabled = busy;
+    }
+  });
+  void checkCloudSetup();
+</script>
+
+<style>
+  .sync-page { max-width:56rem; margin-inline:auto; padding-block:clamp(1.6rem, 5vh, 4rem); }
+  .sync-page h1 { margin:0 0 .45rem; font-size:clamp(2rem, 6vw, 3.2rem); }
+  .sync-page h2 { margin:0; font-size:1.2rem; }
+  .sync-page p { margin:.5rem 0 .7rem; line-height:1.65; }
+  .sync-page header p, .sync-footnote { color:var(--light-muted, #afbec5); }
+  .sync-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block:1.4rem 1rem; }
+  .sync-options section { min-width:0; padding:1.15rem; border:1px solid var(--light-rule,#3e4d52); border-top:2px solid var(--light-accent,#ddc69c); background:var(--light-surface,#19272e); }
+  .sync-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; }
+  .sync-actions button { min-height:44px; padding:0; border:0; background:transparent; color:var(--light-accent,#ddc69c); cursor:pointer; text-align:start; font:inherit; font-weight:600; }
+  .sync-actions button:not(:disabled):is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.25em; }
+  .sync-actions button:disabled { opacity:.6; cursor:wait; }
+  .backup-preview { border-top:1px solid var(--light-rule,#3e4d52); margin-top:.55rem; padding-top:.55rem; }
+  .sync-status { color:var(--light-muted,#afbec5); }
+  .sync-status:empty { margin:0; }
+  @media(max-width:650px) { .sync-options { grid-template-columns:1fr; } }
+</style>

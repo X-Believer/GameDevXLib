@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { isEnglish } from '../lib/paths.js';
+import { isEnglish, sitePath } from '../lib/paths.js';
 import { readSiteSettings } from '../lib/site-settings';
 import { audioSettingsMarkup } from '../rhine/audio-settings';
 import { motionSettingsMarkup } from '../rhine/motion-preferences';
@@ -18,6 +18,9 @@ const defaults = readSiteSettings();
       <h2 id="page-settings-title">{label}</h2>
       <form method="dialog"><button type="submit" aria-label={isEnglish ? 'Close settings' : '关闭设置'}><Icon name="close" size={20} /></button></form>
     </header>
+    <a class="sync-settings-link" href={sitePath('sync/')}>
+      {isEnglish ? 'Backup & sync' : '备份与同步'} <span aria-hidden="true">↗</span>
+    </a>
     <fieldset>
       <legend>{appearance}</legend>
       <button type="button" autofocus data-theme-choice="light" aria-pressed="false">{isEnglish ? 'Light' : '浅色'}</button>
@@ -111,6 +114,7 @@ const defaults = readSiteSettings();
   header { display:flex; align-items:center; justify-content:space-between; }
   header h2 { margin:0; color:var(--light-accent, #ddc69c); font-size:1.16rem; }
   header button { display:grid; place-items:center; width:44px; }
+  .sync-settings-link { display:inline-flex; align-items:center; gap:.45rem; min-height:42px; color:var(--light-accent,#ddc69c); text-underline-offset:.25em; }
   fieldset { display:flex; gap:.45rem; margin:0; padding:.35rem 0 0; border:0; }
   legend { padding:0; color:var(--light-muted, #b7c5cc); font-size:.85rem; }
   fieldset button { min-width:5.5rem; border-bottom:2px solid transparent; }

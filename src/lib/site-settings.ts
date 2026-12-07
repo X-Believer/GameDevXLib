@@ -4,6 +4,7 @@ import {
   type MotionPreferences,
   type StoredMotion,
 } from '../rhine/motion-preferences';
+import { notifyPortableChange } from './portable-data.js';
 
 export const terminalSettingsKey = 'GameDevXLib:rhine-settings:v1';
 const settingsEvent = 'gdx:site-settings';
@@ -75,6 +76,7 @@ export function writeSiteSettings(patch: Partial<SiteSettings> & Record<string, 
   try {
     localStorage.setItem(terminalSettingsKey, JSON.stringify(stored));
     unsaved = {};
+    if ('colorTheme' in patch || 'motion' in patch || 'reduced' in patch) notifyPortableChange();
   } catch {
     unsaved = { ...unsaved, ...update };
   }

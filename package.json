@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@kitlangton/rolling-number": "0.4.1",
+    "@supabase/supabase-js": "2.104.0",
     "astro": "~4.16.19",
     "pagefind": "^1.4.0",
     "parse5": "8.1.1",

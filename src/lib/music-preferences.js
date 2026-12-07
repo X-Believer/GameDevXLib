@@ -1,4 +1,5 @@
 import { readSiteSettings, watchSiteSettings, writeSiteSettings } from './site-settings';
+import { notifyPortableChange } from './portable-data.js';
 
 const storageKey = 'gdx-preset-playback';
 const repeatModes = [
@@ -55,7 +56,19 @@ export function bindMusicPreferences(dock, onChange) {
   repeat.addEventListener('click',()=>{
     modeIndex = (modeIndex + 1) % repeatModes.length;
     paintRepeat();
-    try { localStorage.setItem(storageKey,JSON.stringify({...storedPlayback(),repeat:repeatModes[modeIndex].value})); } catch {}
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({...storedPlayback(),repeat:repeatModes[modeIndex].value}));
+      notifyPortableChange();
+    } catch {}
+    onChange?.('repeat');
+  });
+  window.addEventListener('storage', event => {
+    if (!dock.isConnected || (event.key !== null && event.key !== storageKey)) return;
+    const saved = repeatModes.findIndex(mode => mode.value === storedPlayback().repeat);
+    const next = saved < 0 ? 1 : saved;
+    if (next === modeIndex) return;
+    modeIndex = next;
+    paintRepeat();
     onChange?.('repeat');
   });
   let currentVolume = Number(volume.value);

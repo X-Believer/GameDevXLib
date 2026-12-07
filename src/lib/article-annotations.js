@@ -1,4 +1,5 @@
 import { anchorSelection, indexRegion, locate, restoreAnchor } from './article-annotation-anchors.js';
+import { notifyPortableChange } from './portable-data.js';
 
 const copy = {
   zh: {
@@ -76,6 +77,7 @@ export function mountAnnotations(root) {
     try {
       const next = change(load());
       localStorage.setItem(key, JSON.stringify(next));
+      notifyPortableChange();
       storageFailed = false;
       notes = next;
       refresh();

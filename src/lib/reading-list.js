@@ -1,3 +1,5 @@
+import { notifyPortableChange } from './portable-data.js';
+
 const key = "GameDevXLib:reading-list:v1";
 const valid = (id) =>
   typeof id === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
@@ -14,6 +16,7 @@ export function toggleSaved(id) {
   const ids = savedEntries();
   const updated = ids.includes(id) ? ids.filter((v) => v !== id) : [id, ...ids];
   localStorage.setItem(key, JSON.stringify(updated));
+  notifyPortableChange();
   return updated.includes(id);
 }
 export function watchList(render) {
