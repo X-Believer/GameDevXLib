@@ -1,4 +1,4 @@
-import{f as ts,c as _u,a as la,r as xc}from"./hoisted.ChfbOVxl.js";import{f as Id}from"./brand.CMZICjc2.js";import{a as vc}from"./audio.BL9cUMX-.js";import{A as _c,B as Nd}from"./music-navigation.DRPiUlaa.js";/**
+import{f as ts,c as _u,a as la,r as xc}from"./hoisted.D3rTR6FB.js";import{f as Id}from"./boot-tracks.B6gOhTuv.js";import{a as vc}from"./audio.DiPGqXfB.js";import{A as _c,B as Nd}from"./music-navigation.DRPiUlaa.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
