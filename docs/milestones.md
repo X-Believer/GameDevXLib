@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.23.2](https://github.com/X-Believer/GameDevXLib/tree/v5.23.2)**　统一语言切换的显示格式，简化初始页配乐和磁带页设置入口。
+
 **[v5.23.1](https://github.com/X-Believer/GameDevXLib/tree/v5.23.1)**　修正同步页页脚位置。标准页面顶部导航可在窄屏横向滚动。
 
 **[v5.23.0](https://github.com/X-Believer/GameDevXLib/tree/v5.23.0)**　支持本地备份迁移。加入 GitHub 账号同步入口、Supabase 配置和按记录合并的逻辑。

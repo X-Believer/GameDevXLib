@@ -1,7 +1,12 @@
 ---
-import {sitePath} from '../lib/paths.js';
+import Icon from './Icon.astro';
+import {isEnglish, sitePath} from '../lib/paths.js';
+const { iconOnly = false } = Astro.props;
+const label = isEnglish ? 'Reading music' : '阅读配乐';
 ---
-<a class="listen-link" href={sitePath('music/') + '?' + new URLSearchParams({read: Astro.url.pathname})} data-listen data-pagefind-ignore><span aria-hidden="true">♫</span> 阅读配乐</a>
+<a class:list={['listen-link', { 'listen-icon-only': iconOnly }]} href={sitePath('music/') + '?' + new URLSearchParams({read: Astro.url.pathname})} aria-label={iconOnly ? label : undefined} title={iconOnly ? label : undefined} data-listen data-pagefind-ignore>
+  {iconOnly ? <Icon name="music" size={19}/> : <><span aria-hidden="true">♫</span> {label}</>}
+</a>
 <script>
 const link=document.querySelector<HTMLAnchorElement>('[data-listen]');
 if(link){
@@ -11,4 +16,7 @@ if(link){
   }
 }
 </script>
-<style>.listen-link{display:inline-flex;align-items:center;min-height:44px;gap:.45rem;color:var(--light-accent, #dfc396);font:14px system-ui;text-decoration:none;white-space:nowrap}</style>
+<style>
+  .listen-link{display:inline-flex;align-items:center;min-height:44px;gap:.45rem;color:var(--light-accent, #dfc396);font:14px system-ui;text-decoration:none;white-space:nowrap}
+  .listen-icon-only{min-width:44px;justify-content:center}
+</style>

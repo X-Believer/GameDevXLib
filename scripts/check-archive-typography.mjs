@@ -26,7 +26,7 @@ try {
       });
       const visible = await page.evaluate(() => {
         const selectors = ['.tiny-label','.archive-counter .count-total','.brand > div','.record-index','#record-accession',
-          '.record-credit','.record-actions a','.settings-label','.system-footer button','.spine-index small'];
+          '.record-credit','.record-actions a','.system-footer [data-language-switch]','.system-footer button','.spine-index small'];
         const found = {};
         for (const selector of selectors) {
           const node=document.querySelector(selector);

@@ -366,8 +366,9 @@ button {
 }
 .system-nav .settings-button {
   min-width: 44px;
+  min-height: 44px;
   justify-content: center;
-  white-space: nowrap;
+  color: var(--archive-accent);
 }
 .archive-ui {
   opacity: 0;

@@ -81,10 +81,12 @@ let wallpaperEffects: WallpaperEffects | undefined;
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 import { brandHeading } from "./brand";
-import { isEnglish } from "../lib/paths.js";
+import { alternateLocale, isEnglish } from "../lib/paths.js";
+import { settingsIcon } from "../lib/settings-icon.js";
 import { fullscreenLabel, pageIsFullscreen } from "../lib/fullscreen.js";
 
 const homeLabel = isEnglish ? "Return to start screen" : "返回初始页";
+const settingsLabel = isEnglish ? "Settings" : "系统设置";
 const homeLink = `<a class="archive-home" href="${sitePath("?mode=3d")}" aria-label="${homeLabel}" title="${homeLabel}">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path d="m3 11 9-8 9 8M5.5 9v11.5h13V9M10 20.5v-6h4v6"/>
@@ -93,12 +95,12 @@ const homeLink = `<a class="archive-home" href="${sitePath("?mode=3d")}" aria-la
 
 function routeLinks(compact = false) {
   const alternate = new URL(location.href);
-  const english = sitePath('').endsWith('/en/');
+  const english = isEnglish;
   alternate.pathname = english ? alternate.pathname.replace('/en/', '/') : alternate.pathname.replace(sitePath(''), sitePath('en/'));
   const music = sitePath("music/") + "?" + new URLSearchParams({read: location.pathname + location.search + location.hash});
   const yearbook = compact ? "GDC" : "GDC 年鉴";
   const saved = compact ? (english ? "Saved" : "清单") : "阅读清单";
-  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}" aria-label="${english ? "GDC Yearbook" : "GDC 年鉴"}">${yearbook}</a><a href="${sitePath("saved/")}" aria-label="${english ? "Reading List" : "阅读清单"}">${saved}</a><a href="${music}" aria-label="阅读配乐">配乐</a><a data-language-switch href="${alternate.href}" hreflang="${english ? 'zh-CN' : 'en'}">${english ? '中文' : 'English'}</a>`;
+  return `<a href="${sitePath("library/")}">资料库</a><a href="${sitePath("gdc/")}" aria-label="${english ? "GDC Yearbook" : "GDC 年鉴"}">${yearbook}</a><a href="${sitePath("saved/")}" aria-label="${english ? "Reading List" : "阅读清单"}">${saved}</a><a href="${music}" aria-label="阅读配乐">配乐</a><a data-language-switch href="${alternate.href}" hreflang="${alternateLocale.language}" lang="${alternateLocale.language}" aria-label="${alternateLocale.label}">${alternateLocale.code}</a>`;
 }
 
 $("#stage").innerHTML = `
@@ -109,7 +111,7 @@ $("#stage").innerHTML = `
   <nav class="system-nav" aria-label="系统导航">
     <button data-action="search"><span class="nav-glyph">⌕</span> ARCHIVE INDEX <span class="key">/</span></button>
     <button data-action="saved" aria-label="查看收藏档案" title="收藏档案">＋ SAVED <span id="saved-count">00</span></button>
-    <button class="settings-button" data-action="settings" aria-label="系统设置" title="系统设置"><span class="settings-label">SETTINGS</span></button>
+    <button class="settings-button" type="button" data-action="settings" aria-label="${settingsLabel}" title="${settingsLabel}" aria-haspopup="dialog">${settingsIcon}</button>
     <div class="library-hud-links">${routeLinks()}</div>
   </nav>
   <button id="skip" class="skip" data-action="skip">ENTER SYSTEM <span>↗</span></button>

@@ -11,7 +11,9 @@ const { chromium } = createRequire(import.meta.url)(values.playwright || 'playwr
 const browser = await chromium.launch(values.edge ? { executablePath:values.edge } : { channel:'msedge' });
 
 async function switchLanguage(page, language, route) {
-  await page.locator('a[data-language-switch][hreflang="' + language + '"]').first().click();
+  const link = page.locator('a[data-language-switch][hreflang="' + language + '"]').first();
+  assert.equal((await link.textContent()).trim(), language === 'en' ? 'EN-US' : 'ZH-CN');
+  await link.click();
   await page.waitForURL(url => url.pathname === new URL(route,root).pathname);
   assert.equal(await page.locator('html').getAttribute('lang'),language);
 }

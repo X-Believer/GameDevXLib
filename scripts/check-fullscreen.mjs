@@ -40,6 +40,11 @@ try {
   const desktop = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   await desktop.goto(new URL('?mode=3d',site).href);
   const entryUrl=desktop.url();
+  const entryLinks = desktop.locator('.entry-shortcuts');
+  assert.equal(await entryLinks.locator('[data-language-switch]').textContent(), 'EN-US');
+  const entryMusic = entryLinks.getByRole('link', {name:'阅读配乐'});
+  assert.equal((await entryMusic.textContent()).trim(), '');
+  assert(await entryMusic.locator('svg').isVisible());
   await verifyIconOnly(control(desktop));
   await control(desktop).click();
   await whenFullscreen(desktop,true);
@@ -55,8 +60,9 @@ try {
   await control(desktop).click();
   await whenFullscreen(desktop,false);
   const settingsEntry=desktop.locator('.system-nav .settings-button');
-  assert.equal((await settingsEntry.innerText()).trim(), 'SETTINGS');
-  assert.deepEqual(await settingsEntry.locator(':scope > *').evaluateAll(nodes => nodes.map(node => node.className)), ['settings-label']);
+  assert.equal((await settingsEntry.innerText()).trim(), '');
+  assert.equal(await settingsEntry.getAttribute('aria-label'), '系统设置');
+  const tapeSettingsPath = await settingsEntry.locator('svg path').getAttribute('d');
   await settingsEntry.click();
   const settings = desktop.locator('.settings-bottom [data-fullscreen-toggle]');
   await settings.click();
@@ -75,6 +81,9 @@ try {
   });
   await mobile.goto(new URL(chapter,site).href);
   await verifyIconOnly(control(mobile));
+  const readerSettings = mobile.locator('.settings-open svg');
+  assert(await readerSettings.isVisible());
+  assert.equal(await readerSettings.locator('path').getAttribute('d'), tapeSettingsPath);
   const brandMark=mobile.locator('.global-header .brand-mark');
   assert.equal(await brandMark.evaluate(node => getComputedStyle(node).stroke), 'rgb(255, 255, 255)');
   assert.equal(await brandMark.locator('path').count(), 2);
@@ -91,11 +100,15 @@ try {
   assert.equal(await mobile.evaluate(()=>document.fullscreenElement),null);
   await mobile.goto(new URL('en/?mode=3d&scene=archive',site).href);
   await verifyFooter(mobile);
+  const terminalLinks = mobile.locator('#stage [data-language-switch]');
+  assert.deepEqual(await terminalLinks.allTextContents(), ['ZH-CN', 'ZH-CN']);
   await control(mobile).tap();
   await mobile.getByText('Fullscreen is unavailable in this mobile browser.',{exact:true}).waitFor();
   await mobile.getByRole('link',{name:'Return to start screen'}).tap();
   await mobile.waitForURL(new URL('en/?mode=3d',site).href);
   await mobile.locator('#loading[data-entry=waiting] .entry-start').waitFor();
+  const mobileEntryMusic = mobile.locator('.entry-shortcuts').getByRole('link',{name:'Reading music'});
+  assert(await mobileEntryMusic.locator('svg').isVisible());
   await mobile.close();
 
   for (const [width,height] of [[844,390],[667,375]]) {

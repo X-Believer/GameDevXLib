@@ -542,3 +542,10 @@ footer.shell {
   .header-tools { gap: 6px; }
   .header-tools .language-switch { padding-inline: .3rem; }
 }
+
+@media (max-width: 360px) {
+  .global-header .bar { width: calc(100% - 16px); column-gap: 4px; }
+  .global-header .brand { gap: 5px; font-size: 15px; }
+  .header-tools { gap: 3px; }
+  .header-tools .language-switch { padding-inline: .2rem; }
+}

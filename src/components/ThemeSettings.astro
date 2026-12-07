@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { isEnglish, sitePath } from '../lib/paths.js';
+import { settingsIcon } from '../lib/settings-icon.js';
 import { readSiteSettings } from '../lib/site-settings';
 import { audioSettingsMarkup } from '../rhine/audio-settings';
 import { motionSettingsMarkup } from '../rhine/motion-preferences';
@@ -11,7 +12,7 @@ const defaults = readSiteSettings();
 ---
 <div class:list={['page-settings', {'home-settings':home}]} data-pagefind-ignore>
   <button class="settings-open" type="button" aria-label={label} aria-haspopup="dialog" aria-controls="page-settings" title={label}>
-    <span>SETTINGS</span><Icon name="settings" size={19} />
+    <span>SETTINGS</span><Fragment set:html={settingsIcon} />
   </button>
   <dialog id="page-settings" class="settings-popover" aria-labelledby="page-settings-title">
     <header>
