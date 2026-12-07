@@ -5,7 +5,7 @@ const t = (zh: string, en: string) => isEnglish ? en : zh;
 const title = t('备份与同步', 'Backup & sync');
 const description = t('在设备之间转移或同步设置、收藏和学习记录。', 'Move or sync your settings, favorites, and study records between devices.');
 ---
-<Layout {title} {description}>
+<Layout {title} {description} fillViewport>
   <article class="sync-page" data-sync-page data-language={isEnglish ? 'en' : 'zh'} data-pagefind-ignore>
     <header>
       <h1>{title}</h1>

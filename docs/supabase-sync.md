@@ -51,3 +51,9 @@ PUBLIC_GDX_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 两项均有效时，网站会连接该 Supabase 项目。启用 GitHub 提供商后，打开 [备份与同步](https://x-believer.github.io/GameDevXLib/sync/) 或点击「重新检查」，用同一个 GitHub 账号在两台设备登录。第一台选择合并本机数据，第二台选择加载云端。跨设备添加和取消一条收藏，再用另一 GitHub 账号核对资料隔离。登录可用后仍可直接导出、导入 JSON。
 
 云同步会上传用户选择同步的数据，包括批注文字和批注所引用的原文片段。首次登录后由用户决定是否导入访客数据。音量、3D 渲染质量和播放面板状态按设备保存。免费项目可能因一周低活跃被暂停，可从 Supabase 后台恢复。[Supabase 暂停和恢复文档](https://supabase.com/docs/guides/platform/free-project-pausing)
+
+## 上线后的后台设置
+
+- **登录方式**。本站当前只提供 GitHub 登录，可在 **Sign In / Providers** 关闭 Email 和匿名登录，保留 **Allow new users to sign up**，让新读者能首次登录。生产回跳地址保留实际使用的中英文路径。[认证设置](https://supabase.com/docs/guides/auth/general-configuration) · [回跳地址](https://supabase.com/docs/guides/auth/redirect-urls)
+- **管理员账户**。在 Supabase 的 **Account → Security** 启用多因素认证并保存恢复码。每次改动数据库权限后运行项目的 **Security Advisor**。确认 `gdx_sync_items` 启用 RLS，访客不能读表，已登录用户只能读自己的记录。[管理员多因素认证](https://supabase.com/docs/guides/platform/multi-factor-authentication) · [上线安全检查](https://supabase.com/docs/guides/security/production-checklist)
+- **备份**。站内导出的 JSON 是单个用户的备份。需要项目级恢复时，另外保留加密的数据库备份，并在测试项目验证同步表与 Auth 账号可以一起恢复。CLI 默认导出的架构文件只含结构。[数据库备份](https://supabase.com/docs/guides/platform/backups) · [账号迁移](https://supabase.com/kb/troubleshooting/migrating-auth-users-between-projects)

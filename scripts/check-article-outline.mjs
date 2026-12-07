@@ -31,6 +31,21 @@ async function checkSticky(page) {
   assert(await page.locator('.reader-tools').getByRole('button', {name:/批注|annotations/i}).first().isVisible());
 }
 
+async function checkNavigationScroll(page) {
+  const nav = masthead(page).locator('.global-header nav');
+  const box = await nav.evaluate(element => ({
+    width: element.clientWidth,
+    contentWidth: element.scrollWidth,
+    linkTops: [...element.querySelectorAll('a')].map(link => link.offsetTop),
+  }));
+  assert.equal(new Set(box.linkTops).size, 1, 'the top navigation stays on one row');
+  assert(box.contentWidth > box.width, 'overflowing links can be scrolled into view');
+  await nav.locator('a').last().focus();
+  assert(await nav.evaluate(element => element.scrollLeft > 0 &&
+    element.lastElementChild.getBoundingClientRect().right <= element.getBoundingClientRect().right + 1));
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
 try {
   const desktop=await browser.newPage({viewport:{width:1440,height:820},reducedMotion:'reduce'});
   await desktop.goto(url('tga-2018-celeste'));
@@ -56,6 +71,7 @@ try {
   const phone=await browser.newPage({viewport:{width:320,height:680},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await phone.goto(url('gas-scenario-013','en/'));
   await phone.evaluate(()=>document.documentElement.dataset.dockFoot='');
+  await checkNavigationScroll(phone);
   await handle(phone).tap();
   assert.equal(await panel(phone).getAttribute('aria-label'),'Article outline');
   assert(await panel(phone).evaluate(node=>node.getBoundingClientRect().right<=innerWidth));
@@ -82,4 +98,4 @@ try {
   assert.equal(await noScript.locator('#reader-sources').count(),1);
 } finally {await browser.close();}
 
-console.log('Verified fixed masthead and bookmark, heading clearance, keyboard and touch outline, landscape music dock, and outline without scripts.');
+console.log('Verified fixed masthead and bookmark, single-row scrollable navigation, heading clearance, keyboard and touch outline, landscape music dock, and outline without scripts.');

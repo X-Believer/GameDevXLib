@@ -52,6 +52,13 @@ summary {
   width: min(1380px, calc(100% - clamp(32px, 7vw, 110px)));
   margin-inline: auto;
 }
+.folio-fill {
+  display: flex;
+  flex-direction: column;
+  min-block-size: calc(100dvh - var(--dock-height, 0px));
+}
+.folio-fill > * { flex: none; }
+.folio-fill > main { flex: 1 0 auto; }
 .skip {
   position: absolute;
   left: -100vw;
@@ -116,12 +123,19 @@ summary {
   stroke-linejoin: bevel;
 }
 .bar nav {
+  min-inline-size: 0;
   gap: clamp(14px, 2.4vw, 36px);
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-block: .25rem;
+  scrollbar-width: thin;
 }
 .bar nav a {
+  flex: none;
   color: var(--muted);
   white-space: nowrap;
 }
+.bar nav a:focus-visible { outline-offset: -2px; }
 .bar nav [aria-current="page"],
 .bar nav a:hover,
 .git:hover {
@@ -429,11 +443,7 @@ footer.shell {
     padding-top: 10px;
   }
   .bar nav {
-    order: 2;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 4px;
+    gap: .9rem;
   }
   .bar nav a {
     display: inline-flex;
@@ -513,10 +523,6 @@ footer.shell {
   .global-header .bar nav {
     order:1;
     flex:0 0 100%;
-    overflow-x:auto;
-    white-space:nowrap;
-    padding-block:.25rem;
-    scrollbar-width:thin;
   }
 }
 @media (1281px <= width <= 1440px) {
@@ -527,14 +533,6 @@ footer.shell {
 
 @media (max-width: 800px) {
   .global-header :is(.listen-link, .git span) {display:none}
-}
-
-@media (max-width: 620px) {
-  .archive-folio:has(.path-lab, .trace-lab) .global-header .bar nav {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: .9rem;
-  }
 }
 
 @media (max-width: 420px) {

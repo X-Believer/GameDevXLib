@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.23.1](https://github.com/X-Believer/GameDevXLib/tree/v5.23.1)**　修正同步页页脚位置。标准页面顶部导航可在窄屏横向滚动。
+
 **[v5.23.0](https://github.com/X-Believer/GameDevXLib/tree/v5.23.0)**　支持本地备份迁移。加入 GitHub 账号同步入口、Supabase 配置和按记录合并的逻辑。
 
 **[v5.22.12](https://github.com/X-Believer/GameDevXLib/tree/v5.22.12)**　统一配乐循环图标和磁带导航箭头的样式。浅色主题适配移动浏览器自动变暗，小游戏画布随站内主题换色。

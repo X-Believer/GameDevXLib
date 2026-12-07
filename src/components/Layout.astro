@@ -12,7 +12,7 @@ import { bootMarkContour, whiteMarkDetails } from '../rhine/brand';
 import { sitePath, isEnglish, tapeArchivePath } from '../lib/paths.js';
 import '../style.css';
 
-const { title, description, article = false, archiveRecord, listeningPage = false, active = '' } = Astro.props;
+const { title, description, article = false, archiveRecord, listeningPage = false, active = '', fillViewport = false } = Astro.props;
 const hasReaderTools = Astro.slots.has('reader-tools');
 const navLabels = {'首页':'Home','资料库':'Library','面试题':'GAS practice','GDC 年鉴':'GDC','游戏鉴赏':'Game Appreciation','算法回顾':'Algorithm Review','阅读清单':'Reading list'};
 const links = [
@@ -32,7 +32,7 @@ const links = [
     <ShareMeta title={title} description={description} article={article} />
   </head>
   <body class:list={['archive-folio',{'article-folio':article}]}>
-    <div class="folio-scroll">
+    <div class:list={['folio-scroll', { 'folio-fill': fillViewport }]}>
       <div class:list={['folio-masthead', { 'reader-masthead': hasReaderTools }]}>
       <a class="skip" href="#main">{isEnglish ? 'Skip to content' : '跳至正文'}</a>
       <header class="global-header">
@@ -45,7 +45,7 @@ const links = [
             </svg>
             <b>GameDevXLib</b>
           </a>
-          <nav aria-label="主导航">{links.map(([label, href]) =>
+          <nav aria-label={isEnglish ? 'Main navigation' : '主导航'}>{links.map(([label, href]) =>
             <a href={sitePath(href)} aria-current={active === label ? 'page' : undefined}>{isEnglish ? navLabels[label] : label}</a>)}</nav>
           <div class="header-tools">
             <LanguageSwitch />
