@@ -4,6 +4,7 @@
     "gdc-2006-wright-spore": "R_1js02CGLg",
     "gdc-2008-portal": "c2YRVWZupwo",
     "gdc-2008": "c2YRVWZupwo",
+    "gdc-2009-mcanlis-halo-wars-terrain": "In1wzUDopLM",
     "gdc-2011-doom": "NnkCujnYNSo",
     "gdc-2011": "NnkCujnYNSo",
     "gdc-2012-decisions": "WggIdtrqgKg",
@@ -23,9 +24,19 @@
     "gdc-2020-baba-rules": "Jf5O8S5GiOo",
     "gdc-2021-alpha-point": "X2FBFFBDJf0",
     "gdc-2021-naughty-dog-interactive-guitar": "bEjUIHEeKQU",
+    "gdc-2022-kroenke-deathloop-narrative": "LqC0TfPmgbA",
     "gdc-2023": "05FCjQR--Sc",
+    "gdc-2023-bohn-ragnarok-ui": "C5gfkeFXDq8",
     "gdc-2024-larian-cinematics": "MdmY9Mt-vz8",
+    "gdc-2024-johanas-hifi-rush-rhythm": "pG4UxqRMNX0",
+    "gdc-2024-nintendo-mario-wonder": "DLyW2rmVukk",
+    "gdc-2024-nintendo-zelda-physics-sound": "N-dPDsLTrTE",
     "gdc-2024": "MdmY9Mt-vz8",
+    "gdc-2025-fox-towle-darkest-dungeon-generation": "9j3I3owY8a8",
+    "gdc-2025-russell-lego-horizon-marginal-gains": "2qrzI8YCVgI",
+    "gdc-2026-gille-split-fiction-finale": "-pGFuhhceQA",
+    "gdc-2026-sandfall-expedition-33-blueprints": "BLUbu8he0og",
+    "gdc-2026-wintory-composer-pitches": "kZa2nZykmVY",
     "gdc-2015-horneman-fiction": "f8VIlfTtypg",
     "gdc-2016-rain-world-grips": "sVntwsrjNe4",
     "gdc-2017-menzel-level-pacing": "FhKjv7CPUqw",
@@ -94,6 +105,26 @@
     "tga-2015-bloodborne": "gExoq4CGDHo"
   },
   "videos": {
+    "In1wzUDopLM": {
+      "title": "The Terrain of Halo Wars",
+      "channel": "GDC Festival of Gaming"
+    },
+    "9j3I3owY8a8": {
+      "title": "Evolving Worlds from Chaos: The Art-Led Approach of 'Darkest Dungeon 2's' Procedural Generation",
+      "channel": "GDC Festival of Gaming"
+    },
+    "2qrzI8YCVgI": {
+      "title": "Building Big Impact, One Brick at a Time: Marginal Gains in 'LEGO Horizon Adventures'",
+      "channel": "GDC Festival of Gaming"
+    },
+    "-pGFuhhceQA": {
+      "title": "Splitting Fiction: The Hardest Level Hazelight Studios Ever Built",
+      "channel": "GDC Festival of Gaming"
+    },
+    "kZa2nZykmVY": {
+      "title": "Austin Wintory & Panel Break Down the Pitches That Worked (And Didn't)",
+      "channel": "GDC Festival of Gaming"
+    },
     "05FCjQR--Sc": {
       "title": "Battle-Testing UE5 Next-Gen Systems with Fortnite | GDC 2023",
       "channel": "Unreal Engine"
