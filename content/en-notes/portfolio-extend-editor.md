@@ -1,5 +1,5 @@
 ---
-title: "SuperManager | UE editor tools and asset audits"
+title: "SuperManager | UE Editor Tooling and Asset Auditing"
 subtitle: "Build a Slate editor panel that narrows asset investigations using package references and duplicate-name groups."
 kind: "项目索引"
 group: "作品集"
@@ -11,13 +11,21 @@ sources: [{"label":"Learning_ExtendEditor","url":"https://github.com/X-Believer/
 related: ["shuyang-projects","editor-unused-referencer-evidence","editor-duplicate-name-groups","editor-plugin-slate-style"]
 ---
 
-A content folder has accumulated several identically named assets and some files with no apparent references. SuperManager is an editor extension from a UE 5.3 course project. It gives the person cleaning up the folder a smaller set of candidates to inspect.
+As a project's content folder expands over time, it often accumulates several identically named assets alongside files with no apparent references. Manually cleaning up a large directory without clear filtering carries a high risk of breaking dependencies. Built as an editor extension from a UE 5.3 course project, SuperManager provides a dedicated editor panel that narrows down the scope, giving the person cleaning up the folder a smaller, manageable set of candidates to inspect.
 
-## From candidates to evidence
+<span id="from-candidates-to-evidence" aria-hidden="true"></span>
 
-The editor module registers a tab with `FGlobalTabmanager`, and Slate handles the list and interactions. The tool queries package referencers and lists assets with no returned references. Another path groups assets by name in a multimap. The first operation is a useful example of querying incoming graph edges, while the second raises the question of when to key by short name or package path. Runtime string loads, configuration references, and soft paths are worth checking before removing important assets.
+## From Candidates to Reference Evidence
 
-## Résumé highlights
+Under the hood, the editor module registers a dockable tab using `FGlobalTabmanager`, while Slate handles the list rendering and user interactions. When scanning a selected folder, the tool splits its inspection logic into two distinct paths: one path queries package referencers and filters assets with no returned references into a candidate list, while another path groups assets by name using a multimap to surface duplicates.
+
+These two operations highlight different aspects of asset management and graph traversal. Querying package referencers serves as a practical example of inspecting incoming edges on a dependency graph, whereas duplicate-name grouping raises the fundamental design question of asset identity—specifically, when to key lookups by short name versus the full package path. However, static reference checks do not capture every usage pattern. Runtime string loads, configuration references, and soft paths can all alter cleanup decisions, making it worth checking actual loading paths before removing important assets.
+
+<span id="résumé-highlights" aria-hidden="true"></span>
+
+## Résumé and Technical Summary Highlights
+
+When summarizing this tool for engineering reviews or technical résumés, the implementation can be framed around two core deliverables:
 
 - Extended UE 5.3 with a C++ editor module and Slate panel for inspecting assets within a selected scope.
 - Implemented package-reference filtering and duplicate-name grouping, with concrete examples for discussing asset identity and safe cleanup decisions.
