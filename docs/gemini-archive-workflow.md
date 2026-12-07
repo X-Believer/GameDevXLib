@@ -6,7 +6,7 @@
 
 1. 请用户打开 Chrome 里已登录的 Gemini 标签页。若尚未启用远程调试，提示用户在 `chrome://inspect/#remote-debugging` 中启用。首次连接时，提醒用户在 Chrome 弹窗点一次「允许」。
 2. 优先复用当前工作会话中已经在运行的 DevTools CLI 后台进程。需要启动时，用已安装的官方 `chrome-devtools` CLI。Windows 调用示例见下方。若 Chrome 配置目录未被正确识别，可配合 `--autoConnect` 显式传入 Chrome 实际使用的 `--userDataDir`。需访问本机调试端口的权限由宿主提供。
-3. 用 `status` 检查后台进程，再用 `list_pages` 定位实际的 Gemini 标签页。后续对同一个会话 ID 和标签页 ID 调用 DevTools 的 `take_snapshot`、`fill`、`click` 与 `evaluate_script`。确认当前页是 `gemini.google.com`，从快照重新取得本次的控件 UID。读取可见的回复正文与完成状态。
+3. 用 `status` 检查后台进程，再用 `list_pages` 定位实际的 Gemini 标签页。后续对同一个会话 ID 和标签页 ID 调用 DevTools 的 `take_snapshot`、`fill`、`click` 与 `evaluate_script`。确认当前页是 `gemini.google.com`，从快照重新取得本次的控件 UID。读取可见的回复正文与完成状态。Gemini 网页提供「开启临时对话」时，优先在每篇的新对话里启用。临时对话不会加入最近对话，离开后无法重开。务必先将完整回复写入工作目录，再切到下一篇。参见 [Gemini 临时对话说明](https://support.google.com/gemini/answer/13275745#temp_chats)。
 4. 整批任务共用这条连接。通过终端会话运行时，若宿主随命令结束回收子进程，就维持同一条终端会话，在里面逐次发 CLI 命令。会话中断后先检查已有页面与最后的提交，再重连，避免重发已经提交的提示词。浏览器重启或连接过期可能重新弹出确认。批次结束可用相同会话 ID 执行 `stop`。
 
 ```powershell

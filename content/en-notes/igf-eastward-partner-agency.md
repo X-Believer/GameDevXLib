@@ -1,5 +1,5 @@
 ---
-title: "Why does Eastward let Sam leave John's side?"
+title: "Why Does Eastward Let Sam Leave John’s Side?"
 subtitle: "From following characters to becoming partners who can act independently, this article explores how narrative decisions lead to the need for both parties to take on certain actions."
 kind: "开发者访谈"
 group: "Game Developer · Road to the IGF"
@@ -12,16 +12,26 @@ status: "IGF 系列原创访谈专题研读 · 双角色玩法"
 sources: [{"label": "Pixpil Interviewees · Channeling Parenthood", "url": "https://www.gamedeveloper.com/business/road-to-the-igf-pixpil-s-i-eastward-i-", "interview": {"format": "Public Interview Text", "guest": "Tommo Zhou / Feng Ye / Hong Moran / Joel Corelitz"}}]
 ---
 
-## Following behind, having something to do at critical moments
+<span id="following-behind-having-something-to-do-at-critical-moments" aria-hidden="true"></span>
 
-This role-playing adventure starts in an underground settlement. John and Sam leave that home together and explore unfamiliar towns. Letting players direct the two characters separately gives their relationship a practical expression. You have to decide who can get through an obstacle first and when the other person needs to catch up.
+## From a Follower Behind to an Independent Partner
 
-The youngest member, Xiao Shan, would follow John's lead. The two members of Pixpil are parents themselves, and the relationship between parents and children provides many opportunities for them to write about these moments. However, during the playtest, Xiao Shan's presence was always limited. The team added abilities and control mechanisms for her, ultimately allowing the two to act independently, even though they anticipated that doing so would increase the technical difficulty. [Accessing the art of parenting](https://www.gamedeveloper.com/business/road-to-the-igf-pixpil-s-i-eastward-i-)
+Players begin this role-playing adventure in an underground settlement, soon guiding John and Sam away from their old home to explore unfamiliar towns. Once the game lets players direct the two protagonists separately, their bond moves beyond narrative flavor into concrete spatial decisions—figuring out who can clear an obstacle first and when the other needs to catch up.
 
-## Relations can be written within verbs
+Early in development, Sam simply followed John’s lead. Although two members of Pixpil are parents themselves and drew rich writing inspiration from parent-child dynamics, playtests revealed a clear limitation: as a passive follower, Sam’s presence in actual gameplay remained thin. To fix this, the team gave Sam her own abilities and control scheme, ultimately allowing the two to split up and act independently despite anticipating the steeper technical hurdles that separation would bring. [Accessing the art of parenting](https://www.gamedeveloper.com/business/road-to-the-igf-pixpil-s-i-eastward-i-)
 
-If a section of the path is always cleared by the player John, it becomes difficult for Xiao Shan to respond to the question "Who helped me just now?" By changing the scenario so that Xiao Shan reaches the switch first, and only then can John proceed, the player will personally experience the moments when both characters need each other. This switch serves as an example of how to design such scenarios. An important consideration in the interviews is whether the team is willing to take on additional development work in order to allow for more initiative from the characters.
+<span id="relations-can-be-written-within-verbs" aria-hidden="true"></span>
 
-## Get a tester to share the contributions of two people
+## Writing Mutual Reliance into Gameplay Verbs
 
-Create a route that can be completed within one minute. The first version involves automatic assistance from partners, while the second version allows players to decide when to switch roles and where to meet up. After the playtest, ask who changed the situation, and check whether the perspective during role switching is clear, whether it's possible to reunite after getting separated, and whether the reloading function restores the correct positions for both characters. Only when players can state what both characters have done can the two roles truly enter the gameplay.
+When a level segment lets the player clear every obstacle solely as John, no amount of extra dialogue for Sam can answer the post-encounter question, "Who helped me just now?" Reworking that same stretch so Sam must reach a switch first before John can advance—using a switch here as a design example—gives players a hands-on moment where both characters genuinely need each other.
+
+A key takeaway from the team's interviews is their willingness to absorb extra implementation overhead just to give the companion real agency. When narrative attachment translates into alternating mechanical verbs, the relationship stops being purely cosmetic and becomes part of how the game plays.
+
+<span id="get-a-tester-to-share-the-contributions-of-two-people" aria-hidden="true"></span>
+
+## Verifying Dual-Character Agency with a One-Minute Playtest
+
+To evaluate a two-character setup early on, developers can build a short route completable within one minute and observe whether a single character ends up handling every required action. From there, running a two-version playtest clarifies the difference: the first version relies on automatic partner assistance, while the second lets players choose when to switch roles and where to reunite.
+
+After the run, ask the tester who actually turned the situation around, while verifying three core states: whether camera framing stays clear during character swaps, whether separated characters can reliably regroup, and whether reloading a save restores both characters to their exact positions. Dual-character design truly enters the gameplay loop only when a player can clearly recount what both characters contributed.

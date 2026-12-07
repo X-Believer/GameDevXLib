@@ -1,5 +1,5 @@
 ---
-title: "Cocoon — A world you can enter is also a thing you can carry"
+title: "COCOON | A World You Can Step Into and Carry on Your Back"
 subtitle: "An orb acts as a place, an object and a source of ability. Solving a puzzle means tracking where you are and what can cross the boundary with you."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,17 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2023)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
+## Dual Identity of Space and Object: A Restrained Trio of Verbs
 
-Cocoon puts an insect-like traveler inside spaces where mechanical devices take on organic forms. You travel, activate mechanisms and unlock new regions. The central verbs are few: move, use a device, and carry an orb. Place an orb on the right mechanism and you can enter the world it holds. Pick it up again and the landscape you stood in moments earlier becomes something you can reposition.
+In *Cocoon*, you guide an insect-like traveler through settings where mechanical devices take on organic forms, activating mechanisms to unlock new regions. Its core interaction model stays deliberately restrained, relying on just three central verbs: move, use a device, and carry an orb. Placing an orb onto the right mechanism lets you step directly inside the world it holds, while picking it back up turns the very landscape you stood in moments earlier into a portable object you can reposition at will. That immediate flip between navigable space and movable tool establishes the foundation for every puzzle that follows.
 
-## A route can appear different from inside another world
+<span id="a-route-can-appear-different-from-inside-another-world" aria-hidden="true"></span>
+## Cross-Layer Navigation: Bringing the Right Orb and Tracking Outside State
 
-You can see where a bridge belongs, but its surface appears only when you bring the appropriate orb. Work out which orb gets you across and where there is a station to go inside it. The change you make inside may still leave the arrangement outside deciding your next entry point. Moving between the two views means checking what you are carrying each time.
+Standing before an obvious gap where a bridge belongs, you can see the intended route, yet the bridge surface materializes only when you bring the appropriate orb to the spot. Solving these traversals often begins by viewing the route from another world: you work out which orb can carry you across, then locate a station that lets you enter it. Even after you trigger a mechanism inside an orb, stepping back out leaves the outside arrangement dictating your next entry point, meaning every shift between inner and outer views requires checking what you are currently carrying.
 
-Color and power make that spatial calculation possible to remember. The material and palette of each setting help distinguish layers. Carrying an orb makes your current tool visible. Its effects on bridges, doors and other devices test the result of your theory. Later puzzles can complicate how these familiar elements relate without asking you to learn a fresh set of controls.
+As layers stack, color and power make this spatial calculation manageable to retain. Each setting's distinct material and palette anchor which layer you occupy, carrying an orb keeps your active tool visibly on your back, and the resulting reactions from bridges, doors, and devices immediately test your spatial hypothesis. Later puzzles escalate the complexity of how these familiar elements relate without ever forcing you to learn a fresh set of controls—adjusting the relationships among existing pieces is enough to make a routine action demand fresh scrutiny.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2023-cocoon-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Read the orb → Carry it across → Approach from inside">
@@ -39,12 +41,14 @@ Color and power make that spatial calculation possible to remember. The material
 
 <p><a class="game-gallery" href="https://annapurnainteractive.com/games/cocoon">View full-size game screenshots · Annapurna Interactive · COCOON ↗</a></p>
 
-## Let the relationships get harder while the actions stay readable
+<span id="let-the-relationships-get-harder-while-the-actions-stay-readable" aria-hidden="true"></span>
+## Keeping Nested Maps Readable: Immediate Consequences and Room to Probe
 
-A map that moves can make keeping track of the problem harder than solving it. Cocoon uses distinct places, stations and entrances to give memory something to work with. A space usually contains a small number of things you can still manipulate when the overall objective is uncertain.
+When the map itself can be picked up and moved, simply tracking where everything sits can easily become harder than solving the underlying logic. *Cocoon* counteracts this friction by offloading memory onto distinct environments, fixed stations, and clear entrances so you can tell at a glance whether an orb has been left behind. At the same time, individual pockets of space usually contain a small number of interactive objects, giving you concrete things to manipulate even when the broader objective remains uncertain.
 
-Moving through several world layers to discover that the first step was wrong can make a puzzle feel like unpaid transport. The ability to see a consequence soon after repositioning an orb protects the appeal. A bridge appearing at the edge of a space gives the player clearer guidance than a general instruction about the structure of nested worlds.
+Extending a single verb set across deep world layers carries a clear design risk: traversing several nested worlds only to discover that an early placement was wrong can turn a puzzle into unpaid transport. Seeing a tangible consequence soon after repositioning an orb is what protects the appeal—a bridge appearing at the edge of a space communicates how the current world connects far more clearly than an abstract explanation of nested structures ever could.
 
-## Reporting and critical reception
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+## Early Concept Lock and Layered Onboarding: Reporting and Reviews
 
-Director Jeppe Carlsen tells Push Square that carrying a world into another was established early and became a focal point for development. PC Gamer’s review attends to how the finished game introduces individual powers before expecting players to combine worlds. Read together, the accounts show how seemingly simple early moves provide a language for the more demanding puzzles. [Reporting · Push Square · Interview with Jeppe Carlsen](https://www.pushsquare.com/features/interview-how-cocoon-melds-many-worlds-into-one-promising-game) · [Review · PC Gamer · Cocoon review](https://www.pcgamer.com/cocoon-review/)
+Both developer interviews and critical coverage highlight how carefully this nested grammar is introduced. Director Jeppe Carlsen tells Push Square that the idea of carrying one world inside another was established early in development and became the focal point around which the game was built.[Reporting · Push Square · Interview with Jeppe Carlsen](https://www.pushsquare.com/features/interview-how-cocoon-melds-many-worlds-into-one-promising-game) Meanwhile, PC Gamer’s review of the finished release focuses on how the campaign teaches individual orb powers first before asking players to combine and nest worlds.[Review · PC Gamer · Cocoon review](https://www.pcgamer.com/cocoon-review/) Read together, those accounts illustrate how straightforward early interactions establish a shared vocabulary for the far more demanding spatial puzzles later on.

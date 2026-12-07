@@ -1,5 +1,5 @@
 ---
-title: "Dedicated Server | UE5 and AWS GameLift"
+title: "Dedicated Server | UE5 Dedicated Server and AWS GameLift"
 subtitle: "Trace a UE Server Target through GameLift Anywhere process registration, readiness, and session activation."
 kind: "项目索引"
 group: "作品集"
@@ -11,13 +11,21 @@ sources: [{"label":"Learning_DedicateServer","url":"https://github.com/X-Believe
 related: ["shuyang-projects","dedicated-server-build-target","dedicated-process-and-session","dedicated-health-termination"]
 ---
 
-When can a client join a match after the server process starts? This UE5 course project adds a dedicated server target to an FPS template and connects it to AWS GameLift Servers process and session callbacks. The project descriptor uses a machine-specific engine association, so a reproduction needs a compatible source engine checkout.
+Starting a dedicated server process does not immediately mean a client can join a match; a lifecycle handshake sits between process startup and active matchmaking. This UE5 course project extends a standard FPS template with a dedicated server target and wires its startup and session flow into AWS GameLift Servers process and session callbacks. Because the project descriptor binds to a machine-specific source engine GUID, reproducing the build locally requires matching that association to your own compatible source engine checkout.
 
-## When the server can accept a match
+<span id="when-the-server-can-accept-a-match" aria-hidden="true"></span>
 
-The target specifies `TargetType.Server`. The Game Mode initializes GameLift Anywhere with the parameterized `InitSDK`, supplies the port, log paths and callbacks, then calls `ProcessReady`. The start-session callback calls `ActivateGameSession`. The termination callback calls `ProcessEnding`. The pinned health check returns a constant, which provides a concrete starting point for discussing dependency checks and what readiness should tell a scheduler.
+## From Process Startup to Match Readiness
 
-## Résumé highlights
+To define the build artifact explicitly, the server target file sets `TargetType.Server`. Once gameplay initialization begins, the Game Mode initializes GameLift Anywhere using the parameterized `InitSDK`, registers the listening port, log paths, and lifecycle callbacks, and then invokes `ProcessReady` to signal availability.
+
+When the service sends a start-session notification, the corresponding callback triggers `ActivateGameSession` to open the match; when a shutdown signal arrives, the termination callback invokes `ProcessEnding`. In the current source code, the pinned health check simply returns a constant value. That baseline gives you a concrete starting point in technical interviews to explain how to evolve a basic "process is alive" ping into a genuine readiness signal that reflects dependency checks and match-hosting capacity.
+
+<span id="résumé-highlights" aria-hidden="true"></span>
+
+## Project Takeaways and Résumé Highlights
+
+Grounded strictly in the repository's source code and build configuration—which defines the verification scope of this archive—you can summarize the implementation on a résumé as follows:
 
 - Configured dedicated server builds for a UE5 FPS project and integrated AWS GameLift Servers readiness, activation, and termination callbacks.
-- Traced command-line ports, process registration, and log configuration. Scope of verification is the source and build configuration.
+- Traced command-line ports, process registration, and log configuration, with the ability to walk through deployment and troubleshooting steps directly from the source.

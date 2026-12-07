@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.25.2](https://github.com/X-Believer/GameDevXLib/tree/v5.25.2)**　累计翻新 29 篇双语档案，工作流程加入可复用的 Gemini 临时对话。
+
 **[v5.25.1](https://github.com/X-Believer/GameDevXLib/tree/v5.25.1)**　建立 Gemini 档案翻新流程，发布首两篇双语改写。
 
 **[v5.23.4](https://github.com/X-Believer/GameDevXLib/tree/v5.23.4)**　统一桌面初始页与磁带页的设置图标表现。
