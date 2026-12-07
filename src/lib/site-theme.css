@@ -1,5 +1,10 @@
+:root {
+  --site-scheme: only dark;
+  color-scheme: var(--site-scheme);
+}
+
 :root[data-site-theme="light"] {
-  --site-scheme: light;
+  --site-scheme: only light;
   --light-page: #f4f1ea;
   --light-surface: #fffdf8;
   --light-panel: #ebe7dc;
@@ -18,5 +23,4 @@
   --light-grid: #6d8b8e22;
   --light-shadow: #2535352e;
   --light-archive-overlay: linear-gradient(100deg, rgb(255 253 248 / 98%), rgb(244 241 234 / 91%));
-  color-scheme: light;
 }

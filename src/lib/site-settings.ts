@@ -63,6 +63,7 @@ export function refreshSiteSettings() {
   root.dataset.siteTheme = next.colorTheme;
   root.dataset.siteMotion = motionPresetFor(next.motion);
   root.dataset.surfaceMotion = next.motion.surfaceTransitions ? 'on' : 'off';
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'only ' + next.colorTheme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next.colorTheme === 'light' ? '#f4f1ea' : '#11181b');
   applied = next;
   if (JSON.stringify(next) !== JSON.stringify(previous)) document.dispatchEvent(new CustomEvent(settingsEvent, {detail:next}));
@@ -80,6 +81,6 @@ export function writeSiteSettings(patch: Partial<SiteSettings> & Record<string, 
   refreshSiteSettings();
 }
 
-export function watchSiteSettings(listener: (settings: SiteSettings) => void) {
-  document.addEventListener(settingsEvent, (event) => listener((event as CustomEvent<SiteSettings>).detail));
+export function watchSiteSettings(listener: (settings: SiteSettings) => void, options?: AddEventListenerOptions) {
+  document.addEventListener(settingsEvent, (event) => listener((event as CustomEvent<SiteSettings>).detail), options);
 }

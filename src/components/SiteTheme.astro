@@ -2,12 +2,14 @@
 import '../lib/site-theme.css';
 import { terminalSettingsKey } from '../lib/site-settings';
 ---
+<meta name="color-scheme" content="only dark" />
 <script define:vars={{ settingsKey: terminalSettingsKey }}>
   (() => {
     try {
       const saved = JSON.parse(localStorage.getItem(settingsKey));
       if (saved?.colorTheme === 'light') {
         document.documentElement.dataset.siteTheme = 'light';
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'only light');
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f4f1ea');
       }
       const motion = saved?.motion?.surfaceTransitions ?? (saved?.motion?.preset ? saved.motion.preset !== 'reduced' : undefined);

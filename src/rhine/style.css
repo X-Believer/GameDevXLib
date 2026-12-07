@@ -509,10 +509,19 @@ button {
   width: 46px;
   height: 46px;
   font-size: 28px;
-  transition: background 0.3s;
+  transition: color 0.15s ease;
 }
-.archive-navigation > button:hover {
-  background: #e4d5c1;
+.archive-navigation > button:is(:hover, :focus-visible, :active) {
+  color: var(--archive-accent);
+}
+.archive-navigation > button:focus-visible {
+  outline: none;
+}
+@media (forced-colors: active) {
+  .archive-navigation > button:is(:hover, :focus-visible, :active) {
+    forced-color-adjust: none;
+    color: LinkText;
+  }
 }
 #selected-number,
 #column-index {

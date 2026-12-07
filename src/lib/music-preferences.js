@@ -13,7 +13,6 @@ export function bindMusicPreferences(dock, onChange) {
   const repeat = controls.querySelector('#music-repeat');
   const volume = controls.querySelector('#music-volume');
   const level = controls.querySelector('#music-level');
-  const repeatLabel = repeat.querySelector('.repeat-label');
 
   function storedPlayback() {
     try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
@@ -40,8 +39,7 @@ export function bindMusicPreferences(dock, onChange) {
   function paintRepeat() {
     const mode = repeatModes[modeIndex];
     controls.dataset.repeat = mode.value;
-    repeatLabel.textContent = mode[english ? 'en' : 'zh'];
-    const name = (english ? 'Repeat mode' : '循环模式') + ' · ' + repeatLabel.textContent;
+    const name = (english ? 'Repeat mode' : '循环模式') + ' · ' + mode[english ? 'en' : 'zh'];
     const hint = repeat.disabled ?
       (english ? 'Use repeat in the Spotify player' : '请在 Spotify 播放器中设置循环') :
       (english ? 'Click to change' : '点击切换');

@@ -238,20 +238,27 @@ async function checkLibraryLayout() {
       const repeat=page.locator('#music-repeat');
       const repeatStyle=await repeat.evaluate(el=>{
         const style=getComputedStyle(el);
-        const icon=el.querySelector('.repeat-indicator').getBoundingClientRect();
-        const label=el.querySelector('.repeat-label').getBoundingClientRect();
         return {border:style.borderTopWidth,background:style.backgroundColor,
-          iconLeft:icon.right<=label.left,labelVisible:label.width>0};
+          width:el.getBoundingClientRect().width,text:el.textContent.trim()};
       });
       assert.equal(repeatStyle.border,'0px');
       assert.equal(repeatStyle.background,'rgba(0, 0, 0, 0)');
-      if (viewport.width>960) assert(repeatStyle.iconLeft && repeatStyle.labelVisible);
-      else assert.equal(repeatStyle.labelVisible,false);
+      assert.equal(repeatStyle.text,'');
       assert.equal(await repeatMode(repeat),'all');
-      for (const [value,selector] of [['one','.repeat-one'],['favorites','.favorites-mark'],['sequence','.sequence-mark'],['all','.repeat-mark']]) {
+      for (const [value,label] of [['one','单曲循环'],['favorites','收藏循环'],['sequence','顺序播放'],['all','列表循环']]) {
         await repeat.click();
         assert.equal(await repeatMode(repeat),value);
-        assert(await page.locator('.repeat-indicator '+selector).isVisible(),value);
+        assert.equal(await repeat.getAttribute('aria-label'),'循环模式 · '+label);
+        assert.match(await repeat.getAttribute('title'),new RegExp(label));
+        assert.equal(await repeat.locator('svg:visible').count(),1);
+        const size=await repeat.locator('svg:visible').evaluate(icon=>{
+          const {width,height}=icon.getBoundingClientRect();
+          const glyph=icon.getBBox();
+          return {value:icon.dataset.repeatIcon,width,height,
+            glyph:[glyph.x,glyph.y,glyph.width,glyph.height],
+            buttonWidth:icon.parentElement.getBoundingClientRect().width};
+        });
+        assert.deepEqual(size,{value,width:20,height:20,glyph:[3,3,18,18],buttonWidth:repeatStyle.width});
       }
       await repeat.press('Enter');
       assert.equal(await repeatMode(repeat),'one');

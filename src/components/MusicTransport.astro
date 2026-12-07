@@ -1,14 +1,15 @@
 ---
 import { isEnglish } from '../lib/paths.js';
-import Icon from './Icon.astro';
 const repeatLabel = isEnglish ? 'Repeat list' : '列表循环';
 const volumeLabel = isEnglish ? 'Volume' : '音量';
 const marks = {
   previous: 'M17 5 7 12l10 7z M5 5v14', next: 'm7 5 10 7-10 7z M19 5v14',
   play: 'm8 5 10 7-10 7z', pause: 'M8 5v14 M16 5v14',
   list: 'M4 5h16M4 12h10M4 19h7m7-9v10l5-5',
-  repeat: 'M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1m4 11-4-4 4-4m-4 4h14a4 4 0 0 0 4-4v-1',
-  sequence: 'M5 5h11M5 12h14M5 19h8m5-4 4 4-4 4',
+  repeat: 'M17 3l4 4-4 4M21 7H7a4 4 0 0 0-4 4v1M7 21l-4-4 4-4m-4 4h14a4 4 0 0 0 4-4v-1',
+  one: 'M10.5 10.5l1.5-1v5.5',
+  sequence: 'M3 3h14M3 9h18M3 17h18m-4-4 4 4-4 4',
+  favorites: 'M12 21C8.6 18.5 3 14.3 3 9c0-3.4 2.1-6 5-6 1.7 0 3 1.05 4 2.65C13 4.05 14.3 3 16 3c2.9 0 5 2.6 5 6 0 5.3-5.6 9.5-9 12Z',
   volume: 'M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10',
   down: 'm5 9 7 7 7-7', up: 'm5 15 7-7 7 7',
 };
@@ -29,13 +30,10 @@ const { now, game } = Astro.props;
   </div>
   <div class="transport-preferences" data-repeat="all">
     <button type="button" id="music-repeat" aria-label={`${isEnglish ? 'Repeat mode' : '循环模式'} · ${repeatLabel}`} title={repeatLabel}>
-      <span class="repeat-indicator" aria-hidden="true">
-        <svg class="repeat-mark" viewBox="0 0 24 24"><path d={marks.repeat}/></svg>
-        <svg class="sequence-mark" viewBox="0 0 24 24"><path d={marks.sequence}/></svg>
-        <Icon name="heart" class="favorites-mark" />
-        <span class="repeat-one">1</span>
-      </span>
-      <span class="repeat-label">{repeatLabel}</span>
+      <svg data-repeat-icon="all" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.repeat}/></svg>
+      <svg data-repeat-icon="one" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.repeat}/><path d={marks.one}/></svg>
+      <svg data-repeat-icon="sequence" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.sequence}/></svg>
+      <svg data-repeat-icon="favorites" viewBox="0 0 24 24" aria-hidden="true"><path d={marks.favorites}/></svg>
     </button>
     <label class="volume-option">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks.volume}/></svg>

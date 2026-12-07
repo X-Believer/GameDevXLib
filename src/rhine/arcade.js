@@ -1,6 +1,7 @@
 import { arcadeCatalog } from '../lib/arcade-catalog.js';
 import { isEnglish } from '../lib/paths.js';
-import { canvasGames, gameSize } from './arcade-games.js';
+import { readSiteSettings, watchSiteSettings } from '../lib/site-settings';
+import { arcadePalettes, canvasGames, gameSize } from './arcade-games.js';
 import { mountBridge } from './arcade-bridge.js';
 import './arcade.css';
 
@@ -76,8 +77,15 @@ export function mountArcade(host, gameId) {
   const preview=host.querySelector('.preview-scroll');
   const cardMode=host.querySelector('[data-arcade-card-mode]');
   let current, model, frame=0, stamp=0, paused=false, waitingForInput=false;
+  let theme=readSiteSettings().colorTheme;
   const inputs=new Map();
   let twoPlayers=false;
+
+  watchSiteSettings(settings=>{
+    if (theme===settings.colorTheme) return;
+    theme=settings.colorTheme;
+    model?.draw?.(ctx,arcadePalettes[theme]);
+  },options);
 
   host.querySelector('.arcade-guide-jump').addEventListener('click',()=>{
     preview.scrollTop=guide.offsetTop;
@@ -99,7 +107,7 @@ export function mountArcade(host, gameId) {
     }
     const display=counts.join('　');
     if(score.textContent!==display) score.textContent=display;
-    if(model.draw) model.draw(ctx);
+    if(model.draw) model.draw(ctx,arcadePalettes[theme]);
     if(model.end) {
       result.textContent=model.end==='won' ? text('任务完成。','Task complete.') :
         text('本局结束，可以重新开始。','Run ended. Start again to retry.');

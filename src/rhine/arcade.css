@@ -48,7 +48,7 @@
 #archive-arcade [data-score] { color:var(--arcade-accent); font:13px/1.5 ui-monospace,monospace; }
 #archive-arcade canvas {
   display:block; width:100%; height:auto; border:1px solid var(--arcade-line);
-  background:#111e28;
+  background:var(--light-page,#111e28);
 }
 #stage[data-layout="desktop"] #archive-arcade canvas {
   max-height:32rem; object-fit:contain;

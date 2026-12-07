@@ -1,24 +1,32 @@
 import assert from 'node:assert/strict';
-import { canvasGames } from '../src/rhine/arcade-games.js';
+import { arcadePalettes, canvasGames } from '../src/rhine/arcade-games.js';
 
 function advance(game, seconds, done=()=>false) {
   for(let i=0;i<seconds*40 && !done() && !game.end;i++) game.update(.025);
 }
 
-function frame(game) {
+function frame(game, palette) {
   const boxes=[];
   const ctx={
     fillRect(x,y,w,h) { boxes.push({color:this.fillStyle,x,y,w,h}); },
     strokeRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {},
     stroke() {}, fill() {}, fillText() {},
   };
-  game.draw(ctx);
+  game.draw(ctx,palette);
   return boxes;
 }
 
 const originalRandom=Math.random;
 try {
   Math.random=()=>.5;
+  for (const [id,make] of Object.entries(canvasGames)) {
+    const game=make();
+    for (const palette of Object.values(arcadePalettes)) {
+      const [base,...detail]=frame(game,palette);
+      assert.equal(base.color,palette.background,id);
+      assert(detail.some(box=>box.color!==base.color),id);
+    }
+  }
   const maze=canvasGames.maze();
   const dots=maze.remaining;
   advance(maze,1);

@@ -1,11 +1,21 @@
 const width = 360;
 const height = 216;
-const gold = '#d8bb89';
-const pale = '#ecede4';
-const cold = '#86a7a8';
-const rose = '#da8d83';
-const muted = '#3d535f';
-const dark = '#111e28';
+export const arcadePalettes = {
+  dark: {
+    background:'#111e28', grid:'#21313b', alternate:'#0b121a', alternateGrid:'#192431',
+    gold:'#d8bb89', ink:'#ecede4', cold:'#86a7a8', rose:'#da8d83', muted:'#3d535f', cutout:'#111e28',
+    wall:'#2c414b', frightened:'#7199ba', violet:'#c29db6', olive:'#9eae86',
+    stackBorder:'#293c46', stackEmpty:'#192a33',
+    pieces:['#d8bb89','#86a7a8','#da8d83','#a3abbc','#aab98e','#bd9eb5','#8fa9c2'],
+  },
+  light: {
+    background:'#f4f1ea', grid:'#cdd6d3', alternate:'#e4ebe8', alternateGrid:'#becdc9',
+    gold:'#805720', ink:'#25373d', cold:'#3c6c71', rose:'#9c483d', muted:'#58717a', cutout:'#f4f1ea',
+    wall:'#849d9b', frightened:'#41688d', violet:'#8a537c', olive:'#587244',
+    stackBorder:'#8fa3a0', stackEmpty:'#e6e9e0',
+    pieces:['#956530','#447578','#9c544a','#626f87','#5d754a','#865a7c','#456c94'],
+  },
+};
 
 export const gameSize = {width, height};
 
@@ -25,9 +35,9 @@ function diamond(ctx, color, x, y, radius) {
   ctx.fill();
 }
 
-function grid(ctx, spacing=18, night=false) {
-  rect(ctx,night?'#0b121a':dark,0,0,width,height);
-  ctx.strokeStyle=night?'#192431':'#21313b';
+function grid(ctx, theme, spacing=18, alternate=false) {
+  rect(ctx,alternate?theme.alternate:theme.background,0,0,width,height);
+  ctx.strokeStyle=alternate?theme.alternateGrid:theme.grid;
   ctx.beginPath();
   for (let x=spacing; x<width; x+=spacing) { ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,height); }
   for (let y=spacing; y<height; y+=spacing) { ctx.moveTo(0,y+.5); ctx.lineTo(width,y+.5); }
@@ -67,10 +77,10 @@ function maze() {
   const maps=new Map();
   const open=layout.flatMap((row,y)=>[...row].flatMap((tile,x)=>tile==='#'?[]:[[x,y]]));
   const chasers=[
-    {home:[1,1],color:rose,lead:0},
-    {home:[17,1],color:cold,lead:3},
-    {home:[1,11],color:'#c29db6',lead:-3},
-    {home:[17,11],color:'#9eae86',lead:1},
+    {home:[1,1],shade:'rose',lead:0},
+    {home:[17,1],shade:'cold',lead:3},
+    {home:[1,11],shade:'violet',lead:-3},
+    {home:[17,11],shade:'olive',lead:1},
   ];
   const game={score:0,value:3,level:1,end:null,live:true,action,draw,update};
   let dots, player, requested, power, combo, ready, stageTime, started, bonus, thresholds, ping;
@@ -207,8 +217,9 @@ function maze() {
     }
     if(!dots.size) { game.level++; refill(); }
   }
-  function draw(ctx) {
-    grid(ctx,16);
+  function draw(ctx, theme=arcadePalettes.dark) {
+    const {gold,ink,cold,cutout}=theme;
+    grid(ctx,theme,16);
     const ox=37.5,oy=10.5,cell=15;
     const center=(x,y)=>[ox+(x+.5)*cell,oy+(y+.5)*cell];
     function where(unit) {
@@ -216,7 +227,7 @@ function maze() {
       return center(...unit.at.map((v,i)=>unit.from[i]+(v-unit.from[i])*mix));
     }
     layout.forEach((row,y)=>[...row].forEach((tile,x)=>{
-      if(tile==='#') rect(ctx,'#2c414b',ox+x*cell+1,oy+y*cell+1,cell-2,cell-2);
+      if(tile==='#') rect(ctx,theme.wall,ox+x*cell+1,oy+y*cell+1,cell-2,cell-2);
     }));
     for(const [id,powered] of dots) {
       const across=layout[0].length;
@@ -230,15 +241,15 @@ function maze() {
     const scared=power>0 && (power>1.35 || Math.floor(power*8)%2===0);
     for(const unit of chasers) {
       const [x,y]=where(unit);
-      if(unit.returning) rect(ctx,pale,x-3,y-1,6,2);
+      if(unit.returning) rect(ctx,ink,x-3,y-1,6,2);
       else {
-        rect(ctx,scared?'#7199ba':unit.color,x-5,y-5,10,10);
-        rect(ctx,dark,x-3,y-2,6,3);
+        rect(ctx,scared?theme.frightened:theme[unit.shade],x-5,y-5,10,10);
+        rect(ctx,cutout,x-3,y-2,6,3);
       }
     }
     const [x,y]=where(player);
-    diamond(ctx,ping>0?cold:pale,x,y,6);
-    diamond(ctx,dark,x,y,2);
+    diamond(ctx,ping>0?cold:ink,x,y,6);
+    diamond(ctx,cutout,x,y,2);
     if(power>0) rect(ctx,gold,37,210,285*power/6,2);
   }
   return game;
@@ -287,25 +298,26 @@ function runner() {
     }
     while(obstacles[0] && obstacles[0].x+obstacles[0].w<0) obstacles.shift();
   }
-  function draw(ctx) {
-    grid(ctx,18,Math.floor(game.score/275)%2===1);
+  function draw(ctx, theme=arcadePalettes.dark) {
+    const {gold,ink,cold,rose,muted,cutout}=theme;
+    grid(ctx,theme,18,Math.floor(game.score/275)%2===1);
     rect(ctx,muted,0,ground,width,2);
     for(let x=24-(distance%42);x<width;x+=42) rect(ctx,muted,x,ground+8,12,2);
     for(const item of obstacles) {
       const {x,y,w,h}=item;
       if(item.drone) {
         rect(ctx,cold,x,y+3,w,h-5);
-        diamond(ctx,pale,x+w/2,y+h/2,5+Math.sin(time*22)*3);
+        diamond(ctx,ink,x+w/2,y+h/2,5+Math.sin(time*22)*3);
       } else {
         rect(ctx,rose,x+3,y+7,w-6,h-7);
         rect(ctx,rose,x+w/2-2,y,4,8);
-        rect(ctx,dark,x+w/2-2,y+9,4,5);
+        rect(ctx,cutout,x+w/2-2,y+9,4,5);
       }
     }
     const {x,y:top,w,h}=body();
     rect(ctx,gold,x,top+3,w,h-6);
     diamond(ctx,gold,x+w-5,top+6,6);
-    rect(ctx,dark,x+w-6,top+5,3,3);
+    rect(ctx,cutout,x+w-6,top+5,3,3);
     const stride=y>0?2:2+Math.floor(time*18)%2*4;
     rect(ctx,gold,x+4,top+h-5,3,stride);
     rect(ctx,gold,x+w-7,top+h-5,3,8-stride);
@@ -415,25 +427,26 @@ function defense() {
       }
     }
   }
-  function draw(ctx) {
-    grid(ctx);
+  function draw(ctx, theme=arcadePalettes.dark) {
+    const {gold,ink,cold,rose,muted,cutout}=theme;
+    grid(ctx,theme);
     if(scout) {
       rect(ctx,cold,scout.x,scout.y+3,scout.w,5);
-      diamond(ctx,pale,scout.x+10,scout.y+3,5);
+      diamond(ctx,ink,scout.x+10,scout.y+3,5);
     }
     for(const {x,y,w,h,row} of enemies) {
       rect(ctx,row%2===0?rose:cold,x,y,w,h);
-      rect(ctx,dark,x+2,y+3,w-4,2);
-      rect(ctx,pale,x+w/2-1,y+3,2,2);
+      rect(ctx,cutout,x+2,y+3,w-4,2);
+      rect(ctx,ink,x+w/2-1,y+3,2,2);
     }
     for(const {x,y,w,h} of cover) rect(ctx,muted,x,y,w-1,h-1);
     for(const {x,y,w,h} of bolts) rect(ctx,rose,x,y,w,h);
-    if(shot) rect(ctx,pale,shot.x,shot.y,shot.w,shot.h);
+    if(shot) rect(ctx,ink,shot.x,shot.y,shot.w,shot.h);
     rect(ctx,muted,0,shipY+6,width,2);
     if(invulnerable<=0 || Math.floor(invulnerable*12)%2===0) {
       diamond(ctx,gold,x,shipY-4,11);
       rect(ctx,gold,x-10,shipY-3,20,5);
-      rect(ctx,dark,x-2,shipY-6,4,4);
+      rect(ctx,cutout,x-2,shipY-6,4,4);
     }
   }
   return game;
@@ -448,7 +461,6 @@ const modules=[
   [[1,0],[2,0],[0,1],[1,1]],
   [[0,0],[1,0],[1,1],[2,1]],
 ];
-const finishes=[gold,cold,rose,'#a3abbc','#aab98e','#bd9eb5','#8fa9c2'];
 
 function stack({english=false}={}) {
   const columns=10, rows=20, hidden=2;
@@ -532,17 +544,18 @@ function stack({english=false}={}) {
       if(lock>=.42) settle();
     } else if(resets<12) lock=0;
   }
-  function draw(ctx) {
-    grid(ctx);
+  function draw(ctx, theme=arcadePalettes.dark) {
+    const {pieces,stackBorder,stackEmpty,cutout,ink}=theme;
+    grid(ctx,theme);
     const size=10,left=130,top=8;
-    rect(ctx,'#293c46',left-2,top-2,columns*size+4,rows*size+4);
+    rect(ctx,stackBorder,left-2,top-2,columns*size+4,rows*size+4);
     function tile(x,y,id,outline=false) {
       if(outline) {
-        ctx.strokeStyle=finishes[id];
+        ctx.strokeStyle=pieces[id];
         ctx.strokeRect(x+2,y+2,size-4,size-4);
       } else {
-        rect(ctx,id<0?'#192a33':finishes[id],x+.5,y+.5,size-1,size-1);
-        if(id>=0) rect(ctx,dark,x+2,y+3,5,1);
+        rect(ctx,id<0?stackEmpty:pieces[id],x+.5,y+.5,size-1,size-1);
+        if(id>=0) rect(ctx,cutout,x+2,y+3,5,1);
       }
     }
     function show({id,tiles,x,y},outline=false) {
@@ -555,7 +568,7 @@ function stack({english=false}={}) {
       for(let col=0;col<columns;col++) tile(left+col*size,top+row*size,board[row+hidden][col]);
     show(land(),true);
     show(piece);
-    ctx.fillStyle=pale;
+    ctx.fillStyle=ink;
     ctx.font='11px system-ui';
     ctx.fillText(english?'HOLD':'暂存',48,53);
     ctx.fillText(english?'NEXT':'下一个',266,53);

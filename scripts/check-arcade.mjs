@@ -96,6 +96,19 @@ try {
   await pick('runner');
   await desktop.waitForTimeout(400);
   assert.equal(await score(desktop).textContent(),'距离 0');
+  const canvasBackground = () => board(desktop).evaluate(canvas=>
+    [...canvas.getContext('2d').getImageData(1,1,1,1).data]);
+  assert.deepEqual(await canvasBackground(),[17,30,40,255]);
+  await desktop.locator('.system-nav .settings-button').click();
+  await desktop.locator('[data-color-theme=light]').click();
+  await desktop.waitForFunction(()=>{
+    const ctx=document.querySelector('#archive-arcade canvas').getContext('2d');
+    return [...ctx.getImageData(1,1,1,1).data].join(',')==='244,241,234,255';
+  });
+  assert.equal(await score(desktop).textContent(),'距离 0');
+  await desktop.locator('[data-color-theme=dark]').click();
+  await desktop.locator('.settings-modal [data-action=close-modal]').click();
+  assert.deepEqual(await canvasBackground(),[17,30,40,255]);
   await dialog.getByRole('button',{name:'继续',exact:true}).click();
   await desktop.waitForFunction(()=>/距离 [1-9]/.test(document.querySelector('[data-score]').textContent));
   await dialog.locator('[data-arcade-action=action]').click();

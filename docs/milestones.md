@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.22.12](https://github.com/X-Believer/GameDevXLib/tree/v5.22.12)**　统一配乐循环图标和磁带导航箭头的样式。浅色主题适配移动浏览器自动变暗，小游戏画布随站内主题换色。
+
 **[v5.22.11](https://github.com/X-Believer/GameDevXLib/tree/v5.22.11)**　07 的双卷轴与 U 形带路、08 的双组翅片与散热接头接入速览、拆解和重组。
 
 **[v5.22.10](https://github.com/X-Believer/GameDevXLib/tree/v5.22.10)**　按概念图细化九款磁带的轮廓、加工槽和装配层次。清晰盖板与近景镜头让加工细节在 360° 中更易辨认。
