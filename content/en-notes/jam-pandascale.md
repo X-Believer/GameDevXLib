@@ -1,5 +1,5 @@
 ---
-title: How can two platforms and a panda with no brakes make a score game?
+title: "How Two Platforms and a Non-Stop Panda Carry a Score-Attack Game"
 subtitle: The player shapes the terrain while speed, coin color, and two platform slots determine what a route is worth.
 kind: Jam 作品分析
 group: GMTK 2024
@@ -18,16 +18,26 @@ sources:
   url: https://itch.io/jam/gmtk-2024/results
 ---
 
-## Turn the world around the character
+<span id="turn-the-world-around-the-character" aria-hidden="true"></span>
 
-The panda rolls forward automatically. Drag to build a platform and use the wheel to resize it. Only two can exist at once, and shrinking one too thin makes it disappear. A coin’s score depends on collection speed. Red coins accelerate the panda and blue coins slow it. A seemingly safer platform can therefore cost points. [Creator’s game page](https://colisan.itch.io/that-time-i-got-reincarnated-as-a-panda-a-h-t-c-c-b-r-a-o-b-t-s-p)
+## Letting the Terrain Drive Turning and Pace
 
-## Why watch exactly two platforms?
+In this game, the panda rolls forward on its own. Instead of steering the character directly, the player drags the mouse to build platforms in its path and scrolls the wheel to resize them. At most two platforms can exist on screen at the same time, and shrinking one too thin causes it to vanish.
 
-Suppose one platform still supports the panda and the other is already in place before the next coin. There is no slot left to build farther ahead. Shrinking the first platform frees a slot but might drop the panda early. The limit turns attention from the distant destination to the moment the current support has finished its job. More speed shortens that decision window and raises a coin’s value.
+Built on top of those two inputs, the scoring system ties points directly to momentum: each coin’s value depends on the panda’s speed at the moment of collection, with red coins accelerating the character and blue coins slowing it down. Choosing a layout that feels safer can therefore dampen that momentum and cost the player higher points. [Creator’s game page](https://colisan.itch.io/that-time-i-got-reincarnated-as-a-panda-a-h-t-c-c-b-r-a-o-b-t-s-p)
 
-## Use footage to explain a score difference
+<span id="why-watch-exactly-two-platforms" aria-hidden="true"></span>
 
-Have two testers record three passes through the same coins. Log entry speed, number of coins, whether the panda was squeezed between platforms, and which platform disappeared first. A better score could mean collecting the same coins faster or simply collecting more. Those explanations suggest different level changes. The creator provides a quick restart for short comparisons.
+## Why a Two-Platform Cap Shifts Player Attention
 
-The game ranked first in Overall in 2024. [Category results](https://itch.io/jam/gmtk-2024/results)
+Suppose the first platform is currently carrying the panda forward while the second is already positioned just ahead of the next coin. In that state, there is no slot left to build farther down the course.
+
+To place a new platform ahead, the player might shrink the first one to free up a slot, yet doing so while the panda still relies on that support risks dropping the character early. This two-platform limit shifts attention away from simply plotting a distant destination and focuses it on the exact moment the current support has finished its job. Higher speed shrinks that decision window even further while raising the score value of every coin along the way.
+
+<span id="use-footage-to-explain-a-score-difference" aria-hidden="true"></span>
+
+## Using Short-Run Footage to Explain Score Gaps
+
+To diagnose how runs diverge under these rules, we recommend having two testers record three passes through the same coin section and log four details per run: entry speed, total coins collected, whether the panda was squeezed between platforms, and which platform disappeared first.
+
+A higher score on the same stretch can stem from two very different causes—either collecting the same set of coins at a higher speed, or simply collecting more coins—and those explanations point toward different level adjustments. Notably, the creator provides a dedicated quick restart that fits this kind of short-loop comparison well, and the game went on to rank first in Overall in 2024. [Category results](https://itch.io/jam/gmtk-2024/results)
