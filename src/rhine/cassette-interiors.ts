@@ -326,67 +326,100 @@ const buildInterior: Record<InteriorStyle, (model: Insert) => void> = {
   },
   "punched-tape": model => {
     const tape = new THREE.Path();
-    tape.moveTo(-1.78, 2.68);
-    tape.lineTo(1.53, 2.68);
-    tape.quadraticCurveTo(1.98, 2.68, 1.56, 2.47);
-    tape.lineTo(-1.48, 1.06);
-    tape.quadraticCurveTo(-1.97, 0.80, -1.48, 0.79);
-    tape.lineTo(1.75, 0.79);
+    tape.moveTo(-1.31, 2.07);
+    tape.lineTo(-1.31, 1.55);
+    tape.absarc(-0.90, 1.55, 0.41, Math.PI, Math.PI * 1.5);
+    tape.lineTo(0.90, 1.14);
+    tape.absarc(0.90, 1.55, 0.41, Math.PI * 1.5, Math.PI * 2);
+    tape.lineTo(1.31, 2.07);
     const holes: Point[][] = [];
-    for (let i = 0; i < 16; i++) {
-      const x = -1.59 + i * 0.195;
-      holes.push(rectangle(x, 2.75, 0.079, 0.069, 0.009));
-      holes.push(rectangle(x + 0.10, 0.72, 0.079, 0.069, 0.009));
+    // Cut the sprocket holes on the outside of the same path, including the corners.
+    for (let i = 1; i <= 24; i++) {
+      const t = i / 25;
+      const point = tape.getPointAt(t);
+      const tangent = tape.getTangentAt(t);
+      holes.push(rectangle(
+        point.x + tangent.y * 0.071, point.y - tangent.x * 0.071,
+        0.08, 0.061, 0.009, Math.atan2(tangent.y, tangent.x),
+      ));
     }
-    for (let i = 0; i < 14; i++) {
-      const t = (i + 1) / 15;
-      holes.push(rectangle(THREE.MathUtils.lerp(-1.48, 1.56, t), THREE.MathUtils.lerp(1.06, 2.47, t) + 0.060, 0.078, 0.062, 0.008, 0.43));
+    model.plate("medium", alloy, outline(tape, 0.284, 84), 0.014, 0.044, holes, 0.009);
+    model.plate("medium", dark, outline(tape, 0.054, 76, 0.037), 0.060, 0.009, [], 0.003);
+
+    for (const side of [-1, 1]) {
+      const pod = side * 1.31;
+      const roller = side * 0.90;
+      model.plate("guides", dark, rectangle(pod, 2.20, 1.13, 1.00, 0.169), 0.006, 0.067, [], 0.022);
+      model.plate("guides", alloy, rectangle(pod, 2.22, 1.00, 0.86, 0.133), 0.066, 0.046,
+        [circle(pod, 2.22, 0.31, 36)], 0.022);
+      model.turned("guides", machined, pod, 2.22, [
+        [0.103, 0.041], [0.286, 0.041], [0.291, 0.092], [0.26, 0.123],
+        [0.205, 0.123], [0.181, 0.100], [0.13, 0.100], [0.103, 0.12],
+      ], 42);
+      screw(model, "guides", pod, 2.22, 0.089, 0.102, brass);
+      // Inner mounting screws and a dark mouth where the tape enters the housing.
+      screw(model, "guides", pod - side * 0.36, 2.46, 0.04, 0.124);
+      model.plate("guides", dark, rectangle(pod, 1.817, 0.33, 0.066, 0.016), 0.126, 0.013);
+      model.turned("guides", alloy, roller, 1.55, [
+        [0.060, 0.021], [0.246, 0.021], [0.268, 0.048], [0.252, 0.102],
+        [0.215, 0.115], [0.091, 0.115], [0.060, 0.090],
+      ], 40);
+      screw(model, "guides", roller, 1.55, 0.065, 0.108);
     }
-    model.plate("medium", dark, outline(tape, 0.255, 104), 0.018, 0.047, holes, 0.009);
-    for (const edge of [-0.113,0.113]) {
-      model.plate("medium", alloy, outline(tape, 0.012, 86, edge), 0.065, 0.007, [], 0.002);
-    }
-    model.plate("guides", brass, [[1.24,2.77],[1.64,2.77],[1.88,2.52],[1.88,2.13],[1.72,2.13],
-      [1.72,2.46],[1.58,2.61],[1.24,2.61]], 0.021, 0.076, [], 0.021);
-    for (const [x, y] of [[-1.77, 2.68], [1.63, 2.58], [-1.59, 0.92], [1.77, 0.79]]) {
-      model.turned("guides", alloy, x!, y!, [
-        [0.07,0.02],[0.165,0.02],[0.18,0.044],[0.18,0.110],[0.147,0.143],[0.087,0.143],[0.07,0.110],
-      ], 22);
-      screw(model, "guides", x!, y!, 0.073, 0.134, machined);
-    }
-    head(model, 0.10, 1.77, 0.20, 0.64);
+    model.plate("read-head", dark, rectangle(0, 1.13, 0.91, 0.47, 0.081), 0.061, 0.045, [], 0.018);
+    head(model, 0, 1.13, 0, 0.72);
   },
   "heat-fins": model => {
-    for (const [start, end, y, count] of [[-1.86, -0.25, 0.91, 4], [-0.25, 1.82, 0.91, 5]]) {
-      for (let i = 0; i < count!; i++) {
-        const row = y! + i * 0.39;
-        const vane = model.plate("medium", alloy, [
-          [start!, row + 0.32], [end!, row + 0.32], [end! - 0.13, row + 0.11],
-          [end! - 0.20, row + 0.055], [start! + 0.15, row + 0.055], [start!, row + 0.12],
-        ], 0.053, 0.021, [], 0.018);
-        const edge = model.plate("medium", machined, [
-          [start! + 0.11, row + 0.088], [end! - 0.166, row + 0.088],
-          [end! - 0.20, row + 0.055], [start! + 0.15, row + 0.055],
-        ], 0.079, 0.007, [], 0.003);
-        // Forward shear puts the folded lip nearer the cover and its root deeper in the stack.
-        const slope = new THREE.Matrix4().set(
-          1, 0, 0, 0,
-          0, 1, 0, 0,
-          0, -0.42, 1, 0.42 * (row + 0.22),
-          0, 0, 0, 1,
-        );
-        vane.applyMatrix4(slope);
-        edge.applyMatrix4(slope);
-        model.plate("medium", dark, rectangle((start! + end!) / 2 - 0.02, row + 0.002, end! - start! - 0.21, 0.082, 0.02),
-          0.027, 0.027, [], 0.009);
-      }
+    const left: Point[] = [[-1.92,0.76],[-1.72,0.58],[-0.38,0.78],[-0.14,1.12],[-0.30,2.70],[-1.62,2.56],[-1.90,2.30]];
+    const right: Point[] = [[0.19,1.25],[0.45,0.93],[1.69,1.08],[1.94,1.38],[1.94,2.80],[1.67,3.01],[0.38,2.81],[0.19,2.48]];
+    const leftOpening: Point[] = [[-1.76,0.86],[-1.64,0.74],[-0.48,0.92],[-0.30,1.16],[-0.44,2.54],[-1.54,2.40],[-1.74,2.23]];
+    const rightOpening: Point[] = [[0.35,1.30],[0.52,1.09],[1.62,1.23],[1.79,1.44],[1.79,2.72],[1.62,2.85],[0.48,2.68],[0.35,2.43]];
+    // The open chassis supports the fin stacks while leaving them legible in the front exploded view.
+    model.plate("guides", dark, left, -0.016, 0.043, [leftOpening], 0.022);
+    model.plate("guides", dark, right, -0.016, 0.043, [rightOpening], 0.022);
+    model.plate("guides", alloy, [[-1.85,0.76],[-1.72,0.64],[-0.37,0.84],[-0.25,1.06],[-0.46,1.03],[-1.74,0.82]], 0.035, 0.045, [], 0.017);
+    model.plate("guides", alloy, [[0.31,2.68],[0.43,2.91],[1.68,3.07],[1.84,2.92],[1.67,2.88],[0.48,2.73]], 0.035, 0.045, [], 0.017);
+    for (const [x, y] of [[-1.74,0.77],[-0.42,0.95],[0.52,2.82],[1.66,2.98]]) {
+      screw(model, "guides", x!, y!, 0.052, 0.087);
     }
-    model.plate("guides", dark, rectangle(0,0.78,3.81,0.25,0.035), 0.007, 0.075,
-      [rectangle(0,0.78,3.62,0.105,0.015)], 0.016);
-    model.plate("guides", alloy, rectangle(1.79,1.68,0.105,1.86,0.027), 0.013, 0.061);
-    model.plate("read-head", dark, rectangle(-0.25,1.77,0.258,2.12,0.084), 0.063, 0.039, [], 0.024);
-    model.plate("read-head", brass, rectangle(-0.25,1.77,0.18,2.03,0.058), 0.104, 0.041, [], 0.019);
-    for (const y of [0.84, 2.70]) screw(model, "read-head", -0.25, y, 0.067, 0.143, alloy);
+
+    function fin(x: number, bottom: number, top: number, width: number, lean: number) {
+      const edge = width / 2;
+      const midline = (y: number) => x + lean * (y - bottom);
+      const vertex = (dx: number, y: number): Point => [midline(y) + dx, y];
+      const blade = model.plate("medium", alloy, [
+        vertex(-edge + 0.045, bottom), vertex(edge - 0.02, bottom + 0.09),
+        vertex(edge, top - 0.14), vertex(edge - 0.054, top),
+        vertex(-edge + 0.045, top - 0.043), vertex(-edge, bottom + 0.18),
+      ], 0.055, 0.055, [], 0.023);
+      const lip = model.plate("medium", machined, [
+        vertex(edge - 0.079, bottom + 0.17), vertex(edge - 0.039, bottom + 0.19),
+        vertex(edge - 0.036, top - 0.14), vertex(edge - 0.077, top - 0.052),
+      ], 0.128, 0.015, [], 0.006);
+      // A shallow face angle gives each fin a broad highlight next to a dark channel.
+      const slope = new THREE.Matrix4().set(
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0.13, -0.13 * lean, 1, -0.13 * (x - lean * bottom),
+        0, 0, 0, 1,
+      );
+      blade.applyMatrix4(slope);
+      lip.applyMatrix4(slope);
+    }
+    for (let i = 0; i < 5; i++) {
+      fin(-1.69 + 0.293 * i, 0.87 + 0.053 * i, 2.43 + 0.057 * i, 0.207, -0.045);
+    }
+    for (let i = 0; i < 4; i++) {
+      fin(0.45 + 0.335 * i, 1.23 + 0.061 * i, 2.66 + 0.058 * i, 0.253, 0.078);
+    }
+    const coupling = [[-0.52,1.58],[-0.45,1.82],[-0.14,1.99],[0.12,1.99],
+      [0.45,2.22],[0.61,2.07],[0.55,1.86],[0.19,1.61],[-0.10,1.61],[-0.38,1.43]] as Point[];
+    model.plate("read-head", dark, coupling, 0.088, 0.044, [], 0.016);
+    model.plate("read-head", brass, [[-0.42,1.64],[-0.33,1.75],[-0.12,1.89],[0.10,1.89],
+      [0.44,2.11],[0.49,2.03],[0.16,1.80],[-0.09,1.80],[-0.39,1.54]], 0.143, 0.014, [], 0.008);
+    for (const [x, y] of [[-0.39,1.64],[0.45,2.03]]) {
+      screw(model, "read-head", x!, y!, 0.047, 0.142, alloy);
+    }
   },
   "split-optics": model => {
     for (const end of [0.92, 1.68, 2.44]) {

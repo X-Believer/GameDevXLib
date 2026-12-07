@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.22.11](https://github.com/X-Believer/GameDevXLib/tree/v5.22.11)**　07 的双卷轴与 U 形带路、08 的双组翅片与散热接头接入速览、拆解和重组。
+
 **[v5.22.10](https://github.com/X-Believer/GameDevXLib/tree/v5.22.10)**　按概念图细化九款磁带的轮廓、加工槽和装配层次。清晰盖板与近景镜头让加工细节在 360° 中更易辨认。
 
 **[v5.22.9](https://github.com/X-Believer/GameDevXLib/tree/v5.22.9)**　九款程序化磁带内构件共用现有外壳。按档案 ID 与固定种子分配样式，速览和拆解保持一致。读头、导向件与介质有独立的拆解层。
