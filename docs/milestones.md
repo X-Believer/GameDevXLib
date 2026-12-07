@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.25.1](https://github.com/X-Believer/GameDevXLib/tree/v5.25.1)**　建立 Gemini 档案翻新流程，发布首两篇双语改写。
+
 **[v5.23.4](https://github.com/X-Believer/GameDevXLib/tree/v5.23.4)**　统一桌面初始页与磁带页的设置图标表现。
 
 **[v5.23.3](https://github.com/X-Believer/GameDevXLib/tree/v5.23.3)**　统一手机横屏的设置图标。共用设置控件，拆分阅读导航与音乐播放职责，并减少搜索与主题过渡的重复工作。
