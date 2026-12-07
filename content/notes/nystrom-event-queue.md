@@ -16,31 +16,35 @@ sources:
 related: ["gdc-2022-knockout-city","audio-quarles-ducking","ue-gameplay-timer-cadence"]
 ---
 
-玩家切换菜单，界面理应轻响一声。若这行调用恰好触发从磁盘载入音效，光标也可能跟着卡住。这是 Bob Nystrom 在《Game Programming Patterns》里选择音频作为事件队列案例的起点。换成队列之后，菜单能先返回。但另一件事变得微妙：音响系统越晚处理两次请求，它们反而越有机会被合成一次。[作者提出的三个问题](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#say-what) · [原文合并小节](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#aggregating-requests)
+玩家在界面里切换菜单选项，光标理应干脆地轻响一声。但如果这行播音代码恰好触发了从磁盘加载音效资源，整个操作响应就可能跟着卡顿一下。这正是 Bob Nystrom 在《Game Programming Patterns》里挑选音频系统作为事件队列入门案例的起点。引入事件队列解耦之后，菜单逻辑不用等播放完成就能立刻返回，但一个直觉之外的副作用随之出现：音响系统在后台处理队列的速度越快，连续发出的两次同类请求反而越容易真正响出两声；反而是消费得越晚，它们越有机会被合并成一次播放。[作者提出的三个问题](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#say-what) · [原文合并小节](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#aggregating-requests)
 
-**阅读依据**　已读完作者仓库中包含示例代码的排印版整章，从意图、动机到对象所有权与延伸阅读，并对照同一提交的 C++ 源文件。下面用原书的字段和控制流解释设计，末尾可运行的容量试验采用本站自定的拒收政策。[作者书稿](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown) · [作者代码](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h)
+本文的分析建立在阅读作者仓库中排印版完整章节（涵盖设计意图、演进动机、对象所有权及延伸阅读）并对照同一提交下 C++ 源码的基础上。下文将直接沿用原书的数据字段与控制流来拆解这一机制，并在文末给出一个结合本站自定拒收策略的可运行容量试验。[作者书稿](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown) · [作者代码](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h)
+
 
 ## 菜单交出去的究竟是什么？
 
-书中的同步实现接收音效 ID 和音量，加载音效资源，寻找可用声道，再启动播放。改造后的 `playSound()` 将两个**值**写入待处理记录 `PlayMessage`。音频系统稍后在 `update()` 使用记录中的 ID 查资源、找声道。当调用返回时，玩法层只知道自己提出了请求。只有消费端掌握何时有条件执行。这样也让“同一批里还有哪些声音待播”变成一个能回答的问题。[请求记录与更新](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#sample-code) · [从队首选择声道](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L245-L257)
+在最初的同步方案里，播放调用必须当场接收音效 ID 和音量，接着完成资源加载、寻找空闲声道并启动硬件播放。改用异步队列后，`playSound()` 的职责被大幅收窄，它仅仅把这两个数值打包写进一条名为 `PlayMessage` 的待处理记录，随后便直接返回；音频系统则等到稍后执行 `update()` 时，再凭记录里的 ID 去检索资源并分配声道。对玩法层而言，函数返回只代表“播放请求已经提交”，唯有消费端才掌握何时具备实际的执行条件，而这也顺带让“同一批队列里还有哪些声音正在排队”成了一个可以在运行期直接查询的问题。[请求记录与更新](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#sample-code) · [从队首选择声道](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L245-L257)
 
-这两个字段没有保存整段波形、发声者的位置或指向场景对象的引用。对于菜单提示，ID 和音量已经够用。设想另一个需求：展厅里的钟敲响后，展台会移动，音响系统下一帧才处理它。如果要在敲钟的原位置播放，就在入队时复制当时的坐标。如果声音理应跟着移动的钟走，则携带可再次查找的标识，并约定钟消失后怎么办。两种行为都合理，单靠一个通用的“播放声音”消息无法替设计者挑选。书中用世界在事件处理前已变化的例子说明这个问题，钟是本站的类比。[世界状态可能改变](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#the-state-of-the-world-can-change-under-you) · [消息的生命周期](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#what-is-the-lifetime-of-the-objects-in-the-queue)
+值得注意的是，`PlayMessage` 里的这两个字段既不包含完整的波形数据，也没有记录发声体的空间坐标或指向场景对象的引用。对于无方位的界面菜单提示，只有 ID 和音量已经完全够用。但如果换一个更复杂的场景：假设展厅里有一口钟敲响后，承载它的展台随即开始移动，而音响系统直到下一帧才从队列取出这条消息。此时设计师必须做出明确取舍：若希望声音留在敲钟瞬间的原位响起，就得在入队当下把当时的坐标一并复制进去；若希望声音跟随移动中的展台走，消息里就必须携带能够重新定位目标的标识，同时还要预先约定好“万一钟在播放前被销毁该如何处理”。这两种表现各有道理，单靠一条通用的“播放声音”消息无法替团队自动做决定。原书正是通过“世界状态在事件处理前已经发生变化”的案例来剖析这一矛盾，而这里的展厅铜钟则是本站为方便理解所设的类比。[世界状态可能改变](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#the-state-of-the-world-can-change-under-you) · [消息的生命周期](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#what-is-the-lifetime-of-the-objects-in-the-queue)
+
 
 ## 不要把最后一个空格算成容量
 
-作者先用数组暂存整批请求，随后改成能逐条取出的环形缓冲。`head` 指向最老的请求，`tail` 指向下一次写入位置。两者相等被约定为空。如果推进一次写指针就会碰上读指针，则当前已满。源文件这一版的数组有 16 格，按该判定最多容纳 **15 条待播请求**。[环形缓冲说明](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#a-ring-buffer) · [容量、指针及满队列断言](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L225-L241)
+为了避免整批搬运数据的开销，作者先用普通数组暂存批量请求，随后将其改造成支持逐条取出的环形缓冲区。在这个结构中，`head` 指针始终指向当前最老的那条待播请求，`tail` 指针则指向下一次写入的空位。当 `head` 与 `tail` 相等时，队列被约定为空状态；而如果把写指针向前推进一格就会撞上读指针，队列便判定为已满。源文件这一版的底层数组一共开了 16 个槽位，按照这套判满规则，它实际最多只能容纳 15 条待播请求，必须留出一个空格来区分“全空”与“全满”。[环形缓冲说明](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#a-ring-buffer) · [容量、指针及满队列断言](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L225-L241)
 
-满队列和没有声道是两种情况。前者发生在生产端，书中用断言检查边界，另提到需要时可扩容，未给出演示代码在发布版本中的拒收、覆盖或重试政策。后者发生在消费端，发现没有空声道便返回，读指针还留在原处。这条最老请求会挡在后续请求前面。向玩法程序员承诺“入队成功”时，不能顺带承诺它已经播出。[扩容讨论](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#a-ring-buffer) · [检查声道后何时推进 head](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L245-L257)
+在实际运行中，“队列已满”和“没有可用声道”是发生在两端的不同状况。前者出现在生产端，原书示例代码通过断言直接检查容量边界，并在正文中提到工程上可以按需扩容，但并未针对发布版本给出具体的拒收、覆盖或重试策略。后者则发生在消费端：当音频系统取出请求却发现硬件上没有空声道时，它会直接中止本次处理并返回，同时把读指针留在原地不动。这意味着这条最老的未播请求会一直挡在队列最前面，阻塞后续所有请求。因此，架构上向玩法程序员承诺“入队成功”时，绝不能顺带让人误以为声音已经播了出去。[扩容讨论](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#a-ring-buffer) · [检查声道后何时推进 head](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L245-L257)
+
 
 ## “重复”由哪个时间窗口决定？
 
-书中的合并条件是 **相同 SoundId 已经在等待队列里**。生产端扫描仍待处理的项目，命中时把已有音量更新为两次请求的较大值，保留这一项原来的位置。这样先来的弱提示可以被后来的强提示抬高，稍后再来的弱提示也不会把它压低。若先来的请求已被取走，下一次同 ID 就是新项目。决定边界的是消费进度，未必恰好是一个游戏帧。[作者对合并窗口的说明](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#aggregating-requests)
+回到开头那个“响一次还是响两次”的问题，原书给出的合并条件非常直接：只要队列里已经躺着一条相同 `SoundId` 的待播请求，就算重复。每当新请求到来，生产端就会扫描当前尚未被取走的排队项目；一旦命中同 ID，它不会追加新条目，而是把已有条目的音量更新为新旧两次请求中的较大值，同时保持该条目在队列里的原始排队位置不变。这套策略确保了先发出的弱提示能被紧随其后的强提示抬高音量，而稍后再来的弱提示也不会把已经抬高的音量压下去。反之，只要先前的请求已经被消费端取走，哪怕下一毫秒又来一个相同 ID，在队列看来也是一条全新的独立项目。由此可见，决定两次请求是否算“重复”的时间窗口，完全取决于消费端的推进进度，它未必刚好对齐一个游戏帧的时长。[作者对合并窗口的说明](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#aggregating-requests)
 
-这里有个读示例代码时值得核对的细节。书稿明确说明取较大值。配套头文件里用于展示片段的 `max(a, b)` 却只返回第一个参数，而且“没有命中时如何入队”用注释代替。直接把这份教学片段当成完整实现，会让后来一个较轻的提示覆盖较响的请求。下面的试验使用 Python 的实际 `max` 来验证书中描述的语义。[示例桩与省略处](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L286-L305)
+不过在翻阅配套源码时，有一个极易踩坑的实现细节值得核对。原书正文明确写明合并时应当取两次音量的较大值，但配套头文件为了演示片段而写的辅助函数 `max(a, b)` 却只直接返回了第一个参数，并且把“未命中同类项时如何入队”的逻辑用注释一笔带过了。如果读者直接把这份教学片段当成完整生产代码照搬，就会导致后来一个较轻的提示反而覆盖掉前面较响的请求。为了准确验证原书正文描述的合并语义，下文的可复算试验采用了 Python 内置的真实 `max` 函数。[示例桩与省略处](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/code/cpp/event-queue.h#L286-L305)
+
 
 ## 可复算的小试验：同一串请求，两次消费时机
 
-把环形数组缩成三格，因此最多等待两项。音量是只用于比较的整数。本站给满载情形定一条明确政策：如果同 ID 仍待播，照常合并。如果已满且来了新 ID，就拒收并记下它。为便于阅读，下面用 Python 3.7 及以上保留插入顺序的字典表示待播项目。试验只模拟顺序和容量。
+为了把现象压缩到肉眼一眼能看清的规模，我们把环形数组缩小到只有 3 个槽位，按留一格判满的规则，队列里最多同时允许 2 条请求等待。试验中的音量简化为仅供大小比较的整数，同时本站为满载状态补充了一条明确的处理政策：新请求到达时，若队列中已有同 ID 待播则照常原位合并；若队列已满且来的是新 ID，则直接拒收并记录下来。为方便阅读，下面使用 Python 3.7 及以上版本默认保留插入顺序的字典来模拟排队状态，整个脚本只关注入队顺序与容量边界。
 
 ```python
 def simulate(play_first):
@@ -62,11 +66,13 @@ def simulate(play_first):
     return played + list(pending.items()), refused
 ```
 
+对比仅改变消费时机后的两组输出结果：
+
 | 消费时机 | 最终依次播放 | 被拒收 |
 | --- | --- | --- |
 | `simulate(False)`，收齐五条再播 | 钟 9、门 2 | 灯 |
 | `simulate(True)`，先播掉第一声钟，再收其余请求 | 钟 4、门 2、钟 9 | 灯 |
 
-第一轮第三条请求到达时队列已经满了，但钟仍待播，能够原位从 4 提升到 9。第二轮第一声钟已经播完，门先占了一格，后来那声钟只能排到门后面。若项目要求“两次独立操作必须各有一次听觉反馈”，就要重新定义哪些事件允许合并。仅换一个更大的缓冲区，改变不了合并的意义。
+观察第一轮运行：当第三条请求 ("钟", 9) 到达时，队列里已经装了“钟”和“门”两项，处于满载状态；但由于“钟”仍在等待队列中，它成功触发了原位合并，音量从 4 提升到 9，后续的 ("钟", 3) 也被一并吸收，只有新来的“灯”因没有空位遭到拒收。再看第二轮：由于消费端在第一条请求刚入队后就立刻取走并播出了 ("钟", 4)，队列随即腾出空位，“门”先占住了第一格，等后面那条 ("钟", 9) 再来时，前一声钟早已不在队列里，它只能作为一条新事件老老实实排到“门”的后面，最终让“钟”前后响了两次。如果项目需求明确要求“两次独立操作必须各自给出一次完整的听觉反馈”，开发者就必须从源头重新定义哪些事件允许合并，单纯把缓冲区容量调大并不能改变合并机制本身的语义。
 
-在 UE 里复现时，可以先在同一个游戏线程的两个显式阶段运行这五条输入，分别记下请求、合并、拒收和播放的时刻。引入工作线程后，还要单独解决并发保护。作者在该章只讨论了线程间交接需要的条件。与《Knockout City》对照，McEvoy 关心同一事件内谁能看见跨组件待提交的写入。Nystrom 这里决定的是服务稍后取走哪些请求，以及取走前哪些请求算同一件事。[原书的线程交接讨论](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#spanning-threads) · [站内《Knockout City》精读](/notes/gdc-2022-knockout-city/)
+如果要在 Unreal Engine 里复现并观察这一过程，可以先在同一个游戏线程的两个显式阶段里依次喂入这五条测试输入，并分别打点记录每条请求入队、合并、拒收与实际播放的时间戳。一旦后续引入独立的工作线程来消费音频队列，就必须额外解决多线程并发访问的同步保护问题——原书在这一章里仅讨论了线程间安全交接所需满足的前提条件。顺带一提，若将此处的思路与《Knockout City》的架构实践作个对照，McEvoy 关注的是在同一个事件推进周期内，谁能够看见跨组件待提交的写入状态；而 Nystrom 在这里解决的则是消费服务稍后究竟要取走哪些请求，以及在被取走之前，哪些连续请求应当被算作同一件事。[原书的线程交接讨论](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/event-queue.markdown#spanning-threads) · [站内《Knockout City》精读](/notes/gdc-2022-knockout-city/)

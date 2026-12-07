@@ -1,5 +1,5 @@
 ---
-title: "FPS Multiplayer | Weapon switching and award queues"
+title: "FPS Multiplayer | Networked Weapon Switching and Award Queue"
 subtitle: "Coordinate first- and third-person weapon switching, and carry multiple elimination awards in a bitmask."
 kind: "项目索引"
 group: "作品集"
@@ -11,13 +11,19 @@ sources: [{"label":"Learning_FPSMultiplayer","url":"https://github.com/X-Believe
 related: ["shuyang-projects","fps-equip-notify-interrupt","fps-award-mask-queue","fps-reserve-by-item-type"]
 ---
 
-In a multiplayer FPS, the local player and observers see different weapon-switch animations, but they need to agree on the equipped weapon. This UE5 C++ course project puts the switching flow in a Combat Component. Its award pipeline tackles a different presentation problem when one elimination earns several awards at once.
+In a multiplayer FPS, the local player and observers watch weapon-switch animations from different perspectives, yet every participant still needs to agree on the final equipped weapon. This UE5 C++ course project encapsulates the weapon-switching flow inside a Combat Component, while its award pipeline tackles a separate presentation challenge: sequencing HUD notifications when a single elimination triggers multiple awards at once.
 
-## Coordinating state and presentation
 
-The owning client starts a first-person montage and sends a server RPC. The server multicasts to the other participants. An animation notify reaches the equip logic, making an interrupted montage a useful way to check the relationship between animation, weapon state, and HUD. On the award side, the server combines conditions in a 16-bit mask. The client decodes the flags into individual awards and enqueues their presentation. Flag positions identify awards, while the queue controls how they appear.
 
-## Résumé highlights
+## Coordinating State and Presentation
+
+When switching weapons, the owning client begins by playing a first-person montage and sending a server RPC, prompting the server to multicast the action to the remaining participants. Because the actual equip logic executes when an animation notify fires, an interrupted montage serves as a practical checkpoint to verify whether the animation, weapon state, and HUD stay aligned.
+
+On the award side, the architecture separates scoring state from visual feedback. When one elimination meets multiple conditions, the server combines them into a 16-bit mask. Upon receiving the mask, the client decodes the flags into individual awards and enqueues their presentation. In this flow, bit positions identify which awards were earned, whereas the client-side queue governs the order in which they appear on screen.
+
+
+
+## Résumé Highlights
 
 - Implemented networked weapon cycling in UE5 C++ using local montages, server RPCs, multicast, and animation notifies.
 - Packed multiple elimination awards into a bitmask and used a client-side queue to sequence HUD feedback independently of scoring.
