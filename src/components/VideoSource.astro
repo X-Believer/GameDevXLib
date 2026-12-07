@@ -1,45 +1,108 @@
 ---
 import { isEnglish } from '../lib/paths.js';
-const {video, development=false}=Astro.props;
+const { video, development = false, recordings = [] } = Astro.props;
+const featured = recordings[0] ?? video;
+const watchUrl = id => 'https://www.youtube.com/watch?v='+id;
 const label=development ? (isEnglish ? 'Watch the developers discuss the game' : '观看开发者讲解') :
   (isEnglish ? 'Watch the talk' : '观看讲演录像');
 ---
-<details class="screening" data-pagefind-ignore>
-  <summary><span aria-hidden="true">▷</span> {label} <small>{video.channel} · YouTube</small></summary>
-  <p lang="en">{video.title}</p>
-  <button type="button" disabled data-video={video.id}>加载 YouTube 播放器</button>
-  <a href={'https://www.youtube.com/watch?v='+video.id}>在 YouTube 观看 ↗</a>
+<details class:list={['screening', { 'recording-browser': recordings.length }]} open={recordings.length > 0} data-pagefind-ignore>
+  <summary><span aria-hidden="true">▷</span> {label} <small data-channel>{featured.channel} · YouTube</small></summary>
+  {recordings.length > 0 && <label class="recording-select">
+    {isEnglish ? 'Choose a recording' : '选择演讲录像'}
+    <select data-recording>
+      {recordings.map(entry => <option value={entry.id} data-title={entry.title} data-channel={entry.channel} data-href={entry.href}>
+        {entry.year} · {entry.noteTitle}
+      </option>)}
+    </select>
+  </label>}
+  <p lang="en" data-video-title>{featured.title}</p>
+  <button type="button" disabled data-video={featured.id}>加载 YouTube 播放器</button>
+  <a data-watch href={watchUrl(featured.id)}>在 YouTube 观看 ↗</a>
+  {recordings.length > 0 && <a data-archive href={featured.href}>{isEnglish ? 'Read the archive' : '阅读对应档案'} <span aria-hidden="true">↗</span></a>}
   <small class="privacy">加载后将连接 YouTube。<a href="https://policies.google.com/privacy">隐私说明</a></small>
+  <p class="video-error" role="status" hidden data-video-error>{isEnglish ? 'This recording could not play here. Try opening it on YouTube.' : '这段录像暂时无法在站内播放，可以打开 YouTube 观看。'}</p>
   <div class="screen"></div>
 </details>
 <script>
-for(const box of document.querySelectorAll<HTMLDetailsElement>('.screening')){
-  const button=box.querySelector('button')!, screen=box.querySelector('.screen')!;
-  button.addEventListener('click',()=>{
-    const frame=document.createElement('iframe');
-    const origin='https://www.youtube-nocookie.com';
-    frame.src=origin+'/embed/'+button.dataset.video+'?enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    // Release the audio focus on the launch gesture, including when the provider blocks its API.
-    const pauseReading=()=>parent.postMessage({type:'gdx:video-playing'},location.origin);
-    pauseReading();
-    const subscribe=()=>{
-      if(frame.isConnected && window.YT?.Player)
-        new window.YT.Player(frame,{events:{onStateChange:(event:{data:number})=>{if(event.data===1)pauseReading();}}});
-    };
-    frame.addEventListener('load',()=>{
-      if(window.YT?.Player){subscribe();return;}
-      window.onYouTubeIframeAPIReady=subscribe;
-      if(!document.querySelector('[data-youtube-api]')){
-        const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.dataset.youtubeApi='';document.head.append(api);
-      }
-    },{once:true});
-    frame.title=box.querySelector('p')!.textContent!;
-    frame.allow='encrypted-media; picture-in-picture; fullscreen';
-    frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
-    screen.replaceChildren(frame);button.hidden=true;frame.focus();
+type YouTubePlayer = { destroy?: () => void };
+type VideoEvent = { data: number };
+const youtube = window as Window & {
+  YT?: { Player: new (frame: HTMLIFrameElement, options: { events: {
+    onStateChange: (event: VideoEvent) => void; onError: () => void;
+  } }) => YouTubePlayer };
+  onYouTubeIframeAPIReady?: () => void;
+};
+let apiReady: Promise<boolean> | undefined;
+function loadYouTubeApi() {
+  if (youtube.YT?.Player) return Promise.resolve(true);
+  // Share one readiness signal across players, including selections made while the script loads.
+  apiReady ??= new Promise<boolean>(resolve => {
+    youtube.onYouTubeIframeAPIReady = () => resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.dataset.youtubeApi = '';
+    script.addEventListener('error', () => {
+      script.remove();
+      apiReady = undefined;
+      resolve(false);
+    }, { once: true });
+    document.head.append(script);
   });
-  button.disabled=false;
-  box.addEventListener('toggle',()=>{if(!box.open){screen.replaceChildren();button.hidden=false;}});
+  return apiReady;
+}
+
+const pauseReading = () => parent.postMessage({ type: 'gdx:video-playing' }, location.origin);
+for (const box of document.querySelectorAll<HTMLDetailsElement>('.screening')) {
+  const button = box.querySelector<HTMLButtonElement>('button[data-video]')!;
+  const screen = box.querySelector('.screen')!;
+  const title = box.querySelector('[data-video-title]')!;
+  const error = box.querySelector<HTMLElement>('[data-video-error]')!;
+  const picker = box.querySelector<HTMLSelectElement>('[data-recording]');
+  let player: YouTubePlayer | undefined;
+
+  function clearPlayer() {
+    player?.destroy?.();
+    player = undefined;
+    screen.replaceChildren();
+    button.hidden = false;
+    error.hidden = true;
+  }
+
+  picker?.addEventListener('change', () => {
+    const entry = picker.selectedOptions[0];
+    if (!entry) return;
+    clearPlayer();
+    button.dataset.video = entry.value;
+    title.textContent = entry.dataset.title!;
+    box.querySelector('[data-channel]')!.textContent = entry.dataset.channel + ' · YouTube';
+    box.querySelector<HTMLAnchorElement>('[data-watch]')!.href = 'https://www.youtube.com/watch?v=' + entry.value;
+    box.querySelector<HTMLAnchorElement>('[data-archive]')!.href = entry.dataset.href!;
+  });
+
+  button.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    const params = new URLSearchParams({ enablejsapi: '1', playsinline: '1', origin: location.origin });
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.video + '?' + params;
+    frame.title = title.textContent!;
+    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    // Pause on the launch gesture as well as actual playback, since the API can be blocked.
+    pauseReading();
+    frame.addEventListener('load', async () => {
+      if (!await loadYouTubeApi() || frame.parentElement !== screen || !box.open || !youtube.YT?.Player) return;
+      player = new youtube.YT.Player(frame, { events: {
+        onStateChange: event => { if (event.data === 1 && frame.parentElement === screen) pauseReading(); },
+        onError: () => { if (frame.parentElement === screen) error.hidden = false; },
+      } });
+    }, { once: true });
+    screen.replaceChildren(frame);
+    button.hidden = true;
+    frame.focus();
+  });
+  button.disabled = false;
+  box.addEventListener('toggle', () => { if (!box.open) clearPlayer(); });
 }
 </script>
 <style>
@@ -48,4 +111,9 @@ summary{cursor:pointer;padding:.55rem 0;font-weight:650}small{display:inline-blo
 button,a{display:inline-flex;align-items:center;min-height:44px;margin:0 .8rem .6rem 0;color:var(--accent)}
 button{background:transparent;border:0;padding:.4rem .8rem;text-decoration:underline;text-underline-offset:.24em}button[hidden]{display:none}
 .privacy{display:block;margin:0;color:var(--muted)}.privacy a{margin:0}.screen :global(iframe){display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-bottom:1rem}
+.recording-browser{max-width:52rem;padding-inline:clamp(.65rem,2vw,1.2rem)}
+.recording-select{display:grid;gap:.35rem;margin-block:.35rem .9rem}
+.recording-select select{box-sizing:border-box;color:inherit;background:var(--bg,var(--panel));border:1px solid var(--line);border-radius:2px;font:inherit;min-width:0;min-height:44px;width:100%;padding:.4rem .65rem;text-overflow:ellipsis}
+.recording-browser p{margin-block:.4rem}
+.video-error{color:var(--muted)}
 </style>

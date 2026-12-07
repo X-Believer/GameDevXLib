@@ -1,7 +1,9 @@
 ---
 import Layout from '../components/Layout.astro';
+import VideoSource from '../components/VideoSource.astro';
 import { notes } from '../lib/catalog.js';
-import { sitePath, notePath } from '../lib/paths.js';
+import { isEnglish, sitePath, notePath } from '../lib/paths.js';
+import screenings from '../lib/screenings.json';
 
 const collection = notes.filter(note => note.categories.includes('gdc') && note.year);
 const materials = ['全场转录精读', '全场作者讲稿精读', '作者讲稿精读', '讲义精读'];
@@ -16,6 +18,22 @@ for (const note of collection) {
   byYear.get(year).push(note);
 }
 const years = [...byYear.keys()].sort((a,b) => b-a);
+const recordingByNote = new Map(Object.entries(screenings.pages));
+const recordingsById = new Map();
+for (const year of years) {
+  for (const note of byYear.get(year)) {
+    const id = recordingByNote.get(note.id);
+    if (!id) continue;
+    const video = screenings.videos[id as keyof typeof screenings.videos];
+    if (!video) continue;
+    const isGuide = note.status === '年度导读';
+    const existing = recordingsById.get(id);
+    if (existing && (!existing.isGuide || isGuide)) continue;
+    // Shared recordings should point to the dedicated study when one exists.
+    recordingsById.set(id, { id, ...video, year, isGuide, noteTitle: isGuide ? video.title : note.title, href: notePath(note.id) });
+  }
+}
+const recordings = [...recordingsById.values()].sort((a,b) => b.year-a.year);
 const first = years.at(-1);
 const calendar = Array.from({length: years[0] - first + 1}, (_,i) => {
   const year = first+i;
@@ -45,6 +63,7 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
       </div>
       <nav class="cover-links" aria-label="年鉴分区">
         <a href="#year-index"><strong>{years.length}</strong><span>个收录年份</span><i aria-hidden="true">↓</i></a>
+        {recordings.length > 0 && <a href="#recordings"><strong>{recordings.length}</strong><span>{isEnglish ? 'YouTube recordings' : '场 YouTube 录像'}</span><i aria-hidden="true">↓</i></a>}
         <a href="#interviews"><strong>{interviews.length}</strong><span>份会议访谈</span><i aria-hidden="true">↓</i></a>
       </nav>
     </header>
@@ -71,6 +90,11 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
       </nav>
     </section>
 
+    {recordings.length > 0 && <section class="recordings" id="recordings" aria-labelledby="recordings-title">
+      <div class="section-headline"><h2 id="recordings-title">{isEnglish ? 'Talk recordings' : '演讲录像'}</h2></div>
+      <VideoSource recordings={recordings} />
+    </section>}
+
     <section class="voices" id="interviews" aria-labelledby="voices-title">
       <div class="section-headline"><h2 id="voices-title">会议访谈</h2></div>
       <div class="voice-list">
@@ -91,7 +115,12 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
           {byYear.get(year).sort((a,b) => Number(a.status==='年度导读')-Number(b.status==='年度导读')).map(note =>
             <a class="session" href={notePath(note.id)}>
               <span class:list={['material',{'deep':materials.includes(note.status)}]}>{note.status}</span>
-              <span class="session-name"><strong>{note.title}</strong>{note.speakers.length>0 && <small>{note.speakers.join(' · ')}</small>}</span>
+              <span class="session-name"><strong>{note.title}</strong>
+                {(note.speakers.length > 0 || recordingByNote.has(note.id)) && <small class="session-meta">
+                  {note.speakers.length > 0 && <span>{note.speakers.join(' · ')}</span>}
+                  {recordingByNote.has(note.id) && <span class="has-video"><span aria-hidden="true">▷</span> YouTube</span>}
+                </small>}
+              </span>
               <span class="arrow" aria-hidden="true">↗</span>
             </a>
           )}
@@ -106,11 +135,11 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
   .conference-cover { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:2rem; border-block:1px solid var(--light-line, #56707c); padding:clamp(1.2rem,3vw,2.8rem); background:linear-gradient(100deg,var(--light-panel, #172937),var(--light-surface, #101c27) 85%); }
   .conference h1 { margin:0; font-size:clamp(2.5rem,5vw,4.6rem); letter-spacing:-.06em; line-height:1.12; }
   .conference-cover p { max-width:38rem; margin:.8rem 0 0; color:var(--light-muted, #c2d1d8); }
-  .cover-links { display:flex; gap:clamp(.75rem,2.5vw,2.4rem); }
+  .cover-links { display:flex; flex-wrap:wrap; gap:clamp(.75rem,2.5vw,2.4rem); }
   .cover-links a { display:grid; grid-template-columns:auto auto; align-items:end; gap:.3rem .6rem; border-inline-start:1px solid var(--light-line, #5d7683); padding-inline-start:.85rem; }
   .cover-links strong { grid-column:1/-1; font:500 clamp(1.7rem,3vw,3rem)/1 ui-monospace,monospace; color:var(--light-accent, #edc68d); }
   .cover-links i { color:var(--light-muted, #c3cfd3); font-style:normal; }
-  .year-scan,.voices,.lineup { margin-top:clamp(1.65rem,3vw,2.8rem); scroll-margin-top:1rem; }
+  .year-scan,.recordings,.voices,.lineup { margin-top:clamp(1.65rem,3vw,2.8rem); scroll-margin-top:6rem; }
   .section-headline { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.35rem 1rem; margin-bottom:.7rem; }
   .section-headline h2 { margin:0; font-size:clamp(1.25rem,2vw,1.65rem); }
   .legend,.legend span { display:inline-flex; align-items:center; gap:.4rem; }
@@ -143,6 +172,8 @@ const interviews = collection.flatMap(note => note.sources.filter(source => sour
   .session { display:grid; grid-template-columns:6.5rem minmax(0,1fr) auto; align-items:baseline; gap:.5rem; padding:.54rem .35rem; min-height:44px; }
   .session:hover,.session:focus-visible { background:var(--light-blue-panel, #1a2a33); }
   .session-name { display:grid; } .material,.arrow { font-size:.85rem; color:var(--light-muted, #a8becb); }
+  .session-meta { display:flex; flex-wrap:wrap; column-gap:.7rem; }
+  .has-video { color:var(--light-accent, #dec397); white-space:nowrap; }
   .material.deep { color:var(--light-accent, #dec397); } .back { margin-top:1rem; }
   @media(max-width:700px){
     .conference-cover { grid-template-columns:1fr; gap:1.1rem; }

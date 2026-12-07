@@ -9,15 +9,20 @@
     "gdc-2012-decisions": "WggIdtrqgKg",
     "gdc-2012": "WggIdtrqgKg",
     "gdc-2014-camera-mistakes": "C7307qRmlMI",
+    "gdc-2014-rosen-procedural-animation": "LNidsMesxSE",
     "gdc-2014": "C7307qRmlMI",
     "gdc-2015-foddy-physics": "NwPIoVW65pE",
+    "gdc-2016-eiserloh-camera-math": "tu-Qe66AvtY",
     "gdc-2017-overwatch": "W3aieHjyNvw",
+    "gdc-2017-thorson-celeste": "4RlpMhBKNr0",
     "gdc-2018-rollback": "7jb0FOcImdg",
     "gdc-2018": "7jb0FOcImdg",
     "gdc-2019-spire": "7rqfbvnO_H0",
+    "gdc-2019-davis-into-the-breach": "s_I07Iq_2XM",
     "gdc-2019": "LxWq65CZBU8",
     "gdc-2020-baba-rules": "Jf5O8S5GiOo",
     "gdc-2021-alpha-point": "X2FBFFBDJf0",
+    "gdc-2021-naughty-dog-interactive-guitar": "bEjUIHEeKQU",
     "gdc-2023": "05FCjQR--Sc",
     "gdc-2024-larian-cinematics": "MdmY9Mt-vz8",
     "gdc-2024": "MdmY9Mt-vz8",
@@ -243,6 +248,18 @@
     },
     "4RlpMhBKNr0": {
       "title": "Level Design Workshop: Designing Celeste",
+      "channel": "GDC Festival of Gaming"
+    },
+    "LNidsMesxSE": {
+      "title": "Animation Bootcamp: An Indie Approach to Procedural Animation",
+      "channel": "GDC Festival of Gaming"
+    },
+    "tu-Qe66AvtY": {
+      "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+      "channel": "GDC Festival of Gaming"
+    },
+    "bEjUIHEeKQU": {
+      "title": "Swiping on the Six Strings: Crafting an Interactive Guitar in The Last of Us Part II",
       "channel": "GDC Festival of Gaming"
     },
     "lJZWKBDXXFY": {
