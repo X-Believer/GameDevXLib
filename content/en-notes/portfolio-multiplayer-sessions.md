@@ -1,5 +1,5 @@
 ---
-title: "Multiplayer Sessions | Online session plugin"
+title: "Multiplayer Sessions | Multiplayer Session Plugin"
 subtitle: "Wrap hosting, discovery, and joining in a UE subsystem, then trace the asynchronous handoff from menu to map."
 kind: "项目索引"
 group: "作品集"
@@ -11,13 +11,21 @@ sources: [{"label":"EOS_Learning_MultiplayerPlugin","url":"https://github.com/X-
 related: ["shuyang-projects","sessions-search-button-recovery","sessions-join-connect-address","sessions-rehost-order"]
 ---
 
-This UE 5.3 project combines a menu sample with a reusable Multiplayer Sessions plugin. The menu starts host and join requests, and a Game Instance Subsystem handles the online operation. The repository name contains EOS, while the public configuration uses Steam as its default Online Subsystem backend.
+In this UE 5.3 multiplayer sample, players initiate both host and join requests from a unified menu, while the underlying session logic is decoupled into a reusable Multiplayer Sessions plugin. Built around a Game Instance Subsystem, the plugin isolates online interface calls from the UMG menu layer. Although the repository name retains the EOS label, the public configuration sets Steam as its default Online Subsystem backend.
 
-## What happens after Join
+<span id="what-happens-after-join" aria-hidden="true"></span>
 
-The subsystem registers completion delegates, starts the online request, and clears the delegates after completion before notifying the menu. The menu matches results by `MatchType` and requests a join. The completion path resolves a connection string for `ClientTravel`. A useful failure case is a successful search whose results all fail the filter. Following the callback makes it clear where the menu needs to restore the Join button.
+## Tracing the Join Flow and Failure States
 
-## Résumé highlights
+Clicking the Join button triggers a multi-step asynchronous pipeline. The subsystem first registers completion delegates with the online interface and dispatches the online request; once the operation finishes, it clears those delegates before notifying the menu. Upon receiving the discovery callback, the menu filters the returned results by matching `MatchType` and initiates a join request. The join completion path then resolves the session's connection string and executes `ClientTravel` to transition the client.
 
-- Wrapped create, find, join, and destroy operations in a UE 5.3 Game Instance Subsystem, with a UMG menu for hosting and joining.
-- Integrated Steam Online Subsystem delegates, filtered discovery results, and routed clients to resolved session addresses. The implementation provides a concrete case for explaining asynchronous failure recovery.
+Following this callback chain makes it straightforward to reason about asynchronous state machines. One specific edge case worth inspecting occurs when the online service returns a valid list of search results, yet none of the sessions pass the `MatchType` filter. Tracing that branch highlights the exact point where the menu must restore the Join button's interactive state when no matching session is found.
+
+
+
+## Résumé Highlights
+
+When summarizing this implementation on a technical résumé, you can frame the engineering work around these core deliverables:
+
+- Wrapped create, find, join, and destroy session operations inside a UE 5.3 Game Instance Subsystem, pairing it with a decoupled UMG menu for hosting and joining.
+- Integrated Steam Online Subsystem delegates, filtered discovery results, and routed clients to resolved session addresses, providing a concrete implementation for handling asynchronous failure recovery.

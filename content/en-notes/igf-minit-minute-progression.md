@@ -1,5 +1,5 @@
 ---
-title: "How does Minit make progress feel real when you die every minute?"
+title: "Why Does Minit Feel Like Forward Progress When You Collapse Every Minute?"
 subtitle: "Kitty Calis distinguishes the duration of a single life from the accumulation of adventures, leaving shoes, watering cans, and shortcuts for the next round."
 kind: "开发者访谈"
 group: "Game Developer · Road to the IGF"
@@ -12,16 +12,22 @@ status: "IGF 系列原创访谈专题研读 · 一分钟进展与秘密"
 sources: [{"label": "Kitty Calis · Distilling progression into one-minute bites", "url": "https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-", "interview": {"format": "Public Interview Text", "guest": "Kitty Calis"}}]
 ---
 
-## Countdown has reached zero. What should still be remembered?
+<span id="countdown-has-reached-zero-what-should-still-be-remembered" aria-hidden="true"></span>
 
-The game begins when the character picks up a cursed sword. You set out from a house in a top-down view, look for paths and useful items, and start again after sixty seconds. An item or shortcut can extend a familiar route to a place you could not reach in time. That change in reachable ground is a way to see what the interview means by progress.
+## What Stays in the World After the Countdown Hits Zero
 
-Kitty Calis says Minit began as a jam prototype. The team kept adding constraints until the time limit, controls and black-and-white presentation were clearly defined. A character gets only one minute per run, but items already collected carry over, including the faster shoes and watering can. Unlocking a secret teleport route can help on a later run too. Time resets the pace while letting earlier choices leave their mark on the world. [Q&A on One-Minute Progress](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
+The loop in *Minit* begins the moment your character picks up a cursed sword. Stepping out of a house in a top-down view, you scout for open paths, obstacles you can clear, and items that help you advance, only to start over once sixty seconds run out. On the next attempt, taking a familiar fork with a new item or an unlocked shortcut lets you reach ground that was previously out of reach before time expired. Tracking how that reachable territory expands from one life to the next is the clearest way to see how the game builds a sense of progress.
 
-## Walking the same path a second time, the reasons should change.
+Kitty Calis explains that *Minit* started as a jam prototype before the team layered on tighter constraints until the time limit, controls, and black-and-white presentation were firmly defined. Even though the character only gets one minute per run, items already collected carry over—such as the faster shoes and the watering can—and unlocking a secret teleport route continues to pay off on later attempts. The timer resets the immediate pace, yet prior choices still leave a lasting mark on the world. [Q&A on One-Minute Progress](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
 
-On your first trip east you might just want to see where the road ends. With the shoes, you get there several seconds sooner and can spend those seconds exploring beyond it. A familiar walk gives new equipment an immediate use. Calis says the team wanted the puzzles to feel distinct and relied on playtesting to see which secrets could be found within the time limit. [Explanation of puzzles, secrets, and time limits in the original interview](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
+<span id="walking-the-same-path-a-second-time-the-reasons-should-change" aria-hidden="true"></span>
 
-## Draw the reachable area after respawn on three wheels
+## Changing the Reason to Walk the Same Path Twice
 
-Draw the same small map for three runs: on arrival, after finding an item, and after opening a shortcut. Mark how far the player can get under the same time limit. Watch the final ten seconds of a few attempts. Finding a clue just before the reset can give someone an immediate reason to go back. If those seconds repeatedly leave them watching an action they cannot finish, try moving the reward or the starting point.
+On an initial trip east, you might simply want to see where the road ends. Returning along that same stretch after picking up the shoes gets you there several seconds sooner, freeing up those extra seconds to explore beyond the old boundary. If you want to give players a compelling reason to revisit familiar territory, let a newly acquired tool prove its usefulness on a known route right away. Calis notes that the team wanted the puzzles to feel distinct, relying on repeated playtesting to see which secrets players could realistically uncover within the clock. [Explanation of puzzles, secrets, and time limits in the original interview](https://www.gamedeveloper.com/business/road-to-the-igf-calis-nijman-kallio-and-johann-s-i-minit-i-)
+
+<span id="draw-the-reachable-area-after-respawn-on-three-wheels" aria-hidden="true"></span>
+
+## Mapping Reachable Ground Across Three Runs
+
+When testing your own short-loop prototype, try sketching the same small map across three stages—on first arrival, after finding an item, and after opening a shortcut—and mark the farthest point a player can reach under the same time limit. During playtests, pay close attention to the final ten seconds of each attempt: does the player spot a fresh clue right before the reset, or are they repeatedly stuck watching an action they cannot finish in time? Catching a clue at the buzzer gives the next run an immediate objective, whereas an unfinished action suggests you may need to reposition the reward or adjust the starting point.

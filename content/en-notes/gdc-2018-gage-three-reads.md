@@ -1,5 +1,5 @@
 ---
-title: Can a bystander make sense of your game in three seconds?
+title: "Can a Bystander Read Your Game in Three Seconds?"
 subtitle: An easily missed color change in Typeshift and an empty-hand button in Sage Solitaire reveal how interfaces guide successive readings.
 year: '2018'
 kind: GDC 精读
@@ -33,24 +33,43 @@ related:
 - gdc-2019-spire
 ---
 
-On a subway, you glance at a stranger’s phone and start mentally playing the next move before ever seeing a tutorial. Zach Gage uses that experience as a goal. Let someone recognize possible actions from a glance, then reveal which rules affect their decision as they look more closely.
+On a morning subway ride, you glance over at a stranger's phone screen. Before ever seeing a tutorial, your mind starts playing the next move for them. Game designer Zach Gage treats that exact bystander experience as a concrete design goal: let someone recognize what actions are available at a single glance, then reveal which rules shape their decision as they look more closely.
 
-**Reading material.** This study follows 632 English machine-transcript entries for the official GDC 2018 video, from 00:06 through the moderator’s close at 25:27. The Q&A covers trailers, store icons, and screenshots. The visual test below is the archive’s exercise. [Session record](https://gdcvault.com/play/1024925/Building-Games-That-Can-Be) · [Full transcript](https://dklassic.github.io/GDC-transcript/?v=YISKcRDcDJg)
+This approach comes from his GDC 2018 talk. This study follows 632 English machine-transcript entries for the official GDC 2018 video, running from the opening at 00:06 through the moderator's close at 25:27, including a Q&A session covering trailers, store icons, and screenshots. The diagnostic visual test at the end is an exercise designed by this archive [Session record](https://gdcvault.com/play/1024925/Building-Games-That-Can-Be). [Full transcript](https://dklassic.github.io/GDC-transcript/?v=YISKcRDcDJg)
 
-Zach Gage moves from what a spectator can recognize at a glance to the feedback a player sees after acting. In Typeshift you slide columns of letters to form valid words across a row. Solving one word leaves a separate question about which letters have yet to be used. The shift from what you just completed to what remains explains why the interface needs to answer different questions in sequence. [GDC session and examples](https://gdcvault.com/play/1024925/Building-Games-That-Can-Be)
+Throughout the talk, Gage moves from what a spectator can recognize at a glance to the feedback an active player sees after acting. In his word game *Typeshift*, you slide columns of letters up and down to form valid words across a center row. Solving a single word, however, leaves a separate question on the board: which letters have yet to be used? That mental shift—from what you just completed to what still remains—explains why an interface needs to answer different questions in sequence. [GDC session and examples](https://gdcvault.com/play/1024925/Building-Games-That-Can-Be)
 
-## Walk toward a poster from across the street
+<span id="walk-toward-a-poster-from-across-the-street" aria-hidden="true"></span>
 
-Gage asks the audience to imagine a concert poster. At a distance you want to recognize the performer. Closer, you want the date and venue. If you plan to go, the ticket price matters. Three reads in a game similarly follow successive questions. In an *Into the Breach* screenshot, the board and large units establish a situation. Turn and objective information now have a context. Local numbers help choose a move. A novice need not absorb every layer at a glance. A HUD can make every field large and still leave the eye with no reason to start anywhere. [From 04:00 · Concert poster and tactics screenshot](https://www.youtube.com/watch?v=YISKcRDcDJg&t=240s)
+## Walking Toward a Poster From Across the Street
 
-## Why could a Typeshift color change look like a celebration?
+To break down how players read a screen, Gage asks the audience to imagine a concert poster across the street. At a distance, the poster only needs to let you recognize the performer. As you walk closer, you start looking for the date and venue. Only when you actually plan to go does the ticket price matter.
 
-The goal is to use each letter at least once. Some players thought they needed to find every word. Tiles change color when a word is made, but attention is already on that completed word, making color easy to dismiss as decoration. Gage presents a change planned at the time: delay the transition slightly and animate it briefly across successive tiles so the persistent update gets its own moment of attention. He presents it as a proposed remedy and gives no post-release test result. [From 13:00 · Misreading Typeshift](https://www.youtube.com/watch?v=YISKcRDcDJg&t=780s)
+Three reads in a game similarly follow successive questions. Looking at an *Into the Breach* screenshot, the grid board and large mech or insect units establish the spatial situation first. Once that context is in place, the turn counter and mission objective information have something concrete to attach to. Finally, local numbers on the tiles help you choose a specific move. A novice does not need to absorb every layer in that initial glance. Conversely, a HUD that makes every data field large and prominent can still leave the eye stuck, giving the viewer no reason to start anywhere. [From 04:00 · Concert poster and tactics screenshot](https://www.youtube.com/watch?v=YISKcRDcDJg&t=240s)
 
-*Sage Solitaire* takes another approach. When no hand is selected, the area that normally shows the hand still offers access to a hand reference. The reading order tells newcomers that the solitaire game cares about the poker hand they form. Tucking help behind a corner icon could preserve the same explanation while making it far harder for a bystander to discover. [From 16:00 · Empty-hand state and help](https://www.youtube.com/watch?v=YISKcRDcDJg&t=960s)
 
-Three seconds standardizes a screenshot test. The color update needs an active observer, so ask what changed after they complete a word. A discrepancy between those tests points to different things to adjust. Visual prominence helps the first glance, while the order in which feedback arrives helps readers recognize progress.
 
-## Test each layer with one question
+## Why Could a Typeshift Color Change Look Like a Celebration?
 
-Prepare two screenshots of the same game state and a short clip of a change. Show the first for three seconds and ask what the player can probably do. Allow unlimited time on the second and ask which rule shapes this move. Then play the clip and ask which persistent state just changed. If people answer the first but miss the third, try changing feedback timing before adding tutorial text. If they cannot find the board or units in three seconds, fix the layout before polishing the animation.
+When an interface delivers feedback at the wrong moment, players can misread a core rule even when it is visible right in front of them. The actual goal in *Typeshift* is to use every letter on the board at least once, yet some players assumed they needed to find every possible word.
+
+The confusion came down to timing. Tiles change color the instant a word is made, right while the player's attention is still locked onto that completed word. Because the eye is focused on the solve itself, it is easy to dismiss the color shift as celebratory decoration rather than a persistent progress tracker. During the talk, Gage presented a change planned at the time: delay the color transition slightly and animate it briefly across successive tiles so the persistent update gets its own dedicated moment of attention. He presented this strictly as a proposed remedy and gave no post-release test results. [From 13:00 · Misreading Typeshift](https://www.youtube.com/watch?v=YISKcRDcDJg&t=780s)
+
+*Sage Solitaire* takes another structural approach to reading order. When no poker hand is currently selected, the exact area that normally displays the active hand name still offers direct access to a hand reference chart. Following the natural reading order of the screen, newcomers immediately pick up a vital clue: this solitaire game cares about the poker hands they form. Tucking that help guide behind a small corner icon could preserve the exact same written explanation while making it far harder for a bystander to discover. [From 16:00 · Empty-hand state and help](https://www.youtube.com/watch?v=YISKcRDcDJg&t=960s)
+
+<span id="test-each-layer-with-one-question" aria-hidden="true"></span>
+
+## Testing Each Layer With One Question
+
+Turning these principles into a practical interface check requires separating passive observation from active play. Limiting a screenshot viewer to three seconds standardizes the test around that initial glance. Evaluating a state update like *Typeshift*'s color shift, however, requires an active observer—you have to ask what changed right after they complete a word.
+
+A discrepancy between those two tests points to different adjustments. Visual prominence helps the first glance, whereas the order and timing in which feedback arrives help players recognize progress. Simply making buttons larger will not necessarily help a player notice remaining letter tasks after solving a word.
+
+To isolate where a screen breaks down, run a three-step test on your build:
+
+1. **Prepare the assets**: Take two identical screenshots of the same game state, and record one short video clip showing a player action and the resulting state change.
+2. **Round 1 (Three seconds, test the first glance)**: Show the first screenshot for exactly three seconds, hide it, and ask: "What can the player probably do right now?"
+3. **Round 2 (Unlimited time, test rule context)**: Show the second screenshot with no time limit and ask: "Which rule shapes this specific move?"
+4. **Round 3 (Video clip, test state feedback)**: Play the short clip and ask: "Which persistent state just changed?"
+
+If participants answer the first question accurately but consistently miss the third, try adjusting the timing of your feedback before adding more tutorial text. On the other hand, if they cannot even locate the board or player units within three seconds, fixing the core layout hierarchy is far more worthwhile than polishing that state animation.

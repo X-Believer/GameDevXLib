@@ -1,5 +1,5 @@
 ---
-title: "Does every new settings item subclass need its own list-row widget?"
+title: "Do You Need a New List Row When Adding a Settings Subclass?"
 subtitle: "Search parent classes for a runtime row template, then check what the editor preview and controller navigation actually exercise."
 kind: "课程对读"
 group: "FrontendUI · 选项列表"
@@ -11,18 +11,26 @@ related: []
 sources: [{"label": "Select Row Type by Inheritance Chain", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataAsset_DataListEntryMapping.cpp#L8-L23"}, {"label": "Runtime-generated and editor-verified", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Components/FrontendCommonListView.cpp#L11-L41"}, {"label": "Vince Petrelli · Course Public Catalog", "url": "https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-Volume and brightness currently use the same label-and-slider row. Brightness now needs a calibration image, while volume should keep its current layout. Register a dedicated row for the brightness data subclass and leave the generic slider on the scalar base class. Open the actual menu and check which row widget each data object resolves to.
+In a game settings menu, volume and brightness often start out sharing the same label-and-slider row layout. When a new requirement asks for a calibration image on the brightness setting while volume keeps its existing layout, you do not need to rebuild rows for every setting. Instead, you can register a dedicated row widget for the brightness data subclass and leave the generic slider mapped to the scalar base class, then open the actual menu to inspect which row widget each data object resolves to.
 
-## The search order itself is the display rule
+<span id="the-search-order-itself-is-the-display-rule" aria-hidden="true"></span>
 
-The mapped assets use data classes to find the corresponding row control classes. Starting from the actual type of the object, the parent class is retrieved sequentially. Once found, it is returned. This way, registering a generic scalar row can cover derived types; exclusive mappings are located closer to the root, and will take precedence over generic mappings. If no match is found after the traversal ends, an empty result is returned. This order directly explains why adding a parent class mapping resulted in several settings changing their appearance simultaneously. [Select Row Type by Inheritance Chain](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataAsset_DataListEntryMapping.cpp#L8-L23)
+## The Lookup Order Defines the Display Rule
 
-At runtime, the list generates the row type selected by the lookup. Without a match it falls back to the superclass implementation, which is also the path used directly at design time. A correct editor preview therefore establishes only that the preview path can draw. A separate compile check reports a missing mapping asset. Collection headings also have their own navigation check so a controller does not leave focus on a group that cannot be edited. [Runtime generation and editor validation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Components/FrontendCommonListView.cpp#L11-L41)
+The mapping asset resolves row widget classes from settings data classes. Starting at the runtime type of the data object, it walks up the inheritance hierarchy step by step through each superclass and returns the first match it finds. Because of this traversal order, registering a generic scalar row on the base class automatically covers derived setting types, while a subclass-specific mapping sits closer to the starting type and takes precedence over the generic fallback. If the lookup reaches the end of the hierarchy without a match, it returns an empty result. This behavior also explains why adding a single mapping on a parent class can cause multiple settings to change their appearance at once. [Select Row Type by Inheritance Chain](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataAsset_DataListEntryMapping.cpp#L8-L23)
 
-## Separate verification of rendering and navigation
+At runtime, the list instantiates whichever row class the lookup returns. When no match is found, it falls back to the superclass implementation—the same path used directly at design time. Seeing a valid preview in the editor therefore proves only that the default preview path can draw, not that the runtime mapping is wired up. To catch omissions early, the project uses a separate compile check that reports an error if the mapping asset is left unassigned. Collection headings also rely on their own navigation check so a controller does not leave focus stranded on a non-editable group header. [Runtime generation and editor validation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Components/FrontendCommonListView.cpp#L11-L41)
 
-Create three data items: a "scalar parent class", a "brightness subclass", and a "sound subclass". Only assign rows for the parent class and brightness. When entering the actual menu, the brightness should display a dedicated layout, while the sound continues to inherit the slider row. Place a collection title between them, and move it downward using the handle. This allows for separate verification of the parent class's backtracking, precise override, and non-stay titles, without needing to change the data storage method for each option.
+<span id="separate-verification-of-rendering-and-navigation" aria-hidden="true"></span>
 
-## read position
+## Verifying Rendering and Navigation Separately
 
-Chapter 05, Lesson 007 covers the mapping table at 07:39. Lesson 008 creates the entries at 02:47. The source is pinned to 26541ff in Shuyang Xing's learning repository.
+To verify both behaviors without changing how each option stores its underlying data, set up three test entries: a scalar parent class, a brightness subclass, and a sound subclass, assigning row widgets only to the parent class and the brightness subclass. When you open the live menu, brightness should render with its dedicated calibration layout, while sound inherits the slider row from the parent class.
+
+Next, place a collection heading between these entries and move focus downward with a controller. This setup lets you confirm superclass fallback, exact subclass overrides, and focus skipping on non-editable headings in a single pass.
+
+<span id="read-position" aria-hidden="true"></span>
+
+## Source and Lesson Reference Points
+
+To cross-check the implementation against the reference material, see the English subtitles in Chapter 05, Lesson 007 at 07:39 for the mapping table, and Chapter 05, Lesson 008 at 02:47 for entry creation. The corresponding source code is pinned to commit `26541ff` in Shuyang Xing's learning repository.
