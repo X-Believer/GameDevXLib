@@ -1,5 +1,5 @@
 ---
-title: "The ability has ended. Why does the debugger still reach Jump?"
+title: "The Jump Ability Already Ended, So Why Does the Debugger Still Hit Jump?"
 subtitle: "Please compare with the example of NonInstanced to distinguish between the skill lifecycle and C++ control flow."
 kind: "源码走读"
 group: "GASDocumentation · Unreal Engine 5.3"
@@ -10,15 +10,21 @@ status: "固定版本源码走读与控制流推演"
 sources: [{"label": "Jumping Strategies and Activation Paths", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/GDGA_CharacterJump.cpp#L8-L39"}]
 ---
 
-After you press Jump, put one breakpoint in the failed `CommitAbility` branch and one before `Jump()`. The first tells you the commit failed. The second checks whether execution continues. Both breakpoints can fire in this sample, and the explanation is in the lines that follow `EndAbility`.
+When debugging a jump implementation in Unreal's Gameplay Ability System, placing one breakpoint inside the failed `CommitAbility` branch and another right before `Jump()` can result in both breakpoints firing on a single Jump input. The first hit confirms that the ability commit failed, while the second reveals that execution continued straight toward the movement call even after `EndAbility` ran.
 
-## Read down from a failed commit
+<span id="read-down-from-a-failed-commit" aria-hidden="true"></span>
 
-The sample constructor sets the jump to `NonInstanced`. On activation, the code checks authority or a prediction key before calling `CommitAbility`. When the commit fails, it calls `EndAbility`. The character cast and `Jump()` still sit in that same outer branch. Control reaches the cast unless the failure path returns.
+## Tracing Execution Down From the Failed Commit Branch
 
-## Marking beside the two return points
+In this sample, the constructor configures the jump ability as `NonInstanced`. During activation, the code first checks whether it is running with authority or holding a prediction key before attempting `CommitAbility`.
 
-The following is a simplified outline based on the original project flow, with parameters and role transitions omitted. Whether the last line will execute can be determined by simply looking at the indentation.
+When that commit fails, the failure branch calls `EndAbility` to close out the current activation. However, the character cast and the `Jump()` call remain inside the exact same outer conditional block. Calling `EndAbility` updates the ability's lifecycle state, but it does not exit the C++ function on its own—unless the failure path explicitly returns, control flows right through to the character cast.
+
+<span id="marking-beside-the-two-return-points" aria-hidden="true"></span>
+
+## Control Flow Indentation and Verification Baseline
+
+Stripping away the activation arguments and role transitions, the simplified outline of the original project flow shows directly from its indentation why the final line remains reachable after a failed commit:
 
 ```cpp
 if (!CommitAbility(/* arguments for the current activation */)) {
@@ -28,8 +34,12 @@ if (!CommitAbility(/* arguments for the current activation */)) {
 Character->Jump();
 ```
 
-Record activation and commit as two separate observations. When activation succeeds and commit fails, check whether control still reaches `Jump()`. Leaving the ground also depends on the character’s movement state, so the breakpoint establishes whether the request went through. This is a source trace. Runtime verification belongs in the relevant play mode.
+When verifying this behavior, log ability activation and commit success as two separate observations rather than relying on visual feedback alone. If activation succeeds while the commit fails, the key check is whether control still reaches `Jump()`. Whether the character actually leaves the ground also depends on the character's current movement state, meaning a screen-only check can easily miss a request that still went through. Because this conclusion comes from a source trace, runtime verification still belongs in the relevant play mode.
 
-## How to answer interview follow-up questions
+<span id="how-to-answer-interview-follow-up-questions" aria-hidden="true"></span>
 
-If the design requires action requests only for successfully submitted jumps, the minimum modification is to return after the failed path ends. Then, cover three scenarios: successful submission, failed submission, and correction of existing predictions. Record the number of action requests and lifecycle callbacks. First, verify the game rules, and then consider whether network predictions need adjustment; both issues may appear as a single redundant jump on the screen.
+## Minimum Fix and Troubleshooting Order
+
+If the design requires action requests to fire only for successfully submitted jumps, the minimum code change is to return immediately after ending the ability in the failure path.
+
+Once updated, test across three distinct scenarios—successful submission, failed submission, and correction of existing predictions—while recording both the number of action requests and the lifecycle callbacks. When diagnosing similar symptoms, verify the game rules and control flow first before adjusting network prediction settings, as both issues can show up on screen as a single redundant jump.

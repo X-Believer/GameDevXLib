@@ -1,5 +1,5 @@
 ---
-title: "Why does an instance keep its own component when the shared template changes?"
+title: "Why Does This Instance Still Keep Its Own Component After Editing the Shared Template?"
 subtitle: "Follow instance components as they override definition components to see how one shared definition produces different objects."
 kind: "课程对读"
 group: "GAMES104 · Piccolo 学习仓库"
@@ -11,14 +11,18 @@ related: []
 sources: [{"label": "GAMES104 Lecture 3 · Pages 14–18 of PDF", "url": "https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14"}, {"label": "Learning Repository · Type Matching and Component Assembly", "url": "https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/framework/object/object.cpp#L52-L101"}, {"label": "Formal Course Catalog and Video Access", "url": "https://games-cn.org/games104-slides/"}]
 ---
 
-A level contains two machines of the same model. An artist wants a different body on the one by the door while keeping its movement. Give that instance a different mesh component and leave both machines on the shared movement setup. Lecture 3 covers composition. Piccolo’s loader also has to decide which component wins when the definition and the instance supply the same type. [GAMES104 Lecture 3 · Pages 14–18 of PDF](https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14)
+Picture a level with two machines of the same model where an artist wants a different outer body on the one by the door without changing how it moves. In a component-based setup, you can give that specific instance its own mesh component while leaving both machines on the shared movement configuration. Alongside covering how composition shapes game objects in Lecture 3, Piccolo’s loader also has to resolve a practical conflict at load time: which component wins when both the shared definition and the local instance supply the exact same type. [GAMES104 Lecture 3 · Pages 14–18 of PDF](https://slides.games-cn.org/course/GAMES104_Lecture03.pdf#page=14)
 
-## Which component will enter the object first?
+<span id="which-component-will-enter-the-object-first" aria-hidden="true"></span>
 
-GObject::load first installs the instance's own components and calls postLoadResource on them. It then loads the shared definition and checks each component type. A definition component is skipped if the object already has a component of that type name. Otherwise, it is added. An instance can therefore replace the shared mesh while retaining the movement component from the shared definition. The priority follows from the load order and type lookup. [Matching types and assembling components](https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/framework/object/object.cpp#L52-L101)
+## How Load Order and Type Lookup Set Priority
 
-## What is the difference between "overlay components" and "overlay fields"?
+Tracing `GObject::load` shows how the engine resolves that overlap. The loader first installs the instance's own components onto the object and calls `postLoadResource` on them, then loads the shared definition and inspects each component type in turn. Whenever the object already holds a component matching that type name, the definition's version is skipped; otherwise, the shared component is added. Because priority follows directly from this load sequence and type-name lookup, an instance can replace the shared mesh while still inheriting the movement component from the common definition. [Matching types and assembling components](https://github.com/X-Believer/Learning_Piccolo/blob/f5053707fed4d3f94d270a436fb0d3a8ae54e3e5/engine/source/runtime/function/framework/object/object.cpp#L52-L101)
 
-Assuming the common grid component contains both the model and the material, and the instance only wants to modify the material. The basis for this check is the type of component; what is skipped is the entire definition of the component. Reading this process does not imply that the common model will be populated into the instance field by field. It is recommended to use a unique combination of model and material to check the final assembly result, and then decide whether the editor should save a complete overlay, or provide separate field patches for the designer.
+<span id="what-is-the-difference-between-overlay-components-and-overlay-fields" aria-hidden="true"></span>
 
-Repeated types expose a limitation. If the product needs two independent slots of the same type, the type name alone cannot express “replace the left slot and keep the right one.” Give the slots distinct identities before deciding how to migrate existing object definitions.
+## Component-Level Replacement vs. Field-Level Overrides
+
+Checking duplicates strictly by component type means the loader skips the entire definition component rather than merging individual properties. If the shared mesh component holds both a model and a material, and an instance only intends to swap the material, reading this load path does not imply that the common model will be populated into the instance field by field. To verify how your pipeline behaves, GameDevXLib recommends testing the final assembly with a distinct combination of model and material before deciding whether your editor should serialize a complete component overlay or provide separate field-level patches for designers.
+
+Relying solely on type names also exposes a clear boundary when working with repeated types. If a product requires two independent slots of the same component type on a single object, the type name alone cannot express the intent to replace the left slot while keeping the right one. In that situation, you need to give each slot a distinct identity first before deciding how to migrate existing object definitions.

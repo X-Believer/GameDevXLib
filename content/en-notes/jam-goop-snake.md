@@ -1,5 +1,5 @@
 ---
-title: If the snake can run into itself, is its body still an obstacle?
+title: "If a Snake Can Keep Moving After Hitting Itself, Is Its Body Still an Obstacle?"
 subtitle: Changing one familiar failure rule turns the snake’s body into material for a spatial puzzle.
 kind: Jam 作品分析
 group: GMTK 2025 · Mark’s Favourites
@@ -18,16 +18,22 @@ sources:
   url: https://itch.io/jam/gmtk-2025/results
 ---
 
-## A familiar input produces a surprising result
+<span id="a-familiar-input-produces-a-surprising-result" aria-hidden="true"></span>
 
-Move with the arrow keys. When the head pushes into its own body, the intersecting sections slide aside. Twist the snake until it fits down the drain. Where classic Snake would end the run, this collision produces a new position worth inspecting. The creator also provides a reset key. [Creator’s game page](https://waeaves.itch.io/goop-snake)
+## When Self-Collision Stops Ending the Run
 
-## What should the first corner teach?
+You step into *Goop Snake* using the familiar arrow keys, expecting standard grid movement, only to watch the classic fail state disappear the moment your head pushes into your own body. Instead of terminating the run, the intersecting segments slide aside and rearrange the board into a new position worth inspecting, as you twist the snake around until it finally fits down the drain. Because shifting your own mass can quickly tangle a route, the creator also provides a dedicated reset key so you can immediately restart and test another line. [Creator’s game page](https://waeaves.itch.io/goop-snake)
 
-Imagine a tutorial with a straight route to the finish and an optional recess where players can touch their own body. Experienced Snake players might avoid it, win, and miss the defining rule. In this archive’s alternative layout, progress requires deliberately bumping into the body once, with the displaced sections clearly in view.
+<span id="what-should-the-first-corner-teach" aria-hidden="true"></span>
 
-## How many positions share the same head coordinate?
+## Turning a Counterintuitive Rule into the First Lesson
 
-Make a snake from five numbered counters. Hold the head still and arrange the body in two different shapes. Ask which sections the next move will displace. A player following only the head will struggle to explain mistakes on a harder board. A save file, undo system, or solver that stores only the head makes the same error.
+When translating this mechanic into early level design, making self-contact optional easily backfires. Imagine building a tutorial stage with a straight path to the finish alongside a small recess where players are allowed to touch their own body: veteran Snake players may instinctively steer clear of that recess, clear the stage, and walk away completely unaware of the game's defining rule. In this archive’s alternative layout, the exit remains blocked until you deliberately bump into your own body once, keeping the displaced segments clearly in view so the mechanic teaches itself on the very first corner.
 
-*Goop Snake* was one of several Mark’s Favourites in 2025. The rules follow the creator’s public description. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
+<span id="how-many-positions-share-the-same-head-coordinate" aria-hidden="true"></span>
+
+## How Many Board States Share One Head Coordinate?
+
+You can test the spatial weight of the snake's tail on a tabletop using five numbered counters: hold the counter representing the head still, arrange the remaining four into two distinct body shapes, and ask a playtester which segments the next step will displace. A player who tracks only the head while routing will struggle to diagnose their mistakes once the board grows more intricate. The same trap awaits anyone coding the underlying state logic—a save file, undo stack, or automated solver that stores only the head coordinate will falsely treat completely different board configurations as identical.
+
+For context, *Goop Snake* was featured as one of several selections in Mark’s Favourites in 2025, and the mechanics analyzed here follow the creator’s public description. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)

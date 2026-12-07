@@ -22,27 +22,35 @@ sources:
 
 [提名记录](https://www.gematsu.com/2015/12/the-game-awards-2015-winners-announced)
 
-## 地下世界里，玩家每天在做什么
+<span id="地下世界里玩家每天在做什么" aria-hidden="true"></span>
 
-故事从一个跌入地下世界的孩子开始。玩家探索城镇与遗迹，和怪物打交道，并寻找返回地面的出路。地图探索和菜单战斗都有老式角色扮演游戏的样子。真正反复出现的问题是，你是否愿意观察面前这只怪物，再决定如何结束冲突。以下例子围绕战斗规则，避免揭开结局。
+## 从遗迹里的一次照面说起
 
-## 选择行动后还要接住对方的回合
+当一个跌入地下世界的孩子穿过城镇与遗迹、寻找返回地面的出路时，面前弹出的界面依然保留着老式角色扮演游戏的骨架：地图探索配合菜单式战斗。但真正反复抛给你的问题并非如何清空对方的血条，而是你是否愿意先观察眼前这只怪物，再决定用什么方式收场。以下针对战斗规则的讨论均不涉及结局走向。
 
-遭遇时，菜单可以攻击、用物品、采取行动，或试着饶恕对方。举例来说，在遗迹里遇到青蛙 Froggit，可以选择称赞它。战斗文本告诉你对它产生了怎样的影响，接着仍要移动代表灵魂的小红心，从对方的攻击图样中躲过去。它进入可饶恕的状态后，菜单反馈会提醒你可以结束这场遭遇。称赞影响对手的态度，移动小红心影响你的生存，两种决定发生在不同阶段。
+<span id="选择行动后还要接住对方的回合" aria-hidden="true"></span>
 
-这两部分互相托底。只会躲招时，你可以多撑几个回合继续读反馈。已经知道如何结束遭遇时，躲避仍然要求你付出注意力。玩家手上获得的角色知识越多，越少需要为了试出答案而反复承受攻击。
+## 行动改变态度，躲避换取时间
+
+进入遭遇战后，底部菜单提供攻击、使用物品、针对当前怪物的专属行动以及饶恕四个入口。以遗迹中遇到的青蛙 Froggit 为例，你可以挑选“称赞”作为本回合的行动，屏幕上的战斗文本会立刻反馈这一举动对它产生了怎样的影响。不过回合并未就此结束，紧接着你必须操控代表孩子灵魂的小红心，在 Froggit 发起的弹幕图样缝隙中移动闪避。等到它的状态转变为可饶恕时，界面反馈便会提示你已经具备结束这场冲突的条件。
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2015-undertale-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="观察对手的反应 → 尝试合适的行动 → 躲招后决定是否放走">
   <figcaption>GameDevXLib 原创机制图</figcaption>
 </figure>
 
+在这个单回合循环里，两个阶段的职责分得很清：称赞作用于对手的停战意愿，移动小红心则负责保住你的生存空间，直到下一次决策来临。两者在实战中互相托底——即便你暂时摸不清对方的脾气，靠着相对熟练的躲避也能多撑几个回合继续读取文本反馈；反过来，当你已经掌握结束遭遇的方法时，躲招依然要求你保持注意力，只是你掌握的角色知识越多，就越不必为了试出答案而反复承受攻击。
+
 <p><a class="game-gallery" href="https://store.steampowered.com/app/391540/Undertale/">查看高清实机截图 · Steam · Undertale publisher gallery ↗</a></p>
 
-## 每个对手为什么值得先看一眼
+<span id="每个对手为什么值得先看一眼" aria-hidden="true"></span>
 
-低风险遭遇把观察的价值教得很清楚。怪物的动作、台词和可以采取的行动彼此照应，玩家可能从一个短暂的反应逐渐猜出它需要什么。好的提示能把选项减少到值得试的几项。若反应太含糊，中立行动就变成把菜单挨个点一遍。把性格写进行动后果，可以让战斗也帮角色说话。
+## 把角色性格写进行动后果
 
-## 开发与评价
+游戏前期的低风险遭遇把“先看一眼再出手”的收益交代得很明白。怪物的动作姿态、台词以及菜单里列出的可用行动彼此照应，玩家有时能从一个短暂的反应里逐步猜出它真正需要什么。清晰的反馈线索能把原本宽泛的选项迅速收窄到最值得尝试的几项；倘若反应过于含糊，中立行动就会退化成把菜单按钮机械地挨个点一遍。当开发者把性格直接写进每个行动的后果时，战斗本身也就承担起了替角色说话的功能。
 
-Game Developer 对战斗设计的拆解讲了回合选择怎样与即时躲避结合。PC Gamer 的评测把注意力放在怪物的个性和反复遭遇后改变的读法上。把这两种观察连起来，能解释为什么游戏愿意让几次短交锋承担和对话一样重要的叙事工作。 [报道 · Game Developer · Game Design Deep Dive: Undertale’s action-based RPG battles](https://www.gamedeveloper.com/design/game-design-deep-dive-i-undertale-i-s-action-based-rpg-battles) · [评论 · PC Gamer · Undertale review](https://www.pcgamer.com/undertale-review/)
+<span id="开发与评价" aria-hidden="true"></span>
+
+## 机制拆解与媒体评价的交叉印证
+
+关于这套设计的运作方式，外部媒体从不同侧面给出了印证。Game Developer 在战斗设计拆解中分析了回合制菜单选择怎样与即时躲避结合 [报道 · Game Developer · Game Design Deep Dive: Undertale’s action-based RPG battles](https://www.gamedeveloper.com/design/game-design-deep-dive-i-undertale-i-s-action-based-rpg-battles)，而 PC Gamer 的评测则把目光投向怪物的鲜明个性，以及玩家学会解读对方后、反复遭遇时随之改变的体验。 [评论 · PC Gamer · Undertale review](https://www.pcgamer.com/undertale-review/)把这两层观察放在一起看就能明白，为什么这款作品能让几次简短的交锋承担起原本属于对话框的叙事重量。

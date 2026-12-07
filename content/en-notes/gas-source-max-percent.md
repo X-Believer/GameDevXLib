@@ -1,5 +1,5 @@
 ---
-title: Equip a max-health bonus. How much current health does this GAS sample grant?
+title: "How Much Current Health Does This Sample Grant When You Equip a Max-Health Item?"
 subtitle: Follow the dispatch in PreAttributeChange through the additive modifier to calculate what preserving a health percentage actually means.
 kind: 源码走读
 group: GASDocumentation · Unreal Engine 5.3
@@ -18,21 +18,39 @@ sources:
   url: https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Abilities/AttributeSets/GDAttributeSetBase.cpp#L244-L257
 ---
 
-## Decide which quantity the game should preserve
+<span id="decide-which-quantity-the-game-should-preserve" aria-hidden="true"></span>
 
-Suppose max health rises from 100 to 150 while current health is 40. Keeping the absolute value leaves 40 health. Filling the extra capacity gives 90. Preserving the old percentage gives 60. Each rule can serve a different design. GASDocumentation chooses the third and routes changes to maximum stamina and mana through the same helper.
+## Start with the Design Rule: What Should Be Preserved?
 
-## The modifier takes a delta
+Suppose a character has 40 current health out of a maximum of 100, and equipping a new piece of gear raises the maximum health to 150. How much current health the character ends up with depends on which quantity the game design chooses to preserve:
 
-The sample computes a new target from the current value and the old and new maxima. It subtracts the current value, then applies the difference as an additive modifier. Here is the logic expanded for the case where the old maximum is positive.
+*   **Keep the absolute value:** Current health stays at 40, leaving the bar proportionally lower.
+*   **Fill the extra capacity:** The 50 points of newly added capacity are added directly to the current pool, bringing current health to 90.
+*   **Preserve the old percentage:** Because 40 is 40% of 100, scaling proportionally to the new 150 cap sets current health to 60.
+
+Each of these rules can serve a different gameplay design. GASDocumentation chooses the third approach and routes changes to maximum stamina and maximum mana through the exact same helper function.
+
+<span id="the-modifier-takes-a-delta" aria-hidden="true"></span>
+
+## Watch the Modifier Semantics: The Helper Applies a Delta
+
+Once the target value is determined, the implementation requires careful handling of how that value is applied. When the old maximum is positive, the sample computes a new target from the current value along with the old and new maxima, then subtracts the original current value so it can apply the difference as an additive modifier.
 
 ```cpp
 const float target = current * newMax / oldMax; // 40 × 150 / 100 = 60
 const float delta = target - current;          // Add 20 to the current value.
 ```
 
-Mix up the target and the delta and the health bar will still move, but adding 60 to 40 gives 100. The helper also checks for nearly equal maxima and an invalid ability system component. When the old maximum is nonpositive, a separate branch uses the new maximum directly as the delta. To predict whether initialization fills the bar, you also need to know the current value at that moment.
+If you mix up the target and the delta and pass 60 directly into the additive modifier, the health bar will still move, but adding 60 to 40 leaves the character at 100 health instead of 60.
 
-## Check the reverse change by unequipping the item
+Before running that proportional calculation, the helper also guards against nearly equal maxima and an invalid ability system component. When the old maximum is nonpositive, execution takes a separate branch that uses the new maximum directly as the delta. To predict whether initialization completely fills the bar under that branch, you also need to know what the current value happens to be at that exact moment.
 
-Unequip the bonus at 60/150 to restore the original maximum of 100. The new target should be 40 and the delta should be -20. Test three more cases separately: current health is zero, the old maximum is zero, and the two maxima are identical. The two zeros have different meanings, while identical maxima should skip the adjustment. These numbers follow from the formula. To examine aggregation with temporary effects and the actual order of replication, observe the project running at both ends of a network session.
+<span id="check-the-reverse-change-by-unequipping-the-item" aria-hidden="true"></span>
+
+## Verify the Logic by Unequipping and Testing Edge Cases
+
+Reversing the equipment change gives a quick sanity check on the math. If the character unequips the bonus while sitting at 60/150 to restore the original maximum of 100, the formula yields a new target of 40 and a delta of -20.
+
+Beyond standard equip-and-unequip cycles, you should test three additional edge cases separately: current health is zero, the old maximum is zero, and the two maxima are identical. The two zero-value scenarios carry different meanings and should not be conflated, while identical maxima should simply skip the adjustment altogether.
+
+All of these numbers follow directly from the formula itself. To examine how attributes aggregate alongside temporary effects and observe the actual order of replication, run the project and inspect the behavior at both ends of a network session.

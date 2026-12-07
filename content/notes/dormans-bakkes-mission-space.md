@@ -11,22 +11,32 @@ sources: [{"label":"阿姆斯特丹应用科学大学 · 论文与出版信息",
 related: ["gdc-2008-portal"]
 ---
 
-关卡生成器把入口、宝箱、上锁的大门和出口都连了起来。调试视图里没有孤岛，玩家却被困在第二个房间：开门需要的钥匙，恰好放在门后。地图满足了几何上的连通，任务却没有一个能够先执行的下一步。
+关卡生成器已经把入口、宝箱、上锁的大门和出口全部连接起来。在引擎的调试视图里，整个地图没有任何孤岛，但玩家一旦进入第二个房间就会彻底卡死——开门所需的钥匙，恰好被生成在了大门的另一侧。这种地牢虽然满足了几何意义上的连通性，但在任务逻辑上却找不到任何可以优先执行的下一步。
 
-**材料关系。** 《Game Mechanics: Advanced Game Design》第十章的目录包含任务与游戏空间。本篇实际研读的是合著者 Joris Dormans 与 Sander Bakkes 的 2011 年论文 *Generating Missions and Spaces for Adaptable Play Experiences*，正文印刷页 216–228。下文的图号属于这篇论文。[大学出版记录](https://research.hva.nl/en/publications/3927e1cc-d020-4ee0-b634-a2b86cfd95a7) · [论文全文](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf) · [出版社全书目录](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273)
+关于资料来源的说明：《Game Mechanics: Advanced Game Design》第十章的目录涵盖了任务与游戏空间的相关议题，而本篇档案实际研读的是合著者 Joris Dormans 与 Sander Bakkes 于 2011 年发表的论文《Generating Missions and Spaces for Adaptable Play Experiences》（正文印刷页码为 216–228 页），下文提及的图号均出自这篇论文。[大学出版记录](https://research.hva.nl/en/publications/3927e1cc-d020-4ee0-b634-a2b86cfd95a7)[论文全文](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf)[出版社全书目录](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273)
 
-## “必须先做什么”与“门开在哪里”回答两类问题
+<span id="必须先做什么与门开在哪里回答两类问题" aria-hidden="true"></span>
 
-论文先拆解《塞尔达传说：黄昏公主》的森林神殿。房间里可能先遇到一个现在还不能通过的阻碍，拿到能力后再回来。玩家在空间里绕了一圈，在任务依赖上却一直向前推进。要是只留下一串带坐标的房间，两种顺序被挤在同一张表里，设计师很难分辨绕路是不是有意安排。反过来，只知道先拿什么再用什么，又无法判断回访会不会让人多跑一段空路。[论文图 1 与任务、空间的对照](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=4)
+## 任务依赖与空间布局回答的是两类不同问题
 
-作者先用规则改写任务图，让一项任务展开成多项带着前置关系的任务，再把任务结构转换为空间。后续不同的形状规则，可以让同类结构形成自然洞穴或更规整的人造房间。美术与形状可以变化；“能到达钥匙所在处”这样的条件却必须在最终布局里仍然成立。[论文图 8–15](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=7) · [两种空间结果，图 18–19](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=9)
+论文在开篇便拆解了《塞尔达传说：黄昏公主》中的森林神殿。玩家在探索房间时，有时会先遇到一个当前无法通过的阻碍，直到获取对应能力后才折返推进。从空间路径上看，玩家在建筑内部绕了一圈；但从任务依赖上看，游戏进度始终在向前迈进。如果设计文档里只留下一串带有坐标的房间列表，空间顺序与逻辑顺序就会被压缩在同一张表里，设计师将很难分辨某次绕路究竟是有意安排的玩法体验，还是冗余的设计失误。反过来，如果只掌握道具的获取与使用顺序，又无法判断回访旧房间是否会让玩家多跑一段无意义的空路。[论文图 1 与任务、空间的对照](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=4)
 
-## 不用进引擎，先试一次带钥匙的遍历
+为了解开这两层逻辑的耦合，论文作者提出先通过规则改写任务图，将单一目标展开为多项带有前置条件的子任务，随后再把抽象的任务结构转换为具体的游戏空间。在空间生成阶段，后续采用不同的形状规则，可以让同一种任务结构演化出自然洞穴或更为规整的人造房间。无论美术风格与房间轮廓如何变化，诸如“玩家能够到达钥匙所在处”这类核心前置条件，都必须在最终生成的空间布局里依然成立。[论文图 8–15](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=7)[两种空间结果，图 18–19](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=9)
 
-本站的纸面关卡有四个房间。入口连中庭，中庭向北经过一道锁门去出口，向西有一间普通库房。先把钥匙放在库房，用一枚棋子和一张钥匙卡走图：第一次经过中庭时北门不可通行，回来时可以。把钥匙挪到出口，同样四个房间和三条连接，此时玩家第一次到中庭和每次回来都没有钥匙。
+<span id="不用进引擎先试一次带钥匙的遍历" aria-hidden="true"></span>
 
-把这个练习写成验证器时，搜索状态至少要记“所在房间”和“是否持钥匙”。若只用房间编号标记已访问，即使第一种布局也可能被误判：回到中庭的是拥有新能力的玩家。项目引入一次性钥匙、单向门或能改变地形的开关后，对应状态也需要纳入检查。这个验证器是本站的推导，论文关注的是怎样生成这些结构。
+## 不用进引擎，先用纸面原型做一次带钥匙的遍历
 
-## 原型做到了哪一步？
+在把算法写进游戏引擎之前，我们先用本站设计的一个四房间纸面关卡做一次推演。这张草图包含入口、中庭、库房和出口：入口向内连通中庭，中庭向西连通一间普通库房，向北则隔着一道上锁的大门通往出口。
 
-论文末尾用表 I 区分了实现状态。任务和空间的生成已进入原型，根据玩家模型进行适配的各项技术完成度不同。拿它做项目参考时，可以先用两套空间规则验证同一任务保证是否成立，再考虑根据玩家行为选择哪套规则。这样的测试可以支持“生成器保留了前置关系”，至于是否改善某类玩家的实际体验，还要靠另一次面向玩家的验证。[论文表 I 与结论](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=13)
+我们先尝试第一种配置，把钥匙放进西侧的库房，然后用一枚棋子代表玩家、一张卡片代表钥匙来模拟跑图。棋子从入口首次抵达中庭时，通往北侧出口的锁门无法通行；玩家必须先向西进入库房拿到钥匙卡，再折返中庭，此时北门才可以打开。接着我们调整配置，把钥匙直接挪到北侧的出口房间里。地图依然保持着四个房间和三条连接通道，但玩家无论是第一次走进中庭，还是之后每次折返，手里都永远拿不到钥匙，整个关卡陷入死锁。
+
+如果把上述纸面练习编写成自动化的可达性验证器，算法在搜索时记录的状态至少要包含“当前所在房间”与“是否持有钥匙”两个维度。假设代码只用房间编号来标记已访问节点，就连第一种可通关的布局也会被误判为死路——因为第二次回到中庭的，已经是拥有新能力的玩家。当具体项目进一步引入消耗型一次性钥匙、单向门或能够改变地形的机关开关时，对应的状态变量同样需要纳入状态空间的检查范围。需要明确的是，这套验证器的设计属于本站基于论文原理的工程推导，而原论文的核心重点在于如何生成这些关卡结构。
+
+<span id="原型做到了哪一步" aria-hidden="true"></span>
+
+## 原型系统的实现边界与项目落地参考
+
+论文在末尾通过表 I 清晰区分了各项技术的实现状态。其中，任务与空间的生成机制已经进入原型阶段，而根据玩家模型进行动态适配的各项技术则处于不同的完成度。[论文表 I 与结论](https://pure.hva.nl/ws/files/149264/453867_Dormans_Bakkes_-_Generating_Missions_and_Spaces_for_Adaptable_Play_Experiences.pdf#page=13)
+
+在实际游戏项目中参考这套思路时，开发团队可以先用两套不同的空间生成规则去验证同一份任务图，确认核心前置保证在各类地形下是否依然成立，然后再考虑根据玩家的行为特征来动态选择采用哪套空间规则。这类自动化测试能够有力支持“生成器保留了任务前置关系”的技术结论；至于生成的关卡是否真正改善了某类玩家的实际游玩体验，则还需要依赖另一轮面向真实玩家的测试来验证。
