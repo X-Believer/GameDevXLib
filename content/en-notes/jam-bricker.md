@@ -1,5 +1,5 @@
 ---
-title: Why does Bricker Breaks Free ask you to throw away your defenses?
+title: "Why Does Bricker Breaks Free Make Players Throw Away Their Own Defenses?"
 subtitle: A brick can guard the core or be spent. Its place on the character makes both the resource and its cost visible.
 kind: Jam 作品分析
 group: GMTK 2023
@@ -18,16 +18,29 @@ sources:
   url: https://itch.io/jam/gmtk-2023/results
 ---
 
-## Play a brick breaker from the bricks’ side
+Traditional brick breakers let you watch blocks vanish from the playfield, whereas Bricker Breaks Free flips that perspective by casting you as Bricker—a body made of bricks with a vulnerable core to protect.
 
-Here you play Bricker, a body made of bricks with a core to protect. The keyboard controls movement, the mouse aims the shield, and right-click fires a brick. The creators warn against running out. Each shot deals with the immediate situation and removes a piece of your future defense. [Creator’s game page](https://angry-armadillo-games.itch.io/bricker-breaks-free)
+<span id="play-a-brick-breaker-from-the-bricks-side" aria-hidden="true"></span>
 
-## When is it worth spending the last few bricks?
+## The Cost of Using Your Own Body as Ammo
 
-If a player can go around a problem, keeping a brick is meaningful. If every situation requires a fixed number of shots, the bricks mostly count down. Give a newcomer and a veteran the same two remaining bricks. Can both make different, defensible decisions based on what they know and the risk they will take?
+On the controls side, the creators map movement to the keyboard and shield aiming to the mouse, while letting players right-click to fire a brick from their own body alongside a warning against running out. [Creator’s game page](https://angry-armadillo-games.itch.io/bricker-breaks-free) That setup attaches a dual consequence to every shot: as a brick leaves your frame, it resolves the immediate threat while removing a piece of your future defense. The game ranked second in Overall in 2023 [Category results](https://itch.io/jam/gmtk-2023/results), and turning the player's own physical structure into expendable ammunition sits right at the heart of its design.
 
-## Put the cost where players can see it
 
-Make two paper versions. In the first, decrease a counter in the corner. In the second, have the tester remove one block from a line around the character. Ask them to point to the area that will need protection next. If the second group looks around the core before acting, changes to the silhouette may deserve more of the feedback budget. The comparison isolates the readability of spending without requiring a complete level.
 
-The game ranked second in Overall in 2023. [Category results](https://itch.io/jam/gmtk-2023/results)
+## When Is It Worth Spending the Last Few Bricks?
+
+For firing a brick to feel like a genuine choice rather than a mandatory tax, levels have to leave room to maneuver without shooting; if a player can go around a problem and still progress, keeping a brick becomes a meaningful option. Conversely, if every encounter requires a fixed number of shots to clear, the bricks mostly act as a simple countdown timer.
+
+When designing a shared resource like this, we can start with a concrete test: hand a newcomer and a veteran the exact same scenario with only two bricks remaining, and see if both can make different, defensible decisions. What separates their choices isn't arbitrary luck, but what they know about the level and the risk they are willing to take.
+
+
+
+## Put the Cost Where Players Can See It
+
+To verify whether players can actually read the loss of their defensive margin before building out a full level, a team can isolate the readability of spending with two quick paper prototypes:
+
+- **Corner Counter Version**: Track remaining bricks with a numeric counter in the corner of the screen that decreases by one per shot.
+- **Silhouette Block Version**: Arrange a line of physical blocks around a central piece representing the character, having the tester manually remove one block each time they fire.
+
+After a few actions, ask testers from both versions to point to the area that will need protection next. If the second group consistently looks around the exposed core before deciding their next move, the team has a clear reason to spend more of its feedback budget on changes to the character's silhouette.

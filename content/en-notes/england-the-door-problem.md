@@ -1,5 +1,5 @@
 ---
-title: "How many design decisions are hiding in a single door?"
+title: "How Many Decisions Does a Single Door Require from a Game Designer?"
 subtitle: "Read Liz England's \"The Door Problem\" and write down the player's expectations regarding the door as an acceptance case for a two-player level."
 kind: "文章精读"
 group: "游戏设计"
@@ -11,17 +11,23 @@ related: ["gdc-2008", "gdc-2009"]
 sources: [{"label": "Liz England · The Door Problem of Game Design · Published in Game Developer", "url": "https://www.gamedeveloper.com/design/-quot-the-door-problem-quot-of-game-design"}]
 ---
 
-A corridor has two doors that look identical. One opens and the other is scenery. If players are supposed to tell them apart before walking up to them, level design, art, animation and code need to agree on what each door is for. Liz England uses that ordinary object to explain the work a game designer does.
+Place two identical-looking doors in a corridor—one that opens and one that serves purely as scenery. If players are meant to tell them apart before walking right up to them, level design, art, animation, and code have to align on each door's purpose first. Liz England uses this completely ordinary object to break down what a game designer actually does.
 
-## When the player stands in front of the door, they are already making a decision.
+<span id="when-the-player-stands-in-front-of-the-door-they-are-already-making-a-decision" aria-hidden="true"></span>
 
-A door can be a prop, a passage that can be used directly, a target waiting to be unlocked, or a feature specifically designed for enemies to appear through. Similarly, a narrow gap in art design can lead players to search for keys, or it can require them to spend five minutes trying to break a non-logical wall. If the production notes only state that "the door can be opened and closed," it becomes easy for the level design, art team, and programming to create something reasonable on their own, but which can be difficult to understand when combined.
+## A Door Communicates Its Rules Before Anyone Opens It
 
-England is organized in two levels. In the first half, it explores whether players can recognize the purpose of the door, and then delves into the space behind the door, cooperative companions, and loading boundaries. In the second half, different professionals describe the same door: animation requires actions, AI needs passage conditions, network programmers require consistent states, QA will be at the door, there are deaths, and there is the option to reload the save file. At the end, players may not even notice the door. Daily operations seem natural, possibly as a result of numerous choices that align with each other. [The Door Problem and The Other Door Problems](https://www.gamedeveloper.com/design/-quot-the-door-problem-quot-of-game-design)
+The moment a player stands in front of a door, they are already making decisions. Within a game, a door might act as static scenery, an immediately usable passage, an objective waiting to be unlocked, or a dedicated spawn point for enemies. Visually, the exact same narrow gap might nudge one player to go look for a key, while causing another to spend five minutes trying to force open a non-logical wall.
 
-## The specific choices for a cooperative level
+When production notes simply state that "the door can be opened and closed," level designers, artists, and programmers can easily build components that make total sense in isolation yet feel confusing when combined. England organizes her original piece across two levels. The first half moves outward from whether players can recognize a door's function to questions about the space behind it, cooperative companions, and level-loading boundaries. The second half asks different disciplines to describe that exact same door: animation needs clear action specs, AI requires explicit traversal conditions, network programmers need synchronized states, and QA will deliberately stand in the doorway, die there, and reload save files. By the end, players might not even notice the door at all—everyday interactions feel effortless precisely when dozens of earlier decisions align behind the scenes. [The Door Problem and The Other Door Problems](https://www.gamedeveloper.com/design/-quot-the-door-problem-quot-of-game-design)
 
-Two individuals collaborate: the first person pushes open the shelter door, while the second person helps a fallen teammate up from the ground. If only the "first person arriving" is considered as the condition for locking the door, this cooperative action would break the team. It is necessary to determine whether the rescue process is allowed by the design rules before discussing the door animation. If it is stipulated that all still-usable team members must enter, then whether disconnection, falling, and teleportation are also considered as reaching should be included in the state transition conditions.
+<span id="the-specific-choices-for-a-cooperative-level" aria-hidden="true"></span>
+
+## Threshold Trade-Offs in a Cooperative Level
+
+Putting a door into a cooperative scenario immediately forces concrete rule decisions. Imagine two players working together: the first pushes open a shelter door while the second stays outside to revive a downed teammate. If the system treats "first player arrives" as the sole trigger to close and lock the door, that cooperative rescue will split the squad in half.
+
+Before discussing how the door animation plays out, designers must decide whether reviving a teammate falls within the intended pacing of the encounter. If the rule states that all still-usable team members must enter before the door seals, then edge cases like disconnections, downed states, and teleportation must also be explicitly defined as counting—or not counting—toward the state transition conditions.
 
 | Testing scenarios | What should be observed |
 | --- | --- |
@@ -30,6 +36,10 @@ Two individuals collaborate: the first person pushes open the shelter door, whil
 | The player falls over the threshold as the door begins to close | Can the rescue still be completed? Can teammates understand why the door is stopping? |
 | One person remains in the old area, while the other triggers the uninstallation. | Can the old surfaces and collisions be safely retained, or are explanatory reassembly rules necessary? |
 
-## UE Greybox Experiment
+<span id="ue-greybox-experiment" aria-hidden="true"></span>
 
-Using the same greybox diagram for two versions: the first version focuses on conveying interactivity through the material of the door alone, while the second version includes readable handles, locks, and operation feedback. Hide the hint text, and ask first-time testers to state "What this door can do now, and what should it do next." Then record the actual operations. Subsequently, launch both clients and simulate four scenarios, noting whether failures are due to rules, performance issues, or timing constraints. Here, only experiments are proposed; the scenarios in the table are used to verify the implementation.
+## Testing Rules, Presentation, and Timing in a UE Greybox Experiment
+
+To validate these decisions early, we propose building two versions of the same Unreal Engine greybox map. The first version relies solely on the door's material to communicate interactivity, while the second adds readable handles, locks, and clear interaction feedback.
+
+During playtests, hide all UI hint text and ask first-time testers to state aloud what the door can do right now and what they should do next, then record their actual inputs. Afterward, launch dual clients to run through the four scenarios listed in the table above, tagging every failure according to whether it stems from underlying rules, visual and audio presentation, or timing constraints. This setup is proposed strictly as an experimental framework, using the tabled scenarios to verify your team's specific implementation.
