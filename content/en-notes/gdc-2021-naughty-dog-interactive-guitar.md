@@ -1,5 +1,5 @@
 ---
-title: "Why does The Last of Us Part II let you pluck each string?"
+title: "Why Does The Last of Us Part II Let Players Strum the Guitar Themselves?"
 subtitle: "Grant Hoechst and Mark Burroughs explain how a touchpad and chord wheels let players shape a performance."
 year: "2021"
 kind: "GDC 精读"
@@ -12,16 +12,28 @@ sources: [{"label":"GDC Vault · Session and speakers","url":"https://gdcvault.c
 related: ["tga-2020-the-last-of-us-part-ii","gdc-2017-menzel-level-pacing"]
 ---
 
-Ellie picks up a guitar and the strings sound in sequence as you swipe across the controller's touchpad. Move slowly and the notes spread apart. You can also touch just one string. The player should hear their own gesture and the performance should still sound plausible for Ellie in the scene. At GDC 2021, Naughty Dog's Grant Hoechst and Mark Burroughs describe how they made those two requirements playable. This archive follows the published slides. The recording shows the prototypes in motion. [GDC session](https://gdcvault.com/play/1027141/-Swiping-on-the-Six) · [Original slides](https://media.gdcvault.com/GDC%2B2021/33134_Guitar%2BGDC%2BTalk.pdf#page=1)
+When Ellie picks up a guitar in *The Last of Us Part II*, swiping a finger across the controller's touchpad makes the strings ring out in sequence. Slowing the swipe spreads the notes further apart, while a single tap plucks just one string. This mechanic has to satisfy two demands at once: players need to hear their own physical gestures reflected in the audio, yet the resulting performance must still sound plausible for Ellie within the scene. At GDC 2021, Naughty Dog's Grant Hoechst and Mark Burroughs detailed how the team turned these dual constraints into playable prototypes; this archive follows their published slides, while the recorded talk shows those prototypes in motion [GDC session](https://gdcvault.com/play/1027141/-Swiping-on-the-Six). [Original slides](https://media.gdcvault.com/GDC%2B2021/33134_Guitar%2BGDC%2BTalk.pdf#page=1)
 
-## Break a strum into several attacks
+<span id="break-a-strum-into-several-attacks" aria-hidden="true"></span>
 
-The touchpad offers an immediately understandable gesture. Divide it into six string regions and play the note for the current chord as the finger reaches each region. A tap can pick out one note. If every swipe started the same prerecorded chord, the player would have control over its start time alone. Triggering the strings separately preserves entry point, direction, and timing. An experienced player can pick out an arpeggio and a beginner can make a recognizable chord with one swipe. [Slides around page 19](https://media.gdcvault.com/GDC%2B2021/33134_Guitar%2BGDC%2BTalk.pdf#page=19)
+## Breaking a Single Strum into Distinct Attacks
 
-## Keep the progression and leave room for the player to pause
+The controller's touchpad offers a physical gesture that players understand immediately without heavy tutorials. By dividing the touch surface into six string regions, the system plays the corresponding note of the active chord the moment a finger enters each region, and a direct tap can pick out an individual note. If every swipe simply triggered the same prerecorded chord sample, player input would be reduced to controlling its start time alone.
 
-The song prototype kept the chord progression in order and let the player set the pace. This made it possible to linger on a note and still know where the melody could go next. Free play needed a broader chord vocabulary. The final prototype used five cycling wheels of six chords to cover all the major and minor triads, with at most two taps between wheels. More specialized options, such as seventh chords, were left out. A newcomer can experiment on the current wheel and a musician can move between wheels to find another progression. [Original slides and final prototype](https://media.gdcvault.com/GDC%2B2021/33134_Guitar%2BGDC%2BTalk.pdf#page=1)
+Triggering each string separately preserves the gesture's entry point, swipe direction, and micro-timing. As a result, experienced players can deliberately pick out an arpeggio, while beginners can still produce a recognizable, cohesive chord with a single casual swipe. [Slides around page 19](https://media.gdcvault.com/GDC%2B2021/33134_Guitar%2BGDC%2BTalk.pdf#page=19)
 
-## Prototype the strings before adding a whole song
+<span id="keep-the-progression-and-leave-room-for-the-player-to-pause" aria-hidden="true"></span>
 
-Make a six-region touch surface with two chords and one sample per string. Log successive touch positions, emit any crossed strings in order, and measure the time between a crossing and its sound. Ask one tester for a fast strum and another to pick a slow arpeggio, then ask which strings they expected to hear. A fast swipe that drops notes points to sampling across multiple regions. Wrong notes only when switching chords point to the handoff between the gesture and chord state. That also gives you a concrete place to decide whether strings already ringing should decay naturally.
+## Keeping the Chord Progression While Handing Over the Pace
+
+When prototyping scripted songs, the team locked in the order of the chord progression while leaving the pacing entirely up to the performer. This allowed players to linger on a specific note for dramatic effect and still have a clear, predictable place for the melody to go next.
+
+Free play, however, required a much broader chord vocabulary. The final prototype solved this with five cycling wheels of six chords each—covering every major and minor triad while ensuring any wheel could be reached within at most two taps. More specialized harmonies, such as seventh chords, were intentionally left out. This trade-off separates two different tiers of complexity: newcomers can comfortably experiment within a single active wheel, while players with musical knowledge can jump across wheels to construct alternative progressions. [Original slides and final prototype](https://media.gdcvault.com/GDC%2B2021/33134_Guitar%2BGDC%2BTalk.pdf#page=1)
+
+<span id="prototype-the-strings-before-adding-a-whole-song" aria-hidden="true"></span>
+
+## Prototyping the Strings Before Building a Full Song
+
+To test a similar system from scratch, start by building a six-region touch surface backed by just two chords and one isolated audio sample per string. Under the hood, log successive touch coordinates, emit any strings crossed between adjacent polling events in exact order, and measure the latency between a string crossing and its audio playback.
+
+During playtesting, ask one tester to perform fast strums and another to pick out slow arpeggios, then compare which strings each tester expected to hear. If fast swipes drop notes, inspect how touch sampling handles crossing multiple regions within a single frame. If wrong notes occur only during chord transitions, examine the handoff between active gesture tracking and chord state updates—which also gives you a concrete spot to decide whether strings already ringing should decay naturally or cut off.

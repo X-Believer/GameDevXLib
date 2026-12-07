@@ -1,7 +1,7 @@
 ---
 year: ""
 keywords: ""
-title: "GDC reading paths and project exercises"
+title: "GDC Learning Paths and Project Exercises"
 subtitle: "Select speeches based on learning objectives, transforming the speaker's ideas into experiments within UE projects."
 kind: "学习路线"
 group: "学习路线"
@@ -10,7 +10,7 @@ status: "学习路线"
 sources: [{"label": "GDC Vault Free Catalog", "url": "https://gdcvault.com/free"}, {"label": "GDC Official Video Channel", "url": "https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ"}, {"label": "GDC Interviews and Reports from Game Developer", "url": "https://www.gamedeveloper.com/series/gdc"}]
 ---
 
-Choose a route around a problem already present in your project. For a networked ability, trace one input through to the server's result and remote feedback. For third-person feel, record a place where the camera loses important information. Use the suggested deliverable to test what the talks taught you.
+When you are debugging prediction rollbacks for a networked ability or fine-tuning camera occlusion in a third-person prototype, anchoring your GDC viewing to an active problem in your codebase works far better than watching talks at random. If you are building networked abilities, start by tracing a single skill from local player input through server resolution to remote visual feedback; if you are refining third-person feel, capture a reproducible test scene where the camera loses critical sightlines. Once the bottleneck is isolated, follow the matching learning path and use the suggested deliverable to run a minimal verification in your own project.
 
 | Learning objectives | Suggested Order | Resizable project outputs |
 | --- | --- | --- |
@@ -20,8 +20,19 @@ Choose a route around a problem already present in your project. For a networked
 | Third-person gameplay experience | 50 Camera Mistakes → Overwatch Audio → ASTRO BOT | Camera boundary test patterns, auditory information priority, and feedback comparison videos |
 | UE Rendering Evaluation | Alpha Point → Fortnite | Test scenarios, configurations, and frame rates on target hardware |
 
-Every time you watch a game development or design article, you can take four notes. First, identify which player-related or production issues the team is trying to solve. Second, list the conditions on which the team relies when implementing their solutions. Third, determine the costs associated with the solutions, and how the authors discovered or measured these costs. Fourth, identify the smallest experiment within your project that can validate this idea. This way, during an interview, you can use your own experiment to illustrate the value of your presentation.
+As you work through each track, taking structured notes across four specific dimensions helps turn passive viewing into actionable engineering judgment:
 
-## More years and interviews
+1. **Core problem:** Identify which player-facing issue or production bottleneck the team set out to solve.
+2. **Reliance conditions:** List the architectural, network, or pipeline conditions the team depended on to make their solution work.
+3. **Costs and measurement:** Determine the trade-offs and overhead introduced by the approach, along with how the authors discovered or measured those costs.
+4. **Minimal experiment:** Define the smallest experiment inside your own project that can validate whether the idea holds up.
 
-The GDC Vault free catalog allows for filtering by year, topic, and media type, with entries dating back to 1996. Entries even earlier than the scope of this article can be accessed through this catalog. Videos are sometimes released a few years after the presentations they document. For example, the 2019 review of Spider-Man AI was uploaded to the GDC official channel in 2021. References are based on the year of the conference session. The resources and access conditions provided for each entry in the Vault may vary. [GDC Vault Free Catalog](https://gdcvault.com/free) · [GDC Official Video Channel](https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ) · [GDC Interviews and Reports from Game Developer](https://www.gamedeveloper.com/series/gdc)
+Keeping these four-point logs gives you concrete experimental evidence to cite during technical interviews, allowing you to demonstrate the practical value of a talk through your own test results rather than summarizing slides from memory.
+
+<span id="more-years-and-interviews" aria-hidden="true"></span>
+
+## Exploring Earlier Years and Interviews
+
+To dig into sessions predating modern curated lists, you can use the GDC Vault free catalog, which filters entries by year, topic, and media type all the way back to 1996. [GDC Vault Free Catalog](https://gdcvault.com/free) When citing talks in design docs or postmortems, keep in mind that recordings are sometimes released a few years after the conference itself—for instance, the 2019 Spider-Man AI postmortem was uploaded to the official GDC channel in 2021—so citations should always reference the original conference session year. [GDC Official Video Channel](https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ) Finally, keep in mind that the downloadable slides, audio, video assets, and access permissions provided for each entry in the Vault may vary from talk to talk.
+
+[GDC Interviews and Reports from Game Developer](https://www.gamedeveloper.com/series/gdc)
