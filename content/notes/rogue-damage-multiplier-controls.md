@@ -11,18 +11,24 @@ related: []
 sources: [{"label":"倍率变量与默认值","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L6-L10"},{"label":"应用倍率、夹取与变化通知","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L28-L65"},{"label":"AI 独立的生成开关","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L65-L83"},{"label":"Tom Looman · 课程公开目录","url":"https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-关卡调试时把伤害倍率调高，训练对象只损失了剩余的最后 5 点生命。这个结果不能证明控制台设置没生效。输入、应用倍率后的期望变化量和属性真正发生的变化，需要各记一列。
+关卡调试中，把伤害倍率调高后，训练对象最终只少了剩余的 5 点生命。单凭血条上的这 5 点变化，无法断定控制台的倍率设置是否生效。排查时，需要将原始输入、乘以倍率后的期望变化量以及属性最终发生的实际变化分开记录。
 
-## 哪一步改变了你看到的数字？
+<span id="哪一步改变了你看到的数字" aria-hidden="true"></span>
 
-项目的伤害倍率默认为 1。只有负的生命变化才乘上倍率，随后将新生命限制在零到最大生命之间，再用新值减旧值得到 ActualDelta。举例：剩 5 点生命时输入 -10，倍率为 2，则期望变化量为 -20，最后实际变化量仍只有 -5。相同倍率下，输入 +10 的治疗不走负数分支。权限端更新生命值，并以实际变化检查相关通知和死亡。[倍率变量与默认值](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L6-L10) [应用倍率、夹取与变化通知](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L28-L65)
+## 哪一步决定了实际扣血量？
 
-个人实现还先调用一次怒气变化，再检查 CanBeDamaged。如果想做纯生命数值实验，最好同时记录怒气或直接观察生命读数。关卡中有独立的定时刷怪开关，可在测试时减少来自其他对象的干扰。这个条件控制刷怪请求，不会回收场上已经存在的敌人。[应用倍率、夹取与变化通知](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L28-L65) [AI 独立的生成开关](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L65-L83)
+项目的伤害倍率默认值为 1。逻辑处理时，只有代表伤害的负数生命变化才会乘以该倍率；计算后的新生命值会被限制在 0 到最大生命值之间，随后系统再用新值减去旧值，得出 `ActualDelta`（实际变化量）。例如，目标仅剩 5 点生命时，若输入 -10 且倍率为 2，期望变化量虽然是 -20，但经过范围限制后，最终的 `ActualDelta` 仍为 -5。在相同倍率下，输入 +10 的治疗请求不会进入负数分支。权限端负责更新生命值，并依据实际变化量来触发相关通知与死亡判定。[倍率变量与默认值](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L6-L10) [应用倍率、夹取与变化通知](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L28-L65)
 
-## 一次只改一个变量
+在个人学习实现中，系统还会先调用一次怒气变化，之后才检查 `CanBeDamaged`。如果只想做纯粹的生命数值实验，建议同步记录怒气变化或直接观察生命读数，避免混淆。此外，关卡中设有独立的定时刷怪开关，测试时关闭它可以减少新生成对象的干扰，不过该开关仅控制后续的刷怪请求，不会回收场上已经存在的敌人。[应用倍率、夹取与变化通知](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAttributeComponent.cpp#L28-L65) [AI 独立的生成开关](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueGameModeBase.cpp#L65-L83)
 
-从相同的高生命值重复输入同样的负变化，依次对比倍率 1 和 2；随后把初始值降到 5，再比较一次。前一组能观察倍率，后一组专门验证夹取。若反馈数字与实际扣血不一致，先查 HUD 使用请求值还是 ActualDelta，并给读数注明是哪一侧的事件。
+<span id="一次只改一个变量" aria-hidden="true"></span>
 
-## 对读位置
+## 隔离变量验证与定位依据
 
-课程字幕定位到Lecture 15 第 03 节 17:24 的伤害数值约定，并结合 Lecture 13 第 05 节 03:16 的受击反馈。源码链接固定在 Shuyang Xing 的个人学习提交 be43c84。
+验证倍率与边界限制时，需要把两组测试拆开：先从相同的高生命值出发，重复输入相同的负向变化，依次对比倍率为 1 和 2 的结果，借此单独观察倍率是否起效；接着把初始生命值降到 5 点，在同样条件下再比较一次，专门验证零值夹取。如果界面上的受击反馈数字与血条实际扣血量不一致，优先排查 HUD 读取的是请求值还是 `ActualDelta`，同时为每条读数标明其所属的网络端事件。
+
+<span id="对读位置" aria-hidden="true"></span>
+
+## 课程与代码定位
+
+上述数值约定与反馈逻辑可在课程视频和源码中直接对照：伤害数值的符号约定位于 Lecture 15 第 03 节 17:24，受击反馈机制位于 Lecture 13 第 05 节 03:16，对应的源码实现固定在 Shuyang Xing 的个人学习提交 `be43c84` 中。

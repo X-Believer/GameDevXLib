@@ -1,5 +1,5 @@
 ---
-title: "The target is gone. Why can a behaviour tree still report that it can attack?"
+title: "Why the Attackable Flag in a Behavior Tree Can Stay True After the Target Vanishes"
 subtitle: "Trace the distance and line-of-sight test, including the branch that leaves the previous blackboard result untouched."
 kind: "课程对读"
 group: "ActionRoguelike · 行为树"
@@ -11,18 +11,24 @@ related: []
 sources: [{"label": "Reading the target and writing the range result", "url": "https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32"}, {"label": "Other sources of AI target changes", "url": "https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L79-L99"}, {"label": "Tom Looman's public course outline", "url": "https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-A Rogue enemy can attack a player in front of it. Move the player behind a wall and the service still has a target, but cannot see it. Remove the player from the scene and the service has no target to measure. Compare `TargetActor` and the range flag for those two cases, then log the attack task separately. The task can stop on an invalid actor while the blackboard still carries the previous range result.
+Consider a Rogue enemy lined up to attack a player standing right in front of it. If you move the player behind a wall, the behavior tree service still holds a target reference, even though it loses line of sight on that tick. Remove the player from the scene altogether, however, and the service no longer has a target object to measure. When debugging this mismatch, log `TargetActor` alongside the attack-range boolean for both scenarios, and track the actual execution of the attack task separately. When the task aborts because the actor becomes invalid, the blackboard can still retain the range result from the previous evaluation.
 
-## Lost sight and lost target take different paths
+<span id="lost-sight-and-lost-target-take-different-paths" aria-hidden="true"></span>
 
-The service reads `TargetActor`. With a target, controller and pawn, it tests whether the distance is at most 2000 and `LineOfSightTo` succeeds. A visible target exactly 2000 units away passes. Either failed test writes false. Record line of sight alongside distance when tuning the threshold because the resulting boolean combines them. [Reading the target and writing the range result](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32)
+## Valid Targets and Null Targets Follow Different Execution Paths
 
-A null target skips that calculation entirely. This invocation leaves the previous boolean untouched. Whether that stale value affects behavior depends on the tree decorators and other writers. If the service is responsible for describing current attack eligibility, it could explicitly clear the key when the target or pawn is unavailable. Other code can also set the target after sight or damage events, so inspect their contracts together. [Reading the target and writing the range result](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32) · [Other sources of AI target changes](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L79-L99)
+On every update, the service begins by reading `TargetActor`. Only after obtaining a valid target, controller, and pawn does it evaluate distance and visibility. It writes `true` to the blackboard when the distance is at most 2000 units—a visible target at exactly 2000 units passes—and `LineOfSightTo` succeeds; if either check fails, it writes `false`. Because this single boolean combines two separate criteria, recording line-of-sight results alongside distance measurements helps prevent misdiagnosis when tuning the range threshold. [Reading the target and writing the range result](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32)
 
-## Start with a known true value
+When `TargetActor` is null, the service skips that entire calculation block and leaves the existing boolean untouched on that invocation. Whether this stale value continues to drive behavior depends on the tree's decorators and any other nodes writing to the blackboard. If the service is expected to represent current attack eligibility accurately, it can explicitly clear the key whenever the target or pawn is unavailable. Since other systems—such as sight perception or damage events—can also modify the target actor, all writers need to be inspected together to ensure their contracts align. [Reading the target and writing the range result](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueBTService_CheckAttackRange.cpp#L9-L32) [Other sources of AI target changes](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L79-L99)
 
-Place a visible target inside the threshold. Confirm the key becomes true, remove the target and watch the next tick. Compare that with moving a still-valid target behind a wall, which explicitly writes false. Starting the level with no target can conceal the stale-value transition.
+<span id="start-with-a-known-true-value" aria-hidden="true"></span>
 
-## Where to follow along
+## Reproducing the Transition from True to Null
 
-Lecture 10, lesson 3 covers range at 15:33 and sight at 22:36. Lecture 13, lesson 4 checks the target at 04:14. The source links point to Shuyang Xing’s learning commit `be43c84`.
+Testing a level that starts with no target often conceals this stale-value behavior, as the flag never transitions from an active state. Instead, place a visible target inside the 2000-unit threshold first and verify that the blackboard key turns `true`. Next, remove the target from the scene and observe the following service tick. Contrasting this with moving a still-valid target behind a wall makes the difference clear: losing sight while keeping a valid target explicitly writes `false`, whereas losing the target entirely leaves the prior `true` intact.
+
+<span id="where-to-follow-along" aria-hidden="true"></span>
+
+## Course Timestamps and Source Reference
+
+You can trace these checks directly in the course material: Lecture 10, lesson 3 covers the range check at 15:33 and the sight condition at 22:36, while Lecture 13, lesson 4 examines the target check at 04:14. The corresponding code can be referenced in Shuyang Xing’s learning commit `be43c84`.
