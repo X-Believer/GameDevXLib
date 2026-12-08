@@ -1,5 +1,5 @@
 ---
-title: "Elden Ring — Hit a wall, then change the plan"
+title: "Elden Ring: Hit a Wall, Then Change the Plan"
 subtitle: "In the Lands Between, losing to a boss can start a different expedition. The open field gives players somewhere to go with a question in mind, and a reason to return when they have found a promising answer."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,22 +22,29 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2022)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-You play a Tarnished returning to the Lands Between, a realm whose order has fractured along with the Elden Ring. An ambition to become Elden Lord begins amid Limgrave’s fields, with little instruction about what kind of fighter you should be. A typical stretch begins with seeing a landmark, continues through finding a Site of Grace or confronting an enemy, and ends with runes, a weapon, or a new lead for the next outing. A visible castle can keep the larger trip oriented while a cave offers a short detour.
+## From Landmarks to Sites of Grace: The Core Loop
 
-## Hit a wall, then change the plan
+In *Elden Ring*, you play a Tarnished returning to the Lands Between—a realm whose order has fractured alongside the Elden Ring—starting out in Limgrave’s fields with the ambition to become Elden Lord. Rather than locking you into a strict combat style early on, the game structures exploration around sightlines: you spot a landmark, work your way toward a Site of Grace or a confrontation, and walk away with runes, a piece of gear, or a new lead. The contrast in scale between a distant castle and a nearby cave keeps a long-term goal in view while making short detours feel natural.
 
-Suppose a mounted knight dominates the road you want to travel. You can ride away, explore a cave or a different region, and try a compatible Ash of War or a spirit summon before returning. The enemy is still there, but now you can test a different attack range, timing window, or way of splitting its attention, alongside any gains in level.
+<span id="hit-a-wall-then-change-the-plan" aria-hidden="true"></span>
 
-Consider the Tree Sentinel encountered outside the opening area. Meeting the mounted knight immediately teaches you how quickly he closes space that looked safe from a distance. Treat the encounter as a question to revisit and a trip elsewhere suddenly has a purpose. An Ash of War can change the skill on a compatible weapon, giving a close-range build a different way to test the margin of an enemy’s recovery. Returning is still a fresh reading exercise. You have to see the swing, recognize the recovery, and commit to an attack before the next one starts.
+## Turning Back to Rethink Range, Windows, and Attention
 
-Ashes of War and Spirit Ashes solve different problems. A weapon skill changes what your own character can do. A spirit summon, where the game permits one, adds a participant and can redirect an enemy’s attention. Availability and costs govern when that second answer is relevant. Those conditions matter because a map only becomes an extension of combat when a route can produce a tool that actually changes the encounter.
+When a mounted knight blocks the road ahead, you can ride away, explore a cave or another region, and return with a different plan. The Tree Sentinel encountered right outside the opening area illustrates this dynamic. Treating him as an immediate roadblock quickly shows how fast he closes distance that initially looks safe; treating him as a question to revisit gives a detour clear direction. Alongside any level gains, returning lets you test a different attack reach, timing window, or way of splitting an enemy’s attention.
+
+Making the most of a detour requires separating two similarly named mechanics that solve different problems:
+
+* **Ashes of War**: Swap the skill on a compatible weapon to alter what your character can do directly, such as giving a close-range build a way to test the margin of an enemy’s recovery from slightly farther away.
+* **Spirit Ashes**: Summon an additional participant where the game permits it, redirecting an enemy’s attention during certain encounters, subject to area rules and resource costs.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2022-elden-ring-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Hit resistance → Explore for tools → Return with a plan">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
+
+New tools do not remove the need to read the fight. Returning still requires watching the knight’s swing, identifying the recovery window, and committing before the next attack begins. Once you distinguish what tools are actually available under current conditions, it becomes clear how an open map extends combat design by letting routes reshape an encounter.
 
 <figure class="game-screenshot">
   <img src="../../labs/game-screenshots/tga-2022-elden-ring.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two fighters close distance with shields and blades in Elden Ring&#x27;s Colosseum update footage">
@@ -46,12 +53,16 @@ Ashes of War and Spirit Ashes solve different problems. A weapon skill changes w
 
 <p><a class="game-gallery" href="https://www.eldenring.jp/movieandimages.html">View full-size game screenshots · FromSoftware · ELDEN RING Movies &amp; Images ↗</a></p>
 
-## Difficulty distributed across detours
+<span id="difficulty-distributed-across-detours" aria-hidden="true"></span>
 
-The design delegates some difficulty management to the player. A conspicuous castle offers a long-term target, while a cave mouth or a ruined landmark makes a shorter commitment. The cost is that strength is hard to read: a detour can lead straight to something worse. Visible alternatives give that uncertainty room to become curiosity.
+## Distributing Difficulty Across Detours
 
-A good detour gives you a better question to ask on the return trip. Try measuring whether you can land the new skill while the knight is turning, alongside whether your character now has enough health. If every route only topped up the same number, that return would make every location feel interchangeable. Here, attack reach, weapon skills and travel on horseback broaden the kinds of result a detour can deliver.
+This structure delegates part of difficulty management to the player. A prominent castle sets a long-term target, while a cave entrance or ruined landmark offers a shorter commitment. The trade-off is that relative strength is not always easy to read, meaning a detour can lead straight into something worse. Still, having visible alternatives gives that uncertainty room to turn into curiosity rather than a dead end.
 
-## Reporting and critical reception
+A detour changes the experience most when you return with a sharper question—testing whether you can land a newly equipped skill while the knight is turning, rather than only checking if your health bar is larger. If every side route merely topped up the same stat, different paths would feel interchangeable. Because attack reach, weapon skills, and horseback movement offer distinct kinds of returns, what you pick up along the road feeds directly back into how you approach a fight.
 
-Miyazaki's Xbox Wire interview connects the sense of adventure with flexibility in weapon customization. PC Gamer's review shows the result from the player's perspective: more room to experiment and more uncertainty about which enemies are within reach. [Reporting · Xbox Wire · Hidetaka Miyazaki development interview](https://news.xbox.com/en-us/2022/05/27/from-softwares-hidetaka-miyazaki-on-the-secrets-of-elden-rings-development/) · [Review · PC Gamer · Elden Ring review](https://www.pcgamer.com/elden-ring-review/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Critical Perspectives on Freedom and Uncertainty
+
+In an Xbox Wire interview, Hidetaka Miyazaki connects the game’s sense of adventure with the flexibility of weapon customization. [Reporting · Xbox Wire · Hidetaka Miyazaki development interview](https://news.xbox.com/en-us/2022/05/27/from-softwares-hidetaka-miyazaki-on-the-secrets-of-elden-rings-development/) From the player’s side, PC Gamer’s review notes the resulting tension: open regions create generous room to experiment, while making it harder to tell which enemies are actually within reach. [Review · PC Gamer · Elden Ring review](https://www.pcgamer.com/elden-ring-review/)
