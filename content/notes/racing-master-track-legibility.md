@@ -12,14 +12,20 @@ status: "文字访谈专题研读 · 赛道还原、车辆采样与移动操作"
 sources: [{"label":"网易《巅峰极速》团队谈赛道采集、路线和操作","url":"https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh","interview":{"format":"公开文字访谈","guest":"孙小军 / 张波 / 崔磊"}}]
 ---
 
-## 开车的人比看风景的人更早需要答案
+<span id="开车的人比看风景的人更早需要答案" aria-hidden="true"></span>
 
-站在弯心拍照，入口、护栏和出口都很清楚。把相机放回驾驶位置，路边一排树却可能挡住出口，等看清弯角时已经错过刹车点。主策划孙小军将赛道要求归纳为能看见、能利用、能感知，并把第一次进入赛道能否辨认路线当作目标。团队以无人机、激光扫描仪和测光仪采集现场资料，这提供了真实环境的依据；哪些线索在驾驶速度下仍读得出来，需要进车里验证。[赛道还原问答](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
+## 驾驶视角下的视觉盲区：采集精度不等于可读性
 
-## 认错路线和转不进弯，是两张不同的工单
+在静态勘景时站在弯心拍照，入弯口、护栏走向与出弯口都清晰可辨；一旦把视角放回高速行进的驾驶位，路边的一排树木就可能遮挡出弯视线，等玩家看清弯角时往往已经错过了刹车点。在《巅峰极速》的研发实践中，团队通过无人机、激光扫描仪与测光仪采集现场资料，确立了真实的物理环境依据，但主策划孙小军将赛道设计要求归纳为“能看见、能利用、能感知”，明确以玩家第一次进入赛道能否辨认路线作为核心目标，这意味着在高速驾驶状态下哪些环境线索依然有效，必须回到车内视角逐一验证。[赛道还原问答](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
 
-团队用车厂资料调校基础表现，又通过不同路面的实车采集比对操控与音效。制作人张波还提到，移动版专门简化了操作并提供辅助。一次冲出路肩，可能是玩家看错弯道，也可能是知道该往哪转，却来不及在触屏上打出动作。若把两种失败合并统计，很容易一边调低车辆难度，一边留下难辨的路口。[车辆反馈与操作平台问答](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
+<span id="认错路线和转不进弯是两张不同的工单" aria-hidden="true"></span>
 
-## 给第一次试跑的录像做两处标记
+## 拆分失败归因：区分“没看清”与“来不及”
 
-找一位没跑过这张图的玩家，请他在看清走向时说出“左”或“右”。回放时记录说出方向、开始刹车两个时刻，再拿相同车辆和机位重跑，只调整入口附近的地标或护栏走向。若识别时刻提前而刹车依然偏晚，就有理由把下一轮测试转向车辆反馈或输入辅助。
+当车辆在测试中冲出路肩，背后可能存在两种性质截然不同的原因：一种是玩家在入弯前看错了弯道走向，另一种是玩家看清了方向，却在触屏上来不及打出对应动作。《巅峰极速》研发团队一方面依据车厂资料调校车辆基础表现，另一方面通过不同路面的实车采集比对操控与音效，制作人张波也指出，移动版在操作层面上专门做了简化并提供了辅助功能。如果在数据统计时将“认错路线”与“转不进弯”两种失败合并处理，团队很容易在迭代中盲目调低车辆操控难度，却放任难以辨认的路口继续干扰玩家。[车辆反馈与操作平台问答](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
+
+<span id="给第一次试跑的录像做两处标记" aria-hidden="true"></span>
+
+## 原型测试提案：用双时间轴定位迭代方向
+
+针对首次试跑的赛道可读性验证，测试时可以邀请一位从未跑过该地图的玩家，请他在看清弯道走向的瞬间口头报出“左”或“右”。回放录像时，需要精确记录“说出方向”与“开始刹车”两个时间点，随后保持相同的车辆配置与机位视角重跑同一路段，仅调整入弯口附近的地标或护栏走向进行对照。如果调整后玩家识别方向的时间点明显提前，但开始刹车的时机依然偏晚，这就为团队提供了充分的依据，将下一轮测试与优化的重心转向车辆物理反馈或触屏输入辅助。

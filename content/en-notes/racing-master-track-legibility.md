@@ -1,5 +1,5 @@
 ---
-title: "How does Racing Master teach a newcomer to turn into a real-world corner?"
+title: "Racing Master Scanned a Real Track: How Do First-Time Drivers Nail the Corner?"
 subtitle: "Starting from the track Q&A organized by NetEase's main planners, we integrated on-site data collection, visibility before turns, and touchscreen operations into the same test run."
 kind: "开发者访谈"
 group: "Unreal Engine · 网易游戏"
@@ -12,14 +12,20 @@ status: "文字访谈专题研读 · 赛道还原、车辆采样与移动操作"
 sources: [{"label": "NetEase's \"Peak Speed\" team discusses track collection, routes, and operations", "url": "https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh", "interview": {"format": "Public Interview Text", "guest": "孙小军 / 张波 / 崔磊"}}]
 ---
 
-## The person driving needs answers earlier than the person enjoying the scenery.
+<span id="the-person-driving-needs-answers-earlier-than-the-person-enjoying-the-scenery" aria-hidden="true"></span>
 
-Standing at the bend, the entrance, guardrails, and exit are all clearly visible. Putting the camera back in the driving position, a row of trees along the road might block the exit. By the time the bend is fully seen, the braking point has already been missed. The main planner, Sun Xiaojun, summarized the track requirements as being visible, accessible, and perceptible, and aimed to ensure that the first-time track entry allows for route recognition. The team used drones, laser scanners, and photometers to collect on-site data, which provided a real-world basis for the information; which clues can still be read at driving speeds need to be verified inside the vehicle. [Track Restoration Q&A](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
+## Blind Spots at Driving Speed: Scan Accuracy Does Not Equal Readability
 
-## Mistaking the route and failing to turn into the right bend are two different issues that require separate resolutions.
+Standing at the apex to take reference photos makes the corner entrance, guardrails, and exit look completely clear. Put the camera back into the driver's seat at racing speed, however, and a single row of roadside trees can block the exit until the braking point has already passed. For *Racing Master*, the development team used drones, laser scanners, and photometers to capture real-world site data as their environmental baseline, while Lead Planner Sun Xiaojun summarized the track design requirements as being visible, accessible, and perceptible—setting first-entry route recognition as a primary goal so that every visual cue is verified inside the cockpit at driving speeds. [Track Restoration Q&A](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
 
-The team adjusted the vehicle's parameters based on data from the factory, and also compared control and sound effects through real-world tests on different road surfaces. Producer Zhang Bo also mentioned that the mobile version has simplified operations and provided additional assistance. A sudden rush out of the curb may be due to a player misunderstanding the curve, or they might know which turn to take but not have enough time to execute the action on the screen. If both types of failures are combined for statistics, it's easy to reduce the difficulty of the vehicle while also creating confusing intersections. [Vehicle Feedback and Operation Platform Q&A](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
+<span id="mistaking-the-route-and-failing-to-turn-into-the-right-bend-are-two-different-issues-that-require-separate-resolutions" aria-hidden="true"></span>
 
-## Mark two places in the video recording of the first trial run
+## Separating Failure Modes: Misreading the Line vs. Missing the Input
 
-Find a player who has never played this game, and ask them to say "left" or "right" when they see the direction. Record the moment they said the direction and the moment they started braking during the replay. Then, run the same game with the same vehicle and seat, but adjust the landmarks or barriers near the entrance. If the recognition of the moment is earlier but the braking is still late, there is reason to shift the next test to vehicle feedback or input assistance.
+When a test run ends with a car running off the curb, two entirely different issues could be at play: the player either misread the curve's direction, or recognized the turn correctly but ran out of time to execute the input on a touchscreen. While the team tuned baseline vehicle parameters using manufacturer data and benchmarked handling and audio across real-world road surfaces, Producer Zhang Bo noted that the mobile version specifically simplified controls and added driving assistance. Lumping route-recognition errors together with execution failures in test metrics risks prompting developers to lower vehicle handling difficulty while leaving confusing intersections unaddressed. [Vehicle Feedback and Operation Platform Q&A](https://www.unrealengine.com/developer-interviews/racing-master-brings-authentic-racing-action-and-best-in-class-graphics-to-mobile-and-other-platforms?lang=zh)
+
+<span id="mark-two-places-in-the-video-recording-of-the-first-trial-run" aria-hidden="true"></span>
+
+## Playtest Proposal: Marking Two Timestamps to Isolate Bottlenecks
+
+To evaluate first-run track readability, developers can recruit a player unfamiliar with the map and ask them to call out "left" or "right" the moment they recognize the upcoming turn. During video replay, the team records two distinct timestamps—when the player vocalizes the direction and when they initiate braking—before re-running the exact same vehicle and camera setup with adjustments made strictly to entrance landmarks or guardrail alignments. If the directional callout happens earlier after the visual tweak while braking remains delayed, the team has clear grounds to shift the next testing phase toward vehicle feedback or input assistance.
