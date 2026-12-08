@@ -1,5 +1,5 @@
 ---
-title: How can both dogs in Desi Woofs get a consequential decision?
+title: "How Can Both Dogs in Desi Woofs Each Make a Key Decision?"
 subtitle: Raja and Gullu suggest how asymmetric characters can give both players something to decide as well as something to do.
 kind: Jam 作品分析
 group: GGJ Next 2026 · 印度
@@ -19,16 +19,22 @@ sources:
   url: https://globalgamejam.org/news/global-game-jam-celebrates-2026-ggj-next-national-award-winners
 ---
 
-## Why cast two different dogs?
+<span id="why-cast-two-different-dogs" aria-hidden="true"></span>
 
-The studio presents Raja as a thoughtful golden retriever raised in a sheltered home and Gullu as a streetwise companion who fits through narrow spaces. Their backgrounds suggest different actions as well as different personalities. When Gullu slips through a gap, what judgment is Raja’s player making? If the answer is simply waiting by the entrance, only one player gets the satisfaction of solving that part. The studio shows UE5 scenes and cooperative puzzles and describes the project as in development. [Studio’s characters and scenes](https://desiwoofs.com/)
+## What the Other Dog Decides When One Slips Through a Gap
 
-## Give each player half the evidence for one door
+In a two-player cooperative game with asymmetrical characters, a common pitfall is leaving one player to solve the puzzle while the other waits idle. The studio presents Raja as a thoughtful golden retriever raised in a sheltered home, paired with Gullu, a streetwise companion capable of squeezing through narrow spaces, establishing backgrounds that imply distinct actions alongside distinct personalities. The team has showcased UE5 environments and cooperative puzzles while labeling the project as currently in development. [Studio’s characters and scenes](https://desiwoofs.com/) Looking at this setup from a level design perspective raises a practical question: the moment Gullu slips into a tight gap, what judgment is Raja's player actually making? If Raja's role reduces to waiting by the entrance, the stark contrast between the two dogs still leaves the core satisfaction of solving that section to only one side of the couch.
 
-In this archive’s paper puzzle, player A sees a courtyard with three marked doors. B sees small passages and which side each leads to. A shared landmark aligns the maps. Let them talk, then reveal the landmark and note which clue first rules out a route. If one person only reports colors while the other handles every deduction, give the first an exit constraint so they can eliminate a possibility themselves.
+<span id="give-each-player-half-the-evidence-for-one-door" aria-hidden="true"></span>
 
-The doors, diagrams, and rules belong to the exercise. The character contrast comes from the studio. Record each clue and ask the recipient which decision changed on hearing it. That exposes long waits and short remarks that genuinely alter a plan.
+## Testing Balanced Deduction with a Paper Prototype
 
-## Keep the award’s exact designation
+To explore how both players can share the weight of a puzzle, this archive devised a paper exercise inspired by the studio's character contrast, though the doors, diagrams, and rules belong strictly to this hypothetical test. In the exercise, Player A holds a courtyard plan showing three marked doors, while Player B holds a diagram of small passages and which side each one reaches, with both layouts aligned around a single shared landmark. Facilitators can let the pair talk freely before revealing the shared landmark, noting which spoken clue first allows them to rule out an invalid route.
 
-The official record calls this **Best National Submission for India in the 2026 GGJ Next Expert division**. The studio’s website describes the continuing project. The two sources refer to different points in its life. [GGJ award list](https://globalgamejam.org/news/global-game-jam-celebrates-2026-ggj-next-national-award-winners) · [Studio project page](https://desiwoofs.com/)
+When one player spends the entire exchange merely calling out door colors while the partner handles every step of the deduction, giving that first player an exit constraint hands them the leverage to eliminate a wrong option on their own. Logging every clue shared during these sessions and asking the listener which specific decision changed upon hearing a remark helps expose both long stretches of passive waiting and brief exchanges that genuinely reshape a plan.
+
+<span id="keep-the-awards-exact-designation" aria-hidden="true"></span>
+
+## Separating Timelines and Official Designations in Project Records
+
+Readers examining public records for this project should note that available sources capture different stages of its timeline. The official competition record lists the entry under the exact designation Best National Submission for India in the 2026 GGJ Next Expert division. [GGJ award list](https://globalgamejam.org/news/global-game-jam-celebrates-2026-ggj-next-national-award-winners) Meanwhile, the studio's website covers the continuing project as an ongoing development. [Studio project page](https://desiwoofs.com/) Anyone tracing how the concept evolved can review the character descriptions on the studio's site first and then cross-check the title against the official competition roster.
