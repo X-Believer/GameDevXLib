@@ -1,5 +1,5 @@
 ---
-title: "Ghost of Tsushima — Take a heading from the wind and a route from terrain"
+title: "Ghost of Tsushima | Wind Gives the Heading, Terrain Decides the Route"
 subtitle: "Jin Sakai travels across vividly different landscapes on Tsushima. Grasslands, forests, and settlements carry some of the work of navigation: distant landmarks and nearby motion provide clues. The most distinctive example is Guiding Wind, which expresses a destination’s heading through moving grass, cloth, and particles."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,19 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2020)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-Ghost of Tsushima is an open-world action adventure set during the Mongol invasion of Tsushima in the late thirteenth century. Jin Sakai gathers allies and liberates occupied places, sometimes approaching openly and sometimes dealing with patrols through stealth. You can mark a destination on the map and ride toward it. Wind gives an approximate heading. Smoke, ridgelines and the shapes of the roads help you decide how to get there.
+## Reading the Environment in Late Thirteenth-Century Tsushima
 
-## Take a heading from the wind and a route from terrain
+Set against the Mongol invasion of Tsushima in the late thirteenth century, Ghost of Tsushima places players in the role of samurai Jin Sakai as he gathers allies and liberates occupied locations across an open world. Depending on the tactical situation, approaching an objective may call for open combat or using stealth to slip past patrols. After marking a destination on the map and setting out on horseback, players can summon the wind for an approximate heading, while smoke, ridgelines, and the shapes of the roads still serve as essential cues for choosing an approach or avoiding guards.
 
-At the foot of a mountain, wind pushes the grass and leaves toward your destination while a cliff still blocks the horse. Follow the terrain to find a way up, then call another gust after the detour to check your bearings. The wind gives you a direction at a distance and leaves the route to what you can see on the ground.
+<span id="take-a-heading-from-the-wind-and-a-route-from-terrain" aria-hidden="true"></span>
 
-At the edge of a wood, set a house as your destination and look up when the nearby grass moves. If the road takes a bend at the bottom of the slope, watch for a treeline with a usable opening. Another gust tells you whether the detour has taken you too far away. The wind answers a direction question while the ground and the view supply information about the route and possible encounters.
+## Separating Heading from Pathfinding
+
+Riding up to the base of a mountain and calling the wind sends nearby grass and leaves bending toward the destination, even when a sheer cliff still blocks the horse directly ahead. Instead of following a straight line, the player has to read the contours of the slope to find a climbable path, then call another gust after taking the detour to verify their bearings.
+
+A similar sequence plays out when riding from the edge of a wood toward a distant house: looking up as the nearby grass shifts establishes the initial bearing, and if the road bends at the bottom of a slope while the wind keeps pointing uphill, the treeline and ground geometry help locate a usable opening along the side. Calling another gust moments later checks whether the detour has drifted too far off course. The wind answers where the destination lies at a distance, leaving the ground and open view to supply details about the exact route and potential encounters.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2020-ghost-of-tsushima-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Mark a destination → Read moving grass → Route by landmarks">
@@ -39,12 +43,18 @@ At the edge of a wood, set a house as your destination and look up when the near
 
 <p><a class="game-gallery" href="https://www.playstation.com/en-us/games/ghost-of-tsushima/">View full-size game screenshots · PlayStation · Ghost of Tsushima screenshots ↗</a></p>
 
-## Preserve the way the player looks at the world
+<span id="preserve-the-way-the-player-looks-at-the-world" aria-hidden="true"></span>
 
-Near and far remain readable at once. A tuft of grass supplies the next correction, while the terrain and landmarks shape the longer route, with less eye travel between a minimap and the world. Wind has limits. Bare ground offers fewer cues, and a cliff may require a route on its far side. Keeping the map available is more practical than asking a single cue to solve every navigation problem.
+## Keeping Eyes on the World and Guiding Art Direction
 
-This division affects the art as well as navigation. A movement cue can feel like weather and give players a direction for a few seconds. It needs to be readable at several distances. Foliage near the camera assigns the immediate bearing, while larger landmarks draw a route beyond it.
+Dividing navigation between wind and terrain keeps both near and far elements readable at the same time. A tuft of grass leaning in the breeze provides the immediate correction, while distant landmarks and elevation shape the broader route, reducing how often the player's eyes must dart between a minimap and the surrounding world.
 
-## Reporting and critical reception
+Even so, the wind has clear boundaries. Bare ground offers far fewer visual cues to carry the motion, and a cliff face may hide the actual path on its far side until the rider gets close. Keeping the map available to check remains far more practical than expecting a single environmental cue to solve every navigation problem.
 
-Sucker Punch’s PlayStation Blog feature shows how foliage, cloth, and particles respond to the same guiding gust, and how vegetation establishes distinct palettes. GameSpot’s review values getting lost in the landscape while finding some of the familiar open-world activities repetitive. [Reporting · PlayStation Blog — Crafting the world of Tsushima](https://blog.playstation.com/2020/07/09/crafting-the-world-of-tsushima/) · [Review · GameSpot — Ghost Of Tsushima Review: You Khan Do It](https://www.gamespot.com/reviews/ghost-of-tsushima-review-you-khan-do-it/1900-6417501/)
+This division of labor shapes the visual presentation as well. A burst of moving air doubles as atmosphere and a directional prompt that lasts for a few seconds, which means environmental assets must stay legible across multiple depths. Foliage close to the camera establishes the immediate bearing, larger landforms sketch out the route beyond it, and leaving a clean foreground pocket proves more useful than packing every part of the frame with equal visual density.
+
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Developer Breakdown and Critical Reception
+
+On the production side, Sucker Punch's feature on the PlayStation Blog details how foliage, cloth, and particles are driven to respond to the same guiding gust, alongside how specific vegetation establishes distinct regional palettes. [Reporting · PlayStation Blog — Crafting the world of Tsushima](https://blog.playstation.com/2020/07/09/crafting-the-world-of-tsushima/) From a critical perspective, GameSpot's review highlights the appeal of getting lost in the landscape while noting that several of the game's familiar open-world activities become repetitive. [Review · GameSpot — Ghost Of Tsushima Review: You Khan Do It](https://www.gamespot.com/reviews/ghost-of-tsushima-review-you-khan-do-it/1900-6417501/)
