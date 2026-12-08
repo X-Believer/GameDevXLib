@@ -1,5 +1,5 @@
 ---
-title: Why does a cylindrical wind field catch a character beyond its exit?
+title: "Why Does a Cylindrical Wind Field Still Lift Characters Past the Exit?"
 subtitle: An axial projection and a radial distance turn an infinite line into a gameplay region with an entrance, an exit, and a radius.
 kind: 章节研读
 group: 游戏引擎架构 · 3D 数学习题
@@ -17,13 +17,19 @@ sources:
   url: https://www.gameenginebook.com/toc.html
 ---
 
-## Being close to the axis answers only half the question
+Suppose you are tuning a cylindrical wind zone in a level and a character steps past the exit yet still gets caught in the airflow. That behavior often happens when the check only measures distance from the axis and leaves the ends open.
 
-A companion exercise to *Game Engine Architecture* starts with an infinite line, then asks how to make a wind field affect objects entering a cylindrical boundary. A character can stand just beyond the exit, directly on the axis, and have zero radial distance. Testing the radius alone makes the tunnel extend indefinitely at both ends. [Original Wind Tunnel exercise](https://www.gameenginebook.com/resources/GEA_MathProblems.pdf#page=5)
 
-## Keep the axial and radial distances separate
 
-Put the entrance at A = (0, 0, 0), the exit at B = (0, 0, 6), and set the radius to 2. For a character at P, calculate the axial distance s = (P − A) · U, where U is the unit vector from A to B. The point lies between the end planes if 0 ≤ s ≤ 6. Subtract the axial component to get the radial offset (P − A) − sU. Its length must be at most 2. This example includes the end faces and side surface in the gameplay region.
+## Being Close to the Axis Answers Only Half the Question
+
+A companion exercise to Game Engine Architecture starts with an infinite line, then asks how to make a wind field affect objects entering a cylindrical boundary. A character standing just beyond the exit along the wind direction can still have zero distance to the axis, so testing the radius alone makes the tunnel extend indefinitely at both ends. [Original Wind Tunnel exercise](https://www.gameenginebook.com/resources/GEA_MathProblems.pdf#page=5)
+
+<span id="keep-the-axial-and-radial-distances-separate" aria-hidden="true"></span>
+
+## Keep Axial and Radial Distances Separate, and Match the Preview
+
+Place the entrance center at A = (0, 0, 0), the exit center at B = (0, 0, 6), and set the radius to 2. For a character at P, compute the axial distance s = (P − A) · U using the unit vector U from A to B; the point lies between the end planes when 0 ≤ s ≤ 6, and subtracting the axial component gives the radial offset (P − A) − sU, whose length must be at most 2. This setup includes both end faces and the side surface in the active gameplay region.
 
 | Character position | Axial distance | Distance from axis | Affected by wind? |
 | --- | ---: | ---: | --- |
@@ -31,6 +37,9 @@ Put the entrance at A = (0, 0, 0), the exit at B = (0, 0, 6), and set the radius
 | (0, 0, 7) | 7 | 0 | No, beyond the exit |
 | (3, 0, 2) | 2 | 3 | No, outside the side wall |
 
-## Draw the shape you might implement by mistake
+<span id="draw-the-shape-you-might-implement-by-mistake" aria-hidden="true"></span>
 
-These points expose another common implementation. Clamp the projected position to the line segment and only test distance from that clamped point. The resulting shape has hemispherical ends: it is a capsule. The second test point sits just 1 unit from the exit and would pass. Put all three points in the editor as debug markers. A level might deliberately call for rounded airflow, in which case a capsule is appropriate. The level preview should match the actual test.
+## Visualize the Easy-to-Miss Shape in the Editor
+
+
+These test points also expose another common implementation: clamping the projected position to the segment endpoints and testing distance from that clamped point produces hemispherical caps at both ends, forming a capsule. The second test point sits just 1 unit past the exit and would pass under that check. When testing a wind field, placing all three points in the editor as debug markers helps verify behavior; if a level deliberately calls for rounded airflow, a capsule can be an intentional choice, provided the level preview matches the actual test.

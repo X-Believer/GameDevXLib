@@ -1,5 +1,5 @@
 ---
-title: "Which save will be overwritten? Designing a confirmation players can check"
+title: "Which Save Gets Overwritten? Give Players a Real Check in the Confirmation Dialog"
 subtitle: "Using the time, location, and operation results of the save file, determine whether a warning supports correction."
 kind: "教程精读"
 group: "Xbox Accessibility Guidelines"
@@ -10,16 +10,22 @@ status: "官方设计指南研读"
 sources: [{"label": "Microsoft Xbox Accessibility Guideline 115", "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-115-error-messages"}]
 ---
 
-The player presses 'Overwrite' and sees a pop-up window with only 'Are you sure?'. This message prevents accidental operations, but it does not inform the player whether they have chosen to overwrite the twenty-hour main save file or a temporary file that has just been created.
+When a player presses "Overwrite" and sees only "Are you sure?", the prompt stops accidental taps but fails to show whether they picked a twenty-hour main save file or a temporary file created just moments ago.
 
-## Errors should be located where players can correct them.
+<span id="errors-should-be-located-where-players-can-correct-them" aria-hidden="true"></span>
 
-XAG 115 discusses the implementation of error notifications in place, as well as opportunities for review or correction before modifying or deleting stored data. It also provides examples of setting things to "not applied," handling store transactions, and resetting settings. For operations that require double confirmation, the guide suggests alternative methods without the need for long presses. Key design considerations include whether players can clearly see what needs to be changed and whether there is a way to revert the changes if necessary.
+## Keep Review and Correction Close to Where Changes Happen
 
-## Display the necessary information before covering
+XAG 115 groups in-place error notifications together with chances to review or correct stored data before modifying or deleting it, illustrating the point with examples covering unapplied settings, store transactions, and resets. Where double confirmation is needed, the guide also notes providing alternatives without requiring long presses, focusing on whether players can clearly see what will change and whether a way back exists.
 
-In this example of this archive, a pop-up window displays the location of the target slot, the game duration, and the last saved time. It also specifies which progress will be used to replace the current state. The original selected item is maintained upon returning. If the save operation fails, an error will be displayed next to the slot, along with the current game state. Only a message "Operation failed" will appear in the corner, making it difficult for players to determine whether they should choose another slot or restart the game.
+<span id="display-the-necessary-information-before-covering" aria-hidden="true"></span>
 
-## Test starting from two similar save files
+## Show Decision Details Before Overwriting and Keep Failures Local
 
-Create two slots with the same name but different durations. Deliberately select the wrong one. The tester should enter a confirmation box to identify the difference, then cancel and overwrite the correct target. Check whether the verification can be completed solely using the keyboard, and whether the same slot is still pointed to during retries if there are failures. The real data persistence requires separate verification. This interface test assesses whether the player has sufficient information to correct errors before submitting.
+In this archive's example, the pop-up window presents the target slot's location, play duration, and last saved time, and states which progress will replace it, keeping the original selected item when returning. If saving fails, the error stays right beside that slot while preserving the current game state, whereas a brief "Operation failed" message in the corner leaves players guessing whether to pick another slot or restart the game.
+
+<span id="test-starting-from-two-similar-save-files" aria-hidden="true"></span>
+
+## Test Confirmation and Retry Flows With Two Similar Saves
+
+Start a test with two slots that share the same name but differ in duration, deliberately pick the wrong one, spot the difference inside the confirmation box, cancel, and then overwrite the intended target. Also check whether verification works with the keyboard alone and whether retries after a failure still point to the same slot; actual data persistence requires separate verification, as this UI test checks whether players have enough information to catch mistakes before submitting.
