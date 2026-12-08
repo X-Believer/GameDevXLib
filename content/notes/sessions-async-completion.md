@@ -11,15 +11,19 @@ related: []
 sources: [{"label":"Blaster · 注册句柄并提交创建请求","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L39-L60"},{"label":"Blaster · 完成后解除绑定并广播","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L139-L148"},{"label":"Blaster · 菜单处理创建结果","url":"https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/Menu.cpp#L75-L97"},{"label":"课程公开目录 · Stephen Ulibarri","url":"https://www.udemy.com/course/unreal-engine-5-cpp-multiplayer-shooter/"}]
 ---
 
-玩家按下“主持”，按钮变灰。网络请求刚交出去，底层函数就返回了一个布尔值。这个值如果被直接翻译成“房间创建成功”，界面就比平台服务先做出了决定。
+玩家在联机菜单里点下“主持”，按钮随即变灰。网络请求刚刚发出，底层的 `CreateSession` 函数便立刻返回了一个布尔值。如果界面在这个节点直接弹出“房间创建成功”，无异于抢在平台服务给出答复之前就替玩家做出了决定。
 
-这篇跟的是 Blaster 菜单里创建线上会话的流程。玩家的操作先到菜单，再由插件提交给在线会话接口。房间登记成功后，菜单才有理由让主持者前往大厅。把平台登记与前往大厅看成相邻的两步，更容易决定按钮应当在哪个时刻恢复，或者什么时候显示加载状态。
+在 Blaster 项目的联机菜单流程中，玩家的点击操作首先由菜单接收，随后交由会话插件提交给底层的在线会话接口。只有在平台正式完成房间登记之后，菜单才具备让房主前往大厅的前提。在设计加载提示和决定按钮恢复可用的时机时，更稳妥的做法是将“向平台发起登记”与“执行大厅传送”拆分为相邻的两个独立阶段，而非混为一谈。
 
-## 同一个操作有两个结论
+<span id="同一个操作有两个结论" aria-hidden="true"></span>
 
-插件先注册完成委托并保存句柄，再向会话接口提交请求。若提交函数立即返回失败，它清掉这次注册的句柄并广播失败；请求被受理后，要等 OnCreateSessionComplete 携带最终结果，再清理句柄并向菜单广播。菜单只在完成结果为成功时执行 ServerTravel，失败则恢复主持按钮。[Blaster · 注册句柄并提交创建请求](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L39-L60) · [Blaster · 完成后解除绑定并广播](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L139-L148) · [Blaster · 菜单处理创建结果](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/Menu.cpp#L75-L97)
+## 提交结果与完成通知：两层状态分工
 
-下面是本站用来核对等待状态的简化时序。
+要分清这两个阶段，需要厘清插件层在一次建房调用中如何拆分“请求是否成功发出”与“房间是否真正建成”。在调用底层接口之前，插件会先行注册完成委托并保存其委托句柄。如果底层的提交函数在调用当下直接返回失败，插件必须立刻清除刚刚注册的句柄，并向菜单广播失败通知，因为此时请求根本没有进入异步等待队列。
+
+相反，一旦提交成功、请求被平台受理，插件便进入等待状态，直到 `OnCreateSessionComplete` 回调携带最终的平台处理结果返回，插件才会清理该句柄并将最终成败传递给菜单。菜单层仅在收到最终成功的通知时调用 `ServerTravel` 前往大厅；一旦任一环节反馈失败，界面都应将“主持”按钮恢复为可点击状态 [Blaster · 注册句柄并提交创建请求](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L39-L60) · [Blaster · 完成后解除绑定并广播](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/MultiplayerSessionsSubsystem.cpp#L139-L148) ·。 [Blaster · 菜单处理创建结果](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Plugins/MultiplayerSessions/Source/MultiplayerSessions/Private/Menu.cpp#L75-L97)
+
+为了理清这两阶段分支下的界面状态流转，本站整理了一套用于核对等待状态的简化时序：
 
 ```text
 点击主持 → 发出请求
@@ -29,10 +33,16 @@ sources: [{"label":"Blaster · 注册句柄并提交创建请求","url":"https:/
                成功 → 发起大厅旅行
 ```
 
-例如服务接口当场拒绝请求，此时等待一个之后才会发出的完成事件没有意义。请求确实进入后台时，又要给最终结果留出入口，同时避免玩家第二次按主持引发新的并行操作。记录一次点击产生的句柄、完成回调和 ServerTravel 次数，就能检查终点是否都被界面消费。
+这套时序揭示了两种截然不同的异常出口。当服务接口在提交瞬间就拒绝了请求，系统绝不能干等一个根本不会触发的异步完成事件；而当请求顺利进入后台处理后，代码既要为最终回调留好状态出口，又要通过禁用按钮等方式防止玩家在等待期间二次点击“主持”，避免并发触发新的会话操作。在排查流程闭环时，只需追踪单次点击所生成的委托句柄、完成回调的送达情况以及 `ServerTravel` 的调用次数，就能验证每一条终点路径是否都得到了界面的妥善处理。
 
-## 哪些终点会让 UI 忘了回来？
+<span id="哪些终点会让-ui-忘了回来" aria-hidden="true"></span>
 
-建议把“未能提交”“提交后异步失败”“成功”分别做成测试输入。三种情况都应终止本次等待；前两种可以再按按钮，最后一种应只触发一次旅行。另可对照当前实现：若平台会话接口一开始就无效，CreateSession 前置检查直接返回。设计真实菜单时需要确定这条路径由谁通知界面，否则点击者只看到一个一直灰着的按钮。
+## 容易遗漏的提前退出与测试对照
 
-阅读定位为插件章第 8 节 25:40 附近的创建请求（字幕至 34:44）、第 14 节 06:14 附近的完成委托（至 15:52）、第 18 节 12:23 附近的立即失败与句柄清理（至 25:05）。本文把错误路径作为普通可恢复的交互场景分析。
+在将这套流程投入实际菜单运行之前，建议在测试环节将“提交当场失败”“提交后异步失败”与“最终成功”作为三种独立的输入条件分别验证。无论走向哪一种结局，系统都必须终止当前这一次的等待周期：前两种失败路径应当允许玩家重新点击“主持”再次尝试，而最后一种成功路径则必须严格保证只触发一次场景旅行。
+
+此外，对照当前源码实现，还有一个容易让界面失去响应的前置检查点值得优先排查：如果底层平台会话接口在进入函数时本身就处于无效状态，`CreateSession` 的前置校验会直接提前返回。在实际设计面向玩家的正式菜单时，必须明确由哪一层代码负责把这条静默退出的路径通报给界面——否则点击按钮的玩家只会面对一个永远灰掉、再也无法恢复的“主持”按钮。
+
+## 对读位置
+
+若需结合源码与课程演示核对上述各个环节，可参考插件章节的对应时间定位：第 8 节 25:40 附近讲解了创建请求的发起（字幕延续至 34:44），第 14 节 06:14 附近演示了完成委托的处理（至 15:52），第 18 节 12:23 附近则涵盖了立即失败的判断与委托句柄清理（至 25:05）。在前端交互设计上，把这些错误路径当作常规且可恢复的交互状态来对待，才能保证菜单状态的闭环。

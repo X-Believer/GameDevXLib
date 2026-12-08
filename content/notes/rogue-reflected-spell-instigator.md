@@ -11,18 +11,32 @@ related: []
 sources: [{"label":"动作标签的加入和移除","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAction.cpp#L8-L36"},{"label":"格挡时转移发起者","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueMagicProjectile.cpp#L23-L45"},{"label":"普通命中的表现与销毁","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueProjectileBase.cpp#L54-L63"},{"label":"Tom Looman · 课程公开目录","url":"https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-在格挡窗口里打回一颗魔法球，方向变了只是最明显的视觉结果。设计还要回答：球会不会立即消失，再命中对手时谁是伤害来源，后续持续效果又该归给谁？
+在动作或射击游戏里，角色看准时机把迎面飞来的魔法球格挡回去，视觉上最直观的变化只是飞行方向调转。但在底层逻辑中，这次接触同时改变了三件事：魔法球会不会当场销毁、再次命中原施法者时伤害算在谁头上，以及后续附带的持续灼烧效果由谁触发。
 
-## 一次提前返回改变整次命中的含义
+<span id="一次提前返回改变整次命中的含义" aria-hidden="true"></span>
 
-角色动作启动时把自身授予的标签加进组件，停止时移除。魔法球命中有效的其他对象时，检查该对象动作组件的格挡标签。命中格挡窗口会改写飞行方向，将 Instigator 改为格挡者，并在普通命中流程前返回。这样这一撞就不会继续施加常规伤害、添加灼烧或进入基类的命中销毁表现。[动作标签的加入和移除](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAction.cpp#L8-L36) [格挡时转移发起者](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueMagicProjectile.cpp#L23-L45) [普通命中的表现与销毁](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueProjectileBase.cpp#L54-L63)
+## 一次提前返回，改写命中归属与生命周期
 
-普通命中分支读取的是当前 Instigator。球能再次命中原施法者，后续效果也能获得新的来源；若仅翻转方向而忘记交接来源，原施法者仍可能被“跳过自己的伤害”条件排除。项目在添加灼烧动作前还检查权限，调试时可将即时伤害来源、持续效果来源和视觉来源分别列出。[格挡时转移发起者](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueMagicProjectile.cpp#L23-L45)
+格挡状态的生命周期与角色动作绑定：动作启动时向动作组件注入自身授予的标签，动作停止时再将标签移除。当魔法球命中有效的其他对象时，碰撞逻辑会第一时间查询受击对象动作组件上的格挡标签。
 
-## 用三步重现一次归属转移
+如果这次接触恰好落在格挡窗口内，代码不会走常规的结算分支，而是直接改写魔法球的飞行方向，把当前的 `Instigator` 交接给实施格挡的角色，并在进入普通命中流程前提前返回。[动作标签的加入和移除](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueAction.cpp#L8-L36) [格挡时转移发起者](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueMagicProjectile.cpp#L23-L45) [普通命中的表现与销毁](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueProjectileBase.cpp#L54-L63) 正因为这处提前返回，魔法球在这一撞中跳过了常规伤害结算、灼烧效果附加，也避开了基类里负责销毁投射物的默认命中表现。
 
-让 A 施法、B 在格挡窗口内接触魔法球，再令球返回 A。记录第一次接触前后 Instigator、球是否仍存在、第二次接触时的伤害与灼烧来源。再在格挡窗口结束后重复。如果连续两次接触都在播放普通命中销毁，优先查标签有效期与提前返回；若轨迹正确而得分错误，先查来源交接。
+到了下一次普通命中时，伤害系统读取的已经是更新后的 `Instigator`。这一步交接至关重要：如果代码只翻转飞行速度而漏掉归属改写，原施法者就会因为“跳过对自己造成伤害”的过滤条件而被免疫。一旦 `Instigator` 成功变更为格挡者，反弹后的魔法球不仅能有效击中原本的施法者，还能把新的归属一路带进后续的持续效果中。此外，项目在挂载灼烧动作前还会检查网络权限；在排查这类复杂交互时，建议把即时伤害来源、持续效果来源和视觉表现来源拆开记录，避免混淆。[格挡时转移发起者](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueMagicProjectile.cpp#L23-L45)
 
-## 对读位置
+<span id="用三步重现一次归属转移" aria-hidden="true"></span>
 
-课程字幕定位到Lecture 17 第 04 节 09:21 的攻击结果与 11:13 的动作组件查询。源码链接固定在 Shuyang Xing 的个人学习提交 be43c84。
+## 用三步验证排查归属转移与时机窗口
+
+想要确认反弹机制是否按预期运转，可以通过一组对照测试来观察状态流转：
+
+1. 让角色 A 释放魔法球，角色 B 在格挡窗口内迎球触发接触，随后让弹回的魔法球再次命中角色 A。
+2. 完整记录第一次接触前后的 `Instigator` 变化、魔法球是否得以保留，以及第二次命中角色 A 时的即时伤害与灼烧来源。
+3. 等待角色 B 的格挡窗口结束后，重复上述步骤作为对照。
+
+排查测试结果时，可以根据异常现象快速缩小范围：如果连续两次接触都在播放普通的命中销毁效果，说明魔法球在第一次就被当成常规命中处理了，此时应优先检查格挡标签的有效期以及提前返回分支是否生效；如果飞行轨迹顺利折返，但最终伤害或得分却记在了错误的角色名下，则应优先检查 `Instigator` 的来源交接逻辑。
+
+<span id="对读位置" aria-hidden="true"></span>
+
+## 源码与课程对读定位
+
+如果希望对照具体实现细节，可以参考 Lecture 17 第 04 节的课程内容（09:21 处讲解攻击结果判定，11:13 处演示动作组件查询），具体的代码实现则对应 Shuyang Xing 个人学习仓库中的提交 `be43c84`。
