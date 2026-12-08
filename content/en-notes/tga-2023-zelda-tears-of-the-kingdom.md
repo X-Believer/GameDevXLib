@@ -1,5 +1,5 @@
 ---
-title: "The Legend of Zelda: Tears of the Kingdom — Build an object and read its feedback"
+title: "The Legend of Zelda: Tears of the Kingdom | Building and Reading Feedback"
 subtitle: "Hyrule's slopes, boards and fans are both scenery and equipment. Once a player learns the rules these objects share, the materials at hand can turn into a route of their own making."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,31 +22,35 @@ sources:
 
 [Nomination record](https://gameinformer.com/2023/11/13/here-are-the-nominees-for-the-game-awards-2023)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-Link wakes on a floating island and returns to a changed Hyrule to search for Zelda. Exploration still involves shrines, fighting, collecting materials and climbing. New abilities let you move and attach physical objects or reverse the recent motion of an object. A river, a broken bridge or an incline can now be both a barrier and a place where nearby parts would let you test a solution.
+## Turning Hyrule into a Testing Ground
 
-## Build an object and read its feedback
+After waking on a floating island, Link returns to a changed Hyrule to search for Zelda and uncover what has shifted across the surface and below ground. Shrines, combat, gathering materials, and climbing remain core parts of the journey, yet the new abilities alter how terrain behaves. Because players can move and attach physical objects or reverse an object's recent motion, a river, a broken bridge, or an incline functions both as an obstacle and as a live workspace where nearby parts can test an idea.
 
-At a body of water, use Ultrahand to join boards and a fan into a small raft. Its balance and the direction of thrust determine whether it goes where you expect. If the first attempt veers off, change the alignment or swap the platform. Early shrines isolate a principle with a restricted set of parts, then the open world gives it many uses.
+<span id="build-an-object-and-read-its-feedback" aria-hidden="true"></span>
 
-At a river, imagine a few planks and a fan within reach. Use Ultrahand to connect the planks, set the fan where you think it will push the raft forward, get aboard and start it. If the raft turns, stop and inspect the alignment and attachment before trying again. A small change may explain enough to get to the far bank. The first attempt leaves feedback you can see in the angle and course of the raft.
+## Reading Motion Through Assembly and Reversal
 
-Recall, the ability to reverse an object’s motion, poses a time problem in the same kind of environment. Something that just rolled down a slope can travel back along the trajectory it took. Understanding that path may be the quickest answer. Ultrahand asks how pieces should relate now. Recall asks how an object moved recently. Both reward reading visible motion, so one setting can support several routes that players can explain afterward.
+Picture standing at a river with a few planks and a fan within reach. Using Ultrahand, you join the planks into a small raft, mount the fan where you expect it to push the craft straight ahead, step aboard, and activate it. Balance and the direction of thrust govern whether the raft tracks true. When the first attempt veers off course, you do not have to scrap the whole build; stopping to inspect the fan's alignment and how the pieces connect lets you adjust one angle or swap the platform before trying again, and a single correction is often enough to reach the far bank. That early turn leaves visible feedback in the raft's angle and path, building on how early shrines isolate one principle with restricted parts before the open world opens it up to many uses.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2023-zelda-tears-of-the-kingdom-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Read the obstacle → Build and observe → Adjust and cross">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
 
+Introducing Recall turns the very same environment into a problem of timing and trajectory. By reversing an object's recent motion, something that just rolled down a slope can travel back along the path it took, and reading that trajectory can be faster than adding another fan. Where Ultrahand asks how pieces should relate in the present moment, Recall asks how an object moved moments ago. Both mechanics rely on watching visible motion to confirm an assumption, allowing a single setting to support several routes that players can explain afterward.
+
 <p><a class="game-gallery" href="https://www.zeldaxtreme.com/tears-of-the-kingdom/screenshots/">View full-size game screenshots · Zelda Xtreme community · Tears of the Kingdom screenshots ↗</a></p>
 
-## A failed prototype teaches the rule
+<span id="a-failed-prototype-teaches-the-rule" aria-hidden="true"></span>
 
-A failed build usually leaves evidence worth reading. When a raft pulls sideways, investigating the thrust is a reasonable next step. Such visible causality transfers to a new design more easily than a recipe. Assembly also interrupts the pace, which makes clear connection feedback and the ability to reuse successful ideas especially valuable.
+## Why a Failed Prototype Explains the Rule
 
-The part I appreciate most is that an improvised result preserves the shape of a mistake. When the raft turns toward the near bank, the turn gives the player a place to start checking. When an object veers on a slope, momentum and balance become subjects you can actually inspect. A long delay before each test would erode that benefit. Accessible supplies, quick joins and readable feedback keep the next revision small enough to try.
+What stands out most in this loop is that improvised builds preserve the shape of a mistake. A failed prototype leaves evidence worth reading: when a raft pulls sideways toward the near bank, investigating the thrust and attachment points is a reasonable next step, and when an object veers on a slope, momentum and balance become subjects you can directly inspect. That visible causality transfers to future designs far more reliably than memorizing a fixed recipe. Because assembly interrupts pacing, long delays before each test would quickly erode the willingness to experiment; keeping supplies accessible, joins fast, and feedback readable keeps the next revision small enough to try.
 
-## Reporting and critical reception
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
 
-Game Developer draws on Nintendo's GDC talk and follow-up interview to explain shared physics across wheels, joints and other objects. GameSpot's review describes how those abilities reshape the open world around a habit of building and experimenting. [Reporting · Game Developer · Nintendo physics talk and interview](https://www.gamedeveloper.com/programming/how-nintendo-did-the-impossible-with-tears-of-the-kingdom-s-physics-system) · [Review · GameSpot · Tears of the Kingdom review](https://www.gamespot.com/reviews/the-legend-of-zelda-tears-of-the-kingdom-review/1900-6418063/)
+## Industry Reporting and Critical Reception
+
+External coverage highlights both the underlying systems and their effect on play. Drawing on Nintendo's GDC talk and a follow-up interview, Game Developer explains how shared physics across wheels, joints, and other objects keeps combined parts consistent. [Reporting · Game Developer · Nintendo physics talk and interview](https://www.gamedeveloper.com/programming/how-nintendo-did-the-impossible-with-tears-of-the-kingdom-s-physics-system) Meanwhile, GameSpot's review describes how those abilities reshape the open world around a habit of ongoing building and experimentation. [Review · GameSpot · Tears of the Kingdom review](https://www.gamespot.com/reviews/the-legend-of-zelda-tears-of-the-kingdom-review/1900-6418063/)
