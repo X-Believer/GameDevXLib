@@ -1,5 +1,5 @@
 ---
-title: With only a lasso tool, how does rent due in five days shape today’s edit?
+title: "Only a Lasso Left in the Editor: How Rent Due in Five Days Changes a Single Edit"
 subtitle: The gesture and the business pressure together determine what a player calls good enough.
 kind: Jam 作品分析
 group: GMTK 2025 · Mark’s Favourites
@@ -25,16 +25,26 @@ sources:
   url: https://itch.io/jam/gmtk-2025/results
 ---
 
-## One tool still leaves decisions to make
+<span id="one-tool-still-leaves-decisions-to-make" aria-hidden="true"></span>
 
-Edit photos with a lasso in an old-fashioned application. The jobs can be completed by mouse and there are shortcuts for cut, copy, and paste. Rent comes due in five days. Tracing a cleaner edge may improve this photo while costing time for another job. To weigh that trade-off, players need a way to judge whether the current commission is good enough. [Creators’ game page](https://goosemachine.itch.io/photoloop)
+## One Tool Still Leaves Choices
 
-## Write two briefs for one photo
+Picture an old-fashioned image editor stripped down to a single lasso tool, where you work through photo commissions using only a mouse alongside cut, copy, and paste shortcuts, all while rent comes due in five days. That looming financial deadline shifts the calculus behind every stroke: tracing a cleaner edge on the current photo might improve the result, yet the extra time spent costs you the chance to take on another job. For players to weigh that trade-off meaningfully, they need a clear way to judge whether the commission in front of them is already good enough. [Creators’ game page](https://goosemachine.itch.io/photoloop)
 
-Ask for a precise silhouette on one job and quick removal of background clutter on the other. The same tool should encourage careful boundary work in the first and economy of movement in the second. Score both by identical outline error and players may optimize them into the same task. Look for a change in editing technique when the brief changes.
+<span id="write-two-briefs-for-one-photo" aria-hidden="true"></span>
 
-## Distinguish skill from patience in a replay
+## How Briefs Reshape Technique When Tools Are Stripped Back
 
-Log each new lasso, undo, and delivery. Ask the player to identify the earliest point at which they could have handed in the photo. If an acceptable result kept getting tiny adjustments because its status was unclear, make completion easier to read before adjusting the payout. That lets players choose whether to polish further.
+Reducing the interface to one tool still leaves plenty of decisions to make, provided the jobs themselves demand different approaches. Consider a prototype setup that writes two distinct briefs for the exact same photo: one asks for a precise silhouette, while the other simply calls for the quick removal of background clutter. Working with the same lasso, the first brief should encourage careful boundary work, whereas the second should reward economy of movement.
 
-*PhotoLoop* was one of several Mark’s Favourites in 2025. Its mechanics follow the creators’ description. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
+
+
+If both commissions are scored using an identical outline error metric, players may quickly optimize them into the exact same routine. Watching whether a change in the brief actually triggers a visible change in editing technique is far more telling than counting how many icons sit on the toolbar.
+
+<span id="distinguish-skill-from-patience-in-a-replay" aria-hidden="true"></span>
+
+## Separating Craft from Patience Through Replay Logs
+
+To see whether players are genuinely polishing their work or simply stalling due to unclear feedback, a test build can log the timestamp of every new lasso, undo, and final delivery, then ask playtesters to review the replay and point out the earliest moment they could have handed in the photo. If an acceptable result kept receiving tiny adjustments only because its completion status was hard to read, improving that readability should come before tweaking the payout. Clearer status cues protect the satisfaction of players who want to refine an image further, while giving others a solid signal to wrap up and move on.
+
+Note: The mechanics discussed here follow the creators’ public description of PhotoLoop, which was featured as one of several Mark’s Favourites in 2025. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)

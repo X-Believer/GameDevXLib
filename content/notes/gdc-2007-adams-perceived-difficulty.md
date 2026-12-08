@@ -12,24 +12,25 @@ sources: [{"label":"大学存档 · 附录 Q 完整讲稿，第 166 至 185 页"
 related: ["gdc-2012-decisions","gdc-2010-social-context"]
 ---
 
-关卡测试结束，两名玩家都没能在十秒内拼好图案。一人第一次看见这类图案，另一人很快认出了答案，却来不及完成操作。若只记“本关通过率 0%”，你很可能会对两个人开出同一张处方。
+一场十秒倒计时的图案拼合测试结束，两名玩家都没能过关。一人是第一次遇到这类图案，另一人一眼看出了解法，却在最后一步操作前耗尽了时间。如果后台只留下一行“本关通过率 0%”，设计师很容易给两个完全不同的卡点开出同一张修改处方。
 
-**阅读材料。** Ernest W. Adams 在 2007 年 3 月 9 日 GDC 讲演后整理了近似全文。本文使用大学公开存档卷二附录 Q，从开头的难度问题、无挑战游玩读到最后对互动故事的要求，覆盖印刷页 166–185，对应 PDF 页 168–187。作者明确区分了整理稿与现场逐字记录。[附录 Q 起页](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168) · [讲者的场次说明](https://www.designersnotebook.com/Lectures/lectures.htm)
+<span id="找到难发生的那一步" aria-hidden="true"></span>
+## 把十秒失败拆开：先看是没看懂、没想出，还是按不完
 
-只有一张通关统计表时，很难知道玩家的失败发生在读规则、找解法还是执行解法的阶段。Adams 在 2007 年的讲稿针对这类情况讨论难度。下文的倒计时谜题只是一个可一次改动一个变量的例子，读者可以把自己的任务换进去。[作者讲稿所在的大学存档](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168)
+只看最终的通关统计，很难分辨玩家究竟是卡在读规则、找解法，还是执行解法的阶段。[作者讲稿所在的大学存档](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168) Ernest W. Adams 在 2007 年 3 月 9 日 GDC 讲演后整理了近似全文，使用大学公开存档卷二附录 Q（印刷页 166–185，对应 PDF 页 168–187），主线从难度问题一路延伸到无挑战游玩与互动故事的要求。[附录 Q 起页](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=168) 作者在文中明确区分了整理稿与现场逐字记录，因此阅读时应视其为讲演后的重构文本。[讲者的场次说明](https://www.designersnotebook.com/Lectures/lectures.htm)
 
-## 找到“难”发生的那一步
+在 Adams 的分析框架里，任务本身需要的技能与倒计时带来的时间压力是分开考量的，而且两者还会受到系统提供的能力、玩家在本作内积累的经验，以及玩家原有经验等因素影响。哪怕让两名玩家在同一天解锁同一把新工具，他们的体感难度也未必会同步下降相同的幅度，因为有人已经从前几关学会辨认图案，有人却还在摸索工具怎么操作。讲稿中的加减关系有助于团队顺着线索排查原因，但并不能把数独和动作游戏折算成同一把难度标尺。[印刷页 167–170，六项因素](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=169)
 
-Adams 首先拆开任务本身所需的技能和施加给玩家的时间压力。二者还受到系统提供的能力、玩家在本作内积累的经验，以及玩家原有经验等影响。比如让两人都在同一天解锁新工具，不代表两人的体感难度会同时下降相同幅度。有人已从前几关学会分辨图案，有人仍在学习怎样操作工具。讲稿里的加减关系帮助设计师提出原因，不提供一种能把数独和动作游戏换算成同一个难度分数的方法。[印刷页 167–170，六项因素](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=169)
+为了把卡点看得更清楚，本站设计了一种对照测试：固定谜题结构与控制方式，先关闭倒计时，记录玩家第一次看出解法的时刻以及完成最后一步的时刻；随后再用结构相当的题目恢复十秒时限，并交替两种条件的先后顺序，避免参与者都先练过不限时版本。如果玩家主要耗时在找到解法，调整教学或画面展示会更对症；如果玩家很快就能指出解法，却总是差最后一步操作，延长输入窗口往往比换一道更简单的图案更有针对性。
 
-做一个更有区分度的测试：固定谜题和控制方式，先关闭倒计时。记录玩家第一次看出解法的时刻和完成最后一步的时刻。然后再用结构相当的题目恢复十秒限制，交替两种条件的顺序，避免人人都先练过不限时版。若主要耗时在找到解法，考虑改教学或展示；若玩家能迅速指出解法却总差最后一步，延长输入窗口就比换一张更简单的图案更有针对性。这是本站的测试设计。
+<span id="有些互动值得保留即使没有失败条件" aria-hidden="true"></span>
+## 去掉倒计时和积分之后，哪些互动依然值得玩第二遍
 
-## 有些互动值得保留，即使没有失败条件
+讲稿中段谈到虚拟旅行、从不同视角观察同一场景，以及类似科学博物馆的展品互动，这些体验有一个共同点：玩家愿意动手，是因为想知道接下来会出现什么变化。在设计关卡时，不妨先问一句：如果把倒计时和积分都拿掉，这个动作还有没有让人想再试一次的反馈？比如在一座纸面花园里移动观察点，看原本被遮挡的景物一点点浮现。这项原创练习专门用来检验探索本身的吸引力，也很适合插在两段高强度挑战之间作为缓冲。[印刷页 171–181，无挑战游玩与观察](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=173)
 
-中段讲到虚拟旅行、从不同视角体验同一场景，以及类似科学博物馆的互动。共同点是玩家愿意尝试一个动作，因为想看发生什么。设计关卡时可以问：若取消倒计时和积分，这件事还有没有让人想试第二遍的反馈？例如在一座纸面花园里移动观察点，看原本遮住的景物逐渐显现。这项原创练习用来辨认探索本身的回报，很适合放在两段高压挑战之间。[印刷页 171–181，无挑战游玩与观察](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=173)
+做这类测试时，有时同一名玩家的第二次尝试会显得更轻松，因为他已经摸清了第一条规则，或者已经练熟了输入手感，所以测试记录里应当写明每个人分别玩过哪些版本。如果想观察没有失败惩罚时装置是否依然能引起探索兴趣，也可以先让部分新手直接遇到那个装置，避免他们只把它当成会扣分的机关。
 
-有时同一名玩家的第二次测试会显得简单，因为他已经知道第一条规则，或练过输入。试验报告中应写明每个人玩过哪些版本。若要看没有挑战时是否有探索乐趣，也可以先让新手遇见那个装置，避免他只把装置认成会扣分的机关。
+<span id="技巧失败和有意选择适合承担不同的剧情后果" aria-hidden="true"></span>
+## 剧情分歧怎么定：靠操作失误触发，还是靠有意选择
 
-## 技巧失败和有意选择，适合承担不同的剧情后果
-
-讲稿后段比较两种分歧。以表现分支，熟练玩家要看另一个结果时可能得故意失手；以选择分支，玩家可以主动表达立场，但要有机会理解哪项行为会产生后果。若任务讲的是“我愿意把最后一张车票留给谁”，把选择藏在一次卡时间的按键里，玩家可能只觉得自己按慢了。先写下你希望玩家如何理解下一幕，再决定是检验技巧、给出选择，还是让故事照常前进。[印刷页 182–185，挑战、选择和需求](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=184)
+讲稿后段对比了两种不同的分支逻辑。如果是表现分支，熟练玩家想看到另一条结果，有时反而得故意失手；如果是选择分支，玩家可以主动表达倾向，前提是他们有机会看清哪一种行为会带来后果。举个例子，当任务围绕“我愿意把最后一张车票留给谁”展开时，如果把决定藏在一次卡时间的按键里，玩家可能只会觉得自己手慢按晚了。设计时最好先写清楚希望玩家如何理解下一幕，再决定分支究竟该考验操作技巧、承载明确选择，还是让剧情按原样推进。[印刷页 182–185，挑战、选择和需求](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=184)
