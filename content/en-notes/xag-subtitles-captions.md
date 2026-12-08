@@ -1,5 +1,5 @@
 ---
-title: "What should a caption tell a player who can’t hear the elevator bell?"
+title: "What Should Subtitles Tell Players When They Can't Hear the Elevator Bell?"
 subtitle: "Reposition the dialogue, the ambient sounds that affect the operation, and the locations of sound sources within the same exploration process."
 kind: "教程精读"
 group: "Xbox Accessibility Guidelines"
@@ -10,16 +10,30 @@ status: "官方设计指南研读"
 sources: [{"label": "Microsoft Xbox Accessibility Guideline 104", "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-104-subtitles-captions"}]
 ---
 
-The elevator door opens right behind the character, and a companion says "Wait a moment" from ahead. If the subtitles only contain this dialogue, players with low volume settings will continue to wait, even though both the art and sound teams believe the elevator has given sufficient warnings.
+Picture this opening scenario: the player character is standing with their back to an elevator, a companion ahead says "Wait a moment," and right behind the character, the elevator doors slide open. If the on-screen text only displays spoken dialogue, players who have muted or lowered their game volume will likely remain standing in place—even though both the art and audio teams feel the scene has already provided clear enough cues.
 
-## Distinguishing what was said from what actually happened
+<span id="distinguishing-what-was-said-from-what-actually-happened" aria-hidden="true"></span>
 
-XAG 104 covers both dialogue subtitles and textual prompts for non-voice sounds. The latter are particularly useful for sounds that are not clearly indicated on the screen but still influence the player's decisions; off-screen sound sources can provide additional direction. The guide also considers the timing of subtitle activation in the design process. If players can only turn on subtitles after the first scene, they may miss the relevant dialogue. The preview on the settings page should ideally show the text and background elements in the actual game.
+## Separating Spoken Dialogue from Environmental Cues
 
-## Information needed for players to decide their next move
+Within the framework of accessibility guideline XAG 104, a subtitle system needs to address two distinct layers of information: subtitles covering all spoken dialogue, and text prompts for non-voice sounds. The latter is particularly critical for audio cues that are not clearly communicated visually yet directly influence a player's next decision; when a sound originates off-screen, adding directional labels helps players identify its source.
 
-The elevator scene in this archive can be described in two lines: "A Lan: Wait a moment" and "Behind: Elevator arrives." The first line conveys the character's attitude, while the second indicates the state and location of the transportation vehicle. If the camera is directly facing the door, and the opening door has taken up the view, the importance of environmental cues changes. Independent switches should be provided for environmental sounds, background chatter, etc., based on the camera angle and the task at hand, to avoid all sounds competing for the same lines of subtitles.
+Beyond the wording itself, the guideline factors subtitle activation timing into the design flow. Subtitles can either be enabled by default or made available for players to toggle on before the very first cutscene plays. If a player can only access the settings menu after sitting through the opening sequence, that initial dialogue is already lost. Furthermore, the preview window on the settings page should ideally render actual in-game text over representative gameplay backgrounds so players can verify legibility upfront.
 
-## Take a practical look at the opening scene
+<span id="information-needed-for-players-to-decide-their-next-move" aria-hidden="true"></span>
 
-Enter the game from a configuration without an archive, turn off the sound, and let the tester complete the waiting and climbing process. Note the first recognizable dialogue, the duration of the station prompt, and the arrangement of the two dialogues when they appear simultaneously. Then, play the same segment with the largest font size; if only the speaker's name remains on the screen, even if the subtitles are accurately written, it will be difficult to guide the action.
+## Delivering Actionable Cues Based on Camera and Objectives
+
+Returning to the hypothetical elevator scene, GameDevXLib proposes splitting the on-screen text into two distinct lines: "A Lan: Wait a moment" and "Behind: Elevator arrives." The first line conveys the companion's immediate intent, while the second communicates the status and relative position of the elevator, giving the player the missing environmental context needed to decide their next move.
+
+However, the priority of environmental prompts is not static. Suppose the camera is facing the elevator directly and the opening doors already fill the main frame—the weight of that environmental prompt naturally shifts. Developers should evaluate prompt necessity based on camera framing and active task objectives rather than assuming that simply seeing a door on screen justifies stripping away all ambient sound prompts. Alongside this, providing independent toggles for categories such as environmental sounds and background chatter prevents every audio source from competing for the same few subtitle lines at once.
+
+<span id="take-a-practical-look-at-the-opening-scene" aria-hidden="true"></span>
+
+## Acceptance Checks Under Mute and Maximum Font Size
+
+To verify that this subtitle setup holds up in practice, GameDevXLib recommends running through the following opening-sequence checks:
+
+1. **Clean-slate muted run**: Launch the game from a fresh profile with no existing save data, mute all audio, and have a tester play through the entire sequence of waiting and boarding the elevator.
+2. **Log timing and simultaneous layout**: During the run, record the first recognizable line of dialogue, the on-screen duration of the elevator arrival prompt, and how the two lines are arranged when they appear simultaneously.
+3. **Replay at maximum font size**: Switch the subtitle scale to its largest supported setting and replay the exact same segment. If text truncation leaves only the speaker's name visible on screen at maximum scale, even the most accurately written prompt will fail to guide the player's actions.
