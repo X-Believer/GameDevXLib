@@ -1,5 +1,5 @@
 ---
-title: Players overlooked the firefly. Should you change the sign or the lighting?
+title: "Players Missed the Firefly Mechanic—Should You Fix the Sign or the Lighting?"
 subtitle: Post-jam revisions separate a missed control rule, an overlooked target, and a broken respawn state.
 kind: Jam 作品分析
 group: GMTK 2025 · Mark’s Favourites
@@ -26,18 +26,38 @@ sources:
   url: https://itch.io/jam/gmtk-2025/results
 ---
 
-## A firefly carries a spatial rule
+As Mobia ventures into a misty forest, the player moves and jumps to search for new paths forward. In a conventional platformer, walls and screen edges signal firm boundaries, but this title blends screen wrapping with unusual geometry. Because edges do not always connect the way players expect, the firefly offers a way to attempt a different kind of crossing, turning an apparent dead end into a spatial puzzle worth revisiting.
 
-Mobia heads into a misty forest, and the player searches for new areas by moving and jumping. The screen edges do not always connect as they would in a conventional platformer. The firefly gives you a way to try a different crossing, so an apparent wall can become a question worth revisiting. This is why making the opening cue brighter changes what the player considers doing.
+<span id="a-firefly-carries-a-spatial-rule" aria-hidden="true"></span>
 
-This platformer combines screen wrapping and unusual geometry. The creators explain how positioning the firefly lets the character travel through walls, gain momentum, or roll. Players first have to notice that the firefly is worth manipulating and then learn how its position changes movement. A button prompt alone may never get them past that first step. [Creators’ game page](https://twice-twice.itch.io/mobias-trip)
+## A Firefly Carries a Spatial Rule, Not Just a Button Prompt
 
-## One revision reveals three different failures
+According to the creators’ account, positioning the firefly allows the character to travel through walls, gain momentum, or roll. [Creators’ game page](https://twice-twice.itch.io/mobias-trip) Learning how to use it requires two distinct steps: players must first notice that the firefly is worth manipulating, and only then learn how its placement alters movement.
 
-The August 8, 2025 v2 update restored a sign explaining the lock control, brightened the introductory section, and fixed a case where the character could respawn stuck in a wall. Those changes address learning an input, noticing a possibility, and returning to a valid state. A single playtest tag such as “new player got stuck” conceals the difference. [Creators’ game page](https://twice-twice.itch.io/mobias-trip)
+If a player never gets past that first step, adding a button prompt alone may not solve the problem. Brightening the opening cue directly changes what the player considers doing, drawing their attention to an object capable of reshaping how they traverse the space.
 
-## Ask one question at each stage
+<span id="one-revision-reveals-three-different-failures" aria-hidden="true"></span>
 
-Show a short recording and ask what the player would try to touch. Hand over the controller and ask them to do it. Finally, have them respawn beside a wall. A missed target suggests inspecting composition. An intended action they cannot perform points to input teaching. A bad respawn calls for checking collision and reset. Each observation gives a different person something to fix.
+## Reading Three Distinct Failures Out of One Revision
 
-*Mobia’s Trip* was one of several Mark’s Favourites in 2025. The mechanics and revision history follow the creators’ account. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
+In the August 8, 2025 v2 update, the creators introduced three targeted fixes: they restored a sign explaining the lock control, brightened the introductory section, and fixed an issue where the character could respawn stuck inside a wall. [Creators’ game page](https://twice-twice.itch.io/mobias-trip) While a broad playtest tag like “new player got stuck” lumps these together, each change addresses a separate layer of failure:
+
+*   **Visual discovery (brightening the scene):** Noticing that a specific object in the environment is worth interacting with.
+*   **Input instruction (restoring the sign):** Learning which control executes the intended action once curiosity is sparked.
+*   **State recovery (fixing the respawn):** Returning the character to a valid, playable state after a failed attempt.
+
+When playtest notes blur these layers together, it becomes difficult to tell whether players missed a visual cue, lacked control instructions, or hit a collision bug.
+
+<span id="ask-one-question-at-each-stage" aria-hidden="true"></span>
+
+## A Staged Diagnostic Approach: Ask One Question at Each Step
+
+To separate visual composition from control teaching and collision logic, we propose isolating each layer during testing with three sequential checks:
+
+1.  **Watch a short clip first:** Show the playtester a brief recording and ask what they would try to touch. If they miss the firefly entirely, inspect the scene's composition and lighting before touching the UI.
+2.  **Hand over the controller second:** Ask the playtester to perform the action they just described. If they know what they want to do with the firefly but cannot execute it, look at input teaching and signage.
+3.  **Trigger a wall-side respawn last:** Have the playtester respawn right beside a wall. If the character gets trapped in geometry, check collision and reset logic.
+
+Isolating each observation ensures that level designers, UI writers, and programmers each walk away with clear, actionable feedback rather than guessing between brighter lights and clearer signs.
+
+Mobia’s Trip was featured as one of several Mark’s Favourites in 2025, and the mechanics and revision details above follow the creators’ account. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
