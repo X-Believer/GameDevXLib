@@ -1,5 +1,5 @@
 ---
-title: "When even doors can speak in Caves of Qud, which words can trip up an item description?"
+title: "Even Doors Can Talk in Caves of Qud: Which Words Are Most Dangerous in Item Descriptions?"
 subtitle: "The IGF interview with Jason Grinblat and Brian Bucklew explores the issue of component combinations in writing. The world moves, and sentences must also be adaptable to different contexts."
 kind: "开发者访谈"
 group: "Game Developer · Road to the IGF"
@@ -12,16 +12,22 @@ status: "IGF 系列文字访谈专题研读 · 组件与叙述，附往届 GDC �
 sources: [{"label": "Developer Interview · Module Composition, Handwritten Narrative, and Biological Description", "url": "https://www.gamedeveloper.com/design/encouraging-player-creativity-in-caves-of-qud", "interview": {"format": "Public Interview Text", "guest": "Jason Grinblat / Brian Bucklew"}}, {"label": "GDC Official · End-to-End Procedural Generation in Caves of Qud", "url": "https://www.youtube.com/watch?v=jV-DZqdKlnE"}, {"label": "GDC Vault · 2019 Village Generation Presentation and Speakers", "url": "https://www.gdcvault.com/play/1025914"}]
 ---
 
-## When a door becomes intelligent
+In the far-future wilderness role-playing game *Caves of Qud*, players repeatedly inspect the same creatures or objects while traveling, conversing, and building a party. A single description might first appear inside a town and later follow that entity into entirely different environments after it moves or joins the player. Before drafting static text, writers need to pinpoint the exact moment a player reads the description and determine which facts the sentence can still stand behind once the game state shifts.
 
-Caves of Qud sends a role-playing character through a far-future landscape. A creature or object examined in one place may appear again during a conversation or after it moves. The producer uses a door to illustrate how modular behaviors combine. Think about when a player reads a description and which facts the sentence can still stand behind by then.
+<span id="when-a-door-becomes-intelligent" aria-hidden="true"></span>
 
-Producer Jason Grinblat uses a door as an example. A door itself carries the experiences of separation and control over access; if the system can also make it a communicative, transactional, and even playable conscious entity, players can easily envision new uses for the combination of these two elements. Assembling components is just the first step; each part must also possess a personality that is recognizable to players. [Developer Q&A on Component Design](https://www.gamedeveloper.com/design/encouraging-player-creativity-in-caves-of-qud)
+## When a Door Gains Consciousness
 
-## Writing "standing at the street corner in uniform" implies making two state commitments
+Producer Jason Grinblat uses a door to illustrate how modular behaviors combine. In everyday experience, a door signifies separating spaces and controlling access; when game systems also allow that door to become a communicative, transactional, and even playable conscious entity, players can easily envision new uses emerging from the combination. Assembling functional components is only the first step, however—each part must also carry a distinct personality that players can immediately recognize. [Developer Q&A on Component Design](https://www.gamedeveloper.com/design/encouraging-player-creativity-in-caves-of-qud)
 
-Grinblat stated that when writing descriptions of creatures, he avoids mentioning attributes such as clothing and location, which can change during gameplay. The game also retains handwritten character descriptions, tasks, and dialogue, providing a stable reference for the program content. By combining these elements, the author can describe the unique textures and behaviors of creatures, while leaving "what they wear and where they are" to the actual state of the game. For more information on how the team created the village, one can refer to another speech by the two developers at the 2019 GDC. [Responses to the interview regarding biological descriptions](https://www.gamedeveloper.com/design/encouraging-player-creativity-in-caves-of-qud) · [Official Village Generation Presentation](https://www.youtube.com/watch?v=jV-DZqdKlnE)
+<span id="writing-standing-at-the-street-corner-in-uniform-implies-making-two-state-commitments" aria-hidden="true"></span>
 
-## Using a "moving checklist" to review copywriting
+## Writing "Standing at the Street Corner in Uniform" Makes Two Fragile Promises
 
-Write three descriptions of creatures that can appear in shops, outdoors, and player teams. Then, move the characters, replace their equipment, change their factions, and mark the places where the descriptions become false. Variable attributes can be handled by runtime generation, or rewritten as features that remain valid across scenarios. Finally, compare whether the rewritten descriptions are still equally specific; a sentence that is always true and applies to all creatures is also difficult to make a memorable character stand out.
+Because modular combinations make an entity's trajectory and condition unpredictable, specific words baked into static descriptions become liabilities. Jason Grinblat noted that when writing creature descriptions, he avoids mentioning attributes like clothing and location that can change during gameplay. At the same time, *Caves of Qud* retains handwritten characters, quests, and dialogue to provide a stable anchor for procedural content. Taken together, this approach lets writers focus on a creature's distinct texture and demeanor while leaving "what it wears and where it is" to the actual game state. [Responses to the interview regarding biological descriptions](https://www.gamedeveloper.com/design/encouraging-player-creativity-in-caves-of-qud) Developers interested in how the team assembles villages can refer to another talk given by the two developers at the 2019 GDC. [Official Village Generation Presentation](https://www.youtube.com/watch?v=jV-DZqdKlnE)
+
+<span id="using-a-moving-checklist-to-review-copywriting" aria-hidden="true"></span>
+
+## Auditing Copy with a "Moving Checklist"
+
+Writers working on reusable descriptions can run a targeted diagnostic exercise to catch fragile phrasing. Draft three creature descriptions meant to appear across shops, the wilderness, and the player's party; next, simulate moving the characters, swapping their gear, and changing their factions, marking every phrase that turns false along the way. Those variable details can either be handed off to runtime generation or rewritten as enduring traits that hold true across contexts. Finally, compare the revised lines against the originals to ensure they remain just as vivid—a sentence that is always true yet applies to every creature fails to build a memorable character.
