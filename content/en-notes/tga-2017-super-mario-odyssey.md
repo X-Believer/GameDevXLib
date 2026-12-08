@@ -1,5 +1,5 @@
 ---
-title: "Super Mario Odyssey — Let a creature’s movement unlock the terrain"
+title: "Super Mario Odyssey: Turning Creature Movement into a Terrain Key"
 subtitle: "Odyssey’s kingdoms are compact playgrounds where you may spot somewhere you want to go before finding the right body for the route. Throwing Cappy connects attacking, moving in the air and capturing other creatures. An unfamiliar set of controls always begins from a familiar input."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,21 @@ sources:
 
 [Nomination record](https://www.gematsu.com/2017/12/game-awards-2017-winners-announced)
 
-## Kingdoms, moons and the airship
+Stepping into any kingdom in *Super Mario Odyssey* drops you into a relatively open sandbox where Power Moons tucked into main tasks, traversal routes, and short challenges serve as the fuel for the next leg of your airship journey. Mario already brings jumps, rolls, and a hat throw with Cappy to these landscapes, yet what truly unlocks stubborn topography is using that exact same throw to capture enemies and objects, temporarily trading Mario’s baseline physics for their distinct rules of movement.
 
-Mario and his living hat, Cappy, travel by airship to pursue Bowser. Each kingdom offers relatively open terrain, with Power Moons tucked into main tasks, traversal routes and short challenges. The moons power the next leg of the trip. Mario already jumps, rolls and throws Cappy. Capturing certain enemies and objects with that same throw temporarily gives the player a different way to move.
+<span id="kingdoms-moons-and-the-airship" aria-hidden="true"></span>
 
-## Let a creature’s movement unlock the terrain
+## From Familiar Footwork to Temporary Bodies
 
-The early frog capture opens a route to platforms that look out of reach. You can test the higher jump in a safe space and then decide when to leave the frog and return to Mario’s precise movement. The scale of nearby ledges provides a demonstration of the kinds of problems this body can solve.
+Pursuing Bowser across distinct kingdoms relies on a clear loop between exploration and propulsion. Cappy acts not only as a companion, but as a consistent switch for traversal mechanics: throwing the hat at specific creatures or fixtures lets you set aside Mario’s standard controls for a stretch and read the surrounding geometry through an entirely different body.
 
-Consider the hot liquid in the Luncheon Kingdom. Mario cannot use its surface as a path, but a Lava Bubble is plainly at home there. Throw Cappy at one to capture it, then read the same shoreline with its jump and its ability to travel across the liquid in mind. What looked like an unusable stretch on foot can become a route. The action begins with a throw the player already knows. The new information comes from watching how a particular body moves through a particular material.
+<span id="let-a-creatures-movement-unlock-the-terrain" aria-hidden="true"></span>
+
+## Rewriting Obstacles Through Creature Physics
+
+The capture mechanic works best when it turns an environmental hazard into a viable path. The early frog capture demonstrates this clearly: inside a safe space, you test a jump height far beyond Mario’s reach, use the scale of nearby ledges to gauge what problems this new body can solve, and decide when to leave the frog to regain Mario’s precise mid-air control.
+
+In the Luncheon Kingdom, that relationship between body and terrain pushes even further. Mario cannot treat the boiling liquid as a floor, yet overlooking the area reveals Lava Bubbles moving comfortably across its surface. Throwing Cappy to capture one lets you re-evaluate the exact same shoreline using its jump arc and liquid traversal, turning an impassable stretch on foot into an active route. The interaction starts with a throw you already know by heart, while the fresh information comes from watching how a particular body moves through a particular material—right where environmental properties meet character capability.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2017-super-mario-odyssey-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Throw and capture → Test new movement → Open a route">
@@ -39,12 +45,16 @@ Consider the hot liquid in the Luncheon Kingdom. Mario cannot use its surface as
 
 <p><a class="game-gallery" href="https://supermario.nintendo.com/">View full-size game screenshots · Nintendo · Super Mario Odyssey gallery ↗</a></p>
 
-## Keep the input familiar while changing the body
+<span id="keep-the-input-familiar-while-changing-the-body" aria-hidden="true"></span>
 
-A stable capture input makes each new object less intimidating. Taking over a creature still needs to create enough choices to justify leaving movement you know well. The strongest captures change both the routes you see and the rhythm of traversing them. A capture that clears a single obstacle may feel more like a switch than a new way to move.
+## Consistent Inputs and Transferable Spatial Knowledge
 
-The strongest captures let the player find something that carries forward after the immediate objective. Once you know a Lava Bubble can cross that surface, distant gaps and landing spots begin to suggest possibilities. A creature used solely to operate the switch beside it has much less to teach. A reusable ability gives the same kingdom space for an obvious main goal and more places that may be worth checking on a second visit.
+Keeping the capture trigger identical across every encounter lowers the intimidation of meeting unfamiliar targets. Still, taking over a creature has to offer enough meaningful choices to justify leaving movement mechanics you have already mastered. The strongest captures reshape both the routes you notice and the rhythm of crossing them, whereas a target built merely to clear one immediate obstacle feels closer to a disposable switch than a genuine mode of travel.
 
-## Reporting and critical reception
+Just as importantly, a well-designed capture lets you carry transferable knowledge forward after finishing the immediate task. Once you see that a Lava Bubble can cross hot liquid, distant gaps and isolated ledges begin to suggest new possibilities for its jump trajectory. When a creature exists solely to operate the switch sitting right beside it, the learning stops the moment that switch flips; a reusable movement ability gives a single kingdom room for both a clear main objective and extra corners worth revisiting later.
 
-GeekDad’s interview with Kenta Motokura and Yoshiaki Koizumi describes how throwing and taking over an enemy began as separate prototypes before the hat connected them. Ars Technica enjoys how capture changes platforming physics but finds a few targets underused. The contrast helps identify what makes a transformation worth keeping. [Reporting · GeekDad · Kenta Motokura and Yoshiaki Koizumi Talk Super Mario Odyssey](https://geekdad.com/2017/10/super-mario-odyssey-developer-interview/) · [Review · Ars Technica · Super Mario Odyssey review: Mario’s densest, deepest adventure yet](https://arstechnica.com/gaming/2017/10/super-mario-odyssey-review-marios-densest-deepest-adventure-yet/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Prototypes and Critical Reception Define What Works
+
+Reporting on the game’s development, GeekDad’s interview with Kenta Motokura and Yoshiaki Koizumi notes that throwing and taking over an enemy began as separate prototypes before the hat connected them into one cohesive action. [Reporting · GeekDad · Kenta Motokura and Yoshiaki Koizumi Talk Super Mario Odyssey](https://geekdad.com/2017/10/super-mario-odyssey-developer-interview/) Looking at the finished release, Ars Technica praises how capturing shifts platforming physics and route options, while noting that a few capture targets feel underused. [Review · Ars Technica · Super Mario Odyssey review: Mario’s densest, deepest adventure yet](https://arstechnica.com/gaming/2017/10/super-mario-odyssey-review-marios-densest-deepest-adventure-yet/) Together, the development history and critical response draw a practical boundary for level design: a transformation earns its place when it acts as a reusable key to the terrain rather than a single-use stepping stone.
