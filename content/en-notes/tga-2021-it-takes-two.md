@@ -1,5 +1,5 @@
 ---
-title: "It Takes Two — Give the two halves of a tool to different people"
+title: "It Takes Two: Giving the Two Halves of a Tool to Different People"
 subtitle: "Cody and May, magically turned into dolls, cross unfamiliar versions of rooms in their own home. The pair regularly receive new tools, and often each holds half of an interaction. Cooperation works best when both players have to read the same obstacle and solve it through different inputs and positions."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,20 +22,26 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2021)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-It Takes Two turns Cody and May into their daughter's dolls and sends them through a house and garden now much larger than they are. One player controls each character. Platforming, fights and puzzles are built for two from the start. Chapters assign different tools to the pair, and split screen lets each player see part of the other's situation. Moments of conflict between the couple often lead into actions the two players need to coordinate.
+## Forced Asymmetric Co-op at Doll Scale
 
-## Give the two halves of a tool to different people
+It Takes Two shrinks Cody and May into their daughter’s dolls, sending two players—one per character—through an oversized house and garden. Platforming, combat, and puzzles are engineered for two people from the ground up, and narrative friction between the estranged couple frequently feeds directly into coordinated physical maneuvers. Each chapter hands the pair distinct tools while keeping a split-screen view open so both players can track pieces of their partner’s situation.
 
-In the shed, Cody can fire nails while May hangs from them using the hook of her hammer. Nails can also temporarily pin a turning platform. The pair has to discuss where the next foothold belongs and when the first nail can be recovered. Even if one person spots the solution, the other must still perform a part of it. Talking becomes part of the execution.
+<span id="give-the-two-halves-of-a-tool-to-different-people" aria-hidden="true"></span>
 
-The shed introduces the hammer and nails in manageable spaces before combining them. Cody places a nail along the route May plans to swing through. May can report when she has reached the platform and Cody can work out which nail to call back. A premature recall takes away the foothold. Reading your partner's progress is as important as landing your own jump.
+## Splitting a Single Action Chain: The Hammer and the Nails
+
+The core design strategy lies in dividing one complete mechanic into two sequential halves. In the shed chapter, Cody fires nails while May swings from them using the hook on her hammer. The level introduces each tool separately in low-risk spaces before requiring both players to weave them into a single continuous sequence.
+
+To cross a gap, Cody has to fire nails along the trajectory May intends to swing through, and nails can also temporarily pin a turning platform in place. Because one person cannot finish the move alone even after spotting the solution, verbal coordination becomes part of the execution. Once May catches a platform, she needs to call it out so Cody knows which nail is safe to recall; if both rush their inputs, a premature recall pulls away May’s foothold mid-air. Reading a partner's progress matters just as much as timing a jump.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2021-it-takes-two-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Cody pins a target → May swings across → Coordinate timing">
   <figcaption>Original diagram by GameDevXLib</figcaption>
 </figure>
+
+This division of labor extends beyond traversal into combat, where split screen puts both players' distinct tools side by side so each person can watch how the other's actions reshape the encounter.
 
 <figure class="game-screenshot">
   <img src="../../labs/game-screenshots/tga-2021-it-takes-two.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Cody fires sap as May sets off an explosion in the other half of the split screen">
@@ -44,12 +50,16 @@ The shed introduces the hammer and nails in manageable spaces before combining t
 
 <p><a class="game-gallery" href="https://www.ea.com/games/it-takes-two/it-takes-two">View full-size game screenshots · Electronic Arts · It Takes Two screenshots ↗</a></p>
 
-## Make a partner’s specialty useful to both players
+<span id="make-a-partners-specialty-useful-to-both-players" aria-hidden="true"></span>
 
-In a good asymmetric puzzle both players can see their part matter. May lines up a landing and Cody controls the timing. If it goes wrong they each have a different action to improve. That produces richer communication than two simultaneous switches. Frequent tool changes can also retire a good idea before either player masters it, so each chapter needs a comfortable chance to experiment.
+## Pacing Buffers and Trade-offs in Asymmetric Design
 
-That handoff is a chance to check in. The person waiting can name what they need without passing their controls to a more experienced partner. Chapters need time to show both halves in action. Split screen gives the pair a shared way to point to a foothold, a platform or a mistimed move.
+Well-calibrated asymmetry ensures both players see why their half of the job matters. While May lines up a landing and Cody manages the timing, any failed attempt leaves each person with a distinct variable to adjust—generating far richer dialogue than asking two people to step on twin switches at once.
 
-## Reporting and critical reception
+The brief pause built into these handoffs serves a practical purpose: the waiting player can voice what they need next, and a struggling partner never has to hand over their controller to someone more experienced. Rapidly rotating tools across chapters carries a clear trade-off, however, as promising mechanics can be retired before either player masters them. Chapters therefore need comfortable room early on for low-stakes experimentation and observation, using split screen to point directly to a foothold, platform, or mistimed input without lengthy verbal explanations.
 
-In Epic’s Unreal Engine interview, Josef Fares explains how Hazelight builds mechanics for particular story situations. PC Gamer’s review tracks the hammer and nails across swinging and pinning platforms, while finding the treatment of the family’s problems less persuasive than the co-op itself. [Reporting · Unreal Engine — It Takes Two lovingly marries story and gameplay together](https://www.unrealengine.com/developer-interviews/it-takes-two-lovingly-marries-story-and-gameplay-together?lang=en) · [Review · PC Gamer — It Takes Two review](https://www.pcgamer.com/it-takes-two-review/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Developer Intent and Critical Reception
+
+In Epic’s Unreal Engine interview, Josef Fares outlines how Hazelight tailors dedicated gameplay mechanics to fit specific story situations. [Reporting · Unreal Engine — It Takes Two lovingly marries story and gameplay together](https://www.unrealengine.com/developer-interviews/it-takes-two-lovingly-marries-story-and-gameplay-together?lang=en) PC Gamer’s review traces how the hammer-and-nail pairing expands across swinging and platform-pinning interactions, while noting that the narrative’s handling of the family’s problems feels less persuasive than the co-op mechanics themselves. [Review · PC Gamer — It Takes Two review](https://www.pcgamer.com/it-takes-two-review/)
