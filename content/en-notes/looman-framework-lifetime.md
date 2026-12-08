@@ -1,6 +1,6 @@
 ---
 sourceAuthors: ["Tom Looman", "Dan Kestranek"]
-title: "After a respawn, which object still remembers the player?"
+title: "After Respawning, Who Still Remembers This Player?"
 subtitle: "Analyzing the three initialization sections in Tom Looman's Gameplay Framework tutorial and GASDocumentation."
 kind: "教程精读"
 group: "Tom Looman"
@@ -11,11 +11,13 @@ related: ["gas-4", "gas-7", "tom-looman"]
 sources: [{"label": "Tom Looman · Unreal Gameplay Framework Guide for C++", "url": "https://tomlooman.com/unreal-engine-gameplay-framework/"}, {"label": "AGDPlayerState Construction", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Player/GDPlayerState.cpp#L15"}, {"label": "AGDHeroCharacter Initialization", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88"}, {"label": "Initialization of soldiers", "url": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53"}]
 ---
 
-A player fires, dies, spectates and eventually controls a new character. The old Pawn is gone. The score and team still belong to the same player. Follow those actions through Looman’s framework guide to decide which state survives the respawn and which state belongs to the current character.
+During a match, a player presses the fire button to finish a burst, gets eliminated, watches the battle as a spectator, and eventually takes control of a brand-new character. By that point, the previous Pawn has been completely destroyed, yet the player's score and team affiliation must remain intact. Tracing this exact sequence of actions through Looman’s framework guide makes it straightforward to separate state that must survive a respawn from data tied strictly to the current physical body.
+
+
 
 ## From a Respawn to Framework Division of Labor
 
-When reading this tutorial, write the four moments as "player presses the fire button," "dies," "observes," and "respawn." Ask two questions for each piece of data: Which moment does it cross before object destruction? Which machine needs to see it? Using these two lists, it's easier to find the appropriate context than memorizing four class names.
+When working through Looman's tutorial, break the gameplay loop down into four distinct moments: pressing the fire button, dying, spectating, and respawning. Rather than memorizing the names of four core framework classes, evaluate every piece of gameplay data against two practical questions: which object destruction event must this data survive, and which machine in the network needs visibility into it? Filtering state through these two lenses makes class ownership much easier to determine.
 
 | data | Appropriate Affiliation | Design rationale |
 | --- | --- | --- |
@@ -24,11 +26,13 @@ When reading this tutorial, write the four moments as "player presses the fire b
 | Personal Score to be Displayed to Others | Properly declare copied properties in PlayerState | After the Pawn is destroyed, it still has significance. |
 | Rules for determining the end of a game on the server and the results displayed to the client | GameMode implements rules, while GameState records the match information that needs to be synchronized. | The client can obtain the published results; decisions are made on the server side. |
 
-This table serves as an application for discussing the lifecycle and visibility of various objects in Looman. Placing ordinary fields on the PlayerState does not automatically replicate them; handling cross-map travel and reconnection requires additional processing. [PlayerController, Pawn, and PlayerState sections in the article about game development or design](https://tomlooman.com/unreal-engine-gameplay-framework/)
+This breakdown applies Looman's principles regarding object lifecycles and network visibility. Keep in mind that simply placing standard fields on a PlayerState will not automatically replicate them across the network; moreover, scenarios like cross-map travel and client reconnection require separate handling logic. [PlayerController, Pawn, and PlayerState sections in the article about game development or design](https://tomlooman.com/unreal-engine-gameplay-framework/)
 
-## Implementing rules through a single pointer replacement
 
-The sample constructs the ASC and property set for the hero's PlayerState. After obtaining this component, the hero assigns it a new Avatar. The following lines can be explained individually by parameter.
+
+## Implementing Rules Through a Single Pointer Replacement
+
+In the reference implementation for heroes, the PlayerState constructs both the Ability System Component (ASC) and the attribute set. Once the newly spawned hero character obtains this component, it registers itself as the new Avatar. Examining the arguments in the initialization call below highlights how ownership and execution are decoupled:
 
 ```cpp
 // PS owns the ability component in this example. Here, this refers to the hero's current body.
@@ -36,8 +40,12 @@ The sample constructs the ASC and property set for the hero's PlayerState. After
 PS->GetAbilitySystemComponent()->InitAbilityActorInfo(PS, this);
 ```
 
-On the server, check along the PossessedBy property once, and then on the client, check along the OnRep_PlayerState property once. The implementation of initialization on the server is easy to handle in a single machine, but it causes issues when the client's input binding fails to find the correct Avatar. In the case of Little Soldier, the same Actor is used to represent two roles simultaneously, thus the boundaries for cleanup and reconstruction are different. [Hero Server Path](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88) · [Client path](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L279) · [Soldier Comparison](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53)
+Because the hero switches physical bodies upon respawning, the entity owning the abilities and the body executing them operate on different lifecycles. In a networked environment, you should trace this initialization once along `PossessedBy` on the server, and again along `OnRep_PlayerState` on the client. [Hero Server Path](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L88) · [Client path](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Heroes/GDHeroCharacter.cpp#L279) Initializing solely on the server might pass in a standalone session, but it leaves client input bindings unable to locate the proper Avatar in multiplayer. By contrast, minion actors act as both owner and physical body simultaneously, meaning their boundaries for cleanup and reconstruction follow a different set of rules. [Soldier Comparison](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Private/Characters/Minions/GDMinionCharacter.cpp#L53)
 
-## Reproducible exercises
 
-Client = client, Respawn = respawn, Cooldown = cooldown. Record the object names and network roles of PlayerState, Pawn, and ASC before and after respawn on both clients and the independent server. Add player identifiers to each log entry. View scores and new bodies in both the owner and spectator windows. If the ASC is the same but the cooldown has expired, investigate the logic behind the active removal of effects; if the ASC is different, first investigate the creation and re-binding of objects. This is an experimental design, and there are no operational measurements for this project yet.
+
+## Reproducible Exercises
+
+To verify how these lifecycles and pointer rebindings behave in practice, set up an observation test across a dedicated server and two clients. Tag every log entry with a player identifier, and record the object names and network roles of the PlayerState, Pawn, and ASC both before and after a respawn, while monitoring scores and the new character body from both the owning client and spectator viewports.
+
+Use the resulting logs to narrow down potential issues: if the ASC instance remains identical after respawning but active cooldowns have vanished, inspect the death handling logic to see which gameplay effects are being explicitly stripped. Conversely, if the ASC resolves to a different instance, investigate object creation and component rebinding first. Note that this procedure is outlined as an experimental design, with no operational measurements recorded for this project yet.
