@@ -11,25 +11,27 @@ related: ["aura-cursor-target-payload"]
 sources: [{"label":"个人实现 · 绑定、检查缓存与等待","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32"},{"label":"个人实现 · 消费并广播","url":"https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68"},{"label":"个人学习仓库 · 本章完成提交","url":"https://github.com/X-Believer/GAS_Learning_Aura/commit/387489903c7e1df22da534d2edc35bbcc8740046"},{"label":"随课提交 · 第 7 节接收目标","url":"https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/04b42850529345f1d8a59b0ad4b59887852a8130"}]
 ---
 
-在 Aura 中，玩家点一下地面，能力任务就把鼠标命中的目标数据发给服务器。服务器要拿到这次点击对应的落点才能继续施放。要是数据包赶在服务端任务开始前到达，只订阅后续通知的任务可能一直等着。
+当玩家在 Aura 中点击地面时，能力任务需要把鼠标命中的目标数据传给服务器，服务器拿到这次施放对应的落点才能推进后续逻辑。如果目标数据包在服务端任务启动前就已经抵达，只监听后续事件的逻辑可能会一直空等。
 
-玩家连续点两处时，可以使用同一种能力。代码还会用激活预测键区分每次施放。因此某一次点击无效时，要在那次激活的缓存里找坐标。下面两条时间线交换数据到达和任务注册的顺序。
+连续触发两次同一种能力时，两次施放可能共用同一份能力规格，而激活预测键用来区分每一次激活。因此排查某次点击的坐标是否生效时，需要回到对应那次激活的缓存条目里核对。下面分别看监听先就位与数据先就位这两种顺序，以及它们怎样汇合到同一套处理流程。
 
-## 当监听者先就位
+<span id="当监听者先就位" aria-hidden="true"></span>
+## 监听先就位与缓存探测
 
-对非本地控制的角色，任务用规格句柄和激活预测键注册目标数据委托，随后调用 CallReplicatedTargetDataDelegatesIfSet。此刻缓存为空，调用没有触发委托，任务记录自己正在等待远端数据。之后目标到达时，已经绑定的回调就能接手它。[个人实现 · 绑定、检查缓存与等待](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32)
+对于非本地控制的角色，能力任务会先用规格句柄和激活预测键注册目标数据委托，随后调用 `CallReplicatedTargetDataDelegatesIfSet`。如果此时缓存里还没有数据，这次检查不会触发委托，任务便记录自己处于等待远端玩家数据的状态；等后续目标数据到达时，已经建立的绑定就能直接接手处理。[个人实现 · 绑定、检查缓存与等待](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32)
 
-## 当数据先就位
+<span id="当数据先就位" aria-hidden="true"></span>
+## 数据先就位与统一回调
 
-换一个顺序：将数据记入缓存，再激活任务。注册委托这一步仍然要做；随后的缓存检查让已有数据立即触发对应委托。任务因此无需进入等待状态。两条路径汇合到同一个回调，先按本次规格与激活键消费缓存，再检查任务能否继续向自己的监听者广播。消费缓存结束的是这一份待处理数据的生命周期；下次施放有自己的键和数据。[个人实现 · 绑定、检查缓存与等待](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32) · [个人实现 · 消费并广播](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68)
+换一种到达顺序：目标数据在任务激活之前就已经写入缓存。任务在激活阶段依然需要完成委托注册，但紧接着的缓存检查会立刻用已存数据触发对应委托，任务也就不需要进入等待状态。
+
+无论哪一种顺序，两条路径最终都会走到同一个回调中。该回调先按当前规格与激活键消费缓存中的这份数据，再判断任务是否仍应向自身的监听者广播并把数据转发出去。消费缓存结束的是当前这一次待处理数据的生命周期，后续施放仍会使用各自的键与载荷。[个人实现 · 绑定、检查缓存与等待](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L14-L32) · [个人实现 · 消费并广播](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L60-L68)
 
 ![两条时间线分别从注册委托和缓存数据开始，都到达消费并广播。](/labs/archive-figures/aura-target-arrival-order-zh.svg)
 
-*本站流程示意。两条路径针对同一次激活，最后进入同一个回调。箭头表示调用顺序。*
+<span id="怎样在不依赖偶然网络抖动的情况下验证" aria-hidden="true"></span>
+## 不依赖网络抖动的时序验证与定位
 
-## 怎样在不依赖偶然网络抖动的情况下验证？
+要稳定验证这两种时序，可以为测试替身准备“存入目标”和“注册接收者”两个操作，并手动交换它们的执行先后。分别记录对应激活收到的地面坐标以及回调触发次数，两种次序下都应当只收到一次；随后再以不同的激活键写入第二份目标数据，检查它不会唤醒原先的等待者。
 
-可以给测试替身准备一个“存入目标”和一个“注册接收者”的操作，手动交换执行次序。分别记录对应激活收到的地面坐标及回调次数：两种次序都应收到一次；再以不同激活键放入第二个目标，检查它不会唤醒第一个等待者。若只在监听先注册时成功，就回头检查注册后的缓存探测。这个练习验证的是时序契约，随后才值得进入 PIE 对照真实客户端的日志。
-
-阅读定位为 Ability Tasks 第 5 节 02:10 至 05:29 附近的先后顺序（字幕至 06:09），以及第 7 节 04:04、06:57、09:09 附近的缓存、回调与消费（字幕至 16:11）。[随课提交 · 第 7 节接收目标](https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/04b42850529345f1d8a59b0ad4b59887852a8130)
-
+如果测试中只有“监听先注册”能够通过，就应回头检查注册完成后的缓存探测逻辑。这套练习核对的是时序契约本身，完成之后再进入 PIE 对照真实客户端的日志会更有针对性。在课程定位上，Ability Tasks 第 5 节约 02:10 至 05:29 讨论了相关先后顺序（字幕延续至 06:09），第 7 节约 04:04、06:57 与 09:09 附近则进一步涉及缓存、回调和消费（字幕延续至 16:11）。[随课提交 · 第 7 节接收目标](https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/04b42850529345f1d8a59b0ad4b59887852a8130)
