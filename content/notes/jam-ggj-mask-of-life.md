@@ -11,14 +11,18 @@ status: "作者材料与评选记录对读"
 sources: [{"label":"参赛团队的制作记录","url":"https://blog.codechem.com/what-s-behind-all-those-masks-game-jam"},{"label":"MGI 站点获奖公告","url":"https://www.linkedin.com/posts/mgimk_mgi-macedonia-ggjskopje2025-activity-7426914346552856578-l9bd"},{"label":"团队成员发布的原型演示","url":"https://www.youtube.com/watch?v=kxePk7Rc6GQ"}]
 ---
 
-## 捡到面具以后，变化留在哪里
+<span id="捡到面具以后变化留在哪里" aria-hidden="true"></span>
 
-角色是 Colorless One，出发时世界破碎、以单色呈现。参赛团队将这部作品描述为 2D 叙事平台游戏，收回面具会逐步让世界恢复色彩和生机。收集物在这里提供了两种信息：我刚刚做成了一件事，以及这个地方从此和最初不一样了。一次弹窗足以说明前者，让经过的环境发生持续改变则能表达后者。[参赛者制作记录](https://blog.codechem.com/what-s-behind-all-those-masks-game-jam)
+## 把变化留在玩家认识的场景里
 
-这也改变了适合拿来检查设计的场景。如果下一段路线直接切到一片全新的彩色环境，玩家或许只理解成章节换了地点。如果玩家还能看到刚才那块认识的场景，原先的单色和后来恢复的颜色就有共同的参照物。这是基于项目构想提出的关卡对照实验，未声称团队实际安排了特定折返路线。
+在 2D 叙事平台游戏《Mask of Life》的设定中，主角 Colorless One 踏入的是一个破碎且仅以单色呈现的世界。随着面具被逐一收回，色彩与生机也会逐步回到这片土地。面对这样的核心机制，收集物其实承载着两层反馈：第一层是“我刚刚达成了一项行动目标”，第二层则是“我所处的这个地方从此和最初不一样了”。第一层信息只需一次弹窗提示就能交待清楚，而要让玩家真正读懂第二层变化，则需要让已经走过的环境发生持续性的改变。[参赛者制作记录](https://blog.codechem.com/what-s-behind-all-those-masks-game-jam)
 
-## 一个小团队怎样验证这项美术投入
+这种反馈逻辑进一步决定了关卡检查时的观察切入点。设想一下，如果玩家在拿到面具后，下一段路线直接切入一片全新的彩色区域，玩家或许只会把这种视觉转换理解成“游戏进入了新章节、换了新地点”。相反，如果设计上允许玩家再次看到刚才已经认识的那块场景，原本的单色状态与后来恢复的色彩状态就拥有了同一个空间参照物。需要说明的是，这只是基于项目构想推演出的关卡对照实验，并非原团队在开发中实际排布的特定折返路线。
 
-团队回顾写到，项目使用 Unity，一位美术成员 Gagi 在绘图板上负责画面，另有六名开发者参与。对于类似规模的队伍，一种经济的验证办法是先只画一个地标的前后两种状态，固定相机切换它们，请第一次看到的人描述“刚才哪件事让这里变了”。然后把画面转成灰度再看轮廓和明暗，检查不依靠色相差异时平台边缘是否仍然容易辨认。这个练习用于先确定反馈是否读得懂，再决定追加多少资产，并非原团队的开发步骤。[团队回顾](https://blog.codechem.com/what-s-behind-all-those-masks-game-jam)
+<span id="一个小团队怎样验证这项美术投入" aria-hidden="true"></span>
 
-当地组织者 Macedonian Games Industry Association 将 Elon Mask 的作品列为 2026 斯科普里站 Pixel Perfect Execution Award。本文基于参赛者复盘与主办方公告，没有实机游玩。团队早期提供的浏览器试玩地址核验时仅显示服务器默认页，故保留团队成员 Ilija Boshkov 发布的演示作为回看入口。[MGI 正式奖单](https://www.linkedin.com/posts/mgimk_mgi-macedonia-ggjskopje2025-activity-7426914346552856578-l9bd) · [团队演示](https://www.youtube.com/watch?v=kxePk7Rc6GQ)
+## 小团队在投入全套美术前的低成本验证
+
+从参赛团队的回顾来看，《Mask of Life》采用 Unity 开发，画面由一名美术成员 Gagi 在绘图板上完成，另有六名开发者共同参与制作。对于人员配置同样紧凑的团队而言，在全面铺开两套环境美术资产之前，完全可以先做一次低成本的原型验证：先只绘制单个代表性地标在变化前后的两种状态，在固定相机视角下切换展示，然后请第一次看到画面的测试者描述“刚才哪件事让这里变了”。紧接着，可以把画面转为灰度模式来审视轮廓与明暗关系，确认画面在失去色相差异后，平台边缘是否依然足够清晰可辨。这项练习是本站针对同类团队提出的评估方法，用来在追加美术预算前判断视觉反馈是否容易读懂，并不是原团队实际执行过的开发流程。[团队回顾](https://blog.codechem.com/what-s-behind-all-those-masks-game-jam)
+
+根据当地组织者 Macedonian Games Industry Association 公布的名单，由 Team Elon Mask 创作的这部作品获得了 2026 斯科普里站 Pixel Perfect Execution Award。本篇档案仅依据参赛者的复盘记录与主办方公告整理，本站并未进行实机游玩。由于团队早期提供的浏览器试玩地址在核验时仅显示服务器默认页，目前以团队成员 Ilija Boshkov 发布的演示视频作为主要回看入口。[MGI 正式奖单](https://www.linkedin.com/posts/mgimk_mgi-macedonia-ggjskopje2025-activity-7426914346552856578-l9bd) · [团队演示](https://www.youtube.com/watch?v=kxePk7Rc6GQ)
