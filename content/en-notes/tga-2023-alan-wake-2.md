@@ -1,5 +1,5 @@
 ---
-title: "Alan Wake 2 — Move between the scene and the case board"
+title: "Alan Wake 2 | Moving Between the Field and the Case Board"
 subtitle: "Saga's investigation gives survival horror a second rhythm. After leaving a dangerous site, the player still has to sort the evidence, establish what they actually know, and decide what to follow next."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,17 +22,23 @@ sources:
 
 [Nomination record](https://gameinformer.com/2023/11/13/here-are-the-nominees-for-the-game-awards-2023)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-Alan Wake 2 alternates between two leads. FBI investigator Saga Anderson comes to a small Washington town to investigate a murder. Writer Alan Wake tries to escape a place where the story he writes can affect the world around him. Both search for supplies and use light against threats, but Saga also interviews people and takes evidence back to a mental space she can walk around. Her investigation shows how the game turns a troubling impression into a question worth following.
+## Dual Perspectives and the Investigative Loop
 
-## Move between the scene and the case board
+*Alan Wake 2* alternates between two storylines while allowing players to progress through chapters in varying orders. In a small Washington town, FBI investigator Saga Anderson arrives to look into a murder, while writer Alan Wake attempts to escape a dark reality where the story he writes can reshape his surroundings. Both paths feature survival-horror segments built around scavenging supplies and using light against threats, yet Saga's gameplay centers on fieldwork: she interviews locals, inspects crime scenes, and carries that evidence into a walkable mental space.
 
-Gather a clue in the field and place it under a question on a case board in the Mind Place. Profiling a suspect can unlock conversation options, taking the outcome of that work back into the field. The board also preserves the shape of the investigation so it is easier to resume after a long break.
+Inside this room—known as the Mind Place—the Case Board turns unsettling impressions into concrete investigative questions. Rather than leaving clues as abstract inventory items, the game asks Saga to physically organize what she finds so she can determine what to pursue next.
 
-At a scene, you inspect an object and hear an additional piece of information in conversation. Back at the Case Board you can assign the clues to the questions they address, distinguishing the established connection from the part still missing. A later lead may point to a place or a person, giving you a specific reason to head back into town. The game makes room for two kinds of unease. Danger may be nearby in the field, while the quiet room asks you to admit how little the evidence proves.
+<span id="move-between-the-scene-and-the-case-board" aria-hidden="true"></span>
 
-The board works with the economy of a horror excursion. A physical space demands knowledge of exits, threats and supplies. The mental space lets the player reconstruct the purpose of that excursion. It also supports memory. Returning a day later, you can see why a place was worth visiting. The sticking point is whether a clue opens an action. A connection you already understood can otherwise feel like a form waiting to be filed.
+## Cycling Between Fieldwork and the Case Board
+
+The investigative loop begins on location. At a scene, you inspect an object and gather additional details through conversation. Stepping into the Mind Place lets you pin those clues under specific questions on the Case Board, separating established facts from the gaps that remain. Profiling a suspect can also unlock new conversation options, carrying the outcome of indoor deduction back out into the field; when a later lead points to a particular person or location, you return to town with a clear objective.
+
+Moving between physical exploration and mental organization divides player attention across two distinct states and introduces two forms of unease. Out in the field, danger may be waiting nearby, whereas the quiet room forces you to confront how little the current evidence actually proves.
+
+This workflow ties directly into the resource economy of a horror excursion. Navigating physical spaces demands constant awareness of exits, supplies, and threats, while the mental space allows you to reconstruct why a trip is worth making. It also acts as a scaffold for short-term memory: returning to the game after a day away, you can immediately read the board's connections to see why a destination matters. The main sticking point is whether a clue opens up a new action; when a connection is already obvious, placing the card can feel like filing paperwork for a conclusion you have already reached.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2023-alan-wake-2-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Gather a clue → Connect evidence → Follow a new lead">
@@ -41,15 +47,19 @@ The board works with the economy of a horror excursion. A physical space demands
 
 <p><a class="game-gallery" href="https://www.playstation.com/en-us/games/alan-wake-2/">View full-size game screenshots · PlayStation · Alan Wake 2 ↗</a></p>
 
-## Make organization serve suspense
+<span id="make-organization-serve-suspense" aria-hidden="true"></span>
 
-The strongest move is giving the character the organizing work a quest log normally does. Investigating and surviving ask for different kinds of attention, and a pause between them can sharpen the next scare. A clue with one obvious destination offers less latitude: the physical action confirms a narrative step with little room to test a theory.
+## Making Organization Serve Suspense
 
-I like that the board gives a suspicion somewhere to sit before the game can prove it. An investigator can record two conflicting accounts and only later discover which needs a follow-up. Film can schedule that realization with an edit. A game has to accommodate players who found the evidence in a different order. Gathering it in one place helps, and the same interaction still has to move briskly for a player who has already made the connection.
+Handing the character the organizational work normally delegated to an automated quest log is one of the system's strongest choices. Investigating and surviving draw on different kinds of focus, and the pause between them helps sharpen the tension before the next encounter. Just as importantly, the Case Board gives an unproven suspicion somewhere to sit—allowing you to place two conflicting accounts side by side and only later discover which statement demands a follow-up.
 
-## Reporting and critical reception
+Unlike a film, which can schedule a viewer's realization through editing, a game has to account for players discovering evidence in different sequences. Gathering clues in one central workspace helps bridge those narrative gaps, though it requires careful pacing: if a clue has only one obvious slot, the interaction becomes a simple confirmation step with little room to test a theory, so the interface still needs to move briskly for players who have already connected the dots.
 
-Game Developer asked Remedy why it put the board and profiling a button press away and how it handled an interface that does not pause the world. GameSpot's review observes the broader pacing result: optional investigations can sustain long stretches without a fight. [Reporting · Game Developer · Remedy Mind Place postmortem interview](https://www.gamedeveloper.com/design/true-detective-meets-hearthstone-unlocking-the-metaphysical-mind-place-of-alan-wake-ii) · [Review · GameSpot · Alan Wake 2 review](https://www.gamespot.com/reviews/alan-wake-2-review-a-miracle-illuminated/1900-6418143/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Developer Insights and Critical Reception
+
+Industry reporting and reviews highlight both the technical trade-offs and the pacing benefits of this structure. In an interview with *Game Developer*, Remedy explained why it made the Case Board and profiling accessible at the press of a button, alongside the technical constraints of an interface that does not pause the outside world. [Reporting · Game Developer · Remedy Mind Place postmortem interview](https://www.gamedeveloper.com/design/true-detective-meets-hearthstone-unlocking-the-metaphysical-mind-place-of-alan-wake-ii) Looking at the finished experience, *GameSpot*'s review notes how optional investigations can sustain long stretches without combat while keeping the player engaged. [Review · GameSpot · Alan Wake 2 review](https://www.gamespot.com/reviews/alan-wake-2-review-a-miracle-illuminated/1900-6418143/)
 
 <figure class="archive-photo">
   <img src="../../labs/archive-photos/sam-lake-gdca-2025.webp" width="643" height="950" loading="lazy" decoding="async" alt="Sam Lake holding his 2025 Game Developers Choice Awards Lifetime Achievement Award">
