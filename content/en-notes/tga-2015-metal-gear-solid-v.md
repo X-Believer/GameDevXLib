@@ -1,5 +1,5 @@
 ---
-title: "Metal Gear Solid V: The Phantom Pain — Turn outpost decisions into base resources"
+title: "Metal Gear Solid V: The Phantom Pain | Letting Outpost Actions Reshape Mother Base"
 subtitle: "A Phantom Pain outpost gives you a mission objective and room to pursue goals of your own. You might arrive to rescue a target, spot a useful guard and decide to bring a new recruit back to Mother Base too. Fulton recovery gives that change of plans mechanical weight by linking infiltration to logistics."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,19 @@ sources:
 
 [Nomination record](https://www.gematsu.com/2015/12/the-game-awards-2015-winners-announced)
 
+
+
 ## The field and Mother Base are two parts of the same run
 
-Snake wakes from a coma in 1984 and rebuilds Diamond Dogs while running infiltration, rescue and sabotage missions in Afghanistan and Africa. In the field you can bypass a guard post or spend extra time extracting someone useful for Mother Base. What the team develops there changes what you can take on later sorties, tying decisions in the field to the work at base.
+Waking from a coma in 1984, Snake takes on infiltration, rescue, and sabotage operations across Afghanistan and Africa while rebuilding Diamond Dogs. In Metal Gear Solid V: The Phantom Pain, field operations and base management operate as connected halves of the same loop. During a sortie, you can slip past a guard post to stay safe or spend extra time extracting valuable personnel back to Mother Base. Once those recruits enter the development pipeline and unlock new gear, your loadout options for future missions shift, binding outpost decisions directly to base growth.
 
-## Turn outpost decisions into base resources
+<span id="turn-outpost-decisions-into-base-resources" aria-hidden="true"></span>
 
-Scout the guards and their patrol routes first. You can incapacitate a promising recruit nonlethally, wait for the patrol to move on, then extract the recruit with a balloon. Extra exposure in the field can buy more staffing or development options later. Extracting heavier equipment can also depend on which upgrades you have developed.
+## From Outpost Scouting to Mother Base Staffing
 
-Imagine a mission to free a hostage. Identify sentries through binoculars, approach one from cover and knock him out where a patrol is unlikely to notice immediately. You can use a Fulton balloon to carry the guard away or move straight toward the hostage while the route is clear. The extraction costs time and equipment and can attract attention under poor conditions. If it succeeds, the guard joins Mother Base. His abilities matter to staffing and development, which can in turn change what you bring to the next outpost.
+Approaching an outpost usually starts with scouting guard positions and patrol paths. When you spot a promising recruit, you can incapacitate the target nonlethally, wait for nearby patrols to clear out, and send the soldier up via a Fulton balloon. Taking on that extra exposure in the field opens up more staffing and development choices later on, while extracting heavier vehicles can also depend on which equipment upgrades you have already developed.
+
+Consider a hypothetical mission to rescue a hostage. After identifying sentries through binoculars, you move in from cover and knock out a guard in a spot where patrols are unlikely to check right away. At that moment, you can either spend a Fulton balloon to extract the unconscious soldier or push straight toward the hostage while the path is open. Extraction consumes time and equipment and risks drawing attention under poor conditions; when it succeeds, however, the recruit joins Mother Base, where their abilities shape team assignments and research, ultimately changing what gear you can bring into the next outpost.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2015-metal-gear-solid-v-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Scout the target → Choose extraction → Feed R&amp;D">
@@ -39,15 +43,19 @@ Imagine a mission to free a hostage. Identify sentries through binoculars, appro
 
 <p><a class="game-gallery" href="https://steamcommunity.com/app/287700/screenshots/">View full-size game screenshots · Steam Community · MGSV gameplay screenshots ↗</a></p>
 
-## Give improvised actions a purpose
+<span id="give-improvised-actions-a-purpose" aria-hidden="true"></span>
 
-Extraction gives players a reason to improvise and makes different things in an outpost worth noticing. When extraction is too cheap, soldiers and vehicles can become items to pick up on an automatic sweep. The more interesting design makes both the cost and reward readable enough that leaving an opportunity behind can be a considered choice.
+## Giving Improvised Detours Cost and Purpose
 
-The connection gives a mission brief and a player's immediate goals space to diverge. The brief may favor a quick exit, while an opportunity worth a minute presents itself in the field. That decision matters when it can cost something. If taking every potential recruit is effortless, scouting becomes an inventory chore. Equipment development provides a good reason to keep observing guards, even if the administrative menus deserve less of the player's attention than the infiltration itself.
+The Fulton extraction system turns "I can do this" into "why I want to do this," making different assets across an outpost worth noticing. When an extraction mechanic is too cheap, soldiers and vehicles risk turning into routine collectibles to sweep up on every run. The more compelling approach makes both the extraction cost and the potential payoff readable enough that walking away from an opportunity becomes a deliberate tactical choice.
 
-## Reporting and critical reception
+Because field assets feed directly into future sortie planning, a mission's immediate brief and the game's broader progression goals can briefly pull in different directions. The brief might favor a clean, rapid exit, yet a high-value target in the camp makes lingering for an extra minute tempting. That on-the-spot pivot only carries weight when chasing the bonus target has a real cost; if extracting every guard were effortless, scouting would degrade into an inventory chore. Curiosity about upcoming equipment unlocks keeps you observing guards during infiltration, even if the administrative base menus do not warrant as much screen time as the stealth action itself.
 
-Konami’s infiltration demonstration uses different approaches to illustrate the possibilities around a mission objective. PC Gamer follows those choices into recruiting, base management and equipment development, while finding the menus less compelling than field action. Two modes can support each other without occupying equal amounts of a player’s time. [Reporting · Konami · Freedom of Infiltration gameplay demos](https://www.konami.com/games/eu/en/topics/308/) · [Review · PC Gamer · Metal Gear Solid V: The Phantom Pain review](https://www.pcgamer.com/metal-gear-solid-5-review/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Perspectives from Demos and Reviews
+
+Konami’s infiltration demonstration highlights the breadth of player choice around a single objective by showcasing multiple distinct approaches. [Reporting · Konami · Freedom of Infiltration gameplay demos](https://www.konami.com/games/eu/en/topics/308/) Meanwhile, PC Gamer’s review traces how resource extraction, base expansion, and equipment research tie the overall experience together, while noting that navigating the base management menus is less engaging than the action in the field. [Review · PC Gamer · Metal Gear Solid V: The Phantom Pain review](https://www.pcgamer.com/metal-gear-solid-5-review/) Two interlocking systems can actively fuel each other without demanding equal shares of a player's time.
 
 <figure class="archive-photo">
   <img src="../../labs/archive-photos/kojima-fox-gdc-2013.webp" width="633" height="950" loading="lazy" decoding="async" alt="Hideo Kojima presenting on the FOX Engine at GDC 2013">
