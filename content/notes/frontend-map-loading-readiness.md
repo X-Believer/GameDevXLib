@@ -11,20 +11,23 @@ related: []
 sources: [{"label":"按所属实例处理地图切换","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L68-L87"},{"label":"显示、移除与预加载交接","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L130-L184"},{"label":"就绪检查与延迟移除","url":"https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242"},{"label":"Vince Petrelli · 课程公开目录","url":"https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-玩家在 FrontendUI 菜单里点「开始」，看到加载画面。资源包很快读完，游戏却还在等第一个玩家控制器就绪。如果这时揭开遮罩，玩家虽然看得见世界，按键仍可能没有回应。可以故意拖慢控制器准备，分别记录地图回调、控制器可用和遮罩移除时刻。
+想象这样一幕：玩家在 FrontendUI 菜单里按下“开始”，加载界面随之弹出，地图资源包很快读完了，可玩家控制器却还没准备好。如果这时过早撤掉遮罩，屏幕上虽然已经能看见世界，玩家的按键却可能暂时得不到响应。为了把这种滞后拆解清楚，排查时可以人为拖慢控制器初始化过程，再把地图完成回调、控制器可用以及遮罩移除这三个时间点分开记录下来。
 
-## 哪一个条件还在等？
+<span id="哪一个条件还在等" aria-hidden="true"></span>
+## 拆解卡在加载页的等待条件
 
-课程项目对比地图回调所关联的 GameInstance，再更新加载标志。随后逐项检查地图切换标志、世界是否存在、是否已经 BeginPlay、首个玩家控制器是否存在。代码为每个等待理由赋值，很适合放进诊断信息。这个定义只要求有首个控制器，特定游戏若需要本地 Pawn 已附身或存档已应用，还需要给出自己的判定。[按所属实例处理地图切换](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L68-L87) [就绪检查与延迟移除](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242)
+在课程项目里，更新加载状态前会先比对地图回调所关联的 GameInstance，随后逐一核验地图切换标志、世界对象是否存在、世界是否已经执行 BeginPlay，以及首个玩家控制器是否已经出现。由于每个等待原因都分配了独立取值，这套检查结果非常适合拿来做诊断输出。不过，这里的就绪判定只要求存在首个玩家控制器；如果具体项目还要求本地 Pawn 完成附身或存档数据应用完毕，就必须自行补充对应的就绪条件。[按所属实例处理地图切换](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L68-L87) [就绪检查与延迟移除](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242)
 
-硬性条件都通过时，项目重新启用世界渲染，并从此时开始用平台时钟计算额外等待。标作“等待纹理流送”的分支实际比较的是经过的秒数；它没有检查每个纹理资源是否真的驻留。定时遮罩能提供稳定的视觉过渡，在慢设备上能否盖住全部低清纹理要实测。更早的引擎预加载画面仍活动时，更新函数会避让。[显示、移除与预加载交接](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L130-L184) [就绪检查与延迟移除](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242)
+当上述硬性条件全部通过后，项目会重新开启世界渲染，并从这一刻起借助平台时钟计算后续的额外等待时间。其中标作“等待纹理流送”的逻辑分支，实际比对的是已经流逝的秒数，而不是逐一核查每个纹理资源是否真正驻留。这种基于计时的遮罩策略能够带来平稳的视觉过渡，但它在低性能设备上能否盖住全部低清纹理，仍需要通过实际测试来验证；此外，当更早期的引擎预加载画面仍在活动状态时，更新函数也会主动避让。[显示、移除与预加载交接](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L130-L184) [就绪检查与延迟移除](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Subsystems/FrontendLoadingScreenSubsystem.cpp#L187-L242)
 
-一种典型现象是后置地图回调已经打印，画面仍停留在加载页。此时依次记录世界是否 BeginPlay、是否已经存在首个控制器、何时开始额外等待，就能区分各阶段用了多久。若你的游戏需要先给玩家附身 Pawn，也应把该时机记录在测试里，方便和课程里较早的就绪条件做对照。
+实际调试中，有时会遇到后置地图回调已经输出，界面却依然停留在加载页的情况。遇到这类现象，可以按顺序记录世界是否完成 BeginPlay、首个控制器是否已经就绪，以及额外等待究竟从何时起步，从而分辨各段耗时。若项目还要求玩家先附身 Pawn，也建议把附身发生的时间点一并纳入记录，方便和课程里较早触发的就绪条件作对比。
 
-## 快加载与慢初始化要分别测
+<span id="快加载与慢初始化要分别测" aria-hidden="true"></span>
+## 把快加载和慢初始化分开测量
 
-先用资源很小的空地图观察额外等待，再在测试关卡中记录较晚取得控制器的时刻。两次都记录地图后置回调、最后一个就绪条件满足和遮罩移除。若第二次测试的延迟出现在控制器生成以前，缩短末尾等待时间解决不了这部分开销。
+验证时可以先用资源体量很小的空地图观察额外等待的表现，再切换到测试关卡，记录控制器在较晚阶段才被获取的时刻。两次实验都应同时留存地图后置回调、最后一个就绪条件达成以及遮罩撤除的时间戳。如果在第二组测试中，延迟主要发生在控制器生成之前，那么单纯压缩末尾的额外等待时长，并不能消除这部分卡顿。
 
-## 对读位置
+<span id="对读位置" aria-hidden="true"></span>
+## 字幕节点与源码基线
 
-英文字幕定位到第 09 章第 009 节 01:47 的显示策略、第 010 节 04:06 的就绪条件、第 012 节 01:09 的移除处理。源码链接固定在 Shuyang Xing 的个人学习提交 26541ff。
+排查时可对照英文字幕中的对应位置：第 09 章第 009 节 01:47 讲解显示策略，第 010 节 04:06 说明就绪条件，第 012 节 01:09 介绍移除处理。相关源码则固定在 Shuyang Xing 的个人学习提交 26541ff。
