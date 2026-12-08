@@ -1,5 +1,5 @@
 ---
-title: "What exactly does Aura send to the server when a player clicks?"
+title: "What Does Aura Actually Send to the Server When a Player Clicks?"
 subtitle: "Trace one cursor hit from the local player controller to target data associated with a particular ability activation."
 kind: "课程对读"
 group: "Aura · Ability Tasks"
@@ -11,22 +11,26 @@ related: ["aura-target-arrival-order"]
 sources: [{"label": "Sampling the cursor and sending target data", "url": "https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L34-L58"}, {"label": "Shuyang Xing's chapter commit", "url": "https://github.com/X-Believer/GAS_Learning_Aura/commit/387489903c7e1df22da534d2edc35bbcc8740046"}, {"label": "Instructor's commit for lesson 6", "url": "https://github.com/DruidMech/GameplayAbilitySystem_Aura/commit/a8c571f5206ab765263a79d31593764ce811739a"}]
 ---
 
-Clicking the ground can trigger immediate local feedback. The server has no cursor on the player's screen. The ability task has to turn that click into data it can associate with one cast.
+When a player clicks the ground in a top-down action RPG, they expect immediate feedback, yet the server has no cursor on the player's screen. In Aura, a course project built with Unreal's Gameplay Ability System (GAS), an ability that relies on a cursor position must turn a local click into data that can be associated with a cast. The machine holding the mouse can run a level collision query, while the side resolving the ability needs target data indicating which location or actor to consider; separating query and cast identity clarifies why the payload carries both position and activation context.
 
-Aura is the course project for a top-down action RPG built with Unreal’s Gameplay Ability System, or GAS. This chapter looks at an ability that needs a cursor position. The machine with the mouse can run a collision query in the level. The machine resolving the ability needs a target payload that tells it which position or actor to consider. Separating those jobs explains why the data carries both a location and the identity of an activation.
+<span id="why-put-one-hit-inside-a-target-data-handle" aria-hidden="true"></span>
 
-## Why put one hit inside a target data handle?
+## Why Wrap a Single Cursor Hit in a Target Data Handle
 
-On the locally controlled player, the task gets the player controller from the ability's actor info and traces under the cursor on the project's `ECC_Target` channel. It puts the `FHitResult` in `FGameplayAbilityTargetData_SingleTargetHit`, then adds that entry to an `FGameplayAbilityTargetDataHandle`. The ability can consume the standard target-data interface even though this click contributes just one hit. If a spell lands in the wrong place, inspect what the collision query hit before investigating transmission. [Sampling the cursor and sending target data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L34-L58)
+On the locally controlled client, the ability task retrieves the player controller from the ability's actor info and traces under the cursor on the project's `ECC_Target` channel. It places the resulting `FHitResult` into an `FGameplayAbilityTargetData_SingleTargetHit` and adds that entry to an `FGameplayAbilityTargetDataHandle`. Even when one click yields a single hit, downstream ability logic can consume the standard target-data interface; when a spell lands somewhere unexpected, inspecting what the collision query hit comes before investigating delivery. [Sampling the cursor and sending target data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L34-L58)
 
-Imagine a cursor placed near an enemy’s feet, where the floor and the enemy respond differently to the targeting channel. The query decides which component the ray reached. Packaging passes along that result. If the client and server logged the same impact point but the design calls for selecting the enemy, inspect the trace or selection rules. If the local result is sound and the server never consumed it, follow the send and receive associated with that activation.
+Consider placing the cursor near an enemy's feet where the floor and enemy react differently to the targeting channel. The query determines which component the trace reached, while packaging simply hands that result to the ability. If client and server log the same `ImpactPoint` yet the design calls for selecting the enemy, check the trace channel or selection rules; if the local result looks right but the server never consumes the data, trace sending and receiving for that activation.
 
-## How can the server tell two casts apart?
+<span id="how-can-the-server-tell-two-casts-apart" aria-hidden="true"></span>
 
-The client sends the ability spec handle and the activation prediction key. The handle identifies the granted ability; the activation key identifies this cast. There is a second key in the same call. The task first opens an `FScopedPredictionWindow` and passes the ASC's current scoped prediction key as the last argument. The receiver looks up the data using the **spec handle and activation prediction key**. After sending, the local task checks `ShouldBroadcastAbilityTaskDelegates()` before broadcasting to its own listeners. [Sampling the cursor and sending target data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L34-L58) · [Shuyang Xing's chapter commit](https://github.com/X-Believer/GAS_Learning_Aura/commit/387489903c7e1df22da534d2edc35bbcc8740046)
+## Distinguishing Repeated Casts and Broadcasting Locally
 
-## Test sampling and delivery separately
+When sending the target data, the client also passes the ability spec handle and the activation prediction key. The spec handle identifies which granted ability is involved, while the activation key lets the receiver match the payload to a specific cast. The call first opens an `FScopedPredictionWindow` and passes the ASC's current scoped prediction key as the final argument; keeping those two prediction arguments distinct helps when reading the code, since the receiver looks up data using the spec handle and activation prediction key. [Sampling the cursor and sending target data](https://github.com/X-Believer/GAS_Learning_Aura/blob/b3a0bf7c9d5442ec9fa26e6993dba3b9608cdf89/Source/Aura/Private/AbilitySystem/AbilityTasks/TargetDataUnderMouse.cpp#L34-L58) Once data is sent, the local task checks `ShouldBroadcastAbilityTaskDelegates()` before broadcasting the hit to its local listeners. [Shuyang Xing's chapter commit](https://github.com/X-Believer/GAS_Learning_Aura/commit/387489903c7e1df22da534d2edc35bbcc8740046)
 
-Click two distinguishable floor pieces and record the activation key, hit component and `ImpactPoint`. Match each observation to the corresponding server callback. Then click empty space. This implementation packages the result without checking the cursor query's return value. If the spell requires valid ground, identify where that rule is enforced. Delivering a click and accepting its location are separate test outcomes.
+<span id="test-sampling-and-delivery-separately" aria-hidden="true"></span>
 
-In the English captions for *Ability Tasks*, lesson 6, see 03:43 for packaging the hit, 06:12 for the spec handle and 10:26 for the delegate. The captions end at 13:42. The sources distinguish the instructor's lesson commit from the learner's chapter commit.
+## Testing Cursor Sampling and Payload Delivery Separately
+
+To verify behavior, place two distinguishable floor pieces in the level and click each one, recording the activation key, hit component, and `ImpactPoint` and matching them against the corresponding server callback. Then try clicking empty space: in this learner implementation, the code continues packaging after the cursor query without checking the query's return value to filter out invalid hits. If a spell requires valid ground, determine which layer enforces that rule, since delivering a click and accepting its location are separate outcomes to test.
+
+In the English captions for Ability Tasks, lesson 6 (running to 13:42), packaging the hit appears around 03:43, the spec handle at 06:12, and delegate adjustments at 10:26, with the instructor's lesson commit and the learner's chapter commit listed separately in the sources.
