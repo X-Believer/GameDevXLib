@@ -1,5 +1,5 @@
 ---
-title: How does one key make distraction visible in Dude, Are You Listening?
+title: "How Dude, Are You Listening? Uses Just the Spacebar to Stage Mind-Wandering During a Conversation"
 subtitle: Inhaling, releasing a bubble, and getting short of breath give an apparently idle listener something to manage continuously.
 kind: Jam 作品分析
 group: Global Game Jam · 泰国清迈站
@@ -21,14 +21,18 @@ sources:
   url: https://itch.io/jam/global-game-jam-chiang-mai-2025/results
 ---
 
-## Sometimes the important input is when to stop
+<span id="sometimes-the-important-input-is-when-to-stop" aria-hidden="true"></span>
 
-Someone is talking, but your attention has drifted to the size of a spit bubble. Hold Space to inhale and release to exhale and blow. A bubble that is too large or too small can pop. Repeated quick breaths can also leave the character breathless. The controls connect a physical state to the social joke. [Creators’ description](https://amiyadango.itch.io/dude-are-you-listening)
+## Turning a Single Key and Breathing Limits into Distraction
 
-A simple bigger-is-better goal would reward sustained input. Failure at both ends asks the player to stay within a range. Breathing limits can also punish overly frequent corrections. From these rules we can infer two things the player needs to read: how much margin the bubble has, and whether another breath is sensible. The creators give no thresholds or curves and make no claim to simulate real respiration. [Controls and failure conditions](https://amiyadango.itch.io/dude-are-you-listening)
+Someone is right in front of you talking, yet your focus has completely drifted to how big you can blow a spit bubble. *Dude, Are You Listening?* builds its entire premise around this familiar moment of zoning out using only the Spacebar: you hold Space to inhale and release it to exhale and blow, where a bubble that ends up too small or too large can pop, and repeated quick breaths can leave the character breathless. [Creators’ description](https://amiyadango.itch.io/dude-are-you-listening) With just a few lines of instructions, the creators tie a single input and a physical constraint directly to the comedy of social distraction.
 
-## Make the distraction legible to an observer
+If the goal were simply to blow the biggest bubble possible, players would quickly default to holding down the input for maximum output. Setting failure states at both ends of the scale shifts the objective toward keeping the bubble within a workable range, while the breathing limit ensures that overly frequent micro-corrections can also backfire. [Controls and failure conditions](https://amiyadango.itch.io/dude-are-you-listening) From these stated rules, we can infer that the player has to read two ongoing signals at once: how much margin the bubble still has before popping, and whether taking another breath right now is sensible. Because the creators publish no specific thresholds or numeric curves—and make no claim to simulate real respiration—this archive avoids making any assumptions about the underlying math.
 
-Both the social obligation and the little task stealing attention should be visible. Try one monologue and a bubble that changes with input. Afterwards, ask when players worried most about the bubble and which line made them realize they were no longer listening. If everyone remembers only a size gauge, the action and scene may not yet connect. This exercise needs neither real conversations nor microphone input.
+<span id="make-the-distraction-legible-to-an-observer" aria-hidden="true"></span>
 
-The Chiang Mai results list three ratings, second in Overall, and a shared first in Creativity. These are local results. The archive read the 48-hour build description without playing it and did not time the creators’ estimate of five to ten minutes. [Local results](https://itch.io/jam/global-game-jam-chiang-mai-2025/results) · [Creators’ page](https://amiyadango.itch.io/dude-are-you-listening)
+## Keeping Social Stakes Readable and Prototyping the Effect
+
+As a transferable design condition, both the social obligation facing the character and the tiny task stealing the player's attention need to remain clearly visible at the same time so an observer can immediately catch the joke. A stripped-down prototype to test this dynamic requires neither real conversations nor microphone input; a single monologue paired with a bubble that responds to player input is enough. Afterward, you can ask playtesters two questions: when they worried most about the bubble popping, and which specific line of dialogue made them realize they had stopped listening. If everyone only remembers watching a size gauge, the connection between the physical action and the social scene may not be landing yet.
+
+On the itch.io results page for the Chiang Mai site, the entry received three ratings, placing second in Overall and tying for first in Creativity as local jam standings. [Local results](https://itch.io/jam/global-game-jam-chiang-mai-2025/results) This entry is based entirely on reading the creators' description for the 48-hour build without playing the game itself, so the estimated five-to-ten-minute playtime noted by the authors has not been independently timed here. [Creators’ page](https://amiyadango.itch.io/dude-are-you-listening)
