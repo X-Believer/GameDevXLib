@@ -11,18 +11,35 @@ related: []
 sources: [{"label":"玩家收到负生命变化时写入时刻","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueCharacter.cpp#L132-L145"},{"label":"训练假人更新同名材质参数","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueTargetDummy.cpp#L30-L36"},{"label":"AI 角色发送材质时间","url":"https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L43-L60"},{"label":"Tom Looman · 课程公开目录","url":"https://tomlooman.com/courses/unrealengine-cpp/"}]
 ---
 
-做一个受击闪白，不一定要让每个角色在 Tick 中逐帧改亮度。个人实现让玩家角色、训练假人和敌人都给材质提供最近一次受击的时间，材质据此可以求出距离受击已经过去多久。
+在动作游戏中制作受击闪白时，开发者不一定非要让玩家角色、训练假人和敌人在每一帧的 Tick 里手动调整材质亮度。一种更轻量的做法是让受击对象只在被打中的那一刻向材质传入当前时间戳，后续由材质自己算出距离受击已经过去了多久，从而完成高光的自然衰减。
 
-## 一次事件如何维持短暂的视觉效果？
+<span id="一次事件如何维持短暂的视觉效果" aria-hidden="true"></span>
 
-当生命变化量小于零，代码把世界时间写入命名标量。假人的调用直接使用 TimeToHit，角色使用事先约定的参数名。设计一个短闪时，材质端可用“当前时间减去上次受击时间”得到阶段，再按持续秒数计算淡出权重。这里的曲线是理解机制的示例；本篇对照的是 C++ 写入点和课程字幕，没有从二进制材质资产反推出具体节点曲线。[玩家收到负生命变化时写入时刻](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueCharacter.cpp#L132-L145) [训练假人更新同名材质参数](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueTargetDummy.cpp#L30-L36) [AI 角色发送材质时间](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L43-L60)
+## 用单一受击时间戳驱动材质自发衰减
 
-这个方法自然产生一种连击表现：第二次命中覆盖时间戳，闪白从头开始，而不会把两次强度相加。若期望猛烈连击比单次受击更亮，需要另外传递强度或累计值。对照面板时还要确认材质时间和代码传入的世界时间使用一致的时间基准。
+这套机制的触发条件很明确：只有当生命值变化量小于零时，逻辑层才会把当前的世界时间写入材质的命名标量参数。在具体实现上，训练假人的代码直接硬编码写入了 `TimeToHit`，而玩家角色与敌人则读取各自预先配置好的参数名来执行写入。
 
-## 三种输入分清颜色为何不变
+拿到这个时间戳后，材质端只要用自身的当前时间减去最近一次受击时间，就能得出流逝的时间差，再结合预设的持续秒数算出淡出权重。不过需要注意，这里关于淡出曲线的推演主要是为了说明计算原理；本文的考据依据仅限于 C++ 源码的写入点以及相关课程字幕，并未从二进制材质资产中反推出具体的节点连线。[玩家收到负生命变化时写入时刻](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueCharacter.cpp#L132-L145) [训练假人更新同名材质参数](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/RogueTargetDummy.cpp#L30-L36) [AI 角色发送材质时间](https://github.com/X-Believer/Learning_ActionRoguelike/blob/be43c84a0f2d253e659b5b7850485fea19385e36/Source/ActionRoguelike/Private/AI/RogueAICharacter.cpp#L43-L60)
 
-分别施加一次伤害、一次治疗和两次短间隔的伤害，记录写入次数与参数值。治疗应不触发该分支；两次受击应写入两个不同时刻。如果数据写对而仅某种敌人的材质不亮，先核实该网格对应的材质参数名，再查颜色混合与衰减。
+这种基于时间戳的写法会带来一个副产品：当角色在短时间内遭到连续攻击时，第二次受击的新时间戳会直接覆盖旧值，导致闪白动画从头重新计时，而不会将两次受击的亮度叠加。如果项目确实需要猛烈连击比单次挨打更亮，就必须额外传递受击强度或累计值参数。此外，在排查面板表现时，还要确保材质读取的当前时间与 C++ 代码传入的世界时间使用完全一致的时间基准。
 
-## 对读位置
+<span id="三种输入分清颜色为何不变" aria-hidden="true"></span>
 
-课程字幕定位到Lecture 8 第 03 节 05:40 的受击时间参数、Lecture 13 第 05 节 03:16 的参数名核对。源码链接固定在 Shuyang Xing 的个人学习提交 be43c84。
+## 用三类输入测试排查材质不亮的原因
+
+在验证受击闪白逻辑时，可以通过依次施加“一次伤害、一次治疗、两次短间隔伤害”这三种测试输入，并记录每次的参数写入次数与具体数值来定位问题：
+
+* **一次伤害：** 生命值减少，正常触发一次时间戳写入。
+* **一次治疗：** 生命值增加，不满足小于零的条件，代码应当直接跳过写入分支。
+* **两次短间隔伤害：** 连续触发两次写入，且记录下的两个时间戳数值应当有所区别。
+
+如果日志显示写入次数和时间戳完全正确，但唯独某一种敌人的网格体在挨打时没有出现闪白，建议先核实该网格体所使用材质中的标量参数命名是否与代码配置一致，确认无误后再去排查颜色混合模式或衰减曲线。
+
+<span id="对读位置" aria-hidden="true"></span>
+
+## 课程时间轴与源码参考定位
+
+如果希望对照原始视频与代码库查看细节，可以参考以下由 Shuyang Xing 整理的学习提交 `be43c84` 及对应课程节点：
+
+* **受击时间参数引入：** 对应 Lecture 8 第 03 节的 05:40 处。
+* **材质参数名称核对：** 对应 Lecture 13 第 05 节的 03:16 处。
