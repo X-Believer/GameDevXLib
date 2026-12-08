@@ -1,5 +1,5 @@
 ---
-title: "The Legend of Zelda: Breath of the Wild — Use a shared rule to create a shortcut"
+title: "Riding the Updraft: Rule-Based Reasoning and Verticality in The Legend of Zelda: Breath of the Wild"
 subtitle: "Hyrule often lets you see a destination before asking you to choose how to reach it. Climbing, gliding and elemental rules make that freedom possible. Follow what happens to a flame and you can see how a visual effect becomes a condition you can build a route around."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,17 @@ sources:
 
 [Nomination record](https://www.gematsu.com/2017/12/game-awards-2017-winners-announced)
 
+
+
 ## How Hyrule hands the route to the player
 
-Link wakes after a long sleep and enters a Hyrule damaged by Calamity Ganon. The main story explains what happened in different regions, while a visible tower, shrine or ridge can pull the player away from it. Climbing and gliding are widely available, with stamina and weather determining good departure points and landings. The landscape often offers a recognizable destination first, then lets the player decide whether to use the slope, go around, or find a way to change local conditions.
+Exploration in The Legend of Zelda: Breath of the Wild does not rely on fixed, linear pathways; instead, it is built upon the player's real-time observation and deduction of environmental rules. After Link awakens in Hyrule, distant Sheikah Towers, shrines, or elevated plateaus frequently serve as improvised destinations. When confronting vertical obstacles, climbing, gliding, detouring, and items capable of altering environmental states offer distinct routing possibilities, while stamina limits and dynamic weather dictate the viability of each approach. This structure transforms navigation into a systemic puzzle governed by physical and chemical interactions—as noted in Famitsu's coverage of the game's GDC presentation regarding its chemistry engine and elemental state changes, as well as GameSpot's review highlighting how climbing stamina and rule discovery fundamentally shape the exploration loop.
+
+
 
 ## Use a shared rule to create a shortcut
 
-A grass fire can create an updraft. Open the paraglider and it can carry you upward. The same destination may also be reachable by circling the slope and climbing, subject to terrain and stamina. An input that starts a fire in one context becomes a way to gain elevation in another, so the lesson is useful outside the place where you learned it.
-
-Imagine a grassy incline at the foot of a small drop. The opposite side is beyond the reach of a jump from ground level. In dry conditions you can start a grass fire, open the paraglider and catch the rising air, gaining height for a different crossing. Rain can remove the conditions required for that attempt. Fire already matters to damage, light and other interactions. Its consistent treatment lets it become preparation for a movement problem too.
+The classic tactic of combining fire and gliding to gain altitude illustrates how these variables intersect. Imagine Link standing at the base of a grassy slope facing a narrow ledge that cannot be reached with a standard jump. Here, stamina, available ignition materials, and current weather conditions determine whether an aerial route is feasible. In clear weather, if flammable grass covers the ground, the player can ignite the patch and deploy the paraglider, riding the resulting thermal updraft to gain the extra elevation needed to clear the ledge. However, if rain begins to fall, that exact same strategy loses the dry conditions required to sustain a fire, prompting the player to adapt by finding a gentler slope to detour around or managing stamina for a direct climb.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2017-zelda-breath-of-the-wild-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Read the terrain → Create an updraft → Glide up">
@@ -39,12 +41,14 @@ Imagine a grassy incline at the foot of a small drop. The opposite side is beyon
 
 <p><a class="game-gallery" href="https://zelda.nintendo.com/media/">View full-size game screenshots · Nintendo · Breath of the Wild media ↗</a></p>
 
+
+
 ## Give objects uses players can reason about
 
-When rules combine, players have a reason to look at the slope, weather and materials before trying familiar tools in new ways. Too many special cases erode that trust, while a shortcut that always works leaves little to plan. Ask players to explain their route before trying it and identify the unmet condition if it fails.
+Throughout this process, clear environmental feedback and landmark visibility enable the player to test and refine their hypotheses. Burning grass, rising air currents, and the physical lift of the paraglider catching the wind act as immediate sensory cues for causal reasoning, while the unobstructed sightlines of distant targets anchor the player's spatial intent. Together, these elements allow players to articulate a concrete plan before attempting a maneuver—and, if an attempt fails, to pinpoint precisely which condition was missing, whether it was insufficient stamina, a lack of combustible material, or an unfavorable shift in the weather.
 
-The freedom depends on causes the player can see. The grass burns, hot air rises and the glider catches it. Stamina and weather limit where the idea applies, which leaves room for other routes. If a destination is too far away to read, or the rise in the air is hard to connect to the fire, a shared rule still gives the player little to reason with. Hyrule's accomplishment is keeping those clues legible in complex terrain.
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
 
-## Reporting and critical reception
+## Awards and further reading
 
-Famitsu reports Nintendo’s GDC explanation of its chemistry model, including how elements such as fire or water change object states. GameSpot describes how discoveries and climbing stamina shape exploration in practice. One source explains how the rules are made consistent. The review shows why those rules are worth noticing when looking for a route. [Reporting · Famitsu · Nintendo discusses Breath of the Wild’s design at GDC 2017](https://www.famitsu.com/news/201703/02128158.html) · [Review · GameSpot · The Legend of Zelda: Breath of the Wild Review](https://www.gamespot.com/reviews/the-legend-of-zelda-breath-of-the-wild-review/1900-6416626/)
+The game won Game of the Year at The Game Awards 2017. · [Reporting · Famitsu · Nintendo discusses Breath of the Wild’s design at GDC 2017](https://www.famitsu.com/news/201703/02128158.html) · [Review · GameSpot · The Legend of Zelda: Breath of the Wild Review](https://www.gamespot.com/reviews/the-legend-of-zelda-breath-of-the-wild-review/1900-6416626/)
