@@ -1,5 +1,5 @@
 ---
-title: "The team assignment is correct. Why does the respawned character still wear the default colors?"
+title: "The Team Tag Is Correct—Why Does a Respawned Character Still Wear the Default Color?"
 subtitle: "Trace team assignment, replication notifications and Pawn initialization to see how a replacement character acquires the right appearance."
 kind: "课程对读"
 group: "Blaster · Teams"
@@ -11,18 +11,33 @@ related: ["blaster-team-roster"]
 sources: [{"label": "Personal Implementation · Team Settings and Copying callback", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerState.cpp#L75-L92"}, {"label": "Personal Implementation · Pawn: After obtaining the player's status, further checks are performed.", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L573-L581"}, {"label": "Personal Implementation: Normal State and Ablation Materials", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L746-L766"}, {"label": "Personal Learning Repository · This chapter has been completed and submitted.", "url": "https://github.com/X-Believer/EOS_Learning_Blaster/commit/d98edf8b65d840ae3c6b5c9de4d5544174dd843c"}]
 ---
 
-A red team player respawns. The server roster still shows the correct team, but a remote client sees the new character wearing the default material. `PlayerState` keeps the player’s team. The new pawn owns its own mesh, so the color must be applied when both pieces are available.
+When a red team player falls in combat and respawns, the server roster still lists them on the red team, yet a remote client window renders the newly spawned character in the default material. Untangling this visual discrepancy starts with comparing the lifecycles of two distinct objects: `PlayerState` holds onto the player's team assignment, whereas the newly spawned Pawn owns its own mesh. The red appearance can only be applied to that new mesh once both pieces are ready.
 
-## Long-term state, two arrival orders
+<span id="long-term-state-two-arrival-orders" aria-hidden="true"></span>
 
-PlayerState stores Team, while the character material belongs to the current Pawn. After SetTeam writes the value, it refreshes the appearance immediately if GetPawn can already retrieve the character. A remote client attempts the same update in OnRep_Team. If the team arrives before the Pawn, there is no character to update. This implementation also reads Team and sets the color when the character acquires its PlayerState. A replacement character can therefore receive the correct appearance even if the team never changed. [Setting Team and handling replication](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerState.cpp#L75-L92) · [Rechecking when the Pawn acquires its PlayerState](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L573-L581)
+## Long-Term State and Two Arrival Orders
 
-## Which two materials need to be checked together?
+In this setup, `Team` lives on `PlayerState`, while the character's material belongs to the active Pawn. After `SetTeam` writes the team value, it refreshes the character's appearance immediately if `GetPawn` can already retrieve the Pawn.
 
-SetTeamColor assigns normal materials for red and blue, as well as corresponding ablation materials. The colors during normal running are correct, but when leaving the stage, they suddenly change to another color. It's necessary to compare these two settings first. The NoTeam branch uses the original normal material and selects the default ablation material. Therefore, screenshots can only prove a certain performance at a specific moment; it's difficult to determine whether the Team replication is correct based on just one frame. [Personal Implementation: Normal State and Ablation Materials](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L746-L766)
+A remote client attempts the same visual update inside `OnRep_Team`. However, if the replicated team value arrives before the Pawn is ready on the client, that callback fires with no character mesh available to update. Furthermore, when a player respawns into a fresh Pawn, their underlying team assignment never actually changes. In this implementation, the character actively reads `Team` and sets its color the moment it acquires its `PlayerState`, giving a replacement character the chance to receive its full team appearance even without a team change event. [Setting Team and handling replication](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Player/BlasterPlayerState.cpp#L75-L92) [Rechecking when the Pawn acquires its PlayerState](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L573-L581)
 
-## Eliminate misjudgments with a single respawn
+<span id="which-two-materials-need-to-be-checked-together" aria-hidden="true"></span>
 
-Record the player's identifier, Pawn name, Team, and the final applied material in two windows. First, have the same player form a team, then let them respawn. Compare the two lines with the same player identifier but a changed Pawn. If the new Pawn is assigned to the red team but still displays the default material, check the material configuration or application entry. If it returns "NoTeam", continue to check the initialization order. It is recommended to play the exit behavior separately to ensure that both materials use the correct branches.
+## Two Material References to Check Together
 
-In Teams, Lesson 3 covers per-team materials around 02:58–05:11 (subtitles through 19:04). Lesson 4 discusses the dissolve material and character initialization around 01:23, 07:50 and 08:55 (through 15:48).
+Looking inside `SetTeamColor`, the logic assigns both a normal material and a corresponding dissolve material for the red and blue teams, while the `NoTeam` branch falls back to the original normal material and selects the default dissolve material.
+
+If a character displays the right team color while running around normally, only to abruptly shift to a different color during its exit sequence, these two material settings should be compared first. Because normal rendering and exit dissolves rely on separate references, a single screenshot can only confirm that one visual state looked right at a specific moment—it cannot prove on its own that `Team` replication succeeded across the board. [Personal Implementation: Normal State and Ablation Materials](https://github.com/X-Believer/EOS_Learning_Blaster/blob/5d176c4a52ea1ef5a7e0a847c6c9b6acb74523b0/Source/Blaster/Private/Character/BlasterCharacter.cpp#L746-L766)
+
+<span id="eliminate-misjudgments-with-a-single-respawn" aria-hidden="true"></span>
+
+## Eliminating Misjudgments with a Single Respawn
+
+To isolate where the pipeline breaks down, log the player identifier, Pawn name, `Team` value, and final applied material side by side across two test windows:
+
+1. Have the same player join a team first, then trigger a respawn without changing their team.
+2. Compare the two logged entries that share the same player identifier but show a new Pawn name.
+3. If the new Pawn successfully reads the red team value yet still renders with the default material, inspect the material configuration or the application entry point. If it returns `NoTeam`, continue investigating the initialization order between the Pawn and `PlayerState`.
+4. Trigger the exit behavior separately to verify that both the normal and dissolve materials route into the expected team branches.
+
+For reference against the original walkthrough, Lesson 3 of the *Teams* series covers per-team materials around 02:58–05:11 (with subtitles running through 19:04), while Lesson 4 examines dissolve materials and character initialization around 01:23, 07:50, and 08:55 (continuing through 15:48).
