@@ -1,5 +1,5 @@
 ---
-title: "Hades II — Make room before committing to a spell"
+title: "Hades II | Creating Space Before Committing to a Spell"
 subtitle: "Melinoë can control space with a binding circle and then decide whether to commit to a Magick-consuming charge. Each room changes that decision through its enemy formation and the boons available in the current run."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,17 +22,29 @@ sources:
 
 [Nomination record](https://gameinformer.com/the-game-awards-2025/2025/12/11/every-winner-at-the-game-awards-2025-updated-live)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-Melinoë leaves her camp night after night to take on Chronos, the Titan of Time. Each outing runs through rooms of enemies and offers boons from the gods, with preparation carrying on back at camp. Normal attacks, Specials and a Cast that shapes the ground all have a role. Charging some actions produces an Omega version at a cost in Magick. The interesting question is how a moving fight gives Melinoë enough time to use one.
+## Trading Movement Time for a Cast Window
 
-## Make room before committing to a spell
+Night after night, Melinoë leaves her camp to confront Chronos, the Titan of Time. Each outing takes players through a sequence of combat rooms filled with enemy encounters and boons from the gods, with broader preparation continuing whenever she returns to camp.
 
-When enemies approach from several directions, place an ordinary Cast to hold them back, then see whether you have time to charge an Omega Attack. Charging occupies time you could spend moving away and costs Magick, so position and resources both matter. If an enemy is already close, an ordinary move can help you recover a position from which to cast again.
+Normal attacks, Specials, and a ground-shaping Cast each serve distinct functions in combat, and several of these actions can be charged into Magick-consuming Omega versions. The central question driving the combat flow is how Melinoë turns brief pockets of safe movement in a shifting fight into enough time to finish a spell.
 
-Enter a room with quick pursuers and a ranged threat. Identify a side you can retreat toward, draw the close enemies into an area where the Cast can influence them, then decide whether to leave or spend another moment charging an attack. If there is enough control, an Omega move can deal with several approaching targets. If a new threat has already entered the space, the useful choice may be to save the charge and take a cleaner exit. Controlling ground buys a window without choosing how you spend it.
+<span id="make-room-before-committing-to-a-spell" aria-hidden="true"></span>
 
-Boons can change the payoff of a move and the economics of Magick. More dependable recovery makes frequent charged attacks practical, but the layout still has to allow you to finish one. Charge time and frequent displacement impose a threshold that moves with the enemies. The same build can favor a different speed when the room’s threats come from another direction.
+## Buying a Safe Window with Ground Control
+
+Picture stepping into a room populated by fast pursuers alongside a ranged threat. When enemies close in from multiple angles, the practical sequence starts with identifying which side offers a clean retreat path, drawing nearby pursuers into an area where an ordinary Cast can hold them back, and only then deciding whether enough breathing room remains to charge an Omega Attack.
+
+- **Capitalizing on control**: If the Cast holds enemies in place long enough, spending Magick on an Omega move can clear several approaching targets at once.
+- **Prioritizing a clean exit**: If a fresh threat has already entered the space from another angle, abandoning the charge to secure your next displacement becomes the safer play.
+- **Recovering from close pressure**: When an enemy is already right on top of you, relying on an ordinary, uncharged move to relieve immediate pressure often makes it easier to regain a viable casting position.
+
+Charging occupies time you could otherwise spend moving out of danger while also demanding Magick, meaning both spatial positioning and resource availability govern whether a spell can be executed. Controlling the ground buys you a brief window, though the unfolding encounter still dictates how you spend it.
+
+Boons can reshape both the payoff of an individual move and the broader economics of Magick. More dependable Magick recovery makes frequent charged attacks practical in combat, yet the immediate layout and enemy positions still have to allow you to complete the wind-up.
+
+Charge duration and frequent displacement impose a threshold that shifts dynamically with enemy movement. Even without changing a single piece of your loadout, having threats approach from a different direction in the next room is enough to push you toward a different tempo.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2025-hades-ii-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Bind the targets → Charge and spend → Tune the tempo">
@@ -41,12 +53,16 @@ Boons can change the payoff of a move and the economics of Magick. More dependab
 
 <p><a class="game-gallery" href="https://www.supergiantgames.com/games/hades-ii/">View full-size game screenshots · Supergiant Games · Hades II Media ↗</a></p>
 
-## One weapon can support different tempos
+<span id="one-weapon-can-support-different-tempos" aria-hidden="true"></span>
 
-Progression can change the pace at which a weapon is played. Reliable Magick recovery can make frequent charges and spend-triggered Hexes viable, while a leaner build still depends on ordinary attacks. Early players may have to see several boons or Arcana cards before understanding why a slower tempo is worth learning.
+## How One Weapon Supports Different Tempos
 
-A combination that changes where I want to stand interests me more than one that only raises a damage number. It changes how much time I am willing to give the enemy. That payoff depends on clear approaches and borders. If a charged action fails without legible spatial feedback, there is little basis for changing the plan in the next room.
+Progression systems directly alter the pace at which a single weapon is played. Reliable Magick recovery makes frequent charges and spend-triggered Hexes viable centerpieces of a run, whereas a leaner resource setup keeps ordinary attacks as the foundation. The trade-off is that players in their opening hours—before seeing a wider pool of boons or Arcana cards—may take a while to discover why a slower, charge-heavy tempo is worth learning.
 
-## Reporting and critical reception
+A combination that changes where you want to stand in a room is far more compelling than one that merely inflates damage numbers. It alters how much time you are willing to give enemies to close the distance. That payoff, however, relies on clear approaches and legible borders: if a charged action fails without readable spatial feedback on enemy paths or Cast edges, there is little basis for adjusting your plan in the next room. Seeing how Magick reserves, charge time, and available space constrain one another is what lets players decide which tweak to test next.
 
-Supergiant's official briefing emphasizes witchcraft and growth across repeated attempts. PC Gamer supplies a concrete example: after unlocking passive Magick recovery, the reviewer built a run around charging and Hexes, while noting that the opening hours were slower to reveal such combinations. [Reporting · Supergiant Games · Hades II official design overview](https://www.supergiantgames.com/blog/hades2-faq/) · [Review · PC Gamer · Hades II review](https://www.pcgamer.com/games/action/hades-2-review/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Official Framing and Critical Reception
+
+Supergiant's official briefing highlights witchcraft and progression across repeated attempts as central pillars of the sequel. [Reporting · Supergiant Games · Hades II official design overview](https://www.supergiantgames.com/blog/hades2-faq/) Providing a concrete example of how that progression unlocks new tempos, PC Gamer's review notes that only after unlocking passive Magick recovery via Arcana cards did the reviewer assemble a run built around charging and Hexes, while observing that the opening hours are slower to reveal such combinations. [Review · PC Gamer · Hades II review](https://www.pcgamer.com/games/action/hades-2-review/)
