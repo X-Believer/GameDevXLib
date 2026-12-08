@@ -1,5 +1,5 @@
 ---
-title: Your future self sends a key. Why is the puzzle still unfinished?
+title: "Why the Puzzle Isn’t Solved When Your Future Self Sends the Key"
 subtitle: Borrowing across time opens a door now and leaves a promise to fulfill later.
 kind: Jam 作品分析
 group: GMTK 2025 · Mark’s Favourites
@@ -22,18 +22,28 @@ sources:
   url: https://itch.io/jam/gmtk-2025/results
 ---
 
-## Receive the gift before arranging its delivery
+Inside an ancient clocktower, a platforming puzzle unfolds around a jumping crow that uses a telephone to contact another version of itself across time. Moving forward means figuring out what the crow is missing right now, then tracking down the exact moment when that object needs to be sent. Each locked door and key inside the tower links one timeline to the next, turning current actions into the setup conditions for the version of the crow that takes over later.
 
-The puzzle platformer puts a crow in an ancient clocktower. You jump around it and use a phone to contact another version of yourself. Work out what the crow needs now, then remember when the object must come from. The tower turns each door and key into something that can set the conditions for the next version of the crow.
+<span id="receive-the-gift-before-arranging-its-delivery" aria-hidden="true"></span>
 
-The crow can call its future self and request an item. The game asks players to close the time loop and lets them switch between selves, put down a key, or hang up. Receiving an item completes only half the transaction. Players have enjoyed the result of a future action and still have to make that delivery happen. [Creator’s game page](https://antidissmist.itch.io/caw-across-time)
+## Receiving the Item Completes Only Half the Loop
 
-## Why keep more than an inventory?
+Following the creators’ description of *Caw Across Time*, the crow can ring its future self to request an item, while the game lets players switch between different temporal versions of the crow, set a key down, or hang up the phone—all under the requirement that the time loop must eventually close. [Creator’s game page](https://antidissmist.itch.io/caw-across-time)
 
-Imagine borrowing a key in the morning, finding it behind the door at noon, then sending it back in the evening. An inventory that only says “one key” invites the noon player to spend it on a second door. For this paper example, track who holds the item and which request is still outstanding. Either record alone leaves an important question unanswered.
+That rule upends the standard puzzle rhythm of finding an item first and spending it second. When a key arrives through a call, the player has only collected the payoff of a future action in advance, completing half of the transaction. Unlocking the immediate barrier leaves the loop open; the player still has to guide the crow in the later timeline to physically reach that key and fulfill the delivery so the sequence holds together.
 
-## Ask the player when the loop closes
+<span id="why-keep-more-than-an-inventory" aria-hidden="true"></span>
 
-Give testers three cards for morning, noon, and evening. Ask them to draw the key’s route. A player who finishes but cannot point to the repaid loan may have stumbled on a solution. Add an optional path that needs the same key. Does the player now reserve it voluntarily? That choice tells you more than opening the first door.
+## Why a Simple Inventory Count Falls Short
 
-*Caw Across Time* was one of several games selected for Mark’s Favourites in 2025. The account of its mechanics follows the creators’ description. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
+Consider a simplified paper scenario to separate physical possession from a pending obligation: in the morning, the crow borrows a key over the phone to open a door; at noon, it finds the physical key behind that door; in the evening, it needs to send the key back to the morning.
+
+If the interface tells the noon crow nothing more than “1 key in inventory,” the player can easily spend that key on a second, unrelated door, forgetting that it is already spoken for. In a prototype for this kind of puzzle, tracking who currently holds the item separately from which delivery request remains outstanding keeps those two states distinct. In this paper example, each record answers a different question—one tracks physical possession, while the other flags a commitment that has not yet been settled.
+
+<span id="ask-the-player-when-the-loop-closes" aria-hidden="true"></span>
+
+## Testing Whether Players Grasp the Causal Loop
+
+Clearing a level does not automatically show that a player understands why the solution works. Playtesters can be handed three cards labeled morning, noon, and evening and asked to draw the route the key takes between them. Someone who reaches the exit yet cannot point out where the borrowed key gets repaid may have simply stumbled onto a working sequence.
+
+Adding an optional side path that calls for the very same key offers a sharper check. When the player reaches noon again, do they voluntarily hold onto the key for the evening handoff instead of spending it on the extra door? That deliberate restraint reveals far more about their grasp of the temporal rules than opening the first door ever could. Selected as one of several titles for Mark’s Favourites in 2025, *Caw Across Time* builds its puzzles around keeping both sides of that causal ledger balanced. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
