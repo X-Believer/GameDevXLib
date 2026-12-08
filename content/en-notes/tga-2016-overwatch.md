@@ -1,5 +1,5 @@
 ---
-title: "Overwatch — Make hero switching a mid-match decision"
+title: "Overwatch | Make Hero Switching a Mid-Match Decision"
 subtitle: "This entry covers Overwatch at its 2016 launch. Six-player teams capture space or escort objectives using heroes with markedly different movement, damage and support abilities. The freedom to swap at spawn matters because changing the lineup can open a different route or tactic on the same map."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,19 @@ sources:
 
 [Nomination record](https://www.famitsu.com/news/201612/02122043.html)
 
-## Six people are trying to secure one objective
+<span id="six-people-are-trying-to-secure-one-objective" aria-hidden="true"></span>
 
-The original 2016 Overwatch is a first-person team shooter. Sides try to capture a location or move a payload, and each player controls the movement, weapon and abilities of one hero at a time. Heroes differ in reach, protection, mobility and support. This reading focuses on the six-player teams and the switching rules of the original release. Overwatch 2 changes the team format and other details.
+## Six Players Sharing a Single Objective
 
-## Make hero switching a mid-match decision
+In the original 2016 release of Overwatch, two teams of six compete in a first-person shooter format to secure a shared objective, such as capturing a point or escorting a payload. Each player controls the movement, weapon, and abilities of a single hero at any given moment, with distinct roles defined by differences in reach, protection, mobility, and support. The analysis here centers on this six-player composition and the open switching rules from the original launch, before Overwatch 2 altered the team format and related mechanics.
 
-When fire covers a main doorway, your team can add a tank to protect a push or switch to a hero that can enter from higher ground. A swap costs time to return to spawn and rejoin the fight, and at launch it forfeited accumulated ultimate charge. Even a promising counter has to arrive when the team can act on it.
+<span id="make-hero-switching-a-mid-match-decision" aria-hidden="true"></span>
 
-Imagine the attacking team stuck at a doorway under fire. A long-range hero can keep looking for a pick, or return to spawn and switch to someone who makes it easier for the team to cross together. When everyone reaches the objective but dies before taking it, a support pick may address the real problem. Switching offers a way to change a plan during the match, and in the original release the hero gives up accumulated ultimate charge. Taking one more fight with a nearly ready ultimate and switching immediately are different calls.
+## Weighing the Cost and Timing of a Swap
+
+When heavy fire locks down a main choke point, an attacking team faces an immediate tactical choice: add a tank to shield a coordinated push, or switch to a mobile hero capable of entering from high ground. Under the launch rules, however, changing heroes carries tangible overhead. A player must return to the spawn room, travel back to the fight, and forfeit any accumulated ultimate charge. Even when a counter-pick looks clear on paper, the squad has to judge whether the match state allows enough time for that swap to take effect.
+
+Consider an attacking lineup pinned outside an entrance. A long-range hero can stay put and fish for an opening pick, or retreat to spawn and switch to someone who helps the team cross the threshold together. Conversely, if the team repeatedly reaches the objective only to get wiped out before capturing it, switching to a support hero may address the actual bottleneck. Because swapping requires sacrificing ultimate progress in the original version, deciding between taking one more fight with a nearly ready ultimate or switching immediately becomes a consequential mid-match call.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2016-overwatch-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Read the lineup → Swap at spawn → Regroup and push">
@@ -39,12 +43,16 @@ Imagine the attacking team stuck at a doorway under fire. A long-range hero can 
 
 <p><a class="game-gallery" href="https://blizzard.gamespress.com/Overwatch-BlizzCon-2016-Press-Kit-28424">View full-size game screenshots · Blizzard Press Center · Overwatch BlizzCon 2016 screenshots ↗</a></p>
 
-## Place tactical choices in a social setting
+<span id="place-tactical-choices-in-a-social-setting" aria-hidden="true"></span>
 
-Distinct hero kits make it easier to say what you can contribute. Free selection also hands some coordination to strangers. A tooltip can identify that several people picked snipers, but it cannot settle the negotiation for them. Designers need to test the cost of switching alongside composition feedback and the ways players communicate.
+## Social Coordination and the Limits of Interface Prompts
 
-The opportunity to change makes a missing role something the team can address mid-match. Interface advice can name a gap, but it cannot make five other players agree on which gap matters. One person may see a distant target while everyone else needs a way through the entrance. Feedback works especially well when it makes the shared problem observable. Watching the payload stall repeatedly at the same corner gives the discussion a useful subject before anyone proposes switching.
+Distinct hero kits make it straightforward for players to articulate what utility they bring to a lineup, yet open selection also delegates real coordination work to strangers. An interface tooltip can flag that multiple players have locked in snipers, but it cannot negotiate who should step back. When one player focuses solely on having enough range to hit a distant target, the rest of the squad may still lack a viable way to step onto the objective.
+
+Designers therefore need to evaluate the cost of switching alongside composition feedback and player communication tools. Interface advice works best when it makes a shared obstacle obvious—such as watching the payload stall repeatedly at the exact same corner—giving teammates a concrete problem to discuss before anyone proposes a hero change.
+
+
 
 ## Reporting and critical reception
 
-In GameSpot’s Jeff Kaplan interview, the director contrasts how objective modes motivate coordination with the thinner cooperation of team deathmatch. PC Gamer’s launch review sees composition tips prompt a move to tank in some matches while leaving overloaded sniper lineups unresolved in others. Both sources show how a hero system turns an individual decision into a team concern. [Reporting · GameSpot · The Story of Overwatch: The Complete Jeff Kaplan Interview](https://www.gamespot.com/articles/the-story-of-overwatch-the-complete-jeff-kaplan-in/1100-6439202/) · [Review · PC Gamer · Overwatch review](https://www.pcgamer.com/overwatch-review/)
+In an interview with GameSpot, director Jeff Kaplan contrasted how objective modes incentivize teamwork compared to the thinner cooperation of team deathmatch, while PC Gamer’s launch review noted that composition tips sometimes nudge players onto tanks yet leave sniper-heavy rosters unresolved in other matches, illustrating how the hero system turns individual choices into collective decisions [Reporting · GameSpot · The Story of Overwatch: The Complete Jeff Kaplan Interview](https://www.gamespot.com/articles/the-story-of-overwatch-the-complete-jeff-kaplan-in/1100-6439202/) ·. [Review · PC Gamer · Overwatch review](https://www.pcgamer.com/overwatch-review/)
