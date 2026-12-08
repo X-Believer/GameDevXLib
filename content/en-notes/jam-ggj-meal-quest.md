@@ -1,5 +1,5 @@
 ---
-title: How does lunch in Meal Quest affect a decision in tonight’s fight?
+title: "How Does Meal Quest Turn a Daytime Meal into a Nighttime Combat Decision?"
 subtitle: Two consecutive days of nutrition goals, shopping feedback, and a weapon that rewards waiting connect the lesson to the play loop.
 kind: Jam 作品分析
 group: GGJ × WIPO · The Next Great IP Game Jam
@@ -19,16 +19,22 @@ sources:
   url: https://www.wipo.int/en/web/youth-engagement/w/news/2026/young-game-developers-create-winning-games-powered-by-ip
 ---
 
-## Lunch pays off at night
+<span id="lunch-pays-off-at-night" aria-hidden="true"></span>
 
-The two creators began with a university assignment on gamifying nutrition. Buying groceries, planning meals, and fighting at night form one run. Hovering over a food shows its contribution to each vitamin target. The inventory displays daily progress. Reach the target for the same vitamin two days running and the corresponding combat effect upgrades. WIPO’s description also identifies the link between food choices and combat bonuses as central. [Creators’ rules](https://ignasei.itch.io/meal-quest) · [Project origins](https://www.wipo.int/en/web/youth-engagement/w/news/2026/young-game-developers-create-winning-games-powered-by-ip)
+## From Daily Progress to Multi-Day Planning: Interface Cues in Grocery Shopping
 
-The same food can have a different value on different days. Suppose either of two purchases fills a gap today, but the first also extends a target met yesterday. One completes a streak and the other may start a new one. In this example, an interface showing only today’s percentages hides information needed to plan across days.
+*Meal Quest* connects buying groceries, planning meals, and fighting at night into a single gameplay loop. The two creators developed the concept from a university assignment on gamifying nutrition, and WIPO’s project description similarly highlights the link between food choices and combat bonuses as central to the design. [Creators’ rules](https://ignasei.itch.io/meal-quest) · [Project origins](https://www.wipo.int/en/web/youth-engagement/w/news/2026/young-game-developers-create-winning-games-powered-by-ip)
 
-## Can the player explain what changed in combat?
+During the daytime shopping phase, hovering over a food item displays how much it contributes toward each vitamin target, while the inventory tracks daily progress. The core progression rule spans across days: reaching the target for the same vitamin two days running upgrades the corresponding combat effect.
 
-A longer pistol aim increases damage. Players can throw an electric net, trigger it later to immobilize enemies briefly, and dash to evade. Holding an enemy still can buy more aiming time, making the value of waiting visible within the fight. The project page does not specify a complete numerical mapping from vitamins to weapons for every version. [Team’s controls](https://ignasei.itch.io/meal-quest)
+This two-day streak requirement gives the exact same food different tactical value depending on the day. Consider a hypothetical scenario where two available purchases can each fill a vitamin gap today, but the first item matches a target already met yesterday. Buying the first completes a streak for an upgrade, whereas buying the second may start a new streak from scratch. This example points to a clear interface constraint: if the shopping screen displays only today’s percentages without showing yesterday’s status, players lack the context needed to plan across days.
 
-After the second night, ask which choice carried over from yesterday and which event in combat revealed it. If testers remember only shopping progress bars, examine feedback between the phases before deciding they failed to learn. The values matter here as rules of a game.
+<span id="can-the-player-explain-what-changed-in-combat" aria-hidden="true"></span>
 
-The project was a Lithuanian selection in the 2025 GGJ and WIPO event. The creators say the older itch.io trial is paused and direct players to a newer Steam demo. This study uses the event record and author notes. The archive did not play either version. [WIPO selection](https://www.wipo.int/en/web/youth-engagement/w/news/2026/young-game-developers-create-winning-games-powered-by-ip) · [Team’s version notes](https://ignasei.itch.io/meal-quest)
+## Timing Windows and Cross-Phase Attribution: Night Combat and Playtest Observation
+
+When the loop transitions to night combat, the creators introduce actions operating on distinct time scales. Aiming the pistol longer increases damage; players can throw an electric net and trigger it later to briefly immobilize enemies; and dashing provides evasion. Holding an enemy in place with the net can buy extra aiming time, making the payoff of waiting visible within a single encounter. Because the project page does not provide a complete numerical mapping from vitamins to weapons across versions, those exact figures still require version-by-version verification. [Team’s controls](https://ignasei.itch.io/meal-quest)
+
+To evaluate whether players can trace nighttime combat changes back to daytime meals, this archive proposes holding a brief playtest interview right after the second night, focusing on two questions: which choice carried over from yesterday, and which combat event revealed it? If testers recall only the progress bars on the shopping screen, examiners should inspect the feedback connecting the two phases before concluding that players failed to learn the rules. This observation approach is intended for evaluating game mechanics, where nutritional values function strictly as game rules.
+
+The project was a Lithuanian selection in the 2025 GGJ and WIPO event. According to the creators' current notes, the older itch.io trial has been paused, and players are directed to a newer Steam demo. This study relies on the event record and author notes, as the archive has not played either version. [WIPO selection](https://www.wipo.int/en/web/youth-engagement/w/news/2026/young-game-developers-create-winning-games-powered-by-ip) · [Team’s version notes](https://ignasei.itch.io/meal-quest)
