@@ -18,27 +18,33 @@ sources:
     url: "https://www.gamedeveloper.com/game-platforms/podcast-big-huge-games-reynolds-on-how-ai-enables-designers-"
 ---
 
-玩家接受了和平协议，电脑控制的邻居却仍留在城门口。玩家能说出哪里不对，程序里却没有一个双方都承认的“这里属于谁”。Brian Reynolds 回顾早期《文明》与《殖民帝国》时，用这个落差解释了为什么团队要一起做玩法原型和 AI 原型。给地图上的地块一个明确归属，能同时改变玩家的选择、电脑能读取的信息，以及双方日后怎样理解一纸协议。[大会讲义，第 11 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=11) · [口述全文](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-)
+在策略游戏里，玩家刚与邻国签下和平协议，转头却发现电脑控制的移民队伍依旧大摇大摆地走过自家城门口，甚至在两座己方城市之间的空地上直接拍下一座新城。玩家直觉上能立刻指出这种行为有多冒犯，但在早期游戏的代码逻辑里，地图上往往根本不存在一个双方共同承认的“这里属于谁”的状态。Brian Reynolds 在回顾早期《文明》与《殖民帝国》的开发经历时，正是用这种认知落差，解释了为什么团队必须将玩法规则原型与 AI 原型放在一起同步迭代。只要给地图上的地块赋予明确的归属权，就能同时重塑玩家的扩张策略、电脑能够读取的世界信息，以及双方在日后如何理解一纸外交协议。[大会讲义，第 11 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=11) · [口述全文](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-)
 
-本篇按 2004 年会场归档。Gamasutra 在 2006 年发布了同场 GDC Radio 节目和完整口述稿。转录从开场延续至六个观众问题，最后一问分两次发言。大会 Vault 条目的讲者栏写着 Rishi Bhattacharya。讲义标题页、节目发布方和逐字稿均署名 Brian Reynolds，本站采用这三项一致的署名。以下页码指 PDF 页码。[讲义署名，第 6 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=6) · [节目发布说明](https://www.gamedeveloper.com/game-platforms/podcast-big-huge-games-reynolds-on-how-ai-enables-designers-) · [Vault 元数据](https://www.gdcvault.com/play/1022851)
+本文所依据的素材归档自 2004 年的一场演讲，Gamasutra 随后在 2006 年发布了同场 GDC Radio 节目录音与完整口述稿，内容从开场一直延续至六个观众提问（其中最后一问包含两次发言）。需要说明的是，大会 Vault 条目的讲者栏虽然标注为 Rishi Bhattacharya，但鉴于讲义标题页、节目发布方以及逐字稿均明确署名为 Brian Reynolds，本站档案统一采用这三项一致的署名，文中所涉页码均指代 PDF 原始页码。[讲义署名，第 6 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=6) · [节目发布说明](https://www.gamedeveloper.com/game-platforms/podcast-big-huge-games-reynolds-on-how-ai-enables-designers-) · [Vault 元数据](https://www.gdcvault.com/play/1022851)
+
+
 
 ## 从城边两格，到地图上的国界
 
-《文明 II》在城市周围增加了两格的排斥区域。电脑现在能做两件很朴素的事：知道何时该要求邻居离开，也能在和平时避开对方城市。不过只要两座城的保护范围接不上，盟友仍可能穿过空地，在玩家自认为属于自己的岛中央建城。Reynolds 同时提到，敌我声誉也有类似的信息问题。一个邻居已经见过的违约行为，若另一个邻居永远不知道，玩家会很快摸清系统的失忆边界。[大会讲义，第 11 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=11)
+为了解决电脑随处乱闯的尴尬，《文明 II》在每座城市周围划出了两格宽的排斥区域。有了这层边界，电脑终于能够做出两件朴素的判断：知道什么时候该要求闯入的邻居离开，也能在和平时期主动绕开对方的城市。然而，只要玩家两座城市的保护范围没有完全衔接上，盟友依然可以穿过中间的“无主空地”，直接在玩家自认为囊中之物的岛屿中央建城。Reynolds 同时指出，外交声誉系统也面临着同样的信息割裂问题：如果玩家对某位邻居的违约行为，另一个邻居永远无从知晓，玩家很快就会摸清这套世界记忆的失忆边界并加以利用。[大会讲义，第 11 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=11)
 
-《半人马座阿尔法星》的灵感之一来自早期《文明》结算时的地图回放。回放会按城市远近给格子着色，原本只是用来展示变迁。将领地变成游戏进行中的可见状态后，同一份数据可以给外交判断提供新问题：两国在同一大陆上，究竟是不是直接接壤？隔着共同邻居的国家，外交意义可能完全不同。变化发生在传给决策系统的世界状态上，读者无须先假定团队换了一种更复杂的 AI 算法。[大会讲义，第 12 页上半](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=12) · [讲者回忆结算地图](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-#:~:text=the%20very%20first%20Civilization)
+到了《半人马座阿尔法星》，开发团队从早期《文明》结算画面里的地图回放中找到了破局灵感。那套回放系统原本只是在终局时按城市远近给格子着色，用来展示版图变迁；团队决定将这种“领地归属”直接变成游戏进行中的实时可见状态。一旦数据变得双方可见，同一份地图信息就能立刻为外交系统提供全新的判断维度：处于同一块大陆上的两个派系，究竟是直接接壤，还是中间隔着一个共同的邻居？这两种地缘关系在外交上的分量截然不同。值得注意的是，这种体验升级完全源于传给决策系统的世界状态变丰富了，读者无须先假定团队一定替换了某种更复杂的底层 AI 算法。[大会讲义，第 12 页上半](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=12) · [讲者回忆结算地图](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-#:~:text=the%20very%20first%20Civilization)
 
-《国家的崛起》又把可见边界带进实时策略游戏。线画出来，玩家一眼能看出还可以在哪里建造。试玩者于是抢先铺开小城、争取资源，接下来要设法守住更大的地区。第一版电脑会被这种玩法难住。后来越境损耗和补给车也依赖边界，电脑需要知道何时集结、等待，以及哪些单位属于同一支队伍。设计评审可以从中追问：新规则会让玩家发现什么做法？对手是否看得见同一个变化？这两问的答案可能要等第一次可玩的原型才会浮现。[大会讲义，第 12 页下半](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=12) · [试玩者怎样发现新的扩张方式](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-#:~:text=testers%20started%20to%20talk%20about%20this%20strategy)
+随后的《国家的崛起》进一步把可见边界带进了即时战略游戏。当国界线真正在地图上画出来后，玩家一眼就能看清自己还能在哪里动工建造。试玩者很快就发掘出了新打法：在开局阶段抢先铺开大量小城、圈占资源，随后再想办法守住这片骤然扩大的疆域。第一版电脑面对这种扩张节奏一度十分吃力。随着越境损耗和补给车等机制也陆续与国界挂钩，电脑必须学会判断何时集结兵力、何时原地等待，以及哪些单位应当编入同一支队伍协同行动。设计评审完全可以从这段经历中提炼出两个核心追问：新规则会让玩家发掘出什么意想不到的做法？电脑对手又是否看得见同一个状态变化？很多时候，这两个问题的真实答案必须等到第一个可玩的原型跑起来才会浮现。[大会讲义，第 12 页下半](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=12) · [试玩者怎样发现新的扩张方式](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-#:~:text=testers%20started%20to%20talk%20about%20this%20strategy)
+
+
 
 ## 玩家能从行为里认出一个虚构人物吗？
 
-同一场演讲换了一个问题。《半人马座阿尔法星》的玩家熟悉现实中的恺撒，却不一定认识游戏里的派系领袖。Reynolds 举了 Deirdre 的例子：她关心一组政策对行星环境造成的净影响。玩家可以从她怎样评论政策、是否愿意结盟，逐渐理解她重视什么。把人物性格挂在可见的后果上，同样的数值变化便能同时进入经济、外交和叙事。测试时可以让两套政策产生相近的环境后果，看人物的反应是否一致；再保持经济收益相近而翻转环境后果，看玩家能否预期她的态度变化。后两项是本站提出的对照。[大会讲义，第 13 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=13) · [Deirdre 对政策后果的反应](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-#:~:text=For%20example%20Lady%20Deirdre)
+在同一场演讲中，Reynolds 还将话题延伸到了角色塑造与信息传达上。《半人马座阿尔法星》的玩家在进入游戏前或许早已熟知历史上的恺撒，却对《半人马座阿尔法星》里原创的派系领袖一无所知。他以领袖 Deirdre 为例：这位角色非常在意各项政策对星球环境造成的净影响。玩家在游玩过程中，正是通过观察她如何评价特定政策、在什么条件下愿意缔结同盟，才逐渐拼凑出她真正看重的核心价值观。只要把人物性格牢固地挂载于可见的规则后果之上，同一组数值变化就能同时驱动经济收益、外交态度与角色叙事。针对这一机制，本站建议在测试时设置两组对照实验：先让两套不同的政策组合产生相近的环境后果，检验角色的行为反应是否保持一致；再保持经济收益大体相近而翻转环境后果，观察玩家能否据此准确预期她的态度转变。[大会讲义，第 13 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=13) · [Deirdre 对政策后果的反应](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-#:~:text=For%20example%20Lady%20Deirdre)
 
-Reynolds 在结尾简谈生成内容和重玩性。让局势不同，还要给玩家留下值得承担的选择。问答里有人追问团队会不会关闭图形和声音、让电脑自己快速对局。他确认用过自动对局，能借此发现玩法规则的后果。随后有人问何时算调完，答复落在工期内能做多少轮有效迭代。这给测试分出两种职责：自动对局能较快找到异常局势；人类试玩才能告诉团队，为什么一位盟友的行为让人觉得失礼。[口述末尾的六段问答](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-) · [大会讲义，第 14–15 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=14)
+演讲尾声，Reynolds 简短探讨了程序化生成内容与重玩价值，强调不仅要让每局的初始局势有所差异，更要为玩家留下值得权衡与承担后果的选择。在随后的问答环节，有观众追问开发团队是否会关闭图形和声音渲染，让电脑在后台高速自我对局。他确认团队确实使用过这种自动对局方式，借此快速暴露玩法规则在长期演化下产生的极端后果；紧接着有人问及究竟何时才算“调校完成”，他的回答则非常务实——一切取决于项目工期内还能容纳多少轮有效的迭代。这实际上为游戏测试划分出了两种不可替代的职责：后台自动对局能够以极高效率筛出异常的局势分布，但唯有真实的人类试玩，才能告诉团队为什么一位盟友的某个举动会让人在情感上觉得“非常失礼”。[口述末尾的六段问答](https://www.gamedeveloper.com/game-platforms/column-podcast-transcript-brian-reynolds-on-how-ai-enables-designers-) · [大会讲义，第 14–15 页](https://media.gdcvault.com/gdc04/slides/ai_and_design.pdf#page=14)
+
+
 
 ## 在 35 格里验出两种建设许可的差异
 
-把两座城市放在七列五行棋盘上的 B3 和 F3。这个自拟模型只研究建设许可，距离采用横向与纵向步数之和，等距一律记作中立。第一种规则只认离城市两步以内的地块，第二种把每块地分给最近城市。商业游戏的地形、外交、距离和领土算法都有自己的实现。这个模型把变量缩减到可以逐格检查。[打开互动领地图](/labs/city-border/)
+为了把“可见边界”与“底层读取规则”一旦脱节会产生怎样的 Bug 具象化，我们可以构建一个极简的 7 列 5 行棋盘模型，将两座城市分别放置在 B3 和 F3 位置。这个自拟测试模型仅用于检验建设许可，两点间距离统一采用横向与纵向步数之和（曼哈顿距离），凡是距两城步数相等的地块一律记作中立。我们将对比两种归属规则：第一种仅承认距离城市两步以内的地块归属该城，第二种则将棋盘上的每一块地都划归距离最近的城市。商业游戏中的地形阻挡、外交状态、距离计算与领土算法自然各有各的复杂实现，而这个模型刻意将变量缩减到了可以逐格穷举核查的程度。[打开互动领地图](/labs/city-border/)
 
 ```python
 from collections import Counter
@@ -60,4 +66,4 @@ assert sum(a != b for a, b in zip(limited, nearest)) == 8
 assert sum((a == "west") != (b == "west") for a, b in zip(limited, nearest)) == 4
 ```
 
-A1 到西城三步、到东城七步。只认两步时它中立，切换到最近城市就归西城。D3 距两城各两步，两种规则都应判为中立。如果地图改用新归属，电脑仍读旧的领地表，**8 格的地块归属**会对不上。再把问题缩到西城的一位建设者，规定他只可在己方动工，那么只有 **4 格的建设许可**会变化。只测两座城中心和正中线，两类错误都会漏过。在 UE 灰盒里可以先让测试枚举 35 格，对比地图着色与 AI 查询的归属，再分别核对两位建设者拿到的许可。上面的 Python 已实际运行，UE 灰盒是可继续实施的练习。
+通过逐格比对可以清晰看到规则切换带来的细微差异：以棋盘左上角的 A1 格为例，它距离西城三步、距离东城七步；在“仅限两步”规则下它属于中立空地，一旦切换到“最近城市”规则，它便立刻划归西城名下。而正中央的 D3 格距离两座城市均为两步，因此在两种规则下都应当保持中立。假设前端地图渲染已经切换到了新的归属规则，但电脑 AI 底层查询的依然是旧的领地表，整个 35 格棋盘上就会有 8 个格子的地块归属发生错位。如果进一步把测试视角缩小到西城的一名建设者身上，规定他只能在己方领地内动工，那么真正导致他建设许可发生变化的其实只有 4 个格子（东城一侧变化的 4 格并不会改变这名西城建设者的布尔判断结果）。这意味着，如果测试人员只习惯抽查两座城市的中心点以及正中线，上述两类数据不同步的错误都会被完全漏过。上述 Python 断言脚本已经实际运行验证；在虚幻引擎（UE）灰盒阶段，团队同样可以实施一项对应的自动化检查：直接枚举全部 35 个格子，逐一比对地图着色的领地状态、AI 查询接口返回的归属结果，以及双方建设者各自拿到的施工许可。
