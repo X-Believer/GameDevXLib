@@ -12,36 +12,41 @@ sources: [{"label":"任天堂原访第 1 章 · 变形的主题","url":"https://
 related: ["gdc-2025-jazz-platforming","gdc-2008-portal","design-blockout-playtest"]
 ---
 
-在横版马力欧里，管道是玩家很早就学会信任的东西。能站上去，踢出的龟壳碰到它会弹回。如果一个关卡忽然让管道扭动，老玩家首先需要判断的，可能是脚下还安不安全。美术导演 Masanobu Sato 在访谈里提出的正是这个顾虑。[第 1 章，扭曲管道的原型](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/)
+横版马力欧关卡里，管道一向代表稳定的物理预期：角色可以安全落脚，踢出的龟壳撞击后会折返。当管道在关卡中突然开始扭动，老玩家最先需要确认的，往往是脚下的平台是否依然安全。美术导演 Masanobu Sato 在访谈中直接指出了这层顾虑。[第 1 章，扭曲管道的原型](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/)
 
-任天堂澳大利亚站于 2023 年 10 月 18 日发布前两章，19 日发布后两章。这是栏目《Ask the Developer》第 11 期的官方英文译文。本文从五位开发者的自我介绍读到第四章结语。提问者代表栏目，原文未列个人姓名。回答分别来自制作人 Takashi Tezuka、导演 Shiro Mouri、游戏设计 Koichi Hayashida、美术导演 Masanobu Sato 和声音导演 Koji Kondo。[栏目与受访者介绍](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/) · [最后一章](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-4/)
+本文整理自任天堂澳大利亚站于 2023 年 10 月 18 日与 19 日分批发布的《Ask the Developer》第 11 期官方英文译文，范围涵盖五位开发者的自我介绍至第四章结语。原文提问者代表栏目未具名，受访者包括制作人 Takashi Tezuka、导演 Shiro Mouri、游戏设计 Koichi Hayashida、美术导演 Masanobu Sato 与声音导演 Koji Kondo。[栏目与受访者介绍](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/) · [最后一章](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-4/)
+
 
 ## 把一条熟悉的规则变成惊喜
 
-最初的主意是拿到道具后传送到异世界。按 Mouri 的回忆，Tezuka 反问，能不能让玩家所在的关卡原地变化？Hayashida 随后说，团队把弯管的想法做成了可玩的原型。两个方案的工作量都可能很大，但给玩家出的题完全不同。传送后，人会自然地重新观察环境。在原地看见熟悉的东西开始运动，玩家才会重新审视自己刚刚站过的地方。[第 1 章，传送提案与原地变化](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/)
+按 Shiro Mouri 的回忆，团队最初设想在玩家取得道具后将其传送到异世界，但 Takashi Tezuka 反问，能否让玩家所在的关卡原地发生变化。随后 Koichi Hayashida 补充，团队将“会弯曲的管道”做成了可玩原型。两种实现路径的工作量都可能相当可观，但抛给玩家的认知课题截然不同：传送后玩家会自然地重新审视陌生环境，而原地异变则迫使玩家在熟悉空间里重新评估刚刚站立过的位置。[第 1 章，传送提案与原地变化](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/)
 
-这同时解释了惊奇花这类明确触发物的价值。试想把会动和不会动的两根管道放在一起，并且让两者看起来完全相同。第一次摔落之后，玩家可能学到的是以后遇到管道都要犹豫。给变化安排一个能看见和听见的开端，就能让人把异常归因给当前事件。Sato 讲了视觉表达，Kondo 则讲了环境声与音效在启动前后的变化。[第 1 章，惊奇效果的视听设计](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/)
+这解释了“惊奇花”这类明确触发物在关卡设计中的作用。假设关卡中同时存在外观完全一致的静止管道与移动管道，玩家在首次踩空摔落后，学到的很可能是对所有管道产生怀疑。为环境异变提供清晰可见、可听的启动信号，才能让玩家把异常行为准确归因于当前触发的事件。在访谈中，Masanobu Sato 阐述了对应的视觉表现处理，Koji Kondo 则说明了环境声与音效在异变前后的衔接变化。[第 1 章，惊奇效果的视听设计](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-1/)
 
-## 从实际游玩的那个角度判断动作
+<span id="从实际游玩的那个角度判断动作" aria-hidden="true"></span>
+## 从实际游玩的视角校准动作与音效
 
-采访者提出，角色变得更有表情是否受电影影响。Sato 说，团队在开发期间并不了解电影内容，追求的是横版游玩视角中的表现力。他以鼻子为例。鼻子朝行进方向伸出时，侧面轮廓清楚，脸上的表情却难看见。团队按实际镜头调整角色姿势，换个方向看，脸甚至会显得变形。Kondo 讲的是同一种校准工作。角色入管前增加了动作，旧版在按键瞬间播放的进入音效就需要重新对齐。[第 2 章，马力欧的朝向及入管声音](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-2/)
+面对角色表情丰富度是否受电影影响的提问，Masanobu Sato 明确表示，开发期间团队并不了解电影内容，所有表现力设计都服务于横版游玩的实际镜头视角。以角色鼻子为例，当鼻子朝向移动方向伸出时，侧面剪影虽然清晰，却会遮挡面部表情；团队因此依据游玩相机角度调整了角色姿势，若换到其他角度观察，面部甚至会显得变形。Koji Kondo 负责的音频侧也进行了同类校准：由于角色钻入管道前新增了预备动作，过去在按键瞬间直接触发的入管音效必须重新对齐动作节奏。[第 2 章，马力欧的朝向及入管声音](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-2/)
 
-在自己的项目里，可以用三帧画面做一次评审。遮住输入显示，请另一人指出哪一帧角色意图已明确、哪一帧动作正式发生、哪一帧可以放心做下一次输入。三者可能分开。如果动画师在传达“准备钻进去”，音频却已经报告“进入完成”，单独看动画或单独听音效都会漏掉这个问题。
+在日常项目评审中，我们可以借用“三帧画面法”排查此类视听不同步问题：遮住屏幕上的输入提示，邀请另一位成员分别指出哪一帧体现了清晰的角色意图、哪一帧动作正式发生，以及哪一帧允许安全衔接下一次输入。这三个时间点在时间轴上可能彼此分离；若动画正传达“准备入管”，音效却已播报“进入完成”，单独检查画面或单独试听音频都容易漏掉这一断层。
 
-## 玩家卡住时，还有什么能自己决定
+<span id="玩家卡住时还有什么能自己决定" aria-hidden="true"></span>
+## 玩家卡住时，保留自主选择的余地
 
-Tezuka 谈到的一次挫败来自开发《Super Mario Run》时。一名同事想继续看后面的内容，却反复在开头的连续跳跃摔下去。在《惊奇》里，Hayashida 讲了调整过关顺序和获取惊奇种子的途径。Mouri 讲了另一种选择，让人可以保留自己喜欢的角色，再用徽章改变动作。防止落坑的援助与强迫持续奔跑的高手挑战能出现在同一套系统里，因为两者都会改变玩家在这条路线上的操作。[第 3 章，通关顺序、种子与徽章](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-3/)
+Takashi Tezuka 分享了开发《Super Mario Run》时遇到的一次挫败：一位同事希望体验后续关卡，却在开篇的连续跳跃处屡屡失足。针对这类卡关困境，Koichi Hayashida 介绍了《超级马力欧兄弟 惊奇》中调整过关顺序与获取“惊奇种子”的多元路径；Shiro Mouri 则讲述了徽章机制——玩家不必更换喜欢的角色，只需通过佩戴不同徽章即可改变动作特性。防止落坑的容错援助与强制持续奔跑的高难度挑战之所以能共存于同一系统，是因为两者都直接作用于玩家在当前路线上的操作方式。[第 3 章，通关顺序、种子与徽章](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-3/)
 
-“能否继续前进”和“是否想用更难的方式再玩一次”应分开观察。让人选一次低难度，只回答了前一个问题。让玩家自行决定下次重试带什么能力，还能看见他愿意在哪个动作上练习。也值得留意这个方案的适用范围。Mouri 描述的是一批经过原型筛选的具体能力，游戏也保留了 Yoshi 与 Nabbit 的独特特性。把所有数值做成任意调节的滑条，会形成另一套选择负担。[第 3 章，实时调整难度的提案与实际选择](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-3/)
+评估这类设计时，“能否继续推进”与“是否愿意以更高难度重玩”应当分开审视。提供一次性的低难度选项仅能解决前者，而允许玩家自主挑选下一次重试所携带的能力，则能直观反映出他们愿意针对哪项动作进行练习。同时需注意该方案的边界：Shiro Mouri 提及的能力均经过原型阶段严格筛选，且游戏保留了 Yoshi 与 Nabbit 的固有特性；若将所有参数拆解为可随意调节的数值滑条，反而会给玩家制造新的决策负担。[第 3 章，实时调整难度的提案与实际选择](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-3/)
 
-## 陌生人进房间后，能替我做什么
+<span id="陌生人进房间后能替我做什么" aria-hidden="true"></span>
+## 陌生人进入房间后，如何提供低成本援助
 
-Mouri 把线上残影和本地多人讲成了两种关系。线上匹配在单人游玩时于后台发生，相遇的人可以回应问候、分享备用道具或施救，同时各自继续当前关卡。本地同屏则允许同伴骑在 Yoshi 背上，可以商量带哪枚徽章，也要一起应对共享生命。前者让一个人的出现成为低成本的帮助机会，后者给坐在同一房间的人留下商量与配合的空间。[第 4 章，在线残影与本地合作](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-4/)
+Shiro Mouri 将线上残影与本地多人划分为两种截然不同的互动关系。线上匹配在单人游玩时于后台静默进行，偶遇的玩家既能互致问候、分享备用道具或实施救援，又能各自保持原本的推关节奏；本地同屏则允许同伴骑乘在 Yoshi 背上，双方需要共同商议徽章搭配并承担共享生命限制。前者让陌生人的出现转化为低心理成本的互助契机，后者则为同处一室的玩家创造了实时沟通与协作的空间。[第 4 章，在线残影与本地合作](https://www.nintendo.com/au/news-and-articles/ask-the-developer-vol-11-super-mario-bros-wonder-chapter-4/)
 
-受访者描述了设计意图和团队内部观察。这里没有正式的玩家留存数据，也没有在线同步协议说明。要判断同样的做法是否适合自己的游戏，可以先问一个更小的问题。**别人上线之后，我还能否独立完成上线前就能完成的动作？**
+访谈内容主要呈现了团队的设计意图与内部观察，并未披露正式的玩家留存数据或底层在线同步协议细节。若想评估类似机制是否契合自身项目，不妨先验证一个更基础的指标：当其他玩家加入当前会话后，单人原本能够独立完成的核心动作是否依然不受干扰地成立。
 
-## UE 灰盒练习
+<span id="ue-灰盒练习" aria-hidden="true"></span>
+## 虚幻引擎灰盒对照练习
 
-做一间包含固定踏板和活动踏板的横版测试房。玩家进入触发区一秒后，两个版本的踏板都沿同一条轨道开始移动。A 版在这一秒里保持安静，B 版在相同的一秒里加入视听预告。两组首次试玩者分别玩一版，记录首次踩空的位置，并请他们指出哪一个物体触发了变化。只提高通关率，仍不能说明规则已经被理解。
+为了验证视听预告对规则理解的实际影响，本站设计了一项横版灰盒测试：在测试房内同时布置固定踏板与活动踏板，当玩家步入触发区一秒后，A、B 两个版本的踏板均沿相同轨道启动移动。A 版在触发后的一秒延迟内保持静默，B 版则在同等时间窗口内加入清晰的视听预告。让两组首次接触该关卡的试玩者分别体验不同版本，记录其首次踩空的具体位置，并要求他们指出触发变化的物体——单纯观察通关率提升，不足以证明玩家真正理解了关卡规则。
 
-下一轮独立测试援助。给两人一间相同的房间，允许同伴在玩家失足后提供一次回到平台的机会。记录玩家是否主动使用援助、获救后能否自己完成下一跳，以及单独重试时能否解释原来的失败。这样可以区分援助替玩家省去了一次重复劳动，还是把本来需要学会的动作完全跳了过去。以上是根据访谈设计的本站练习。
+紧接着可开展第二轮独立援助测试：将两名试玩者置于同一测试房，允许同伴在主控玩家失足后提供一次返回平台的救援机会。测试过程中需重点记录三项指标：玩家是否主动使用救援、获救后能否独立完成紧随其后的跳跃，以及在单独重试时能否准确复述此前失误的原因。通过这组对照，研发团队能够清晰分辨援助机制究竟是帮玩家省去了重复跑图的机械劳动，还是直接跳过了本应掌握的核心操作。
