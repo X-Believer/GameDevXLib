@@ -11,14 +11,32 @@ status: "作者源码与站点评分对读"
 sources: [{"label":"项目与操作","url":"https://dimble.itch.io/ggj-2025"},{"label":"Concordia 本站评分页","url":"https://itch.io/jam/cgd-ggj-25/results"},{"label":"Godot 发射器","url":"https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd"},{"label":"Godot 泡泡","url":"https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/Bubble.gd"}]
 ---
 
-## 一次蓄力买到多高的跳板
+想象这样一个操作片段：你正用 WASD 控制角色移动，右手按住方向键给泡泡蓄力，准备在空中调整出射角度。但在键盘上，两根手指几乎不可能在同一毫秒内完成交替。如果系统只要检测到某个方向键抬起就立刻触发发射，玩家本意只是把瞄准方向从向左抬高到向上，半成形的泡泡却已经脱手飞出。要理解《Bubble Castle》的发射器代码如何处理这种输入歧义，得先看清泡泡尺寸与跳跃高度之间的数值关系。
 
-用 WASD 移动角色，再按住方向键给泡泡蓄力。发射器按按键时长在起始尺寸和最大尺寸之间插值。泡泡充满时会闪，松手便能射出去；还继续捏在手里，它过一会儿就会破。玩家既要挑尺寸，也得在它破掉前放手。 [作者操作说明](https://dimble.itch.io/ggj-2025) · [发射器实现](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd)
+<span id="一次蓄力买到多高的跳板" aria-hidden="true"></span>
 
-泡泡脚本的 `jump_force` 取“基础弹力乘尺寸向量长度”和 400 中较大的值。小泡泡因此也有一段可用的起跳下限。可以据此提出一个具体的关卡问题：如果两处台阶都低于下限能到达的高度，玩家为什么要冒着破裂的风险继续蓄力？较高的平台、方向变化或落点空间，才可能给较大的泡泡一个有意义的用途。这里读的是公开脚本中的属性计算，导出参数在不同场景可以另行配置。[泡泡源码](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/Bubble.gd)
+## 蓄力尺寸、破裂风险与起跳下限
 
-## 从左改为向上时，其实松过一次手
+在《Bubble Castle》的操控设计中，玩家使用 WASD 移动，同时按住方向键来瞄准并为泡泡蓄力。 [作者操作说明](https://dimble.itch.io/ggj-2025)发射器会根据按键持续时间，在起始尺寸与最大尺寸之间进行插值计算；当泡泡蓄满时精灵图会闪烁提示，玩家必须在它于手中破裂之前松开按键将其射出。 [发射器实现](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd)
 
-键盘上的两根手指不会同时换键。如果系统见到某个方向的释放就立即发射，玩家可能只想抬高出射方向，却已经把半个泡泡送了出去。发射器里既有供快速点按的即时释放分支，也有短暂推迟释放的分支。按住新方向时会取消尚未完成的延迟释放。这段代码表达的是输入意图存在歧义，具体设备上能否稳定选中预期分支，还需要实测时间戳和物理帧。[释放输入的实现及注释](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd)
+不过，持续蓄力并非在所有情况下都有回报。公开的泡泡脚本显示，决定弹跳力度的 `jump_force` 属性取“基础弹力乘以尺寸向量长度”与 `400` 两者中的较大值。 [泡泡源码](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/Bubble.gd)这意味着哪怕是很小的泡泡，也能提供一段保底的起跳下限。
 
-在自己的原型中，可以先录一组快点、缓慢换指、两键重叠的输入序列。用同一组记录重放，逐次标出真正发射的时点，再决定是否调整缓冲。只测试“按住再松手”很难发现换向问题。Concordia 站的 itch.io 评分中，本作得到五份评分，创新项第一、综合第二。本文依据作者说明、源码和站点评分，未实际游玩。[站点评分](https://itch.io/jam/cgd-ggj-25/results)
+* **无差别的低矮地形**：如果场景中相邻两处台阶的高度都低于这个保底起跳下限，玩家就没有理由冒着泡泡破裂的风险继续长按蓄力。
+* **体现尺寸价值的条件**：只有当关卡中出现更高的平台、需要改变行进方向，或者落点空间受限时，花时间蓄出更大的泡泡才可能具备实际意义。
+
+上述分析基于公开脚本中的属性计算逻辑，而具体导出参数在不同场景中仍可能被单独配置。
+
+<span id="从左改为向上时其实松过一次手" aria-hidden="true"></span>
+
+## 换向瞬间的输入歧义与原型验证
+
+回到最初的换键瞬间，发射器代码其实已经对“松键即发射”可能带来的误触发做了区分设计。脚本内部同时包含两条路径：一条用于响应快速点按的即时释放分支，另一条则是带有短暂推迟的延迟释放分支。当玩家在延迟窗口内按下新的方向键时，系统会取消尚未执行的延迟释放，从而避免在手指交替的间隙把泡泡提前射出去。
+
+从代码结构可以看出，开发者已经意识到了按键释放时存在意图歧义；至于在具体硬件设备上，系统能否稳定命中预期的逻辑分支，则必须结合真实输入时间戳与物理帧进行检验。 [释放输入的实现及注释](https://github.com/CGagnier/ggj-2025/blob/12a8575b88a84a7a277abcdc31c060ad2da5c82f/game/components/projectiles/bubble_shooter.gd)
+
+如果开发者希望在自己的原型中验证同类机制，单纯测试“按住单键再松手”很难暴露换向时的误触问题，可以按以下步骤排查：
+
+1. **录制多类输入样本**：在测试阶段预先录下快速点按、缓慢换指以及两键重叠按下的完整输入序列。
+2. **重放并标记发射帧**：使用同一组录制数据进行重放，逐次标出泡泡真正脱离发射器的时间点，再据此判断是否需要微调缓冲窗口。
+
+在 Concordia 站的 itch.io 局部评分中，《Bubble Castle》共获得五份评分，取得创新项第一与综合第二的成绩。 [站点评分](https://itch.io/jam/cgd-ggj-25/results)本文所有分析均基于作者说明、公开源码以及站点评分记录，并未实际游玩本作。

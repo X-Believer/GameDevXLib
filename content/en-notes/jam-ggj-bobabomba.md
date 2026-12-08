@@ -1,5 +1,5 @@
 ---
-title: Why does ice in BOBABOMBA!!! take four moves to melt?
+title: "Why Do Ice Cubes in BOBABOMBA!!! Take Four Moves to Melt?"
 subtitle: Knowing when ice will fall and counting the turns it will occupy explain why an empty landing spot can lose its value.
 kind: Jam 作品分析
 group: Global Game Jam · 蒙特利尔 Concordia 站
@@ -21,16 +21,30 @@ sources:
   url: https://itch.io/jam/cgd-ggj-25/results
 ---
 
-## A promising spot in the cup can expire
+Picture yourself mid-session in *BOBABOMBA!!!*, moving a spoon to drop ingredients into a cup so matching pieces merge into larger ones, all building toward bringing two giant popping boba together. Near the bottom sits a pair that needs just one more matching piece to combine, but an ice cube blocks the middle. In that moment, the widest open space in the cup is not necessarily the most valuable spot—what actually matters is keeping a clear path open to that waiting pair. [Creators’ rules](https://l86o.itch.io/bobabomba)
 
-Move a spoon to drop ingredients into the cup. Matching ingredients merge into larger ones, with the final aim of bringing together two giant popping boba. Imagine a pair at the bottom that needs just one more ingredient, with ice blocking the middle. The emptiest space may be less valuable than a clear path to the pair. [Creators’ rules](https://l86o.itch.io/bobabomba)
+<span id="a-promising-spot-in-the-cup-can-expire" aria-hidden="true"></span>
 
-The upper-right display warns when another ice cube will drop. Once inside, ice cannot merge and melts after the player’s next four moves. One piece of information predicts a new obstacle. The other tells players how many actions the current one will obstruct. The neighboring spaces can change in value even while the ice stays still. [Creators’ ice rules](https://l86o.itch.io/bobabomba)
+## How a Four-Move Timer Shifts Board Value
 
-## An obstacle’s lifetime changes how far ahead you plan
+The upper-right display alerts you to when the next ice cube will drop, and once inside the cup, an ice cube cannot merge and will only melt after your next four moves. Together, these mechanics supply two distinct pieces of planning information:
 
-Draw a narrow cup with a gap on either side of the ice. First let it melt on the next move and try to preserve a merge route. Then leave it there for four moves. Which corner would you temporarily use for storage? This paper exercise isolates planning horizon without simulating the actual falls or collisions.
+* **Incoming hazards:** You can anticipate when a new obstacle is about to enter the cup.
+* **Clearance countdown:** You can count exactly how many actions the current block will continue to occupy space.
 
-When comparing lifetimes, log which side players use for storage and whether they can resume a planned merge after the ice melts. Those observations explain more than survival time alone. If melting usually happens out of sight, the rule can change the board without informing a decision. Ask a tester why they deliberately dropped something on the opposite side.
+Even while an ice cube sits completely still, the strategic value of its neighboring spaces shifts with every move as that four-step timer ticks down. [Creators’ ice rules](https://l86o.itch.io/bobabomba)
 
-The creators describe winning the 2025 Concordia GGJ event. The local results list four ratings and first place in both Overall and Enjoyment. This study used the published rules and local scores. The archive did not play the game or attempt the final merge. [Creators’ page](https://l86o.itch.io/bobabomba) · [Local results](https://itch.io/jam/cgd-ggj-25/results)
+<span id="an-obstacles-lifetime-changes-how-far-ahead-you-plan" aria-hidden="true"></span>
+
+## Planning Horizons and What to Track in Prototypes
+
+To isolate how this duration shapes player decisions, sketch a narrow cup on paper with just a thin gap on either side of an ice cube. If the ice were to melt on the very next move, you would simply try to preserve a direct route for the waiting merge. Change its lifetime to four moves, however, and you are forced to decide which corner you are willing to sacrifice for temporary storage. This paper exercise is designed strictly to illustrate planning horizons without simulating actual fall physics or collisions.
+
+When testing different ice lifetimes in a prototype, tracking how long players survive tells only part of the story. Logging two behavioral signals provides much clearer insight:
+
+1. Which side of the cup players designate as temporary storage while blocked.
+2. Whether they successfully resume their original merge plan once the ice melts.
+
+If melting routinely occurs out of the player's sight, the rule alters the board state without actually informing player choices. During playtests, you can verify whether the timer is working as intended by asking testers to explain why they deliberately dropped a piece on the opposite side.
+
+According to the creators, the project won the 2025 Concordia GGJ event, and local public results list four ratings with first-place finishes in both Overall and Enjoyment. This analysis relies solely on the published rules and local score sheets; we have not played the game ourselves or attempted the final merge described by the team. [Creators’ page](https://l86o.itch.io/bobabomba) · [Local results](https://itch.io/jam/cgd-ggj-25/results)
