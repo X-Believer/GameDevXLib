@@ -1,5 +1,5 @@
 ---
-title: "A wall shatters in Marvel Rivals. Why does the lighting still look as though it's there?"
+title: "The Wall Shattered in Marvel Rivals—Why Does the Light Still Act Like It's Blocked?"
 subtitle: "The NetEase team aligned the distance fields required by Chaos's fragments with those of Lumen, thereby establishing a dependency between the two engine systems."
 kind: "开发者访谈"
 group: "Unreal Engine · 网易互娱"
@@ -12,16 +12,22 @@ status: "文字访谈专题研读 · 场景破坏与软件光追"
 sources: [{"label": "NetEase Chief Technical Planner Ruan Weikang Discusses Scenario Destruction and Distance Field", "url": "https://www.unrealengine.com/developer-interviews/unreal-engine-powers-marvel-rivals-to-create-a-new-multiverse-of-marvel-heroes?lang=zh-CN", "interview": {"format": "Public Interview Text", "guest": "阮伟康"}}]
 ---
 
-## The player opened a gap, how does the renderer know the new shape?
+<span id="the-player-opened-a-gap-how-does-the-renderer-know-the-new-shape" aria-hidden="true"></span>
 
-Players in Marvel Rivals use hero abilities to contest space as a team. Breaking a wall that covered a lane can let a player see an opponent and give a teammate a new approach. The destruction also has to reach both collision and the geometry used for lighting. Only then does the opening agree with the routes and the room the players can see.
+## How the Renderer Perceives New Spatial Contours After a Wall Collapses
 
-Once the wall collapses, the building’s new outline governs how much sky you can see and where the interior should brighten. Weikang Ruan recalls that the team’s software ray tracing path used distance fields when they moved to UE5, but the Chaos Geometry Collections did not provide the fields they needed. A convincing fracture could still leave the wrong lighting behind. That report describes their assets and renderer at the time. [Questions and answers about Lumen and Chaos in the original interview](https://www.unrealengine.com/developer-interviews/unreal-engine-powers-marvel-rivals-to-create-a-new-multiverse-of-marvel-heroes?lang=zh-CN)
+In Marvel Rivals, players team up and deploy hero abilities to contest strategic space; once a wall blocking a lane collapses, opponents behind it become visible and teammates gain a fresh avenue of approach. For technical artists, making that opening read consistently across movement routes, sightlines, and room brightness requires writing the destruction into both the collision geometry and the representation used for lighting calculations.
 
-## Let the shapes of computational lighting follow the fragments involved in destruction
+The outline of the newly formed breach governs how much sky enters the space and where the interior should brighten. According to Weikang Ruan, the team's software ray tracing path relied on distance fields when upgrading to UE5, yet the Chaos Geometry Collections used at the time could not supply the required fields. [Questions and answers about Lumen and Chaos in the original interview](https://www.unrealengine.com/developer-interviews/unreal-engine-powers-marvel-rivals-to-create-a-new-multiverse-of-marvel-heroes?lang=zh-CN) Within that specific asset setup and rendering pipeline, a wall could fracture convincingly for gameplay while the lighting still behaved as if the barrier remained intact, or leaked light through unintended gaps.
 
-The team converted the building’s simplified collision into static meshes, cut them along the same fragment boundaries, and gave them similar colors. Each distance-field mesh was paired with its Geometry Collection fragment and hidden from normal rendering. The pipeline maintained matching pieces for the wall the player sees, the wall they can hit, and the one Lumen uses for lighting. [Ruan Weikang describes the steps of asset processing](https://www.unrealengine.com/developer-interviews/unreal-engine-powers-marvel-rivals-to-create-a-new-multiverse-of-marvel-heroes?lang=zh-CN)
+<span id="let-the-shapes-of-computational-lighting-follow-the-fragments-involved-in-destruction" aria-hidden="true"></span>
 
-## Leave two diagnostic diagrams in your own level.
+## Keeping Computational Lighting Shapes Aligned with Fractured Pieces
 
-It is possible to record the normal images and distance field visualizations before and after destruction from the same camera position. A light-colored ground that is easy to compare in terms of brightness should be placed behind the wall. If there is already a hole in the image, but the distance field still shows a complete wall, then the investigation should start by tracking the resource generation, fragment transformation, and component updates. If the holes in the two images are consistent, then the lighting settings should be checked. The value of this exercise lies in using one observation to determine which system to investigate next.
+To bridge this data gap during the fracturing stage, the team converted each building's simplified collision into static meshes, sliced them along the exact same fragment boundaries as the main structure, and assigned them similar surface colors. Every static mesh capable of generating a distance field was paired with its corresponding Geometry Collection fragment and hidden from standard visual rendering, allowing the visible wall, the collidable wall, and the wall referenced by Lumen for lighting to maintain distinct representations synchronized by production tools. [Ruan Weikang describes the steps of asset processing](https://www.unrealengine.com/developer-interviews/unreal-engine-powers-marvel-rivals-to-create-a-new-multiverse-of-marvel-heroes?lang=zh-CN)
+
+<span id="leave-two-diagnostic-diagrams-in-your-own-level" aria-hidden="true"></span>
+
+## Using Same-Camera Diagnostic Captures to Isolate Lighting Anomalies
+
+During level debugging, developers can capture both the standard rendered view and the distance field visualization from a locked camera angle before and after destruction, placing a light-colored floor behind the wall to make brightness shifts easy to compare. If a hole appears in the standard render while the distance field visualization still displays an unbroken wall, troubleshooting should begin by tracing asset generation, fragment transforms, and component updates; if the breach matches across both views, the investigation should shift to the lighting configuration. This diagnostic exercise uses a single visual comparison to determine which underlying system requires attention next.
