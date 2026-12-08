@@ -11,20 +11,23 @@ sources: [{"label":"Pearson / Peachpit · 第五章节选，第 79–96 页","ur
 related: ["book-internal-economy"]
 ---
 
-木工台上的箱子配方需要两块木板和一枚铆钉。你带了两块木板，缺铆钉，按下制作后没看到箱子，库存里的木板却少了两块。如果配方允许先预留材料，界面需要说清木板去了哪里。若配方必须凑齐才能启动，就要找是谁在铆钉检查通过前扣了木板。
+你带着两块木板走到木工台前，身上却没有铆钉。按下制作按钮后，箱子没有做出来，背包里的两块木板却凭空少了。遇到这种事，先看配方规则属于哪一类：如果配方允许先预留材料，界面就必须把木板去了哪里交待清楚；如果配方规定必须凑齐整份材料才能启动，那就得顺着执行链条查出是谁在检查铆钉通过前把木板扣掉了。
 
-**阅读范围。** 本文依据英文版《Game Mechanics: Advanced Game Design》第五章 *Machinations* 的出版社节选，印刷页 79–96。节选到转换器说明为止。下面的工作台、库存数字和测试步骤是本站例子。[第五章公开 PDF](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf) · [全书目录](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273)
+本文依据英文版《Game Mechanics: Advanced Game Design》第五章 Machinations 的出版社节选，印刷页 79–96，节选范围到转换器说明为止。下文提到的工作台、库存数字以及测试步骤均为本站整理的示例。[第五章公开 PDF](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf) · [全书目录](https://www.peachpit.com/store/game-mechanics-advanced-game-design-9780321820273)
 
-## 库存在哪里，这次由谁移动它？
+<span id="库存在哪里这次由谁移动它" aria-hidden="true"></span>
+## 拆解库存、连接与触发时机
 
-作者用资源池记录持有量，用资源连接规定每次最多传多少。连线接通只代表可能流动，实际转移还要看节点在何时触发、通过哪一侧推送或拉取。比如玩家可以按一次按钮触发节点，也可以让工厂每个时间步自动尝试取料。做灰盒时把这两件事分开，很快就能发现“站在工作台旁竟每秒损失木板”与“点击一次少扣一枚”属于不同的错误。[印刷页 83–86，资源连接与激活行为](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf#page=5)
+在 Machinations 模型里，资源池用来记录持有量，资源连接用来规定单次最多可以转移多少数量。把两个节点连起来，只说明材料具备了流动的可能；实际是否发生转移，还要看节点何时触发，以及由哪一侧发起推送或拉取。例如，玩家按一次按钮可以触发节点单次动作，而工厂节点也可能在每个时间步自动尝试拉取材料。做灰盒验证时把“能不能流”和“何时、由谁触发”拆开，很快就能把两类问题区分开：站在工作台旁却每秒都在掉木板，和点击一次却少扣了一枚材料，往往源自不同的逻辑错误。[印刷页 83–86，资源连接与激活行为](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf#page=5)
 
-## 一个失败输入，把两种实现区分开
+<span id="一个失败输入把两种实现区分开" aria-hidden="true"></span>
+## 用一次失败尝试区分拉取与扣料行为
 
-在作者讨论的拉取规则里，节点可以尽可能取得可用输入，也可以要求本次所需输入全部齐备，否则一件都不取。把两块木板、一枚铆钉写成同一个制作节点的两条输入。若承诺点击只会立即做出完整箱子，那么上述缺铆钉的测试，预期就很清楚：木板仍为 2、铆钉仍为 0、成品为 0。补进一枚铆钉后再按一次，预期变成 0、0、1。这个一失败一成功的顺序，也能检出上次失败意外留下的扣料状态。[印刷页 86，输入不足时的两种处理](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf#page=8)
+在拉取规则的讨论中，节点既可以尽可能取走当前可用的输入，也可以要求本次激活所需的全部输入齐备后才动手，否则一件都不取。把两块木板和一枚铆钉写成同一个制作节点的两条输入连线。如果设计承诺点击一次只会立即产出完整箱子，那么在缺少铆钉的测试里，结果应当非常明确：木板仍为 2，铆钉仍为 0，成品箱子仍为 0。随后补进一枚铆钉再按一次制作，预期结果则变为木板 0、铆钉 0、成品箱子 1。先测失败再测成功，还能顺便揪出上一次失败尝试意外残留的扣料状态。[印刷页 86，输入不足时的两种处理](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf#page=8)
 
-另一种玩法是允许先交木板，把半成品留在工位。这时请再画一个“已经交给本订单”的资源池，立刻显示还缺哪种材料。玩家取消订单后，请他指出木板应该回到哪里。要是团队三个人给出三个答案，图已经帮你找到一条需要补写的设计规则。
+如果游戏玩法允许玩家先交出木板、把半成品留在工位上，建模方式也随之变化。这时可以在图上再画一个“已经交给本订单”的资源池，让玩家和开发者一眼看出当前还缺哪种材料。当玩家中途取消订单时，不妨问问团队成员木板应该退回哪里；如果三个人给出三种不同答案，这张图就已经帮你挑出一条还没写进规则的设计盲区。
 
-## 按钮变灰与材料扣除，谁负责哪个决定？
+<span id="按钮变灰与材料扣除谁负责哪个决定" aria-hidden="true"></span>
+## 把按钮可用状态和结算扣料分开判断
 
-界面可以按库存判断按钮是否可用，工作台也应该有自己的执行条件。用两份订单做纸面测试，让它们各自检查时都看到同一枚铆钉，随后依次结算。预期只有先执行的一份能完成。这个竞争情境是本站对原书模型的迁移练习，具体的并发控制要由项目实现。它提醒我们，界面显示“刚才看起来能做”和结算时“现在还有足够材料”是两个不同时间点的问题。[印刷页 92，按状态决定可否触发](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf#page=14)
+界面可以根据当前库存来决定制作按钮是否可点，但工作台本身仍需要独立的执行条件。我们可以用两份订单做一次纸面推演：两份订单各自检查库存时都看到了同一枚铆钉，随后按顺序依次结算，预期应当只有最先执行的那份订单能够完成。这个竞争情境是本站将原书模型迁移到该案例的练习，实际项目中的并发控制仍需由工程实现决定。它提醒团队把两个时间点区分清楚：界面显示“刚才看起来能做”，与结算时“现在还有足够材料”，并不是同一回事。[印刷页 92，按状态决定可否触发](https://ptgmedia.pearsoncmg.com/imprint_downloads/peachpit/peachpit/samplechapters/0321820274/0321820274_gamemechanics_ch05section.pdf#page=14)
