@@ -1,5 +1,5 @@
 ---
-title: "Why does the same GameMode connect to GameLift on the server but skip it in the editor?"
+title: "Why Does the Same GameMode Work in the Editor Yet Fail to Connect to GameLift?"
 subtitle: "Trace the server build target through the SDK's compile definition to the GameMode's BeginPlay branch."
 kind: "课程对读"
 group: "Dedicated Servers · 构建目标"
@@ -11,18 +11,21 @@ related: []
 sources: [{"label": "Server target and game module", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplateServer.Target.cs#L6-L14"}, {"label": "Game target using the same module", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate.Target.cs#L6-L14"}, {"label": "Bundled SDK target checks", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L65"}, {"label": "Conditional branch in the GameMode", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L13-L19"}, {"label": "Stephen Ulibarri's public course outline", "url": "https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"}]
 ---
 
-The editor starts the match and its rules run, yet GameLift never sees the deployed process become ready. Identify the Target that produced the executable before tracing gameplay. Two targets can share the same GameMode source and compile different paths through `BeginPlay`.
+Matches start cleanly in the editor and the gameplay rules execute, yet GameLift never receives a ready signal from the deployed process. When that happens, check which Target built the binary in hand before digging into match flow or hosting settings. Two targets can share the exact same GameMode source file and compile different paths through `BeginPlay`.
 
-## The module name alone cannot identify the program
+<span id="the-module-name-alone-cannot-identify-the-program" aria-hidden="true"></span>
+## Target Type and Macro Guards Control What Gets Compiled
 
-Both the Game and Server targets include `FPSTemplate`. They differ in `TargetType`. The bundled SDK rules check the platform directory and target type. With the SDK directory present and a Server target, the rules define `WITH_GAMELIFT=1`. Other targets or a missing SDK directory get zero. The GameMode calls the integration entry point from `BeginPlay` only when the definition enables it. [Server target and game module](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplateServer.Target.cs#L6-L14) · [Game target using the same module](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate.Target.cs#L6-L14) · [Bundled SDK target checks](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L65) · [Conditional branch in the GameMode](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L13-L19)
+Looking only at the module name is rarely enough. Both the Game target and the Server target in the personal project include `FPSTemplate` in their module lists, while the real distinction lies in `TargetType`. The bundled SDK rules inspect the relevant platform directory first and then check the build target: when the SDK directory is present and the target is a Server target, `WITH_GAMELIFT` is enabled; for other targets or a missing SDK directory, it evaluates to zero. Inside the GameMode, `BeginPlay` invokes the GameLift initialization entry point only when that macro enables it. [Server target and game module](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplateServer.Target.cs#L6-L14) [Game target using the same module](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate.Target.cs#L6-L14) [Bundled SDK target checks](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L65) [Conditional branch in the GameMode](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L13-L19)
 
-Finding the plugin, compiling the module, and reaching `BeginPlay` each establish a different fact. If even the first integration log is missing, inspect the target and the SDK directory before changing a hosting configuration that this executable never reads.
+Because of that guard, having the plugin in the project, compiling the module, and reaching `BeginPlay` each confirm only a narrow piece of the picture. If even the opening initialization log is missing at startup, checking the target and SDK directory first saves time—changing hosting configuration will not alter behavior if the initialization call was never compiled into the binary.
 
-## Compare the build variants
+<span id="compare-the-build-variants" aria-hidden="true"></span>
+## Separate Local Build Verification From Remote Hosting Checks
 
-For Game, Editor and Server, record the actual executable, target type, availability of the platform SDK directory, and whether GameLift initialization can be reached. Verify remote hosting as a separate step. The pinned learning commit covers this integration; later cloud features require their own implementation evidence.
+For Game, Editor, and Server, it helps to record four items side by side: the resulting executable, the target type, whether the platform SDK directory is present, and whether execution can reach GameLift initialization. Keeping that build verification separate from remote hosting checks makes it easier to tell whether the issue is the binary or the deployment side. This write-up focuses on completing GameLift integration for the personal project at a pinned commit; later cloud services in the course require their own implementation and evidence.
 
-## Where to follow along
+<span id="where-to-follow-along" aria-hidden="true"></span>
+## Lesson Timestamps and Source Reference
 
-Chapter 2, lesson 7 at 03:41 covers the server target. Chapter 4, lesson 1 at 07:32 covers conditional compilation. The source links point to Shuyang Xing’s learning commit `79b3193`.
+To follow along with the course material and repository, the relevant markers are Chapter 2, lesson 7 at `03:41` for the server target, and Chapter 4, lesson 1 at `07:32` for server conditional compilation, with the source pinned to Shuyang Xing’s personal learning commit `79b3193`.
