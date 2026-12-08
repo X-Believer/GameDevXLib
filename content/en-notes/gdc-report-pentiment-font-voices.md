@@ -1,5 +1,5 @@
 ---
-title: "How does Pentiment give characters a voice through type that players can still read?"
+title: "How Pentiment Voices Characters Through Typography Without Alienating Modern Readers"
 subtitle: "Compare the live reports from Game Developer at GDC 2025 with the public production cases of Lettermatic to understand the narrative division behind the fonts."
 kind: "行业报道"
 group: "GDC 2025"
@@ -11,14 +11,20 @@ status: "现场报道与字体团队制作案例对读 · 排版及多语种字�
 sources: [{"label": "Alessandro Fillari · Live Report: Sawyer's GDC 2025 Font Speech", "url": "https://www.gamedeveloper.com/design/pentiment-director-explains-how-going-all-in-on-fonts-helped-elevate-the-medieval-detective-rpg-"}, {"label": "Lettermatic · Pentiment: Case Studies in Font Creation, Glyph Illustrations, and Design Signatures", "url": "https://lettermatic.com/custom/pentiment"}]
 ---
 
-## Changing the handwriting of the same sentence can change the player's imagination about the speaker.
+<span id="changing-the-handwriting-of-the-same-sentence-can-change-the-players-imagination-about-the-speaker" aria-hidden="true"></span>
 
-Game Developer reporter Alessandro Fillari reported on Joshua Sawyer's review of "Pentiment" at GDC 2025. In the game, Andreas moves among people with different educational backgrounds and social identities, and reading itself takes a significant amount of time for players. The font team Lettermatic also mentioned in their production case that the game does not have voiceovers, and the font characters carry part of the character information that could be conveyed through vocal expressions. [GDC Live Report](https://www.gamedeveloper.com/design/pentiment-director-explains-how-going-all-in-on-fonts-helped-elevate-the-medieval-detective-rpg-) · [Lettermatic Production Case](https://lettermatic.com/custom/pentiment)
+## Visual Voice Acting in a Silent World
 
-## A well-designed sample manuscript may not directly translate into a usable game font.
+As players guide Andreas through communities divided by social standing and education in Pentiment, reading dialogue consumes a substantial portion of their time. According to Game Developer reporter Alessandro Fillari's coverage of Joshua Sawyer's retrospective talk at GDC 2025, the game foregoes spoken voiceovers; the typography studio Lettermatic likewise noted in its production case study that without vocal performances, letterforms must carry part of the characterization normally conveyed through voice [GDC Live Report](https://www.gamedeveloper.com/design/pentiment-director-explains-how-going-all-in-on-fonts-helped-elevate-the-medieval-detective-rpg-) ·. [Lettermatic Production Case](https://lettermatic.com/custom/pentiment) Under this design approach, rendering the exact same line of dialogue in a different handwriting style immediately alters how players imagine the speaker.
 
-The two production challenges mentioned by the journalist are quite specific. Historical font samples may lack characters necessary for localization in languages such as Polish, Spanish, or French; moreover, the font styles that are faithful to the era might be difficult to read over a long period of time for modern readers. Lettermatic has demonstrated how they studied historical manuscripts and writing styles, and documented the team's creation of over 2,700 different font styles. The numbers mentioned here refer to the number of unique font styles created; the case also includes details about the font designers, researchers, and art directors involved. [Character set selection in reports](https://www.gamedeveloper.com/design/pentiment-director-explains-how-going-all-in-on-fonts-helped-elevate-the-medieval-detective-rpg-) · [Design team's character design and research records](https://lettermatic.com/custom/pentiment)
+<span id="a-well-designed-sample-manuscript-may-not-directly-translate-into-a-usable-game-font" aria-hidden="true"></span>
 
-## Conduct a blind test using the most difficult character names to read
+## Bridging Historical Manuscripts and Modern Localization
 
-Create two different handwriting styles for an original dialogue. Use the same wording and include names with diacritics, numbers, and similar letters. The player should first assess the impressions of the two speakers, then copy down the proper nouns word by word. The first task checks whether the character voices convey the intended meaning, while the second task verifies that the text is actually legible. If the impressions are clear but there are frequent errors in copying, prioritize correcting those confusing spellings. The overall character style still has a chance to be preserved.
+A visually authentic historical manuscript, however, cannot simply be dropped into a game engine as a playable font. Fillari's report highlighted two concrete production hurdles: letterforms that remain strictly faithful to historical eras can strain modern eyes over long reading sessions, and original historical samples frequently lack the extended characters required for localizing into languages such as Polish, Spanish, and French. [Character set selection in reports](https://www.gamedeveloper.com/design/pentiment-director-explains-how-going-all-in-on-fonts-helped-elevate-the-medieval-detective-rpg-) To balance period authenticity with practical legibility, Lettermatic studied historical manuscripts and writing habits, ultimately creating over 2,700 glyphs—a figure referring to the distinct character forms produced by the font designers, researchers, and art directors credited in their case study. [Design team's character design and research records](https://lettermatic.com/custom/pentiment)
+
+<span id="conduct-a-blind-test-using-the-most-difficult-character-names-to-read" aria-hidden="true"></span>
+
+## Running a Diacritic Blind Test for Legibility
+
+To test whether a prototype typeface successfully balances personality with readability, developers can run a focused blind test using a single piece of original dialogue rendered in two distinct handwriting styles. By embedding proper nouns with diacritics, numerals, and visually similar letters into identical phrasing, testers can be asked to complete two sequential tasks: first, describe their impression of each speaker to verify whether the typography conveys the intended character voice; second, transcribe the proper nouns character by character to measure actual legibility. When testers grasp the speaker's persona clearly yet repeatedly misread specific names, designers can prioritize refining only those confusing glyphs—preserving the overarching character of the typeface without sacrificing clarity.
