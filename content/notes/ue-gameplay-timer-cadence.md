@@ -11,13 +11,15 @@ related: ["ue-umg-event-invalidation", "looman-framework-lifetime"]
 sources: [{"label":"Tom Looman · Using C++ Timers in Unreal Engine","url":"https://tomlooman.com/unreal-engine-cpp-timers/"},{"label":"Epic · Game Mode and Game State，含同步服务器时钟","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine"},{"label":"GASDocumentation · HeroDied","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L24-L43"},{"label":"GASDocumentation · 倒计时 RPC 声明","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Public/Player/GDPlayerController.h#L31-L35"}]
 ---
 
-一次击杀之后，玩家进入观战，HUD 显示五秒后重生。有的客户端最后一秒还没数完，服务器已经让角色回来了。排查时先画两条时间轴。服务器从确认死亡起决定何时重生，客户端从收到数据后才开始显示。还要在各自时间轴上留出帧刻度，Timer 到期时真正执行也要等游戏线程调度。下面用 UE 5.3 的 GASDocumentation 串起这两个环节。
+一次击杀发生后，玩家进入观战视角，屏幕上的 HUD 开始倒数五秒准备重生。然而在实际对局里，有的客户端最后一秒还没跳完，服务器就已经把角色重新放回了战场。排查这类时间偏差时，第一步应该在纸上画出两条独立的时间轴：服务器从确认角色死亡那一刻起算重生时机，而客户端必须等状态数据跨过网络抵达后才能启动显示。此外，两条时间轴上都必须标出各自的帧刻度——即便 Timer 计时到期，回调逻辑的真正执行依然受制于游戏线程的帧内调度。下面我们结合虚幻引擎 5.3 的 GASDocumentation 示例项目，把两端的时间线拆开看清楚。
 
-## 顺着五秒钟走一遍
+<span id="顺着五秒钟走一遍" aria-hidden="true"></span>
 
-GASDocumentation 的 `AGASDocumentationGameMode::HeroDied` 先让控制器接管旁观 Pawn，然后把该控制器作为参数绑定给 `RespawnHero`，以 `RespawnDelay` 安排一次回调。代码另行向拥有者的 PlayerController 发送倒计时时长。GameMode 在服务器上运行，玩家界面在客户端处理 RPC。网络传递花掉的时间，使这两个「五秒」可能从不同的时刻开始。项目头文件的注释已经点出了这个误差。[HeroDied 的调度](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L24-L43) · [客户端 RPC](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Public/Player/GDPlayerController.h#L31-L35)
+## 拆解两端的五秒倒计时
 
-下面摘取调度的两行，换行和中文注释用于阅读。这里的 `FTimerHandle` 是局部变量，函数返回后计时器仍由 Timer Manager 管理。局部句柄带来的限制是此函数之外的逻辑难以通过这个句柄取消该次请求。
+在 GASDocumentation 的 `AGASDocumentationGameMode::HeroDied` 函数中，服务器首先让阵亡玩家的控制器接管旁观 Pawn，随后将该控制器作为参数绑定到 `RespawnHero` 回调上，并依据 `RespawnDelay` 设定延迟执行；与此同时，代码会另行向该角色所属的 PlayerController 发送倒计时时长。由于 GameMode 只驻留在服务器上，而界面刷新由客户端收到 RPC 后触发，网络传输耗时直接导致这两个「五秒」未必从同一瞬间起步。该项目的头文件注释也明确提示了这一误差。[HeroDied 的调度](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L24-L43) · [客户端 RPC](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/Public/Player/GDPlayerController.h#L31-L35)
+
+下面的代码片段展示了服务器端的调度逻辑（为便于阅读进行了换行并补充了中文注释）。需要注意的是，这里的 `FTimerHandle` 仅声明为局部变量；虽然函数返回后 Timer Manager 依然会正常管理该计时器，但局部句柄意味着函数外部的其他逻辑很难通过它中途取消这次重生请求。
 
 ```cpp
 // 把要重生的 Controller 一起交给延迟回调。
@@ -28,18 +30,22 @@ GetWorldTimerManager().SetTimer(
     RespawnTimerHandle, RespawnDelegate, RespawnDelay, false);
 ```
 
+
+
 ## 设为五毫秒，能获得多细的时间精度
 
-Looman 指出，世界的 Timer Manager 在游戏线程的 PostPhysics 和 PostUpdateWork 之间更新。假设游戏持续以 60 帧运行，一帧约为 16.7 毫秒。一个循环间隔为 5 毫秒的计时器，在一次更新里可能连续调用数次。记录日志会发现它们共享同一个帧号，屏幕没有在这些回调之间刷新。如果某个依赖者在该帧更早的 Tick Group 已经读完位置，计时器稍后改写的值也只能等它下次读取。[Looman 的 Tick 时序、高频计时器和帧耗时讨论](https://tomlooman.com/unreal-engine-cpp-timers/)
+仅仅缩小计时器间隔并不能突破引擎帧率的物理边界。Looman 指出，世界的 Timer Manager 在游戏线程的 PostPhysics 与 PostUpdateWork 阶段之间执行更新。假设游戏稳定运行在 60 帧，单帧耗时约为 16.7 毫秒；此时若设置一个间隔 5 毫秒的循环计时器，它在单次帧更新中就可能被连续触发多次。查阅日志会发现这些回调共享完全相同的帧号，屏幕画面在它们之间并不会刷新。另一方面，如果某个依赖方在当前帧更早的 Tick Group 中已经读取过位置数据，计时器在稍后阶段改写的值也只能等到下一帧读取时才能生效。[Looman 的 Tick 时序、高频计时器和帧耗时讨论](https://tomlooman.com/unreal-engine-cpp-timers/)
 
-源文列出 UE 5.4 起的 `bMaxOncePerFrame`，可以限制循环计时器每帧最多调用一次。本例项目声明 UE 5.3，应用时要区分版本。限制回调次数也会改变玩法语义。跳过三次相同的文本刷新通常没关系，跳过三个按规则结算的步进可能会少算资源。若服务端必须补足步数，要明确累计时间、步长和允许的补算上限。若在某帧一次性更新大量对象造成尖峰，仅把工作移进 Timer 仍会留下尖峰，可按帧分摊允许延后的工作，再测最慢帧。[教程的版本说明](https://tomlooman.com/unreal-engine-cpp-timers/) · [样例的引擎版本](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/GASDocumentation.uproject#L3)
+针对高频回调堆积，资料中提到 UE 5.4 引入了 `bMaxOncePerFrame` 选项，可用于限制循环计时器每帧最多触发一次；由于本例项目基于 UE 5.3，开发者在移植或应用时必须注意版本差异。 [教程的版本说明](https://tomlooman.com/unreal-engine-cpp-timers/) · [样例的引擎版本](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/GASDocumentation.uproject#L3)更重要的是，强行限制回调次数会改变玩法层面的语义：跳过三次重复的 UI 文本刷新通常无关紧要，但若跳过三次按固定规则结算的逻辑步进，就可能导致资源漏算。若服务端业务必须补足步数，代码就应当明确维护累计时间、固定步长以及允许的补算上限。此外，如果某帧因集中更新大量对象而产生性能尖峰，单纯把任务塞进 Timer 依然会在到期帧留下尖峰；更稳妥的做法是将允许延后的计算按帧分摊，并重新测量最慢帧耗时。
 
-## 让重建的界面继续倒数
+<span id="让重建的界面继续倒数" aria-hidden="true"></span>
 
-如果玩家在等待第三秒才打开 HUD，它需要能查询当前等待状态和剩余时间。可以让服务器保存截止时刻，把触发玩法和刷新文本分别交给两端。
+## 用服务器截止时刻对齐界面与重生
 
-1. 服务器开始等待时，在可复制给拥有者的玩家状态中写入「等待中」和服务器世界时间的截止值，并安排原有一次性 Timer。由服务器完成重生、撤销等待状态。这允许 HUD 在重生倒计时中途创建后仍能读到当前状态。
-2. 客户端拿到该状态时立即刷新，在等待期间按显示精度重新取样。下面是显示整数秒的示例，调用前已确认 GameState 可用。首次创建 HUD 和复制通知走同一个刷新函数。
+设想玩家在死亡等待的第三秒才打开 HUD，此时界面必须能直接查到当前是否处于等待状态以及还剩多少秒。要彻底消除传输起点不同步与中途重建界面丢失进度的问题，应当让服务器保存统一的截止时刻，把触发重生的玩法逻辑与刷新倒计时的显示逻辑解耦。
+
+* **服务端写入状态并把控玩法：** 服务器开始等待时，在可复制给拥有者的玩家状态中写入「等待中」标记与服务器世界时间下的截止时刻，同时照常安排一次性 Timer。最终由服务器到期执行重生并撤销等待状态。这样即便 HUD 在倒计时中途才创建，也能立刻读取到准确进度。
+* **客户端按世界时间重采样：** 客户端收到状态复制通知时立即刷新一次界面，并在等待期间按自身的显示精度重新计算剩余时长。下面的示例展示了如何计算整数秒（调用前已确保 GameState 有效），且首次创建 HUD 与后续收到复制通知均可复用同一个刷新函数。
 
 ```cpp
 // 截止值和当前值都在服务器世界时间的坐标系中。
@@ -49,11 +55,23 @@ const double Remaining = FMath::Max(0.0, RespawnEndsAt - Now);
 const int32 DisplaySeconds = FMath::CeilToInt(Remaining);
 ```
 
-3. 把显示零秒和玩法重生分别处理。服务器尚未确认完成时，界面可以显示「等待进入」。暂停、时间膨胀和跨地图旅行时要先决定规则使用模拟时间还是真实时间。上例采用世界模拟时间，在同一世界内对齐服务器与客户端。[Epic 的 Game State 时钟说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine)
-4. 若支持等待期间取消、离线或重新分配角色，为每名玩家保存句柄，在对应退出路径清理，回调再验证目标控制器和这次等待是否仍有效。绑定对象是 GameMode，作为参数传入的 Controller 有自己的生命周期。界面的显示刷新计时器也应在状态结束或界面释放时清理。
+将显示逻辑与玩法触发拆开后，界面状态流转和资源清理也需要配套完善：
 
-写实验日志时，把安排重生的服务端时间、客户端接收时间和回调真正执行的帧号分成三列。人工延迟增加后若主要改变第一列与第二列之间的差，就先检查传输与显示依据。若同一次更新里出现多次短周期回调，再看帧内计时器调度。这样能避免把所有偏差都归到 Timer 的设定值上。
+* **区分零秒显示与正式复活：** 把倒计时归零和角色真正重生当作两个独立状态处理。当客户端显示已到零秒但服务器尚未确认重生完成时，界面可以过渡显示「等待进入」。同时，一旦涉及游戏暂停、时间膨胀或跨地图旅行，团队必须先明确规则究竟依据模拟时间还是真实时间；上述代码采用世界模拟时间，从而在同一世界内对齐服务器与客户端的时钟。[Epic 的 Game State 时钟说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine)
+* **管好控制器生命周期与清理路径：** 如果玩法支持在等待期间取消重生、玩家中途离线或重新分配角色，就应当为每名玩家单独保存句柄，并在对应的退出路径及时清理；回调真正执行时，还需再次校验目标控制器以及当次等待状态是否依然有效，因为绑定对象是 GameMode，而作为参数传入的 Controller 拥有独立的生命周期。同样，客户端负责刷新界面的显示计时器也必须在等待结束或界面销毁时清理干净。
+
+
 
 ## 怎样复现并定位误差
 
-开一个独立服务端与一个客户端，分别记录服务器设定截止值、客户端收到状态、客户端数字归零和服务器开始重生四个时刻。客户端记录同步的服务器世界时间，同时保留本机帧号以辨认同帧多次回调。依次测试正常网络、增加延迟、等待中关闭再打开 HUD。若 HUD 总从五开始，查是否只消费了一次性时长消息。若数字正确、重生仍晚一帧，查服务器到期帧和实际执行阶段。开发构建可用 `listtimers` 查看当前计时器，再用单位为秒的 `TimerManager.DumpTimerLogsThreshold` 筛选耗时回调。这是一组复现实验，具体误差需从两端运行记录中取得。[Looman 的调试方法](https://tomlooman.com/unreal-engine-cpp-timers/)
+在整理实验日志时，建议把「服务器安排重生的时刻」「客户端收到状态的时间」以及「回调实际执行的帧号」拆成三列独立记录。如果人为增加网络延迟后，主要拉大的是第一列与第二列的差值，就应优先排查网络传输与显示所依据的时钟源；如果单次帧更新内集中出现多次短周期回调，再重点检查帧内计时器调度。这种分列对比能有效避免把所有时间偏差都盲目归咎于 Timer 的设定值。
+
+要系统复现并定位这类误差，可以启动一个独立服务端与一个客户端，完整抓取四个关键时间节点：服务器设定截止值、客户端收到状态、客户端显示数字归零，以及服务器正式开始重生。记录时，客户端应保存同步过来的服务器世界时间，同时附带本机帧号以便辨认同帧内的多次回调。
+
+测试建议依次覆盖三种场景：正常网络环境、人为增加网络延迟，以及在等待中途关闭再重新打开 HUD。观察结果时可按以下线索逐步排查：
+
+* 若重新打开后的 HUD 总是重新从 5 开始倒数，检查客户端是否只消费了一次性的时长通知，而未读取持续同步的截止状态。
+* 若倒计时数字表现准确，但角色重生依然稳定晚了一帧，重点核查服务器的到期帧号与游戏线程的实际执行阶段。
+* 在开发构建中，可利用控制台命令 `listtimers` 查看当前活跃的计时器列表，再配合单位为秒的 `TimerManager.DumpTimerLogsThreshold` 筛选出耗时过高的回调函数。 [Looman 的调试方法](https://tomlooman.com/unreal-engine-cpp-timers/)
+
+以上是一套用于定位误差的复现实验方法，具体的毫秒级偏差数值仍需结合两端实际运行记录来测算。
