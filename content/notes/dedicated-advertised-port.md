@@ -11,22 +11,27 @@ related: []
 sources: [{"label":"解析覆盖端口的命令行开关","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L53-L70"},{"label":"默认端口与对外登记","url":"https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L110-L119"},{"label":"Stephen Ulibarri · 课程公开目录","url":"https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"}]
 ---
 
-同一台机器上运行两个测试实例，两个日志都写了“准备就绪”。客户端拿到的连接信息却指向同一处。可以把问题拆为三个事实：引擎打算监听哪个端口、该进程实际监听哪个端口、托管服务登记了哪个端口。
+在同一台机器上同时拉起两个测试服务器实例，两份日志都打印出“准备就绪”，客户端收到的连接信息却把人送进同一个房间。排查这类问题时，先把目光拆成三笔账：引擎打算监听哪个端口、进程实际打开了哪个监听端口、托管服务最终登记了哪个端口。
 
-这里的端口属于进程与托管服务之间交接的配置。游戏进程接收连接时使用本机已打开的监听端口；托管服务把登记的端口作为连接信息的一部分提供出去。这两个数通常应该配对，但相等与否需要各取一份真实值来比较，不能只看启动命令抄写的数字。
+端口在这里横跨游戏进程与托管服务之间的交接边界。玩家连入时走的是进程本机真正打开的监听端口，而托管服务对外下发的是它登记下来的端口。两者正常情况下应当对应，但不能只盯着启动命令行里的数字抄一遍，而是要分别取出两边的真实结果做比对。
 
-## 默认值如何被覆盖？
+<span id="默认值如何被覆盖" aria-hidden="true"></span>
+## 默认值覆盖与进程登记的边界
 
-代码先从 FURL 配置取得默认端口，再遍历解析出的命令行开关，以等号分割键和值；键名不区分大小写，找到 port 后转换为整数并立即返回。随后将结果放进 ProcessParameters 并调用 ProcessReady。未找到开关时保留默认值。若同一键出现多次，按当前遍历顺序采用首个匹配项。[解析覆盖端口的命令行开关](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L53-L70) [默认端口与对外登记](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L110-L119)
+这段示例先从 FURL 配置读取默认端口，随后遍历解析出的命令行开关并按等号拆出键和值。键名比较不区分大小写，一旦命中 port 就转成整数并立刻返回，随后把结果填入 ProcessParameters 并调用 ProcessReady；没有匹配到开关时保留默认值，同一键重复出现时则按当前遍历顺序取第一个匹配项。 [解析覆盖端口的命令行开关](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L53-L70)
 
-这段代码负责计算并登记数值，没有检查进程实际绑定的端口，也没有在转换后验证范围。配置校验可以明确要求单一有效值，并在失败时给出启动错误；这种行为比静默使用错误地址更方便查到是哪一份启动配置有问题。
+这条路径只负责算出数值并完成登记，既不会去核对进程实际绑定的端口，也不会在转换后检查数值范围。 [默认端口与对外登记](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/Private/Game/ShooterGameMode.cpp#L110-L119)若在启动阶段加入配置校验，要求只接受单一有效值并在异常时直接报出启动错误，往往比静默沿用错误地址更容易定位是哪一份启动配置出了岔子。
 
-做双实例验收时，给每条日志附加同一套实例标识，分别记录配置值、绑定结果、登记值。即使两个进程的日志都出现了就绪字样，服务也可能收到其中一个实例的错误登记。以实际监听和登记作为检查点，更容易分辨问题发生在引擎绑定端还是配置转交端。
+双实例联调时，建议给每条日志带上同一套实例标识，把解析出的配置值、本机绑定结果和托管服务登记值分开记下来。哪怕两个实例的日志都走到了就绪提示，登记端仍可能拿到其中一个实例偏掉的数字；以实际监听和登记作为检查点，更容易判断偏差出在引擎绑定还是配置转交。
 
-## 把例子写在一张对照表里
+<span id="把例子写在一张对照表里" aria-hidden="true"></span>
+## 三种对照场景与核查顺序
 
-比较无覆盖值、大小写不同的键名、互不相同的两个实例配置。每次只记录本机监听值和平台登记值，无需尝试连接其他系统。若两边数字不同，应沿配置到登记的路径查；若一致，再检查分配给客户端的是不是本次测试的那个游戏会话。
+排查时可以对比三组常见情况：没有覆盖值、命令行键名大小写不同，以及两个实例各自配置了不同的覆盖值。每轮测试只记录本机监听端口和平台登记端口，不需要顺手去连其他系统。
 
-## 对读位置
+如果两边数字对不上，就顺着配置到登记的链路往回查；如果两边数字一致，再核对分给客户端的是不是当前这局对应的游戏会话。
 
-课程字幕定位到第 04 章第 006 节 08:38 的命令行端口解析、第 007 节 03:41 的进程登记。源码链接固定在 Shuyang Xing 的个人学习提交 79b3193。
+<span id="对读位置" aria-hidden="true"></span>
+## 课程定位与源码参考
+
+查对讲解节奏时，命令行端口解析对应课程第 04 章第 006 节 08:38，进程登记对应第 007 节 03:41；源码对照点位于 Shuyang Xing 的个人学习提交 79b3193。

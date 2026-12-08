@@ -1,5 +1,5 @@
 ---
-title: "Why does a GameLift server that compiles and links fail to launch on another machine?"
+title: "Why Does GameLift Link on the Build Machine Yet Fail to Start on Another Machine?"
 subtitle: "The Windows import library, delay-load declaration and runtime dependency each solve a different part of SDK delivery."
 kind: "课程对读"
 group: "Dedicated Servers · 运行依赖"
@@ -11,18 +11,24 @@ related: []
 sources: [{"label": "Selecting the platform SDK directory", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L47"}, {"label": "Win64 linking, delay loading and staging rules", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L50-L60"}, {"label": "Declaring the SDK module dependency", "url": "https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/FPSTemplate.Build.cs#L6-L14"}, {"label": "Stephen Ulibarri's public course outline", "url": "https://www.udemy.com/course/unreal-engine-5-dedicated-servers-with-aws-and-gamelift/"}]
 ---
 
-A successful link tells you that the linker found the required symbols on the build machine. If another machine fails when first using the SDK, investigate whether its runtime loader can find the packaged binaries.
+When a server build links cleanly on a development machine but fails with a missing library on another machine when first invoking the SDK, the bottleneck usually shifts from compile-time symbol resolution to runtime loader resolution. A successful link only confirms that the linker found the required symbols during build; it does not guarantee that the target machine can locate every packaged runtime binary.
 
-## Read the three build declarations
+<span id="read-the-three-build-declarations" aria-hidden="true"></span>
 
-The game module depends on `GameLiftServerSDK`. The bundled Win64 rules add an import library for linking, name a DLL for delayed loading, and register its path in `RuntimeDependencies` so the build can stage the DLL for distribution. The Linux branch selects its own platform directory and shared library. [Selecting the platform SDK directory](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L47) · [Win64 linking, delay loading and staging rules](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L50-L60) · [Declaring the SDK module dependency](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/FPSTemplate.Build.cs#L6-L14)
+## Separating the Three Build Declarations and Directory Checks
 
-The rules test whether a platform SDK directory exists. That alone cannot verify every binary inside it, its version, or its transitive dependencies. The OpenSSL lesson is another reason to check the dependencies of the actual packaged build. A development machine's search path can conceal a missing library.
+To diagnose cross-machine startup failures, separate what the three related build declarations actually control before trusting a directory check. The game module declares a dependency on `GameLiftServerSDK` [Declaring the SDK module dependency](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Source/FPSTemplate/FPSTemplate.Build.cs#L6-L14), while the bundled `Win64` rules add an import library for linking, specify a DLL for delayed loading, and register the concrete DLL path in `RuntimeDependencies`. The first two shape linking and load timing, whereas `RuntimeDependencies` directs the build pipeline to stage that binary for runtime distribution. [Win64 linking, delay loading and staging rules](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L50-L60) On the `Linux` branch, use the matching shared library and platform directory rather than carrying over `Win64` path assumptions. [Selecting the platform SDK directory](https://github.com/X-Believer/Learning_DedicateServer/blob/79b31936478d57482efee72c6cee0d6e1a8f5b91/Plugins/GameLiftPlugin/Source/GameLiftServer/Source/GameLiftServerSDK/GameLiftServerSDK.Build.cs#L32-L47)
 
-## Reproduce the handoff environment
+Build rules often check whether a platform SDK directory exists to decide if the SDK is available. Existence of that directory alone does not verify every binary inside it, its version, or its transitive dependencies. The `OpenSSL` lesson in chapter 4 is another reminder to inspect the dependencies of the actual packaged build rather than letting a development machine's search path or environment mask a missing library.
 
-Keep the successful build log, then try the same package in a clean test environment. Distinguish failure at process startup from failure at first SDK initialization. Record the first missing module and compare the archive contents with the build-rule paths. If exactly the same package works only where the development SDK is installed, look for a missing runtime dependency before rebuilding identical sources.
+<span id="reproduce-the-handoff-environment" aria-hidden="true"></span>
 
-## Where to follow along
+## Using a Clean Environment to Separate Packaging From Linking
 
-See chapter 2, lesson 12 at 01:53 on building the SDK, lesson 13 at 06:10 on integration, and chapter 4, lesson 9 at 03:14 on runtime libraries. The source links point to Shuyang Xing’s learning commit `79b3193`.
+Keep the build log from a successful link, and test the exact same package in a clean environment without the development SDK installed. Note whether failure happens at process startup or during initial SDK setup, capture the first missing module name, and compare the archive contents against the relative paths in the build rules. When an identical build artifact runs only on a machine with the development SDK installed, look first for a runtime dependency left out of distribution instead of rebuilding unchanged sources.
+
+<span id="where-to-follow-along" aria-hidden="true"></span>
+
+## Lesson Timestamps and Source Reference
+
+For step-by-step context, the lesson timestamps point to chapter 2, lesson 12 at `01:53` for building the SDK, lesson 13 at `06:10` for plugin integration, and chapter 4, lesson 9 at `03:14` for runtime libraries. Source references correspond to Shuyang Xing's learning commit `79b3193`.
