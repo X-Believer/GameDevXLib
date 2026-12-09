@@ -1,5 +1,5 @@
 ---
-title: "Interface Division in Twilight Princess and Phantom Hourglass: When the Pointer Meets the Control Stick"
+title: "Why Did the Camera Turn When Players Only Wanted to Use an Item? Wii Controls in Twilight Princess"
 subtitle: "Eiji Aonuma compares two touch-screen prototypes and the Twilight Princess Wii controls that made some players turn the camera unintentionally."
 kind: "GDC 精读"
 group: "GDC 2007"
@@ -12,58 +12,42 @@ related: ["gdc-2014-camera-mistakes", "ue53-input-contexts", "design-blockout-pl
 sources: [{"label": "GDC Vault session and original recording", "url": "https://www.gdcvault.com/play/753/Reflections-of"}, {"label": "Nintendo World Report's 15-part transcript of the live English interpretation", "url": "https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation"}, {"label": "Nintendo's Wii Twilight Princess manual, PDF p. 2, printed p. 4", "url": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/Wii_Legend_of_Zelda_Twilight_Princess#page=2"}]
 ---
 
-At the 2007 Game Developers Conference (GDC 2007), Zelda series producer Eiji Aonuma delivered a talk in Japanese titled "Reflections of Zelda." Chronicler Aaron Kaluszka compiled the presentation into 15 sections based on the live English simultaneous interpretation, alongside the official conference audio recording. Reading through this firsthand account, what stands out most is not a single technological breakthrough, but how the development team eliminated player confusion by dividing task boundaries when adapting to new hardware inputs. [GDC session and recording](https://www.gdcvault.com/play/753/Reflections-of) · [Transcript and language note](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation)
+At E3 2006, some players switched to first-person item use and watched the camera turn away even though the Wii Remote pointer was being read accurately. Looking back at the change, Eiji Aonuma noted a detail that is easy to overlook: during third-person exploration, players had no reason to track where their pointer was aimed, yet the moment they entered first-person item view, that same coordinate took on a new meaning [Section 9, E3 feedback](https://www.nintendoworldreport.com/feature/13093/eiji-aonumas-gdc-2007-presentation-e3-2006-lesson). [Section 10, switching modes](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
+
+This article reads Eiji Aonuma's GDC 2007 session *Reflections of Zelda* (archived on GDC Vault) across all 15 sections transcribed from live English interpretation by *Nintendo World Report* reporter Aaron Kaluszka, spanning from *The Wind Waker* to the *Phantom Hourglass* trailer. Aonuma spoke in Japanese, descriptions of onstage demonstrations follow the transcribed interpretation, and a full session recording is separately available [GDC session and recording](https://www.gdcvault.com/play/753/Reflections-of). [Transcript and language note](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation)
 
 <figure class="archive-photo">
   <img src="../../labs/archive-photos/aonuma-gdc-2007.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Eiji Aonuma at GDC 2007">
   <figcaption>Eiji Aonuma at the 2007 conference, the same edition as the Zelda talk discussed in this article.<br>Rich Lem (image correction by Wilfredor) · CC BY 2.0 · Resized proportionally and encoded as WebP<br><a href="https://commons.wikimedia.org/wiki/File:Eiji_Aonuma.jpg">Source photo</a> · <a href="https://creativecommons.org/licenses/by/2.0/">License</a></figcaption>
 </figure>
 
-<span id="edge-pointer-ambiguity-moving-camera-vs-handing-horizontal-turn-to-the-stick" aria-hidden="true"></span>
+<span id="which-object-does-the-player-mean-to-touch" aria-hidden="true"></span>
+## Direct Manipulation Starts with Matching Object and Task
+
+After *The Wind Waker*, the team split between a realistic console *Zelda* and DS experiments. An early DS prototype showed the hardware could render the world and the stylus could move the character on a map, yet those capabilities were split across screens while the player's eyes followed Link above and their hand moved his map icon below. Moving the 3D view to the touch screen let players tap objects or characters directly, draw boomerang paths, and annotate the map so stylus input matched their immediate intent. [Section 4, two DS prototypes](https://www.nintendoworldreport.com/feature/13088/eiji-aonumas-gdc-2007-presentation-zelda-ds-prototype)
+
+A map can still serve direct control when the task calls for it. In *Phantom Hourglass* two-player mode, the defender plotted routes for three Phantoms on the map, whereas the attacker carrying a gem saw Phantom positions at reduced speed and could drop the gem for faster movement while losing that information. Tapping characters and drawing routes both work as direct manipulation when the manipulated object fits what the player is trying to do. [Section 13, attack and defense on the map](https://www.nintendoworldreport.com/feature/13097/eiji-aonumas-gdc-2007-presentation-zelda-ds-wi-fi-multiplayer)
 
 <span id="did-the-pointer-at-the-edge-mean-look-there-or-turn" aria-hidden="true"></span>
+## Edge Pointer Ambiguity: Moving Camera vs. Handing Horizontal Turn to the Stick
 
-## 1. The Pointer's Blind Spot: Splitting Camera Control After E3 2006
+The initial Wii item view kept the camera steady inside a central circle and rotated it when the pointer crossed outside. A designer testing camera rotation knew they were steering, whereas a player switching from exploration might already have been pointing far right while only trying to aim, turning the same coordinate into conflicting signals. [Section 8, circular aiming region](https://www.nintendoworldreport.com/feature/13092/eiji-aonumas-gdc-2007-presentation-the-first-attempt-at-wii-control)
 
-The story begins with feedback following the E3 2006 playable demo. The development team uncovered a tricky camera issue in the Wii version of Twilight Princess: during everyday exploration and movement, players generally did not need to pay attention to where the pointer was resting on the screen. However, the moment they switched into a first-person item view, the camera immediately snapped to follow the pointer's current orientation. If the pointer happened to be sitting inside a camera-turning zone at the exact moment of switching, the view would unexpectedly lurch to the side. [Section 9, E3 feedback](https://www.nintendoworldreport.com/feature/13093/eiji-aonumas-gdc-2007-presentation-e3-2006-lesson) · [Section 10, switching modes](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
+> Slower rotation or a larger dead zone reduced some surprises while preserving the same ambiguity at the edge. [Section 10, tuning attempts](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
 
-In the initial prototype, the team defined a circular zone in the center of the screen: keeping the pointer inside the circle held the camera still, while moving it outside rotated the camera in that direction. [Section 8, circular aiming region](https://www.nintendoworldreport.com/feature/13092/eiji-aonumas-gdc-2007-presentation-the-first-attempt-at-wii-control) After spotting the sudden shift upon switching views, the team did experiment with adjusting the rotation speed and the size of the dead zone, yet no amount of tuning could eliminate the disorientation caused at the moment of transition. [Section 10, tuning attempts](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
-
-Ultimately, rather than forcing a pointer-only solution, the team made a clean division of labor: horizontal camera rotation was handed back to the left-hand Control Stick, while the pointer retained vertical aim control. Additionally, when the pointer moved outside the sensor's detection range, an on-screen prompt appeared, and control only resumed once the pointer re-entered the active area. Aonuma noted in his talk that games played predominantly in first-person could still explore pointer-only camera rotation, whereas The Legend of Zelda frequently alternates between third-person exploration and first-person aiming—a rhythm that imposes very different input constraints. [Section 10, revised controls](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
-
-<span id="direct-manipulation-starts-with-matching-object-and-task" aria-hidden="true"></span>
-
-<span id="which-object-does-the-player-mean-to-touch" aria-hidden="true"></span>
-
-## 2. Touch Intuition: Screen Shifting and Asymmetric Play in Phantom Hourglass
-
-The same principle of matching interfaces to specific tasks shaped the evolution of the Nintendo DS title Phantom Hourglass. In its earliest prototype, the game displayed a map on the bottom screen, using touch inputs there to control Link on the top screen. Recognizing that this split focus felt unnatural, the team moved the 3D game world directly onto the bottom screen, enabling players to tap characters directly, draw flight paths for the boomerang, and jot notes onto the map. [Section 4, two DS prototypes](https://www.nintendoworldreport.com/feature/13088/eiji-aonumas-gdc-2007-presentation-zelda-ds-prototype)
-
-In multiplayer mode, this interface-driven design evolved into an asymmetric game of information and mobility: the defender could draw patrol routes directly on the map for three Phantoms, while the attacker carrying a Force Gem could see the Phantoms' locations at the cost of reduced movement speed—dropping the gem restored faster movement, but immediately stripped away that positional intel. [Section 13, attack and defense on the map](https://www.nintendoworldreport.com/feature/13097/eiji-aonumas-gdc-2007-presentation-zelda-ds-wi-fi-multiplayer)
-
-Reading Twilight Princess alongside Phantom Hourglass reveals a shared design philosophy: different tasks carry different operational priorities and therefore call for different interfaces. Forcing a single input method to handle every job inevitably compromises the experience.
-
-<span id="input-split-and-playtest-notes-hold-and-release-feel-and-post-handoff-play" aria-hidden="true"></span>
+The revised setup assigned horizontal camera rotation to the stick while keeping vertical aiming on the pointer, and displayed a message when pointer tracking was lost until input resumed upon return. That separated an edge coordinate used for aiming from a lost pointer signal. Aonuma still saw room for pointer-driven camera turns in a game played strictly in first person, while *Twilight Princess* needed to protect continuity across view switches. [Section 10, revised controls](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
 
 <span id="selecting-an-item-and-using-it-need-different-gestures" aria-hidden="true"></span>
+## Input Split and Playtest Notes: Hold-and-Release Feel and Post-Handoff Play
 
-## 3. Button Trade-offs and a Living Room Observation
+Early builds mapped item actions to left, right, and down on the D-pad, where holding and releasing for many items risked brushing adjacent directions with the thumb. Switching to a toggle would have avoided holding but sacrificed control over release timing, so the team had those three directions assign an item to B, which handled use and release—displacing B's prior function and requiring broader button changes, as reflected in the final manual's bottom-right diagram where three D-pad directions swap items, B uses the active item, and Up keeps a separate role [Section 10, item controls](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls) [Section 11, remapping other actions](https://www.nintendoworldreport.com/feature/13095/eiji-aonumas-gdc-2007-presentation-sword-controls). [Nintendo manual, PDF p. 2](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/Wii_Legend_of_Zelda_Twilight_Princess#page=2)
 
-Returning to the control details of Twilight Princess, early builds mapped items directly to left, right, and down on the D-pad. In practice, pressing and holding a direction to ready an item and then releasing it frequently caused players to accidentally trigger an adjacent direction. The team weighed changing items to a toggle behavior, but worried that doing so would ruin the tactile feel of holding and releasing. The final solution had left, right, and down on the D-pad simply assign the selected item to the B button, leaving the distinct, isolated B button to handle the press-and-release action (while up on the D-pad served a separate function). Inevitably, this change crowded out the function B had originally held. [Section 10, item controls](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls) · [Section 11, remapping other actions](https://www.nintendoworldreport.com/feature/13095/eiji-aonumas-gdc-2007-presentation-sword-controls) · [Nintendo manual, PDF p. 2](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/Wii_Legend_of_Zelda_Twilight_Princess#page=2)
-
-Aonuma also shared a personal observation from his own living room: his son learned to fish and call the hawk in the opening village, happily enjoying the low-stakes interactions, but grew scared to continue once monsters appeared. [Section 14, the family playtest](https://www.nintendoworldreport.com/feature/13098/eiji-aonumas-gdc-2007-presentation-a-personal-story) His mother then took over the controller while the son stayed beside her offering advice. While this remains a single family's observation, it illustrates how approachable controls can lower barriers to entry and invite shared participation across the household. [Section 15, participating as a spectator](https://www.nintendoworldreport.com/feature/13099/eiji-aonumas-gdc-2007-presentation-a-shocking-scene-and-the-phantom-hourglass-trailer)
-
-<span id="paper-model-and-reproduction-sketch-how-four-trials-average-to-zero" aria-hidden="true"></span>
+Aonuma also shared his family playing: his son learned to fish and call the hawk in the village while fearing monsters, and later his mother took the controller while the boy offered suggestions. One family's habits do not generalize to all players, though they highlight checking what happens after handing off a controller, since someone who stops holding it can remain actively engaged [Section 14, the family playtest](https://www.nintendoworldreport.com/feature/13098/eiji-aonumas-gdc-2007-presentation-a-personal-story). [Section 15, participating as a spectator](https://www.nintendoworldreport.com/feature/13099/eiji-aonumas-gdc-2007-presentation-a-shocking-scene-and-the-phantom-hourglass-trailer)
 
 <span id="how-can-four-view-changes-average-zero-and-still-go-wrong-twice" aria-hidden="true"></span>
+## Paper Model and Reproduction Sketch: How Four Trials Average to Zero
 
-## 4. Paper Exercise: When View Switching Hits a Rotation Threshold
-
-To illustrate why the early circular zone in Twilight Princess caused unintended camera shifts upon switching views, we ran a simplified paper calculation (note: these are hypothetical model parameters created for this exercise, not actual Wii hardware values).
-
-In this paper model, we set the horizontal pointer range `x` to `±1`, assume vertical input is fixed at zero, the Control Stick is centered, and the player has no intention of turning the camera when entering the first-person scope view. We define that the camera rotates only when `|x|` is strictly greater than a given threshold, turning in that direction at 30 degrees per second for 0.2 seconds (producing a 6-degree unintended turn).
-
-Consider four view-switching attempts with zero intent to turn, where the pointer's horizontal position `x` at the moment of entry is `−0.92`, `+0.84`, `+0.78`, and `+0.15`:
+To examine edge-triggered drift in isolation, we built a paper exercise where a player opens a viewing scope to read a sign without intending to turn, the stick is centered, vertical pointer position stays at zero, and horizontal `x` spans from −1 to +1. Prototype A rotates 30° per second toward an edge whenever `|x| > 0.80` and holds the pose for 0.2 seconds to measure initial yaw drift; the table below compares thresholds `0.80` and `0.90` against stick-only horizontal rotation (Prototype B) across four shared starting positions, using exercise figures.
 
 | Initial x | A at 0.80 | A at 0.90 | B, stick only |
 | --- | ---: | ---: | ---: |
@@ -72,12 +56,6 @@ Consider four view-switching attempts with zero intent to turn, where the pointe
 | +0.78 | 0° | 0° | 0° |
 | +0.15 | 0° | 0° | 0° |
 
-*The mean absolute turn is measured from the intended 0° turn, using all four trials.*
+Under Prototype A at `0.80`, the first two transitions produce `30°/s × 0.2 s = 6°` turns in opposite directions, yielding a signed four-trial average of `0°` despite two unwanted turns and a mean absolute rotation of `3°`; raising the threshold to `0.90` leaves one unwanted turn and a `1.5°` mean absolute value. Prototype B stays at `0°` across all four centered-stick cases but requires players who want to turn horizontally to discover the stick control.
 
-At a threshold of 0.80: Both `−0.92` and `+0.84` exceed the boundary, resulting in angle changes of `−6`, `+6`, `0`, and `0` degrees. Although the signed mean cancels out to `0` degrees, two unintended turns still occur, yielding a mean absolute deviation of 3 degrees.
-
-At a threshold of 0.90: Only `−0.92` crosses the boundary, reducing unintended turns to one and lowering the mean absolute deviation to 1.5 degrees, though the sudden jerk is still not completely eliminated.
-
-When horizontal rotation is assigned strictly to the Control Stick: With the stick centered, all four transitions produce `0` degrees of horizontal shift—the trade-off being that players must know to use the Control Stick whenever they actively want to pan the camera.
-
-These figures have been calculated and verified by hand. For a future conceptual test in Unreal Engine (UE), our planned setup would involve walking a third-person character up to a signpost, using a mouse to simulate an absolute pointer, opening the scope view, and logging the pre-switch `x` value, the angle at the exact moment of entry, and the angle 0.2 seconds later, before testing how smoothly active camera panning follows.
+As an Unreal exercise, walk a third-person character up to a sign, simulate an absolute pointer with the mouse, open the scope, and log the prior normalized pointer coordinate, entry yaw, and yaw 0.2 seconds later with no further input, followed by a task to turn deliberately toward another sign to observe how players find horizontal control. The table calculations have been independently checked, and the Unreal setup is offered as a reader experiment.

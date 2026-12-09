@@ -1,5 +1,5 @@
 ---
-title: "从《黄昏公主》与《幻影沙漏》看任天堂的界面分工：当指针遇见摇杆"
+title: "玩家只想用道具，镜头为什么自己转了？《黄昏公主》的 Wii 操作改版"
 subtitle: "读青沼英二在 GDC 2007 的回顾，对照《幻影沙漏》的触屏原型，算出一组看似平均无误的镜头偏转。"
 kind: "GDC 精读"
 group: "GDC 2007"
@@ -18,58 +18,42 @@ sources:
     url: "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/Wii_Legend_of_Zelda_Twilight_Princess#page=2"
 ---
 
-在 2007 年游戏开发者大会（GDC 2007）上，塞尔达系列制作人青沼英二以日语发表了题为《Reflections of Zelda》的演讲，记录者 Aaron Kaluszka 根据现场英语同传将其整理为 15 节笔记，大会官方也留有现场录音。通读这份一手记录，最打动人的不是某项技术突破，而是开发团队在面对新硬件输入方式时，如何通过拆解任务边界来消除玩家的操作困惑。 [大会场次与录音](https://www.gdcvault.com/play/753/Reflections-of) · [转录与语言说明](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation)
+E3 2006 试玩现场出现过这样一幕：部分玩家刚切到第一人称使用道具，视角就朝一侧偏转。Wii 遥控器的指针坐标本身被正确读取，玩家却一时没弄清自己触发了什么。青沼英二回顾这段调整时点出一个常被忽略的前提：在第三人称探索状态下，玩家原本不必在意遥控器正指着哪里；一旦切入第一人称道具视角，同一组指针坐标却突然被赋予了新的解释规则 [转录第 9 节，展会反馈](https://www.nintendoworldreport.com/feature/13093/eiji-aonumas-gdc-2007-presentation-e3-2006-lesson)。 [第 10 节，切换时发生了什么](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
+
+本文基于 GDC 2007 青沼英二所作演讲 *Reflections of Zelda*（GDC Vault 收录）的资料整理，对照 Nintendo World Report 记者 Aaron Kaluszka 按现场英语同传记录的全部 15 个章节，范围涵盖从《风之杖》到《幻影沙漏》预告片。青沼本人以日语发言，文中涉及的舞台演示描述来自同传转录记录，大会亦另存有全场录音 [大会场次与录音](https://www.gdcvault.com/play/753/Reflections-of)。 [转录与语言说明](https://www.nintendoworldreport.com/feature/13085/eiji-aonumas-gdc-2007-presentation)
 
 <figure class="archive-photo">
   <img src="../../labs/archive-photos/aonuma-gdc-2007.webp" width="1200" height="900" loading="lazy" decoding="async" alt="青沼英二在 2007 年 GDC">
   <figcaption>青沼英二在 2007 年 GDC，本篇研读的《塞尔达传说》演讲也在该届大会举行。<br>Rich Lem (image correction by Wilfredor) · CC BY 2.0 · 按比例缩放并转为 WebP<br><a href="https://commons.wikimedia.org/wiki/File:Eiji_Aonuma.jpg">原始照片</a> · <a href="https://creativecommons.org/licenses/by/2.0/">许可条款</a></figcaption>
 </figure>
 
-<span id="边缘指针的歧义从指针转镜到摇杆接管横向转动" aria-hidden="true"></span>
+<span id="同样是直接操作先看玩家碰的是哪一个对象" aria-hidden="true"></span>
+## 直接操作的前提：对象与任务决定交互方式
+
+《风之杖》之后，开发组兵分两路，一边在家用机探索写实风格的林克，一边在 DS 上做原型测试。早期 DS 原型已经验证了硬件能渲染世界，触笔也能在地图上控制角色移动，但两项能力落在不同屏幕上：视线追着上屏的林克，手指却在下屏操控他的地图符号。团队随后把三维场景移至下屏，让玩家直接点击想互动的对象或角色、绘制回旋镖轨迹并在地图上做标记，触笔落点终于与玩家当下的操作意图对齐。 [第 4 节，DS 原型的前后两版](https://www.nintendoworldreport.com/feature/13088/eiji-aonumas-gdc-2007-presentation-zelda-ds-prototype)
+
+屏幕分工并非只有一种解法。谈到《幻影沙漏》双人模式时，青沼说明了另一种直接操作：守方需要在地图上同时为三名幻影规划路线，地图界面恰好适合下达批量路径指令；攻方带着宝石时能看见幻影位置但移速受限，放下宝石能跑得更快却会失去这份信息。无论是点触角色还是在地图上画线，关键都在于操作对象是否契合玩家此刻要完成的任务。 [第 13 节，攻守双方对同一张地图的用法](https://www.nintendoworldreport.com/feature/13097/eiji-aonumas-gdc-2007-presentation-zelda-ds-wi-fi-multiplayer)
 
 <span id="指针进入边缘究竟表示我指着那里还是请转镜头" aria-hidden="true"></span>
+## 边缘指针的歧义：从指针转镜到摇杆接管横向转动
 
-## 一、指针的盲区：E3 2006 试玩后的视角拆解
+Wii 早期道具视角在屏幕中央划出圆形区域，指针在圈内移动时镜头保持静止，一旦越出边界便向对应方向旋转。开发者单独验证相机逻辑时心里清楚自己在用指针转向，但现场试玩者从探索切过来时，遥控器可能早已偏向右侧，进入道具视角后却只是想瞄准。同样的坐标输入，在不同状态下承载着完全不同的意图。 [第 8 节，圆形区域与回旋镖原型](https://www.nintendoworldreport.com/feature/13092/eiji-aonumas-gdc-2007-presentation-the-first-attempt-at-wii-control)
 
-故事始于 E3 2006 试玩结束后的反馈。当时开发团队在《黄昏公主》Wii 版中发现了一个棘手的视角问题：玩家在日常探索移动时，通常不需要时刻留意屏幕上的指针位置；然而，一旦玩家切换进入第一人称道具视角，镜头却会立刻接管并跟随指针当前的朝向。如果切入的瞬间指针恰好停留在转镜区域内，镜头就会毫无预警地发生偏转。 [转录第 9 节，展会反馈](https://www.nintendoworldreport.com/feature/13093/eiji-aonumas-gdc-2007-presentation-e3-2006-lesson) · [第 10 节，切换时发生了什么](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
+> 调小转速可以让第一次偏移不那么显眼，放大中央区域可以让部分落点不再触发；剩下的边缘位置依然有相同的歧义。 [第 10 节，团队试过的调参](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
 
-在最初的原型设计中，团队在屏幕中央划定了一个圆形区域：指针停留在圈内时镜头保持静止，移出圈外则按方向转动镜头。 [第 8 节，圆形区域与回旋镖原型](https://www.nintendoworldreport.com/feature/13092/eiji-aonumas-gdc-2007-presentation-the-first-attempt-at-wii-control) 发现切换偏转的问题后，团队确实尝试过调整镜头转速和感应区域的大小，但无论怎么微调，依然无法消除视角切换瞬间带给玩家的困惑。 [第 10 节，团队试过的调参](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
-
-最终，团队没有在纯指针方案上死磕，而是做了一次彻底的职责拆分：将水平方向的镜头转动交还给左手的控制摇杆，指针仅保留垂直方向的视角控制；同时，当指针移出屏幕检测范围时，系统会显示提示，必须等指针重新进入感应区才恢复响应。青沼英二在演讲中特别指出，那些全程主要停留在第一人称视角的游戏，依然可以去探索完全依靠指针转镜的方案；但《塞尔达传说》需要在第三人称探索与第一人称瞄准之间频繁切换，这种玩法节奏带来了截然不同的输入约束。 [第 10 节，改版与适用范围](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
-
-<span id="直接操作的前提对象与任务决定交互方式" aria-hidden="true"></span>
-
-<span id="同样是直接操作先看玩家碰的是哪一个对象" aria-hidden="true"></span>
-
-## 二、触控的直觉：《幻影沙漏》的画面转移与非对称博弈
-
-同样的“按任务分配界面”思路，也贯穿在 NDS 作品《幻影沙漏》的演变中。在早期原型阶段，游戏采用的是下屏显示地图、通过下屏操作来控制上屏林克移动的方案。但团队很快意识到这种视线割裂并不自然，于是果断将三维游戏场景直接移至下屏，让玩家能够直接点击屏幕上的角色、手绘回旋镖的飞行路径，并在地图上随时做标记。 [第 4 节，DS 原型的前后两版](https://www.nintendoworldreport.com/feature/13088/eiji-aonumas-gdc-2007-presentation-zelda-ds-prototype)
-
-到了多人模式中，这种基于界面特性的设计进一步演化为信息与行动力的非对称博弈：防守方可以直接在地图界面上为三名幻影绘制巡逻路线；而进攻方在搬运力量宝石时，虽然能够看清幻影的位置，但移动速度会受到限制，一旦放下宝石，虽然恢复了更快的移速，却会立刻失去幻影的位置情报。 [第 13 节，攻守双方对同一张地图的用法](https://www.nintendoworldreport.com/feature/13097/eiji-aonumas-gdc-2007-presentation-zelda-ds-wi-fi-multiplayer)
-
-把《黄昏公主》与《幻影沙漏》放在一起对读，背后其实是同一个设计主题：不同的任务有着不同的操作重心，因此各自适用不同的交互界面。强行用单一输入方式包揽所有任务，往往会顾此失彼。
-
-<span id="键位分工与测试观察长按释放手感与交接后的参与度" aria-hidden="true"></span>
+后续方案将镜头水平旋转交还给摇杆，指针则保留垂直方向控制；当指针超出可检测范围时显示提示文字，待重新回到可追踪区域后再恢复响应。这样一来，指针停在边缘继续瞄准目标，与硬件丢失指针导致追踪中断，就有了可区分的反馈。青沼也提到，全程第一人称的游戏仍可探索指针控制镜头转动的路线，而《黄昏公主》需要在频繁切换视角的过程中守住操作连贯性。 [第 10 节，改版与适用范围](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls)
 
 <span id="选中道具和使用道具各自需要什么手势" aria-hidden="true"></span>
+## 键位分工与测试观察：长按释放手感与交接后的参与度
 
-## 三、按键的取舍与客厅里的观察
+早期版本把道具操作放在十字键的左、右、下方向，不少道具需要按住再松开，拇指持续施压时容易误触相邻方向。团队权衡过将长按改为开关切换，但担心会削弱玩家掌控松手时机的手感，最终改为用十字键三个方向切换分配给 B 键的道具，再由 B 键负责使用与松手。这项改动挤占了 B 键原本承担的其他动作，促使团队调整其余按键映射；最终 Wii 说明书右下控制图也印证了这一分工：十字键三向换道具、B 键用道具，上方向保留独立功能 [第 10 节，道具控制](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls) [第 11 节，按键重新安排的代价](https://www.nintendoworldreport.com/feature/13095/eiji-aonumas-gdc-2007-presentation-sword-controls)。 [任天堂说明书 PDF 第 2 页，印刷页 4](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/Wii_Legend_of_Zelda_Twilight_Princess#page=2)
 
-回到《黄昏公主》的操作细节，早期的道具栏映射在十字键的左、右、下三个方向。但在实际游玩中，玩家按下十字键蓄力再松开释放时，极易误触到相邻的方向键。团队曾权衡过是否将道具改为“按一下开启、再按一下关闭”的开关模式，但又担心这会破坏按住蓄力再松手释放的操作手感。最终的折中方案是：十字键的左、右、下仅负责将选中的道具交给 B 键，由手感更独立明确的 B 键专门负责按住与松开（十字键的上方向则另有功能）。当然，这一改动也不可避免地挤占了 B 键原本承载的功能。 [第 10 节，道具控制](https://www.nintendoworldreport.com/feature/13094/eiji-aonumas-gdc-2007-presentation-camera-and-item-controls) · [第 11 节，按键重新安排的代价](https://www.nintendoworldreport.com/feature/13095/eiji-aonumas-gdc-2007-presentation-sword-controls) · [任天堂说明书 PDF 第 2 页，印刷页 4](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/Wii_Legend_of_Zelda_Twilight_Princess#page=2)
-
-青沼英二还在演讲中分享了一个来自自家客厅的观察：他的儿子在游戏初期的村子里学会了钓鱼和唤鹰，享受着轻松的互动，但一遇到怪物就因为害怕而不敢继续，最后由母亲接过了手柄，儿子则在一旁充当军师给出建议。这只是单个家庭的日常观察，却直观地折射出体感与交互设计在降低操作门槛、促进家庭成员共同参与上的潜力。 [第 14 节，第一次试玩](https://www.nintendoworldreport.com/feature/13098/eiji-aonumas-gdc-2007-presentation-a-personal-story) · [第 15 节，旁观者怎样参与](https://www.nintendoworldreport.com/feature/13099/eiji-aonumas-gdc-2007-presentation-a-shocking-scene-and-the-phantom-hourglass-trailer)
-
-<span id="纸面推演与复现思路有符号均值归零背后的误转" aria-hidden="true"></span>
+演讲尾声青沼还分享了家人的试玩情况：他的儿子学会在村里钓鱼、呼唤鹰，却害怕遭遇怪物；后来母亲接过手柄，孩子在旁出主意，两人一起推进流程。这只是单一家庭的观察，不能推及所有玩家，但它提醒我们在交接测试中关注把手柄交出去之后发生了什么——不再亲自握持控制器的人，依然可能深度参与体验 [第 14 节，第一次试玩](https://www.nintendoworldreport.com/feature/13098/eiji-aonumas-gdc-2007-presentation-a-personal-story)。 [第 15 节，旁观者怎样参与](https://www.nintendoworldreport.com/feature/13099/eiji-aonumas-gdc-2007-presentation-a-shocking-scene-and-the-phantom-hourglass-trailer)
 
 <span id="四次打开观察镜平均误转为什么是零" aria-hidden="true"></span>
+## 纸面推演与复现思路：有符号均值归零背后的误转
 
-## 四、本站纸面推演：当切入瞬间撞上转镜阈值
-
-为了直观理解《黄昏公主》最初“圆形感应区”为何会导致切入瞬间偏转，本站做了一组独立的纸面参数推演（注：以下均为本站设定的简化模型参数，并非 Wii 实机的真实硬件数值）。
-
-在这个纸面模型中，我们将水平指针范围 `x` 设定为 `±1`，假设垂直方向固定为零、摇杆完全回中，且玩家在切入第一人称观察镜的瞬间并无主动转向的意图。设定仅当 `|x|` 严格大于阈值时，镜头才按对应方向以每秒 30 度的速度转动，并持续 0.2 秒（即单次误转 6 度）。
-
-现在，我们模拟四次毫无转向意图的切入操作，切入瞬间的指针位置 `x` 分别为 `−0.92`、`+0.84`、`+0.78` 和 `+0.15`：
+为了把这类边缘触发现象拆解清楚，我们设计了一组纸面推演。假设一款探索灰盒允许玩家随时打开观察镜查看路牌，每次切换都不想转动镜头且摇杆回中，指针水平坐标 `x` 取值范围为 −1 到 +1，垂直坐标固定为零。原型 A 设定当 `|x| > 0.80` 时以每秒 30° 向对应方向转动，保持姿态 0.2 秒后记录观察镜刚开启时的横向偏转；下方表格对同一组四个起始位置对比了阈值 `0.80`、`0.90` 以及仅由摇杆控制横向转动的方案 B，表中数值均为练习设定。
 
 | 起始指针 x | A，阈值 0.80 | A，阈值调到 0.90 | B，横向仅由摇杆控制 |
 | --- | ---: | ---: | ---: |
@@ -78,12 +62,6 @@ sources:
 | +0.78 | 0° | 0° | 0° |
 | +0.15 | 0° | 0° | 0° |
 
-*表中绝对偏转以玩家想保持的 0° 为参照，计算四次偏转绝对值的平均。*
+按原型 A 在阈值 `0.80` 下的设定，前两次切换分别产生 `30°/秒 × 0.2 秒 = 6°` 的反向偏转，四次结果的有符号均值为 `0°`，却发生了两次非预期转动，取绝对值平均后为 `3°`；把阈值提高到 `0.90` 后，非预期转动减为一次，平均绝对偏转为 `1.5°`。方案 B 在摇杆回中条件下四次均无横向偏转，但代价是玩家若想主动横向转动镜头，需要明确知道横向输入已交由摇杆负责。
 
-当阈值设为 0.80 时： `−0.92` 与 `+0.84` 越界，四次的角度变化分别为 `−6` 度、`+6` 度、`0` 度、`0` 度。虽然正负抵消后带符号均值为 `0` 度，但实际上发生了两次意外偏转，平均绝对偏转角达到 3 度。
-
-当阈值提高到 0.90 时： 仅有 `−0.92` 越界，误转次数降为一次，平均绝对偏转角降至 1.5 度，但偏转依然存在。
-
-当横向转镜完全交还摇杆时： 由于摇杆处于回中状态，这四次切入的横向角度变化全部为 `0` 度；代价则是玩家在需要主动转镜时，必须明确知道改用摇杆操作。
-
-上述数据均已通过手算与复算验证。如果未来要在虚幻引擎（UE）中搭建一个验证原型，我们的设想是：让角色在第三人称下走到路牌前，用鼠标模拟绝对指针位置并开启观察镜，记录切换前的 `x` 值、进入瞬间的角度以及 0.2 秒后的角度，随后再测试玩家主动转向时的衔接表现。
+若要在 Unreal 中做进一步验证，可让第三人称角色走到路牌前，用鼠标模拟绝对指针坐标并按键打开观察镜，记录切换前的归一化指针位置、刚进入时的镜头角度以及 0.2 秒后的角度（期间不额外输入）；随后再安排寻找横向转向方式的任务，分别观察意外转动与主动转向的操作成本。本文已完成表内算式的手算与独立复算，Unreal 实验方案供读者自行搭建测试。
