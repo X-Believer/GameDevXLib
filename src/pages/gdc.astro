@@ -1,4 +1,5 @@
 ---
+import { slug as sectionSlug } from 'github-slugger';
 import Layout from '../components/Layout.astro';
 import VideoSource from '../components/VideoSource.astro';
 import { notes } from '../lib/catalog.js';
@@ -43,10 +44,8 @@ const calendar = Array.from({length: years[0] - first + 1}, (_,i) => {
 const interviews = collection.flatMap(note => note.sources.filter(source => source.interview).map(source => {
   let href = notePath(note.id);
   if (note.status === '年度导读') {
-    const original = note.sourceRefs.find(ref => ref.url === source.url);
-    const heading = note.headings[note.sourceHeadings.findIndex(item => item.text === original?.label)] || note.headings.find(item => item.text === source.label);
-    if (!heading) throw new Error('Missing interview heading in ' + note.id + ': ' + source.label);
-    href += '#' + encodeURIComponent(heading.slug);
+    // Year guides retain the original source label's section ID through editorial rewrites.
+    href += '#' + encodeURIComponent(sectionSlug(source.label));
   }
   const title = note.status === '年度导读' ? source.label : note.title;
   return { ...source.interview, title, original: source.url, href, year: note.year, status: note.status };

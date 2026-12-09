@@ -111,7 +111,6 @@ export const notes = Object.entries(files)
       ...parsed.data,
       personKeys,
       sourceHeadings: original.getHeadings().filter(h => h.depth === 2 || h.depth === 3),
-      sourceRefs: original.frontmatter.sources,
       id,
       people: [...new Set([...sourceAuthors, ...speakers, ...interviewees])],
       studyPassages: file.frontmatter.studyPassages,

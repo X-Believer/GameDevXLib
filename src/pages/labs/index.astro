@@ -2,39 +2,36 @@
 import Layout from '../../components/Layout.astro';
 import EntrySweep from '../../components/EntrySweep.astro';
 import '../../components/entry-sweep.css';
-import { byId } from '../../lib/catalog.js';
 import { isEnglish, notePath, sitePath } from '../../lib/paths.js';
 
 const projects = [
   {
-    name: '增强输入的优先级与消费', id: 'ue53-input-contexts', section: '八次换层，分别按 J 和 K',
+    name: '增强输入的优先级与消费', id: 'ue53-input-contexts', section: { zh: '八次换层分别按-j-和-k', en: 'eight-layer-switches-each-operated-by-j-and-k' },
     zip: 'ue53-input-contexts-repro.zip', question: '让两个动作争用 J 键，再用不冲突的 K 键作对照。',
   },
   {
-    name: 'Actor 的两种退场方式', id: 'ue53-actor-endplay', section: '两份相同的 Actor，只改变退出方式',
+    name: 'Actor 的两种退场方式', id: 'ue53-actor-endplay', section: { zh: '两份相同的-actor只改变退出方式', en: 'two-identical-actors-only-differ-in-the-way-they-exit' },
     zip: 'ue53-actor-endplay-repro.zip', question: '分别调用 Destroy() 和停止 PIE，对照 EndPlay 原因与委托顺序。',
   },
   {
-    name: 'HUD 重开后的重复回调', id: 'gas-11', section: '把同一 Widget 连续装拆两次',
+    name: 'HUD 重开后的重复回调', id: 'gas-11', section: { zh: '把同一-widget-连续装拆两次', en: 'attach-and-remove-the-same-widget-twice' },
     zip: 'ue53-hud-listeners-repro.zip', question: '装拆同一个 Widget 两次，数一数属性只变一次时面板收到几次通知。',
   },
   {
-    name: '覆盖层少投一道阴影', id: 'gdc-2021-alpha-point', section: 'Windows 实测：关掉覆盖层投影，柱影还在吗？',
+    name: '覆盖层少投一道阴影', id: 'gdc-2021-alpha-point', section: { zh: 'windows-实测关掉覆盖层投影柱影还在吗', en: 'windows-measurement-does-the-pillar-shadow-survive' },
     zip: 'ue53-vsm-cast-shadow-repro.zip', question: '切换 CastShadow，对照同机位截图与 32 次 D3D12 GPU 捕获。',
   },
   {
-    name: "同一份 PSO 录制能重建多少项？", id: "looman-pso-first-draw", section: "一次录制为什么会得到三个不同的数量？",
+    name: "同一份 PSO 录制能重建多少项？", id: "looman-pso-first-draw", section: { zh: '一次录制为什么会得到三个不同的数量', en: 'why-does-one-recording-yield-three-different-quantities' },
     zip: "ue53-pso-cache-repro.zip", question: "用 Python 驱动 UE 命令行切换稳定键，比较同一份录制为何写出 321 项或 13 项。",
   },
   {
-    name: '冲刺冷却为何多显示 9 秒', id: 'gas-12', section: 'UE 5.3.2 的实测对照',
+    name: '冲刺冷却为何多显示 9 秒', id: 'gas-12', section: { zh: 'ue-532-的实测对照', en: 'measurements-in-ue-532' },
     zip: 'ue53-gas-cooldown-repro.zip', question: '交换两个授予标签的顺序，分别观察 HUD 起表值和冲刺标签的实际结束时间。',
   },
 ].map(project => {
-  const note = byId.get(project.id);
-  const heading = note?.headings[note.sourceHeadings.findIndex(h => h.text === project.section)];
-  if (!heading) throw new Error('Missing lab section: ' + project.id + ' / ' + project.section);
-  return { ...project, href: notePath(project.id) + '#' + heading.slug };
+  const section = isEnglish ? project.section.en : project.section.zh;
+  return { ...project, href: notePath(project.id) + '#' + encodeURIComponent(section) };
 });
 ---
 <Layout title="动手实验">
