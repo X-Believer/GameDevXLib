@@ -1,5 +1,5 @@
 ---
-title: "How can a null audio service in silent mode hide a startup-order bug?"
+title: "Silent by Design or Broken by Order: Distinguishing Intentional Muting from Initialization Bugs in a Service Locator"
 subtitle: "Empty services keep the caller available at all times, which may allow the forgetful builder to bypass the installation of actual audio services."
 kind: "章节研读"
 group: "Game Programming Patterns · 原作者公开书稿"
@@ -10,14 +10,32 @@ status: "公开书稿选节与实例推演"
 sources: [{"label": "Original Author's Manuscript · A Null Service and Logging Decorator", "url": "https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/service-locator.markdown#L194-L279"}]
 ---
 
-## Neither party needs to know each other, but the service still needs to be installed by someone.
+<span id="neither-party-needs-to-know-each-other-but-the-service-still-needs-to-be-installed-by-someone" aria-hidden="true"></span>
 
-In the book, the locator, default empty service, and the wrapper for recording calls are introduced through audio services. After receiving a unified interface from the caller, either a sound-based implementation, a testing implementation, or a silent implementation can be used. This convenience is precisely the challenge in debugging: a normal return indicating "play completed" might come from an implementation that does not produce any sound at all. [Corresponding Sections of the Manuscript](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/service-locator.markdown#L194-L279)
+## A service still needs to be installed
 
-## Both silences look the same on the screen
+In Game Programming Patterns, Robert Nystrom uses an audio system to illustrate the Service Locator pattern, default null implementations, and decorator wrappers. Calling code interacts strictly with a unified Audio interface and triggers playback through playSound. In the book's accompanying source code, playSound has a void return type. A normal return from this call provides no information about whether playback succeeded, finished, produced audible output, or encountered an error. The default NullAudio implementation performs a no-op, while a LoggedAudio decorator records the request before forwarding it to the wrapped service. Even that log entry only proves a request was made, not that hardware actually played a sound. [Corresponding Sections of the Manuscript](https://github.com/munificent/game-programming-patterns/blob/898b1f2e1818c80d7eed5eba98e9903ec13b7771/book/service-locator.markdown#L194-L279)
 
-Assuming a silent server is intentionally set up to provide an empty audio service, and a regular client fails to initialize properly, resulting in no actual service being installed before the first sound is pressed. Neither will fail, nor will any sound be heard. If the team only tests whether the entry point can be accessed, they would assume both paths are working correctly. It is possible to record the current service type at startup and use a test wrapper to play requests, allowing for observation of both scenarios where 'no request is made' and where the request goes to a silent service.
+<span id="both-silences-look-the-same-on-the-screen" aria-hidden="true"></span>
 
-## When should tests fail?
+## Two Faces of Silence
 
-Case 1: The first click after the client starts actually uses the real audio service. Case 2: The silent mode does not rely on hardware output. It is sufficient to record any accidental use of the default service in the failed reports during the uncontrolled testing scenarios, while allowing it to exist in the controlled testing scenarios. This distinction maintains the simplicity of the interface while providing clear fault clues.
+While the book uses audio to discuss general pattern mechanics, we can consider a contrasting engineering scenario to see where this uniform silence creates blind spots. On a headless server, the application intentionally installs a null audio service to avoid unnecessary overhead where no audio hardware exists. On a standard client, however, an initialization order bug might leave the locator holding its default null implementation when the user triggers the very first UI button click.
+
+In both scenarios, playSound returns cleanly without crashing, and neither produces any sound. If an automated test only checks whether the UI loads and buttons respond without throwing errors, a deliberate server configuration and a broken client startup look identical.
+
+## Observing Routing and Service Types
+
+To tell these two states apart without changing the void interface, observation needs to focus on service registration and request forwarding. First, log or expose the concrete service type held by the locator once startup initialization finishes. Second, wrap the active service in a lightweight test decorator—similar to LoggedAudio—that counts incoming playSound requests during execution.
+
+Comparing the registered service type against the request counter separates two distinct issues: either the UI code failed to issue a playback request at all, or the request was properly dispatched and landed in a silent implementation.
+
+<span id="when-should-tests-fail" aria-hidden="true"></span>
+
+## Mode-Specific Test Assertions
+
+With visibility into both the active implementation and the request count, tests can enforce different expectations depending on the intended runtime mode.
+
+For a standard client build, the first button click after startup is expected to route through a real audio service. If the locator is still pointing to the default null implementation when the expected mode requires a real one, the test fails immediately and reports the active service type. Conversely, for an intentionally muted or server configuration, the test requires no hardware output; verifying that the request forwards cleanly to the null service is enough to pass.
+
+By keeping these checks at the service boundary, the calling code stays clean. Programmers do not need to clutter every button handler with defensive checks to catch silent initialization failures.
