@@ -1,5 +1,5 @@
 ---
-title: "How can a different envoy turn the same negotiation into a new story?"
+title: "Balancing Authored Situations with Evolving Characters: A Close Reading of Ernest Adams’ Narrative Design Lecture"
 subtitle: "Ernest Adams proposes authored situations that accept different characters and let the encounter change those characters in return."
 year: "2006"
 kind: "GDC 精读"
@@ -12,22 +12,36 @@ sources: [{"label": "Ernest Adams's A New Vision for Interactive Stories", "url"
 related: ["gdc-2010-social-context","gdc-2024-vincke-reactivity"]
 ---
 
-A clan must send an emissary to a meeting. What if the person who knows the neighboring clan best left the party last chapter? The expensive part of scripting a separate branch for each possible envoy is often the duplication of every later scene affected by that choice.
+Interactive narrative designers frequently face a structural dilemma: locking down a plot with rigid scripts sacrifices agency, while relying purely on systemic simulation often dilutes dramatic tension. In his March 24, 2006 GDC lecture transcript (later archived as Appendix O in a university repository, print pages 146–162, PDF pages 148–164; the author notes that the live talk involved improvisation and the transcript serves as an approximate reconstruction), Ernest Adams moves from revisiting story structures to proposing a hybrid model that pairs authored situations with dynamically changing characters. [Author's manuscript](https://designersnotebook.com/Lectures/New_Vision/new_vision.htm) · [University archive](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=148) · [GDC session](https://www.gdcvault.com/play/1013172/A-New-Vision-for-Interactive)
 
-**Reading scope.** This reading follows Adams's account of his March 24, 2006 GDC talk, from his opening reconsideration of story structure through his hybrid proposal and conclusion. Appendix O occupies printed pages 146–162, PDF pages 148–164. Adams notes that he improvised onstage, so this is his written reconstruction. [Author's manuscript](https://designersnotebook.com/Lectures/New_Vision/new_vision.htm) · [University archive](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=148) · [GDC session](https://www.gdcvault.com/play/1013172/A-New-Vision-for-Interactive)
+<span id="tell-the-player-whose-part-they-are-playing" aria-hidden="true"></span>
 
-King of Dragon Pass handles clan affairs through a council. Characters advise, go on missions and carry the effects of past events with them. A second diplomatic meeting is a useful way into Adams's lecture. The writer decides what the negotiation must resolve. The system needs to know who can attend and what that person brings from the prior meeting. [The speaker's written account](https://designersnotebook.com/Lectures/New_Vision/new_vision.htm)
+## Free Input, Social Boundaries, and the Limits of Pure Simulation
 
-## Tell the player whose part they are playing
+Free-text input can easily create the illusion that any whimsical player input can be woven into an equally believable drama. In Façade, allowing players to speak via natural language enables expressive interaction, yet it should never be treated as a promise that every wild tangent will yield a coherent dramatic payoff. Meaningful roleplay relies on a shared understanding of the situation and its social boundaries. When invited over as a guest, for instance, silence, intrusive questioning, or an abrupt change of subject carry vastly different dramatic weights depending on the participants' roles and relationship dynamics. [Manuscript, pp. 152–155](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=154)
 
-In discussing Façade, Adams asks what a text input really promises. Letting players type a sentence need not promise a coherent dramatic response to everything they can imagine. Role-playing involves a premise both sides understand. The designer makes the situation and its limits credible; players need to know who they are in it. As a friend invited over, choosing silence, asking a question or changing the subject can each mean something. An invitation to “do anything” may instead turn the scene into a search for the input parser's limits. [Manuscript, pp. 152–155](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=154)
+Traditional pre-written branching keeps critical causality orderly, yet it tends to bind unrelated scenes together, creating severe combinatorial overhead as a story expands. Conversely, abandoning authored structure in favor of pure character-reaction simulation may produce plausible day-to-day chatter without ever advancing a central dramatic question. Consider a hypothetical scenario: if the envoy who knows the neighbors well is unavailable, how do the negotiations proceed? Under a purely pre-scripted approach, accounting for that single absence forces designers to duplicate future scenes across multiple branches.
 
-## Let people enter situations, and situations change people
+<span id="let-people-enter-situations-and-situations-change-people" aria-hidden="true"></span>
 
-Authored branches can preserve causal order while tying unrelated events to a rigid sequence. A social simulation can generate conversation without providing dramatic movement. Adams uses clan councils and emissaries in King of Dragon Pass to explore the middle ground. An author specifies a situation, such as contacting another clan. Who sits on the council and who travels can affect the advice and outcome. The encounter can change the emissary as well, so the next meeting begins with a history. The writer retains the dramatic question while the system supplies the particular combination of people. [Manuscript, pp. 156–160](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=158)
+## Councils, Envoys, and Dynamic Dramatic Assembly
 
-Identify which parts of the situation can vary. Several eligible characters may be able to bring a request. If a later plot point depends on who wrote a particular letter, then that identity needs to be recorded as a condition. Keeping those two decisions visible helps later scenes refer to the right events.
+To resolve this tension, Adams examines King of Dragon Pass. In the game, a clan is governed by a council whose dialogue and advice shift organically based on which members are present. Councilors can also be dispatched as envoys to neighboring clans; their experiences on these missions alter the characters themselves, ensuring that subsequent encounters carry the relational baggage of previous meetings. [The speaker's written account](https://designersnotebook.com/Lectures/New_Vision/new_vision.htm)
 
-## Make the second meeting different on paper
+The resulting hybrid design divides labor cleanly between author and system: the playwright defines the core situation and the dramatic problem at hand, while the system assembles the scene using eligible characters and their existing relationship states. In practice, if a narrative beat merely requires someone to deliver a message, the system should allow interchangeable envoys without duplicating the scene. Only when a subsequent act genuinely hinges on who wrote the letter should the system record and track that specific identity. [Manuscript, pp. 156–160](https://game.speldesign.uu.se/wp-content/uploads/2013/blog/Resolutions-to-Some-Problems-in-Interactive-Storytelling-Volume-2.pdf#page=158)
 
-Use one event card, “Two villages need shared timber to repair a bridge,” and two character cards. One envoy knows the other village; the other understands transportation. Each can establish one fact immediately and leaves another open for negotiation. After the first meeting change just one character card to record whether a promise was kept. Reuse the same event card and see whether the other village will now supply timber in advance. If swapping the emissaries' names changes no choice, outcome or later attitude, they are still interchangeable portraits. If every possible envoy requires a complete rewrite, look for constraints that could live on the situation card instead. This is the archive's exercise.
+<span id="make-the-second-meeting-different-on-paper" aria-hidden="true"></span>
+
+## A Paper Exercise: Distinguishing Functional Characters from Interchangeable Avatars
+
+To test this balance between authored situations and variable characters, we can walk through an unrun tabletop exercise (note: this is an analytical exercise devised here rather than a method from the lecture or an actual level from any existing game):
+
+Setup and Roster: Create a single Event Card in which two villages negotiate sharing timber to build a bridge. The player’s village has two candidates: Character A knows the neighboring village well, while Character B understands timber transport logistics.
+
+Round One: Dispatch one envoy with instructions to clarify one key condition first, leaving a second condition open for later negotiation.
+
+State Update: After the first round, leave the Event Card untouched and update only one Character Card—recording whether the dispatched envoy actually fulfilled the promise they made to the neighbors.
+
+Round Two: Run the exact same bridge-building Event Card again, focusing on whether the neighboring village is willing to deliver the timber upfront. Notice the distinct roles: fulfilling the promise rests with the envoy, whereas the choice to risk an upfront delivery rests with the neighbors.
+
+Running these two rounds reveals two common design pitfalls. First, if swapping the names of Character A and Character B leaves all available choices, outcomes, and future attitudes completely unchanged, the characters are functioning merely as cosmetic avatars and need traits that materially alter the negotiation. Second, if changing the envoy feels as though it requires rewriting the entire scene from scratch, the designer should examine which baseline constraints belong directly on the shared Event Card rather than inside character-specific branches.
