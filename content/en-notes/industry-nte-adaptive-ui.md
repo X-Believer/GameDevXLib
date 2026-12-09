@@ -1,5 +1,5 @@
 ---
-title: "How does Neverness to Everness make the same shop work on a gamepad and a phone?"
+title: "How Does Neverness to Everness Make the Same Store Work Well on Both Controllers and Mobile?"
 subtitle: "Starting from the cross-platform Q&A of the Phantom Tower Studio, we break a single purchase into business status, screen layout, and specific player gestures."
 kind: "开发者访谈"
 group: "Unreal Engine · 幻塔工作室"
@@ -12,14 +12,36 @@ status: "开发者访谈中的跨平台设计研读"
 sources: [{"label": "Epic Games · Kee Zhang Discusses Cross-platform UI and Menu Design", "url": "https://www.unrealengine.com/developer-interviews/crafting-the-urban-open-world-of-nte-neverness-to-everness-with-ue5-across-pc-playstation-5-and-mobile?lang=zh-CN", "interview": {"format": "Public Interview Text", "guest": "Kee Zhang"}}]
 ---
 
-## One transaction, three input methods
+When building an in-game store across multiple platforms, coupling UI layout directly with transaction logic often forces teams to rewrite state flows for every new input method. In an interview, producer Kee Zhang explained the cross-platform UI of *Neverness to Everness* by dividing it into distinct layers: core business logic is shared across devices, the interface adjusts information density based on screen size, and operations follow the habits of each platform.
 
-In the interview, producer Kee Zhang explained the cross-platform UI of *Neverness to Everness* by dividing it into several layers. The core business logic is shared across devices, while the interface adjusts the information density based on the screen size. Operations are designed to follow the habits of each platform. An example to illustrate this concept is a fictional store transaction: determining which item is being purchased, whether inventory is sufficient, and how much balance remains after the transaction must be consistent across platforms. Whether players use mouse pointers, joystick focus, or simply tap the screen is another layer of decision-making. The following store example serves to explain the design principles; the actual implementation code of the store is not publicly available. [Producers Discuss Cross-Platform UI and Menus](https://www.unrealengine.com/developer-interviews/crafting-the-urban-open-world-of-nte-neverness-to-everness-with-ue5-across-pc-playstation-5-and-mobile?lang=zh-CN)
 
-## After the layout changes from horizontal to vertical, where should the focus be placed?
 
-Consider an easy-to-miss test case. A player selects the fourth product on a wide screen and then resizes the window, switching the layout from multiple columns to one. If the UI stores the selection as “first cell in the second row,” reflow may move focus to another product. Keep the product's identity instead, then scroll it into view in its new position. On mobile, there is a separate question: after adjusting the quantity or seeing a system prompt, can the player still reach the confirm button? Shared data solves the identity problem, but it does not choose a usable button size.
+## One Transaction, Three Input Methods
 
-## Using the same purchase record for cross-platform acceptance
+> The interview covers the UI design principles and does not provide an implementation of the fictional transaction below. [Producers Discuss Cross-Platform UI and Menus](https://www.unrealengine.com/developer-interviews/crafting-the-urban-open-world-of-nte-neverness-to-everness-with-ue5-across-pc-playstation-5-and-mobile?lang=zh-CN)
 
-Prepare two identical items, with only enough money for one purchase. On desktop, controller, and mobile devices, perform the following actions: "select the second item, open details, return to the previous screen, and confirm the purchase." Remember the last item IDs and remaining balance after each step. Check if there was any loss of focus, repeated submissions, or incorrect targeting during each operation. The first group of checks ensures that the transactions are consistent, while the second group records the costs involved in each platform. If only the mobile device fails, first determine whether the business call received two confirmations, or if the same button was covered by a pop-up from the previous step.
+To illustrate how this layered design works in practice, consider a fictional store transaction—note that the actual implementation code of the store is not publicly available. Whenever a player makes a purchase, determining which item is being bought, whether inventory is sufficient, and how much balance remains afterward must yield consistent results across all devices.
+
+Meanwhile, whether players interact using mouse pointers, joystick focus, or direct screen taps belongs to a separate layer of decision-making. Isolating core transaction rules from layout density and input handling ensures that underlying account states stay reliable regardless of how the storefront adapts visually.
+
+<span id="after-the-layout-changes-from-horizontal-to-vertical-where-should-the-focus-be-placed" aria-hidden="true"></span>
+
+## After the Layout Changes from Horizontal to Vertical, Where Should the Focus Go?
+
+Even with clear architectural layers, layout reflow can introduce subtle edge cases. Consider an easy-to-miss test scenario: a player selects the fourth product on a wide screen and then resizes the window, switching the grid from multiple columns to a single vertical column.
+
+If the UI stores the active selection by grid coordinates—such as the "first cell in the second row"—reflowing the layout may shift focus onto a completely different product. Storing the product's identity instead, and then scrolling that item into view in its new position, preserves the player's actual choice across layout changes.
+
+On mobile devices, however, a separate ergonomic issue arises: after adjusting purchase quantity or dismissing a system prompt, can the player still comfortably reach the confirm button? Shared underlying data solves the item identity problem, but it cannot choose a usable button size or placement for touch screens.
+
+
+
+## Using the Same Purchase Record for Cross-Platform Acceptance
+
+Teams can verify both transaction consistency and input ergonomics using a controlled acceptance test. Prepare two identically priced items in the store, and give the test account only enough currency for a single purchase. Across desktop, controller, and mobile devices, execute the exact same sequence: select the second item, open its details, return to the previous screen, and confirm the purchase.
+
+Evaluate each run against two separate sets of criteria:
+* **Transaction consistency:** Compare the final purchased item IDs and remaining balances across all three platforms to ensure they match.
+* **Platform interaction cost:** Check each step for lost focus, repeated submissions, or incorrect targeting caused by specific input modes.
+
+If only the mobile device fails during this test, start by separating backend state from UI occlusion—determine whether the business call received two confirmation triggers, or if the confirm button was covered by a pop-up lingering from the previous step.
