@@ -1,5 +1,7 @@
 # 开发里程碑
 
+**[v5.25.3](https://github.com/X-Believer/GameDevXLib/tree/v5.25.3)**　发布本批复审通过的 264 篇双语档案，累计翻新 293 篇。沿用现有档案地址、章节锚点、来源与播放器，供资料库双语检索。
+
 **[v5.25.2](https://github.com/X-Believer/GameDevXLib/tree/v5.25.2)**　累计翻新 29 篇双语档案，工作流程加入可复用的 Gemini 临时对话。
 
 **[v5.25.1](https://github.com/X-Believer/GameDevXLib/tree/v5.25.1)**　建立 Gemini 档案翻新流程，发布首两篇双语改写。
