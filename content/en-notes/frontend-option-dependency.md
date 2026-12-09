@@ -1,5 +1,5 @@
 ---
-title: "How does the resolution setting know to disable itself in borderless mode?"
+title: "How Does the Resolution Row Know to Turn Gray After Switching to Borderless?"
 subtitle: "Trace a window-mode update through dependency reevaluation to see why asking whether an option is editable can change the setting itself."
 kind: "课程对读"
 group: "FrontendUI · 视频设置"
@@ -11,18 +11,26 @@ related: []
 sources: [{"label": "Configure borderless conditions and dependencies", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/OptionsDataRegistry.cpp#L280-L303"}, {"label": "Dependency Monitoring and Conditional Evaluation", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataObjects/ListDataObject_Base.cpp#L14-L59"}, {"label": "Row control re-evaluation", "url": "https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/ListEntries/Widget_ListEntry_Base.cpp#L72-L103"}, {"label": "Vince Petrelli · Course Public Catalog", "url": "https://www.udemy.com/course/ureal-engine-5-cpp-advanced-frontend-ui-programming/"}]
 ---
 
-Assuming the player is viewing a resolution and then switches to full screen without borders, there are three questions that the interface needs to answer before the next action: can editing be done now, why is it restricted, and what should the underlying resolution be. If these three issues are all hidden within the "whether the dropdown menu is clickable" feature, it becomes difficult to pinpoint the issue when the menu is reopened.
+Suppose a player is looking at a resolution option, starts from a lower resolution, and then switches to borderless full screen. Before the next action, the UI needs to answer three questions at once: whether editing is allowed now, why it is restricted, and what the underlying resolution should be. Bundling all three into "whether the dropdown is clickable" makes it hard to track down bugs where updates only appear after reopening the menu.
 
-## Dependency determines when recalculations are needed, while conditions determine the answers.
+<span id="dependency-determines-when-recalculations-are-needed-while-conditions-determine-the-answers" aria-hidden="true"></span>
 
-When registering settings, the resolution object retains its dependence on the window mode and records the applicable conditions. A borderless layout comes with mandatory resolutions for interpreting text and selecting items. The base class subscribes to changes in upstream data, and row controls recheck their editable status when the bound data changes or dependencies are updated. Forgetting to establish dependencies while only adding validation functions can result in the menu reopening when it should be responsive, or the menu being sluggish when it is open. [Configure borderless conditions and dependencies](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/OptionsDataRegistry.cpp#L280-L303) [Dependency Monitoring and Conditional Evaluation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataObjects/ListDataObject_Base.cpp#L14-L59) [Row control re-evaluation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/ListEntries/Widget_ListEntry_Base.cpp#L72-L103)
+## Dependencies Trigger Checks, Conditions Set the Outcome
 
-The editability check will skip invalid and satisfied conditions, collect reasons for failure conditions, and may also call forced value setters. For developers, this means that seeing a write configuration does not necessarily mean that the player has made a change. When the state is restored to editable, it is necessary to check whether the player's last selected resolution can be recovered; the restoration operation is not automatically derived from this rule. [Dependency Monitoring and Conditional Evaluation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataObjects/ListDataObject_Base.cpp#L14-L59)
+When a resolution setting is registered, the resolution object keeps track of its window-mode dependency and registers the applicable conditions. [Configure borderless conditions and dependencies](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/OptionsDataRegistry.cpp#L280-L303) A borderless restriction pairs explanatory text with a forced resolution for item selection. The base class subscribes to upstream data changes, and row controls re-run the editability check when bound data changes or when a dependency notifies them. [Dependency Monitoring and Conditional Evaluation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataObjects/ListDataObject_Base.cpp#L14-L59) Adding a condition check without wiring up the dependency can leave the menu sluggish while open even though reopening it shows the expected state. [Row control re-evaluation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/ListEntries/Widget_ListEntry_Base.cpp#L72-L103)
 
-## Observe a one-way switch
+> For a borderless window, the pinned code sets the forced value to `GetMaxSupportedResolution()`. The row checks editability on initial binding and rechecks it when a dependency changes. Its generic own-data-change callback is empty in this commit.
 
-In a build that supports window-mode changes, start at a low resolution. Record the actual setting, dropdown state and reason text before entering borderless mode, while in that mode and after switching back. If the control changes state but its value stays the same, inspect forced-value handling. If neither changes until the menu reopens, check the dependency binding first. These three readings provide more evidence than “the control turned gray.”
+During the editability check, invalid and already-satisfied conditions are skipped, reasons from failed conditions are collected, and a forced-value setter may be called. For someone debugging, seeing a config write does not automatically mean a player just made a manual change. Once restrictions clear and the row becomes editable again, whether the player's previous manual resolution comes back is a separate check, since restoration is not automatically derived from this rule. [Dependency Monitoring and Conditional Evaluation](https://github.com/X-Believer/Learning_FrontendUI/blob/26541ff63ae080438df74b8b4aa11dea3fd2c9c2/Source/FrontendUI/Private/Widgets/Options/DataObjects/ListDataObject_Base.cpp#L14-L59)
 
-## read position
+<span id="observe-a-one-way-switch" aria-hidden="true"></span>
 
-Chapter 07 covers window-mode conditions in Lesson 014 at 05:01, dependencies in Lesson 015 at 02:31 and the UI refresh in Lesson 016 at 03:08. The source is pinned to 26541ff in Shuyang Xing's learning repository.
+## Observe a Round-Trip Switch and Pin the Reference
+
+In a build that supports window-mode switching, start at a low resolution and record the actual setting value, dropdown state, and reason text across three points: before entering borderless mode, inside borderless mode, and after switching back. If state changes while the value stays put, inspect forced-value handling; if all three wait until the menu reopens, check dependency binding first. Recording those three readings separately gives clearer diagnostic signal than noting only that "the control turned gray."
+
+<span id="read-position" aria-hidden="true"></span>
+
+## Lesson Timestamps and Commit Anchor
+
+In the English captions, window-mode conditions appear in Chapter 07, Lesson 014 at 05:01, dependencies in Lesson 015 at 02:31, and UI refresh in Lesson 016 at 03:08. The source reference is pinned to commit `26541ff` in Shuyang Xing's learning repository.
