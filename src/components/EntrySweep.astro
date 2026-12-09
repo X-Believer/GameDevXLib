@@ -3,7 +3,8 @@ import { isEnglish, sitePath } from '../lib/paths.js';
 import StudyTransport from './StudyTransport.astro';
 import playerScript from '../lib/entry-sweep-player.js?raw';
 const { heading: Heading = 'h2' } = Astro.props;
-const article = sitePath('notes/gdc-2015-foddy-physics/') + '#在-ue-532-给两个问题做一次可重复的区分';
+const section = isEnglish ? 'a-reproducible-comparison-in-ue-532' : '在-ue-532-给两个问题做一次可重复的区分';
+const article = sitePath('notes/gdc-2015-foddy-physics/') + '#' + encodeURIComponent(section);
 const t = (zh: string, en: string) => isEnglish ? en : zh;
 
 // Orthographic projection in world centimeters. Both rotations have sine 5/13
