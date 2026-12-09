@@ -1,5 +1,5 @@
 ---
-title: "锁定目标时，两个动作都绑定了 J，谁会收到按键？"
+title: "UE 5.3 Enhanced Input 键位冲突排查：当两个上下文绑定同一个键时，究竟触发哪一个？"
 subtitle: "对照 Throne 的 0 与 3 两层输入，在 UE 5.3.2 里分别检查有效键位、Triggered 回调，以及退出锁定后的恢复。"
 kind: "教程精读"
 group: "UE 输入与交互"
@@ -19,23 +19,47 @@ sources:
     url: "https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L238-L259"
 ---
 
-假设一个动作游戏复用键盘 J，平时用它交互，锁定目标时用它切换目标。你把锁定上下文的优先级设高，给切换动作加了长按要求。玩家轻点 J，会走基础交互、切换目标，还是两边都没反应？这个小问题得同时看两次决定：当前有哪些键位有效，当前这次输入又满足了哪个触发条件。
+在动作游戏开发中，同一个按键在不同状态下承担不同职责是常见需求。例如，平时按下 J 键执行常规交互，进入锁定状态后，按下 J 键切换锁定目标。如果锁定层的 Input Mapping Context（IMC）优先级更高，但该映射配置了长按（Hold）触发器，轻点一下 J 键时，系统究竟会拦截输入还是回落触发底层交互？
 
-## Throne 在哪里取得和归还输入
+要回答这个问题，需要将 Enhanced Input 的输入处理拆分为两个独立阶段来判断：第一，映射重建后，物理按键最终归属于哪个 Input Action；第二，当前的按键方式是否满足该映射上的触发器条件。
 
-Throne 的 UE 5.3 项目给出了两个值得分开追踪的安装点。角色在 `SetupPlayerInputComponent` 中把默认映射上下文以优先级 **0** 加入本地玩家子系统。锁定能力先调用 `TryLockOnTarget`，成功后才安装锁定移动与输入。锁定上下文的优先级是 **3**。`EndAbility` 先复位锁定移动和输入，再执行后续清理。复位输入时，源码把先前使用的 `TargetLockMappingContext` 原样传给 `RemoveMappingContext`。[角色安装基础上下文](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Characters/ThroneHeroCharacter.cpp#L97-L113) · [能力开始与结束](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L20-L38) · [锁定层的添加与移除](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L238-L259)
+<span id="从一张动作资产到一次回调" aria-hidden="true"></span>
 
-从这段代码可以判断谁负责锁定层的生命周期。具体物理键、是否消费、触发器则还取决于映射与动作资产。下面的 J、K 和长按规则由本站单独构造，帮助观察这种分工的结果。Throne 的固定提交只用于核对项目调用路径。
+## 核心概念与系统分工
 
-## 从一张动作资产到一次回调
+理解键位仲裁机制，需要明确各核心组件的职责边界：
 
-Tezenari 把动作、上下文和本地玩家子系统放在一起解释。Input Action 表达玩家想做什么。Input Mapping Context（IMC）把一个键连到动作，也可以给那条映射配置触发器。本地玩家子系统管理这个玩家正在使用的上下文。优先级传给 `AddMappingContext`，消费属性 `bConsumeInput` 位于动作上。Epic 的 UE 5.3 文档进一步区分了被输入激活、正在评估，以及已经满足要求的 `Triggered`。[Unreal Directive 的上下文与优先级说明](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#add-mapping-context) · [动作的消费属性](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#consume-input) · [Epic UE 5.3 的触发状态](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.3)
+Input Action（IA）：表达玩家的抽象意图（如交互或切目标）。输入消费标志 bConsumeInput 属于 Input Action 资产本身的属性，而非绑定在映射上下文里。 [动作的消费属性](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#consume-input)
 
-这决定了调试工具该放在哪里。`QueryKeysMappedToAction` 在 5.3.2 中读取此玩家已经重建的有效映射。它能回答“J 是否还有机会输入这个动作”。要回答“这一次按下是否通过条件”，还要绑定相应事件并计数。直接用 `InjectInputForAction` 指定动作会跳过这里要测试的“一个键归哪个动作”这一步。编辑器里也可以用 `showdebug enhancedinput` 查当前动作状态。[Tezenari 的动作注入示例](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#inject-input-for-action) · [输入调试视图](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#showdebug-enhancedinput)
+Input Mapping Context（IMC）：负责将物理按键与 Input Action 关联，并挂载针对该映射的触发器（Triggers）与修改器（Modifiers）。
 
-## 八次换层，分别按 J 和 K
+Enhanced Input Local Player Subsystem：管理当前本地玩家激活的所有 IMC 集合。调用 AddMappingContext 时传入的优先级（Priority）决定了键位冲突时的归属顺序。 [Unreal Directive 的上下文与优先级说明](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#add-mapping-context)
 
-本站建立了一个独立 UE 5.3.2 单人 PIE 工程。基础动作映射 J、K，锁定动作仅映射 J。基础动作始终消费输入，开始时两者都在按下边沿触发一次。每一行都等默认映射重建，随后依次向本玩家的 `APlayerController::InputKey` 发送 J 的按下、释放，再发送 K 的按下、释放，两组独立计数。K 用来检查没有冲突的那个键。下表来自两个独立编辑器进程，两次得到相同的 24 条原始记录。
+> 下表第 4 行关闭了锁定动作的 `bConsumeInput`。锁定层仍是高优先级，基础与锁定动作却都收到 J。文中说的「归属顺序」对应映射的处理顺序，是否遮蔽同键的低优先级动作还取决于消费设置。
+
+调试与探测工具：在运行时排查问题，可以通过 QueryKeysMappedToAction 查询当前玩家重建后的有效键位映射；在动作回调中统计实际触发次数以观察 Triggered 事件；使用控制台命令 showdebug enhancedinput 实时查看各动作的状态与值。需要注意的是，InjectInputForAction 会直接向动作注入数值，从而绕过物理按键归属仲裁这一环节。 [Epic UE 5.3 的触发状态](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.3) · [Tezenari 的动作注入示例](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#inject-input-for-action) · [输入调试视图](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#showdebug-enhancedinput)
+
+<span id="throne-在哪里取得和归还输入" aria-hidden="true"></span>
+
+## 工程实例：锁定能力的上下文装卸路径
+
+在 Throne 项目的固定源码中，输入上下文的生命周期管理展示了标准的动态装卸结构：
+
+在角色初始化阶段，SetupPlayerInputComponent 会以优先级 0 安装默认的 IMC。 [角色安装基础上下文](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/Characters/ThroneHeroCharacter.cpp#L97-L113)
+
+当玩家激活锁定能力且 TryLockOnTarget 成功找到目标后，能力逻辑会安装锁定专用的移动与输入上下文，其中锁定输入 IMC 的优先级被设为 3。 [能力开始与结束](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L20-L38)
+
+当锁定结束触发 EndAbility 时，系统先执行状态复位，随后向 RemoveMappingContext 传入同一个 TargetLockMappingContext 实例，将其精准卸载。 [锁定层的添加与移除](https://github.com/X-Believer/GAS_Learning_Throne/blob/c80debb49ad969509241cb24d9182cca3df7a437/Source/Throne/Private/AbilitySystem/Abilities/HeroGameplayAbility_TargetLock.cpp#L238-L259)
+
+这部分源码清晰证明了高低优先级上下文动态装卸的工程路径，而具体同键竞争与触发器的行为表现，则通过下文的独立实验进行验证。
+
+<span id="八次换层分别按-j-和-k" aria-hidden="true"></span>
+
+## UE 5.3.2 键位仲裁与触发实验
+
+为了验证优先级、消费属性与触发器门槛的交互关系，我们在 UE 5.3.2 单人 PIE 环境下，通过两个独立的编辑器进程运行了自动化测试，均完整产出了 24 条原始记录。
+
+实验配置如下：基础 IMC 包含 J 和 K 两个键的映射，且始终开启输入消费；锁定 IMC 仅映射 J 键。所有初始动作均配置为在按下边沿触发一次。测试过程中，每组配置在等待映射重建完成后，通过该玩家的 APlayerController::InputKey 依次发送 J 键的按下与释放、K 键的按下与释放，并分别统计动作回调次数。
 
 | 依次对这个玩家做的操作 | 重建后 J 映射到 | 轻点 J 的 Triggered 回调 | 轻点 K 的 Triggered 回调 |
 | --- | --- | --- | --- |
@@ -48,13 +72,21 @@ Tezenari 把动作、上下文和本地玩家子系统放在一起解释。Input
 | 清空本地玩家所有映射上下文 | 无 | 两者均 0 次 | 两者均 0 次 |
 | 显式装回基础层 0 | 基础 | 基础 1 次 | 基础 1 次 |
 
-长按那一行把两个决定分开了。查询报告 J 映射到锁定动作，轻点却没有任何 `Triggered` 回调。高优先级、会消费的普通映射已经在重建时排除了低优先级的 J。随后长按时间不足，锁定动作也没有达到触发门槛。即使它没有触发，基础动作也不会补接这次轻点。此时 K 仍能触发基础动作，说明基础上下文仍在工作。这组测量只统计 `Triggered`，不据此断言 `Started` 或 `Canceled` 的次数。
+实验中最具排错价值的结果出现在高优先级 IMC 开启消费、且对 J 键要求长按触发的测试行中：
 
-## 退出锁定后，谁负责恢复基础操作
+映射重建后，J 键的归属权被高优先级的锁定层接管。
 
-Unreal Directive 的控制器示例提供了一个容易照搬错的函数。调用者可以传入一组上下文和 `bClearPrevious`。这个参数默认打开，示例先清空当前集合，再以优先级 0 加入传入的每一项。如果调用者确实拥有整套输入预设，这是一次明确的替换。若一个临时锁定能力只知道自己的 IMC，把这个函数当成退出按钮就会连基础操作一起清掉。实验第六至八行给出了两种操作分别需要的恢复步骤。[Tezenari 的控制器示例](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#enhanced-input-local-player-subsystem-1) · [定向移除](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#remove-mapping-context) · [清空当前集合](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#clear-all-mappings)
+当发送模拟轻点（短按即释放）的 J 键事件时，锁定动作因为未达到长按时间门槛，没有产生 Triggered 事件。
 
-下面是可在项目中复用的写法。调用处已持有当前本地玩家的子系统与有效的锁定上下文，进入与退出使用同一个资产。
+关键结论：轻点 J 键在锁定层未触发后，并不会回落（Fallback）触发低优先级基础层中的 J 键交互动作。与此同时，未被高优先级层占用的 K 键依然正常触发基础层动作。
+
+需要明确本次实验的边界条件：统计口径仅包含 Triggered 事件，未计入 Started 或 Canceled 状态；测试输入经由 InputKey 注入，未涵盖硬件键盘直连、Slate/UMG 界面焦点抢占、相同优先级冲突以及和弦动作（Chorded Action）。因此，上述普通映射的仲裁结论不应直接外推到包含和弦依赖的复杂绑定中。
+
+<span id="退出锁定后谁负责恢复基础操作" aria-hidden="true"></span>
+
+## 上下文管理策略与实战排错路径
+
+在实际项目中管理上下文时，必须注意装卸接口的语义差异。例如，Unreal Directive 示例中的 bClearPrevious 参数默认值为真，其逻辑是先清空当前所有上下文集合，再将配置逐一以优先级 0 加入。这种全量重置模式仅适合拥有完整输入配置预设的顶层调用者；而像锁定这类临时能力，应当使用定向的 RemoveMappingContext 仅卸载自身的 IMC，避免误伤基础操作。 [Tezenari 的控制器示例](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#enhanced-input-local-player-subsystem-1) · [定向移除](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#remove-mapping-context) · [清空当前集合](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#clear-all-mappings)
 
 ```cpp
 void SetLockControls(UEnhancedInputLocalPlayerSubsystem& Input,
@@ -74,10 +106,26 @@ void SetLockControls(UEnhancedInputLocalPlayerSubsystem& Input,
 }
 ```
 
-排查“退出后整个人物失去操作”时，先看基础动作的无冲突键 K 是否还在有效映射中。K 也消失了，检查是否清空了玩家的集合、以及谁应重新安装基础层。K 仍在而 J 消失，检查同键的高优先级上下文。若 J 仍映射到预期动作，再检查监听的是哪个事件、触发门槛有没有达到。这个顺序可以把三个表面相似的故障分开。
+当线上出现按键失灵或串键时，可以按照以下症状分支快速定位：
 
-## 自己复现
+同上下文的其他按键（如 K 键）也一并失效：优先检查基础 IMC 是否本身缺失映射，或者排查是否有其他模块清空、移除了基础上下文。但要注意，不能仅凭按键同时丢失就直接断言一定调用了 ClearAllMappings，定向移除整个基础 IMC 同样会导致该现象。
 
-解压实验工程，使用 UE 5.3.2 构建 `InputProbeEditor`（Win64 / Development Editor），打开 `InputProbe.uproject`。在 Session Frontend 的 Automation 页运行 `GameDevX.InputContexts`，用 `LogTemp: Display: IMC` 筛选原始日志。每组先打印查询的两对布尔值，再打印 J 与 K 各自的回调数，数对顺序均为“基础、锁定”。可以把长按门槛改短，延长自动化的按下阶段并更新预期值，观察查询结果相同、锁定回调变成一次需要什么条件。若希望长按达标后只计一次，还须打开 Hold 的 `bIsOneShot`。[下载独立实验工程（ZIP）](/labs/ue53-input-contexts-repro.zip)
+K 键工作正常，唯独 J 键毫无反应：说明基础层仍在生效，应优先检查所有激活 IMC 中针对 J 键的优先级分布，确认是否存在更高优先级的上下文抢占了该按键。
 
-实验走本地玩家控制器的逻辑按键入口，未测实体键盘、Slate/UMG 焦点、相同优先级或组合键。本地 5.3.2 对有和弦依赖的映射另有处理，本表关于消费的结论限于这里的普通按键。默认上下文更改可延后至帧末生效，工程让 PIE 继续跑帧，再进行每次查询与输入。[Unreal Directive 的重建说明](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#request-rebuild-control-mappings)
+确认 J 键已正确映射到目标动作，但业务仍未执行：问题已脱离键位归属阶段，应转向检查动作绑定的触发事件类型（如是否监听了 Triggered 而非 Started）以及映射触发器的门槛参数。
+
+<span id="自己复现" aria-hidden="true"></span>
+
+## 实验复现步骤
+
+如需在本地环境中完整复现上述 24 条测试数据，可按以下步骤执行： [下载独立实验工程（ZIP）](/labs/ue53-input-contexts-repro.zip)
+
+使用 UE 5.3.2 构建 InputProbeEditor（配置为 Win64 Development Editor）。
+
+启动编辑器并打开 InputProbe.uproject。
+
+打开 Session Frontend，切换至 Automation 面板，找到并运行测试用例 GameDevX.InputContexts。
+
+在输出日志（Output Log）中使用关键字 LogTemp: Display: IMC 进行过滤，即可查看每组测试的原始输出。日志中的计数数对严格按照「基础动作计数、锁定动作计数」的顺序排列。
+
+在编写类似的自动化输入测试时，有三个工程细节需要注意：添加或移除 IMC 后必须等待 PIE 帧推进以完成映射重建，再执行映射查询；对于长按测试，可以通过缩短触发器的时间门槛或延长模拟按下的持续时间来加快测试执行，并同步更新断言预期；如果期望长按达标后在持续按住期间只触发一次，务必勾选 Hold 触发器的 bIsOneShot 属性。 [Unreal Directive 的重建说明](https://unrealdirective.com/articles/enhanced-input-what-you-need-to-know/#request-rebuild-control-mappings)
