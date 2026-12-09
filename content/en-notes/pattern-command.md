@@ -1,5 +1,5 @@
 ---
-title: A sliding piece hit a wall. Where should undo put it?
+title: "Why Command Pattern Undo Must Record Actual State"
 subtitle: A board with one obstacle separates the player’s movement request from the actual destination and the history needed to undo it.
 kind: 章节研读
 group: Game Programming Patterns · 原作者公开书稿
@@ -18,12 +18,16 @@ sources:
 
 ## A keypress and an executed move have different lifetimes
 
-In his section on undo, Nystrom binds an individual move to a specific unit. A generic input command can run again and again. A move stored in history needs to remember which unit it affected, what happened to that unit, and which previous state will restore it. Both are commands, but the input binding and the historical record have different jobs and lifetimes.
+When implementing the Command Pattern in game development, it is easy to conflate input mapping with history undo. As Nystrom illustrates using unit movement, command objects actually have two distinct lifetimes. Key bindings can repeatedly invoke reusable command objects—such as a generic move command—whereas a specific move pushed into the undo history must be bound to the particular unit and the exact old state required for restoration. By recording the original position right before execution, the history log allows the program to roll back the state that was actually modified.
+
+
 
 ## Slide a piece until the wall stops it
 
-Start this archive’s piece at x = 2 and ask it to move three cells right. The last available cell before the wall is x = 4. Undo by subtracting three and the piece lands at x = 1. Store its actual position before execution and undo returns it to x = 2. Saving just the requested destination before executing the move also loses the origin. A record that reads “piece A, 2 → 4” tells the next undo exactly what happened.
+Relying on the requested delta instead of recording the pre-execution state breaks down as soon as obstacles intervene. Consider a single-axis walkthrough: piece A starts at x-coordinate 2 and requests a move of 3 tiles to the right, but an obstacle stops it at x-coordinate 4. The history table records piece A, the old position 2, and the post-execution position 4. If the undo logic mechanically subtracts the requested 3 tiles from the current position, piece A lands at x-coordinate 1. The flaw here is not that coordinate 1 hits a wall, but simply that it fails to return to 2; nor can the initial value be deduced solely from storing the resulting destination 4. A proper undo must restore the recorded old position 2. By the same token, if a box-pushing command affects multiple pieces, it must capture and restore all related states that were actually altered during its execution.
+
+
 
 ## Make a new move after undoing
 
-Make two legal moves, undo the second, then choose a different move from that earlier position. In a linear history, the new move discards the old redo branch. Otherwise redo can send the board into a position from a different sequence of moves. Draw the history cursor alongside the piece position during testing. The cursor shows which record undo will consume next, while the board shows what the command actually changed. If pushing a crate also moved another piece, restoring the move needs to restore that piece too.
+Managing undo and redo pointers also depends on maintaining this sequence of actual states linearly. Consider a standard linear history case: the player makes two legal moves, triggers one undo, and then executes a different move from that reverted state. As we observe both the history cursor and the board positions, the new command overwrites and replaces the original redo branch that existed past the cursor, as this linear history does not support multi-branch recovery. Keeping the cursor tightly coupled with verified pre-action states ensures that every step backward or forward accurately reflects the true state of the board.
