@@ -1,5 +1,5 @@
 ---
-title: "一次挪动两盏灯，为什么一次撤销就该把两盏都放回去？"
+title: "Unreal Engine 5.3 编辑器工具开发：如何让一次批量变换精确对应一次撤销"
 subtitle: "从 Shuyang 的 UE 5.3 批量变换工具读出操作语义，再在编辑器里记录一次移动、撤销与重做的坐标。"
 group: "UE 编辑器工具"
 kind: "源码走读"
@@ -19,11 +19,23 @@ sources:
 related: ["shuyang-projects","looman-framework-lifetime"]
 ---
 
-关卡设计师选中两盏灯，按一次批量偏移。结果破坏了原本的构图，于是他按一次 Ctrl+Z。他需要两盏灯同时回到操作前的位置。要满足这个预期，先要说清楚按钮究竟改了什么，再决定这次操作怎样进入编辑器的撤销历史。
+在关卡编辑的日常工作流中，批量操作是最能提升效率的功能之一。设想这样一个典型场景：关卡设计师在场景中同时选中了两盏点光源，点击自定义工具按钮对它们执行批量随机变换，随后对结果不太满意，顺手按下一次 Ctrl+Z。设计师的心理预期非常明确——这两盏灯应该在同一次撤销操作中，各自精准地回到变换前的原始位置。
 
-## 源码里的一次点击做了什么
+要让自定义批量工具真正符合这一直觉，我们需要深入引擎的事务系统（Transaction System），理清批量变换逻辑、对象修改记录与撤销栈之间的对应关系。
 
-在 Shuyang 的 UE 5.3 学习工程里，`UQuickActorActionsWidget::RandomizeActorTransform` 先检查是否开启了某个变换选项，再向 Editor Actor Subsystem 取得选中对象。它逐个读取 Actor，跳过空指针，按启用的选项写入旋转、缩放与位置。[工具实现，第 110 行起](https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/ActorAction/QuickActorActionsWidget.cpp#L110)
+<span id="源码里的一次点击做了什么" aria-hidden="true"></span>
+
+## 剖析批量随机变换的实现边界
+
+在开源学习项目 Learning_ExtendEditor 的固定提交版本中，UQuickActorActionsWidget::RandomizeActorTransform 展示了一个经典的编辑器批处理控件实现。在为这类功能接入撤销支持之前，首先需要准确审视它对选中对象的实际修改边界。 [工具实现，第 110 行起](https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/ActorAction/QuickActorActionsWidget.cpp#L110)
+
+该函数在触发后，会先检查界面上启用的变换选项，随后通过 Editor Actor Subsystem 获取当前选中的所有 Actor，并在遍历过程中安全跳过空指针。针对具体的变换维度，它的处理规则具有明确的边界特征：
+
+旋转变换：读取当前旋转角度后，针对已开启的 Yaw、Pitch 或 Roll 轴分别叠加独立的随机增量。
+
+缩放变换：仅采样一个单一随机值，并用该数值直接覆盖 X、Y、Z 三个轴向。这意味着如果某个 Actor 原本的比例为 (2, 1, 1)，当采样到 0.5 时，其新缩放会直接变为 (0.5, 0.5, 0.5)；若希望保留原有长宽比，采用基于原值的等比乘法则是另一种可讨论的规格设计。 [缩放与位移实现](https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/ActorAction/QuickActorActionsWidget.cpp#L162)
+
+位置偏移：仅在世界坐标系的 X 轴与 Y 轴上采样随机偏移量，而 Z 轴在该执行路径中明确填入 0。需要注意的是，即便编辑器界面允许用户填写 Z 轴的上下限参数，也并不等同于当前代码路径实际执行了 Z 轴偏移。 [偏移范围声明](https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Public/ActorAction/QuickActorActionsWidget.h#L99)
 
 | 选项 | 实际写入 | 给使用者的含义 |
 | --- | --- | --- |
@@ -31,13 +43,23 @@ related: ["shuyang-projects","looman-framework-lifetime"]
 | 缩放 | 采样一个值，把三个轴都设成这个值 | 原比例为 (2, 1, 1) 的物件若抽到 0.5，结果为 (0.5, 0.5, 0.5) |
 | 偏移 | 世界坐标的 X、Y 各取一个随机值，Z 明确填 0 | 头文件的上下限都是三维向量。即使把两个 Z 都设为 50，这条路径也不会抬高物件 |
 
-这里有个适合面试的追问。假如美术把模型沿 X 拉长来适配门框，再执行“随机缩放”，他会希望留下什么？面试时可以先复述现有行为，再讨论另一种规格——用同一个系数乘原有三个轴，保留长宽比例。评估任一设计，都可以用上表的输入在 Details 面板核对结果。[缩放与位移实现](https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Private/ActorAction/QuickActorActionsWidget.cpp#L162) · [偏移范围声明](https://github.com/X-Believer/Learning_ExtendEditor/blob/fcda5a998cdb57b9c4b4ddce1c45dcaac461af5a/Plugins/SuperManager/Source/SuperManager/Public/ActorAction/QuickActorActionsWidget.h#L99)
+摸清这些精确的数据流向至关重要，因为撤销系统记录的正是代码实际写入的对象属性状态。
 
-## 一次批量操作怎样进入撤销历史
+<span id="一次批量操作怎样进入撤销历史" aria-hidden="true"></span>
 
-该 C++ 函数体没有显式建立编辑器事务。想判断某个实际按钮能否正确撤销，还要核对按钮的外围调用和参与修改的对象。Epic 的 C++ `FScopedTransaction` 用作用域确定一次编辑器操作的起止；Python 的对应类型在进入和退出 `with` 块时建立、结束事务。`UObject::Modify` 让符合条件的对象在被改动前记录状态。对本例中的点光源，位置写在根组件所表示的变换上。[FScopedTransaction](https://dev.epicgames.com/documentation/unreal-engine/API/Editor/UnrealEd/FScopedTransaction) · [UObject::Modify](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/Modify) · [UE 5.3 的 Python 作用域](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ScopedEditorTransaction?application_version=5.3)
+## 事务作用域与对象状态的预记录机制
 
-下面是本站验证脚本的操作部分。`actors` 是同一张临时关卡里的两盏点光源。用固定的 20 厘米替代随机数，可以直接比较每次读回的坐标。它演示的是独立编辑器事务，学习仓库中原控件的执行路径见上节。
+仔细检查 RandomizeActorTransform 的函数体可以发现，其内部并没有显式构建任何事务作用域。不过在工程实践中，我们不能仅凭单个函数体内部缺少事务代码，就直接断言对应的 UI 按钮一定无法撤销——实际核对时，必须结合外围调用链路以及真正参与属性修改的底层对象来综合判断。
+
+在 Unreal Engine 中，要将多次循环修改合并为一次撤销记录，核心依赖以下两项机制的配合：
+
+划定事务作用域：在 C++ 侧通常使用 FScopedTransaction 为整批编辑操作划定生命周期边界；而在 Python 编辑器脚本中，则通过 unreal.ScopedEditorTransaction 配合 with 语句，将循环体包裹在同一个事务上下文内。 [FScopedTransaction](https://dev.epicgames.com/documentation/unreal-engine/API/Editor/UnrealEd/FScopedTransaction) · [UE 5.3 的 Python 作用域](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ScopedEditorTransaction?application_version=5.3)
+
+修改前快照记录：仅仅开启事务并不足以让引擎知道哪些数据发生了变化。所有即将被改动的 UObject，都必须在属性发生实际变更之前调用 Modify()，通知事务系统保存其修改前的快照。 [UObject::Modify](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/Modify)
+
+> 这里讨论的是参与当前编辑器事务的对象。调用 `Modify()` 后，可以通过它的返回值确认对象是否实际进入了事务缓冲区。
+
+针对点光源这类拥有场景组件的 Actor，位置属性往往直接关联到其根组件（Root Component）。因此，在严谨的批量位置修改循环中，应当在同一个事务内依次对 Actor 本身以及其根组件执行 Modify() 记录，然后再写入新的坐标数值。
 
 ```python
 with unreal.ScopedEditorTransaction("Move two lights"):
@@ -49,9 +71,15 @@ with unreal.ScopedEditorTransaction("Move two lights"):
         actor.set_actor_location(unreal.Vector(p.x, p.y + 20, p.z), False, False)
 ```
 
-## 在 UE 5.3.2 中读回四次位置
+<span id="在-ue-532-中读回四次位置" aria-hidden="true"></span>
 
-在空白实验工程里生成两盏点光源，运行以上操作。退出作用域后分别执行一次编辑器命令 `TRANSACTION UNDO` 和 `TRANSACTION REDO`，每一步都重新调用 `get_actor_location()`。下面是实际返回的世界坐标，单位为厘米。
+## 空白工程下的独立事务验证
+
+为了剥离复杂 UI 逻辑的干扰，我们在独立于学习仓库按钮的空白实验工程中（运行版本为 UE 5.3.2）对事务合并机制进行了纯正交验证。
+
+实验场景中放置了两盏点光源，初始世界坐标（单位：厘米）分别为 A (0, 0, 40) 和 B (120, 30, 40)。在 Python 测试脚本中，我们将两盏灯的修改包裹在同一个 ScopedEditorTransaction 事务内：循环遍历两盏灯，先分别调用 actor.modify() 与 root.modify()，随后统一向世界坐标 Y 轴正向平移 20 厘米，使它们的目标坐标变为 A (0, 20, 40) 与 B (120, 50, 40)。
+
+变换完成后，我们通过控制台执行一次 TRANSACTION UNDO，随后使用 get_actor_location 读回两盏灯的坐标，确认 A 与 B 在同一步骤内各自精确回到了 (0, 0, 40) 和 (120, 30, 40)。紧接着执行一次 TRANSACTION REDO，两盏灯又同步恢复到了变换后的 (0, 20, 40) 与 (120, 50, 40)。
 
 | 时刻 | 灯 A | 灯 B |
 | --- | --- | --- |
@@ -60,6 +88,10 @@ with unreal.ScopedEditorTransaction("Move two lights"):
 | 撤销一次 | (0, 0, 40) | (120, 30, 40) |
 | 重做一次 | (0, 20, 40) | (120, 50, 40) |
 
-这个实验验证了两件事：一次撤销恢复两个对象各自的起点，一次重做恢复两个对象各自的终点。把同样的测试用于随机工具时，先把第一次采样后的变换保存下来，再逐对象比较重做结果。重新抽取随机数，即便仍落在合法范围，也可能破坏设计师刚刚挑中的构图。
+## 迁移至随机工具与层级空间的进阶考量
 
-**可以继续追问。** 两盏灯如果分别挂在带旋转的父对象下，规格里的“向右挪”指的是世界右方、各自父对象的右方，还是本地右方？先固定其中一种，再选一个已旋转 90 度的父对象，记录子物件操作前后的世界与相对坐标。这会把变换空间选错与撤销记录出错分成两个可独立复现的问题。
+将这套验证过关的事务模型迁移回随机变换工具时，有两项工程细节需要特别留意。
+
+首先是重做（Redo）行为的验收标准。批量随机工具在首次执行时已经完成了随机数采样，当用户撤销后再次重做时，系统应当直接恢复初次采样并应用后的状态，必须逐个对象对比变换后的保存快照，而绝不能在重做阶段重新触发随机数采样。
+
+其次是父子层级与坐标空间的影响。如果两盏灯各自挂载在带有旋转角度的父对象下，开发前必须先明确定义工具操作的是世界空间（World Space）、父级空间（Parent Space）还是本地空间（Local Space）。在排查复杂层级下的变换异常时，建议构建一个带有 90 度旋转的父节点测试用例，在执行批量变换与撤销重做时同步记录世界坐标与相对坐标（Relative Location），从而将「坐标空间换算逻辑」与「事务快照记录机制」解耦排查（注：该带旋转父节点的附加测试用例目前作为排查方案设计，尚未实际执行）。
