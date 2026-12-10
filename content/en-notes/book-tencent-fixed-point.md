@@ -1,5 +1,5 @@
 ---
-title: Why divide by the scale after multiplying two fixed-point values?
+title: "Why Do You Divide by the Scale Factor Again After Fixed-Point Multiplication?"
 subtitle: Sections 2.2–2.3 of Volume I start from the stored integer, which lets you separate rescaling, rounding, and overflow.
 kind: 章节研读
 group: 腾讯游戏开发精粹 · 第一卷
@@ -18,13 +18,17 @@ sources:
   url: https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=54618
 ---
 
-While tuning damage, you multiply 1.5 by 2.25 and see an intermediate result of 864. Each of those numbers belongs in the calculation. To reconcile them, track which ones represent gameplay values and which ones still need to be rescaled.
+When debugging fixed-point code, you might run into a puzzling log: the code is clearly supposed to compute 1.5 × 2.25, yet the raw product printed out is 864. Comparing that number directly against the real decimal 3.375 makes it look like a broken multiplication, though logs usually print the scaled underlying integer rather than the decoded value. Using 4 fractional bits (a scaling factor of S = 16) as a worked example, we can check whether 864 makes sense by tracing the four steps of encoding, raw integer multiplication, rescaling, and final decoding to see what actually happened under the hood.
 
-## One stored integer, two ways to read it
+<span id="one-stored-integer-two-ways-to-read-it" aria-hidden="true"></span>
 
-Zhou Xuan and Bai Rubing use the low bits of an integer for the fractional part. With the fractional width fixed, the stored integer equals the represented value times a constant scale. Operands already share units for addition and subtraction. Multiplication also multiplies the two scale factors. The book uses fixed point to support deterministic simulation. Here we check one arithmetic operation in isolation. [Volume I sample, Chapter 2, Sections 2.2–2.3](https://sails.overdrive.com/media/11727959)
+## Why Multiplication Squares the Scale
 
-## Check a product with four fractional bits
+In Chapter 2 (Sections 2.2–2.3) of Tencent Game Development Essence Vol. 1 (via the official library preview), Zhou Xuan and Bai Rubing examine fixed-point arithmetic and deterministic computation. With a fixed number of fractional bits, the program stores "actual value × S" directly in an integer. Under the same scaling factor, addition and subtraction work directly because their units already align, whereas multiplying two encoded numbers also multiplies their S factors together, leaving the product scaled by S². Dividing once by S is required to restore the original scale—though this only handles local arithmetic scaling, and using integers alone does not automatically guarantee determinism across an entire simulation. [Volume I sample, Chapter 2, Sections 2.2–2.3](https://sails.overdrive.com/media/11727959)
+
+<span id="check-a-product-with-four-fractional-bits" aria-hidden="true"></span>
+
+## Hand-Check with Four Fractional Bits and Inspect the Product
 
 With four binary fractional bits, the scale is 16. Store 1.5 as 24 and 2.25 as 36. Multiplying the integers gives 864, which still carries one extra factor of 16. Divide by 16 to get the correct stored result, 54. Decoding gives 3.375, exactly the product of the original values. If you use 864 as the final raw value, a speed represented this way will be 16 times too large.
 
@@ -34,6 +38,8 @@ const int64 WideProduct = int64(RawSpeed) * int64(RawScale);
 const int64 ResultRaw = WideProduct / 16;  // Restore the scale used by the inputs.
 ```
 
-## How do you know two devices agree?
+<span id="how-do-you-know-two-devices-agree" aria-hidden="true"></span>
 
-Even with integer arithmetic, define how negative results round, how out-of-range values are handled, and how wide the intermediate product is. Try an exactly divisible result, one with a remainder, negative inputs, and values near the limit. Compare the raw integers on both machines. When a long replay diverges, finding the first integer that differs is far more informative than comparing two rounded values on the final screen.
+## Agree on Edge Rules and Compare Raw Integers
+
+For practical code verification, beyond matching the scaling factor, both ends must agree on rounding rules for negative and non-divisible results, overflow handling, and intermediate product bit-widths, or small discrepancies will still accumulate. During testing, it helps to feed in four specific edge cases—exact multiples, non-divisible values, negative numbers, and inputs near the type limit—and compare their raw underlying integers directly. If a long replay diverges, track down the very first raw integer that differs, since on-screen displays typically round to two decimal places and can easily hide minor underlying differences.
