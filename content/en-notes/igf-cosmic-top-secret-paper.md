@@ -1,5 +1,5 @@
 ---
-title: "Why did Cosmic Top Secret turn the developer's real family into tumbling paper figures?"
+title: "Folding Real Faces into Paper: Exploring Tactile Documentary in Cosmic Top Secret"
 subtitle: "The director Trine Laier found the styling inspiration from a photograph of her father, which also served as a common material for the archives, interview footage, and the player's physical movements."
 kind: "开发者访谈"
 group: "Game Developer · Road to the IGF"
@@ -12,16 +12,22 @@ status: "IGF 系列原创访谈专题研读 · 纸艺、纪实与导航"
 sources: [{"label": "Trine Laier · Paper Figures, Casual Files, and Gaming Action Quests", "url": "https://www.gamedeveloper.com/business/road-to-the-igf-i-cosmic-top-secret-i-", "interview": {"format": "Public Interview Text", "guest": "Trine Laier"}}]
 ---
 
-## Why was the first wolf that was drawn not kept?
+In Cosmic Top Secret, players follow a paper daughter modeled on director Trine Laier as she investigates her parents' work during the Cold War. Rather than forcing a single pace, the game lets players choose between keeping up with her father or staying behind to examine a piece of film or a document. Early in development, the project faced a concrete design question: how could Laier ensure that the father she encountered inside the game was still someone she recognized?
 
-In *Cosmic Top Secret*, you follow a paper daughter as she investigates her parents’ work during the Cold War. Director Trine Laier modeled the character on herself. You can keep up with her father or stay behind with a film or document. The first paper puppet grew out of a practical question for Laier: could she still recognize her father inside the game?
+<span id="why-was-the-first-wolf-that-was-drawn-not-kept" aria-hidden="true"></span>
 
-Preparing for a meeting, Laier sketched her father as a wounded wolf. The expression felt wrong, so she cut him out of a photograph and stuck it onto cardboard, like a paper puppet. It let her keep his actual face in the scene. She also found that paper could carry the contradictory qualities she wanted in the family story: it can be sturdy in the hand and still tear. [Questions about paper art forms in the original interview](https://www.gamedeveloper.com/business/road-to-the-igf-i-cosmic-top-secret-i-)
+## Replacing the Wounded Wolf with Photographs and Cardboard
 
-## Paper is both the body of the character and the material for the file.
+While preparing for a pitch meeting, Trine Laier initially sketched her father as a wounded wolf. However, the expression felt far removed from who he actually was, so she cut his likeness out of a photograph and mounted it onto cardboard like a paper puppet. This pivot preserved her family's real faces inside the scenes, while the physical nature of paper—sturdy in the hand yet easy to tear—carried the contradictory emotions she wanted to express about her family history. [Questions about paper art forms in the original interview](https://www.gamedeveloper.com/business/road-to-the-igf-i-cosmic-top-secret-i-)
 
-After adopting this form, punched paper strips, old documents, and real-life figures can all be integrated into the same visual language. Players can roll the paper balls representing the author's characters, deciding how long to linger and gather information. Laier connects the game's navigation with the memories of chasing a busy father during childhood. Thus, "Follow Dad" is both a physical action and a form of family experience. [The Director Discusses Materials, Optional Archives, and Navigation](https://www.gamedeveloper.com/business/road-to-the-igf-i-cosmic-top-secret-i-)
+<span id="paper-is-both-the-body-of-the-character-and-the-material-for-the-file" aria-hidden="true"></span>
 
-## Write two drafts with the same oral narrative
+## Unifying Archival Materials with the Physical Act of Chasing Dad
 
-First, obtain the narrator's consent to use a common memory from their family as a prototype. One version involves placing the recording next to a still photo, while the other requires the player to take actions related to the event and move to the next location. Ask the player to recall which events they remember, which feelings come from the narrator, and which come from their own actions. Separating the two sets of answers can help the author identify when a seemingly playful interaction actually supports a memory and when it changes its meaning.
+Adopting the paper aesthetic allowed punched paper strips, old documents, and live-action figures to coexist seamlessly within a single visual language. On the interaction side, players can crumple the paper character representing the author into a ball and roll forward, deciding for themselves how long to linger and gather information. Laier tied this navigation mechanic directly to her childhood memories of running after a busy father, turning the prompt to "Follow Dad" into both a physical input and a lived family experience. [The Director Discusses Materials, Optional Archives, and Navigation](https://www.gamedeveloper.com/business/road-to-the-igf-i-cosmic-top-secret-i-)
+
+<span id="write-two-drafts-with-the-same-oral-narrative" aria-hidden="true"></span>
+
+## Prototyping Tip: Build Two Drafts from the Same Oral Narrative
+
+When working with personal or documentary material, developers can test how mechanics affect memory by obtaining a narrator's consent and building two prototype drafts from an ordinary family recollection. In the first version, place the audio recording alongside a still photograph; in the second, require the player to perform an action tied to the event in order to reach the next location. Afterward, ask playtesters which events they recall, which feelings came from the narrator, and which emotions stemmed from their own inputs. Separating these two sets of answers helps authors see when a seemingly playful interaction supports a memory and when it alters its meaning.
