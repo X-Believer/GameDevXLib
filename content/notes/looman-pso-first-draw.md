@@ -19,17 +19,19 @@ sources:
     url: "https://github.com/tomlooman/ActionRoguelike/tree/0d85dff63a260a74dc944537b42b8615e680e5ee/CollectedPSOs"
 ---
 
-## 先抓住转身那一帧
+<span id="先抓住转身那一帧" aria-hidden="true"></span>
+## 第一次转身卡顿：从展厅场景拆解原因
 
-设想一个展厅。玩家第一次转身看向玻璃展柜时画面突然停顿，再绕回来却很流畅。如果原因是半透明像素太多，每次看向展柜都可能付出 GPU 绘制成本。如果只在第一次经过时卡，还要查资产读入、对象初始化和管线创建。单凭第二圈变快，无法在这些解释之间做出判断。
+想象一个虚拟展厅：玩家推门进入，第一次转身看向玻璃展柜时画面突然凝滞，但随后再次绕回来却运行流畅。如果卡顿单纯源于半透明像素过度绘制，那么每次视线扫过展柜都可能带来沉重的 GPU 渲染开销；反之，若停顿仅发生在首次经过的瞬间，排查范围就必须扩大到资产流式读入、对象初始化以及图形管线创建。单凭第二圈恢复流畅，并不足以在这些技术原因之间直接定性。
 
-Tom Looman 的案例给了一个可查的线索。他在 Windows DX12 游戏的一段 Insights 记录里找到了一次耗时 54.1 ms 的 PSO 编译，绘制在等待它。Cook 可以准备着色器字节码。到了目标电脑，驱动还需要为这次绘制创建管线状态对象（Pipeline State Object）。同一个着色器搭配不同的顶点输入、混合方式或渲染目标，就可能需要不同的图形 PSO。因此，看到材质已经加载，只能排除一部分猜测。54.1 ms 来自作者那一次采样。[Looman 的原始时间线](https://tomlooman.com/unreal-engine-psocaching/) · [Epic 对完整 PSO 状态的分解](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.3)
+Tom Looman 分享的一份真实案例提供了可验证的切入点：他在一款 Windows DX12 游戏的 Unreal Insights 采样中，捕捉到一次耗时高达 54.1 ms 的管线状态对象（PSO）编译。在打包阶段，Cook 流程能够提前准备好着色器字节码，但程序运行到目标玩家的设备上时，显卡驱动仍需针对当前绘制调用现场创建对应的 PSO。即便底层着色器完全相同，只要搭配了不同的顶点输入布局、混合模式或渲染目标格式，驱动就可能需要生成全新的图形 PSO。因此，确认材质资产已经完成加载只能排除部分猜测，上述 54.1 ms 的停顿数据正是源自作者在该次采样中的实际记录。[Looman 的原始时间线](https://tomlooman.com/unreal-engine-psocaching/) · [Epic 对完整 PSO 状态的分解](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.3)
 
-## 已经开了预缓存，哪一种失败仍可能发生？
+<span id="已经开了预缓存哪一种失败仍可能发生" aria-hidden="true"></span>
+## 已开启自动预缓存，为何仍会出现编译遗漏？
 
-在 Epic 的 UE 5.3 文档所述的 Windows D3D12 已 Cook 构建中，支持的组件会在 `PostLoad` 阶段收集材质、顶点工厂等信息，由对应的 mesh pass 生成候选管线，交给后台线程编译。展柜若随整张地图加载，加载画面能给后台留出时间。若玩家推开门才流入整座展柜，首次显示与请求可能只隔一帧。默认的延迟代理创建策略会让组件晚一点出现，改用默认材质则有表面替换的视觉代价。测试时要同时看帧时间和物体出现的时刻。[Epic · 组件 PSO 与代理创建](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.3)
+根据 Epic 官方 UE 5.3 文档对 Windows D3D12 已 Cook 构建的机制说明，受支持的组件会在 `PostLoad` 阶段收集材质、顶点工厂等渲染状态信息，交由对应的 mesh pass 生成候选管线，并派发给后台线程进行异步编译。如果玻璃展柜随整张地图在初始阶段一并加载，加载画面通常能为后台编译留出充足的缓冲时间；但如果玩家推开大门才触发整座展柜的动态流式载入，组件的首次请求预缓存与实际需要渲染之间可能仅仅相隔一帧。此时，引擎默认的延迟代理创建（Delay Proxy Creation）策略会延迟该渲染代理的出现，而若配置为临时回退到默认材质，则会带来明显的表面材质替换视觉瑕疵。因此，在验证预缓存效果时，必须将帧时间波动与物体实际现身的时刻放在一起比对。[Epic · 组件 PSO 与代理创建](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.3)
 
-在 Development 包启用 `r.PSOPrecache.Validation=2`，如需逐层判断，再开 `r.PSOPrecache.Validation.TrackMinimalPSOs=1`。固定路线和画质，用 `stat PSOPrecache` 看计数变化，再回到 Insights 的长帧逐项核对。下面是根据官方计数定义设计的排查顺序。[Epic · Validation and Tracking](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.3)
+为了精确定位问题，可以在 Development 构建中启用 `r.PSOPrecache.Validation=2`；若需进一步区分不同粒度的匹配状态，可同时开启 `r.PSOPrecache.Validation.TrackMinimalPSOs=1`。随后在固定测试路线与画质档位的前提下，利用 `stat PSOPrecache` 实时观察各项计数变化，再回到 Insights 的长帧时间轴中逐项核对。下表是基于官方计数定义整理的展厅排查对照表：[Epic · Validation and Tracking](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.3)
 
 | 观察 | 展厅里要验证的假设 |
 | --- | --- |
@@ -38,11 +40,12 @@ Tom Looman 的案例给了一个可查的线索。他在 Windows DX12 游戏的�
 | `Untracked` 增加 | 检查当前引擎版本对该顶点工厂和 mesh pass 的跟踪支持。把一次未知项归因给特定材质，需要额外的日志证据。 |
 | 编译任务出现在后台，但长帧发生在别处 | 找首次绘制是否真的等待该任务，同时检查同帧的加载或游戏线程工作。单计后台任务数不足以解释玩家看到的停顿。 |
 
-## 一次录制为什么会得到三个不同的数量？
+<span id="一次录制为什么会得到三个不同的数量" aria-hidden="true"></span>
+## 离线工具实测：为何同一份录制会产生三种数量？
 
-自动预取覆盖不到且能重复触发的路径，可以用录制缓存来补。开发包沿路线用 `-logPSO` 记录实际遇到的组合。录制文件里的着色器用字节码哈希标识，Cook 生成的 `.shk` 则把哈希与材质、着色器类型、顶点工厂等稳定描述联系起来。`expand` 使用这些映射生成 `.spc`，下次 Cook 才能将稳定描述映射回该构建能够使用的二进制 PSO。这个过程依赖匹配的 Shader Format。Windows D3D12 SM6 的记录不能直接转给 Vulkan。[Epic · 录制格式与平台边界](https://dev.epicgames.com/documentation/en-us/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.3)
+对于自动预缓存无法覆盖、但能在测试中稳定复现的渲染路径，通常需要借助录制缓存进行补充。具体流程是先用开发包沿既定路线运行，通过 `-logPSO` 参数记录下实际遇到的管线组合。录制文件中仅以字节码哈希来标识着色器，而 Cook 阶段生成的 `.shk` 稳定键文件则负责将这些哈希与材质名称、着色器类型、顶点工厂等稳定描述关联起来。接着，利用 `expand` 命令结合这两类映射生成 `.spc` 文件，这样在下次 Cook 时，构建管线才能将稳定描述重新映射回该构建版本可用的二进制 PSO。需要注意，这一整套转换严格依赖匹配的 Shader Format，Windows D3D12 SM6 平台录制的缓存无法直接跨平台转换给 Vulkan 使用。[Epic · 录制格式与平台边界](https://dev.epicgames.com/documentation/en-us/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.3)
 
-我们从 Looman 的固定提交逐字节核对了三份输入，一份带 CL 28051148 标识的 SM6 录制、一份项目稳定键和一份全局稳定键。用 UE 5.3.2（CL 29314046）的 `ShaderPipelineCacheTools` 跑以下对照，所有行共用同一记录。最后一行再输入一份该录制的原样拷贝。[可领取相同字节的作者目录](https://github.com/tomlooman/ActionRoguelike/tree/0d85dff63a260a74dc944537b42b8615e680e5ee/CollectedPSOs)
+为了验证离线转换的内部行为，我们从 Looman 公开的固定代码提交中提取了三份原始输入并进行了逐字节核对——包括一份带有 CL 28051148 标识的 SM6 录制文件、一份项目级稳定键表以及一份全局稳定键表。随后，我们使用 UE 5.3.2（CL 29314046）自带的 `ShaderPipelineCacheTools` 离线工具执行了以下四组对照实验（所有测试行均复用同一份录制文件，最后一行则额外传入了一份该录制文件的原样拷贝）：[可领取相同字节的作者目录](https://github.com/tomlooman/ActionRoguelike/tree/0d85dff63a260a74dc944537b42b8615e680e5ee/CollectedPSOs)
 
 | 送给 expand 的内容 | 读入后不重复的录制 PSO | 输出的稳定组合 |
 | --- | ---: | ---: |
@@ -51,9 +54,9 @@ Tom Looman 的案例给了一个可查的线索。他在 Windows DX12 游戏的�
 | 录制 + 全局键 | 321 | 354 |
 | 两份相同录制 + 两份键表 | 321 | 393 |
 
-同一个字节码哈希可以对应多种稳定描述，工具还要筛选能配合使用的着色器阶段。于是这批数据里 321 项可展开成 393 个组合，两张键表分别运行的数量也不能简单相加。用完整键表将第一行的 `.spc` 再 `build`，引擎日志报告合并 72 项、拒绝 0 项，最终写出 321 项，其中图形 90、计算 231、光追 0。重复录制这条相同的路线没有扩大覆盖。要寻找新组合，可以换画质，或触发原路线未出现的过场、动态生成的物件。这里实际运行了 UE 的离线工具，未绘制游戏帧。
+数据显示，由于同一个字节码哈希可以对应多种不同的稳定状态描述，且工具内部还会自动筛选能够合法配合使用的着色器阶段组合，因此 321 项原始录制条目在完整键表下最终展开成了 393 个稳定组合——这也解释了为什么单独运行两张键表所得的结果（28 与 354）不能简单相加。当我们把第一行生成的完整 `.spc` 配合两份键表再次执行 `build` 时，引擎日志报告共合并了 72 项重复条目、拒绝 0 项，最终写出 321 项二进制管线（包含 90 项图形 PSO、231 项计算 PSO 以及 0 项光追 PSO）。此外，重复录入两份完全相同的路线文件并没有扩大覆盖范围；若想挖掘新组合，必须切换画质档位，或主动触发原路线未涵盖的过场动画与动态生成物件。需要说明的是，上述测试均直接运行 UE 的离线命令行工具完成，并未实际渲染游戏画面帧。
 
-还可以查出一种容易漏报的构建问题。把仅用项目键得到的 `.spc` 交给相同的完整 build 输入，工具仍以成功退出，最终却只有 13 项。丢掉的映射不能靠最后补齐两份键表找回。另一组仅用全局键展开，build 合并后读回 300 项，实际写出 301 项。固定其余输入，单独将 `r.ShaderPipelineCacheTools.IncludeComputePSODuringCook` 设为 0，结果变为 300 项，图形保持 75，计算从 226 降到 225。因此，在这组数据里可以把多出的一项定位到构建时的计算 PSO 补入。比较两份日志时先写清是在比较哪一步。
+通过这组对照，还能揪出一种在构建流程中极易被漏报的隐患：若将“仅使用项目键”展开得到的 `.spc` 交给完整的 `build` 流程，命令行工具依然会以成功状态退出，但最终生成的缓存却只剩下区区 13 项——前期展开阶段丢失的映射关系，无法通过在最终 `build` 阶段补齐两份键表来挽回。另一组测试则揭示了参数对计数的影响：仅用全局键展开并在 `build` 合并后读回 300 项，但日志显示最终实际写出了 301 项；保持其余输入不变，仅将控制台变量 `r.ShaderPipelineCacheTools.IncludeComputePSODuringCook` 设为 0 后，最终写出降为 300 项（图形 PSO 维持 75 项不变，计算 PSO 从 226 项降至 225 项）。由此可以确证，该组数据中多出的 1 项正是构建阶段自动补入的计算 PSO。因此，在对比不同构建日志时，务必先明确当前比对的是流水线中的哪一个具体阶段。
 
 ```powershell
 # 在一个内容工程的工程目录运行，CollectedPSOs 中放上面固定提交的三份输入。
@@ -69,10 +72,11 @@ $binary = Join-Path $PWD 'ActionRoguelike_PCD3D_SM6.stable.upipelinecache'
 & $editor $project -run=ShaderPipelineCacheTools build $spc "$inputs/*.shk" $binary -nullrhi -unattended
 ```
 
-下载包附带输入校验脚本和八组预期读数。Python 可以单独核对作者文件的 SHA-256。安装 Windows 版 UE 5.3.2 后，可以在空工程里重跑转换并逐项比较结果。[下载 PSO 缓存复现实验（ZIP）](/labs/ue53-pso-cache-repro.zip)
+上述参考数据包中附带了输入校验脚本以及八组预期对照读数。读者可以使用 Python 脚本独立核对作者原始文件的 SHA-256 哈希值；在本地安装 Windows 版 UE 5.3.2 后，即可在一个空白内容工程中直接重跑上述转换命令并逐项比对输出结果。[下载 PSO 缓存复现实验（ZIP）](/labs/ue53-pso-cache-repro.zip)
 
-## 从一次工具成功，到一次玩家可感知的验证
+<span id="从一次工具成功到一次玩家可感知的验证" aria-hidden="true"></span>
+## 从工具验证闭环到玩家可感知的流畅体验
 
-在自己的展厅项目里，在 Engine 配置的 `[DevOptions.Shaders]` 段设置 `NeedsShaderStableKeys=true`，在项目打包设置中启用 `bShareMaterialShaderCode` 和 `bSharedMaterialNativeLibraries`。启用 `r.ShaderPipelineCache.Enabled=1` 后 Cook 当前 SM6 构建，从该次 Cook 的 `Metadata/PipelineCaches` 取键表，再用同一包录自己的路线。若采用作者的自动预取加人工补录方案，`r.ShaderPipelineCache.ExcludePrecachePSO=1` 可以在开启预取和验证时，排除已被运行时预取的图形 PSO。将转换所得 `.spc` 放入项目的 `Build/Windows/PipelineCaches/` 后重新打包。先比对 Cook 日志里最终**写出**的条目和游戏启动时实际**打开**的缓存条目，再用同一条转身路线检查是否仍遇到新 PSO。某个示例里贴花曾经遗漏，是 Looman 对早期版本的观察。他也记下了后续版本对贴花组件覆盖的改进。[作者的组合配置与版本说明](https://tomlooman.com/unreal-engine-psocaching/) · [Epic · 包内缓存验证](https://dev.epicgames.com/documentation/en-us/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.3)
+将这套机制落地到自己的展厅项目中时，首先需要确保打包管线正确输出稳定键表：在 Engine 配置文件的 `[DevOptions.Shaders]` 段落中设置 `NeedsShaderStableKeys=true`，同时在项目打包设置中勾选 `bShareMaterialShaderCode` 与 `bSharedMaterialNativeLibraries`。开启 `r.ShaderPipelineCache.Enabled=1` 后执行当前 SM6 版本的 Cook，从本次产出的 `Metadata/PipelineCaches` 目录中提取稳定键表，并使用同一套构建包录制测试路线。如果采用作者推荐的“自动预缓存 + 人工补录”混合方案，可以配置 `r.ShaderPipelineCache.ExcludePrecachePSO=1`，以便在开启运行时预取与验证时，自动排除已被预取系统接管的图形 PSO，避免冗余录存。随后，将离线转换得到的 `.spc` 文件放入项目的 `Build/Windows/PipelineCaches/` 目录并重新打包。验证阶段，先核对 Cook 日志最终写入的缓存条目数是否与游戏启动时实际加载的条目数一致，再沿相同的转身路线实测是否还会触发新的 PSO 编译。需要留意的是，Looman 曾记录过早期引擎版本中存在贴花（Decal）管线遗漏的现象，同时他也指出后续引擎版本已对贴花组件的覆盖范围做出了相应改进。[作者的组合配置与版本说明](https://tomlooman.com/unreal-engine-psocaching/) · [Epic · 包内缓存验证](https://dev.epicgames.com/documentation/en-us/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.3)
 
-最后留两条录像和对应 trace。第一条在可确认的冷驱动缓存条件下进入展厅，记录加载等待、转身那一帧及展柜出现的时刻。第二条用同机同包热启动，重复同一动作。对照修复前后的两组冷、热数据，就能发现卡顿是否被移到了加载画面，或被延迟显示掩盖。对老版本 UE 搭配较新的 NVIDIA 驱动，还应确认实际缓存清理有效，Looman 特别记录过文件扩展名改变导致旧参数失效的情况。[作者的冷缓存测试说明](https://tomlooman.com/unreal-engine-psocaching/)
+最后一步是保留修复前后的对比录像与 Unreal Insights 追踪文件。第一组测试需在已确认彻底清空驱动着色器缓存的“冷启动”条件下进入展厅，完整记录初始加载等待时长、玩家首次转身那一帧的耗时，以及玻璃展柜实际渲染出来的时刻；第二组测试则使用同一台设备与同一个构建包进行“热启动”，重复完全相同的移动与转身动作。将修复前后的两组冷、热数据交叉对照，就能清晰判断原本的卡顿究竟是被彻底消除、转移到了加载画面中，还是仅仅被延迟显示机制掩盖了。此外，若在较老版本的 UE 上搭配较新的 NVIDIA 显卡驱动进行测试，务必核实驱动缓存清理操作是否真正生效——Looman 曾特别提醒，驱动层缓存文件扩展名的变更曾导致部分旧版清理参数失效。[作者的冷缓存测试说明](https://tomlooman.com/unreal-engine-psocaching/)
