@@ -1,5 +1,5 @@
 ---
-title: "Why did the Dyson Sphere Program team review its beacon before the artwork was finished?"
+title: "Why Did Dyson Sphere Program Hold Its First Review Before Finishing the Beacon?"
 subtitle: "The Yuzu Cat explains the version plan using a five-day art task: first, let the producer and planners determine the direction, then arrange the expensive detailed work accordingly."
 kind: "开发者访谈"
 group: "触乐 · 柚子猫工作室"
@@ -12,18 +12,35 @@ status: "制作人采访中的生产案例研读"
 sources: [{"label": "Contact Le · Zhou Yubo Interviewed Kat, witnessed the segment \"The Universe of a Few People\"", "url": "https://www.chuapp.com/article/291217.html", "interview": {"format": "Public Interview Text", "guest": "Kat"}}]
 ---
 
-Dyson Sphere Program centers on building an automated factory. Players inspect how a facility works up close and pull back to find a structure inside a busy site. ChuApp's interview with Youthcat producer Kat describes a five-day task for a holographic beacon. It is a production example of when to settle the feature's visible identity before spending time on rendering and detail.
+In an automated factory builder like *Dyson Sphere Program*, players constantly shift their visual perspective. They zoom in closely to inspect how a single facility operates, then pull the camera far back to locate a specific structure inside a dense, busy industrial site. If a functional building fails to stand out against a complex backdrop, refined textures will not save the user experience.
 
-## What is due on the first day?
+In ChuApp's interview with Youthcat Studio producer Kat, a five-day production task for a holographic beacon offers a concrete look at production scheduling. Its value lies in how it separates high-stakes visual identity decisions—which dictate whether downstream work remains valid—from routine rendering and surface detailing.
 
-If the task list only states "completing the holographic beacon in five days," the artist might spend three days refining their most satisfactory direction, only to realize on the fourth day that the planner expects it to be easily recognizable among a row of buildings. Kat's process outlined in the interview with Touch Music includes early confirmation of potential issues that could waste time in later stages: On the first day, multiple creative sketches are produced, and the producer and planner choose the direction; during the middle phase, the plan is finalized, and the last two days are dedicated to coloring and finishing details. [The five-day beacon process described by the studio](https://www.chuapp.com/article/291217.html)
+<span id="what-is-due-on-the-first-day" aria-hidden="true"></span>
 
-## What work will be eliminated due to the deadline for the major version?
+## Settle the Silhouette on Day One Before Rendering
 
-The interview also discussed another cost associated with continuous updates: ensuring that new features are compatible with older save files from 2021 onwards. The new buildings visible on the screen represent only a portion of the production progress. Whether existing buildings, logistics, or other related data will continue to function after players transfer old factories to the new version is another matter that requires time to be considered. Keeping the testing of historical save files until the last day can easily lead to unexposed compatibility issues and a final round of artistic adjustments competing for the same window of time. [Version in interviews versus constraints of old save files](https://www.chuapp.com/article/291217.html)
+If a task ticket simply reads "complete the holographic beacon in five days," an artist might naturally spend the first three days polishing a single direction they personally favor, only to discover on day four that the designer needed something instantly recognizable among a row of neighboring buildings. By that point, discarding the asset carries a steep schedule penalty.
 
-On a timesheet, an early silhouette study might look like any other hour of art production. Give the first review a question a teammate can answer. Can they pick out the beacon from the expected camera distance among several neighboring structures? That explains why variants come first and detailed color work comes later.
+In an interview with ChuApp, Dyson Sphere Program producer Kat illustrated this milestone pacing using a five-day task for a holographic beacon. On the first day, the artist delivers 5 to 10 concept sketches so the producer and designers can lock in a direction together; the middle phase builds out the chosen form, and the final two days go toward coloring and detailing. Placing the review right at day one ensures that directional calls happen before costly refinement begins—which does not guarantee zero rework later on, but helps keep trial-and-error costs contained early. [The five-day beacon process described by the studio](https://www.chuapp.com/article/291217.html)
 
-## Split the student project tasks into two sub-deliverables that can be rejected
+On a standard timesheet, an early silhouette study looks identical to any other hour of art production. However, framing the first deliverable around a concrete, answerable question—such as whether a teammate can pick out the beacon from the expected camera distance among several adjacent structures—clarifies why structural variants must come first while detailed color work waits until later.
 
-Suppose you only have one week to build a distress tower for the base. In the first review, submit three contour drawings at actual scale, asking your team if they can locate the tower among ten buildings and if they can identify it as a functioning structure. In the second round, submit a low-poly model that can be placed and saved. Test loading using the saved game from development, and have the art team add surface details. The results of these two rounds will determine both recognition ability and data compatibility. This approach is a practice derived from interviews; whether it truly saves your time can be recorded to verify which stage of the process requires rework.
+<span id="what-work-will-be-eliminated-due-to-the-deadline-for-the-major-version" aria-hidden="true"></span>
+
+## How Major Deadlines Pit Save Compatibility Against Final Art Polish
+
+Beyond visual readability, live-updated factory builders carry a heavy hidden engineering cost. As noted in the interview, new features must remain compatible with historical save files dating back to 2021. [Version in interviews versus constraints of old save files](https://www.chuapp.com/article/291217.html)
+
+Returning to the broader realities of the game's ongoing development, visible new structures in a fresh update represent only part of the workload; whether existing factories' layouts, logistics networks, and linked states still load and function properly requires separate verification. Leaving legacy save loading checks until the very last day risks triggering a bottleneck where newly uncovered compatibility bugs compete with final art polish for the same closing window. While this remains a pipeline risk projection rather than an inevitable double failure—and earlier testing cannot promise a complete elimination of rework—building compatibility checks into the schedule sooner provides a much safer buffer.
+
+<span id="split-the-student-project-tasks-into-two-sub-deliverables-that-can-be-rejected" aria-hidden="true"></span>
+
+## Applying the Pipeline: Splitting a Student Project Task into Two Vetoable Deliverables
+
+Drawing from this interview case, smaller teams or student projects can adapt the workflow into a structured exercise. Suppose you have only one week left to build a distress tower for a player base; instead of treating it as a single art task, split the pipeline into two distinct milestones where the team can reject the asset before further effort is spent:
+
+*   **First Review (Visual Recognition):** Submit three contour drawings rendered at actual in-game camera scale. Ask teammates only two questions: can they locate the tower among ten surrounding buildings, and can they tell when the structure is active?
+*   **Second Review (Data Compatibility):** Submit a functional low-poly model that can be placed and saved in the scene. Test loading it using an older save file preserved from earlier development; only after confirming the data loads cleanly should the art team move on to adding surface details.
+
+Each gate isolates a specific risk: the first determines visual recognition, while the second verifies data compatibility. Because this two-step exercise is adapted from an interview rather than a universally proven rule, teams can verify whether it actually saves time by tracking which stage of their pipeline triggers rework.
