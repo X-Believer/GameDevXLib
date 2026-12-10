@@ -1,5 +1,5 @@
 ---
-title: "Middle-earth: Shadow of Mordor — Record a defeat in the enemy’s history"
+title: "Middle-earth: Shadow of Mordor | Writing a Defeat into an Enemy's Record"
 subtitle: "Stealth, combat and control over orcs all change the balance of power in Mordor. The Nemesis system is particularly worth studying for its ability to turn an incidental foe into someone you remember, using the result of an earlier encounter to establish that identity."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,19 @@ sources:
 
 [Nomination record](https://www.gamespot.com/articles/2014-game-awards-nominees-announced/1100-6423734/)
 
-## Who you play in Mordor
+<span id="who-you-play-in-mordor" aria-hidden="true"></span>
 
-After his death, the ranger Talion returns to Mordor with the help of the elven wraith Celebrimbor. You can watch a patrol from above, sneak through or fight it head-on. Names and ranks start to matter when an Orc you met before turns up with a promotion and you remember how the previous encounter went.
+## Identity and Memory Anchors in Mordor
 
-## Record a defeat in the enemy’s history
+After his death, the ranger Talion returns to Mordor with the aid of the elven wraith Celebrimbor. Exploring this landscape, you can observe a patrol from above, sneak past it, or engage the enemy head-on. Across repeated encounters, enemy names and ranks begin to carry real weight—an orc you crossed paths with earlier might turn up with a promotion, while you still remember how the previous fight went wrong.
 
-An ordinary orc that kills you can earn a promotion. When you meet him again, his name, rank or dialogue can make the connection to your earlier mistake explicit. The army screen then gives you strengths, weaknesses and hierarchy to work with. You can pursue a rematch, exploit a vulnerability or handle another threat first.
+<span id="record-a-defeat-in-the-enemys-history" aria-hidden="true"></span>
 
-Take one possible encounter. Talion rushes a camp, and an ordinary orc deals the final blow. The game then shows that orc entering the officer ranks. On your next visit, learn how the new captain responds to different threats by questioning an informant, then decide whether to fight directly or make use of the surroundings. Recognition in the opponent's introduction connects this encounter to the earlier defeat. Changes to rank and the captain's record become consequences the player can recognize in action.
+## Turning a Single Loss into a Trackable Rivalry
+
+During a skirmish, an ordinary soldier who lands the killing blow on the player can earn a promotion. The next time you cross paths with him, his name, rank, or introductory dialogue can explicitly connect the new encounter back to your earlier mistake. Opening the army screen then provides his strengths, weaknesses, and place in the command hierarchy, letting you decide whether to pursue a rematch, exploit a specific vulnerability, or deal with another threat first.
+
+Consider one way this sequence can play out: Talion rushes into a camp alone, and a standard orc deals the final blow, prompting the game to show that soldier entering the officer ranks. On your next visit to the area, you can question an informant to learn how the newly minted captain reacts to different threats before deciding whether to fight him directly or use the surrounding environment. When you finally face him again, recognition in his dialogue often calls back to his previous victory. While the underlying system updates rank and the captain's record, those voice lines and rematches translate state changes into consequences the player can recognize in action.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2014-shadow-of-mordor-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Record encounter → Rival advances → Plan a rematch">
@@ -39,12 +43,16 @@ Take one possible encounter. Talion rushes a camp, and an ordinary orc deals the
 
 <p><a class="game-gallery" href="https://store.steampowered.com/app/241930/Middleearth_Shadow_of_Mordor/">View full-size game screenshots · Steam · Shadow of Mordor publisher gallery ↗</a></p>
 
-## Make failure return usable information
+<span id="make-failure-return-usable-information" aria-hidden="true"></span>
 
-A loss usually leaves you to work out what to try next. Here it can also leave a concrete target. The strongest feedback has both a mechanical and a narrative side: the enemy’s position changes, and you know why that particular character matters. Too many similar rematches expose the template, making a handful of legible changes worth more than an abundance of state.
+## Making Failure Return Usable Mechanical and Narrative Feedback
 
-A numerical upgrade alone would give the player little reason to remember the new officer. A name, a recognizable appearance, a line of dialogue and a place in the hierarchy let that record point back to a particular loss. The system also depends on a player spending enough time in its relationships to see them develop. A dominant player can kill an opponent before he becomes memorable. Escape and return rules, gatherings of named enemies, and discoveries worth investigating give the story time to extend beyond one result.
+A defeat in most games leaves you to figure out your next move entirely on your own, whereas this system leaves behind a concrete target to pursue. Its strongest feedback operates on both a mechanical and a narrative level: the enemy's systemic position shifts, and you immediately know why that particular character matters. However, repeating similar rematch structures too frequently risks exposing the underlying template, making a handful of legible changes far more valuable than an abundance of hidden state variables.
 
-## Reporting and critical reception
+For a defeat-triggered promotion to truly stick in a player's memory, simple behind-the-scenes stat inflation rarely does the trick. Instead, a persistent name, recognizable visual traits, a shift in hierarchy on the army screen, and reunion lines referencing past skirmishes work together to anchor an enemy's profile to a shared history. These identity cues do not all need to change at once—a captain can keep the exact same name and still turn a background rank-up into a visible, personal consequence through just one or two clear markers. Of course, this dynamic operates within the boundary of player win rates: if every encounter ends in an effortless victory, rivals are wiped out before a grudge can ever take root. To give multi-encounter rivalries room to breathe without guaranteeing that every foe flees or cheats death, the design leans on tactical retreats, occasional returns, and intel-driven counterplay, ensuring that tracking down a familiar adversary remains both readable and rewarding.
 
-Game Developer reports Michael de Plater’s DICE Summit account of persistent memory and sports as a framework for emergent stories. PC Gamer finds that the distinct orcs often outshine the scripted story. The connection between the two is the clearly readable consequence that lets a player follow a rivalry across encounters. [Reporting · Game Developer · Designing Shadow of Mordor’s Nemesis system](https://www.gamedeveloper.com/design/designing-i-shadow-of-mordor-i-s-nemesis-system) · [Review · PC Gamer · Middle-earth: Shadow of Mordor review](https://www.pcgamer.com/middleearth-shadow-of-mordor-review/)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Industry Talks and Critical Reception on Readable Consequences
+
+Game Developer reported on Michael de Plater’s DICE Summit presentation, which detailed how persistent memory allows systems to track player actions and how sports provide a structural framework for emergent personal stories. [Reporting · Game Developer · Designing Shadow of Mordor’s Nemesis system](https://www.gamedeveloper.com/design/designing-i-shadow-of-mordor-i-s-nemesis-system) Meanwhile, PC Gamer’s review observed that the game’s distinct, personality-driven orcs frequently outshine the scripted narrative. [Review · PC Gamer · Middle-earth: Shadow of Mordor review](https://www.pcgamer.com/middleearth-shadow-of-mordor-review/) Bridging the gap from system design to player experience, the core takeaway is building clearly readable consequences that allow a player to follow a rivalry across multiple encounters.
