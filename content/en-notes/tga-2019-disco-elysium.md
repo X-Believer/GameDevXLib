@@ -1,5 +1,5 @@
 ---
-title: "Disco Elysium — Separate a skill’s opinion from judgment"
+title: "Disco Elysium | Separating a Skill’s Opinion from Actual Judgment"
 subtitle: "An amnesiac detective works a case in Revachol, where conversations, observations, and inner arguments carry most of the play. Investing in skills changes more than the odds on checks. It affects which internal voices are eager to explain the city to you."
 kind: "游戏鉴赏"
 group: "TGA 提名档案"
@@ -22,15 +22,24 @@ sources:
 
 [Nomination record](https://thegameawards.com/rewind/year-2019)
 
-## What you do in the game
+<span id="what-you-do-in-the-game" aria-hidden="true"></span>
 
-Disco Elysium is a role-playing game driven by conversation and checks. A detective wakes up hung over and amnesiac in a lodging house in Revachol. He and his partner Kim Kitsuragi have a death to investigate nearby. The player interviews witnesses, inspects the area and tries to place the detective in this city. A brief conversation can change both what you believe about the case and how willing a person is to keep talking.
+## Investigating a Case Where Dialogue Moves Time and Relationships
 
-## Separate a skill’s opinion from judgment
+Waking up hung over and amnesiac in a Revachol lodging house, a detective must immediately team up with his partner, Kim Kitsuragi, to investigate a nearby death. Throughout *Disco Elysium*, the player inspects the surrounding area, interviews witnesses, questions workers and local residents, and tries to piece together the protagonist's own place in the city.
 
-Active checks show their risk in dialogue, and some failures can be retried when the conditions change. Skills also speak up on their own. Empathy might catch someone’s unease while Authority urges you to press your advantage. Investing in a skill can reveal more observations and produce more insistent biases, so the player still has to decide what advice deserves trust.
+This role-playing game is driven at its core by conversation and skill checks. Because in-game time advances alongside your actions and exchanges, even a brief line of questioning can simultaneously shift what you believe about the case and alter how willing a witness is to keep talking.
 
-Suppose a witness repeatedly steers away from a subject. A perceptive skill might draw attention to when they hesitate or to something they mentioned in passing. You can ask about that detail at low risk, or attempt the harder check directly. A quieter question can take longer and sometimes reveals useful context before you roll. Taking the direct route is faster and can leave you with a more difficult exchange if the check goes against you.
+<span id="separate-a-skills-opinion-from-judgment" aria-hidden="true"></span>
+
+## Decoupling System Prompts from the Final Decision
+
+When facing an active check in dialogue, the game displays the risk upfront, and certain failed rolls can be retried once surrounding conditions change. At the same time, the detective's internal skills do not stay quiet—they chime in on their own during conversations. Empathy might pick up on a subject's unease, while Authority urges you to press your advantage in the exact same moment. Investing points into a skill reveals more granular observations, yet it also produces more insistent biases, leaving the player to decide which voice actually deserves trust.
+
+Suppose a witness repeatedly steers the conversation away from a particular subject. A perceptive skill might flag the exact moment they hesitate or highlight a detail they mentioned in passing. From there, you face two distinct approaches:
+
+* **Ask a low-risk follow-up question**: Adjust your tone and probe the passing detail first. A quieter question takes a bit more time, and it sometimes uncovers useful context or modifiers before you commit to a roll.
+* **Attempt the harder check directly**: Push straight through without preparation. Taking the direct route is faster, though it can leave you stuck in a far more difficult exchange if the check goes against you.
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2019-disco-elysium-en.webp" width="960" height="336" loading="lazy" decoding="async" alt="Invest in a skill → Hear its opinion → Choose what to trust">
@@ -39,12 +48,16 @@ Suppose a witness repeatedly steers away from a subject. A perceptive skill migh
 
 <p><a class="game-gallery" href="https://discoelysium.com/media">View full-size game screenshots · ZA/UM · Disco Elysium media gallery ↗</a></p>
 
-## Let character building govern attention
+<span id="let-character-building-govern-attention" aria-hidden="true"></span>
 
-I read the skills’ judgments as witness statements. Empathy notices a person’s expression while Authority may read the same pause as an opening to apply pressure. Different builds can pick up different parts of the same interview. Players with low skill values still need a path through the case, while an extra remark can change how they interpret a person.
+## How Character Building Governs Attention and Narrative Accounts
 
-A skill works both as a lens and as a participant. Investing in it gives a player more of the evidence it notices and a stronger reason to take its interpretation seriously. Essential information still needs credible routes through the setting so different characters can conduct the investigation and come away with their own account.
+In practice, I read the judgments offered by various skills as competing witness statements. Empathy notices a subtle shift in a person's expression, whereas Authority may read that identical pause as an opening to apply pressure. As a result, different character builds pick up entirely different facets of the exact same interview. Still, players with low skill values need a reliable path through the core case, while an extra remark from a high-level skill serves best to reshape how you interpret a person's motives.
 
-## Reporting and critical reception
+In Disco Elysium's character builds, individual skills act simultaneously as lenses for observing the world and as active participants in dialogue. Investing skill points into specific skills like Empathy or Authority makes it easier to catch details aligned with their domain, yet it also leaves you more susceptible to their biased interpretations. Even so, players still have to make meaningful trade-offs, as high point investments in a skill never guarantee seeing through every fact. For creators, the key design takeaway is to preserve alternative, world-consistent entry points for critical facts. This allows players on divergent skill paths not only to keep their investigation moving forward, but also to weave the distinct details they notice into genuinely different understandings of the same case.
 
-GamesRadar+’s making-of feature explains how ZA/UM turned skills into speaking characters and had to keep their contributions logically consistent. Game Informer’s review describes the player-facing effect of twenty-four aspects that can advise, encourage, or tempt the detective toward a bad call. [Reporting · GamesRadar+ — The making of Disco Elysium](https://www.gamesradar.com/the-making-of-disco-elysium-how-zaum-created-one-of-the-most-original-rpgs-of-the-decade/) · [Review · Game Informer — Disco Elysium Review: Living On The Edge And Loving It](https://gameinformer.com/review/disco-elysium/disco-elysium-review-living-on-the-edge-and-loving-it)
+<span id="reporting-and-critical-reception" aria-hidden="true"></span>
+
+## Perspectives from Production Reporting and Reviews
+
+Industry coverage has examined both the authoring hurdles and the player-facing impact of this architecture. GamesRadar+’s making-of feature explains how ZA/UM turned skills into speaking characters within the script and the effort required to keep their contributions logically consistent. Meanwhile, Game Informer’s review details the player experience of navigating twenty-four distinct personality aspects that can advise, encourage, or actively tempt the detective toward a bad call. [Reporting · GamesRadar+ — The making of Disco Elysium](https://www.gamesradar.com/the-making-of-disco-elysium-how-zaum-created-one-of-the-most-original-rpgs-of-the-decade/) · [Review · Game Informer — Disco Elysium Review: Living On The Edge And Loving It](https://gameinformer.com/review/disco-elysium/disco-elysium-review-living-on-the-edge-and-loving-it)
