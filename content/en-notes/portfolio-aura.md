@@ -1,5 +1,5 @@
 ---
-title: "Aura | GAS progression and checkpoint saves"
+title: "Aura: UE5.3 GAS Ability Lifecycle and Checkpoint Persistence"
 subtitle: "Connect RPG ability eligibility, levels, and slots to a checkpoint save built from live gameplay state."
 kind: "项目索引"
 group: "作品集"
@@ -11,13 +11,21 @@ sources: [{"label":"GAS_Learning_Aura","url":"https://github.com/X-Believer/GAS_
 related: ["shuyang-projects","aura-ability-eligibility","aura-save-ability-loadout","aura-checkpoint-transform"]
 ---
 
-In this UE 5.3 RPG course project, a player who saves at a checkpoint should return with the same ability levels and equipped slots. That requirement ties runtime ability progression to the data the game writes to disk.
+Aura (repository: GAS_Learning_Aura) is a UE5.3 C++ RPG learning project developed by Shuyang Xing while following Stephen Ulibarri’s course. Focusing strictly on behaviors traceable within the source code, this overview examines a specific persistence scenario: after saving at a checkpoint and reloading the map, the system restores not only active or equipped skills, but also abilities that were unlocked yet left unequipped, ensuring complete state recovery across sessions.
 
-## From level-up to the next load
+<span id="from-level-up-to-the-next-load" aria-hidden="true"></span>
 
-When the character reaches the required level, the Ability System Component reads its ability data, grants a spec, and marks it eligible. Spending a point unlocks or levels the ability according to its current state. At a checkpoint, the game saves the spawn tag, level, XP, and attributes. The authority also copies the ability tag, level, slot, status, and type into the SaveGame record. An unlocked but unequipped ability is a useful case to trace because it shows which fields the menu needs to recover the same result after loading.
+## Ability Progression and Save Boundaries
 
-## Résumé highlights
+When a character reaches the required level for an ability, the Ability System Component (ASC) grants the corresponding Gameplay Ability Spec based on the ability data asset and tags it as Eligible. Spending skill points subsequently unlocks the ability or increments its level according to its current status. Upon reaching a checkpoint, the save logic records player level, experience, attributes, and the player start tag. Simultaneously, the authority iterates through all granted ability specs, extracting each ability's tag, level, input slot, status tag, and type into a SaveGame snapshot. This architecture establishes clear boundaries between runtime states in PlayerState and the ASC versus serialized data in SaveGame, guaranteeing that raw values and tags alone can reconstruct the skill menu state upon reload.
 
-- Implemented GAS ability eligibility, unlocks, and upgrades in a UE 5.3 C++ RPG course project using Gameplay Tags for identity and state.
-- Persisted checkpoint progress and loadouts across sessions, with clear data boundaries between PlayerState, the Ability System Component, and SaveGame.
+> **Source-reading note:** Restoration here rebuilds ability specs, levels, statuses, and slots; it does not serialize an in-flight ability execution stack. `FSavedAbility` also stores the `GamePlayAbility` class, so rebuilding still depends on the corresponding ability classes and data assets.
+
+<span id="résumé-highlights" aria-hidden="true"></span>
+
+## Resume Highlights
+
+
+Implemented GAS ability eligibility, unlocking, and leveling mechanics in a UE5.3 C++ RPG learning project, utilizing Gameplay Tags to define ability identities and state transitions.
+
+Built checkpoint progression and ability loadout persistence, defining clear data boundaries across PlayerState, ASC, and SaveGame.
