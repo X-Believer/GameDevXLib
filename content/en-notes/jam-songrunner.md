@@ -1,5 +1,5 @@
 ---
-title: Did the player jump early, or did the platform miss the beat?
+title: "Paving Platforms with Beats: Error Recovery and Debugging Insights from SongRunner"
 subtitle: SongRunner turns notes into platforms, bringing composition, performance, and movement together in a single missed jump.
 kind: Jam 作品分析
 group: GMTK 2025 · Mark’s Favourites
@@ -18,16 +18,26 @@ sources:
   url: https://itch.io/jam/gmtk-2025/results
 ---
 
-## The player building the route also performs it
+<span id="the-player-building-the-route-also-performs-it" aria-hidden="true"></span>
 
-Number keys create platforms. Players move and jump through a music loop of their own making. The creator provides separate controls to undo the last note or reset the level and warns that browser performance can affect synchronization. Log when the sound is heard, when a platform appears, and when the character makes contact. Those are three distinct events. [Creator’s game page](https://mattgoode.itch.io/songrunner)
+## Playing Music and Traversing the Same Timeline
 
-## Find the layer where timing diverges
+In most action platformers, level geometry exists before the player arrives, and music serves merely as a backdrop that urges movement forward. In SongRunner—a web game featured alongside other titles in Mark’s Favourites 2025—this relationship is turned inside out. According to the creator’s public notes, players use number keys to generate platforms while moving left and right and jumping, transforming their own musical loops into traversable paths. When a melody stops being mere atmosphere and directly dictates whether there is solid ground underfoot, both gameplay design and technical debugging converge onto a single timeline. [Creator’s game page](https://mattgoode.itch.io/songrunner) · [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
 
-In a four-beat prototype, spawn the same platform on beat three. Record the input time, musical beat, and first frame when the platform accepts collisions. If input consistently lands near beat three but collision starts one frame late at low frame rates, a wider input window misses the problem. If graphics and collision agree while audio consistently lags, an apparent early press might be a player’s compensation.
+<span id="give-editing-mistakes-a-short-way-back" aria-hidden="true"></span>
 
-## Give editing mistakes a short way back
+## Notes as Terrain: Balancing Error Recovery
 
-Undoing the last note preserves the useful rhythm and route the player already built. A full reset suits a different idea. Count how many beats must be entered again to correct one error. That separates the cost of solving a puzzle from the cost of repeating its input.
+Building a path through live input introduces an immediate risk: a single mistimed note can derail an entire sequence. If every small mistake forces a complete restart, players will quickly exhaust their patience on repetitive re-entry. To address this, the creator implemented two distinct levels of recovery: undoing the last note and resetting the entire level.
 
-*SongRunner* was one of several Mark’s Favourites in 2025. The rules follow the creator’s description. [Organizer’s results](https://itch.io/jam/gmtk-2025/results)
+From an interaction standpoint, these two controls neatly separate different player needs. Undoing just the final note preserves the valid rhythm and pathing already established earlier in the loop, encouraging localized experimentation as players search for a viable landing spot. Conversely, a full level reset clears the slate when a route reaches a dead end and calls for a fresh structural concept. For developers building similar prototypes, we suggest tracking how many beats a player must replay during a single correction. Measuring this replay cost offers a practical way to tell whether a level's difficulty stems from genuine puzzle-solving and composition or from the friction of tedious re-input.
+
+<span id="find-the-layer-where-timing-diverges" aria-hidden="true"></span>
+
+## Timing Observations and Prototype Debugging on the Web
+
+When musical input directly spawns physical terrain, tight synchronization between audio and collision becomes critical. The creator explicitly notes that web-based music synchronization can be affected by browser performance. Building on that caveat, we propose a targeted debugging perspective for similar mechanics: closely isolating and comparing three distinct moments—when the player hears the note, when the platform visually appears, and when the character actually makes physical contact with it.
+
+To translate this observation into a concrete troubleshooting method, consider a hypothetical prototype test: set up a fixed four-beat loop, repeatedly spawn the same test platform on the third beat, and log the player's input timestamp, the corresponding musical beat, and the exact frame the platform becomes collidable. Under this setup, different bottlenecks reveal distinct signatures. If logs show that player inputs land consistently around the third beat, yet low framerates cause collision to activate one frame late, simply widening the input acceptance window will fail to fix that physical delay.
+
+A second diagnostic scenario involves how players might adapt to output lag. Suppose testing shows that platform collision aligns tightly with visual rendering, while audio playback in the browser lags behind by a constant margin. After a few loops, players might intentionally press keys slightly early to compensate for the delayed sound. In that case, early inputs recorded in the telemetry do not necessarily point to poor rhythm on the player's part; instead, they may reflect a deliberate adjustment to audio-visual offset. Distinguishing between input timing, audio playback, and collision frames allows developers to pinpoint which layer actually needs calibration in unpredictable browser environments.
