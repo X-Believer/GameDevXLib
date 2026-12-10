@@ -1,5 +1,5 @@
 ---
-title: "How can a path that was open all along change how a TUNIC player reads the map?"
+title: "Redrawing the Mental Map: How TUNIC’s Secrets Reshape Spatial Understanding"
 subtitle: "How can the same steps lead most people towards the wooden stick, while only a few discover the dangerous side path? Explore the relationship between hints, pathways, and player knowledge with Andrew Shouldice."
 kind: "GDC 精读"
 group: "GDC 2023"
@@ -12,40 +12,91 @@ related: ["gdc-2023", "gdc-2008-portal", "gdc-2020-baba-rules"]
 sources: [{"label": "GDC Vault · 2023 Event Schedule and Full Videos", "url": "https://www.gdcvault.com/play/1029384/-TUNIC-This-Was-Here"}, {"label": "Original Player for the Conference · English Subtitles", "url": "https://gdcvault.blazestreaming.com/?id=8b6871c16f5947af945016dfe6c65592"}, {"label": "Andrew Shouldice · The Making of Instructions", "url": "https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/"}]
 ---
 
-TUNIC is a top-down action adventure about a little fox exploring ruins. Equipment helps in a fight, and scattered manual pages teach the player how to read the world. A path can be available from the start even though the clue that makes it visible arrives much later.
+TUNIC is a top-down action-adventure game in which players control a small fox exploring ancient ruins, searching for equipment and scattered pages of an in-game instruction manual. Many paths and mechanics are available from the very beginning, yet players only recognize them through clues discovered later—revelations that both unlock shortcuts and reshape their understanding of familiar spaces.
 
-The first step down the stairs leads you towards the props on the other side of the bridge. It takes a long time before you return here from another direction and finally see the path that you could have crossed earlier. The rewards for this discovery are twofold. One is the shortcut in front of you, and the other is a conjecture that deserves further verification: places that seemed impossible to pass through might actually contain an entrance. Andrew Shouldice, the creator of TUNIC, explained at GDC 2023 how the team arranged these two discoveries. [Conference recording, 35:27–37:34](https://www.gdcvault.com/play/1029384/-TUNIC-This-Was-Here) · [Return Example 37:02](#tunic-3702)
+This analysis draws on the complete English transcript of creator Andrew Shouldice’s GDC 2023 talk, spanning from his opening introduction to the closing Q&A and acknowledgments. All timestamps referenced follow this recording, supplemented by his 2022 authored article to cross-reference details regarding the manual's creation. [Conference Player · English Subtitles Available](https://gdcvault.blazestreaming.com/?id=8b6871c16f5947af945016dfe6c65592)
 
-**Reading Range** This article covers the entire English subtitles played during the conference, from the introduction to the last round of Q&A and acknowledgments. The following content refers to earlier branches, operations, and instructions, all time-based on GDC recordings. The actual production process of the instruction manual is discussed in the speaker's signed article. [Conference Player · English Subtitles Available](https://gdcvault.blazestreaming.com/?id=8b6871c16f5947af945016dfe6c65592)
+<span id="first-let-the-players-encounter-two-things-separately-and-then-let-them-explain-each-other" aria-hidden="true"></span>
 
-## First, let the players encounter two things separately, and then let them explain each other.
+## Three Stages of Cognition and Pacing Reveals
 
-Shouldice uses three stages to reflect on the player's situation. In the first stage, the player doesn't even realize there is a problem to be addressed. In the second stage, the problem becomes specific and memorable, but still cannot be explained. In the third stage, an observation or action provides an explanation. The speaker specifically notes that this is a model for organizing design ideas. It helps the team decide what information to provide at the moment, but it cannot predict which person will understand it at any given minute.<time id="tunic-0728" datetime="PT7M28S"><code>07:28</code></time>
+During his GDC 2023 talk, developer Andrew Shouldice outlined a three-stage cognitive model used to organize his design thinking: first, players do not even know a problem exists; second, they recognize an anomaly and can formulate a specific, unresolved question; and third, they resolve that question through observation or action. Rather than serving as a rigid mathematical formula to predict the exact second a player will experience an epiphany, this model acts as a pacing tool to regulate how information is distributed.
 
-Imagine seeing the purple lines light up under a black obelisk the first time you find it. You might file them away as parts of one device. The team lets players meet an obelisk first and discover unexplained purple lines elsewhere. When both appear together, players can connect two things they already wondered about. In a level review, mark where players first see A, first see B, and first have enough information to link them. <time id="tunic-1556" datetime="PT15M56S"><code>15:56</code></time> · <time id="tunic-1624" datetime="PT16M24S"><code>16:24</code></time>
+<time id="tunic-0728" datetime="PT7M28S"><code>07:28</code></time>
 
-## Why should one pursue different discovery rates when starting with a wooden stick and entering a dangerous area in advance?
+Presenting both the mystery and its solution simultaneously robs the player of that epiphany. Consider the game’s obelisks and purple energy lines: early on, players encounter both elements separately, establishing isolated visual anchors that prompt quiet curiosity. Only later in the journey do players witness a connection that reveals how one powers the other, closing the cognitive loop. Had the obelisks and lines lit up together during their very first appearance, players would have simply categorized them as a single, mundane piece of machinery. During level blockout reviews, designers can audit this pacing by drawing three distinct boxes on their map: "First encounter with A," "First encounter with B," and "B explains A." If all three boxes end up inside the same room, the design is likely giving away its secrets too early.
 
-You can walk past the opening stick, although the team wanted about 99% of players to take it on their first visit. The path, the canopy, the light, and a small animation draw attention to that doorway. For an early turn toward a stronger enemy, the speaker mentions a target of roughly 15%. Aligning the descending steps with the bridge and placing an attractive item beyond it helps carry players’ attention forward. **These are design targets from the talk. Shouldice does not give measured discovery rates.** <time id="tunic-3555" datetime="PT35M55S"><code>35:55</code></time> · <time id="tunic-3609" datetime="PT36M9S"><code>36:09</code></time> · <time id="tunic-3626" datetime="PT36M26S"><code>36:26</code></time> · <time id="tunic-3644" datetime="PT36M44S"><code>36:44</code></time>
+<time id="tunic-1556" datetime="PT15M56S"><code>15:56</code></time>
 
-The first visit and the return trip should be considered separately. After the player emerges from the fork in the road on the opposite side, they have just learned that "they can still proceed behind such obstacles." The team has arranged other small searchable locations nearby, giving players the opportunity to immediately test their new knowledge. Some in the discussion worried that this design might lead players to exhaustively search every wall. Shouldice's solution is to make similar hiding spots contain subtle signals that only become apparent after several observations. Players can narrow down their search by observation, while still having the possibility of encountering the hidden items by chance.<time id="tunic-3702" datetime="PT37M2S"><code>37:02–37:34</code></time> · <time id="tunic-5244" datetime="PT52M44S"><code>52:44–53:10</code></time>
+<time id="tunic-1624" datetime="PT16M24S"><code>16:24</code></time>
 
-## Being able to walk over something, and knowing that you can walk over it, are two different things.
+<span id="why-should-one-pursue-different-discovery-rates-when-starting-with-a-wooden-stick-and-entering-a-dangerous-area-in-advance" aria-hidden="true"></span>
 
-On the narrow platform, there is a defender holding a shield. According to the planned route, players can later use items to bypass or knock the defender down. Those who arrive early also have their own strategies, such as throwing a bomb from a high position, freezing the defender and then dropping the shield, or returning from the other side of the world. The defender signals danger clearly, and each successful route early on can be explained as a result of the player's understanding of the terrain, enemies, or items. For such designs to work, the state of the subsequent areas and the return paths must also allow players to change the order of actions.<time id="tunic-2849" datetime="PT28M49S"><code>28:49</code></time> · <time id="tunic-2917" datetime="PT29M17S"><code>29:17–29:40</code></time> · <time id="tunic-2929" datetime="PT29M29S"><code>29:29</code></time>
+## Sightlines and Self-Validating Spatial Rules
 
-Another example is a long-press action that can be used from the start of the game. The team hopes that most people will discover this action later in the game. Areas where mistakes can be made early on are filled with rewards worth obtaining. By the necessary stage, the manual can provide clear illustrations across pages to guide players. If players are locked in a training room and forced to complete these actions after picking up the instructions, they might come to completely reasonable conclusions: "This page unlocked a skill for me." When evaluating such teaching methods, in addition to checking whether the actions can be successfully performed, one can also ask: "Before reaching this page, could you think of a way to perform this action? How can it be proven?" <time id="tunic-3206" datetime="PT32M6S"><code>32:06</code></time> · <time id="tunic-3255" datetime="PT32M55S"><code>32:55</code></time>
+TUNIC’s opening sequence masterfully demonstrates how leading sightlines can set up a dramatic spatial reversal later on. Shortly after descending the initial steps, the fox approaches an alcove housing a wooden stick. While mechanically possible to miss, the team set a design target for roughly 99% of first-time players to claim this weapon, layering a winding path, an awning over the doorway, focused lighting, and subtle localized animation to naturally funnel attention inside.
 
-## The final Q&A provides two production judgments.
+<time id="tunic-3555" datetime="PT35M55S"><code>35:55</code></time>
 
-- **Where to spend time.** Audiences ask how long it is worth investing in things that can only be discovered by a few people. Shouldice did not provide a budget ratio. He distinguished between two types of work. Terrain, shortcuts, and regional connections involve repeated adjustments throughout the entire action adventure process, spanning the entire production process. Many of the later puzzles had ideas during the production phase, but their implementation was delayed. When scheduling, it is more useful to first determine which secrets depend on the level framework and list the puzzles that can be added independently, rather than directly cutting content based on expected discovery rates.<time id="tunic-5026" datetime="PT50M26S"><code>50:26</code></time> · <time id="tunic-5038" datetime="PT50M38S"><code>50:38</code></time>
-- **Let players distinguish between guessing incorrectly and pressing the wrong button.** An audience member using an old Xbox controller described that they had come up with an input sequence, but couldn't determine whether the mistake was made by the directional pad or the answer. The speaker mentioned that after the release, an auxiliary input system was added, allowing for the entry of patterns and corrections. The puzzle still requires players to reason, while the operation process can be checked independently. Standing next to the tester, it was noted that just one "solution failure" would erase this distinction.<time id="tunic-5915" datetime="PT59M15S"><code>59:15</code></time> · <time id="tunic-5926" datetime="PT59M26S"><code>59:26–59:39</code></time>
+<time id="tunic-3609" datetime="PT36M9S"><code>36:09</code></time>
 
-The manual itself can be broken down into an independent production task. In a signed article from 2022, Shouldice demonstrated how they fold, tear, repair, and mark blank physical manuals, then scan each page individually. The paper traces and layout text can be synthesized separately, allowing for localization in 27 languages while using the same base paper. The wear on the manual's surface can indicate that it has been used by many people; however, words and diagrams that require interpretation can still be adjusted individually. [Speaker's original text, physical object scanning, and localization](https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/)
+Consider a bridgehead example from the game: as players descend a set of steps, their attention is drawn toward an enticing item across the bridge, while a hidden side path—permanently open and leading to a high-risk area—sits quietly to the side. Shouldice noted that he aimed for roughly a 15% discovery rate on a player's first visit. Because this represents an intentional design target rather than verified playtest metrics, it should not be treated as a measured success rate. Later, when players emerge from the opposite end of this passage, they gain a fresh perspective on how the initial sightline obstruction worked; however, given varied exploration paces, no specific timeframe can be assigned to this return trip, nor should it be assumed as a mandatory route for every player. [Conference recording, 35:27–37:34](https://www.gdcvault.com/play/1029384/-TUNIC-This-Was-Here) · [Return Example 37:02](#tunic-3702)
 
-## UE Greybox Exercise: How to Determine if Players Have Actually Found a Shortcut?
+<time id="tunic-3626" datetime="PT36M26S"><code>36:26</code></time>
 
-Create a loop that can be completed within three minutes. In the outbound journey, the player can see the bridgehead supply. Leave a side path on the bridge side that the player can start walking from the first second. At the end of the main road, allow the player to pass through the side path exit in the opposite direction. Place an optional collectible behind the side path that does not have numerical advantages. Prepare two versions of the level, A and B, by only changing the position of the bridgehead supply. Keep the width, collisions, camera, and movement speed of the side path consistent. Have different new players experience each version, so that the same person will already know the answer when they come back for a second time.
+<time id="tunic-3644" datetime="PT36M44S"><code>36:44</code></time>
+
+The reward here is far more valuable than a convenient shortcut; it plants a testable hypothesis in the player’s mind: "Areas previously obscured by perspective might actually hide real entrances." Capitalizing on this realization, the developers placed similar searchable spots right near the exit so players could immediately apply their new intuition. Addressing concerns that this might encourage tedious wall-hugging across every inch of the map, Shouldice noted that similar hiding spots share recurring, subtle visual cues. After stumbling across a few of them, players internalize this environmental vocabulary, narrowing their search to plausible spots while preserving the thrill of accidental discovery.
+
+<time id="tunic-3702" datetime="PT37M2S"><code>37:02–37:34</code></time>
+
+<time id="tunic-5244" datetime="PT52M44S"><code>52:44–53:10</code></time>
+
+<span id="being-able-to-walk-over-something-and-knowing-that-you-can-walk-over-it-are-two-different-things" aria-hidden="true"></span>
+
+## Soft Gates, Hidden Inputs, and Manual Restraint
+
+Beyond hiding pathways behind isometric perspective, TUNIC applies this same delayed-realization philosophy to combat encounters and foundational controls. On one narrow ledge, a heavily shielded enemy acts as a natural soft gate. Under the intended progression, players return later with specific tools to bypass the foe or yank them off the platform. Yet, players with a sharp grasp of terrain geometry, enemy stagger states, and existing consumables can break sequence early—bombing the enemy from higher ground, freezing them to drop their guard, or flanking from the opposite side of the world. Supporting these early sequence breaks requires downstream area states and return paths to remain resilient enough that entering out of order never breaks game logic.
+
+<time id="tunic-2849" datetime="PT28M49S"><code>28:49</code></time>
+
+<time id="tunic-2917" datetime="PT29M17S"><code>29:17–29:40</code></time>
+
+<time id="tunic-2929" datetime="PT29M29S"><code>29:29</code></time>
+
+Similar restraint governs a hold-button mechanic that is active from the opening frame. Hoping most players would uncover this ability much later, the team tucked minor rewards into spots where an accidental button hold might occur early on, only explaining the mechanic explicitly via a two-page manual spread when progression strictly demanded it. Locking players inside a tutorial room, forcing them to pick up a page, and requiring the input to open a door would trick them into believing the paper just unlocked a new skill. When crafting hidden mechanics, designers must continually ask whether the action is genuinely possible before the player reads the clue, and how the game proves that fact.
+
+<time id="tunic-3206" datetime="PT32M6S"><code>32:06</code></time>
+
+<time id="tunic-3255" datetime="PT32M55S"><code>32:55</code></time>
+
+To ensure these scattered manual pages felt like a well-worn physical artifact, the team went to extraordinary lengths during production. As Shouldice detailed in a 2022 authored article, they constructed a blank physical booklet, manually folding corners, tearing edges, patching rips, and adding stains before scanning every page. By separating the physical wear layers from the text layers, all 27 localized languages could share the exact same weathered paper base, preserving tactile immersion while keeping critical hints and input diagrams crisp and independently adjustable. [Speaker's original text, physical object scanning, and localization](https://blog.playstation.com/2022/09/21/the-creation-of-tunics-invaluable-in-game-manual/)
+
+<span id="the-final-qa-provides-two-production-judgments" aria-hidden="true"></span>
+
+## Production Scheduling and Safeguarding Against Input Failure
+
+In a resource-constrained development cycle, is it worth investing production time into secrets only a fraction of players will ever see? While the GDC talk did not offer a strict budget ratio, the studio’s workflow suggests a practical answer: terrain shortcuts and regional interconnects were iterated upon continuously alongside core action-adventure traversal, whereas many late-game puzzle concepts were conceived early on but implemented in a concentrated burst late in development. Rather than cutting secret content blindly based on projected discovery rates, production schedules should distinguish between secrets deeply woven into the level skeleton—which require early structural integration—and standalone puzzle solutions that can be safely slotted in near the end.
+
+<time id="tunic-5026" datetime="PT50M26S"><code>50:26</code></time>
+
+<time id="tunic-5038" datetime="PT50M38S"><code>50:38</code></time>
+
+During the Q&A session, an audience member using an older Xbox controller noted that even after deducing the correct directional sequence, he struggled to tell whether an attempt failed due to a D-pad misinput or an incorrect solution. This individual anecdote should not be extrapolated into broad statistics of widespread early-launch failures among older controllers, nor used to diagnose specific hardware cross-talk issues. In response, Shouldice mentioned that an input assistance feature had already been added post-launch, allowing players to enter directional inputs step-by-step and backspace to correct errors—a feature implemented prior to the talk rather than created in response to this attendee. The takeaway for our own level design is clear: playtests should track "deduction failures" separately from "execution failures," ensuring accessibility tools remove mechanical friction without solving puzzles for the player.
+
+<time id="tunic-5915" datetime="PT59M15S"><code>59:15</code></time>
+
+<time id="tunic-5926" datetime="PT59M26S"><code>59:26–59:39</code></time>
+
+<span id="ue-greybox-exercise-how-to-determine-if-players-have-actually-found-a-shortcut" aria-hidden="true"></span>
+
+## A Lightweight Greybox Prototype and Reference Index
+
+To validate this "sightline diversion—reverse exit—rule transfer" loop early in pre-production, designers can build a three-minute greybox loop in Unreal Engine. Place an enticing supply pickup just past a bridge on the outbound main path, hide an unobstructed side branch right beside the bridge, and loop the end of the main path back through the reverse exit of that side branch, capping it with a purely cosmetic collectible that grants no statistical advantage. Run a controlled A/B test that changes only the placement of the bridgehead pickup while keeping branch width, collision volumes, camera angles, and movement speed strictly identical across two groups of first-time players.
+
+Building on these mechanics, we have outlined a greybox observation plan in Unreal Engine (UE) that has not yet been executed and currently holds no live playtest data. For quantitative tracking, we plan to record the number of unique players arriving at the bridgehead for the first time alongside those who immediately enter the hidden side path, using this shared denominator to compare A/B variants that alter only supply placements; entries made during subsequent return trips will be logged separately.
+
+For post-session interviews and behavioral observation, once players emerge from the reverse direction, we will ask which parts of the earlier route seem worth re-examining and observe whether they begin probing similar wall corners. While these actions can support an interpretation of rule transfer, physical behavior alone cannot definitively prove a player's internal mental model. We will also ask when they believe the side path became accessible, using a fresh save demonstration to distinguish between recognizing that the path was open from the start versus mistakenly assuming a collectible triggered it. This proposal will be accompanied by floor plans, dual supply-placement diagrams, and a first-visit/return-trip tracking table to establish precisely which observations would prompt us to retain or adjust our visual guidance.
 
 | What to Record | distinct cases |
 | --- | --- |
@@ -53,7 +104,7 @@ Create a loop that can be completed within three minutes. In the outbound journe
 | After exiting the reverse direction, have the player point out where on the old road there is still worth investigating, and then observe where he went. | It is more indicative of a player's ability to learn transferable clues to be able to actively identify and verify a location similar to a corner of a wall. |
 | Ask "When can I use this path" and then let the player experience a brand-new save file demonstration. | It can be observed a type of visual representation issue: collisions are always enabled, but players assume that the objects they just picked up have opened the doors. |
 
-The exercise adapts the talk’s design question, with no playtest results yet. For an interview, show a floor plan, views of the route with the supply moved, and a record of first visits and return trips. Explain which observation would make you leave the route alone or change the cue.
+For readers wishing to cross-reference the exact source phrasing, an editor-curated collapsible table titled "18 Official English Subtitle Verifications" is appended at the end of this post. Its left column maps directly to specific paragraphs in this article, while the right column references the corresponding official VTT subtitle snippets—simply scrub the official video player’s timeline to the matching timestamp to inspect the original delivery.
 
 <details>
 <summary>Verify the official English subtitles at 18 locations based on the recording time.</summary>
