@@ -22,15 +22,21 @@ sources:
 
 [提名记录](https://www.gematsu.com/2017/12/game-awards-2017-winners-announced)
 
+
+
 ## 塞娜的旅程发生在什么地方
 
-玩家跟随皮克特战士塞娜走进一趟借用北欧冥界意象的旅途。她背负一段私人失落，希望找回恋人。游玩由步行探索、观察环境图形、近身战斗组成。镜头常贴着她，耳边的声音有时提供提醒，有时会让她怀疑下一步。Ninja Theory 与专业人士和有亲身经历者交流，为角色在特定处境中的表现做研究。
+皮克特战士塞娜踏入借用北欧冥界意象的荒芜之地，只为找回死去恋人的灵魂。在这场极具个人色彩的旅途中，游戏的核心玩法围绕步行探索、寻找恰当角度观察环境形状与符文，以及节奏紧凑的近身战斗展开。
 
-## 从一条声响判断镜头之外发生了什么
+她的耳边始终环绕着不同的声音，这些声音有时给出及时提醒，有时又会引发对下一步行动的怀疑。为了在特定处境下呈现出令人信服的角色状态，开发团队 Ninja Theory 在制作阶段专门与专业人士及有亲身经历者进行了交流。
 
-镜头跟着塞娜盯住前面的持剑敌人，耳边却忽然传来身后的警告。现在闪开也许能避过背后的攻击，却可能错过眼前的反击窗口。声音先于画面把第二名敌人的威胁交给你，判断该往哪边躲的时间也就多了一点。
+<span id="从一条声响判断镜头之外发生了什么" aria-hidden="true"></span>
 
-在探索中，有些谜题要从恰当的位置看出环境与符文的关系。声音、隐约可见的形状和焦点让玩家都需要把注意力投向当前的感知线索。战斗要求快速应答，探索允许慢下来验证所见，两种活动共用同一种关注方式。
+## 紧贴视野下的双线博弈与空间线索
+
+在解谜与步行探索阶段，空间给予了玩家足够的时间去慢慢验证环境中的形状与符号，而当场景切换至近身战斗时，系统则要求玩家在极短时间内快速处理多维度的感知信息。设想这样一个实战瞬间：塞娜正全神贯注地盯着前方的持剑敌人，准备格挡或寻找破绽，此时耳机中突然传来来自脑后的急促警告。在视线受限于贴近角色的越肩视角时，这道声音抢在画面呈现出视觉威胁之前就发出了预警。玩家必须即刻权衡——是立刻向侧方闪避以规避背袭，还是冒着受击的风险贪刀，以免错过眼前近在咫尺的反击机会。声音在这里取代了传统的受击方向箭头，成为实时决策的直接依据。
+
+同样的感知逻辑也贯穿在探索环节，有些谜题需要玩家移动到恰当的空间位置，才能看清环境结构与符文之间的对应关系。无论是听觉提示、隐约可见的轮廓还是焦点变化，都在引导玩家把注意力集中到当前尚未完整的感知线索上。战斗要求在电光火石间给出反应，解谜则允许放慢脚步去反复验证所见，这两种节奏截然不同的玩法，实际上共用了同一种随位置变化而捕捉线索的关注方式。
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2017-hellblade-senuas-sacrifice-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="正面缠斗 → 听见身后的提醒 → 闪避后重新站位">
@@ -39,10 +45,14 @@ sources:
 
 <p><a class="game-gallery" href="https://store.steampowered.com/app/414340/Hellblade_Senuas_Sacrifice/">查看高清实机截图 · Steam · Hellblade publisher gallery ↗</a></p>
 
-## 声场有功能，噪声也会有成本
+<span id="声场有功能噪声也会有成本" aria-hidden="true"></span>
 
-一条提醒令人紧张，是因为玩家可以据此做一个有结果的动作。倘若许多声音同一时间争夺处理优先级，辨认具体警告就会变难。环境压力提供故事气氛，声响的方向、强弱和停顿仍需要给玩家判断余量。这是一段关于塞娜的戏剧塑造。具体经验会因人而异，游戏中的线索也服务于可玩的战斗与解谜。
+## 有效提示与听觉噪声的平衡
 
-## 开发与评价
+一条听觉警告之所以能制造出真实的紧张感，前提是玩家能够依据它做出产生实际结果的动作。如果太多声音在同一时间争夺大脑的处理优先级，玩家就很难从中剥离出真正关键的预警信号。环境音效固然承担着渲染故事压抑气氛的任务，但声源的方向、音量强弱以及适时的停顿，依然需要为玩家的反应留出足够的判断余量。从设计角度看，这些听觉技巧服务于一段围绕塞娜展开的戏剧化塑造，用以支撑可玩的战斗与解谜机制，而现实中个体的具体感知经验则因人而异。
 
-PlayStation.Blog 刊出的团队文章交代了 Ninja Theory 研究声音和感知的方法。PC Gamer 的评测观察到，贴身镜头与重复战斗有时会影响节奏，也体验到了声音带来的投入感。这一点提醒我们，声场与视觉相互补充时，每个遭遇仍需要有合适的长度和足够清楚的风险。 [报道 · PlayStation.Blog · How research into psychosis is shaping Hellblade’s dark fantasy world](https://blog.playstation.com/archive/2015/08/24/how-research-into-psychosis-is-shaping-hellblades-dark-fantasy-world/) · [评论 · PC Gamer · Hellblade: Senua’s Sacrifice review](https://www.pcgamer.com/hellblade-senuas-sacrifice-review/)
+<span id="开发与评价" aria-hidden="true"></span>
+
+## 研发背景与机制复盘
+
+关于声场与感知设计的幕后脉络，PlayStation.Blog 刊出的团队文章详细交代了 Ninja Theory 的前期研究方法。 [报道 · PlayStation.Blog · How research into psychosis is shaping Hellblade’s dark fantasy world](https://blog.playstation.com/archive/2015/08/24/how-research-into-psychosis-is-shaping-hellblades-dark-fantasy-world/)而在实际体验层面，PC Gamer 的评测既肯定了声音系统所营造的强代入感，也指出贴身镜头与重复的战斗流程有时会对整体节奏造成拖累。 [评论 · PC Gamer · Hellblade: Senua’s Sacrifice review](https://www.pcgamer.com/hellblade-senuas-sacrifice-review/)这种反馈给机制设计带来了清晰的启示：即便声场与视觉画面能够高效互补，单场遭遇战依然需要控制好合理的时长，并为玩家提供足够清楚的风险提示，感官系统才能在整个流程中持续发挥效用。
