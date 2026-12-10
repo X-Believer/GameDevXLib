@@ -1,5 +1,5 @@
 ---
-title: When the stick points into a wall, where can the character move?
+title: "Where Can a Character Go When Pushing the Stick Against a Wall?"
 subtitle: Chapter 1 of Volume I separates clearance from sliding direction. A straight wall makes it easy to work through both.
 kind: 章节研读
 group: 腾讯游戏开发精粹 · 第一卷
@@ -18,16 +18,22 @@ sources:
   url: https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=54618
 ---
 
-From above, the character’s center still looks clear of the wall while its shoulder has clipped into it. Try one query for that frame. Is the distance left between the current center and the wall enough for the character’s body to fit?
+In top-down action or shooter games, players routinely hold the thumbstick diagonally into a wall, expecting their character to glide smoothly along the edge. When collision response falls short, however, a jarring visual artifact takes over: seen from above, the character’s center point still sits cleanly on open floor, yet its shoulder has already clipped straight into the geometry. To stop the character on that exact frame without making movement feel sticky, we can ask the map a much more direct question: given where the character stands right now, is the remaining distance to the wall actually wide enough for its body to fit?
+
+
 
 ## Distinguish the center of the character from its edge
 
-In Chapter 1, Sections 1.2–1.4, Zheng Guirong and Ye Jinfeng discuss signed distance fields for top-down maps. A positive value means the sample point is outside an obstacle, and its magnitude gives the distance to the boundary. Because the character has a radius, its body can overlap a wall while its center remains in open ground. The authors precompute distances for static terrain on a grid, interpolate nearby grid samples at runtime, and compare the result with the character’s radius. [Volume I sample](https://sails.overdrive.com/media/11727959)
+In Chapter 1, Sections 1.2–1.4, Zheng Guirong and Ye Jinfeng examine how signed distance fields (SDFs) solve this on top-down maps. The logic is straightforward: for any given sample point, a positive value indicates that the point lies outside an obstacle, while the magnitude tells you the exact distance to the nearest boundary. Because a game character has a physical radius rather than being an infinitely small point, its body can easily overlap a wall even while its center remains in walkable space. To make this check fast at runtime, the authors precompute boundary distances for static terrain onto a grid, interpolate the surrounding grid samples on the fly, and compare the resulting value against the character’s radius. [Volume I sample](https://sails.overdrive.com/media/11727959)
+
+
 
 ## Work it out for a straight wall
 
-Let the wall be x = 0 and the walkable side x > 0. A character of radius 0.4 centered at x = 0.3 has a positive distance sample. That distance is 0.1 less than its radius, so the body already overlaps the wall. Suppose the requested motion is (−3, 4). The first component goes into the wall and the second runs along it. With outward normal (1, 0), retaining the tangential component gives (0, 4). This determines the slide direction. Renormalizing it to the original speed is a separate design decision that changes how grazing the wall feels.
+Once that comparison flags an overlap, where can the character legally move next? A simple coordinate setup makes the math clear. Suppose a flat wall sits at x = 0, leaving x > 0 as the walkable side. Take a character with a radius of 0.4 whose center is currently at x = 0.3. Although its distance sample is positive, that value is 0.1 smaller than its radius, meaning the body has already penetrated the wall. Now suppose the player requests a displacement of (−3, 4), where the first component drives straight into the wall and the second runs parallel to it. Against a straight wall with an outward normal of (1, 0), we decompose the requested motion along that normal and keep only the tangential component, yielding a slide vector of (0, 4). Keep in mind that (0, 4) only defines the valid sliding direction; whether you renormalize that vector back to the character's original speed is a separate design decision that dramatically alters how grazing a wall feels to the player.
+
+
 
 ## Where does a coarser map give itself away?
 
-Distances vary smoothly along a straight wall, which makes an undersampled grid hard to spot. Run the same route through a narrow corridor and a concave corner, draw sampled distance, estimated normal, and final displacement, then retrace the route. If the character keeps changing direction at cell boundaries, check whether the estimated direction jumps. If the centerline never has enough clearance for the character’s radius, examine the map resolution and the corridor design. Section 1.5 takes up back-and-forth movement near concave obstacles. [Publisher’s contents](https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=54618)
+Because distances change smoothly along a straight wall, an undersampled grid can easily go unnoticed during basic testing. To stress-test your wall-sliding logic, run that exact same movement route through a narrow corridor and a concave corner, visualize the sampled distance, estimated normal, and final displacement at every step, and then retrace the path in reverse. If the character starts jittering or rapidly flipping directions across cell boundaries, inspect whether the estimated normal direction is jumping abruptly. On the other hand, if the corridor’s centerline never offers enough clearance to match the character’s radius, it is time to revisit your map grid resolution or rethink the corridor geometry itself. For anyone dealing with tricky corners, Section 1.5 of the book dives specifically into back-and-forth oscillation near concave obstacles, making it an ideal follow-up reference. [Publisher’s contents](https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=54618)
