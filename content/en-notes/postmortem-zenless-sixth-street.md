@@ -1,5 +1,5 @@
 ---
-title: "Why did a corner shop look like a stadium in the early Sixth Street greybox?"
+title: "Why Did the Early Blockout of Sixth Street in Zenless Zone Zero Make a Corner Shop Feel Like a Sports Hall?"
 subtitle: "Following the level designers who participated in the early prototypes, we measured three dimensions of a neighborhood: how fast the characters can run, how far players can see, and how long it takes to complete two tasks."
 kind: "行业报道"
 group: "Game Developer · 开发复盘"
@@ -11,14 +11,29 @@ status: "开发成员复盘专题研读"
 sources: [{"label": "Game Developer Authorized Publication · Functions, The Metrics Issue, The Art Accident", "url": "https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-"}, {"label": "Original manuscript published by the author", "url": "https://medium.com/@liuxinyan0227/level-design-postmortem-sixth-street-zenless-zone-zero-56cfde7b497e"}]
 ---
 
-## Even a single street can be a main menu
+<span id="even-a-single-street-can-be-a-main-menu" aria-hidden="true"></span>
 
-The author was involved in the creation of Zenless Zone Zero from its initial playable demo to the early testing stages. For the early version of Six Street, which he was responsible for, the areas around the video stores served as both the living spaces for characters and the starting points for accessing various functions. He first gathered ideas for entrances with his system design colleagues and then used bubble diagrams to discuss distances, sequences, and visual relationships. If two stores were frequently used consecutively, players should be able to find the second store upon leaving the first one; if they encountered story characters along the way, appropriate space should be reserved for these encounters. [Early level designers' postmortems](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
+## Laying Out a Main Menu as a Lived-In Street
 
-## What would happen if the same set of characters, shots, and controls were transferred to a different neighborhood?
+During the development of *Zenless Zone Zero* from its initial playable demo to the early testing stages, the author was responsible for designing the early version of Sixth Street. Surrounding the video store, this neighborhood had to serve a dual purpose: functioning both as an everyday living space for the characters and as the central hub where players access various game features.
 
-In combat, players move quickly and follow threats with their eyes. At a Sixth Street storefront, they stop, and the doorway, ceiling and character can be compared with their everyday counterparts. That made the corner shop in the early blockout feel like a sports hall. The team adjusted character, camera and controls for the street. [Scale adjustment and subsequent revisions](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
+To organize these spatial and functional connections, the author first gathered entrance requirements from system design colleagues, then used bubble diagrams to map out distances, sequences, and sightlines. When two shops were frequently visited back-to-back, players needed to spot the second storefront the moment they exited the first; if story characters were meant to appear along the route, the layout also had to reserve appropriate pockets of space for those encounters. [Early level designers' postmortems](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
 
-## Show two failures to yourself
+<span id="what-would-happen-if-the-same-set-of-characters-shots-and-controls-were-transferred-to-a-different-neighborhood" aria-hidden="true"></span>
 
-Place targets at three locations: the entrance, the counter, and the next store. First, guide the player to perform two tasks in succession using task prompts, and record the time it takes from leaving the counter to seeing the next entrance. Then, remove the prompts and let the player pause at the entrance for ten seconds, indicating which item appears abnormal relative to the character. The first test is to measure the navigation cost, while the second test involves finding a reference point that is displaced. If the route is smooth but the door handle is as large as a basketball, reducing the distance between stores will only solve the issue of displacement.
+## Scale Distortion When Combat Proportions Meet Everyday Streets
+
+In combat arenas, players move at high speeds with their eyes locked onto incoming threats. When the exact same spatial dimensions were carried over to Sixth Street, however, the shift in pacing exposed a stark contrast: players naturally slow down or stop at a storefront, immediately measuring the doorway, ceiling, and surrounding characters against their real-world counterparts.
+
+This sudden shift in visual reference made the corner shop in the early blockout feel as oversized as a sports hall. After aligning with the team, the author reached a clear conclusion: the neighborhood required its own dedicated scale metrics and a bespoke set of 3Cs (Character, Camera, Controls), integrating character behavior with tailored camera and control systems to suit a slower pace (notably, the original interview did not specify exact adjustments to character model dimensions or specific technical parameters). [Scale adjustment and subsequent revisions](https://www.gamedeveloper.com/design/level-design-postmortem-sixth-street-zenless-zone-zero-)
+
+<span id="show-two-failures-to-yourself" aria-hidden="true"></span>
+
+## Separating Navigation Cost from Reference Misalignment
+
+To diagnose both layout flow and scale issues during the blockout phase, designers can set up three sequential targets—the entrance, the counter, and the next shop—and run a two-part check:
+
+1. **Measure navigation cost**: Turn on task prompts and guide the player to complete two tasks in succession, recording the time elapsed from leaving the counter to spotting the next entrance.
+2. **Identify reference misalignment**: Turn off all prompts, have the player pause at the entrance for ten seconds, and ask them to point out any object that looks disproportionate relative to the character.
+
+Each test isolates a distinct type of failure. If a route already flows smoothly while a door handle looks as large as a basketball, simply shortening the distance between shops will only fix the wrong problem.
