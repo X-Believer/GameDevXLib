@@ -1,5 +1,5 @@
 ---
-title: If everyone gets the same daily question, why share the ending of Vox Pop?
+title: "Why Vox Pop Still Makes Endings Worth Sharing When Everyone Answers the Same Daily Question"
 subtitle: Four participants, three limited resources, and partially disclosed consequences turn a shared prompt into comparable personal outcomes.
 kind: Jam 作品分析
 group: GGJ × One World or None · Citizens, Assemble!
@@ -19,16 +19,26 @@ sources:
   url: https://www.linkedin.com/posts/global-game-jam_announcing-the-winners-of-citizens-assemble-activity-7384206003900321792-Ajj1
 ---
 
-## A common question makes disagreement meaningful
+Picture opening a mobile game to find a single public issue alongside the same four participants assigned to every player that day. You swipe left to disagree or right to agree with each opinion, wrapping up a short solo session with a customized plan shaped by your specific choices. That daily alignment is what makes sharing results meaningful: if two players faced entirely different prompts, comparing two divergent endings would say very little about the trade-offs each person actually made. [Team’s design account](https://nightlobster.itch.io/voxpop)
 
-The developers describe a short, mobile-friendly solo session. Everyone receives the same public issue and the same four participants each day. Swipe left or right to disagree or agree with an opinion. The resulting plan reflects the player’s path and can be shared with someone who addressed that same question. If two people faced completely different issues, two different endings would say little about their respective trade-offs. [Team’s design account](https://nightlobster.itch.io/voxpop)
+<span id="a-common-question-makes-disagreement-meaningful" aria-hidden="true"></span>
 
-Fairness, sustainability, and cost each start at 5. If any reaches 0, the session ends early. A choice can raise or lower different measures. Players get an indication of magnitude without seeing every exact change in advance. An opinion has both a social meaning and a cost the player must decide whether they can absorb. Concrete narrative reasons can connect those judgments. Vague reasons reduce a conversation to guessing numbers. [Rules and design goals](https://nightlobster.itch.io/voxpop)
+## How Concrete Narrative Details Anchor Hidden-Value Trade-Offs
 
-## Replay a choice to test whether the feedback is fair
+Under the hood, the session tracks three core measures—fairness, sustainability, and cost—each starting at 5 and ending the run early if any single metric drops to 0. Every swipe can push these measures up or down, yet players only receive an indication of the impact's magnitude rather than exact numerical deltas before committing to a choice.
 
-When cost is already tight, offer a proposal to improve a public service. Let one group see only the estimated magnitude. Give a second group the same estimate plus a specific trade-off. Ask what they expected and whether they can explain the outcome. The question is whether hiding exact numbers still leaves enough evidence to reason with. Memorizing the values does not show that someone understood a character.
+Because exact figures stay hidden, each line of dialogue demands two simultaneous layers of judgment:
+* **Social meaning**: What does this stance actually entail for the people affected by the issue?
+* **Resource capacity**: Can my remaining metrics absorb the cost of this decision?
 
-A shared ending label can also make very different paths seem identical. The developers want plans to show compromises and changing values. Include one consequential trade-off in the shared result and ask another player which discussion it came from. Does the result carry part of that day’s story with it? [Developers on endings](https://nightlobster.itch.io/voxpop)
+When the narrative gives concrete reasons behind an opinion, evaluating the resource hit reinforces the player's grasp of the character's position. When those reasons remain vague, hiding the exact numbers reduces a public policy discussion to blind number-guessing. [Rules and design goals](https://nightlobster.itch.io/voxpop)
 
-GGJ named *Vox Pop* Most Likely to Start a Revolution at the 2025 Citizens, Assemble! event. The archive used the developers’ notes and organizer’s list without playing the game. The cross-player outcome statistics proposed by the project are not assumed to have shipped. [Organizer’s award list](https://www.linkedin.com/posts/global-game-jam_announcing-the-winners-of-citizens-assemble-activity-7384206003900321792-Ajj1)
+<span id="replay-a-choice-to-test-whether-the-feedback-is-fair" aria-hidden="true"></span>
+
+## Testing Whether Feedback and Shared Plans Carry the Day's Story
+
+Developers can check whether this hidden-number feedback holds up fairly through a controlled replay scenario. Imagine presenting a proposal to improve a public service at a moment when the cost metric is already tight: one test group sees only the estimated magnitude, while a second group sees that same estimate paired with a specific trade-off, followed by questions about what each group expected beforehand and how they explain the resulting shift afterward. The goal is to verify whether concealing exact values still leaves enough textual evidence to reason with, since merely memorizing numerical outcomes does not prove a player understood a character.
+
+A parallel test applies to the post-game share screen. The developers want final plans to capture compromises and shifting values, because relying on a single shared ending label can make vastly different decision paths look identical on the surface. Embedding one consequential trade-off into the shared result and asking another player to identify which discussion produced it provides a clear check on whether the summary truly carries part of that day's story forward. [Developers on endings](https://nightlobster.itch.io/voxpop)
+
+At the 2025 Citizens, Assemble! event, GGJ named *Vox Pop* the recipient of the Most Likely to Start a Revolution award. This archive entry relies strictly on the developers' notes and the organizer's official list without hands-on gameplay, and it does not treat the project's proposed cross-player outcome statistics as a shipped feature. [Organizer’s award list](https://www.linkedin.com/posts/global-game-jam_announcing-the-winners-of-citizens-assemble-activity-7384206003900321792-Ajj1)
