@@ -1,5 +1,5 @@
 ---
-title: "How does Time Flies turn a wish on a bucket list into something you can do?"
+title: "Deconstructing Time Flies: How Tiny Perspectives Reshape Everyday Interactions"
 subtitle: "Michael Frei reviewed the origins of flies, countdown, and will lists. Each of them posed a different question to the players."
 kind: "开发者访谈"
 group: "indienova · 开发者访谈"
@@ -12,18 +12,32 @@ status: "原始访谈专题研读"
 sources: [{"label": "indienova · Interviews with Michael Frei: Focus on Prototypes and Checklist Design", "url": "https://www.sohu.com/a/1040243860_485902", "interview": {"format": "Public Interview Text", "guest": "Michael Frei"}}]
 ---
 
-Time Flies starts with a short-lived fly and a bucket list. You move around a household and try to connect the words on the list to things you can bump into. Michael Frei of Playables spoke about the process in an interview with indienova. This reading follows two parts of that conversation to see how a wish that sounds human gets an action the fly can actually perform.
+<span id="who-the-player-controls-determines-how-much-fun-that-same-sentence-can-be" aria-hidden="true"></span>
 
-## Who the player controls determines how much fun that same sentence can be
+## Start with the Player’s Role
 
-Imagine two lists, both titled "Out for a Drive". If the protagonist is a human, the player will find a car and a route; if the protagonist is a fly, even "how to move a vehicle" becomes a puzzle. In an interview, Michael Frei recalled that when he and Raphaël Munoz spent a week conceptualizing a small web project, they had already chosen the fly, a countdown to life, and a list of last wishes. Alone, the countdown only serves as a motivator. But with a list, the remaining time has a clear purpose; and with the fly's size, ordinary objects begin to offer unexpected solutions. [Questions from Bi Fang about the prototype process](https://www.sohu.com/a/1040243860_485902)
+In game design, shifting the protagonist's identity often injects fresh tension into familiar spaces. In the indie game Time Flies, players do not control a conventional human character, but a housefly with an exceedingly brief lifespan. Constrained by mere seconds of life, this fly must navigate an ordinary domestic environment and find ways to cross items off its bucket list.
 
-## Lists and scenes can be created from both ends.
+Looking back at the creative process shared by developer Michael Frei in his indienova interview (conducted by Bifang), this absurdly poetic core framework took shape remarkably early. When Frei and collaborator Raphaël Munoz spent just a single week brainstorming a small web project, they had already assembled the three foundational pillars: the fly, the timer, and the bucket list. These three elements interlock tightly: the timer creates immediate survival pressure; the bucket list gives those fleeting seconds clear purpose; and the fly's minuscule scale completely rewrites the interactive possibilities of everyday household objects. [Questions from Bi Fang about the prototype process](https://www.sohu.com/a/1040243860_485902)
 
-Frei introduced two design starting points. When encountering an object, first consider how a fly could touch it, and then give this action a name that reflects a life wish. Alternatively, one can first write down the wish and then find an interaction that supports this idea. He would test the concept with scene sketches and animation models, and then iterate with the programmers. The wheelchair joystick mentioned in the interview exemplifies this approach: the joystick is already used for movement, and when the main character is scaled down, it becomes a sufficiently large scene object. [List items and Q&A with animation sketches](https://www.sohu.com/a/1040243860_485902)
+<span id="lists-and-scenes-can-be-created-from-both-ends" aria-hidden="true"></span>
 
-With a sketch of an object, write down the player's action before the punch line. The fly nudges a stick, the machine moves, and the list recognizes a trip. Clear cause and effect give the phrase another meaning when the game reveals it. If the movement is already confusing, renaming the task will do little to help.
+## Scale Shifts and the Two-Way Design of Bucket List Items
 
-## How to discover a wish that can only be read, not played?
+When the design perspective shrinks from a human to a fly, a familiar room transforms into an unfamiliar puzzle box. Take a common wish like "go for a drive" as an analytical example. For a human protagonist, the design logic is straightforward—find the keys, open the door, and hit the road. For a fly, however, simply operating standard vehicle controls is impossible, turning the act of "how to drive a massive machine" into an environmental puzzle requiring observation and experimentation.
 
-The exercise on this site involves first drawing a room and then writing the phrase "organize a concert for the entire room". The tester is given a small character, a microphone, and a volume knob, with only pushing or pressing actions allowed for interaction. Observe whether the tester gradually discovers how to amplify the sound through object feedback, or if they have to try every corner before successfully completing the task. If the words are removed, can the tester still explain why the sound becomes louder? The actions themselves often reveal half of the joke. Then, return the words to the tester to see if that exaggerated wish gives the same action a new meaning.
+To craft items that balance humor with playability, Frei outlined two complementary creative approaches. One starts with the space and its props: imagining how a fly might physically interact with an object in the room, and then naming that action after a grand life milestone. The other works in reverse: conceiving an ambitious or absurd wish first, and then hunting for tiny mechanisms in the environment capable of supporting it. During production, the team would sketch scenes and build animated models to test visual timing before handing them off to programming to implement the logic, iterating together through playtesting. In the interview, Frei specifically highlighted his fondness for the idea of steering a wheelchair using its joystick—a tiny body straining against a control stick to set a heavy chair in motion creates striking expressive contrast. [List items and Q&A with animation sketches](https://www.sohu.com/a/1040243860_485902)
+
+## Separating Physical Verbs from Narrative Meaning
+
+For game designers analyzing this type of mechanic, it is essential to separate "underlying physical causality" from "surface narrative framing." Looking at interactions similar to operating a joystick, the underlying mechanic consists of only two pure physical cause-and-effect stages: first, the fly "pushes or pulls the lever," and second, "the mechanism moves." When the bucket list labels this sequence as "going for a drive," it is applying a layer of narrative meaning. While this framing enriches the player's emotional experience, it should never be counted as a third physical action.
+
+Recognizing this distinction is critical for clear player feedback. If pushing a lever fails to produce unmistakable visual, audio, or spatial feedback—leaving the player unaware that a mechanism is even responding to their input—no amount of clever wording on the bucket list can compensate for that lack of clarity. Narrative framing can elevate a mechanic, but it can never replace intuitive physical feedback.
+
+<span id="how-to-discover-a-wish-that-can-only-be-read-not-played" aria-hidden="true"></span>
+
+## Design Exercise: Prototyping Without the List
+
+Following this principle of separating physical causality from narrative framing, we can outline a small prototype test to evaluate interaction clarity. Imagine a single room containing a tiny character, a microphone, and a speaker with a volume knob, where interactions are strictly limited to pushing or stepping on objects. The overarching bucket list goal designed for this space is to "throw a concert for the whole house."
+
+In the first phase of testing, we strip away the bucket list and all text prompts about a "concert," letting playtesters explore the room cold. This step observes whether players can discover the amplification mechanic purely through object feedback—such as the knob turning, speaker vibrations, or rising volume—and clearly articulate why the sound got louder, rather than triggering the outcome accidentally by bumping into things at random. In the second phase, we restore the "throw a concert for the whole house" prompt to the UI, testing whether this exaggerated goal successfully infuses the exact same mundane actions—pushing a knob and stepping on a mic—with fresh comedic tension and narrative weight. By isolating and recombining these layers, designers can accurately measure both the readability of their core mechanics and the emotional resonance of their framing.
