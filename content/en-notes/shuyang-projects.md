@@ -1,5 +1,5 @@
 ---
-title: "Shuyang Xing’s Unreal Engine project directory"
+title: "Shuyang Xing · UE Learning Project Index"
 subtitle: "Explore Shuyang’s public projects by question, from GAS and multiplayer sessions to UI and editor tools."
 kind: "项目索引"
 group: "Shuyang Xing"
@@ -10,15 +10,21 @@ sources: [{"label":"GAS_Learning_Throne","url":"https://github.com/X-Believer/GA
 related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8","piccolo-component-overrides"]
 ---
 
-The project links are organized by development problem. Start with a sample that has a clear input and damage result when studying networked abilities. For editor tooling, start with an action a designer regularly repeats. The table points you to a repository where each problem can be followed in code.
+<span id="about-shuyang" aria-hidden="true"></span>
 
-## About Shuyang
+## About the Developer and Technical Focus
 
-I'm Shuyang Xing, an Unreal Engine game developer. Give me a multiplayer gameplay bug, a stubborn ability, or a tool that slows a designer down, and I want to know exactly what happens between the input and the result. This archive is where I connect those questions to code, experiments, and the developers who shaped my thinking.
+I'm Shuyang Xing, an Unreal Engine game developer. Whenever I run into a multiplayer replication bug, a stubborn Gameplay Ability issue, or an editor tool that bogs down a designer with repetitive clicks, I want to trace exactly what happens between the initial input and the final result. This archive connects those concrete engineering questions to the source code I have read, the experiments I have run, and the developer resources that shaped my approach.
 
-**Technical interests** include Unreal Engine C++, Blueprints, Gameplay Ability System, multiplayer replication and dedicated servers, Epic Online Services, gameplay UI and editor tooling.
+My primary technical interests cover Unreal Engine C++, Blueprints, the Gameplay Ability System (GAS), multiplayer replication and dedicated servers, Epic Online Services (EOS), gameplay UI, and editor tooling.
 
-## Choose a project by the question you want to explore
+<span id="choose-a-project-by-the-question-you-want-to-explore" aria-hidden="true"></span>
+
+## Choosing a Project by Development Question
+
+Rather than sorting repositories strictly by tech stack, these project entries are organized around specific development questions. If you are tracing a networked ability from activation to resolution, start with a sample that exposes a clear input and damage result. If you are studying editor tooling, anchor your reading on a single action that a designer regularly repeats.
+
+Each repository in this index is suited for validating a different set of mechanics, so it helps to write down the exact behavior you want to verify before diving into the code:
 
 | Development question | Repositories |
 | --- | --- |
@@ -29,8 +35,6 @@ I'm Shuyang Xing, an Unreal Engine game developer. Give me a multiplayer gamepla
 | How can player interfaces and editor tools cut repetitive work? | [Frontend UI](https://github.com/X-Believer/Learning_FrontendUI), [Extend Editor](https://github.com/X-Believer/Learning_ExtendEditor) |
 | How does an engine assemble different instances from a shared template? | [Learning Piccolo](https://github.com/X-Believer/Learning_Piccolo) · [Read the GAMES104 lecture notes alongside the source](../piccolo-component-overrides/) |
 
-Six Dedicated Server studies follow the build and GameLift integration through my commits. [Start with process readiness and session activation](../dedicated-process-and-session/). The Piccolo studies match public GAMES104 lecture notes to the learning repository. Other course articles identify which subtitles were available.
+For deeper code walkthroughs, six Dedicated Server studies follow the server build and GameLift integration directly through my commits. [Start with process readiness and session activation](../dedicated-process-and-session/) The Piccolo studies align public GAMES104 lecture notes with the corresponding learning repository, while other course articles explicitly note which subtitles were available during study.
 
-The links above lead to public learning projects. The GAS interview questions use Dan Kestranek’s GASDocumentation sample and identify the source revision for each question.
-
-[Browse the portfolio](../../portfolio/) for résumé highlights and links to the reviewed source revisions.
+All links in this index lead to public learning projects. The GAS interview questions on this site reference Dan Kestranek’s GASDocumentation sample and identify the exact source revision used for each question. Each project archive also includes corresponding résumé highlights and direct links to the reviewed source revisions. [Browse the portfolio](../../portfolio/)

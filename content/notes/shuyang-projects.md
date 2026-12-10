@@ -10,15 +10,21 @@ sources: [{"label":"GAS_Learning_Throne","url":"https://github.com/X-Believer/GA
 related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8","piccolo-component-overrides"]
 ---
 
-这里的项目入口按开发问题组织。想练一次技能的联机流程，可以先选有明确输入和伤害结果的样例。想学编辑器工具，就从设计师会重复执行的一个动作开始。表里每个仓库适合验证的问题不同，读代码时可以先写下要找的结果。
+<span id="关于-shuyang" aria-hidden="true"></span>
 
-## 关于 Shuyang
+## 关于开发者与工程排查方向
 
-我是 Shuyang Xing，一名 Unreal Engine 游戏开发者。遇到联机不同步、技能触发异常，或者一个让设计师反复点击的工具，我总想弄清楚从输入到结果究竟发生了什么。这个档案馆记录了我为这些问题读过的代码、做过的实验，以及帮助过我的开发者分享。
+我是 Shuyang Xing，一名 Unreal Engine 游戏开发者。在日常开发中，面对多人联机时的状态不同步、Gameplay Ability 触发异常，或是让关卡设计师陷入重复点击的编辑器工具，我最关心从玩家或设计师输入到最终结果之间究竟执行了哪些逻辑。这个学习档案记录了我围绕这些具体问题所做的源码阅读、实验验证，以及在排查过程中参考过的开发者技术分享。
 
-**技术方向**包括 Unreal Engine C++、蓝图、Gameplay Ability System、网络复制与专用服务器、Epic Online Services、游戏界面和编辑器工具。
+我的核心技术栈与关注方向包括 Unreal Engine C++、蓝图（Blueprints）、Gameplay Ability System（GAS）、网络复制与专用服务器（Dedicated Server）、Epic Online Services（EOS）、游戏界面（Gameplay UI）以及编辑器工具开发。
 
-## 从问题选项目
+<span id="从问题选项目" aria-hidden="true"></span>
+
+## 按具体开发问题检索对应工程
+
+本索引中的项目入口并非按技术栈罗列，而是直接围绕具体的开发问题组织。如果打算追踪一次技能的完整联机执行链路，可以先挑选具备明确输入与伤害判定结果的样例工程；如果计划学习编辑器工具开发，则可以从设计师在日常工作中高频重复的某一个具体操作切入。
+
+不同仓库适合验证的底层机制各有侧重，阅读源码前不妨先写下预期要定位的结果，再对照下表选择切入点：
 
 | 想研究的问题 | 对照仓库 |
 | --- | --- |
@@ -29,8 +35,6 @@ related: ["editor-batch-transform-undo","looman-savegame-identity","gas-8","picc
 | 玩家操作界面和设计师工具分别怎样减轻反复操作？ | [Frontend UI](https://github.com/X-Believer/Learning_FrontendUI)、[Extend Editor](https://github.com/X-Believer/Learning_ExtendEditor) |
 | 游戏引擎怎样从公共模板装配出不同的对象实例？ | [Learning Piccolo](https://github.com/X-Believer/Learning_Piccolo) · [站内 GAMES104 讲义与源码对读](../piccolo-component-overrides/) |
 
-Dedicated Server 的六篇对读覆盖个人提交中的构建与 GameLift 集成。[从进程就绪和会话激活读起](../dedicated-process-and-session/)。Piccolo 篇目对照 GAMES104 的公开讲义与学习仓库源码，其他课程的字幕范围标在各篇正文。
+比如，关于 Dedicated Server 的六篇对读笔记，重点对照了我个人提交记录里的构建流程与 GameLift 集成实践；在学习 Piccolo 引擎时，则是结合 GAMES104 的公开讲义与我自己的学习仓库进行对照拆解（各门课程的具体字幕覆盖范围会在对应文章正文中注明）。 [从进程就绪和会话激活读起](../dedicated-process-and-session/)
 
-这些链接用于导航公开学习工程。站内 GAS 面试题引用的是 Dan Kestranek 的 GASDocumentation 示例，各题都注明源码版本。
-
-[查看作品集](../../portfolio/)。每份项目档案都有对应的简历要点和固定版本的源码入口。
+上述索引链接均指向公开的学习工程。此外，站内的 GAS 面试题解析会直接引用 Dan Kestranek 经典的 GASDocumentation 示例，并明确标注各自的源码版本。每份项目档案同样配有对应的简历要点总结与固定版本的源码入口，方便按需追溯。 [查看作品集](../../portfolio/)
