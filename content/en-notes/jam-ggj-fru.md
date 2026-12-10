@@ -1,5 +1,5 @@
 ---
-title: How can one FRU player’s body become a platform for the other?
+title: "How Does FRU Turn One Player's Body into the Other Player's Platform?"
 subtitle: The Kinect silhouette makes timing a shared problem between the person moving the character and the person revealing the terrain.
 kind: Jam 作品分析
 group: Global Game Jam 2014 · 布雷达
@@ -23,20 +23,30 @@ sources:
   url: https://globalgamejam.org/ggj-success-stories
 ---
 
-FRU began at Global Game Jam 2014 and its commercial release uses the Xbox One's Kinect depth camera. In the museum's two-player arrangement, one person moves the character with a gamepad. The other stands in front of the camera and changes which parts of the level appear. Both use the same screen. Follow one jump first to see why each player needs to understand what the other is doing.
+In a two-player co-op session of FRU, one player grips the controller, ready to make the character leap, while their partner shifts posture in front of the camera. The partner's silhouette acts as a mask bridging two worlds, revealing platforms already pre-placed in the second layer so they become traversable pathways. Originally prototyped during Global Game Jam 2014, the commercial release utilized the Kinect depth camera on Xbox One. As the National Videogame Museum describes its two-player mode, both players share a single screen: one uses a controller to guide a girl wearing a fox mask, while the other stands before the Kinect, shaping the silhouette mask with their body. Following this single jump, we can trace how the two players divide their roles.
 
-## A teammate has to stand in the shape of a route
+<span id="a-teammate-has-to-stand-in-the-shape-of-a-route" aria-hidden="true"></span>
 
-The UK National Videogame Museum describes a two-player setup. One person controls a girl wearing a fox mask. The other projects a body silhouette through Kinect to reveal platforms and create paths. Developer Christian Kokott describes the silhouette as a mask between two worlds. Imagine a foothold already present on a second layer. The character player gets to use it only when the silhouette covers the right spot. [Museum’s description](https://thenvm.org/games/fru/) · [Developer’s project record](https://kokott.art/projects-fru-release.php)
+## Using a Body Silhouette as a Mask Between Two Worlds
 
-## How do both players know the other has finished moving?
+To see how a player's posture becomes traversable ground, look at how the UK National Videogame Museum outlines the two-player setup: one person controls a girl wearing a fox mask, while the other projects a body silhouette through Kinect to reveal platforms and create paths. [Museum’s description](https://thenvm.org/games/fru/) Developer Christian Kokott describes this silhouette as a mask between two worlds. [Developer’s project record](https://kokott.art/projects-fru-release.php)
 
-The terrain player sees where their silhouette has arrived. The character player knows when they intend to jump. If the first moves a hand just before the second lands, both may understand the rule and still mistime it. Observe whether a platform is available and whether the other player realizes it is time to act. One concerns agreement between collision and visuals. The other concerns reading a common signal.
+Think of a foothold that is already sitting on a second layer behind the visible scene. On its own, the character cannot step onto it; the character player only gets to use that foothold when the other player's silhouette covers the exact spot. Rather than acting as passive scenery, the silhouette functions as a live boundary deciding which portions of the second layer become real enough to cross.
 
-Test the communication on paper. Draw fixed platforms, move a card with a hole as the silhouette, and have a partner move a counter. Allow free movement first, then require a one-beat pause before landing. Was a failed foothold still hidden, already moved, or withdrawn because someone thought the landing was complete? The exercise isolates coordination. Tracking latency and physical range need the actual equipment.
+<span id="how-do-both-players-know-the-other-has-finished-moving" aria-hidden="true"></span>
 
-If two failures look identical in the paper exercise, ask each person where they expected the character to land and when they expected the jump to happen. The first answer tests their reading of the level and the second their sense of the handoff. That can tell you whether to signal a newly usable platform more clearly or slow down how quickly it changes.
+## Why Both Players Need to Read Each Other's Timing
 
-## Prototype, release, and award
+Because both players look at the same screen while controlling different halves of the interaction, each holds different real-time knowledge: the terrain player sees where their silhouette has arrived, while the character player knows when they intend to jump. If the terrain player shifts a hand away just before the character player lands, both may grasp the mask rule completely and still fail because their timing slips out of sync.
 
-GGJ traces the prototype to Breda in 2014. Kokott records a 48-hour build, followed by a commercial Xbox One release in 2016. A MAZE.’s official history lists Through Games’ *FRU* as its **2017 Collider Award** recipient, a category spanning alternative controllers and interactive installations. [GGJ project record](https://globalgamejam.org/ggj-success-stories) · [A MAZE. awards archive](https://2025.amaze-berlin.de/awards-history/)
+When designing comparable co-op levels, it helps to observe two separate conditions: whether a platform is actually available, which comes down to agreement between collision and visuals, and whether the other player realizes it is time to act by reading a shared signal off the screen.
+
+To examine this cooperative rhythm without hardware, we can outline a tabletop paper exercise—one that our team has not yet conducted in practice. Fixed hidden platforms are drawn on a base sheet, while a piece of cardstock with a cutout hole simulates the silhouette mask; one participant moves the cardstock while the other moves a character token. The exercise can begin with unrestricted movement before introducing a shared rule to pause for a beat right before landing, allowing observers to note whether a missed jump stems from the platform not yet being revealed, the mask shifting away too soon, or one partner assuming the character has safely landed and withdrawing the mask prematurely. Throughout this process, only the mask moves, while the drawn platforms remain fixed in place. Because this paper exercise is strictly designed to test shared signals and handoff timing, it cannot measure actual Kinect recognition latency or physical range of motion, both of which require separate testing on the actual hardware.
+
+If two failures look identical during the paper test, ask each participant separately where they expected the character to land and when they expected the jump to happen. The first answer checks how each person reads the level layout, while the second reveals how they read the handoff. Comparing those answers can show whether to signal a newly usable platform more clearly or slow down how quickly the mask can change.
+
+<span id="prototype-release-and-award" aria-hidden="true"></span>
+
+## From a 48-Hour Prototype to Commercial Release and Recognition
+
+Official records from Global Game Jam trace the *FRU* prototype to Breda in 2014. Kokott records a 48-hour build for that prototype, followed by a commercial release on Xbox One in 2016. [GGJ project record](https://globalgamejam.org/ggj-success-stories) In A MAZE.’s official history, Through Games’ *FRU* is listed as the 2017 Collider Award recipient, a category spanning alternative controllers and interactive installations. [A MAZE. awards archive](https://2025.amaze-berlin.de/awards-history/)
