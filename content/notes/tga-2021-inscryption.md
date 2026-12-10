@@ -22,29 +22,37 @@ sources:
 
 [提名记录](https://www.videogameschronicle.com/news/deathloop-leads-the-game-awards-2021-nominations/)
 
-## 先认识这款游戏
+<span id="先认识这款游戏" aria-hidden="true"></span>
 
-《邪恶冥刻》的开头让玩家坐在一间小屋里，和桌对面的人对牌。你从地图上选择前方的遭遇，时而补充生物，时而强化旧牌。战斗按对齐列结算，能被挡住的攻击与直接伤害会带来不同结果。天平呈现双方积累的差额，逼得玩家留意什么时候需要补防。小屋里的探索也会产生线索，这篇以最初的牌桌为范围。
+## 从小屋牌桌与对齐战线谈起
 
-## 上桌的生物既能挡伤，也能换成新牌
+坐在一间昏暗的小屋里与桌对面的对手过牌，是《邪恶冥刻》（Inscryption）展开一切的起点。对局间隙，你沿着地图节点规划路线，视局势决定是扩充新的生物，还是强化手头的旧牌。回到牌桌后，战斗严格按上下对齐的列来结算：前方有生物挡住的攻击与直击空列的直接伤害，会导向截然不同的局面。桌侧的天平直观记录着双方积累的分差，时刻提醒你当前还剩多少可以承受的伤害余量。虽然小屋本身的探索也藏着不少线索，但本文的讨论范围仅聚焦于最初的这套牌桌机制。
 
-为了召唤需要血的生物，可以献祭场上的低成本牌。但每撤走一个生物都可能空出一个位置，让对手下一次攻击直接计分。一个面板数值更强的新生物，如果放错对位，反而有可能把另一路放空。玩家要一起计算进攻、牺牲与天平上的剩余空间。
+<span id="上桌的生物既能挡伤也能换成新牌" aria-hidden="true"></span>
 
-手里有一张吃血较多的强牌，桌上也出现了一只暂时挡住威胁的便宜生物。你可以献祭挡路的生物，也可以先把替补放在另一格，以便强牌之后还有人照顾空列。顺序一变，眼前可用的进攻与防守就一起改变。看一次天平和攻击预告，再权衡前一个生物的剩余价值，献祭才从支付价格变成可以推演的布局。
+## 献祭即移位：攻击与防线的连环推演
+
+在实战中，桌上生物最核心的张力在于它身兼两职：既能替你挡下眼前的攻击，也能作为祭品换出需要消耗血液的高阶牌。假设你手里攥着一张吃血较多的强力卡牌，而场上恰好站着一只暂时卡住对手威胁的便宜生物。此时如果直接把挡路的生物献祭掉，新登场的强牌哪怕面板数值再亮眼，只要放错了对应的战线，就会立刻把原本安稳的那一路让出来，让对手在下一次行动时直接将伤害计入天平。
 
 <figure class="appreciation-diagram">
   <img src="../../labs/game-appreciation/tga-2021-inscryption-zh.webp" width="960" height="336" loading="lazy" decoding="async" alt="决定献祭哪张牌 → 召唤并补防线 → 结算空位伤害">
   <figcaption>GameDevXLib 原创机制图</figcaption>
 </figure>
 
+因此，出牌顺序的微小调整往往会改写整回合的攻防格局。若想用其他普通生物重新堵上这个空列，就必须在该列对应的位置上实打实地补防，因为常规单位只能守住自己所在的那一列，绝无跨列挡伤的可能。每次动手前先扫一眼天平的倾斜程度与对面的攻击预告，再评估场上旧生物的剩余价值，献祭就不再只是单纯的支付费用，而变成了一套可推演的阵型调度。
+
 <p><a class="game-gallery" href="https://store.steampowered.com/app/1092790/Inscryption/">查看高清实机截图 · Devolver Digital · Inscryption screenshots ↗</a></p>
 
-## 让代价留在棋盘上供人重新阅读
+<span id="让代价留在棋盘上供人重新阅读" aria-hidden="true"></span>
 
-把牌拿走的好处是代价不只存在于角落的数字。玩家能直接看见缺口，并在对手行动前想办法填补。牌桌以外的小屋谜题又给失败后的探索留了一点进度。调整规则时要小心这两种期待。玩家好不容易认出自己的牌组能承受什么，换掉过多规则就可能让之前建立的判断失去用武之地。
+## 让代价留在棋盘上供人反复阅读
 
-设计得好的牌桌会让支付代价的画面看得很明白。牌一旦离开原位，空出来的格子提醒你把下一回合的风险算进去。小屋里的内容让玩家在输掉一局以后还愿意四处查看，当它带回一种新牌或提示时，两个探索空间的互相影响会更加明显。
+把牌从桌上拿走作为代价，在视觉与策略上带来了非常巧妙的反馈：消耗不再只是角落里冷冰冰的数字扣减，而是在棋盘上实实在在地抠出了一个缺口。牌一旦离开原位，空出来的格子就像一道醒目的提醒，迫使玩家在对手行动前重新核算下一回合的防守风险。
 
-## 报道和评论怎么看
+与此同时，牌桌之外的小屋谜题为单局失利后的探索保留了持续的进度感；当你在房间里翻找出的新牌或线索被带回牌桌时，两个探索空间的联动便显得尤为紧密。这也给后续的规则演变提出了挑战：玩家好不容易在初段摸清了自家牌组的承受极限，如果后期换掉过多底层规则，就容易让此前积累的局势判断失去用武之地。
 
-Game Developer 追问 Daniel Mullins 如何把 Game Jam 的献祭命题做成胜负机制和密室进程。GameSpot 的评论最肯定小屋初段的临场应变，并认为后续部分换一种牌局结构后，牌组的归属感减弱了。 [报道 · Game Developer — How a game jam on “sacrifices” became Inscryption](https://www.gamedeveloper.com/design/how-game-jam-sacrifices-became-inscryption) · [评论 · GameSpot — Inscryption Review: House of Cards](https://www.gamespot.com/reviews/inscryption-review-house-of-cards/1900-6417788/)
+<span id="报道和评论怎么看" aria-hidden="true"></span>
+
+## 业界访谈与媒体视角的观察
+
+围绕这套机制的诞生与演变，外部报道与评论也给出了具体的观察。Game Developer 在采访中追问 Daniel Mullins，探讨他当初是如何将 Game Jam 的献祭命题，一步步打磨成兼具胜负张力的对线战斗与密室进程。 [报道 · Game Developer — How a game jam on “sacrifices” became Inscryption](https://www.gamedeveloper.com/design/how-game-jam-sacrifices-became-inscryption)而在媒体的实际体验评价中，GameSpot 的评论最肯定小屋初段那种见招拆招的临场应变，同时指出，当游戏后续部分切换为另一种牌局结构后，玩家对整副牌组的归属感反而有所减弱。 [评论 · GameSpot — Inscryption Review: House of Cards](https://www.gamespot.com/reviews/inscryption-review-house-of-cards/1900-6417788/)
