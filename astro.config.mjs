@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { createHash } from 'node:crypto';
 import { deferTerminalStyles } from './scripts/defer-terminal-styles.mjs';
+import { unwrapLegacyAnchorParagraphs } from './scripts/remark-legacy-anchors.mjs';
 
 const english = process.env.GDX_LOCALE === 'en';
 const root = '/GameDevXLib';
@@ -27,6 +28,7 @@ function projectLinks() {
     return node.value ?? node.children?.map(plainText).join('') ?? '';
   }
   return (tree, file) => {
+    unwrapLegacyAnchorParagraphs(tree);
     visit(tree, new Map());
     // Use the same paragraph ids as the reader so terminal excerpts have durable links.
     const passages = [];
