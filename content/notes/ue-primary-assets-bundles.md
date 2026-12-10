@@ -11,20 +11,22 @@ related: ["ue-umg-event-invalidation", "tom-looman"]
 sources: [{"label":"Tom Looman · Asset Manager for Data Assets & Async Loading","url":"https://tomlooman.com/unreal-engine-asset-manager-async-loading/"},{"label":"Epic · Asset Management（UE 5.3）","url":"https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3"},{"label":"GASDocumentation · GameMode 加载和使用英雄类","url":"https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L13-L22"}]
 ---
 
-想象玩家只翻开角色图鉴的首屏。UI 需要几个名字和头像，加载报告却显示骨骼网格和材质也一起驻留。先确定哪份数据认识这些对象，以及它以什么方式引用它们。这里说的「主资产」是可以通过稳定标识向 Asset Manager 请求的条目，「Bundle」是用用途名区分的一组引用。弄清二者的关系，再来看点击角色后要走哪条异步链。
+玩家点开角色图鉴的首屏，界面明明只需要几个名字和几张头像，内存加载报告里却出现了骨骼网格体和材质。要查清原因，得先看数据资产是怎么引用这些对象的，再理顺点击角色后的异步加载链条。这里说的「主资产」是指能通过稳定标识向 Asset Manager 请求的条目，「Bundle」则是按用途名划分的一组软引用。
 
-## 沿着一次头像请求找依赖
+<span id="沿着一次头像请求找依赖" aria-hidden="true"></span>
+## 沿着头像请求梳理引用链
 
-假设角色图鉴有一百个条目。列表要名字和头像，选中角色才需要三维模型。如果每份角色资料都硬引用一个角色蓝图，打开列表时，加载器可能顺着蓝图继续加载网格、材质及其他硬依赖。把入口改成异步，可以让调用方先返回，却没有缩小这棵依赖树。要决定这次读多少，先把「我在找谁」和「我要用它做什么」分别写进数据模型。
+假设图鉴里收录了一百个角色。列表页只需要显示名字和头像，只有点进详情预览时才需要加载三维模型。如果每份角色配置都直接硬引用了整个角色蓝图，哪怕只是打开列表，加载器也可能顺着蓝图把网格体、材质以及其他硬依赖一并拖进内存。单纯把加载入口改成异步，只能让调用方先返回，并不能缩小这棵庞大的依赖树。想要精准控制每次读取的数据量，必须在数据模型里把「要找谁」和「用来做什么」拆分开。
 
-Looman 用怪物配置举例。数据资产描述某类怪物的属性与可生成的类，游戏逻辑拿到标识后再申请它。标识 `FPrimaryAssetId` 由类型和名称组成，例如我们可定义 `CharacterProfile:Archivist`。Asset Manager 按标识找到主资产。Bundle 则用名字组织主资产里的软引用，可以按用途加载。主资产自身的硬依赖仍会一起进入加载链。若只知道一个路径，也可通过 Streamable Manager 请求它，主资产机制额外解决了发现、命名和统一管理的问题。[Looman 原文](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) · [Epic 对主资产和 Bundle 的定义](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3)
+在 Looman 的怪物配置示例中，数据资产负责描述怪物属性和可生成的类，游戏逻辑先拿到标识再去请求对应资源。这个标识 `FPrimaryAssetId` 由类型和名称构成，比如我们可以定义为 `CharacterProfile:Archivist`。Asset Manager 负责按标识定位主资产，而 Bundle 则是用名称将主资产内部的软引用分组，方便按需读取。不过，主资产自身的硬依赖依然会跟着进入加载链。如果手里只有一个路径，虽然也能直接用 Streamable Manager 加载，但主资产机制把资源发现、命名与统一管理都整合到了一起。[Looman 原文](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) [Epic 对主资产和 Bundle 的定义](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3)
 
-## 做一个能快速切换选择的图鉴
+<span id="做一个能快速切换选择的图鉴" aria-hidden="true"></span>
+## 搭建支持快速切换的图鉴模型
 
-资产读取由加载器决定何时完成，当前选中谁由玩家的最后一次输入决定。可以用两个角色的数据构造两次不同顺序的回调，检查图鉴是否同时满足这两条约束。
+资源读取何时完成由加载器决定，而当前选中哪个角色则取决于玩家的最后一次操作。我们可以通过构造不同完成顺序的异步回调，来验证图鉴是否能同时守住这两条边界。
 
-1. 建立原生 `UCharacterProfile : UPrimaryDataAsset`，将显示名直接存在配置里。重写 `GetPrimaryAssetId()`，返回以 `CharacterProfile` 为类型、以资产名为名称的标识。创建两个数据资产实例，在项目设置的 **Asset Manager → Primary Asset Types to Scan** 配好同名类型、基类和目录。用 Asset Audit 确认两条记录能按类型检索。
-2. 把头像和模型改为独立软引用。列表用轻量的条目索引保存名称和主资产标识。仅为当前可见的条目请求头像，进入预览再请求模型。这样可以分别检查列表与预览的加载边界。
+1. **构建原生主资产**：创建继承自 `UPrimaryDataAsset` 的 `UCharacterProfile`，把显示名称直接写在配置里，并重写 `GetPrimaryAssetId()`，返回以 `CharacterProfile` 为类型、资产名为名称的标识。建立两个测试资产后，在项目设置的 Asset Manager → Primary Asset Types to Scan 中填入对应的类型名、基类和扫描目录，再用 Asset Audit 确认两条记录都能按类型检索到。
+2. **拆分独立软引用**：把头像和三维模型改成独立的软引用。列表页只维护轻量的条目索引，记录名字和主资产标识。平时只为当前可见的条目请求头像 Bundle，等玩家进入三维预览时再请求模型 Bundle，这样就能把列表与预览的加载边界彻底隔开。
 
 ```cpp
 // UCharacterProfile 类内的示例字段。软引用允许配置在目标资源尚未驻留时保存其路径。
@@ -36,7 +38,7 @@ UPROPERTY(EditDefaultsOnly, meta = (AssetBundles = "Preview"))
 TSoftObjectPtr<USkeletalMesh> PreviewMesh;
 ```
 
-3. 发请求前先显示占位图，并把资产 ID 和本次选择序号绑定到回调。下面是界面控制器的调用片段，`SelectionRevision` 是该控制器递增的成员变量。
+发起请求前，界面先展示占位图，同时把资产标识和当前的选择序号一起绑定进回调。下面的界面控制器片段展示了这一过程，其中的 `SelectionRevision` 是控制器里每次操作都会递增的成员变量。
 
 ```cpp
 const uint64 Revision = ++SelectionRevision;
@@ -46,16 +48,29 @@ auto Ready = FStreamableDelegate::CreateUObject(
 UAssetManager::Get().LoadPrimaryAsset(ProfileId, Bundles, Ready);
 ```
 
-4. 在 `OnPortraitReady` 中先比较回传序号与当前序号。先点 A 再点 B 时，晚到的 A 应直接返回。有效回调用 `GetPrimaryAssetObject(ProfileId)` 取得配置，检查配置和 `Portrait.Get()` 均有效后再更新画面。读不到时保留占位图并记录 ID。关闭界面也要推进序号，让尚未完成的回调失效。这里的选择序号是图鉴的设计方案，Looman 的示例演示的是给异步回调携带自己的参数。
+在 `OnPortraitReady` 回调里，第一步要比对回传的序号与当前的 `SelectionRevision`。如果玩家先点 A 再点 B，即便 A 的资源晚到，也应该直接丢弃返回。确认序号有效后，再通过 `GetPrimaryAssetObject(ProfileId)` 拿到配置对象，检查配置与 `Portrait.Get()` 均有效才刷新画面；如果读取失败，就保留占位图并记录下对应的标识。关闭界面时同样要推进一次序号，让还在途中的回调自动失效。这里用选择序号校验时序是图鉴本身的防抖设计，而 Looman 的示例演示的是如何给异步回调绑定自定义参数。
 
-## 关掉界面之后，资源由谁负责
+> **术语补充：** 本例每次选择仍会发起请求。序号校验过滤的是过期回调的结果，既不合并请求，也不取消在途加载；它与通常用于减少调用次数的请求防抖（debounce）应分开理解。
 
-可提前预取下一页出现概率高的头像。Looman 区分了两种生命周期。预加载请求可以由持有的 streamable handle 表达临时需求，丢弃最后一个相关句柄后，其他所有者仍可能留住资源。显式 `LoadPrimaryAsset` 建立的加载状态通常由管理方显式卸载或调整 Bundle。切换页签时，图鉴和角色选择界面可能同时使用同一张头像。可以让共享的资源管理层统计各界面的使用需求，在最后一个使用方退出时才放弃加载状态。实际回收还取决于其余引用和垃圾回收时机。[Looman 的 Preloading Assets 小节](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) · [Epic 的 Asset Manager 与 Streamable Manager 说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3)
+<span id="关掉界面之后资源由谁负责" aria-hidden="true"></span>
+## 界面关闭后的资源生命周期归属
 
-复现时可以按下两条请求分别查。先清掉场景中可能已经引用模型的对象，再只打开图鉴列表，用资源审计确认加载边界。接着单独打开预览，记录本次新增的网格。只看一次累计内存，容易把角色早先被关卡用到的加载归给新开的图鉴。
+为了提升翻页流畅度，图鉴可以提前预取下一页大概率会用到的头像。Looman 在资源管理中区分了两种生命周期：预加载请求可以通过持有的 streamable handle 表达临时需求，当最后一个相关句柄被释放时，如果还有其他所有者，资源依然会留在内存里；而通过显式调用 `LoadPrimaryAsset` 建立的加载状态，通常需要由管理方显式卸载或调整 Bundle。
 
-## 对照项目，给改动设一个验收条件
+当玩家在不同页签间切换时，图鉴和角色选择界面可能会同时用到同一张头像。这时可以让共享的资源管理层统计各个界面的使用需求，等到最后一个使用方退出时再放弃加载状态，不过最终何时回收还要看其他地方是否还有引用以及垃圾回收的执行时机。[Looman 的 Preloading Assets 小节](https://tomlooman.com/unreal-engine-asset-manager-async-loading/) [Epic 的 Asset Manager 与 Streamable Manager 说明](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-management-in-unreal-engine?application_version=5.3)
 
-GASDocumentation 的 `AGASDocumentationGameMode` 在构造函数中用固定路径 `StaticLoadClass` 取得英雄类，`RespawnHero` 稍后用它生成角色。这份代码服务于一个已知、重生时必须可用的类。图鉴面对的是大量可选资源，适合单独设计加载边界。两者需求不同，仅凭构造函数里出现同步加载就判定重生卡顿，缺少发生时刻与耗时证据。[项目构造函数](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L13-L22) · [RespawnHero](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L63-L78)
+在本地复现排查时，最好把两条请求拆开验证。先清理掉场景里可能已经引用了角色模型的对象，然后只打开图鉴列表，用资源审计工具确认加载边界；接着再单独点开角色预览，记录这次新增进内存的网格体。如果只看一次累计内存，很容易把关卡里早就加载好的角色模型误算到新打开的图鉴头上。
 
-在打包的 Development 构建中从新进程打开图鉴，记录首个有效头像出现的时间，并检查三维网格包首次加载的时刻。逐项测试只看列表、进入预览、快速切换和加载中关窗。预期列表首屏不会因图鉴请求载入预览网格，最后一次选择决定显示结果。若网格提前出现，沿 Reference Viewer 排查其他硬引用，再用运行时加载记录确认是谁先触发。Asset Audit 可帮助发现候选依赖，磁盘大小与实测驻留内存需要分别记录。
+<span id="对照项目给改动设一个验收条件" aria-hidden="true"></span>
+## 对照实际项目设定验收标准
+
+在参考项目 GASDocumentation 中，`AGASDocumentationGameMode` 会在构造函数里用固定路径调用 `StaticLoadClass` 获取英雄类，供随后的 `RespawnHero` 生成角色使用。这套逻辑服务的是一个已知且在重生时必须立即可用的单一类；而角色图鉴面对的是海量可选资源，更适合单独划定按需加载的边界。两者的业务需求截然不同，不能仅凭构造函数里出现了同步加载就断言重生一定会卡顿，缺乏具体发生时刻与耗时的数据支撑是站不住脚的。[项目构造函数](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L13-L22) [RespawnHero](https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Source/GASDocumentation/GASDocumentationGameMode.cpp#L63-L78)
+
+交付前，建议在打包好的 Development 构建中从全新进程启动并打开图鉴，测算首个有效头像出现的时间，同时盯紧三维网格体资源包首次进入内存的时刻。测试需要覆盖四种典型场景：
+
+* 仅浏览图鉴列表首屏；
+* 点开单个角色进入三维预览；
+* 在多个角色之间快速连续切换；
+* 趁资源还在异步加载时直接关闭界面。
+
+理想的运行表现是：列表首屏绝不会因为图鉴的请求而加载预览网格体，且快速切换后界面最终只展示最后一次选中的角色。一旦发现网格体提前混入内存，可以顺着 Reference Viewer 排查是不是有其他硬引用在作祟，再结合运行时加载记录揪出是谁最先触发了加载。Asset Audit 能帮我们筛出潜在的候选依赖，但硬盘占用大小和实测驻留内存必须分开统计，不能混为一谈。
