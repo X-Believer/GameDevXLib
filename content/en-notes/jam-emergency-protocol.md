@@ -1,5 +1,5 @@
 ---
-title: What does slowing the robot in Emergency Protocol let you test?
+title: "Reading Anticipation Before the Blind Walk: Deconstructing Control Boundaries in Emergency Protocol"
 subtitle: A speed control added after the jam helps separate a correct plan from the ability to execute it on time.
 kind: Jam 作品分析
 group: GMTK 2020
@@ -19,18 +19,28 @@ sources:
   url: https://itch.io/jam/gmtk-2020/results
 ---
 
-## Plan for the part you cannot control
+In Emergency Protocol, a top-down robot puzzle game created by Haru and Tyrix, your objective is to guide a robot safely to its target. The core challenge revolves around the boundaries of the control zone: while the robot remains inside this area, you can actively input directional commands, but once it crosses the border, you temporarily lose the ability to make direct corrections. As the creators' notes clarify, the directional inputs recorded while operating inside the control zone will automatically loop and replay once the robot exits, continuing this cycle until it re-enters a control zone. Because you cannot manually steer the robot outside the boundary, you must use that active input window to anticipate the path ahead and plan the unguided stretch in advance. [Creators’ game page](https://haruzter.itch.io/emergency-protocol)
 
-Emergency Protocol is a set of top-down robot puzzles. You guide the robot toward a goal and plan for stretches when direct control is out of reach. To understand the design, imagine a training room where your last useful input has to put the robot in a position that carries it through the next stretch.
+<span id="plan-for-the-part-you-cannot-control" aria-hidden="true"></span>
 
-The creators ask players to plan the robot’s path while they can still control it. Once it enters a stretch where corrections are unavailable, its previous position and direction limit what can happen next. Before it crosses the boundary, ask players to predict where it will end up. That reveals more than asking whether they understand the level. [Creators’ game page](https://haruzter.itch.io/emergency-protocol)
+## Positioning and Orientation Before Losing Control
 
-## Keep the jam build and the subsequent revision distinct
+To examine this mechanic clearly, we can frame it through a dedicated training scenario that isolates how players make decisions. Within this setup, the player must establish the right position and facing direction while still inside the controllable zone, then observe whether that preparation carries the robot through the subsequent unguided segment. Asking players to predict the final landing spot right before control cuts off reveals their actual grasp of the rules far more reliably than simply asking if they understand how the game works.
 
-Over almost two weeks of further development, the team added adjustable movement speed and pausing, six more levels, changes to existing content, and saved progress. The competition ranking belongs to the submitted build. The pace controls are evidence from the later revision. [Creators’ game page](https://haruzter.itch.io/emergency-protocol)
+Once you are familiar with the training scenarios inside the control zone, it is essential to accurately understand how this recording and looping playback shapes your strategy. When analyzing a route, you should not treat the out-of-zone movement as something that can always be resolved simply by holding down a single direction—though it is equally important not to assume the opposite, as there is no blanket rule stating that a single-input solution is impossible across every level. Instead, your focus should be on how you arrange the full sequence of inputs inside the control zone and manage the robot's exact departure state as it crosses the line. Since that recorded sequence governs its subsequent loop, solving these puzzles requires coordinating your entire intra-zone maneuver rather than merely picking a final facing direction right before exit.
 
-## What changed when the robot slowed down?
+<span id="keep-the-jam-build-and-the-subsequent-revision-distinct" aria-hidden="true"></span>
 
-On a normal-speed attempt, have players write down the destination before control is lost. Repeat with only the speed reduced. A correct prediction followed by success only at low speed points toward input timing. A wrong prediction even while paused suggests reconsidering the range indicator or teaching sequence. Both failures put the robot in the wrong place. They call for different changes.
+## Separating the Jam Entry from Post-Jam Revisions
 
-The original 2020 entry was in the first Top Marks tier and ranked 33rd in Overall. [Category results](https://itch.io/jam/gmtk-2020/results)
+Tracing the evolution of the game requires drawing a clear line between its release versions. On the GMTK Game Jam 2020 leaderboard, the original jam entry placed in the top tier for Top Marks and ranked 33rd Overall—two distinct metrics that reflect how that specific build stood during the event without inviting speculation on why the judges scored it that way. [Category results](https://itch.io/jam/gmtk-2020/results)
+
+Nearly two weeks of additional development after the jam produced a post-jam version. This later update introduced six new levels, modified existing content, added the ability to adjust or pause movement speed, and implemented progress saving. Because speed control and pausing arrived in this later revision, they must be treated strictly as post-jam additions rather than features retrofitted into accounts of the original competition build. [Creators’ game page](https://haruzter.itch.io/emergency-protocol)
+
+<span id="what-changed-when-the-robot-slowed-down" aria-hidden="true"></span>
+
+## A Proposed Test for Rules Versus Timing
+
+When players watch their robot veer off course in the unguided phase, it is easy to confuse a misunderstanding of the rules with a slip in execution. To separate these two issues, we can outline a diagnostic playtest that has yet to be run with live participants. Using the exact same map and starting point across two runs, the first trial asks the player to play at normal speed and write down their expected endpoint just before losing control, while the second trial keeps everything identical except for lowering the movement speed.
+
+Comparing these two runs helps sort identical failures into distinct design leads rather than pointing to a single guaranteed cause. If a player consistently predicts the correct endpoint yet only succeeds when the game is slowed down, input timing is likely the primary bottleneck. Conversely, if the player still misjudges the robot's direction even when allowed to pause and think, the designer should first examine the visual clarity of the controllable boundary and the pacing of early tutorials.
